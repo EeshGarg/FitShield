@@ -100,13 +100,31 @@ function renameWhenFree(from, to, what) {
   }
 }
 
+// dist/ itself is never renamed or deleted, only its CONTENTS. On Windows a
+// directory that some process merely has as its working directory (a terminal
+// or file-manager window opened in dist/) cannot be renamed or removed at all,
+// for any length of time — while everything inside it still can. Moving the
+// entries keeps the same guarantee (a developer's packages are put back) without
+// depending on nobody having the folder open.
+function emptyDist() {
+  if (!fs.existsSync(DIST)) {
+    return;
+  }
+  for (const name of fs.readdirSync(DIST)) {
+    fs.rmSync(path.join(DIST, name), { recursive: true, force: true });
+  }
+}
+
 function park() {
   if (parked || !fs.existsSync(DIST)) {
     return;
   }
 
   const target = path.join(os.tmpdir(), `fs-dist-parked-${process.pid}-${Date.now()}`);
-  renameWhenFree(DIST, target, "park");
+  fs.mkdirSync(target, { recursive: true });
+  for (const name of fs.readdirSync(DIST)) {
+    renameWhenFree(path.join(DIST, name), path.join(target, name), "park");
+  }
   parked = target;
 }
 
@@ -117,8 +135,12 @@ function unpark() {
 
   const from = parked;
   parked = null;
-  fs.rmSync(DIST, { recursive: true, force: true });
-  renameWhenFree(from, DIST, "restore");
+  emptyDist();
+  fs.mkdirSync(DIST, { recursive: true });
+  for (const name of fs.readdirSync(from)) {
+    renameWhenFree(path.join(from, name), path.join(DIST, name), "restore");
+  }
+  fs.rmSync(from, { recursive: true, force: true });
 }
 
 before(park);
@@ -157,7 +179,7 @@ async function buildWith(validation, observe) {
 // Each test starts from nothing staged, so "was it there when the gate ran?" is
 // a statement about THIS build and not a leftover from the previous test.
 function clearDist() {
-  fs.rmSync(DIST, { recursive: true, force: true });
+  emptyDist();
 }
 
 const worldState = () => ({
