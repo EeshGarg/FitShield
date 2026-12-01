@@ -51,12 +51,22 @@ flowchart TD
 [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/fitshield/)
 (Firefox 140 or newer; 142 or newer on Android.)
 
-**The Android app** is not on Google Play: approval is still pending. Until it
-is, the app has to be built from the source code, which needs a developer's
-tools. See [`docs/ANDROID.md`](docs/ANDROID.md). If all you want is website
-blocking on your phone, install Firefox for Android and add the extension.
+**The Android app** is available on
+[Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation).
+It blocks food-delivery and fast-food *apps*, not websites. Developers
+can still build it from source; see [`docs/ANDROID.md`](docs/ANDROID.md). If all
+you want is website blocking on your phone, install Firefox for Android and add
+the extension.
 
-**From a release build instead of a store:** someone with Node.js can run
+**Direct download (sideload) instead of a store:** the
+[GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0)
+carries `FitShield-1.0-chrome.zip` and `FitShield-1.0-firefox.zip`. Unzip the
+Chrome file, then in Chrome open `chrome://extensions`, switch on Developer mode,
+choose Load unpacked, and select the unzipped folder. The Firefox zip loads
+through `about:debugging#/runtime/this-firefox` (Load Temporary Add-on, pick the
+zip or its `manifest.json`); Firefox forgets temporary add-ons when it closes.
+
+**From the source code instead:** someone with Node.js can run
 `node build.js` in the repository. In Chrome open `chrome://extensions`, switch
 on Developer mode, choose Load unpacked, and select the `dist/chrome` folder. In
 Firefox open `about:debugging#/runtime/this-firefox`, choose Load Temporary

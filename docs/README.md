@@ -37,7 +37,7 @@ FitShield 1.0 is the final feature release; the project is in maintenance mode
 
 | Doc | What it is for |
 | --- | --- |
-| [`MAINTAINING.md`](MAINTAINING.md) | Running the project in maintenance mode, and cutting a release |
+| [`MAINTAINING.md`](MAINTAINING.md) | Running the project in maintenance mode, cutting a release, and [building the release packages](MAINTAINING.md#building-the-release-packages) |
 | [`../changelog/README.md`](../changelog/README.md) | The canonical release history (one file per version); the roadmap is [`../changelog/ROADMAP.md`](../changelog/ROADMAP.md) |
 | [`../SECURITY.md`](../SECURITY.md) | How to report a vulnerability privately |
 | [`ACCEPTANCE.md`](ACCEPTANCE.md) | The four human judgements no machine can make, and how to review them quickly |

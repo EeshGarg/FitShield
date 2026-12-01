@@ -22,7 +22,7 @@ Code (`extension/*.js`, Kotlin), `data/**`, `_locales`, `tools/**`, `test/**`. `
 ## Domain knowledge
 - Current: version 1.0 (package.json `1.0.0`, manifest `1.0`), Android versionCode 10 (8 rejected, 9 superseded). The versionCode is not stored in the repo: it is passed with `--versionCode=<n>` and recorded in `docs/PLAY_1.0_RESUBMISSION.md`; the next Play upload needs 11, and you update that doc when a bundle is uploaded. Play rejects a reused versionCode permanently; always pass it explicitly: `node tools/build-android.js --bundle --versionCode=<n>`.
 - 1.0 is the final feature release. Maintenance mode: fixes and policy compliance only, so no changelog entry may announce a new feature.
-- Never state or imply that Google Play, the Chrome Web Store or Firefox add-ons approved or published FitShield. Describe submission status only as evidence shows.
+- Store status is stated only as evidence shows. FitShield has a live Google Play listing (https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation); versionCode 10 is the 1.0 upload artifact, but which build Play is serving is not recorded in the repo, so don't claim it. 1.0 is on `main` and tagged `1.0`. Never claim a release or update is approved or live until the owner confirms it or the store listing shows it.
 - Never claim what the code does not honour (`test/docs-claims.test.js` checks). 1.0 removed VpnService; say so accurately. Local-first: no telemetry, accounts or cloud.
 
 ## Verify (every command exists in package.json)

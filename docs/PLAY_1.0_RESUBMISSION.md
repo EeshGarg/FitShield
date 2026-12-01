@@ -1,5 +1,7 @@
 # FitShield 1.0 — Google Play resubmission
 
+_Status: FitShield is available on [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation). versionCode 10 is the 1.0 upload artifact; this document records the resubmission steps and makes no claim about the review outcome of that specific build. The steps below are kept as written for the record, in the form they took when 1.0 was resubmitted._
+
 _What to do in the Play Console after the 1.0 build. Menu names below are
 described generically because the Console's layout changes; look for the
 equivalent. Nothing here can be done from the repository. For future patch
@@ -129,7 +131,7 @@ Use [STORE_LISTING_DRAFT.md](STORE_LISTING_DRAFT.md), which has been rewritten f
    review" page) and check that it lists the new release(s), the declaration
    updates and the listing changes.
 2. Send the changes for review.
-3. After approval, roll out in stages as described in
+3. Once Play accepts the change, roll out in stages as described in
    [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md) §10.
 
 ## After you submit

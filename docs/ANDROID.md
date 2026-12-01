@@ -4,6 +4,8 @@ _Accurate as of FitShield 1.0 (2026-11-25). Update this file in the same change
 as any behaviour it describes. FitShield 1.0 is the final feature release; the
 project is in maintenance mode afterwards._
 
+The app is available on [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation); building it from source (below) remains an option for developers.
+
 > **What changed in 1.0 (read this first).** Google Play rejected 0.56
 > (versionCode 8): _"Use of VpnService is not a permitted use case."_ FitShield
 > 1.0 removes the `VpnService` and everything that existed to serve it — the

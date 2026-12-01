@@ -19,8 +19,11 @@ allow, the keep-alive, 83 locales, export/import and stored data are unchanged.
 The catalog is unchanged: 2,505 brands across 111 markets, in 21 curated
 categories, answered by 88 alternatives. FitShield now enters maintenance mode.
 
-Google Play review of 1.0 is pending; 1.0 is not tagged or merged to `main` until
-it is approved.
+FitShield is available on
+[Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation);
+versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact.
+1.0 is tagged `1.0`, and the Chrome and Firefox zips are attached to the
+[GitHub Release](https://github.com/EeshGarg/FitShield/releases/tag/1.0).
 
 ## Previous version
 
@@ -93,7 +96,7 @@ FitShield 1.0 is the final feature release. From here the project is in
 delisted-app re-verification, wrong-country metadata), platform and store-policy
 compliance, and translation fixes. No new features are planned.
 
-What the owner still has to do for 1.0 is Play Console work, listed in
+The 1.0 Play resubmission is recorded in
 [PLAY_1.0_RESUBMISSION.md](../docs/PLAY_1.0_RESUBMISSION.md). On-device
 verification of the accessibility app-block flow, and of Firefox for Android's
 `declarativeNetRequest` path, needs real hardware.

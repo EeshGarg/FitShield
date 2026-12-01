@@ -66,7 +66,8 @@ for Android with the extension for sites on a phone.
 
 - **Chrome / Brave / Edge:** [Chrome Web Store](https://chromewebstore.google.com/detail/fitshield/oedcadhhfcgggacgljhnochcjdibfjed)
 - **Firefox and Firefox for Android:** [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/fitshield/)
-- **Android app:** Google Play approval is still pending, so the app is not on Google Play. Build the APK yourself (below) — details in [`docs/ANDROID.md`](docs/ANDROID.md).
+- **Android app:** [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation). Developers can also build it from source — details in [`docs/ANDROID.md`](docs/ANDROID.md).
+- **Direct download:** `FitShield-1.0-chrome.zip` and `FitShield-1.0-firefox.zip` on the [GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0), for sideloading in Chrome (Load unpacked, after unzipping) or Firefox (Load Temporary Add-on).
 - **From source:** run `node build.js`, then load `dist/chrome/` (Chrome: `chrome://extensions`, Developer mode, Load unpacked) or `dist/firefox/manifest.json` (Firefox: `about:debugging#/runtime/this-firefox`, Load Temporary Add-on). You can also load `extension/` directly in Chromium. The repository root is not a loadable extension. Firefox needs 140+ (142+ on Android).
 
 ## Quick start for developers
@@ -81,6 +82,9 @@ npm run sync              # refresh committed copies after editing FS Engine/ or
 npm run build:android     # debug APK into dist/android/ (npm run toolchain:android provisions the SDK)
 npm run build:all         # extension and Android
 ```
+
+How to rebuild the release zips and the Android bundle:
+[Building the release packages](docs/MAINTAINING.md#building-the-release-packages).
 
 ## Repository map
 

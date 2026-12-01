@@ -7,9 +7,12 @@ periodically. Accurate as of 1.0 (2026-11-25). Where this file and
 [`CLAUDE.md`](../CLAUDE.md) disagree, `CLAUDE.md` wins._
 
 FitShield 1.0 is the final feature release. The project is in **maintenance
-mode**. The Google Play review of 1.0 is **pending**; nothing here assumes it was
-approved. Until it is, the release branch `release/1.0-wip` must not be merged to
-`main` or tagged (see [PLAY_1.0_RESUBMISSION.md](PLAY_1.0_RESUBMISSION.md)).
+mode**. FitShield is available on
+[Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation)
+(versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact),
+`main` is at 1.0 and tagged `1.0`, and the Chrome and Firefox zips are attached to
+the [GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0)
+(see [PLAY_1.0_RESUBMISSION.md](PLAY_1.0_RESUBMISSION.md) for the history).
 
 Related: [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md) (Play
 Console steps and evidence), [ANDROID.md](ANDROID.md) (how the app works),
@@ -117,8 +120,7 @@ Android release; update them when the pair changes.
 
 ### 3.2 Steps
 
-1. Branch from the correct base (`main`, or `release/1.0-wip` while Play approval
-   is pending and the fix must land on the same line as 1.0).
+1. Branch from `main`.
 2. Fix the defect with a test that asserts behaviour, not source text.
 3. Bump the versions in the table above.
 4. Write `changelog/<version>.md` following the section layout in
@@ -156,7 +158,7 @@ flowchart LR
     E --> F[dist zips: chrome, firefox]
     F --> G[Upload: Chrome Web Store + AMO]
     G --> H{Store verdict}
-    H -- accepted --> I[Merge, tag only when approved]
+    H -- accepted --> I[Merge, tag, attach zips to a GitHub Release]
     H -- rejected --> J[Rejection playbook, section 7]
     J --> A
 ```
@@ -261,6 +263,44 @@ before submitting.
 
 ---
 
+## Building the release packages
+
+Prerequisites: Node.js 22 or newer. There is nothing to `npm install`; the project
+has zero dependencies.
+
+**Browser zips.** From the repository root:
+
+```bash
+node build.js
+```
+
+This writes `dist/FitShield-<version>-chrome.zip` and
+`dist/FitShield-<version>-firefox.zip` (`<version>` is read from
+`extension/manifest.json`), plus the staged folders `dist/chrome/` and
+`dist/firefox/`. It stages both packages, then runs the same validators as
+`npm run validate`, and refuses to write any zip if there is a validation error
+(it exits non-zero with "Build aborted"). It also deletes zips of other versions
+from `dist/`.
+
+**Reproducible.** `build.js` fixes every archive entry's timestamp (the DOS epoch,
+1980-01-01, unless `SOURCE_DATE_EPOCH` is set) and sorts entries by codepoint, so
+two builds of the same sources produce byte-identical zips. To check a downloaded
+or published zip, rebuild from the matching source and compare SHA-256 with the
+value listed in the GitHub Release:
+
+```bash
+sha256sum dist/FitShield-1.0-chrome.zip     # Linux, macOS, Git Bash
+certutil -hashfile dist\FitShield-1.0-chrome.zip SHA256    # Windows cmd
+```
+
+**Android bundle.** `node tools/build-android.js --bundle --versionCode=N`
+produces a signed `.aab`. It needs the JDK and Android SDK
+(`npm run toolchain:android`) and the local, gitignored keystore configuration.
+Always pass `--versionCode` explicitly; the next unused code is **11**. See
+section 5 and [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md).
+
+---
+
 ## 6. Routine data corrections
 
 Typical cases: a brand's domain changed, an Android package was delisted or
@@ -312,8 +352,9 @@ release tracks"). What worked:
    screenshots, and re-check translated listings for the old claims.
 7. **Send for review.** Appeals are normally unnecessary when the artifact has
    been fixed; escalate only if the rejection cites something the code does not do.
-8. **Keep the status honest.** Until the store says approved, every doc says
-   pending. Hold the release branch unmerged and untagged.
+8. **Keep the status honest.** Until the store says a build is published, every
+   doc says submitted or in review, and the release branch is not merged or
+   tagged. (The Play listing for 1.0 is live.)
 
 The same shape applies to a Chrome Web Store or AMO rejection: quote it, find the
 cause (usually permissions, remote code, or listing claims), fix it with a guard,
@@ -382,8 +423,8 @@ dates); each is a prompt to check the source, not a known deadline:
 | 12 | Store listing, privacy and Data safety text match the code | x | x | `test/play-release.test.js`, `test/docs-claims.test.js` |
 | 13 | Uploaded: Chrome Web Store and AMO | x | | store dashboards |
 | 14 | Uploaded to every Play track; sent for review | | x | Play Console |
-| 15 | Outcome recorded honestly (pending until the store says so) | x | x | changelog / commit |
-| 16 | Merge and tag only after approval | x | x | |
+| 15 | Outcome recorded honestly (in review until the store says published) | x | x | changelog / commit |
+| 16 | Merge and tag only after the store publishes it | x | x | |
 
 ```mermaid
 flowchart LR
