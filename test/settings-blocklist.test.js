@@ -1162,3 +1162,114 @@ test("a quick-access chip and a search result use the same two words", async () 
     );
   });
 });
+
+// ---------------------------------------------------------------------------
+// Quick successive edits to one stored list must not undo each other.
+//
+// Each per-site switch and each custom-site edit used to rebuild its WHOLE list
+// from the snapshot the page last rendered, which is refreshed only after a
+// save's write and a worker round trip. Two quick edits therefore both started
+// from the same snapshot, and the second write silently reverted the first.
+// ---------------------------------------------------------------------------
+
+// Storage values written from the page's realm are not this realm's arrays.
+const plain = (value) => JSON.parse(JSON.stringify(value));
+
+// Fire one list's change handler as a checkbox click would, without awaiting.
+function fireSiteSwitch(list, category, key, checked) {
+  const input = { dataset: { category, key }, checked };
+  const event = { target: { closest: (selector) => (selector.includes(`'${category}'`) ? input : null) } };
+  return Promise.all((list._listeners.change || []).map((fn) => fn(event)));
+}
+
+async function renderedBlocklist(store) {
+  const doc = renderSettings(store, undefined);
+  assert.ok(
+    await waitFor(() => doc.getById("customSiteList").children.length > 0 || doc.getById("deliveryCount")?.textContent),
+    "the blocklist never rendered"
+  );
+  // The local rebuild fetches both datasets; give it time to land.
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  return doc;
+}
+
+test("two quick delivery switches both stick", async () => {
+  const store = { uiLanguage: "en", disabledDeliverySiteKeys: [] };
+  const doc = await renderedBlocklist(store);
+  const list = doc.getById("deliveryList");
+
+  await Promise.all([
+    fireSiteSwitch(list, "delivery", "delivery-grubhub-com", false),
+    fireSiteSwitch(list, "delivery", "delivery-doordash-com", false)
+  ]);
+
+  assert.deepEqual(
+    plain(store.disabledDeliverySiteKeys).sort(),
+    ["delivery-doordash-com", "delivery-grubhub-com"],
+    "the second switch must not turn the first one back on"
+  );
+});
+
+test("a quick off-then-on of one fast-food switch ends where the user left it", async () => {
+  const store = { uiLanguage: "en", disabledFastFoodSiteKeys: ["fast-food-burgerking-com"] };
+  const doc = await renderedBlocklist(store);
+  const list = doc.getById("fastFoodList");
+
+  await Promise.all([
+    fireSiteSwitch(list, "fastfood", "fast-food-mcdonalds-com", false),
+    fireSiteSwitch(list, "fastfood", "fast-food-mcdonalds-com", true),
+    fireSiteSwitch(list, "fastfood", "fast-food-burgerking-com", true)
+  ]);
+
+  assert.deepEqual(plain(store.disabledFastFoodSiteKeys), [], "edits apply in the order they were made, each on the last");
+});
+
+test("a switch keeps disabled keys this page did not render", async () => {
+  // A key from an older dataset, or one another tab wrote meanwhile, is not in
+  // the page's snapshot. Rebuilding from the snapshot dropped it.
+  const store = { uiLanguage: "en", disabledDeliverySiteKeys: ["delivery-retired-example"] };
+  const doc = await renderedBlocklist(store);
+
+  await fireSiteSwitch(doc.getById("deliveryList"), "delivery", "delivery-grubhub-com", false);
+
+  assert.deepEqual(plain(store.disabledDeliverySiteKeys), ["delivery-retired-example", "delivery-grubhub-com"]);
+});
+
+test("two custom sites added in quick succession are both kept", async () => {
+  const store = { uiLanguage: "en", customSites: [{ domain: "already.example", enabled: true }] };
+  const doc = await renderedBlocklist(store);
+  const input = doc.getById("customSiteInput");
+  const add = doc.getById("addCustomSite");
+  const click = () => Promise.all((add._listeners.click || []).map((fn) => fn({})));
+
+  input.value = "first.example";
+  const first = click();
+  input.value = "second.example";
+  const second = click();
+  await Promise.all([first, second]);
+
+  assert.deepEqual(
+    plain(store.customSites).map((site) => site.domain),
+    ["already.example", "first.example", "second.example"]
+  );
+});
+
+test("adding a custom site before the blocklist has loaded keeps the stored list", async () => {
+  const store = {
+    uiLanguage: "en",
+    customSites: [{ domain: "kept-one.example", enabled: true }, { domain: "kept-two.example", enabled: false }]
+  };
+  const doc = renderSettings(store, undefined);
+  const input = doc.getById("customSiteInput");
+  const add = doc.getById("addCustomSite");
+
+  // Immediately: the page has not rendered a block state yet.
+  input.value = "new.example";
+  await Promise.all((add._listeners.click || []).map((fn) => fn({})));
+
+  assert.deepEqual(
+    plain(store.customSites).map((site) => [site.domain, site.enabled]),
+    [["kept-one.example", true], ["kept-two.example", false], ["new.example", true]],
+    "one added site must never replace the user's whole list"
+  );
+});

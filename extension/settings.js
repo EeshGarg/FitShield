@@ -361,10 +361,6 @@ function normalizeCustomDomain(value) {
   return record ? record.domain : null;
 }
 
-function getDisabledKeys(sites) {
-  return sites.filter((site) => site.enabled === false).map((site) => site.key);
-}
-
 function setNotice(message) {
   blocklistNotice.textContent = message;
 }
@@ -458,8 +454,8 @@ function createSiteRow(site, category) {
 //
 // Nothing outside the container reads those rows: the count labels come from the
 // unfiltered arrays, the "matched N" notice from the filtered lengths, and the
-// per-site `change` handlers rebuild from latestBlockState rather than from the
-// DOM. Every path that can expand a list (the toggle buttons, and
+// per-site `change` handlers edit the stored list directly (editStoredList)
+// rather than reading the DOM. Every path that can expand a list (the toggle buttons, and
 // applyBlocklistSearch, which force-expands all three) re-renders afterwards, so
 // the rows are built the moment they become visible.
 function renderSiteList(container, sites, category, emptyMessage, expanded) {
@@ -729,6 +725,42 @@ async function saveSettings(partialState) {
   await loadBlocklist();
 }
 
+// The per-site switches and the custom-site list each write ONE stored list.
+// They used to rebuild that whole list from `latestBlockState`, the snapshot the
+// page last rendered, which is only refreshed after a save finishes its write
+// AND a round trip to the worker. So unticking A and then B before that round
+// trip ended wrote a list built from a snapshot without A: A was silently
+// switched back on. And with the block state not loaded at all (the worker
+// asleep and the local rebuild failed, or the page still opening), adding one
+// custom site replaced the user's whole list with that one domain.
+//
+// Every such edit now goes through this queue: one at a time, each re-reading
+// the stored list and changing only the entry it is about. The render that
+// follows is the same loadBlocklist the old path ran.
+let blocklistEdits = Promise.resolve();
+
+function editStoredList(key, edit) {
+  const run = blocklistEdits.then(async () => {
+    const stored = await chrome.storage.local.get([key]);
+    const next = edit(stored[key]);
+
+    if (next !== undefined) {
+      await chrome.storage.local.set({ [key]: next });
+    }
+  });
+
+  // A failed edit must not wedge every edit after it.
+  blocklistEdits = run.catch((error) => console.error(`FitShield: could not update ${key}`, error));
+  return run.then(loadBlocklist);
+}
+
+// A disabled-key list with exactly one key switched on or off. Anything that is
+// not a string key is dropped, as mergeEnabledState ignores it anyway.
+function withKeyDisabled(list, key, disabled) {
+  const keys = (Array.isArray(list) ? list : []).filter((item) => typeof item === "string" && item !== key);
+  return disabled ? [...keys, key] : keys;
+}
+
 function applyBlocklistSearch(value) {
   currentSearch = String(value || "").trim().toLowerCase();
 
@@ -929,13 +961,9 @@ deliveryList.addEventListener("change", async (event) => {
     return;
   }
 
-  const deliverySites = latestBlockState.deliverySites.map((site) =>
-    site.key === input.dataset.key ? { ...site, enabled: input.checked } : site
-  );
-
-  await saveSettings({
-    disabledDeliverySiteKeys: getDisabledKeys(deliverySites)
-  });
+  const { key } = input.dataset;
+  const disabled = !input.checked;
+  await editStoredList("disabledDeliverySiteKeys", (list) => withKeyDisabled(list, key, disabled));
 });
 
 fastFoodList.addEventListener("change", async (event) => {
@@ -945,13 +973,9 @@ fastFoodList.addEventListener("change", async (event) => {
     return;
   }
 
-  const fastFoodSites = latestBlockState.fastFoodSites.map((site) =>
-    site.key === input.dataset.key ? { ...site, enabled: input.checked } : site
-  );
-
-  await saveSettings({
-    disabledFastFoodSiteKeys: getDisabledKeys(fastFoodSites)
-  });
+  const { key } = input.dataset;
+  const disabled = !input.checked;
+  await editStoredList("disabledFastFoodSiteKeys", (list) => withKeyDisabled(list, key, disabled));
 });
 
 addCustomSiteButton.addEventListener("click", async () => {
@@ -962,20 +986,22 @@ addCustomSiteButton.addEventListener("click", async () => {
     return;
   }
 
-  const currentSites = latestBlockState?.customSites || [];
-  const updatedSites = [...currentSites];
-  const existingSite = updatedSites.find((site) => site.domain === domain);
-
-  if (existingSite) {
-    existingSite.enabled = true;
-    setNotice(t("alreadyOnBlocklist", [domain]));
-  } else {
-    updatedSites.push({ domain, enabled: true });
-    setNotice(t("addedToBlocklist", [domain]));
-  }
-
   customSiteInput.value = "";
-  await saveSettings({ customSites: updatedSites });
+
+  await editStoredList("customSites", (stored) => {
+    const updatedSites = core.normalizeCustomSites(stored);
+    const existingSite = updatedSites.find((site) => site.domain === domain);
+
+    if (existingSite) {
+      existingSite.enabled = true;
+      setNotice(t("alreadyOnBlocklist", [domain]));
+    } else {
+      updatedSites.push({ domain, enabled: true });
+      setNotice(t("addedToBlocklist", [domain]));
+    }
+
+    return updatedSites;
+  });
 });
 
 customSiteInput.addEventListener("keydown", (event) => {
@@ -992,11 +1018,11 @@ customSiteList.addEventListener("change", async (event) => {
     return;
   }
 
-  const customSites = latestBlockState.customSites.map((site) =>
-    site.domain === input.dataset.key ? { ...site, enabled: input.checked } : site
+  const domain = input.dataset.key;
+  const enabled = input.checked;
+  await editStoredList("customSites", (stored) =>
+    core.normalizeCustomSites(stored).map((site) => (site.domain === domain ? { ...site, enabled } : site))
   );
-
-  await saveSettings({ customSites });
 });
 
 customSiteList.addEventListener("click", async (event) => {
@@ -1012,9 +1038,10 @@ customSiteList.addEventListener("click", async (event) => {
     return;
   }
 
-  const customSites = latestBlockState.customSites.filter((site) => site.domain !== domain);
   setNotice(t("removedFromBlocklist", [domain]));
-  await saveSettings({ customSites });
+  await editStoredList("customSites", (stored) =>
+    core.normalizeCustomSites(stored).filter((site) => site.domain !== domain)
+  );
 });
 
 const initialSearch = new URLSearchParams(window.location.search).get("q");

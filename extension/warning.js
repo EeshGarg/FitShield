@@ -1048,28 +1048,66 @@ ui.chooseAlt.addEventListener("click", () => {
   send("recordAlternativeSelected", { id: state.current.id });
 });
 
+// Favourites are one stored list shared by every open block page and Settings.
+// The star used to write the whole list from `state.favorites`, the copy read
+// when THIS page opened, so with two block pages open, starring X in one and Y
+// in the other left only Y saved — and a page left open across a backup import
+// put the old favourites back on its next press. Each press now toggles exactly
+// its own id in a FRESH read of the stored list, one press at a time.
+let favoriteWrites = Promise.resolve();
+
+function withFavorite(list, id, wanted) {
+  const ids = (Array.isArray(list) ? list : []).filter((item) => typeof item === "string" && item !== id);
+  return wanted ? [...ids, id] : ids;
+}
+
 ui.favAlt.addEventListener("click", async () => {
   if (!state.current) {
     return;
   }
 
   const id = state.current.id;
-  const next = state.favorites.includes(id)
-    ? state.favorites.filter((item) => item !== id)
-    : [...state.favorites, id];
+  // What the person meant is decided by what the star showed when pressed.
+  const wanted = !state.favorites.includes(id);
 
-  state.favorites = next;
-  state.preferences.alternativeFavorites = next;
-  ui.favAlt.setAttribute("aria-pressed", String(next.includes(id)));
+  state.favorites = withFavorite(state.favorites, id, wanted);
+  state.preferences.alternativeFavorites = state.favorites;
+  ui.favAlt.setAttribute("aria-pressed", String(wanted));
 
-  if (!isPreview) {
-    try {
-      await chrome.storage.local.set({ alternativeFavorites: next });
-    } catch (error) {
-      console.error("FitShield: could not save favourite", error);
-    }
+  if (isPreview) {
+    return;
   }
+
+  const write = favoriteWrites.then(async () => {
+    const stored = await chrome.storage.local.get(["alternativeFavorites"]);
+    const next = withFavorite(stored.alternativeFavorites, id, wanted);
+    await chrome.storage.local.set({ alternativeFavorites: next });
+    state.favorites = next;
+    state.preferences.alternativeFavorites = next;
+  });
+
+  favoriteWrites = write.catch((error) => console.error("FitShield: could not save favourite", error));
+  await favoriteWrites;
 });
+
+// Keep the star honest when another page changes the list (another block page,
+// Settings, or a restored backup) while this one is open.
+if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.onChanged) {
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local" || !changes.alternativeFavorites) {
+      return;
+    }
+
+    const next = withFavorite(changes.alternativeFavorites.newValue, "", false);
+    state.favorites = next;
+    if (state.preferences) {
+      state.preferences.alternativeFavorites = next;
+    }
+    if (state.current) {
+      ui.favAlt.setAttribute("aria-pressed", String(next.includes(state.current.id)));
+    }
+  });
+}
 
 ui.intentSkip.addEventListener("click", () => {
   ui.intentPanel.hidden = true;
