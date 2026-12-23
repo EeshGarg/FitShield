@@ -862,5 +862,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Суудлаас захиалах"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1-г нэмж, хориглогдохын тулд Тусгай URL-г асаалаа."
+  },
+  "customSiteSaveFailed": {
+    "message": "Тэр сайтыг хадгалж чадсангүй. Таны хориглосон жагсаалт өөрчлөгдөөгүй."
+  },
+  "customSitesLimitReached": {
+    "message": "Та $1 тусгай сайтын хязгаарт хүрлээ. Өөрийг нэмэхийн тулд нэгийг устгана уу."
   }
 }

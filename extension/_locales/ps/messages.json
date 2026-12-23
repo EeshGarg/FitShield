@@ -817,5 +817,14 @@
   },
   "catLabelRestaurantGroup": {
     "message": "د رستورانتونو ډله"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 اضافه شو او دودیز URLs فعال شول څو بلاک شي."
+  },
+  "customSiteSaveFailed": {
+    "message": "دا سایټ خوندي نه شو. ستاسو د بلاک لیست نه دی بدل شوی."
+  },
+  "customSitesLimitReached": {
+    "message": "تاسو د $1 دودیزو سایټونو حد ته رسېدلي یاست. بل اضافه کولو لپاره یو لرې کړئ."
   }
 }

@@ -610,5 +610,14 @@
   },
   "warningTriggeredByPrefix": {
     "message": "Rydych wedi agor"
+  },
+  "quickAddEnabledCategory": {
+    "message": "Ychwanegwyd $1, a throwyd URLau personol ymlaen i'w rwystro."
+  },
+  "customSiteSaveFailed": {
+    "message": "Doedd dim modd cadw'r wefan honno. Ni newidiwyd eich rhestr rwystro."
+  },
+  "customSitesLimitReached": {
+    "message": "Rydych wedi cyrraedd y terfyn o $1 gwefan bersonol. Tynnwch un i ychwanegu un arall."
   }
 }

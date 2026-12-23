@@ -877,5 +877,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Kuagiza ukumbini"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 imeongezwa, na URL Maalum zimewashwa ili izuiwe."
+  },
+  "customSiteSaveFailed": {
+    "message": "Imeshindwa kuhifadhi tovuti hiyo. Orodha yako ya kuzuia haikubadilishwa."
+  },
+  "customSitesLimitReached": {
+    "message": "Umefikia kikomo cha tovuti maalum $1. Ondoa moja ili kuongeza nyingine."
   }
 }

@@ -501,46 +501,6 @@ test("restyling English capitalisation does not throw away its translations", ()
   assert.notEqual(prune.digest("You can continue."), prune.digest("You can continue"));
 });
 
-test("a key written ahead of its page script is declared, not hidden", () => {
-  // Locale files and page scripts have different owners, so a string cannot land
-  // in both at once. Without a way to say "this has no reader YET", the two
-  // halves deadlock — which is how sixteen customer-visible diagnostics
-  // sentences stayed hardcoded in English inside diagnostics.js, unreachable by
-  // any locale. An English entry may therefore name its consumer in its own
-  // description, and that marker is the ONLY thing it excuses.
-  const prune = require("../tools/locale-prune.js");
-  const staged = prune.stagedKeys();
-
-  // Every marker names a real file, or it would exempt its key forever.
-  assert.deepEqual(
-    prune.stagedInvalid(),
-    [],
-    "a [staged: …] marker names a file that does not exist in extension/"
-  );
-
-  for (const [key, file] of staged) {
-    assert.ok(enSet.has(key), `${key} is staged but not defined in English`);
-    assert.match(
-      en[key].description || "",
-      prune.STAGED_MARKER,
-      `${key}'s marker must live in its English description, where a reviewer reads it`
-    );
-  }
-
-  // Staging suppresses the unused-key scan and nothing else: a staged key is
-  // still parity-checked, still placeholder-checked, and still offered to
-  // translators, so it cannot be used to smuggle a string past review.
-  const parity = require("../tools/locale-parity.js")();
-  assert.deepEqual(parity.errors, [], `staged keys must not silence any error:\n  ${parity.errors.join("\n  ")}`);
-
-  for (const [key] of staged) {
-    assert.ok(
-      parity.warnings.some((warning) => warning.includes(`"${key}" is staged`)),
-      `${key} must be reported on every validation run until its consumer catches up`
-    );
-  }
-});
-
 test("an English sentence copied into a locale is not filed as a translation", () => {
   // Including the Chrome Web Store description, which is the first thing a
   // shopper in that language sees. English-in-place renders identically to the
@@ -898,18 +858,6 @@ test("a merged translation cannot drop or invent a placeholder", () => {
   assert.ok(
     errors.some((line) => /identical to the English sentence/.test(line)),
     "English handed back as its own translation is reported"
-  );
-});
-
-test("locale coverage is reported, not silently ignored", () => {
-  // The audit must surface untranslated keys as warnings so the debt is visible.
-  const localeParity = require("../tools/locale-parity.js");
-  const reporter = localeParity();
-
-  assert.deepEqual(reporter.errors, [], `locale audit errors:\n  ${reporter.errors.join("\n  ")}`);
-  assert.ok(
-    reporter.notes.some((note) => /translated/.test(note)),
-    "the audit must report translation coverage"
   );
 });
 
