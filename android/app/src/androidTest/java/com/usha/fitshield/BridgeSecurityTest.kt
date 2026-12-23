@@ -106,6 +106,16 @@ class BridgeSecurityTest {
     }
 
     @Test
+    fun pageCannotWriteNativeOwnedKeysOrOversizeInput() {
+        assertTrue(WebAppBridge.isPageProtected("appUnlocks", "{}"))
+        assertTrue(WebAppBridge.isPageProtected("keepAliveEnabled", "true"))
+        assertTrue(WebAppBridge.isPageProtected("", "x"))
+        assertTrue(WebAppBridge.isPageProtected("k".repeat(201), "x"))
+        assertTrue(WebAppBridge.isPageProtected("themeMode", "x".repeat(2 * 1024 * 1024 + 1)))
+        assertFalse(WebAppBridge.isPageProtected("themeMode", "\"dark\""))
+    }
+
+    @Test
     fun blockPageBridgeCannotWriteDeviceLocalKeys() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
