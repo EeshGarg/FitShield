@@ -98,6 +98,7 @@ class BlockActivity : AppCompatActivity() {
         // A reused activity is still a fresh pause over a fresh app open, so the
         // once-only latch reopens with the new extras.
         recorded = false
+        interruptionGeneration = StatsStore.generation
         recordInterruption()
         runCatching { webView.reload() }
     }
@@ -154,20 +155,14 @@ class BlockActivity : AppCompatActivity() {
      * only thing that clears them.
      */
     @Volatile private var recorded = false
+    // Generation seen when this pause began; a stats reset after it drops the tick.
+    private var interruptionGeneration = StatsStore.generation
     private fun recordInterruption() {
         if (recorded) return
         recorded = true
         val prefs = getSharedPreferences("fitshield", MODE_PRIVATE)
-        synchronized(prefs) {
-            val visits = (prefs.getString("blockedVisits", "0")?.trim('"')?.toIntOrNull() ?: 0) + 1
-            val byApp = try { JSONObject(prefs.getString("blockedByApp", "{}") ?: "{}") } catch (e: Exception) { JSONObject() }
-            val label = displayName.ifEmpty { brandId }
-            byApp.put(label, byApp.optInt(label, 0) + 1)
-            prefs.edit()
-                .putString("blockedVisits", visits.toString())
-                .putString("blockedByApp", byApp.toString())
-                .apply()
-        }
+        val label = displayName.ifEmpty { brandId }
+        StatsStore.recordInterruption(prefs, label, interruptionGeneration)
     }
 
     // ---- bridge exposed to block.js as `AndroidBlock` -----------------------

@@ -301,7 +301,7 @@ class MainActivity : AppCompatActivity() {
                     val editor = getSharedPreferences("fitshield", Context.MODE_PRIVATE).edit()
                     accepted.forEach { (k, v) -> editor.putString(k, v) }
                     // commit(): the success claim below is only true if it reached disk.
-                    val written = runCatching { editor.commit() }.getOrDefault(false)
+                    val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
                     if (!written) {
                         reportResult("importSettings", false, "save_failed", message = getString(R.string.import_save_failed))
                         return@setPositiveButton
