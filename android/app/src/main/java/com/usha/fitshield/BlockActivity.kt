@@ -6,14 +6,12 @@ import android.os.Bundle
 import android.util.Log
 import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
+import androidx.activity.OnBackPressedCallback
 import android.webkit.WebChromeClient
-import android.webkit.WebResourceRequest
-import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.webkit.WebViewAssetLoader
-import androidx.webkit.WebViewClientCompat
 import org.json.JSONObject
 
 /**
@@ -55,20 +53,25 @@ class BlockActivity : AppCompatActivity() {
         webView = WebView(this)
         webView.setBackgroundColor(Color.TRANSPARENT)   // let the app gradient show behind the bars
         setContentView(webView)
-        webView.settings.javaScriptEnabled = true
-        webView.settings.domStorageEnabled = true
-        webView.webViewClient = object : WebViewClientCompat() {
-            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-                assetLoader.shouldInterceptRequest(request.url)
-        }
+        WebViewSecurity.harden(webView)
+        webView.webViewClient = WebViewSecurity.client(this, assetLoader)
         webView.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(m: ConsoleMessage): Boolean {
                 if (BuildConfig.DEBUG) Log.d("FitShieldWeb", "${m.messageLevel()} ${m.message()} @${m.sourceId()}:${m.lineNumber()}")
                 return true
             }
         }
-        webView.addJavascriptInterface(WebAppBridge(this), "Android")
+        // The block screen gets only the reduced bridge it needs (see BlockPageBridge),
+        // never the dashboard's WebAppBridge.
+        webView.addJavascriptInterface(BlockPageBridge(this), "Android")
         webView.addJavascriptInterface(BlockBridge(), "AndroidBlock")
+
+        // Back = "Not now": leave to the launcher, never back into the blocked app.
+        // A dispatcher callback (not the deprecated onBackPressed) so it still runs
+        // under predictive back on targetSdk 36 (manifest: enableOnBackInvokedCallback).
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() = goHome()
+        })
 
         // The interruption happened the moment this screen appeared. Recording it
         // here rather than on the way out is the difference between a counter
@@ -78,14 +81,15 @@ class BlockActivity : AppCompatActivity() {
         // "Open anyway" erased the interruption from the user's own record, in
         // the flattering direction.
         //
-        // Only for a genuinely NEW instance. This activity declares no
-        // configChanges, so a rotation destroys and recreates it, and counting
-        // in onCreate unconditionally would score one pause twice for anyone who
-        // turns their phone. A non-null savedInstanceState is the system telling
-        // us this is a recreation of a pause already counted.
+        // Only for a genuinely NEW instance. Rotation and the other common
+        // configuration changes are handled in place (manifest configChanges), but
+        // the system can still destroy and recreate this activity (for example
+        // after process death), and counting in onCreate unconditionally would
+        // score one pause twice. A non-null savedInstanceState is the system
+        // telling us this is a recreation of a pause already counted.
         if (savedInstanceState == null) recordInterruption()
 
-        webView.loadUrl("https://appassets.androidplatform.net/assets/web/block.html")
+        webView.loadUrl(WebViewSecurity.BLOCK_URL)
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -108,10 +112,19 @@ class BlockActivity : AppCompatActivity() {
         specialties = intent?.getStringArrayListExtra(EXTRA_SPECIALTIES)?.toList() ?: emptyList()
     }
 
-    /** Back button = "Not now": leave to the launcher, never back into the app. */
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
-        goHome()
+    override fun onResume() {
+        super.onResume()
+        webView.onResume()
+    }
+
+    override fun onPause() {
+        webView.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        WebViewSecurity.destroy(webView, "Android", "AndroidBlock")
+        super.onDestroy()
     }
 
     private fun goHome() {

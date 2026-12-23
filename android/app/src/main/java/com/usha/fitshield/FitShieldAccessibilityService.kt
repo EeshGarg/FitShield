@@ -32,8 +32,28 @@ class FitShieldAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        matcher = PackageBlocklist.fromAssets(this)
+        matcher = PackageBlocklist.shared(this)
+        // Consent: the in-app disclosure records WebAppBridge.ACCESSIBILITY_CONSENT_KEY
+        // before it opens the system Accessibility screen, so a service that connects
+        // with no record was enabled some other way (system settings directly, or a
+        // device that predates the record). It is deliberately NOT switched off:
+        // the user explicitly turned the service on in the system's own consent flow,
+        // and disabling it would silently stop blocking for existing users. The
+        // dashboard still shows the disclosure the next time they open it.
+        val consented = getSharedPreferences("fitshield", MODE_PRIVATE)
+            .getString(WebAppBridge.ACCESSIBILITY_CONSENT_KEY, null)?.trim()?.trim('"').isNullOrEmpty().not()
+        if (!consented) Log.w(TAG, "service connected without a recorded in-app disclosure")
         Log.i(TAG, "app-blocking active (${matcher?.size ?: 0} packages)")
+    }
+
+    override fun onUnbind(intent: Intent?): Boolean {
+        handler.removeCallbacksAndMessages(null)   // a pending block screen must not outlive the service
+        return super.onUnbind(intent)
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
+        super.onDestroy()
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -41,15 +61,16 @@ class FitShieldAccessibilityService : AccessibilityService() {
         val pkg = event.packageName?.toString() ?: return
         if (pkg.isEmpty() || pkg == self) return                 // never react to our own UI (loop guard)
 
-        // Cheap opt-out before any matching work.
-        if (!AppBlockPolicy.isEnabled(this)) return
-
+        // The in-memory package lookup is the cheap test and nearly every event
+        // fails it, so it goes before any SharedPreferences read.
         val brand = matcher?.match(pkg) ?: run {
             // Foreground app is not blocked — reset the guard so a later relaunch
             // of a blocked app is handled promptly.
             lastPkg = null
             return
         }
+
+        if (!AppBlockPolicy.isEnabled(this)) return               // master switch off
 
         if (!AppBlockPolicy.shouldBlock(this, brand)) return      // disabled category / schedule / temp unlock
 

@@ -60,6 +60,21 @@ class PackageBlocklist private constructor(
     companion object {
         const val ASSET_NAME = "android-packages.json"
 
+        @Volatile private var cached: PackageBlocklist? = null
+
+        /**
+         * The process-wide matcher. The dashboard bridge and the accessibility
+         * service used to parse the same asset separately; both now share one parse.
+         * A load that failed (empty result, already logged by [fromAssets]) is NOT
+         * cached, so a transient read error does not stick for the life of the process.
+         */
+        fun shared(context: Context): PackageBlocklist {
+            cached?.let { return it }
+            return synchronized(this) {
+                cached ?: fromAssets(context.applicationContext).also { if (it.size > 0) cached = it }
+            }
+        }
+
         fun fromAssets(context: Context): PackageBlocklist {
             return try {
                 context.assets.open(ASSET_NAME).use { stream ->
