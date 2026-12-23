@@ -607,5 +607,14 @@
   },
   "warningTriggeredByPrefix": {
     "message": "Has obert"
+  },
+  "quickAddEnabledCategory": {
+    "message": "S'ha afegit $1 i s'han activat les URL personalitzades perquè quedi bloquejat."
+  },
+  "customSiteSaveFailed": {
+    "message": "No s'ha pogut desar aquest lloc. La llista de bloqueig no s'ha modificat."
+  },
+  "customSitesLimitReached": {
+    "message": "Has arribat al límit de $1 llocs personalitzats. Elimina'n un per afegir-ne un altre."
   }
 }

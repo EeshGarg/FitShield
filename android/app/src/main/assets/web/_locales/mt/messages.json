@@ -610,5 +610,14 @@
   },
   "warningTriggeredByPrefix": {
     "message": "Ftaħt"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 ġie miżjud, u l-URLs personalizzati ġew attivati biex jiġi mblukkat."
+  },
+  "customSiteSaveFailed": {
+    "message": "Ma stajniex naħżnu dak is-sit. Il-lista tal-blokk tiegħek ma nbidlitx."
+  },
+  "customSitesLimitReached": {
+    "message": "Laħaqt il-limitu ta' $1 siti personalizzati. Neħħi wieħed biex iżżid ieħor."
   }
 }

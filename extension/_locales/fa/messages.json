@@ -862,5 +862,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "سفارش در محل"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 اضافه شد و «نشانی‌های اینترنتی سفارشی» روشن شد تا مسدود شود."
+  },
+  "customSiteSaveFailed": {
+    "message": "ذخیره آن سایت ممکن نبود. فهرست مسدودی شما تغییر نکرد."
+  },
+  "customSitesLimitReached": {
+    "message": "به سقف $1 سایت سفارشی رسیده‌اید. برای افزودن سایت دیگر، یکی را حذف کنید."
   }
 }

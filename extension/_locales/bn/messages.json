@@ -862,5 +862,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "রেস্তোরাঁ সফটওয়্যার"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 যোগ করা হয়েছে এবং ব্লক করার জন্য কাস্টম URL চালু করা হয়েছে।"
+  },
+  "customSiteSaveFailed": {
+    "message": "সাইটটি সংরক্ষণ করা যায়নি। আপনার ব্লকলিস্ট পরিবর্তিত হয়নি।"
+  },
+  "customSitesLimitReached": {
+    "message": "আপনি $1টি কাস্টম সাইটের সীমায় পৌঁছেছেন। আরেকটি যোগ করতে একটি সরান।"
   }
 }

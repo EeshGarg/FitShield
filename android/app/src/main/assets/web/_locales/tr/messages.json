@@ -604,5 +604,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Mekânda sipariş"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 eklendi ve engellenmesi için Özel URL'ler açıldı."
+  },
+  "customSiteSaveFailed": {
+    "message": "Bu site kaydedilemedi. Engelleme listeniz değiştirilmedi."
+  },
+  "customSitesLimitReached": {
+    "message": "$1 özel site sınırına ulaştınız. Başka bir site eklemek için birini kaldırın."
   }
 }

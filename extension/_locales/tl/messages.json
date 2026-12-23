@@ -853,5 +853,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Pag-order sa upuan"
+  },
+  "quickAddEnabledCategory": {
+    "message": "Naidagdag ang $1, at in-on ang Custom URLs para ma-block ito."
+  },
+  "customSiteSaveFailed": {
+    "message": "Hindi ma-save ang site na iyon. Hindi nabago ang iyong blocklist."
+  },
+  "customSitesLimitReached": {
+    "message": "Naabot mo na ang limitasyong $1 custom na site. Mag-alis ng isa para makapagdagdag ng iba."
   }
 }

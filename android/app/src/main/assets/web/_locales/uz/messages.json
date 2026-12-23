@@ -865,5 +865,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Joyida buyurtma"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 qo‘shildi va u bloklanishi uchun Maxsus URL’lar yoqildi."
+  },
+  "customSiteSaveFailed": {
+    "message": "Bu saytni saqlab bo‘lmadi. Bloklash ro‘yxatingiz o‘zgarmadi."
+  },
+  "customSitesLimitReached": {
+    "message": "Maxsus saytlar chegarasi — $1 taga yetdingiz. Boshqasini qo‘shish uchun bittasini olib tashlang."
   }
 }
