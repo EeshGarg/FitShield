@@ -1,6 +1,6 @@
 <resources>
-    <!-- Dark phones: paint the window the dashboard's dark --bg (#0d1117) so the
-         WebView does not flash white before its first frame. -->
+    <!-- Dark phones: paint the window the dashboard's dark background colour
+         (#0d1117) so the WebView does not flash white before its first frame. -->
     <style name="Theme.FitShield" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/fitshield_bg_dark</item>
     </style>
