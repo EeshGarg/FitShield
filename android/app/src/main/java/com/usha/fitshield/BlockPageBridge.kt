@@ -55,7 +55,7 @@ class BlockPageBridge(activity: Activity) {
         // Returns {"ok":true} or {"ok":false,"reason":"protected_key"|"save_failed"}
         // (the old void signature is call-compatible; callers may ignore it).
         if (key in SettingsJson.DEVICE_LOCAL_KEYS) return """{"ok":false,"reason":"protected_key"}"""
-        val written = runCatching { prefs.edit().putString(key, value).commit() }.getOrDefault(false)
+        val written = runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().putString(key, value).commit() } }.getOrDefault(false)
         return if (written) """{"ok":true}""" else """{"ok":false,"reason":"save_failed"}"""
     }
 

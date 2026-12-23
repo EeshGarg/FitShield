@@ -117,7 +117,7 @@ class WebAppBridge(host: AppCompatActivity) {
     fun storageSet(key: String, value: String): String {
         // The consent record is written only by recordAccessibilityConsent().
         if (key == ACCESSIBILITY_CONSENT_KEY) return report("storageSet", false, "protected_key")
-        return runCatching { prefs.edit().putString(key, value).apply() }
+        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().putString(key, value).apply() } }
             .fold({ ok("storageSet") }, { report("storageSet", false, "save_failed") })
     }
 
@@ -129,7 +129,7 @@ class WebAppBridge(host: AppCompatActivity) {
     @JavascriptInterface
     fun storageSetChecked(key: String, value: String): String {
         if (key == ACCESSIBILITY_CONSENT_KEY) return report("storageSetChecked", false, "protected_key")
-        val written = runCatching { prefs.edit().putString(key, value).commit() }.getOrDefault(false)
+        val written = runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().putString(key, value).commit() } }.getOrDefault(false)
         return if (written) ok("storageSetChecked") else report("storageSetChecked", false, "save_failed")
     }
 
@@ -137,7 +137,7 @@ class WebAppBridge(host: AppCompatActivity) {
     fun storageRemove(key: String): String {
         // ...and withdrawn only by clearAccessibilityConsent().
         if (key == ACCESSIBILITY_CONSENT_KEY) return report("storageRemove", false, "protected_key")
-        return runCatching { prefs.edit().remove(key).apply() }
+        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().remove(key).apply() } }
             .fold({ ok("storageRemove") }, { report("storageRemove", false, "save_failed") })
     }
 
@@ -152,7 +152,7 @@ class WebAppBridge(host: AppCompatActivity) {
         val editor = prefs.edit().clear()
         if (consent != null) editor.putString(ACCESSIBILITY_CONSENT_KEY, consent)
         // commit(): a reset that did not reach disk must say so, not look done.
-        val written = runCatching { editor.commit() }.getOrDefault(false)
+        val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
         // keepAliveEnabled was just erased, so the service must not outlive its switch.
         runCatching { AppBlockKeepAliveService.stop(context) }
         return if (written) ok("storageClear") else report("storageClear", false, "save_failed")
