@@ -185,6 +185,41 @@ function unpackedExtensionId(dir) {
   return ids;
 }
 
+// ---------------------------------------------------------------------------
+// Process accounting. Every spawned browser is registered so that (a) the run
+// can report how many it started, and (b) none outlives the node process even
+// if a caller forgets close() or crashes: the exit hook kills survivors.
+// ---------------------------------------------------------------------------
+let launches = 0;
+const liveProcs = new Set();
+let exitHookInstalled = false;
+
+function installExitHook() {
+  if (exitHookInstalled) {
+    return;
+  }
+
+  exitHookInstalled = true;
+  process.on("exit", () => {
+    liveProcs.forEach((proc) => {
+      try {
+        proc.kill();
+      } catch (_) {
+        /* already gone */
+      }
+    });
+
+    if (launches > 0) {
+      process.stderr.write(`chromium launches: ${launches}\n`);
+    }
+  });
+}
+
+/** Number of browser processes this node process has spawned. */
+function launchCount() {
+  return launches;
+}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function until(fn, { timeoutMs = 20000, everyMs = 150, what = "condition" } = {}) {
@@ -327,7 +362,11 @@ async function launch({ extensionDir, headless = true, chrome, profileDir = null
     args.unshift(`--load-extension=${abs}`);
   }
 
+  installExitHook();
   const proc = spawn(chrome, args, { stdio: ["ignore", "pipe", "pipe"] });
+  launches++;
+  liveProcs.add(proc);
+  proc.once("exit", () => liveProcs.delete(proc));
   let stderr = "";
 
   const wsUrl = await new Promise((resolve, reject) => {
@@ -403,8 +442,24 @@ async function launch({ extensionDir, headless = true, chrome, profileDir = null
 
   const browser = {
     cdp,
-    async newPage() {
-      const { targetId } = await cdp.send("Target.createTarget", { url: "about:blank" });
+    /**
+     * `isolated: true` puts the page in its own browser context (separate
+     * cookies/storage/cache, like a private window) inside this same process,
+     * and disposes the context when the page is closed. Use it for ordinary web
+     * pages. NOT for extension pages: an extension is installed per browser,
+     * and a private-style context does not run it by default.
+     */
+    async newPage({ isolated = false } = {}) {
+      let browserContextId;
+
+      if (isolated) {
+        ({ browserContextId } = await cdp.send("Target.createBrowserContext"));
+      }
+
+      const { targetId } = await cdp.send(
+        "Target.createTarget",
+        browserContextId ? { url: "about:blank", browserContextId } : { url: "about:blank" }
+      );
       const { sessionId } = await cdp.send("Target.attachToTarget", { targetId, flatten: true });
 
       await cdp.send("Page.enable", {}, sessionId);
@@ -431,7 +486,15 @@ async function launch({ extensionDir, headless = true, chrome, profileDir = null
 
           return result.result.value;
         },
-        close: () => cdp.send("Target.closeTarget", { targetId })
+        async close() {
+          try {
+            await cdp.send("Target.closeTarget", { targetId });
+          } finally {
+            if (browserContextId) {
+              await cdp.send("Target.disposeBrowserContext", { browserContextId }).catch(() => {});
+            }
+          }
+        }
       };
     },
     async resolveExtensionId(dir, probePage = "popup.html") {
@@ -486,6 +549,7 @@ async function launch({ extensionDir, headless = true, chrome, profileDir = null
       }
 
       proc.kill();
+      liveProcs.delete(proc);
       await sleep(200);
 
       try {
@@ -499,4 +563,40 @@ async function launch({ extensionDir, headless = true, chrome, profileDir = null
   return browser;
 }
 
-module.exports = { launch, findChrome, chromiumSuspension, browserSkipReason, reportSuspended, unpackedExtensionId, sleep, until };
+// ---------------------------------------------------------------------------
+// Shared browser: one process per distinct option set for the whole node
+// process. For callers whose checks are read-only with respect to the extension
+// (layout probes, screenshots of a fixed state). A check that writes extension
+// storage, depends on a cold service worker, or needs a clean install must keep
+// using launch(). Every caller must run closeShared() in a finally/after hook.
+// ---------------------------------------------------------------------------
+const sharedBrowsers = new Map();
+
+function shared(options = {}) {
+  const key = JSON.stringify([options.extensionDir ? path.resolve(options.extensionDir) : null, options.headless, options.chrome, options.extraArgs]);
+
+  if (!sharedBrowsers.has(key)) {
+    const pending = launch(options);
+    sharedBrowsers.set(key, pending);
+    // A failed launch must not be cached: the next caller gets a fresh attempt
+    // (which still goes through the circuit breaker).
+    pending.catch(() => sharedBrowsers.delete(key));
+  }
+
+  return sharedBrowsers.get(key);
+}
+
+async function closeShared() {
+  const all = [...sharedBrowsers.values()];
+  sharedBrowsers.clear();
+
+  for (const pending of all) {
+    try {
+      await (await pending).close();
+    } catch (_) {
+      /* never launched */
+    }
+  }
+}
+
+module.exports = { launch, shared, closeShared, launchCount, findChrome, chromiumSuspension, browserSkipReason, reportSuspended, unpackedExtensionId, sleep, until };

@@ -37,6 +37,7 @@
  */
 
 const test = require("node:test");
+const { after } = test;
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
@@ -44,7 +45,7 @@ const path = require("node:path");
 
 const build = require("../build.js");
 const core = require("../extension/fitshield-core.js");
-const { launch, browserSkipReason } = require("../tools/lib/cdp.js");
+const { shared, closeShared, browserSkipReason } = require("../tools/lib/cdp.js");
 const { launchFirefox, findFirefox } = require("../tools/lib/bidi.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -201,6 +202,12 @@ test("both packages ship the byte-identical contract", () => {
 
 const NO_CHROME = browserSkipReason();
 
+// One Chromium for the three probes below: they only read layout from the same
+// staged package and write no extension state, so a fresh install per probe
+// bought no isolation. closeShared() is idempotent and the exit hook in cdp.js
+// kills any survivor.
+after(() => closeShared());
+
 /** Well under the floor, at the floor, and comfortably above it. */
 const NARROW = [120, 180, 300, 419];
 const NORMAL = [520, 1024, 1280];
@@ -212,7 +219,7 @@ test("Chromium: no surface shrinks below the floor, however narrow the viewport"
   }
 
   const stage = packages.chrome;
-  const browser = await launch({ extensionDir: stage });
+  const browser = await shared({ extensionDir: stage });
 
   try {
     const id = await browser.resolveExtensionId(stage);
@@ -257,7 +264,8 @@ test("Chromium: no surface shrinks below the floor, however narrow the viewport"
     await page.close();
     assert.deepEqual(failures, [], `narrow-viewport collapse:\n  ${failures.join("\n  ")}`);
   } finally {
-    await browser.close();
+    // The browser is shared across these read-only layout probes (each gets its
+    // own page and viewport); after() below closes it.
   }
 });
 
@@ -268,7 +276,7 @@ test("Chromium: controls stay on screen and reachable at a collapsed viewport", 
   }
 
   const stage = packages.chrome;
-  const browser = await launch({ extensionDir: stage });
+  const browser = await shared({ extensionDir: stage });
 
   try {
     const id = await browser.resolveExtensionId(stage);
@@ -325,7 +333,8 @@ test("Chromium: controls stay on screen and reachable at a collapsed viewport", 
 
     await page.close();
   } finally {
-    await browser.close();
+    // The browser is shared across these read-only layout probes (each gets its
+    // own page and viewport); after() below closes it.
   }
 });
 
@@ -336,7 +345,7 @@ test("Chromium: a normal viewport gains no horizontal scrollbar", { concurrency:
   }
 
   const stage = packages.chrome;
-  const browser = await launch({ extensionDir: stage });
+  const browser = await shared({ extensionDir: stage });
 
   try {
     const id = await browser.resolveExtensionId(stage);
@@ -374,7 +383,8 @@ test("Chromium: a normal viewport gains no horizontal scrollbar", { concurrency:
     await page.close();
     assert.deepEqual(overflowing, [], `horizontal overflow at a supported width:\n  ${overflowing.join("\n  ")}`);
   } finally {
-    await browser.close();
+    // The browser is shared across these read-only layout probes (each gets its
+    // own page and viewport); after() below closes it.
   }
 });
 
