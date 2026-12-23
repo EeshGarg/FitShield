@@ -601,5 +601,14 @@
   },
   "warningTriggeredByPrefix": {
     "message": "Je opende"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 is toegevoegd en Eigen URL's is ingeschakeld zodat het wordt geblokkeerd."
+  },
+  "customSiteSaveFailed": {
+    "message": "Die site kon niet worden opgeslagen. Je blokkeerlijst is niet gewijzigd."
+  },
+  "customSitesLimitReached": {
+    "message": "Je hebt de limiet van $1 eigen sites bereikt. Verwijder er een om een andere toe te voegen."
   }
 }

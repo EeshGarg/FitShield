@@ -610,5 +610,14 @@
   },
   "warningTriggeredByPrefix": {
     "message": "Du öppnade"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 lades till och Egna URL:er slogs på så att den blockeras."
+  },
+  "customSiteSaveFailed": {
+    "message": "Det gick inte att spara webbplatsen. Din blockeringslista ändrades inte."
+  },
+  "customSitesLimitReached": {
+    "message": "Du har nått gränsen på $1 egna webbplatser. Ta bort en för att lägga till en annan."
   }
 }

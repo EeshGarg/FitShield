@@ -607,5 +607,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Pasūtīšana uz vietas"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 tika pievienots, un pielāgotie URL tika ieslēgti, lai tas tiktu bloķēts."
+  },
+  "customSiteSaveFailed": {
+    "message": "Šo vietni neizdevās saglabāt. Jūsu bloķēšanas saraksts netika mainīts."
+  },
+  "customSitesLimitReached": {
+    "message": "Jūs esat sasniedzis $1 pielāgoto vietņu ierobežojumu. Noņemiet vienu, lai pievienotu citu."
   }
 }

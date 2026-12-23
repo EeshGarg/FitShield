@@ -58,24 +58,24 @@ class FitShieldAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null || event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
-        val pkg = event.packageName?.toString() ?: return
-        if (pkg.isEmpty() || pkg == self) return                 // never react to our own UI (loop guard)
-
-        // The in-memory package lookup is the cheap test and nearly every event
-        // fails it, so it goes before any SharedPreferences read.
-        val brand = matcher?.match(pkg) ?: run {
-            // Foreground app is not blocked — reset the guard so a later relaunch
-            // of a blocked app is handled promptly.
-            lastPkg = null
-            return
+        val pkg = event.packageName?.toString()
+        // Pure, tested decision (see ForegroundEventFilter): ignores our own UI,
+        // system UI and the keyboard; debounces repeats; only the package NAME is used.
+        // The in-memory lookup is the cheap test and goes before any prefs read.
+        val m = matcher
+        val brand = if (pkg != null) m?.match(pkg) else null
+        val now = SystemClock.uptimeMillis()
+        when (ForegroundEventFilter.decide(pkg, self, imePackage(now), brand != null, lastPkg, lastAt, now, COOLDOWN_MS)) {
+            ForegroundEventFilter.Action.IGNORE, ForegroundEventFilter.Action.DEBOUNCED -> return
+            ForegroundEventFilter.Action.RESET -> { lastPkg = null; return }
+            ForegroundEventFilter.Action.INTERVENE -> {}
         }
+        if (brand == null || pkg == null) return
 
         if (!AppBlockPolicy.isEnabled(this)) return               // master switch off
 
         if (!AppBlockPolicy.shouldBlock(this, brand)) return      // disabled category / schedule / temp unlock
 
-        val now = SystemClock.uptimeMillis()
-        if (pkg == lastPkg && now - lastAt < COOLDOWN_MS) return  // debounce repeat window events
         lastPkg = pkg
         lastAt = now
 
@@ -111,11 +111,26 @@ class FitShieldAccessibilityService : AccessibilityService() {
         }, LAUNCH_DELAY_MS)
     }
 
+    // Active keyboard package, re-read at most every IME_TTL_MS (a cheap Settings read).
+    private var imePkg: String? = null
+    private var imeAt = -IME_TTL_MS
+    private fun imePackage(now: Long): String? {
+        if (now - imeAt >= IME_TTL_MS) {
+            imeAt = now
+            imePkg = runCatching {
+                ForegroundEventFilter.imePackage(
+                    android.provider.Settings.Secure.getString(contentResolver, android.provider.Settings.Secure.DEFAULT_INPUT_METHOD))
+            }.getOrNull()
+        }
+        return imePkg
+    }
+
     override fun onInterrupt() {}
 
     companion object {
         private const val TAG = "FitShieldA11y"
         private const val COOLDOWN_MS = 1500L
+        private const val IME_TTL_MS = 30_000L
         private const val LAUNCH_DELAY_MS = 300L   // let the home transition settle
     }
 }

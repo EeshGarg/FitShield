@@ -523,5 +523,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Заказ на месцы"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 дададзены, і «Свае URL» уключаны, каб ён блакіраваўся."
+  },
+  "customSiteSaveFailed": {
+    "message": "Не атрымалася захаваць гэты сайт. Ваш спіс блакіроўкі не змяніўся."
+  },
+  "customSitesLimitReached": {
+    "message": "Вы дасягнулі ліміту ў $1 уласных сайтаў. Выдаліце адзін, каб дадаць іншы."
   }
 }

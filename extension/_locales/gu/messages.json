@@ -865,5 +865,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "રેસ્ટોરન્ટ સૉફ્ટવેર"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 ઉમેરવામાં આવ્યું અને તેને અવરોધિત કરવા માટે કસ્ટમ URL ચાલુ કરવામાં આવ્યા."
+  },
+  "customSiteSaveFailed": {
+    "message": "તે સાઇટ સાચવી શકાઈ નથી. તમારી બ્લોકલિસ્ટ બદલાઈ નથી."
+  },
+  "customSitesLimitReached": {
+    "message": "તમે $1 કસ્ટમ સાઇટની મર્યાદા પર પહોંચી ગયા છો. બીજી ઉમેરવા માટે એક દૂર કરો."
   }
 }

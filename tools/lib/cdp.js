@@ -260,6 +260,7 @@ class Connection {
     this.nextId = 1;
     this.pending = new Map();
     this.sessions = new Map();
+    this.listeners = new Set();
 
     ws.addEventListener("message", (event) => {
       const msg = JSON.parse(typeof event.data === "string" ? event.data : String(event.data));
@@ -274,7 +275,19 @@ class Connection {
       if (msg.method === "Target.attachedToTarget") {
         this.sessions.set(msg.params.targetInfo.targetId, msg.params.sessionId);
       }
+
+      if (msg.method && this.listeners.size) {
+        for (const fn of [...this.listeners]) {
+          fn(msg);
+        }
+      }
     });
+  }
+
+  /** Subscribe to every protocol event; returns the unsubscribe function. */
+  onEvent(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
   }
 
   send(method, params = {}, sessionId) {
@@ -469,9 +482,66 @@ async function launch({ extensionDir, headless = true, chrome, profileDir = null
         sessionId,
         targetId,
         send: (method, params) => cdp.send(method, params, sessionId),
-        async goto(url, settleMs = 1200) {
-          await cdp.send("Page.navigate", { url }, sessionId);
-          await sleep(settleMs);
+        /**
+         * Navigates and returns once the document has really loaded: the
+         * load event fired for this session and document.readyState is
+         * "complete", bounded by `loadTimeoutMs` (throws naming the signal that
+         * never arrived). `settleMs` is kept for API compatibility and now means
+         * the MINIMUM total time to allow, measured from the navigation, for
+         * page scripts and extension redirects that run after load; it is no
+         * longer the only thing standing between navigate and the caller's
+         * first measurement, which is what raced on slow runners.
+         */
+        async goto(url, settleMs = 1200, loadTimeoutMs = 20000) {
+          const started = Date.now();
+          let loaded = false;
+          const stop = cdp.onEvent((msg) => {
+            if (msg.sessionId === sessionId && msg.method === "Page.loadEventFired") {
+              loaded = true;
+            }
+          });
+
+          try {
+            const nav = await cdp.send("Page.navigate", { url }, sessionId);
+
+            // A navigation that failed outright (or stayed in-document) gets
+            // no load event; callers that provoke those read the result after.
+            if (!nav.errorText && nav.loaderId) {
+              const deadline = Date.now() + loadTimeoutMs;
+              let signal = "Page.loadEventFired";
+
+              for (;;) {
+                if (loaded) {
+                  let state = "";
+                  try {
+                    const r = await cdp.send(
+                      "Runtime.evaluate",
+                      { expression: "document.readyState", returnByValue: true },
+                      sessionId
+                    );
+                    state = r.result && r.result.value;
+                  } catch {
+                    state = "";
+                  }
+
+                  if (state === "complete") break;
+                  signal = `document.readyState==="complete" (was ${JSON.stringify(state)})`;
+                } else {
+                  signal = "Page.loadEventFired";
+                }
+
+                if (Date.now() >= deadline) {
+                  throw new Error(`goto ${url}: timed out after ${loadTimeoutMs}ms waiting for ${signal}`);
+                }
+
+                await sleep(50);
+              }
+            }
+          } finally {
+            stop();
+          }
+
+          await sleep(Math.max(0, settleMs - (Date.now() - started)));
         },
         async evaluate(expression) {
           const result = await cdp.send(

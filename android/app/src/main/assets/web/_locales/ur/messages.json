@@ -865,5 +865,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "ریستوران سافٹ ویئر"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 شامل کر دیا گیا اور اسے بلاک کرنے کے لیے حسب ضرورت URLs آن کر دیے گئے۔"
+  },
+  "customSiteSaveFailed": {
+    "message": "وہ سائٹ محفوظ نہیں ہو سکی۔ آپ کی بلاک لسٹ تبدیل نہیں ہوئی۔"
+  },
+  "customSitesLimitReached": {
+    "message": "آپ $1 حسب ضرورت سائٹس کی حد تک پہنچ گئے ہیں۔ دوسری شامل کرنے کے لیے ایک ہٹائیں۔"
   }
 }
