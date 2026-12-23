@@ -1204,6 +1204,7 @@
     const withoutScheme = text.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
     // Drop path/query/fragment, then userinfo ("user:pw@") and a trailing ":port".
     let host = withoutScheme.split(/[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
+<<<<<<< HEAD
     host = host.replace(/\.+$/, "");
     // "www.example.com" is example.com, but "www.co.uk" is not co.uk: stripping
     // there turned one host into every .co.uk site. Only strip when what is left
@@ -1212,14 +1213,39 @@
     if (host.startsWith("www.") && !isSharedSuffix(host.slice(4))) {
       host = host.slice(4);
     }
+=======
+    // Same fixed-point rule as the canonical normalizeHostname (FS Engine/
+    // hostnames.js): "www.www.a.com" must settle in one call, so strip repeated
+    // "www." prefixes and trailing dots until nothing changes.
+    const stripHost = (h) => {
+      let prev;
+      do {
+        prev = h;
+        h = h.replace(/^(?:www\.)+/, "").replace(/\.+$/, "");
+      } while (h !== prev);
+      return h;
+    };
+    host = stripHost(host);
+>>>>>>> origin/main
 
     // Unicode IDN -> punycode so it validates and matches browser hostnames.
     if (/[^\x00-\x7f]/.test(host)) {
       try {
-        host = new URL(`http://${host}`).hostname.replace(/\.+$/, "");
+        host = stripHost(new URL(`http://${host}`).hostname);
       } catch (error) {
         return "";
       }
+    }
+
+    // The host must survive the URL parser unchanged, otherwise it can never
+    // match a real browser hostname (this also rejects malformed punycode such
+    // as "xn--a.xn--b" while keeping valid "xn--bcher-kva.example").
+    try {
+      if (new URL(`http://${host}/`).hostname !== host) {
+        return "";
+      }
+    } catch (error) {
+      return "";
     }
 
     if (host.length > 253) {
@@ -2142,6 +2168,7 @@
   }
 
   const api = {
+    MAX_CUSTOM_SITES,
     // schema
     SCHEMA_VERSION,
     SCHEMA_KEY,
@@ -2185,7 +2212,6 @@
     scheduleFromLegacy,
     scheduleToLegacy,
     scheduleIsFlatExpressible,
-    MAX_CUSTOM_SITES,
     normalizeCustomSites,
     isSharedSuffix,
     evaluateSchedule,
