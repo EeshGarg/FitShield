@@ -96,6 +96,14 @@ if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getURL) {
 
 const PASS_ALARM = "temporaryPassExpired";
 const SCHEDULE_ALARM = "scheduleBoundaryReached";
+// Safety net for changes no event announces: a timezone change or a clock jump
+// moves schedule boundaries and pass expiries without touching storage, and the
+// one-shot alarms above were armed against the old clock. Every 15 minutes the
+// worker recomputes rules and re-arms them, so wrong state is bounded to one
+// period. 15 min: short enough that a missed boundary is minor, long enough to
+// be about 96 cheap wakes a day (the rule write is skipped when nothing changed).
+const SAFETY_ALARM = "fitshieldSafetyRefresh";
+const SAFETY_PERIOD_MINUTES = 15;
 
 // Storage keys the worker reads. Kept explicit rather than get(null) so the
 // worker never depends on unrelated keys existing.
@@ -619,6 +627,9 @@ async function syncAlarms(settings) {
     await chrome.alarms.create(PASS_ALARM, { when: nextPassExpiry });
   }
 
+  // create() with an existing name replaces it, so this never duplicates.
+  await chrome.alarms.create(SAFETY_ALARM, { periodInMinutes: SAFETY_PERIOD_MINUTES });
+
   const boundary = FitShieldCore.nextScheduleBoundary(settings.schedule);
 
   if (boundary) {
@@ -992,7 +1003,12 @@ function queuePassUpdate(task) {
 // emptied list. Nothing is corrupted — the ordering is simply not the one the
 // user expressed. They pressed End all passes knowing a grant was under way,
 // and the button has to mean it.
-let lastRevokeAt = 0;
+//
+// A monotonic generation counter, not a timestamp: both ends of a timestamp
+// comparison come from Date.now(), so after End all passes a backward clock step
+// (NTP correction, manual change) left the stamp in the future and every later
+// grant was dropped until the clock caught up, while still answering granted.
+let revokeGeneration = 0;
 
 function prunePassesOnChain() {
   return queuePassUpdate(async () => {
@@ -1313,7 +1329,7 @@ async function grantPass(request) {
   const input = request && typeof request === "object" ? request : {};
   // Read before the first await, so a revoke pressed while this grant is in
   // flight can be told apart from one pressed before it started.
-  const startedAt = Date.now();
+  const generationAtStart = revokeGeneration;
 
   if (input.preview === true) {
     return { ok: true, granted: false, preview: true, destination: "" };
@@ -1371,10 +1387,13 @@ async function grantPass(request) {
   // The list is re-read INSIDE the chain rather than taken from the `settings`
   // snapshot above: that snapshot was read before any awaiting this call did,
   // so appending to it is what lost a concurrent grant in the first place.
+  let supersededByRevoke = false;
+
   await queuePassUpdate(async () => {
     // A revoke issued after this grant started outranks it, however the two
     // ended up ordered on the chain.
-    if (lastRevokeAt >= startedAt) {
+    if (revokeGeneration !== generationAtStart) {
+      supersededByRevoke = true;
       return;
     }
 
@@ -1396,6 +1415,12 @@ async function grantPass(request) {
 
     await chrome.storage.local.set({ passes: [...live, pass], repeatHistory });
   });
+
+  // Truthful: a dropped grant is neither reported as granted nor counted.
+  if (supersededByRevoke) {
+    return { ok: false, error: "Passes were ended while this one was being granted.", reason: "revoked" };
+  }
+
   await recordEvent("passesUsed");
   await recordEvent("continued");
   await queueRefreshBlockingState();
@@ -1421,7 +1446,7 @@ async function revokeAllPasses(options) {
   // On the same chain as grantPass, so a revoke cannot be quietly undone by a
   // grant that was already in flight when the user pressed it. "End all passes"
   // has to mean it.
-  lastRevokeAt = Date.now();
+  revokeGeneration += 1;
   await queuePassUpdate(() => chrome.storage.local.set({ passes: [] }));
   await queueRefreshBlockingState();
   return { ok: true };
@@ -1716,7 +1741,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === PASS_ALARM || alarm.name === SCHEDULE_ALARM) {
+  if (alarm.name === PASS_ALARM || alarm.name === SCHEDULE_ALARM || alarm.name === SAFETY_ALARM) {
     queueRefreshBlockingState().catch((error) => {
       fsError(`Failed to refresh after ${alarm.name}`, error);
     });
