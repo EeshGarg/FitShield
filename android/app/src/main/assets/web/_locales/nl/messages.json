@@ -78,13 +78,13 @@
     "message": "Bezorgsites"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Besteldomeinen voor bezorging."
   },
   "popupFastFoodLabel": {
     "message": "Fastfoodsites"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Besteldomeinen van grote ketens."
   },
   "popupCustomLabel": {
     "message": "Eigen sites"
@@ -132,10 +132,10 @@
     "message": "Toevoegen your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Tonen Sites"
+    "message": "Sites tonen"
   },
   "hideSitesButton": {
-    "message": "Verbergen Sites"
+    "message": "Sites verbergen"
   },
   "showUrlsButton": {
     "message": "Sites tonen"

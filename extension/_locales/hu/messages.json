@@ -81,13 +81,13 @@
     "message": "Kiszállítási oldalak"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Kiszállítási rendelési domainek."
   },
   "popupFastFoodLabel": {
     "message": "Gyorséttermi oldalak"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Nagy láncok rendelési domainjei."
   },
   "popupCustomLabel": {
     "message": "Egyéni webhelyek"
@@ -141,10 +141,10 @@
     "message": "Hozzáadás your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Megjelenítés Sites"
+    "message": "Webhelyek megjelenítése"
   },
   "hideSitesButton": {
-    "message": "Elrejtés Sites"
+    "message": "Webhelyek elrejtése"
   },
   "showUrlsButton": {
     "message": "Webhelyek megjelenítése"

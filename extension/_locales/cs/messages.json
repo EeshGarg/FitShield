@@ -81,13 +81,13 @@
     "message": "Doručovací weby"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Domény pro objednávání dovozu."
   },
   "popupFastFoodLabel": {
     "message": "Weby rychlého občerstvení"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Objednávkové domény velkých řetězců."
   },
   "popupCustomLabel": {
     "message": "Vlastní weby"
@@ -141,10 +141,10 @@
     "message": "Přidat your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Zobrazit Sites"
+    "message": "Zobrazit weby"
   },
   "hideSitesButton": {
-    "message": "Skrýt Sites"
+    "message": "Skrýt weby"
   },
   "showUrlsButton": {
     "message": "Zobrazit weby"

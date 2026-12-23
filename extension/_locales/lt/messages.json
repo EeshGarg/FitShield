@@ -81,13 +81,13 @@
     "message": "Pristatymo svetainės"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Pristatymo užsakymo domenai."
   },
   "popupFastFoodLabel": {
     "message": "Greito maisto svetainės"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Didžiųjų tinklų užsakymo domenai."
   },
   "popupCustomLabel": {
     "message": "Pasirinktinės svetainės"
@@ -141,10 +141,10 @@
     "message": "Pridėti your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Rodyti Sites"
+    "message": "Rodyti svetaines"
   },
   "hideSitesButton": {
-    "message": "Slėpti Sites"
+    "message": "Slėpti svetaines"
   },
   "showUrlsButton": {
     "message": "Rodyti svetaines"

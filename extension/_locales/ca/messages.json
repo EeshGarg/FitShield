@@ -81,13 +81,13 @@
     "message": "Llocs de lliurament"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Dominis de comandes de lliurament."
   },
   "popupFastFoodLabel": {
     "message": "Llocs de menjar ràpid"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Dominis de comandes de les grans cadenes."
   },
   "popupCustomLabel": {
     "message": "Llocs personalitzats"
@@ -141,10 +141,10 @@
     "message": "Afegeix your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Mostra Sites"
+    "message": "Mostra els llocs"
   },
   "hideSitesButton": {
-    "message": "Amaga Sites"
+    "message": "Amaga els llocs"
   },
   "showUrlsButton": {
     "message": "Mostra els llocs"

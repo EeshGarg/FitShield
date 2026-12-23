@@ -81,13 +81,13 @@
     "message": "Leveranssidor"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Beställningsdomäner för leverans."
   },
   "popupFastFoodLabel": {
     "message": "Snabbmatsidor"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Beställningsdomäner för stora kedjor."
   },
   "popupCustomLabel": {
     "message": "Egna webbplatser"
@@ -141,10 +141,10 @@
     "message": "Lägg till your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Visa Sites"
+    "message": "Visa webbplatser"
   },
   "hideSitesButton": {
-    "message": "Dölj Sites"
+    "message": "Dölj webbplatser"
   },
   "showUrlsButton": {
     "message": "Visa webbplatser"

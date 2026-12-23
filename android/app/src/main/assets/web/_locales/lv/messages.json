@@ -81,13 +81,13 @@
     "message": "Piegādes vietnes"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Piegādes pasūtīšanas domēni."
   },
   "popupFastFoodLabel": {
     "message": "Ātrās ēdināšanas vietnes"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Lielo tīklu pasūtīšanas domēni."
   },
   "popupCustomLabel": {
     "message": "Pielāgotas vietnes"
@@ -141,10 +141,10 @@
     "message": "Pievienot your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Rādīt Sites"
+    "message": "Rādīt vietnes"
   },
   "hideSitesButton": {
-    "message": "Paslēpt Sites"
+    "message": "Paslēpt vietnes"
   },
   "showUrlsButton": {
     "message": "Rādīt vietnes"

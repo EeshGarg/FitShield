@@ -81,13 +81,13 @@
     "message": "Toimitussivustot"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Toimituspalvelujen tilausverkkotunnukset."
   },
   "popupFastFoodLabel": {
     "message": "Pikaruokasivustot"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Suurten ketjujen tilausverkkotunnukset."
   },
   "popupCustomLabel": {
     "message": "Omat sivustot"
@@ -141,10 +141,10 @@
     "message": "Lisää your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Näytä Sites"
+    "message": "Näytä sivustot"
   },
   "hideSitesButton": {
-    "message": "Piilota Sites"
+    "message": "Piilota sivustot"
   },
   "showUrlsButton": {
     "message": "Näytä sivustot"

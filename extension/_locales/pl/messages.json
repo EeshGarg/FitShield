@@ -81,13 +81,13 @@
     "message": "Strony dostaw"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Domeny zamawiania dostaw."
   },
   "popupFastFoodLabel": {
     "message": "Strony fast food"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Domeny zamówień dużych sieci."
   },
   "popupCustomLabel": {
     "message": "Własne witryny"
@@ -141,10 +141,10 @@
     "message": "Dodaj your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Pokaż Sites"
+    "message": "Pokaż witryny"
   },
   "hideSitesButton": {
-    "message": "Ukryj Sites"
+    "message": "Ukryj witryny"
   },
   "showUrlsButton": {
     "message": "Pokaż witryny"

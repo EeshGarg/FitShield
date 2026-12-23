@@ -78,13 +78,13 @@
     "message": "Sites de entrega"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Domínios de encomendas de entrega."
   },
   "popupFastFoodLabel": {
     "message": "Sites de fast food"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Domínios de encomendas das grandes cadeias."
   },
   "popupCustomLabel": {
     "message": "Sites personalizados"
@@ -132,10 +132,10 @@
     "message": "Adicionar your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Mostrar Sites"
+    "message": "Mostrar sites"
   },
   "hideSitesButton": {
-    "message": "Ocultar Sites"
+    "message": "Ocultar sites"
   },
   "showUrlsButton": {
     "message": "Mostrar sites"

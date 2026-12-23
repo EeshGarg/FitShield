@@ -81,13 +81,13 @@
     "message": "Teslimat siteleri"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Teslimat sipariş alan adları."
   },
   "popupFastFoodLabel": {
     "message": "Fast food siteleri"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Büyük zincirlerin sipariş alan adları."
   },
   "popupCustomLabel": {
     "message": "Özel siteler"
@@ -138,10 +138,10 @@
     "message": "Ekle your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Göster Sites"
+    "message": "Siteleri göster"
   },
   "hideSitesButton": {
-    "message": "Gizle Sites"
+    "message": "Siteleri gizle"
   },
   "showUrlsButton": {
     "message": "Siteleri göster"

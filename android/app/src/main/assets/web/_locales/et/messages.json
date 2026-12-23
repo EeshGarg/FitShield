@@ -81,13 +81,13 @@
     "message": "Kohaletoimetamise saidid"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Kohaletoimetamise tellimisdomeenid."
   },
   "popupFastFoodLabel": {
     "message": "Kiirtoidu saidid"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Suurte kettide tellimisdomeenid."
   },
   "popupCustomLabel": {
     "message": "Kohandatud saidid"
@@ -141,10 +141,10 @@
     "message": "Lisa your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Näita Sites"
+    "message": "Näita saite"
   },
   "hideSitesButton": {
-    "message": "Peida Sites"
+    "message": "Peida saite"
   },
   "showUrlsButton": {
     "message": "Näita saite"

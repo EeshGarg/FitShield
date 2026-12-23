@@ -81,13 +81,13 @@
     "message": "Afhendingarsíður"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Pöntunarlén fyrir heimsendingu."
   },
   "popupFastFoodLabel": {
     "message": "Skyndibitasíður"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Pöntunarlén stórra keðja."
   },
   "popupCustomLabel": {
     "message": "Sérsniðnar síður"
@@ -141,10 +141,10 @@
     "message": "Bæta við your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Sýna Sites"
+    "message": "Sýna síður"
   },
   "hideSitesButton": {
-    "message": "Fela Sites"
+    "message": "Fela síður"
   },
   "showUrlsButton": {
     "message": "Sýna síður"

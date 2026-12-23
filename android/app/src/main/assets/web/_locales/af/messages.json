@@ -81,13 +81,13 @@
     "message": "Afleweringswerwe"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Bestel-domeine vir aflewering."
   },
   "popupFastFoodLabel": {
     "message": "Kitskoswerwe"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Bestel-domeine van groot kettings."
   },
   "popupCustomLabel": {
     "message": "Eie werwe"
@@ -141,10 +141,10 @@
     "message": "Voeg by your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Wys Sites"
+    "message": "Wys werwe"
   },
   "hideSitesButton": {
-    "message": "Versteek Sites"
+    "message": "Versteek werwe"
   },
   "showUrlsButton": {
     "message": "Wys werwe"

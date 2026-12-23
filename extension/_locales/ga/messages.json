@@ -81,13 +81,13 @@
     "message": "Suíomhanna seachadta"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Fearainn ordaithe do sheachadadh."
   },
   "popupFastFoodLabel": {
     "message": "Suíomhanna mearbhia"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Fearainn ordaithe na mbrandaí móra."
   },
   "popupCustomLabel": {
     "message": "Suíomhanna saincheaptha"
@@ -141,10 +141,10 @@
     "message": "Cuir leis your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Taispeáin Sites"
+    "message": "Taispeáin suíomhanna"
   },
   "hideSitesButton": {
-    "message": "Folaigh Sites"
+    "message": "Folaigh suíomhanna"
   },
   "showUrlsButton": {
     "message": "Taispeáin suíomhanna"

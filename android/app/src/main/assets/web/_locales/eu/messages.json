@@ -81,13 +81,13 @@
     "message": "Banaketa guneak"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Banaketa-eskaerako domeinuak."
   },
   "popupFastFoodLabel": {
     "message": "Janari azkarreko guneak"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Kate handien eskaera-domeinuak."
   },
   "popupCustomLabel": {
     "message": "Gune pertsonalizatuak"
@@ -141,10 +141,10 @@
     "message": "Gehitu your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Erakutsi Sites"
+    "message": "Erakutsi guneak"
   },
   "hideSitesButton": {
-    "message": "Ezkutatu Sites"
+    "message": "Ezkutatu guneak"
   },
   "showUrlsButton": {
     "message": "Erakutsi guneak"

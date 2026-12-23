@@ -81,13 +81,13 @@
     "message": "Siti tal-kunsinna"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Dominji tal-ordnijiet tal-kunsinna."
   },
   "popupFastFoodLabel": {
     "message": "Siti tal-fast food"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Dominji tal-ordnijiet tal-ktajjen ewlenin."
   },
   "popupCustomLabel": {
     "message": "Siti personalizzati"
@@ -141,10 +141,10 @@
     "message": "Żid your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Uri Sites"
+    "message": "Uri s-siti"
   },
   "hideSitesButton": {
-    "message": "Aħbi Sites"
+    "message": "Aħbi s-siti"
   },
   "showUrlsButton": {
     "message": "Uri s-siti"

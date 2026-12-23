@@ -81,13 +81,13 @@
     "message": "Stranice dostave"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Domene za naručivanje dostave."
   },
   "popupFastFoodLabel": {
     "message": "Stranice brze hrane"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Domene za naručivanje velikih lanaca."
   },
   "popupCustomLabel": {
     "message": "Prilagođene stranice"
@@ -141,10 +141,10 @@
     "message": "Dodaj your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Prikaži Sites"
+    "message": "Prikaži stranice"
   },
   "hideSitesButton": {
-    "message": "Sakrij Sites"
+    "message": "Sakrij stranice"
   },
   "showUrlsButton": {
     "message": "Prikaži stranice"

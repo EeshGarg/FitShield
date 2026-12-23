@@ -81,13 +81,13 @@
     "message": "Faqe dërgese"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Domene për porositë me dërgesë."
   },
   "popupFastFoodLabel": {
     "message": "Faqe fast food"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Domene porosish të zinxhirëve të mëdhenj."
   },
   "popupCustomLabel": {
     "message": "Sajte të personalizuara"
@@ -141,10 +141,10 @@
     "message": "Shto your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Shfaq Sites"
+    "message": "Shfaq sajtet"
   },
   "hideSitesButton": {
-    "message": "Fshih Sites"
+    "message": "Fshih sajtet"
   },
   "showUrlsButton": {
     "message": "Shfaq sajtet"

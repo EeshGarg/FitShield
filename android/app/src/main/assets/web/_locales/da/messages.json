@@ -81,13 +81,13 @@
     "message": "Leveringssider"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Bestillingsdomæner til levering."
   },
   "popupFastFoodLabel": {
     "message": "Fastfood-sider"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Bestillingsdomæner for store kæder."
   },
   "popupCustomLabel": {
     "message": "Egne websteder"
@@ -141,10 +141,10 @@
     "message": "Tilføj your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Vis Sites"
+    "message": "Vis websteder"
   },
   "hideSitesButton": {
-    "message": "Skjul Sites"
+    "message": "Skjul websteder"
   },
   "showUrlsButton": {
     "message": "Vis websteder"

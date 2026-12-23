@@ -81,13 +81,13 @@
     "message": "Gwefannau danfon"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Parthau archebu danfon."
   },
   "popupFastFoodLabel": {
     "message": "Gwefannau bwyd cyflym"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Parthau archebu'r prif gadwyni."
   },
   "popupCustomLabel": {
     "message": "Safleoedd personol"
@@ -141,10 +141,10 @@
     "message": "Ychwanegu your own domains and disable them individually."
   },
   "showSitesButton": {
-    "message": "Dangos Sites"
+    "message": "Dangos safleoedd"
   },
   "hideSitesButton": {
-    "message": "Cuddio Sites"
+    "message": "Cuddio safleoedd"
   },
   "showUrlsButton": {
     "message": "Dangos safleoedd"
