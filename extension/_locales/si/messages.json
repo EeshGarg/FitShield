@@ -859,5 +859,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "අවන්හල් මෘදුකාංග"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 එක් කරන ලදී, එය අවහිර වීමට අභිරුචි URL සක්‍රිය කරන ලදී."
+  },
+  "customSiteSaveFailed": {
+    "message": "එම අඩවිය සුරැකීමට නොහැකි විය. ඔබේ අවහිර ලැයිස්තුව වෙනස් වී නැත."
+  },
+  "customSitesLimitReached": {
+    "message": "ඔබ අභිරුචි අඩවි $1 ක සීමාවට පැමිණ ඇත. තවත් එකක් එක් කිරීමට එකක් ඉවත් කරන්න."
   }
 }

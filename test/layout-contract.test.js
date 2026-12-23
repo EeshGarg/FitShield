@@ -208,6 +208,49 @@ const NO_CHROME = browserSkipReason();
 // kills any survivor.
 after(() => closeShared());
 
+/**
+ * Navigate and wait until the page is genuinely laid out under the emulated
+ * viewport, instead of trusting a fixed sleep. Page.navigate returns before the
+ * document commits, so on a slow runner a fixed delay measured the previous or
+ * half-loaded document (body at the raw viewport width, before
+ * fitshield-layout.css applied). The readiness signals are all facts about the
+ * page, none of which is the floor itself: the document is complete, it is the
+ * requested URL, the emulated width is in effect, every linked stylesheet has
+ * loaded, and two frames have run. Bounded; on timeout it throws and says which
+ * signal never arrived, so a real failure is never retried into a pass.
+ */
+async function gotoSettled(page, url, width, settleMs = 600, timeoutMs = 15000) {
+  await page.goto(url, settleMs);
+  const probe = `(async () => {
+    const sheets = [...document.querySelectorAll('link[rel~="stylesheet"]')];
+    const sheetsLoaded = sheets.every((l) => { try { return !!l.sheet && l.sheet.cssRules.length >= 0; } catch { return false; } });
+    const state = {
+      complete: document.readyState === "complete",
+      url: location.href === ${JSON.stringify(url)},
+      width: window.innerWidth === ${Number(width)},
+      sheets: sheets.length > 0 && sheetsLoaded
+    };
+    if (Object.values(state).every(Boolean)) {
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }
+    return JSON.stringify(state);
+  })()`;
+  const deadline = Date.now() + timeoutMs;
+  let state = {};
+
+  while (Date.now() < deadline) {
+    try {
+      state = JSON.parse(await page.evaluate(probe));
+      if (Object.values(state).every(Boolean)) return;
+    } catch {
+      // The execution context can be replaced mid-navigation; ask again.
+    }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+
+  throw new Error(`${url} at ${width}px never settled within ${timeoutMs}ms: ${JSON.stringify(state)}`);
+}
+
 /** Well under the floor, at the floor, and comfortably above it. */
 const NARROW = [120, 180, 300, 419];
 const NORMAL = [520, 1024, 1280];
@@ -234,7 +277,7 @@ test("Chromium: no surface shrinks below the floor, however narrow the viewport"
           deviceScaleFactor: 1,
           mobile: false
         });
-        await page.goto(`chrome-extension://${id}/${surface}`, 600);
+        await gotoSettled(page, `chrome-extension://${id}/${surface}`, width);
 
         const seen = JSON.parse(
           await page.evaluate(`(() => {
@@ -301,7 +344,7 @@ test("Chromium: controls stay on screen and reachable at a collapsed viewport", 
         deviceScaleFactor: 1,
         mobile: false
       });
-      await page.goto(`chrome-extension://${id}/${surface}`, 700);
+      await gotoSettled(page, `chrome-extension://${id}/${surface}`, 1280, 700);
       const wide = JSON.parse(await page.evaluate(probe));
 
       await page.send("Emulation.setDeviceMetricsOverride", {
@@ -310,7 +353,7 @@ test("Chromium: controls stay on screen and reachable at a collapsed viewport", 
         deviceScaleFactor: 1,
         mobile: false
       });
-      await page.goto(`chrome-extension://${id}/${surface}`, 700);
+      await gotoSettled(page, `chrome-extension://${id}/${surface}`, 120, 700);
       const narrow = JSON.parse(await page.evaluate(probe));
 
       // Comparing against the SAME page at a normal width is what makes this a
@@ -363,7 +406,7 @@ test("Chromium: a normal viewport gains no horizontal scrollbar", { concurrency:
           deviceScaleFactor: 1,
           mobile: false
         });
-        await page.goto(`chrome-extension://${id}/${surface}`, 600);
+        await gotoSettled(page, `chrome-extension://${id}/${surface}`, width);
 
         const overflow = JSON.parse(
           await page.evaluate(`(() => {
