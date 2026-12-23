@@ -17,7 +17,11 @@ How FitShield is built, verified and kept efficient. Governance lives in
 
 CI is [`.github/workflows/verify.yml`](.github/workflows/verify.yml) and runs on
 every push. In CI a skipped or suspended check counts as a failure, so a green
-CI run means every gate really ran.
+CI run means every gate really ran. The Gate job (Node 22) saves the built
+`dist/chrome` and `dist/firefox` with a sha256 manifest, keyed on the inputs that
+determine the package; the real-browsers job restores them only if
+`.github/ci/dist-checksum.js verify` passes byte for byte, and otherwise rebuilds.
+`npm test` fails if a run changes a tracked file (`tools/lib/tree-guard.js`).
 
 ## The working loop
 
