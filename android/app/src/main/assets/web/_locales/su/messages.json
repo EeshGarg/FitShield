@@ -36,7 +36,7 @@
     "message": "Saluyukeun undur mundur sateuacan Teraskeun nembongan."
   },
   "customSecondsLabel": {
-    "message": "detik custom"
+    "message": "detik khusus"
   },
   "siteOpenTimeLabel": {
     "message": "Waktu muka situs"
@@ -45,7 +45,7 @@
     "message": "Pilih sabaraha lila situs tetep kabuka saatos waktosna réngsé."
   },
   "customMinutesLabel": {
-    "message": "menit custom"
+    "message": "menit khusus"
   },
   "startTimeLabel": {
     "message": "waktos ngamimitian"
@@ -114,7 +114,7 @@
     "message": "Mangpaat pikeun anggaran tuangeun, pesenan telat wengi, atanapi jam damel."
   },
   "statusBypassActive": {
-    "message": "Pass samentara aktip. Blocking neruskeun di $1."
+    "message": "Pas samentara aktip. Pameungpeuk neruskeun dina $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 tina situs pangiriman $2 diaktipkeun."
@@ -135,7 +135,7 @@
     "message": "FitShield Setélan"
   },
   "blockingOptionsHeading": {
-    "message": "Pilihan blocking"
+    "message": "Pilihan pameungpeuk"
   },
   "customizeBlocklistHeading": {
     "message": "Sesuaikeun Daptar Blok"
@@ -207,13 +207,13 @@
     "message": "$1 parantos aya dina daptar blokir, janten parantos diaktipkeun deui."
   },
   "addedToBlocklist": {
-    "message": "$1 ieu ditambahkeun kana blocklist custom."
+    "message": "$1 ditambahkeun kana daptar pameungpeuk khusus."
   },
   "removedFromBlocklist": {
     "message": "$1 dikaluarkeun tina daptar blokir khusus."
   },
   "metadataHeading": {
-    "message": "Nagara & Kategori blocking"
+    "message": "Pameungpeuk nurutkeun nagara & kategori"
   },
   "metadataIntro": {
     "message": "Meungpeuk sakabeh grup loka dumasar nagara hiji merek beroperasi dina atawa jenis kadaharan eta dilayanan. Blok ieu nambihan kana situs anjeun sareng blok URL khusus."
@@ -264,7 +264,7 @@
     "message": "Basa tampilan"
   },
   "languageHint": {
-    "message": "Pilarian basa sareng pilih. Pilih System standar pikeun nuturkeun browser anjeun."
+    "message": "Teangan basa terus pilih. Pilih Sistem standar pikeun nuturkeun browser anjeun."
   },
   "languageSearchPlaceholder": {
     "message": "Pilarian basa…"
@@ -825,6 +825,6 @@
     "message": "Situs éta teu bisa disimpen. Daptar blokir anjeun teu robih."
   },
   "customSitesLimitReached": {
-    "message": "Anjeun geus ngahontal wates $1 situs custom. Pupus hiji pikeun nambahan nu séjén."
+    "message": "Anjeun geus ngahontal wates $1 loka khusus. Pupus hiji pikeun nambahan nu séjén."
   }
 }

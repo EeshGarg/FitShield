@@ -36,10 +36,10 @@
     "message": "Sekonda të personalizuara"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long faqe stay open after the timer ends."
+    "message": "Zgjidh sa kohë mbeten të hapura sajtet pasi mbaron kohëmatësi."
   },
   "customMinutesLabel": {
-    "message": "Custom minuta"
+    "message": "Minuta të personalizuara"
   },
   "startTimeLabel": {
     "message": "Koha e fillimit"
@@ -48,7 +48,7 @@
     "message": "Koha e përfundimit"
   },
   "scheduleDefaultSummary": {
-    "message": "Bllokimi will follow your daily orari when this is enabled."
+    "message": "Bllokimi do të ndjekë orarin tuaj ditor kur kjo është aktive."
   },
   "currentScheduleSummary": {
     "message": "Aktuale orari: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield bllokuesi"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategori bllokoing"
+    "message": "Bllokim sipas vendit dhe kategorisë"
   },
   "popupMetadataSubtitle": {
-    "message": "Blloko whole groups of faqe by shtet or food kategori."
+    "message": "Blloko grupe të plota sajtesh sipas vendit ose kategorisë së ushqimit."
   },
   "popupDeliveryLabel": {
     "message": "Faqe dërgese"
@@ -93,13 +93,13 @@
     "message": "Sajte të personalizuara"
   },
   "popupCustomSubtitle": {
-    "message": "Shto your own faqe and disable them individually."
+    "message": "Shtoni sajtet tuaja dhe çaktivizojini një nga një."
   },
   "popupScheduleLabel": {
     "message": "Blloko only during orarid hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Përdorful for meal budgets, late-night ordering, or work hours."
+    "message": "E dobishme për buxhete vaktesh, porosi natën vonë ose orë pune."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Bllokimi resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Bllokolist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual faqe on or off, and add your own domains."
+    "message": "Zgjidhni cilat grupe të integruara janë aktive, ndizni ose fikni sajte individuale dhe shtoni domenet tuaja."
   },
   "deliverySitesHeading": {
     "message": "Faqe dërgese"
@@ -138,7 +138,7 @@
     "message": "Sajte të personalizuara"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Shto your own domains and disable them individually."
+    "message": "Shtoni domenet tuaja dhe çaktivizojini një nga një."
   },
   "showSitesButton": {
     "message": "Shfaq sajtet"
@@ -153,7 +153,7 @@
     "message": "Fshih sajtet"
   },
   "deliveryToggleTitle": {
-    "message": "Aktivizo delivery faqe bllokoing"
+    "message": "Aktivizo bllokimin e sajteve të dërgesës"
   },
   "fastFoodToggleTitle": {
     "message": "Aktivizo fast food faqe bllokoing"
@@ -165,7 +165,7 @@
     "message": "Shto një sajt të personalizuar për ta bllokuar"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and bllokoed across all pages."
+    "message": "Hyrjet normalizohen në domene dhe bllokohen në të gjitha faqet."
   },
   "customEmptyDefault": {
     "message": "Ende asnjë sajt i bllokuar i personalizuar. Shtoni më sipër një domen si example.com për të filluar ta bllokoni."
@@ -174,10 +174,10 @@
     "message": "Asnjë sajt i personalizuar nuk përputhet me këtë kërkim."
   },
   "emptyDeliverySearch": {
-    "message": "No faqe dërgese match this search."
+    "message": "Asnjë sajt dërgese nuk përputhet me këtë kërkim."
   },
   "emptyFastFoodSearch": {
-    "message": "No faqe fast food match this search."
+    "message": "Asnjë sajt ushqimi të shpejtë nuk përputhet me këtë kërkim."
   },
   "noticeMatched": {
     "message": "$1 $2 përputhen me \"$3\"."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the bllokolist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom bllokolist."
+    "message": "$1 u shtua në listën e personalizuar të bllokimit."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom bllokolist."
+    "message": "$1 u hoq nga lista e personalizuar e bllokimit."
   },
   "metadataHeading": {
-    "message": "Country & Category Bllokimi"
+    "message": "Bllokim sipas vendit dhe kategorisë"
   },
   "metadataIntro": {
-    "message": "Blloko whole groups of faqe by the shtet a brand operates in or the kind of food it serves. These bllokos add to your existing faqe and custom-URL bllokos."
+    "message": "Blloko grupe të plota sajtesh sipas vendit ku vepron një markë ose llojit të ushqimit që shërben. Këto bllokime shtohen te bllokimet ekzistuese të sajteve dhe sajteve të personalizuara."
   },
   "blockByCountryLabel": {
     "message": "Blloko sipas shtetit"
@@ -210,7 +210,7 @@
     "message": "Qasje e shpejtë — shtete"
   },
   "countryQuickEmpty": {
-    "message": "Aktivizo a shtet from search to pin it here."
+    "message": "Aktivizoni një vend nga kërkimi për ta fiksuar këtu."
   },
   "blockByCategoryLabel": {
     "message": "Blloko sipas kategorisë"
@@ -225,13 +225,13 @@
     "message": "Qasje e shpejtë — kategori"
   },
   "categoryQuickEmpty": {
-    "message": "Aktivizo a kategori from search to pin it here."
+    "message": "Aktivizoni një kategori nga kërkimi për ta fiksuar këtu."
   },
   "noCountriesMatch": {
-    "message": "No shtete match that search."
+    "message": "Asnjë vend nuk përputhet me atë kërkim."
   },
   "noCategoriesMatch": {
-    "message": "No kategori match that search."
+    "message": "Asnjë kategori nuk përputhet me atë kërkim."
   },
   "languageHeading": {
     "message": "Gjuha"
@@ -240,13 +240,13 @@
     "message": "Gjuha e shfaqjes"
   },
   "languageHint": {
-    "message": "Kërko for a language and select it. Choose Sistemi default to follow your browser."
+    "message": "Kërko një gjuhë dhe zgjidhe. Zgjidh Parazgjedhja e sistemit për të ndjekur shfletuesin."
   },
   "languageSearchPlaceholder": {
     "message": "Kërko gjuhë…"
   },
   "currentLanguageHead": {
-    "message": "Aktuale language"
+    "message": "Gjuha aktuale"
   },
   "languageUseButton": {
     "message": "Përdor"
@@ -255,7 +255,7 @@
     "message": "Aktive"
   },
   "languageSystem": {
-    "message": "Sistemi default"
+    "message": "Parazgjedhja e sistemit"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Bllokimi"
   },
   "mbChipRemoveAria": {
-    "message": "Hiq $1 from quick access"
+    "message": "Hiq $1 nga qasja e shpejtë"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +279,7 @@
     "message": "Rivendos Tema"
   },
   "systemThemeLabel": {
-    "message": "Sistemi theme"
+    "message": "Tema e sistemit"
   },
   "themeSystem": {
     "message": "Sistemi"
@@ -315,7 +315,7 @@
     "message": "Gjerësia e dritares"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep bllokolists and docs moving."
+    "message": "Nëse FitShield të ndihmoi të shmangësh një porosi dërgese të panevojshme, mbështetja opsionale ndihmon që listat e bllokimit dhe dokumentacioni të vazhdojnë."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

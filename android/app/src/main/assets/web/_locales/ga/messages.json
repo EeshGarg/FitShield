@@ -36,10 +36,10 @@
     "message": "Soicindí saincheaptha"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long suíomhanna stay open after the timer ends."
+    "message": "Roghnaigh cá fhad a fhanann suíomhanna oscailte tar éis don amadóir deireadh a chur."
   },
   "customMinutesLabel": {
-    "message": "Custom nóiméid"
+    "message": "Nóiméid saincheaptha"
   },
   "startTimeLabel": {
     "message": "Am tosaigh"
@@ -48,7 +48,7 @@
     "message": "Am deiridh"
   },
   "scheduleDefaultSummary": {
-    "message": "Blocáil will follow your daily sceideal when this is enabled."
+    "message": "Leanfaidh an bacadh do sceideal laethúil nuair a bhíonn sé seo cumasaithe."
   },
   "currentScheduleSummary": {
     "message": "Reatha sceideal: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield blocálaí"
   },
   "popupMetadataLabel": {
-    "message": "Country & catagóir blocáiling"
+    "message": "Bac de réir tíre agus catagóra"
   },
   "popupMetadataSubtitle": {
-    "message": "Blocáil whole groups of suíomhanna by tír or food catagóir."
+    "message": "Bac grúpaí iomlána suíomhanna de réir tíre nó catagóir bia."
   },
   "popupDeliveryLabel": {
     "message": "Suíomhanna seachadta"
@@ -93,13 +93,13 @@
     "message": "Suíomhanna saincheaptha"
   },
   "popupCustomSubtitle": {
-    "message": "Cuir leis your own suíomhanna and disable them individually."
+    "message": "Cuir do shuíomhanna féin leis agus díchumasaigh iad ina n-aonar."
   },
   "popupScheduleLabel": {
     "message": "Blocáil only during sceideald hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Úsáidful for meal budgets, late-night ordering, or work hours."
+    "message": "Úsáideach le haghaidh buiséid béilí, ordú déanach san oíche, nó uaireanta oibre."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blocáil resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Blocáillist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual suíomhanna on or off, and add your own domains."
+    "message": "Roghnaigh cé na grúpaí ionsuite atá gníomhach, cuir suíomhanna aonair air nó as, agus cuir do fhearainn féin leis."
   },
   "deliverySitesHeading": {
     "message": "Suíomhanna seachadta"
@@ -138,7 +138,7 @@
     "message": "Suíomhanna saincheaptha"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Cuir leis your own domains and disable them individually."
+    "message": "Cuir do fhearainn féin leis agus díchumasaigh iad ina n-aonar."
   },
   "showSitesButton": {
     "message": "Taispeáin suíomhanna"
@@ -153,10 +153,10 @@
     "message": "Folaigh suíomhanna"
   },
   "deliveryToggleTitle": {
-    "message": "Cumasaigh delivery suíomh blocáiling"
+    "message": "Cumasaigh bacadh suíomhanna seachadta"
   },
   "fastFoodToggleTitle": {
-    "message": "Cumasaigh fast food suíomh blocáiling"
+    "message": "Cumasaigh bacadh suíomhanna mearbhia"
   },
   "customToggleTitle": {
     "message": "Cumasaigh bacadh suíomhanna saincheaptha"
@@ -165,7 +165,7 @@
     "message": "Cuir suíomh saincheaptha leis le bacadh"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blocáiled across all pages."
+    "message": "Normalaítear iontrálacha go fearainn agus déantar iad a bhlocáil ar gach leathanach."
   },
   "customEmptyDefault": {
     "message": "Níl aon suíomh saincheaptha bactha fós. Cuir fearann mar example.com leis thuas chun tús a chur lena bhacadh."
@@ -174,10 +174,10 @@
     "message": "Níl aon suíomh saincheaptha a mheaitseálann an cuardach seo."
   },
   "emptyDeliverySearch": {
-    "message": "No suíomhanna seachadta match this search."
+    "message": "Níl aon suíomh seachadta a mheaitseálann an cuardach seo."
   },
   "emptyFastFoodSearch": {
-    "message": "No suíomhanna mearbhia match this search."
+    "message": "Níl aon suíomh mearbhia a mheaitseálann an cuardach seo."
   },
   "noticeMatched": {
     "message": "Mheaitseáil $1 $2 le \"$3\"."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the blocáillist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blocáillist."
+    "message": "Cuireadh $1 leis an liosta bactha saincheaptha."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blocáillist."
+    "message": "Baineadh $1 den liosta bactha saincheaptha."
   },
   "metadataHeading": {
-    "message": "Country & Category Blocáil"
+    "message": "Bac de réir tíre agus catagóra"
   },
   "metadataIntro": {
-    "message": "Blocáil whole groups of suíomhanna by the tír a brand operates in or the kind of food it serves. These blocáils add to your existing suíomh and custom-URL blocáils."
+    "message": "Bac grúpaí iomlána suíomhanna de réir na tíre ina n-oibríonn branda nó de réir an chineáil bia a sheirbheálann sé. Cuirtear na bacanna seo le do bhacanna suímh agus suímh shaincheaptha atá ann cheana."
   },
   "blockByCountryLabel": {
     "message": "Blocáil de réir tíre"
@@ -210,7 +210,7 @@
     "message": "Rochtain thapa — tíortha"
   },
   "countryQuickEmpty": {
-    "message": "Cumasaigh a tír from search to pin it here."
+    "message": "Cumasaigh tír ón gcuardach chun é a phionnáil anseo."
   },
   "blockByCategoryLabel": {
     "message": "Blocáil de réir catagóire"
@@ -225,13 +225,13 @@
     "message": "Rochtain thapa — catagóirí"
   },
   "categoryQuickEmpty": {
-    "message": "Cumasaigh a catagóir from search to pin it here."
+    "message": "Cumasaigh catagóir ón gcuardach chun í a phionnáil anseo."
   },
   "noCountriesMatch": {
-    "message": "No tíortha match that search."
+    "message": "Níl aon tír a mheaitseálann an cuardach sin."
   },
   "noCategoriesMatch": {
-    "message": "No catagóirí match that search."
+    "message": "Níl aon chatagóir a mheaitseálann an cuardach sin."
   },
   "languageHeading": {
     "message": "Teanga"
@@ -240,13 +240,13 @@
     "message": "Teanga taispeána"
   },
   "languageHint": {
-    "message": "Cuardaigh for a language and select it. Choose Córas default to follow your browser."
+    "message": "Cuardaigh teanga agus roghnaigh í. Roghnaigh Réamhshocrú an chórais chun do bhrabhsálaí a leanúint."
   },
   "languageSearchPlaceholder": {
     "message": "Cuardaigh teangacha…"
   },
   "currentLanguageHead": {
-    "message": "Reatha language"
+    "message": "An teanga reatha"
   },
   "languageUseButton": {
     "message": "Úsáid"
@@ -255,7 +255,7 @@
     "message": "Gníomhach"
   },
   "languageSystem": {
-    "message": "Córas default"
+    "message": "Réamhshocrú an chórais"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Blocáil"
   },
   "mbChipRemoveAria": {
-    "message": "Bain $1 from quick access"
+    "message": "Bain $1 den rochtain thapa"
   },
   "themeHeading": {
     "message": "Téama"
@@ -279,7 +279,7 @@
     "message": "Athshocraigh Téama"
   },
   "systemThemeLabel": {
-    "message": "Córas theme"
+    "message": "Téama an chórais"
   },
   "themeSystem": {
     "message": "Córas"
@@ -315,7 +315,7 @@
     "message": "Leithead preabfhuinneoige"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blocáillists and docs moving."
+    "message": "Má chabhraigh FitShield leat ordú seachadta neamhriachtanach a sheachaint, cabhraíonn tacaíocht roghnach le liostaí bactha agus doiciméid a choinneáil ar siúl."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

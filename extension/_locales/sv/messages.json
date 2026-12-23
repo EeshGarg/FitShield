@@ -36,10 +36,10 @@
     "message": "Egna sekunder"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long webbplatser stay open after the timer ends."
+    "message": "Välj hur länge webbplatser förblir öppna efter att timern tar slut."
   },
   "customMinutesLabel": {
-    "message": "Custom minutr"
+    "message": "Egna minuter"
   },
   "startTimeLabel": {
     "message": "Starttid"
@@ -48,7 +48,7 @@
     "message": "Sluttid"
   },
   "scheduleDefaultSummary": {
-    "message": "Blockeraerareing will follow your daily schema when this is enabled."
+    "message": "Blockering följer ditt dagliga schema när detta är aktiverat."
   },
   "currentScheduleSummary": {
     "message": "Aktuell schema: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield blockeraerare"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategori blockeraing"
+    "message": "Land- och kategoriblockering"
   },
   "popupMetadataSubtitle": {
-    "message": "Blockera whole groups of webbplatser by land or food kategori."
+    "message": "Blockera hela grupper av webbplatser efter land eller matkategori."
   },
   "popupDeliveryLabel": {
     "message": "Leveranssidor"
@@ -93,13 +93,13 @@
     "message": "Egna webbplatser"
   },
   "popupCustomSubtitle": {
-    "message": "Lägg till your own webbplatser and disable them individually."
+    "message": "Lägg till egna webbplatser och inaktivera dem en och en."
   },
   "popupScheduleLabel": {
     "message": "Blockera only during schemad hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Användful for meal budgets, late-night ordering, or work hours."
+    "message": "Användbart för matbudgetar, sena beställningar eller arbetstider."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blockeraerareing resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Blockeralist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual webbplatser on or off, and add your own domains."
+    "message": "Välj vilka inbyggda grupper som är aktiva, slå på eller av enskilda webbplatser och lägg till egna domäner."
   },
   "deliverySitesHeading": {
     "message": "Leveranssidor"
@@ -138,7 +138,7 @@
     "message": "Egna webbplatser"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Lägg till your own domains and disable them individually."
+    "message": "Lägg till egna domäner och inaktivera dem en och en."
   },
   "showSitesButton": {
     "message": "Visa webbplatser"
@@ -153,10 +153,10 @@
     "message": "Dölj webbplatser"
   },
   "deliveryToggleTitle": {
-    "message": "Aktivera delivery webbplats blockeraing"
+    "message": "Aktivera blockering av leveranssidor"
   },
   "fastFoodToggleTitle": {
-    "message": "Aktivera fast food webbplats blockeraing"
+    "message": "Aktivera blockering av snabbmatsidor"
   },
   "customToggleTitle": {
     "message": "Aktivera blockering av egna webbplatser"
@@ -165,7 +165,7 @@
     "message": "Lägg till en egen webbplats att blockera"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blockeraed across all pages."
+    "message": "Poster normaliseras till domäner och blockeras på alla sidor."
   },
   "customEmptyDefault": {
     "message": "Inga egna blockerade webbplatser än. Lägg till en domän som example.com ovan för att börja blockera den."
@@ -174,10 +174,10 @@
     "message": "Inga egna webbplatser matchar den här sökningen."
   },
   "emptyDeliverySearch": {
-    "message": "No leveranssidor match this search."
+    "message": "Inga leveranssidor matchar den här sökningen."
   },
   "emptyFastFoodSearch": {
-    "message": "No snabbmatsidor match this search."
+    "message": "Inga snabbmatsidor matchar den här sökningen."
   },
   "noticeMatched": {
     "message": "$1 $2 matchade \"$3\"."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the blockeralist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blockeralist."
+    "message": "$1 lades till i den egna blockeringslistan."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blockeralist."
+    "message": "$1 togs bort från den egna blockeringslistan."
   },
   "metadataHeading": {
-    "message": "Country & Category Blockeraerareing"
+    "message": "Land- och kategoriblockering"
   },
   "metadataIntro": {
-    "message": "Blockera whole groups of webbplatser by the land a brand operates in or the kind of food it serves. These blockeras add to your existing webbplats and custom-URL blockeras."
+    "message": "Blockera hela grupper av webbplatser efter landet ett varumärke verkar i eller vilken typ av mat det serverar. Dessa blockeringar läggs till dina befintliga webbplats- och egna webbplatsblockeringar."
   },
   "blockByCountryLabel": {
     "message": "Blockera efter land"
@@ -210,7 +210,7 @@
     "message": "Snabbåtkomst — länder"
   },
   "countryQuickEmpty": {
-    "message": "Aktivera a land from search to pin it here."
+    "message": "Aktivera ett land från sökningen för att fästa det här."
   },
   "blockByCategoryLabel": {
     "message": "Blockera efter kategori"
@@ -225,13 +225,13 @@
     "message": "Snabbåtkomst — kategorier"
   },
   "categoryQuickEmpty": {
-    "message": "Aktivera a kategori from search to pin it here."
+    "message": "Aktivera en kategori från sökningen för att fästa den här."
   },
   "noCountriesMatch": {
-    "message": "No länder match that search."
+    "message": "Inga länder matchar den sökningen."
   },
   "noCategoriesMatch": {
-    "message": "No kategorier match that search."
+    "message": "Inga kategorier matchar den sökningen."
   },
   "languageHeading": {
     "message": "Språk"
@@ -240,13 +240,13 @@
     "message": "Visningsspråk"
   },
   "languageHint": {
-    "message": "Sök for a language and select it. Choose System default to follow your browser."
+    "message": "Sök efter ett språk och välj det. Välj Systemstandard för att följa din webbläsare."
   },
   "languageSearchPlaceholder": {
     "message": "Sök språk…"
   },
   "currentLanguageHead": {
-    "message": "Aktuell language"
+    "message": "Aktuellt språk"
   },
   "languageUseButton": {
     "message": "Använd"
@@ -270,7 +270,7 @@
     "message": "Blockeraerareing"
   },
   "mbChipRemoveAria": {
-    "message": "Ta bort $1 from quick access"
+    "message": "Ta bort $1 från snabbåtkomst"
   },
   "themeHeading": {
     "message": "Tema"
@@ -315,7 +315,7 @@
     "message": "Popupbredd"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blockeralists and docs moving."
+    "message": "Om FitShield hjälpte dig att undvika en onödig leveransbeställning hjälper valfritt stöd till att hålla blockeringslistor och dokumentation igång."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

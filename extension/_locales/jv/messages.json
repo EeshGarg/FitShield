@@ -27,7 +27,7 @@
     "message": "Mbusak"
   },
   "viewBlocklistButton": {
-    "message": "Ndeleng Blocklist"
+    "message": "Delok daftar blokir"
   },
   "timerDurationLabel": {
     "message": "Durasi wektu"
@@ -138,7 +138,7 @@
     "message": "Pilihan pamblokiran"
   },
   "customizeBlocklistHeading": {
-    "message": "Kustomisasi Blocklist"
+    "message": "Atur daftar blokir"
   },
   "customizeBlocklistIntro": {
     "message": "Pilih klompok sing wis dibangun sing aktif, nguripake utawa mateni situs individu, lan tambahake domain sampeyan dhewe."
@@ -147,7 +147,7 @@
     "message": "Situs Pangiriman"
   },
   "fastFoodSitesHeading": {
-    "message": "Situs Fast Food"
+    "message": "Situs panganan cepet"
   },
   "customUrlsHeading": {
     "message": "Situs khusus"
@@ -264,7 +264,7 @@
     "message": "Basa tampilan"
   },
   "languageHint": {
-    "message": "Telusuri basa lan pilih. Pilih System default kanggo ngetutake browser sampeyan."
+    "message": "Telusuri basa lan pilih. Pilih Sistem standar kanggo ngetutake browser sampeyan."
   },
   "languageSearchPlaceholder": {
     "message": "Telusuri basa…"

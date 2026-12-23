@@ -36,10 +36,10 @@
     "message": "Eie sekondes"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long werwe stay open after the timer ends."
+    "message": "Kies hoe lank werwe oop bly nadat die tydhouer eindig."
   },
   "customMinutesLabel": {
-    "message": "Custom minuut"
+    "message": "Eie minute"
   },
   "startTimeLabel": {
     "message": "Begintyd"
@@ -48,7 +48,7 @@
     "message": "Eindtyd"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokkering will follow your daily skedule when this is enabled."
+    "message": "Blokkering volg jou daaglikse skedule wanneer dit aangeskakel is."
   },
   "currentScheduleSummary": {
     "message": "Huidige skedule: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield blokkeerder"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategorie blokkeering"
+    "message": "Land- en kategorieblokkering"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokkeer whole groups of werwe by land or food kategorie."
+    "message": "Blokkeer hele groepe werwe volgens land of kloskategorie."
   },
   "popupDeliveryLabel": {
     "message": "Afleweringswerwe"
@@ -93,13 +93,13 @@
     "message": "Eie werwe"
   },
   "popupCustomSubtitle": {
-    "message": "Voeg by your own werwe and disable them individually."
+    "message": "Voeg jou eie werwe by en deaktiveer hulle individueel."
   },
   "popupScheduleLabel": {
     "message": "Blokkeer only during skeduled hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Gebruikful for meal budgets, late-night ordering, or work hours."
+    "message": "Nuttig vir etebegrotings, laataandbestellings of werksure."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blokkering resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Blokkeerlist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual werwe on or off, and add your own domains."
+    "message": "Kies watter ingeboude groepe aktief is, skakel individuele werwe aan of af, en voeg jou eie domeine by."
   },
   "deliverySitesHeading": {
     "message": "Afleweringswerwe"
@@ -138,7 +138,7 @@
     "message": "Eie werwe"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Voeg by your own domains and disable them individually."
+    "message": "Voeg jou eie domeine by en deaktiveer hulle individueel."
   },
   "showSitesButton": {
     "message": "Wys werwe"
@@ -153,10 +153,10 @@
     "message": "Versteek werwe"
   },
   "deliveryToggleTitle": {
-    "message": "Aktiveer delivery werf blokkeering"
+    "message": "Aktiveer blokkering van afleweringswerwe"
   },
   "fastFoodToggleTitle": {
-    "message": "Aktiveer fast food werf blokkeering"
+    "message": "Aktiveer blokkering van kitskoswerwe"
   },
   "customToggleTitle": {
     "message": "Aktiveer blokkering van eie werwe"
@@ -165,7 +165,7 @@
     "message": "Voeg 'n eie werf by om te blokkeer"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokkeered across all pages."
+    "message": "Inskrywings word na domeine genormaliseer en op alle bladsye geblokkeer."
   },
   "customEmptyDefault": {
     "message": "Nog geen pasgemaakte geblokte werwe nie. Voeg hierbo ’n domein soos example.com by om dit te begin blokkeer."
@@ -174,10 +174,10 @@
     "message": "Geen eie werwe pas by hierdie soektog nie."
   },
   "emptyDeliverySearch": {
-    "message": "No afleweringswerwe match this search."
+    "message": "Geen afleweringswerwe pas by hierdie soektog nie."
   },
   "emptyFastFoodSearch": {
-    "message": "No kitskoswerwe match this search."
+    "message": "Geen kitskoswerwe pas by hierdie soektog nie."
   },
   "noticeMatched": {
     "message": "$1 $2 het by \"$3\" gepas."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the blokkeerlist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokkeerlist."
+    "message": "$1 is by die eie blokkeerlys gevoeg."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokkeerlist."
+    "message": "$1 is van die eie blokkeerlys verwyder."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokkering"
+    "message": "Land- en kategorieblokkering"
   },
   "metadataIntro": {
-    "message": "Blokkeer whole groups of werwe by the land a brand operates in or the kind of food it serves. These blokkeers add to your existing werf and custom-URL blokkeers."
+    "message": "Blokkeer hele groepe werwe volgens die land waarin 'n handelsmerk werk of die soort kos wat dit bedien. Hierdie blokkeerings kom by jou bestaande werf- en eie-werf-blokkeerings."
   },
   "blockByCountryLabel": {
     "message": "Blokkeer volgens land"
@@ -210,7 +210,7 @@
     "message": "Vinnige toegang — lande"
   },
   "countryQuickEmpty": {
-    "message": "Aktiveer a land from search to pin it here."
+    "message": "Aktiveer 'n land vanaf die soektog om dit hier vas te speld."
   },
   "blockByCategoryLabel": {
     "message": "Blokkeer volgens kategorie"
@@ -225,13 +225,13 @@
     "message": "Vinnige toegang — kategorieë"
   },
   "categoryQuickEmpty": {
-    "message": "Aktiveer a kategorie from search to pin it here."
+    "message": "Aktiveer 'n kategorie vanaf die soektog om dit hier vas te speld."
   },
   "noCountriesMatch": {
-    "message": "No lande match that search."
+    "message": "Geen lande pas by daardie soektog nie."
   },
   "noCategoriesMatch": {
-    "message": "No kategorieë match that search."
+    "message": "Geen kategorieë pas by daardie soektog nie."
   },
   "languageHeading": {
     "message": "Taal"
@@ -240,13 +240,13 @@
     "message": "Vertoontaal"
   },
   "languageHint": {
-    "message": "Soek for a language and select it. Choose Stelsel default to follow your browser."
+    "message": "Soek 'n taal en kies dit. Kies Stelselstandaard om jou blaaier te volg."
   },
   "languageSearchPlaceholder": {
     "message": "Soek tale…"
   },
   "currentLanguageHead": {
-    "message": "Huidige language"
+    "message": "Huidige taal"
   },
   "languageUseButton": {
     "message": "Gebruik"
@@ -255,7 +255,7 @@
     "message": "Aktief"
   },
   "languageSystem": {
-    "message": "Stelsel default"
+    "message": "Stelselstandaard"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Blokkering"
   },
   "mbChipRemoveAria": {
-    "message": "Verwyder $1 from quick access"
+    "message": "Verwyder $1 uit vinnige toegang"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +279,7 @@
     "message": "Herstel Tema"
   },
   "systemThemeLabel": {
-    "message": "Stelsel theme"
+    "message": "Stelseltema"
   },
   "themeSystem": {
     "message": "Stelsel"
@@ -315,7 +315,7 @@
     "message": "Opspringwydte"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokkeerlists and docs moving."
+    "message": "As FitShield jou gehelp het om 'n onnodige afleweringsbestelling te vermy, help opsionele ondersteuning om blokkeerlyste en dokumentasie aan die gang te hou."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

@@ -36,10 +36,10 @@
     "message": "Sérsniðnar sekúndur"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long síður stay open after the timer ends."
+    "message": "Veldu hve lengi síður haldast opnar eftir að teljarinn rennur út."
   },
   "customMinutesLabel": {
-    "message": "Custom mínútur"
+    "message": "Sérsniðnar mínútur"
   },
   "startTimeLabel": {
     "message": "Upphafstími"
@@ -48,7 +48,7 @@
     "message": "Lokatími"
   },
   "scheduleDefaultSummary": {
-    "message": "Lokun will follow your daily áætlun when this is enabled."
+    "message": "Lokun fylgir daglegri áætlun þinni þegar þetta er virkt."
   },
   "currentScheduleSummary": {
     "message": "Núverandi áætlun: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield lokari"
   },
   "popupMetadataLabel": {
-    "message": "Country & flokkur lokaing"
+    "message": "Lokun eftir landi og flokki"
   },
   "popupMetadataSubtitle": {
-    "message": "Loka whole groups of síður by land or food flokkur."
+    "message": "Lokaðu heilum hópum síðna eftir landi eða matarflokki."
   },
   "popupDeliveryLabel": {
     "message": "Afhendingarsíður"
@@ -93,13 +93,13 @@
     "message": "Sérsniðnar síður"
   },
   "popupCustomSubtitle": {
-    "message": "Bæta við your own síður and disable them individually."
+    "message": "Bættu við þínum eigin síðum og slökktu á þeim hverri fyrir sig."
   },
   "popupScheduleLabel": {
     "message": "Loka only during áætlund hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Notaful for meal budgets, late-night ordering, or work hours."
+    "message": "Gagnlegt fyrir matarkostnaðaráætlanir, pantanir seint á kvöldin eða vinnutíma."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Lokun resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Lokalist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual síður on or off, and add your own domains."
+    "message": "Veldu hvaða innbyggðu hópar eru virkir, kveiktu eða slökktu á einstökum síðum og bættu við þínum eigin lénum."
   },
   "deliverySitesHeading": {
     "message": "Afhendingarsíður"
@@ -138,7 +138,7 @@
     "message": "Sérsniðnar síður"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Bæta við your own domains and disable them individually."
+    "message": "Bættu við þínum eigin lénum og slökktu á þeim hverju fyrir sig."
   },
   "showSitesButton": {
     "message": "Sýna síður"
@@ -153,10 +153,10 @@
     "message": "Fela síður"
   },
   "deliveryToggleTitle": {
-    "message": "Virkja delivery síða lokaing"
+    "message": "Virkja lokun afhendingarsíðna"
   },
   "fastFoodToggleTitle": {
-    "message": "Virkja fast food síða lokaing"
+    "message": "Virkja lokun skyndibitasíðna"
   },
   "customToggleTitle": {
     "message": "Virkja lokun sérsniðinna síðna"
@@ -165,7 +165,7 @@
     "message": "Bæta við sérsniðinni síðu til að loka"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and lokaed across all pages."
+    "message": "Færslur eru stöðlaðar í lén og lokað á þeim á öllum síðum."
   },
   "customEmptyDefault": {
     "message": "Engir sérsniðnir lokaðir vefir enn. Bættu við léni eins og example.com að ofan til að byrja að loka á það."
@@ -174,10 +174,10 @@
     "message": "Engar sérsniðnar síður passa við þessa leit."
   },
   "emptyDeliverySearch": {
-    "message": "No afhendingarsíður match this search."
+    "message": "Engar afhendingarsíður passa við þessa leit."
   },
   "emptyFastFoodSearch": {
-    "message": "No skyndibitasíður match this search."
+    "message": "Engar skyndibitasíður passa við þessa leit."
   },
   "noticeMatched": {
     "message": "$1 $2 passaði við \"$3\"."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the lokalist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom lokalist."
+    "message": "$1 var bætt við sérsniðna lokunarlistann."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom lokalist."
+    "message": "$1 var fjarlægt af sérsniðna lokunarlistanum."
   },
   "metadataHeading": {
-    "message": "Country & Category Lokun"
+    "message": "Lokun eftir landi og flokki"
   },
   "metadataIntro": {
-    "message": "Loka whole groups of síður by the land a brand operates in or the kind of food it serves. These lokas add to your existing síða and custom-URL lokas."
+    "message": "Lokaðu heilum hópum síðna eftir landinu sem vörumerki starfar í eða tegund matar sem það býður. Þessar lokanir bætast við núverandi lokanir á síðum og sérsniðnum síðum."
   },
   "blockByCountryLabel": {
     "message": "Loka eftir landi"
@@ -210,7 +210,7 @@
     "message": "Fljótur aðgangur — lönd"
   },
   "countryQuickEmpty": {
-    "message": "Virkja a land from search to pin it here."
+    "message": "Virkjaðu land úr leit til að festa það hér."
   },
   "blockByCategoryLabel": {
     "message": "Loka eftir flokki"
@@ -225,13 +225,13 @@
     "message": "Fljótur aðgangur — flokkar"
   },
   "categoryQuickEmpty": {
-    "message": "Virkja a flokkur from search to pin it here."
+    "message": "Virkjaðu flokk úr leit til að festa hann hér."
   },
   "noCountriesMatch": {
-    "message": "No lönd match that search."
+    "message": "Engin lönd passa við þessa leit."
   },
   "noCategoriesMatch": {
-    "message": "No flokkar match that search."
+    "message": "Enginn flokkur passar við þessa leit."
   },
   "languageHeading": {
     "message": "Tungumál"
@@ -240,13 +240,13 @@
     "message": "Birtingartungumál"
   },
   "languageHint": {
-    "message": "Leita for a language and select it. Choose Kerfi default to follow your browser."
+    "message": "Leitaðu að tungumáli og veldu það. Veldu Sjálfgefið kerfis til að fylgja vafranum þínum."
   },
   "languageSearchPlaceholder": {
     "message": "Leita að tungumálum…"
   },
   "currentLanguageHead": {
-    "message": "Núverandi language"
+    "message": "Núverandi tungumál"
   },
   "languageUseButton": {
     "message": "Nota"
@@ -255,7 +255,7 @@
     "message": "Virkt"
   },
   "languageSystem": {
-    "message": "Kerfi default"
+    "message": "Sjálfgefið kerfis"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Lokun"
   },
   "mbChipRemoveAria": {
-    "message": "Fjarlægja $1 from quick access"
+    "message": "Fjarlægja $1 úr flýtiaðgangi"
   },
   "themeHeading": {
     "message": "Þema"
@@ -279,7 +279,7 @@
     "message": "Endurstilla Þema"
   },
   "systemThemeLabel": {
-    "message": "Kerfi theme"
+    "message": "Kerfisþema"
   },
   "themeSystem": {
     "message": "Kerfi"
@@ -315,7 +315,7 @@
     "message": "Breidd sprettiglugga"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep lokalists and docs moving."
+    "message": "Ef FitShield hjálpaði þér að forðast óþarfa afhendingarpöntun hjálpar valfrjáls stuðningur við að halda lokunarlistum og skjölum gangandi."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

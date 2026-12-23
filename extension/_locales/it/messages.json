@@ -36,10 +36,10 @@
     "message": "Secondi personalizzati"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long siti stay open after the timer ends."
+    "message": "Scegli per quanto tempo i siti restano aperti dopo la fine del timer."
   },
   "customMinutesLabel": {
-    "message": "Custom minuti"
+    "message": "Minuti personalizzati"
   },
   "startTimeLabel": {
     "message": "Ora di inizio"
@@ -48,7 +48,7 @@
     "message": "Ora di fine"
   },
   "scheduleDefaultSummary": {
-    "message": "Blocco will follow your daily programma when this is enabled."
+    "message": "Il blocco seguirà la tua programmazione giornaliera quando è attivo."
   },
   "currentScheduleSummary": {
     "message": "Corrente programma: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield blocco"
   },
   "popupMetadataLabel": {
-    "message": "Country & categoria bloccaing"
+    "message": "Blocco per paese e categoria"
   },
   "popupMetadataSubtitle": {
-    "message": "Blocca whole groups of siti by paese or food categoria."
+    "message": "Blocca interi gruppi di siti per paese o per categoria di cibo."
   },
   "popupDeliveryLabel": {
     "message": "Siti di consegna"
@@ -93,13 +93,13 @@
     "message": "Siti personalizzati"
   },
   "popupCustomSubtitle": {
-    "message": "Aggiungi your own siti and disable them individually."
+    "message": "Aggiungi i tuoi siti e disattivali singolarmente."
   },
   "popupScheduleLabel": {
     "message": "Blocca only during programmad hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Usaful for meal budgets, late-night ordering, or work hours."
+    "message": "Utile per budget dei pasti, ordini a tarda notte o orari di lavoro."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blocco resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Bloccalist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual siti on or off, and add your own domains."
+    "message": "Scegli quali gruppi integrati sono attivi, attiva o disattiva i singoli siti e aggiungi i tuoi domini."
   },
   "deliverySitesHeading": {
     "message": "Siti di consegna"
@@ -138,7 +138,7 @@
     "message": "Siti personalizzati"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Aggiungi your own domains and disable them individually."
+    "message": "Aggiungi i tuoi domini e disattivali singolarmente."
   },
   "showSitesButton": {
     "message": "Mostra siti"
@@ -153,7 +153,7 @@
     "message": "Nascondi siti"
   },
   "deliveryToggleTitle": {
-    "message": "Abilita delivery sito bloccaing"
+    "message": "Abilita il blocco dei siti di consegna"
   },
   "fastFoodToggleTitle": {
     "message": "Abilita fast food sito bloccaing"
@@ -165,7 +165,7 @@
     "message": "Aggiungi un sito personalizzato da bloccare"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and bloccaed across all pages."
+    "message": "Le voci vengono normalizzate in domini e bloccate su tutte le pagine."
   },
   "customEmptyDefault": {
     "message": "Ancora nessun sito bloccato personalizzato. Aggiungi sopra un dominio come example.com per iniziare a bloccarlo."
@@ -174,10 +174,10 @@
     "message": "Nessun sito personalizzato corrisponde a questa ricerca."
   },
   "emptyDeliverySearch": {
-    "message": "No siti di consegna match this search."
+    "message": "Nessun sito di consegna corrisponde a questa ricerca."
   },
   "emptyFastFoodSearch": {
-    "message": "No siti fast food match this search."
+    "message": "Nessun sito fast food corrisponde a questa ricerca."
   },
   "noticeMatched": {
     "message": "$1 $2 corrispondono a \"$3\"."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the bloccalist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom bloccalist."
+    "message": "$1 è stato aggiunto all'elenco di blocco personalizzato."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom bloccalist."
+    "message": "$1 è stato rimosso dall'elenco di blocco personalizzato."
   },
   "metadataHeading": {
-    "message": "Country & Category Blocco"
+    "message": "Blocco per paese e categoria"
   },
   "metadataIntro": {
-    "message": "Blocca whole groups of siti by the paese a brand operates in or the kind of food it serves. These bloccas add to your existing sito and custom-URL bloccas."
+    "message": "Blocca interi gruppi di siti in base al paese in cui opera un marchio o al tipo di cibo che serve. Questi blocchi si aggiungono ai blocchi di siti e siti personalizzati esistenti."
   },
   "blockByCountryLabel": {
     "message": "Blocca per paese"
@@ -210,7 +210,7 @@
     "message": "Accesso rapido — paesi"
   },
   "countryQuickEmpty": {
-    "message": "Abilita a paese from search to pin it here."
+    "message": "Abilita un paese dalla ricerca per fissarlo qui."
   },
   "blockByCategoryLabel": {
     "message": "Blocca per categoria"
@@ -225,13 +225,13 @@
     "message": "Accesso rapido — categorie"
   },
   "categoryQuickEmpty": {
-    "message": "Abilita a categoria from search to pin it here."
+    "message": "Abilita una categoria dalla ricerca per fissarla qui."
   },
   "noCountriesMatch": {
-    "message": "No paesi match that search."
+    "message": "Nessun paese corrisponde a questa ricerca."
   },
   "noCategoriesMatch": {
-    "message": "No categorie match that search."
+    "message": "Nessuna categoria corrisponde a questa ricerca."
   },
   "languageHeading": {
     "message": "Lingua"
@@ -240,13 +240,13 @@
     "message": "Lingua di visualizzazione"
   },
   "languageHint": {
-    "message": "Cerca for a language and select it. Choose Sistema default to follow your browser."
+    "message": "Cerca una lingua e selezionala. Scegli Predefinito del sistema per seguire il browser."
   },
   "languageSearchPlaceholder": {
     "message": "Cerca lingue…"
   },
   "currentLanguageHead": {
-    "message": "Corrente language"
+    "message": "Lingua attuale"
   },
   "languageUseButton": {
     "message": "Usa"
@@ -255,7 +255,7 @@
     "message": "Attivo"
   },
   "languageSystem": {
-    "message": "Sistema default"
+    "message": "Predefinito del sistema"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Blocco"
   },
   "mbChipRemoveAria": {
-    "message": "Rimuovi $1 from quick access"
+    "message": "Rimuovi $1 dall'accesso rapido"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +279,7 @@
     "message": "Reimposta Tema"
   },
   "systemThemeLabel": {
-    "message": "Sistema theme"
+    "message": "Tema del sistema"
   },
   "themeSystem": {
     "message": "Sistema"
@@ -315,7 +315,7 @@
     "message": "Larghezza popup"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep bloccalists and docs moving."
+    "message": "Se FitShield ti ha aiutato a evitare un ordine di consegna non necessario, il supporto facoltativo aiuta a mantenere in vita elenchi di blocco e documentazione."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -411,7 +411,7 @@
     "message": "Ripristino di fabbrica di FitShield? Cancella tutte le impostazioni, i siti personalizzati e le statistiche su questo dispositivo. Non è reversibile."
   },
   "confirmRemoveCustomSite": {
-    "message": "Rimuovere $1 dalla tua blocklist personalizzata?"
+    "message": "Rimuovere $1 dal tuo elenco di blocco personalizzato?"
   },
   "resetDoneNotice": {
     "message": "Fatto. Ricaricamento…"

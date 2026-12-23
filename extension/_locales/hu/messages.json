@@ -36,10 +36,10 @@
     "message": "Egyéni másodpercek"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long oldalak stay open after the timer ends."
+    "message": "Válaszd ki, mennyi ideig maradjanak nyitva a webhelyek az időzítő lejárta után."
   },
   "customMinutesLabel": {
-    "message": "Custom perc"
+    "message": "Egyéni percek"
   },
   "startTimeLabel": {
     "message": "Kezdési idő"
@@ -48,7 +48,7 @@
     "message": "Befejezési idő"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokkolás will follow your daily ütemezés when this is enabled."
+    "message": "A blokkolás követi a napi ütemezésedet, ha ez be van kapcsolva."
   },
   "currentScheduleSummary": {
     "message": "Jelenlegi ütemezés: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield blokkoló"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategória blokkolásing"
+    "message": "Ország és kategória szerinti blokkolás"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokkolás whole groups of oldalak by ország or food kategória."
+    "message": "Blokkolj teljes webhelycsoportokat ország vagy ételkategória szerint."
   },
   "popupDeliveryLabel": {
     "message": "Kiszállítási oldalak"
@@ -93,13 +93,13 @@
     "message": "Egyéni webhelyek"
   },
   "popupCustomSubtitle": {
-    "message": "Hozzáadás your own oldalak and disable them individually."
+    "message": "Add hozzá saját webhelyeidet, és tiltsd le őket egyenként."
   },
   "popupScheduleLabel": {
     "message": "Blokkolás only during ütemezésd hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Használatful for meal budgets, late-night ordering, or work hours."
+    "message": "Hasznos étkezési költségvetéshez, késő esti rendelésekhez vagy munkaidőhöz."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blokkolás resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Blokkoláslist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual oldalak on or off, and add your own domains."
+    "message": "Válaszd ki, mely beépített csoportok aktívak, kapcsold be vagy ki az egyes webhelyeket, és add hozzá saját domainjeidet."
   },
   "deliverySitesHeading": {
     "message": "Kiszállítási oldalak"
@@ -138,7 +138,7 @@
     "message": "Egyéni webhelyek"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Hozzáadás your own domains and disable them individually."
+    "message": "Add hozzá saját domainjeidet, és tiltsd le őket egyenként."
   },
   "showSitesButton": {
     "message": "Webhelyek megjelenítése"
@@ -153,10 +153,10 @@
     "message": "Webhelyek elrejtése"
   },
   "deliveryToggleTitle": {
-    "message": "Engedélyezés delivery oldal blokkolásing"
+    "message": "Kiszállítási webhelyek blokkolásának engedélyezése"
   },
   "fastFoodToggleTitle": {
-    "message": "Engedélyezés fast food oldal blokkolásing"
+    "message": "Gyorséttermi webhelyek blokkolásának engedélyezése"
   },
   "customToggleTitle": {
     "message": "Egyéni webhelyek blokkolásának engedélyezése"
@@ -165,7 +165,7 @@
     "message": "Blokkolandó egyéni webhely hozzáadása"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokkolásed across all pages."
+    "message": "A bejegyzések domainekké normalizálódnak, és minden oldalon blokkolva lesznek."
   },
   "customEmptyDefault": {
     "message": "Még nincs egyéni letiltott webhely. Adj hozzá fent egy domaint, például example.com, hogy elkezdd letiltani."
@@ -174,10 +174,10 @@
     "message": "Egyetlen egyéni webhely sem felel meg ennek a keresésnek."
   },
   "emptyDeliverySearch": {
-    "message": "No kiszállítási oldalak match this search."
+    "message": "Egyetlen kiszállítási webhely sem felel meg ennek a keresésnek."
   },
   "emptyFastFoodSearch": {
-    "message": "No gyorséttermi oldalak match this search."
+    "message": "Egyetlen gyorséttermi webhely sem felel meg ennek a keresésnek."
   },
   "noticeMatched": {
     "message": "$1 $2 egyezett a(z) \"$3\" kifejezéssel."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the blokkoláslist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokkoláslist."
+    "message": "A(z) $1 hozzáadva az egyéni blokkolási listához."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokkoláslist."
+    "message": "A(z) $1 eltávolítva az egyéni blokkolási listáról."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokkolás"
+    "message": "Ország és kategória szerinti blokkolás"
   },
   "metadataIntro": {
-    "message": "Blokkolás whole groups of oldalak by the ország a brand operates in or the kind of food it serves. These blokkoláss add to your existing oldal and custom-URL blokkoláss."
+    "message": "Blokkolj teljes webhelycsoportokat aszerint, hogy egy márka melyik országban működik, vagy milyen ételt kínál. Ezek a blokkolások a meglévő webhely- és egyéni webhelyblokkolások mellé kerülnek."
   },
   "blockByCountryLabel": {
     "message": "Blokkolás ország szerint"
@@ -210,7 +210,7 @@
     "message": "Gyors hozzáférés — országok"
   },
   "countryQuickEmpty": {
-    "message": "Engedélyezés a ország from search to pin it here."
+    "message": "Engedélyezz egy országot a keresésből, hogy ide rögzítsd."
   },
   "blockByCategoryLabel": {
     "message": "Blokkolás kategória szerint"
@@ -225,13 +225,13 @@
     "message": "Gyors hozzáférés — kategóriák"
   },
   "categoryQuickEmpty": {
-    "message": "Engedélyezés a kategória from search to pin it here."
+    "message": "Engedélyezz egy kategóriát a keresésből, hogy ide rögzítsd."
   },
   "noCountriesMatch": {
-    "message": "No országok match that search."
+    "message": "Egyetlen ország sem felel meg ennek a keresésnek."
   },
   "noCategoriesMatch": {
-    "message": "No kategóriák match that search."
+    "message": "Egyetlen kategória sem felel meg ennek a keresésnek."
   },
   "languageHeading": {
     "message": "Nyelv"
@@ -240,13 +240,13 @@
     "message": "Megjelenítési nyelv"
   },
   "languageHint": {
-    "message": "Keresés for a language and select it. Choose Rendszer default to follow your browser."
+    "message": "Keress rá egy nyelvre, és válaszd ki. Válaszd a(z) Rendszer alapértelmezése lehetőséget a böngésző követéséhez."
   },
   "languageSearchPlaceholder": {
     "message": "Nyelvek keresése…"
   },
   "currentLanguageHead": {
-    "message": "Jelenlegi language"
+    "message": "Jelenlegi nyelv"
   },
   "languageUseButton": {
     "message": "Használat"
@@ -255,7 +255,7 @@
     "message": "Aktív"
   },
   "languageSystem": {
-    "message": "Rendszer default"
+    "message": "Rendszer alapértelmezése"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Blokkolás"
   },
   "mbChipRemoveAria": {
-    "message": "Eltávolítás $1 from quick access"
+    "message": "$1 eltávolítása a gyorselérésből"
   },
   "themeHeading": {
     "message": "Téma"
@@ -279,7 +279,7 @@
     "message": "Visszaállítás Téma"
   },
   "systemThemeLabel": {
-    "message": "Rendszer theme"
+    "message": "Rendszertéma"
   },
   "themeSystem": {
     "message": "Rendszer"
@@ -315,7 +315,7 @@
     "message": "Felugró szélessége"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokkoláslists and docs moving."
+    "message": "Ha a FitShield segített elkerülni egy felesleges kiszállítási rendelést, az önkéntes támogatás segít a blokkolási listák és a dokumentáció fenntartásában."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

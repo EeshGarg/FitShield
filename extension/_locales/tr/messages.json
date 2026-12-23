@@ -36,10 +36,10 @@
     "message": "Özel saniye"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long siteler stay open after the timer ends."
+    "message": "Zamanlayıcı bittikten sonra sitelerin ne kadar açık kalacağını seçin."
   },
   "customMinutesLabel": {
-    "message": "Custom dakika"
+    "message": "Özel dakika"
   },
   "startTimeLabel": {
     "message": "Başlangıç saati"
@@ -48,7 +48,7 @@
     "message": "Bitiş saati"
   },
   "scheduleDefaultSummary": {
-    "message": "Engelleme will follow your daily program when this is enabled."
+    "message": "Bu etkinleştirildiğinde engelleme günlük programınızı izler."
   },
   "currentScheduleSummary": {
     "message": "Geçerli program: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield engelleyici"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategori engelleing"
+    "message": "Ülke ve kategoriye göre engelleme"
   },
   "popupMetadataSubtitle": {
-    "message": "Engelle whole groups of siteler by ülke or food kategori."
+    "message": "Sitelerin tamamını ülkeye veya yemek kategorisine göre engelleyin."
   },
   "popupDeliveryLabel": {
     "message": "Teslimat siteleri"
@@ -93,13 +93,13 @@
     "message": "Özel siteler"
   },
   "popupCustomSubtitle": {
-    "message": "Ekle your own siteler and disable them individually."
+    "message": "Kendi sitelerinizi ekleyin ve tek tek devre dışı bırakın."
   },
   "popupScheduleLabel": {
     "message": "Engelle only during programd hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Kullanful for meal budgets, late-night ordering, or work hours."
+    "message": "Yemek bütçeleri, gece geç saat siparişleri veya çalışma saatleri için kullanışlıdır."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Engelleme resumes in $1."
@@ -123,7 +123,7 @@
     "message": "Customize Engellelist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual siteler on or off, and add your own domains."
+    "message": "Hangi yerleşik grupların etkin olduğunu seçin, tek tek siteleri açıp kapatın ve kendi alan adlarınızı ekleyin."
   },
   "deliverySitesHeading": {
     "message": "Teslimat siteleri"
@@ -135,7 +135,7 @@
     "message": "Özel siteler"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Ekle your own domains and disable them individually."
+    "message": "Kendi alan adlarınızı ekleyin ve tek tek devre dışı bırakın."
   },
   "showSitesButton": {
     "message": "Siteleri göster"
@@ -150,7 +150,7 @@
     "message": "Siteleri gizle"
   },
   "deliveryToggleTitle": {
-    "message": "Etkinleştir delivery site engelleing"
+    "message": "Teslimat sitelerini engellemeyi etkinleştir"
   },
   "fastFoodToggleTitle": {
     "message": "Etkinleştir fast food site engelleing"
@@ -162,7 +162,7 @@
     "message": "Engellemek için özel site ekle"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and engelleed across all pages."
+    "message": "Girişler alan adlarına normalleştirilir ve tüm sayfalarda engellenir."
   },
   "customEmptyDefault": {
     "message": "Henüz özel engellenen site yok. Engellemeye başlamak için yukarıya example.com gibi bir alan adı ekle."
@@ -171,10 +171,10 @@
     "message": "Bu aramayla eşleşen özel site yok."
   },
   "emptyDeliverySearch": {
-    "message": "No teslimat siteleri match this search."
+    "message": "Bu aramayla eşleşen teslimat sitesi yok."
   },
   "emptyFastFoodSearch": {
-    "message": "No fast food siteleri match this search."
+    "message": "Bu aramayla eşleşen fast food sitesi yok."
   },
   "noticeMatched": {
     "message": "$1 $2 \"$3\" ile eşleşti."
@@ -183,16 +183,16 @@
     "message": "$1 is already on the engellelist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom engellelist."
+    "message": "$1 özel engelleme listesine eklendi."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom engellelist."
+    "message": "$1 özel engelleme listesinden kaldırıldı."
   },
   "metadataHeading": {
-    "message": "Country & Category Engelleme"
+    "message": "Ülke ve kategoriye göre engelleme"
   },
   "metadataIntro": {
-    "message": "Engelle whole groups of siteler by the ülke a brand operates in or the kind of food it serves. These engelles add to your existing site and custom-URL engelles."
+    "message": "Sitelerin tamamını bir markanın faaliyet gösterdiği ülkeye veya sunduğu yemek türüne göre engelleyin. Bu engeller mevcut site ve özel site engellerinize eklenir."
   },
   "blockByCountryLabel": {
     "message": "Ülkeye göre engelle"
@@ -207,7 +207,7 @@
     "message": "Hızlı erişim — ülkeler"
   },
   "countryQuickEmpty": {
-    "message": "Etkinleştir a ülke from search to pin it here."
+    "message": "Buraya sabitlemek için aramadan bir ülkeyi etkinleştirin."
   },
   "blockByCategoryLabel": {
     "message": "Kategoriye göre engelle"
@@ -222,13 +222,13 @@
     "message": "Hızlı erişim — kategoriler"
   },
   "categoryQuickEmpty": {
-    "message": "Etkinleştir a kategori from search to pin it here."
+    "message": "Buraya sabitlemek için aramadan bir kategoriyi etkinleştirin."
   },
   "noCountriesMatch": {
-    "message": "No ülkeler match that search."
+    "message": "Bu aramayla eşleşen ülke yok."
   },
   "noCategoriesMatch": {
-    "message": "No kategoriler match that search."
+    "message": "Bu aramayla eşleşen kategori yok."
   },
   "languageHeading": {
     "message": "Dil"
@@ -237,13 +237,13 @@
     "message": "Görüntüleme dili"
   },
   "languageHint": {
-    "message": "Ara for a language and select it. Choose Sistem default to follow your browser."
+    "message": "Bir dil arayın ve seçin. Tarayıcınızı izlemek için Sistem varsayılanı seçeneğini seçin."
   },
   "languageSearchPlaceholder": {
     "message": "Dil ara…"
   },
   "currentLanguageHead": {
-    "message": "Geçerli language"
+    "message": "Geçerli dil"
   },
   "languageUseButton": {
     "message": "Kullan"
@@ -252,7 +252,7 @@
     "message": "Aktif"
   },
   "languageSystem": {
-    "message": "Sistem default"
+    "message": "Sistem varsayılanı"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -267,7 +267,7 @@
     "message": "Engelleme"
   },
   "mbChipRemoveAria": {
-    "message": "Kaldır $1 from quick access"
+    "message": "$1 öğesini hızlı erişimden kaldır"
   },
   "themeHeading": {
     "message": "Tema"
@@ -276,7 +276,7 @@
     "message": "Sıfırla Tema"
   },
   "systemThemeLabel": {
-    "message": "Sistem theme"
+    "message": "Sistem teması"
   },
   "themeSystem": {
     "message": "Sistem"
@@ -312,7 +312,7 @@
     "message": "Açılır pencere genişliği"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep engellelists and docs moving."
+    "message": "FitShield gereksiz bir teslimat siparişinden kaçınmanıza yardımcı olduysa, isteğe bağlı destek engelleme listelerini ve belgeleri ayakta tutmaya yardımcı olur."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

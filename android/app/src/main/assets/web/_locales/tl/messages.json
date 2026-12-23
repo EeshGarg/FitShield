@@ -120,7 +120,7 @@
     "message": "$1 ng $2 na mga site ng paghahatid ay pinagana."
   },
   "fastFoodSitesEnabledCount": {
-    "message": "$1 ng $2 fast food sites pinagana."
+    "message": "$1 sa $2 site ng fast food ang pinagana."
   },
   "searchMatchSuffix": {
     "message": " $1 tumugma sa paghahanap."
@@ -144,7 +144,7 @@
     "message": "Piliin kung aling mga built-in na grupo ang aktibo, i-on o i-off ang mga indibidwal na site, at idagdag ang sarili mong mga domain."
   },
   "deliverySitesHeading": {
-    "message": "Mga Delivery Site"
+    "message": "Mga Site ng Paghahatid"
   },
   "fastFoodSitesHeading": {
     "message": "Mga Fast Food Site"
@@ -573,7 +573,7 @@
     "message": "Lapad ng Popup"
   },
   "supportFooterText": {
-    "message": "Kung tinulungan ka ng FitShield na maiwasan ang hindi kinakailangang delivery order, nakakatulong ang opsyonal na suporta na panatilihing gumagalaw ang mga blocklist at doc."
+    "message": "Kung natulungan ka ng FitShield na maiwasan ang hindi kinakailangang order ng paghahatid, nakakatulong ang opsyonal na suporta na panatilihing gumagalaw ang mga listahan ng pagharang at dokumentasyon."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

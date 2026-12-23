@@ -36,10 +36,10 @@
     "message": "Egne sekunder"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long sider stay open after the timer ends."
+    "message": "Velg hvor lenge nettsteder forblir åpne etter at timeren er ferdig."
   },
   "customMinutesLabel": {
-    "message": "Custom minutter"
+    "message": "Egne minutter"
   },
   "startTimeLabel": {
     "message": "Starttid"
@@ -48,7 +48,7 @@
     "message": "Sluttid"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokkering will follow your daily tidsplan when this is enabled."
+    "message": "Blokkering følger din daglige timeplan når dette er aktivert."
   },
   "currentScheduleSummary": {
     "message": "Gjeldende tidsplan: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield blokkering"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategori blokkering"
+    "message": "Land- og kategoriblokkering"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokker whole groups of sider by land or food kategori."
+    "message": "Blokker hele grupper av nettsteder etter land eller matkategori."
   },
   "popupDeliveryLabel": {
     "message": "Leveringssider"
@@ -93,13 +93,13 @@
     "message": "Egne nettsteder"
   },
   "popupCustomSubtitle": {
-    "message": "Legg til your own sider and disable them individually."
+    "message": "Legg til dine egne nettsteder og deaktiver dem enkeltvis."
   },
   "popupScheduleLabel": {
     "message": "Blokker only during tidspland hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Brukful for meal budgets, late-night ordering, or work hours."
+    "message": "Nyttig for matbudsjetter, bestillinger sent på kvelden eller arbeidstid."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blokkering resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Blokkerlist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual sider on or off, and add your own domains."
+    "message": "Velg hvilke innebygde grupper som er aktive, slå enkeltnettsteder av eller på, og legg til egne domener."
   },
   "deliverySitesHeading": {
     "message": "Leveringssider"
@@ -138,7 +138,7 @@
     "message": "Egne nettsteder"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Legg til your own domains and disable them individually."
+    "message": "Legg til dine egne domener og deaktiver dem enkeltvis."
   },
   "showSitesButton": {
     "message": "Vis nettsteder"
@@ -153,10 +153,10 @@
     "message": "Skjul nettsteder"
   },
   "deliveryToggleTitle": {
-    "message": "Aktiver delivery side blokkering"
+    "message": "Aktiver blokkering av leveringssider"
   },
   "fastFoodToggleTitle": {
-    "message": "Aktiver fast food side blokkering"
+    "message": "Aktiver blokkering av hurtigmat-sider"
   },
   "customToggleTitle": {
     "message": "Aktiver blokkering av egne nettsteder"
@@ -165,7 +165,7 @@
     "message": "Legg til et eget nettsted som skal blokkeres"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokkered across all pages."
+    "message": "Oppføringer normaliseres til domener og blokkeres på alle sider."
   },
   "customEmptyDefault": {
     "message": "Ingen egne blokkerte nettsteder ennå. Legg til et domene som example.com over for å begynne å blokkere det."
@@ -174,10 +174,10 @@
     "message": "Ingen egne nettsteder samsvarer med dette søket."
   },
   "emptyDeliverySearch": {
-    "message": "No leveringssider match this search."
+    "message": "Ingen leveringssider samsvarer med dette søket."
   },
   "emptyFastFoodSearch": {
-    "message": "No hurtigmat-sider match this search."
+    "message": "Ingen hurtigmat-sider samsvarer med dette søket."
   },
   "noticeMatched": {
     "message": "$1 $2 samsvarte med «$3»."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the blokkerlist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokkerlist."
+    "message": "$1 ble lagt til i den egne blokkeringslisten."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokkerlist."
+    "message": "$1 ble fjernet fra den egne blokkeringslisten."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokkering"
+    "message": "Land- og kategoriblokkering"
   },
   "metadataIntro": {
-    "message": "Blokker whole groups of sider by the land a brand operates in or the kind of food it serves. These blokkers add to your existing side and custom-URL blokkers."
+    "message": "Blokker hele grupper av nettsteder etter landet et merke opererer i eller typen mat det serverer. Disse blokkeringene kommer i tillegg til dine eksisterende nettsted- og egne nettstedsblokkeringer."
   },
   "blockByCountryLabel": {
     "message": "Blokker etter land"
@@ -210,7 +210,7 @@
     "message": "Hurtigtilgang — land"
   },
   "countryQuickEmpty": {
-    "message": "Aktiver a land from search to pin it here."
+    "message": "Aktiver et land fra søket for å feste det her."
   },
   "blockByCategoryLabel": {
     "message": "Blokker etter kategori"
@@ -225,13 +225,13 @@
     "message": "Hurtigtilgang — kategorier"
   },
   "categoryQuickEmpty": {
-    "message": "Aktiver a kategori from search to pin it here."
+    "message": "Aktiver en kategori fra søket for å feste den her."
   },
   "noCountriesMatch": {
-    "message": "No land match that search."
+    "message": "Ingen land samsvarer med det søket."
   },
   "noCategoriesMatch": {
-    "message": "No kategorier match that search."
+    "message": "Ingen kategorier samsvarer med det søket."
   },
   "languageHeading": {
     "message": "Språk"
@@ -240,13 +240,13 @@
     "message": "Visningsspråk"
   },
   "languageHint": {
-    "message": "Søk for a language and select it. Choose System default to follow your browser."
+    "message": "Søk etter et språk og velg det. Velg Systemstandard for å følge nettleseren din."
   },
   "languageSearchPlaceholder": {
     "message": "Søk etter språk…"
   },
   "currentLanguageHead": {
-    "message": "Gjeldende language"
+    "message": "Gjeldende språk"
   },
   "languageUseButton": {
     "message": "Bruk"
@@ -270,7 +270,7 @@
     "message": "Blokkering"
   },
   "mbChipRemoveAria": {
-    "message": "Fjern $1 from quick access"
+    "message": "Fjern $1 fra hurtigtilgang"
   },
   "themeHeading": {
     "message": "Tema"
@@ -315,7 +315,7 @@
     "message": "Popup-bredde"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokkerlists and docs moving."
+    "message": "Hvis FitShield hjalp deg med å unngå en unødvendig leveringsbestilling, bidrar valgfri støtte til å holde blokkeringslister og dokumentasjon i gang."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

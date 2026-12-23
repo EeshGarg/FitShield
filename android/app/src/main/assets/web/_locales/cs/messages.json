@@ -36,10 +36,10 @@
     "message": "Vlastní sekundy"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long weby stay open after the timer ends."
+    "message": "Vyberte, jak dlouho zůstanou weby otevřené po skončení časovače."
   },
   "customMinutesLabel": {
-    "message": "Custom minuty"
+    "message": "Vlastní minuty"
   },
   "startTimeLabel": {
     "message": "Čas zahájení"
@@ -48,7 +48,7 @@
     "message": "Čas ukončení"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokování will follow your daily plán when this is enabled."
+    "message": "Blokování bude při zapnutí dodržovat váš denní plán."
   },
   "currentScheduleSummary": {
     "message": "Aktuální plán: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield blokátor"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategorie blokovating"
+    "message": "Blokování podle země a kategorie"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokovat whole groups of weby by země or food kategorie."
+    "message": "Blokujte celé skupiny webů podle země nebo kategorie jídla."
   },
   "popupDeliveryLabel": {
     "message": "Doručovací weby"
@@ -93,13 +93,13 @@
     "message": "Vlastní weby"
   },
   "popupCustomSubtitle": {
-    "message": "Přidat your own weby and disable them individually."
+    "message": "Přidejte vlastní weby a vypínejte je jednotlivě."
   },
   "popupScheduleLabel": {
     "message": "Blokovat only during plánd hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Použítful for meal budgets, late-night ordering, or work hours."
+    "message": "Užitečné pro rozpočty na jídlo, noční objednávky nebo pracovní dobu."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blokování resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Blokovatlist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual weby on or off, and add your own domains."
+    "message": "Vyberte, které vestavěné skupiny jsou aktivní, jednotlivé weby zapínejte nebo vypínejte a přidejte vlastní domény."
   },
   "deliverySitesHeading": {
     "message": "Doručovací weby"
@@ -138,7 +138,7 @@
     "message": "Vlastní weby"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Přidat your own domains and disable them individually."
+    "message": "Přidejte vlastní domény a vypínejte je jednotlivě."
   },
   "showSitesButton": {
     "message": "Zobrazit weby"
@@ -153,10 +153,10 @@
     "message": "Skrýt weby"
   },
   "deliveryToggleTitle": {
-    "message": "Povolit delivery web blokovating"
+    "message": "Povolit blokování doručovacích webů"
   },
   "fastFoodToggleTitle": {
-    "message": "Povolit fast food web blokovating"
+    "message": "Povolit blokování webů rychlého občerstvení"
   },
   "customToggleTitle": {
     "message": "Povolit blokování vlastních webů"
@@ -165,7 +165,7 @@
     "message": "Přidat vlastní web k blokování"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokovated across all pages."
+    "message": "Položky se normalizují na domény a blokují se na všech stránkách."
   },
   "customEmptyDefault": {
     "message": "Zatím žádné vlastní blokované weby. Výše přidejte doménu jako example.com a začněte ji blokovat."
@@ -174,10 +174,10 @@
     "message": "Tomuto hledání neodpovídají žádné vlastní weby."
   },
   "emptyDeliverySearch": {
-    "message": "No doručovací weby match this search."
+    "message": "Tomuto hledání neodpovídají žádné doručovací weby."
   },
   "emptyFastFoodSearch": {
-    "message": "No weby rychlého občerstvení match this search."
+    "message": "Tomuto hledání neodpovídají žádné weby rychlého občerstvení."
   },
   "noticeMatched": {
     "message": "$1 $2 odpovídá „$3“."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the blokovatlist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokovatlist."
+    "message": "$1 bylo přidáno do vlastního seznamu blokování."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokovatlist."
+    "message": "$1 bylo odebráno z vlastního seznamu blokování."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokování"
+    "message": "Blokování podle země a kategorie"
   },
   "metadataIntro": {
-    "message": "Blokovat whole groups of weby by the země a brand operates in or the kind of food it serves. These blokovats add to your existing web and custom-URL blokovats."
+    "message": "Blokujte celé skupiny webů podle země, ve které značka působí, nebo druhu jídla, které nabízí. Tyto bloky se přidávají k vašim stávajícím blokům webů a vlastních webů."
   },
   "blockByCountryLabel": {
     "message": "Blokovat podle země"
@@ -210,7 +210,7 @@
     "message": "Rychlý přístup — země"
   },
   "countryQuickEmpty": {
-    "message": "Povolit a země from search to pin it here."
+    "message": "Povolte zemi z vyhledávání a připněte ji sem."
   },
   "blockByCategoryLabel": {
     "message": "Blokovat podle kategorie"
@@ -225,13 +225,13 @@
     "message": "Rychlý přístup — kategorie"
   },
   "categoryQuickEmpty": {
-    "message": "Povolit a kategorie from search to pin it here."
+    "message": "Povolte kategorii z vyhledávání a připněte ji sem."
   },
   "noCountriesMatch": {
-    "message": "No země match that search."
+    "message": "Tomuto hledání neodpovídají žádné země."
   },
   "noCategoriesMatch": {
-    "message": "No kategorie match that search."
+    "message": "Tomuto hledání neodpovídají žádné kategorie."
   },
   "languageHeading": {
     "message": "Jazyk"
@@ -240,13 +240,13 @@
     "message": "Jazyk zobrazení"
   },
   "languageHint": {
-    "message": "Hledat for a language and select it. Choose Systém default to follow your browser."
+    "message": "Vyhledejte jazyk a vyberte jej. Zvolte Výchozí systémový, aby se použil jazyk prohlížeče."
   },
   "languageSearchPlaceholder": {
     "message": "Hledat jazyky…"
   },
   "currentLanguageHead": {
-    "message": "Aktuální language"
+    "message": "Aktuální jazyk"
   },
   "languageUseButton": {
     "message": "Použít"
@@ -255,7 +255,7 @@
     "message": "Aktivní"
   },
   "languageSystem": {
-    "message": "Systém default"
+    "message": "Výchozí systémový"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Blokování"
   },
   "mbChipRemoveAria": {
-    "message": "Odebrat $1 from quick access"
+    "message": "Odebrat $1 z rychlého přístupu"
   },
   "themeHeading": {
     "message": "Motiv"
@@ -279,7 +279,7 @@
     "message": "Resetovat Motiv"
   },
   "systemThemeLabel": {
-    "message": "Systém theme"
+    "message": "Motiv systému"
   },
   "themeSystem": {
     "message": "Systém"
@@ -315,7 +315,7 @@
     "message": "Šířka okna"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokovatlists and docs moving."
+    "message": "Pokud vám FitShield pomohl vyhnout se zbytečné objednávce doručení, volitelná podpora pomáhá udržovat seznamy blokování a dokumentaci v chodu."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"

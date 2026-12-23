@@ -36,10 +36,10 @@
     "message": "Omat sekunnit"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long sivustot stay open after the timer ends."
+    "message": "Valitse, kuinka kauan sivustot pysyvät auki ajastimen päätyttyä."
   },
   "customMinutesLabel": {
-    "message": "Custom minuuttia"
+    "message": "Omat minuutit"
   },
   "startTimeLabel": {
     "message": "Aloitusaika"
@@ -48,7 +48,7 @@
     "message": "Päättymisaika"
   },
   "scheduleDefaultSummary": {
-    "message": "Estäminen will follow your daily aikataulu when this is enabled."
+    "message": "Esto noudattaa päivittäistä aikatauluasi, kun tämä on käytössä."
   },
   "currentScheduleSummary": {
     "message": "Nykyinen aikataulu: $1."
@@ -72,10 +72,10 @@
     "message": "FitShield estäjä"
   },
   "popupMetadataLabel": {
-    "message": "Country & luokka estäing"
+    "message": "Maa- ja luokkaesto"
   },
   "popupMetadataSubtitle": {
-    "message": "Estä whole groups of sivustot by maa or food luokka."
+    "message": "Estä kokonaisia sivustoryhmiä maan tai ruokaluokan mukaan."
   },
   "popupDeliveryLabel": {
     "message": "Toimitussivustot"
@@ -93,13 +93,13 @@
     "message": "Omat sivustot"
   },
   "popupCustomSubtitle": {
-    "message": "Lisää your own sivustot and disable them individually."
+    "message": "Lisää omia sivustoja ja poista ne käytöstä yksitellen."
   },
   "popupScheduleLabel": {
     "message": "Estä only during aikataulud hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Käytäful for meal budgets, late-night ordering, or work hours."
+    "message": "Hyödyllinen ruokabudjeteille, myöhäisille tilauksille tai työajoille."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Estäminen resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Estälist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual sivustot on or off, and add your own domains."
+    "message": "Valitse, mitkä sisäänrakennetut ryhmät ovat aktiivisia, kytke yksittäisiä sivustoja päälle tai pois ja lisää omia verkkotunnuksia."
   },
   "deliverySitesHeading": {
     "message": "Toimitussivustot"
@@ -138,7 +138,7 @@
     "message": "Omat sivustot"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Lisää your own domains and disable them individually."
+    "message": "Lisää omia verkkotunnuksia ja poista ne käytöstä yksitellen."
   },
   "showSitesButton": {
     "message": "Näytä sivustot"
@@ -153,10 +153,10 @@
     "message": "Piilota sivustot"
   },
   "deliveryToggleTitle": {
-    "message": "Ota käyttöön delivery sivusto estäing"
+    "message": "Ota käyttöön toimitussivustojen esto"
   },
   "fastFoodToggleTitle": {
-    "message": "Ota käyttöön fast food sivusto estäing"
+    "message": "Ota käyttöön pikaruokasivustojen esto"
   },
   "customToggleTitle": {
     "message": "Ota omien sivustojen esto käyttöön"
@@ -165,7 +165,7 @@
     "message": "Lisää oma estettävä sivusto"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and estäed across all pages."
+    "message": "Syötteet normalisoidaan verkkotunnuksiksi ja estetään kaikilla sivuilla."
   },
   "customEmptyDefault": {
     "message": "Ei vielä omia estettyjä sivustoja. Lisää yllä verkkotunnus, kuten example.com, aloittaaksesi sen eston."
@@ -174,10 +174,10 @@
     "message": "Mikään oma sivusto ei vastaa hakua."
   },
   "emptyDeliverySearch": {
-    "message": "No toimitussivustot match this search."
+    "message": "Mikään toimitussivusto ei vastaa tätä hakua."
   },
   "emptyFastFoodSearch": {
-    "message": "No pikaruokasivustot match this search."
+    "message": "Mikään pikaruokasivusto ei vastaa tätä hakua."
   },
   "noticeMatched": {
     "message": "$1 $2 vastasi hakua \"$3\"."
@@ -186,16 +186,16 @@
     "message": "$1 is already on the estälist, so it has been re-enabled."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom estälist."
+    "message": "$1 lisättiin omaan estolistaan."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom estälist."
+    "message": "$1 poistettiin omasta estolistasta."
   },
   "metadataHeading": {
-    "message": "Country & Category Estäminen"
+    "message": "Maa- ja luokkaesto"
   },
   "metadataIntro": {
-    "message": "Estä whole groups of sivustot by the maa a brand operates in or the kind of food it serves. These estäs add to your existing sivusto and custom-URL estäs."
+    "message": "Estä kokonaisia sivustoryhmiä sen maan mukaan, jossa brändi toimii, tai tarjoamansa ruoan mukaan. Nämä estot lisätään nykyisiin sivusto- ja omien sivustojen estoihisi."
   },
   "blockByCountryLabel": {
     "message": "Estä maan mukaan"
@@ -210,7 +210,7 @@
     "message": "Pikakäyttö — maat"
   },
   "countryQuickEmpty": {
-    "message": "Ota käyttöön a maa from search to pin it here."
+    "message": "Ota haussa käyttöön maa kiinnittääksesi sen tähän."
   },
   "blockByCategoryLabel": {
     "message": "Estä luokan mukaan"
@@ -225,13 +225,13 @@
     "message": "Pikakäyttö — luokat"
   },
   "categoryQuickEmpty": {
-    "message": "Ota käyttöön a luokka from search to pin it here."
+    "message": "Ota haussa käyttöön luokka kiinnittääksesi sen tähän."
   },
   "noCountriesMatch": {
-    "message": "No maat match that search."
+    "message": "Mikään maa ei vastaa tuota hakua."
   },
   "noCategoriesMatch": {
-    "message": "No luokat match that search."
+    "message": "Mikään luokka ei vastaa tuota hakua."
   },
   "languageHeading": {
     "message": "Kieli"
@@ -240,13 +240,13 @@
     "message": "Näyttökieli"
   },
   "languageHint": {
-    "message": "Hae for a language and select it. Choose Järjestelmä default to follow your browser."
+    "message": "Hae kieltä ja valitse se. Valitse Järjestelmän oletus, jos haluat noudattaa selaimen kieltä."
   },
   "languageSearchPlaceholder": {
     "message": "Hae kieliä…"
   },
   "currentLanguageHead": {
-    "message": "Nykyinen language"
+    "message": "Nykyinen kieli"
   },
   "languageUseButton": {
     "message": "Käytä"
@@ -255,7 +255,7 @@
     "message": "Aktiivinen"
   },
   "languageSystem": {
-    "message": "Järjestelmä default"
+    "message": "Järjestelmän oletus"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Estäminen"
   },
   "mbChipRemoveAria": {
-    "message": "Poista $1 from quick access"
+    "message": "Poista $1 pikakäytöstä"
   },
   "themeHeading": {
     "message": "Teema"
@@ -279,7 +279,7 @@
     "message": "Nollaa Teema"
   },
   "systemThemeLabel": {
-    "message": "Järjestelmä theme"
+    "message": "Järjestelmän teema"
   },
   "themeSystem": {
     "message": "Järjestelmä"
@@ -315,7 +315,7 @@
     "message": "Ponnahdusikkunan leveys"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep estälists and docs moving."
+    "message": "Jos FitShield auttoi sinua välttämään turhan toimitustilauksen, vapaaehtoinen tuki auttaa pitämään estolistat ja dokumentaation ajan tasalla."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
