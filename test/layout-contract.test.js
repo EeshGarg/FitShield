@@ -394,7 +394,7 @@ test("Chromium: a normal viewport gains no horizontal scrollbar", { concurrency:
 
 const NO_FIREFOX = !findFirefox();
 
-test("Firefox: the floor is in force, at the narrowest window Firefox will give", { concurrency: 1 }, async (t) => {
+test("Firefox: the floor is in force, at the narrowest window Firefox will give", { concurrency: 1, timeout: 600000 }, async (t) => {
   if (NO_FIREFOX) {
     t.skip("no Firefox found");
     return;
@@ -405,43 +405,60 @@ test("Firefox: the floor is in force, at the narrowest window Firefox will give"
   // for 120 and it produces roughly 500 — which is exactly why this regression
   // could not be reproduced here, and why the assertion below is about the floor
   // holding rather than about reaching a sub-floor viewport.
-  const firefox = await launchFirefox({
-    extensionDir: packages.firefox,
-    extraArgs: ["-width", "120", "-height", "760"]
-  });
+  // A wedged Remote Agent (named BiDi timeout, browser already reaped by the
+  // launcher) is a start-up failure, not a layout result: retry the launch, and
+  // let the last error surface if it never comes up. Assertions are untouched.
+  // Only infrastructure failures (a BiDi timeout, a Firefox that will not start)
+  // are retried; an assertion about the floor is never retried.
+  for (let attempt = 1; ; attempt++) {
+    let firefox = null;
 
-  try {
-    const page = await firefox.newPage();
+    try {
+      firefox = await launchFirefox({
+        extensionDir: packages.firefox,
+        extraArgs: ["-width", "120", "-height", "760"]
+      });
+      const page = await firefox.newPage();
 
-    for (const surface of SURFACES) {
-      await page.goto(firefox.url(surface), 900);
+      for (const surface of SURFACES) {
+        await page.goto(firefox.url(surface), 900);
 
-      const seen = JSON.parse(
-        await page.evaluate(`(() => {
-          const doc = document.documentElement;
-          const applied = getComputedStyle(doc).minWidth;
-          return JSON.stringify({
-            body: Math.round(document.body.getBoundingClientRect().width),
-            clientWidth: doc.clientWidth,
-            minWidth: applied
-          });
-        })()`)
-      );
+        const seen = JSON.parse(
+          await page.evaluate(`(() => {
+            const doc = document.documentElement;
+            const applied = getComputedStyle(doc).minWidth;
+            return JSON.stringify({
+              body: Math.round(document.body.getBoundingClientRect().width),
+              clientWidth: doc.clientWidth,
+              minWidth: applied
+            });
+          })()`)
+        );
 
-      // The contract is loaded and computed, not merely present on disk.
-      assert.equal(
-        seen.minWidth,
-        `${FLOOR}px`,
-        `${surface}: Firefox computed min-width "${seen.minWidth}" — the contract did not apply`
-      );
-      assert.ok(
-        seen.body >= FLOOR,
-        `${surface}: body laid out at ${seen.body}px in a ${seen.clientWidth}px viewport, below the floor`
-      );
+        // The contract is loaded and computed, not merely present on disk.
+        assert.equal(
+          seen.minWidth,
+          `${FLOOR}px`,
+          `${surface}: Firefox computed min-width "${seen.minWidth}" — the contract did not apply`
+        );
+        assert.ok(
+          seen.body >= FLOOR,
+          `${surface}: body laid out at ${seen.body}px in a ${seen.clientWidth}px viewport, below the floor`
+        );
+      }
+
+      await page.close();
+      return;
+    } catch (error) {
+      const infrastructure = error.code !== "ERR_ASSERTION" && error.code !== "NO_BROWSER" && /BiDi|Firefox|Remote Agent/.test(String(error.message));
+
+      if (!infrastructure || attempt >= 3) {
+        throw error;
+      }
+    } finally {
+      if (firefox) {
+        await firefox.close();
+      }
     }
-
-    await page.close();
-  } finally {
-    await firefox.close();
   }
 });
