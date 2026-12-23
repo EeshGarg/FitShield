@@ -27,13 +27,13 @@
     "message": "View Bllokolist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Kohëzgjatja e kohëmatësit"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Vazhdo appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Sekonda të personalizuara"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long faqe stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minuta"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Koha e fillimit"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Koha e përfundimit"
   },
   "scheduleDefaultSummary": {
     "message": "Bllokimi will follow your daily orari when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No faqe fast food match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 përputhen me \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the bllokolist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Gjuha"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Gjuha e shfaqjes"
   },
   "languageHint": {
     "message": "Kërko for a language and select it. Choose Sistemi default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Importo të dhënat dhe cilësimet"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Cilësimet u eksportuan."
   },
   "blockReasonDomain": {
     "message": "Sajti"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Ushqim Korean"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

@@ -603,7 +603,7 @@
     "message": "Importar dados e configurações"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Configurações exportadas."
   },
   "blockReasonDomain": {
     "message": "Site"

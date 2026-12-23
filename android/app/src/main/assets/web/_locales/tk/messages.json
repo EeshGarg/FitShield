@@ -597,7 +597,7 @@
     "message": "Maglumatlary we sazlamalary import et"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Sazlamalar eksport edildi."
   },
   "blockReasonDomain": {
     "message": "Sahypa"
@@ -789,7 +789,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Koreý Nahary"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

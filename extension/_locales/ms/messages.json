@@ -594,7 +594,7 @@
     "message": "Import data dan tetapan"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Tetapan dieksport."
   },
   "blockReasonDomain": {
     "message": "Tapak"

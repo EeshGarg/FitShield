@@ -27,13 +27,13 @@
     "message": "View Blockeralist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Timerns längd"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Fortsätt appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Egna sekunder"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long webbplatser stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minutr"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Starttid"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Sluttid"
   },
   "scheduleDefaultSummary": {
     "message": "Blockeraerareing will follow your daily schema when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No snabbmatsidor match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 matchade \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blockeralist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Språk"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Visningsspråk"
   },
   "languageHint": {
     "message": "Sök for a language and select it. Choose System default to follow your browser."
@@ -255,7 +255,7 @@
     "message": "Aktiv"
   },
   "languageSystem": {
-    "message": "System default"
+    "message": "Systemstandard"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -279,7 +279,7 @@
     "message": "Återställ Tema"
   },
   "systemThemeLabel": {
-    "message": "System theme"
+    "message": "Systemtema"
   },
   "themeSystem": {
     "message": "System"
@@ -336,7 +336,7 @@
     "message": "Importera data och inställningar"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Inställningar exporterade."
   },
   "blockReasonDomain": {
     "message": "Webbplats"

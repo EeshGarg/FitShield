@@ -27,13 +27,13 @@
     "message": "View Blocáillist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Fad an ama"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Lean ar aghaidh appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Soicindí saincheaptha"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long suíomhanna stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom nóiméid"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Am tosaigh"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Am deiridh"
   },
   "scheduleDefaultSummary": {
     "message": "Blocáil will follow your daily sceideal when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No suíomhanna mearbhia match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "Mheaitseáil $1 $2 le \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blocáillist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Teanga"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Teanga taispeána"
   },
   "languageHint": {
     "message": "Cuardaigh for a language and select it. Choose Córas default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Iompórtáil sonraí agus socruithe"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Easpórtáladh na socruithe."
   },
   "blockReasonDomain": {
     "message": "Suíomh"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Bia Cóiréach"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

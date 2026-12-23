@@ -597,7 +597,7 @@
     "message": "នាំចូលទិន្នន័យ និងការកំណត់"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "បានទាញចេញការកំណត់។"
   },
   "blockReasonDomain": {
     "message": "គេហទំព័រ"
@@ -789,10 +789,10 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "អាហារកូរ៉េ"
   },
   "catLabelFastCasual": {
-    "message": "Fast Casual"
+    "message": "ភោជនីយដ្ឋានរហ័សធម្មតា"
   },
   "catLabelGrocery": {
     "message": "Grocery"

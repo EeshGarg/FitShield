@@ -27,13 +27,13 @@
     "message": "View Blocheazălist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Durata cronometrului"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Continuă appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Secunde personalizate"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long site-uri stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minut"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Ora de început"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Ora de sfârșit"
   },
   "scheduleDefaultSummary": {
     "message": "Blocare will follow your daily program when this is enabled."
@@ -177,7 +177,7 @@
     "message": "No site-uri fast food match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 au corespuns cu „$3”."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blocheazălist, so it has been re-enabled."
@@ -234,7 +234,7 @@
     "message": "Limbă"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Limba de afișare"
   },
   "languageHint": {
     "message": "Caută for a language and select it. Choose Sistem default to follow your browser."
@@ -333,7 +333,7 @@
     "message": "Importă datele și setările"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Setările au fost exportate."
   },
   "blockReasonDomain": {
     "message": "Site"
@@ -525,7 +525,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Mâncare Coreeană"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

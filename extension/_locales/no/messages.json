@@ -27,13 +27,13 @@
     "message": "View Blokkerlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Varighet for timer"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Fortsett appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Egne sekunder"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long sider stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minutter"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Starttid"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Sluttid"
   },
   "scheduleDefaultSummary": {
     "message": "Blokkering will follow your daily tidsplan when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No hurtigmat-sider match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 samsvarte med «$3»."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokkerlist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Språk"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Visningsspråk"
   },
   "languageHint": {
     "message": "Søk for a language and select it. Choose System default to follow your browser."
@@ -255,7 +255,7 @@
     "message": "Aktiv"
   },
   "languageSystem": {
-    "message": "System default"
+    "message": "Systemstandard"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -279,7 +279,7 @@
     "message": "Tilbakestill Tema"
   },
   "systemThemeLabel": {
-    "message": "System theme"
+    "message": "Systemtema"
   },
   "themeSystem": {
     "message": "System"
@@ -336,7 +336,7 @@
     "message": "Importer data og innstillinger"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Innstillinger eksportert."
   },
   "blockReasonDomain": {
     "message": "Nettsted"

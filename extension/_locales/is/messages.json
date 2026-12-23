@@ -27,13 +27,13 @@
     "message": "View Lokalist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Lengd teljara"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Halda áfram appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Sérsniðnar sekúndur"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long síður stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom mínútur"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Upphafstími"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Lokatími"
   },
   "scheduleDefaultSummary": {
     "message": "Lokun will follow your daily áætlun when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No skyndibitasíður match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 passaði við \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the lokalist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Tungumál"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Birtingartungumál"
   },
   "languageHint": {
     "message": "Leita for a language and select it. Choose Kerfi default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Flytja inn gögn og stillingar"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Stillingar fluttar út."
   },
   "blockReasonDomain": {
     "message": "Vefur"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Kóreskur Matur"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

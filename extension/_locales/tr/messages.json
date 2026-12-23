@@ -27,13 +27,13 @@
     "message": "View Engellelist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Zamanlayıcı süresi"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Devam et appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Özel saniye"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long siteler stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom dakika"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Başlangıç saati"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Bitiş saati"
   },
   "scheduleDefaultSummary": {
     "message": "Engelleme will follow your daily program when this is enabled."
@@ -177,7 +177,7 @@
     "message": "No fast food siteleri match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 \"$3\" ile eşleşti."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the engellelist, so it has been re-enabled."
@@ -234,7 +234,7 @@
     "message": "Dil"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Görüntüleme dili"
   },
   "languageHint": {
     "message": "Ara for a language and select it. Choose Sistem default to follow your browser."
@@ -333,7 +333,7 @@
     "message": "Verileri ve ayarları içe aktar"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Ayarlar dışa aktarıldı."
   },
   "blockReasonDomain": {
     "message": "Site"

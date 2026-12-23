@@ -27,22 +27,22 @@
     "message": "View Blokkerenlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Timerduur"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Doorgaan appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Eigen seconden"
   },
   "customMinutesLabel": {
     "message": "Custom minuutn"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Starttijd"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Eindtijd"
   },
   "scheduleDefaultSummary": {
     "message": "Blokkeren will follow your daily schema when this is enabled."
@@ -171,7 +171,7 @@
     "message": "No fastfoodsites match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 kwamen overeen met \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokkerenlist, so it has been re-enabled."
@@ -228,7 +228,7 @@
     "message": "Taal"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Weergavetaal"
   },
   "languageHint": {
     "message": "Zoeken for a language and select it. Choose Systeem default to follow your browser."
@@ -327,7 +327,7 @@
     "message": "Gegevens en instellingen importeren"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Instellingen geëxporteerd."
   },
   "blockReasonDomain": {
     "message": "Site"

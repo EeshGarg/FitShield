@@ -27,13 +27,13 @@
     "message": "View Bloccalist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Durata del timer"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Continua appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Secondi personalizzati"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long siti stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minuti"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Ora di inizio"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Ora di fine"
   },
   "scheduleDefaultSummary": {
     "message": "Blocco will follow your daily programma when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No siti fast food match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 corrispondono a \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the bloccalist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Lingua"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Lingua di visualizzazione"
   },
   "languageHint": {
     "message": "Cerca for a language and select it. Choose Sistema default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Importa dati e impostazioni"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Impostazioni esportate."
   },
   "blockReasonDomain": {
     "message": "Sito"

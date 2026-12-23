@@ -27,13 +27,13 @@
     "message": "View Blokkeerlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Tydhouer-duur"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Gaan voort appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Eie sekondes"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long werwe stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minuut"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Begintyd"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Eindtyd"
   },
   "scheduleDefaultSummary": {
     "message": "Blokkering will follow your daily skedule when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No kitskoswerwe match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 het by \"$3\" gepas."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokkeerlist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Taal"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Vertoontaal"
   },
   "languageHint": {
     "message": "Soek for a language and select it. Choose Stelsel default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Voer data en instellings in"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Instellings uitgevoer."
   },
   "blockReasonDomain": {
     "message": "Werf"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Koreaanse Kos"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

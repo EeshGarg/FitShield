@@ -81,7 +81,7 @@
     "message": "Mga setting"
   },
   "popupBlockerTitle": {
-    "message": "FitShield blocker"
+    "message": "Tagaharang ng FitShield"
   },
   "popupMetadataLabel": {
     "message": "Pag-block ng bansa at kategorya"
@@ -594,7 +594,7 @@
     "message": "I-import ang data at mga setting"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Na-export ang mga setting."
   },
   "blockReasonDomain": {
     "message": "Site"
@@ -648,7 +648,7 @@
     "message": "Mga kulay ng tema at light/dark mode."
   },
   "factoryResetButton": {
-    "message": "Factory reset"
+    "message": "I-reset sa factory settings"
   },
   "factoryResetHint": {
     "message": "Burahin ang lahat at ibalik ang FitShield sa bagong install."
@@ -786,7 +786,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Pagkaing Koreano"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

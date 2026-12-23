@@ -27,13 +27,13 @@
     "message": "View Blokuotilist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Laikmačio trukmė"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Tęsti appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Pasirinktinės sekundės"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long svetainės stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minutės"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Pradžios laikas"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Pabaigos laikas"
   },
   "scheduleDefaultSummary": {
     "message": "Blokavimas will follow your daily tvarkaraštis when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No greito maisto svetainės match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 atitiko „$3“."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokuotilist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Kalba"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Rodymo kalba"
   },
   "languageHint": {
     "message": "Ieškoti for a language and select it. Choose Sistema default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Importuoti duomenis ir nustatymus"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Nustatymai eksportuoti."
   },
   "blockReasonDomain": {
     "message": "Svetainė"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korėjietiška Virtuvė"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

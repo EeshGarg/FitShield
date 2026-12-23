@@ -27,13 +27,13 @@
     "message": "View Blokerlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Timerens varighed"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Fortsæt appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Egne sekunder"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long sider stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minutter"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Starttidspunkt"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Sluttidspunkt"
   },
   "scheduleDefaultSummary": {
     "message": "Blokering will follow your daily tidsplan when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No fastfood-sider match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 matchede \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokerlist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Sprog"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Visningssprog"
   },
   "languageHint": {
     "message": "Søg for a language and select it. Choose System default to follow your browser."
@@ -255,7 +255,7 @@
     "message": "Aktiv"
   },
   "languageSystem": {
-    "message": "System default"
+    "message": "Systemstandard"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -279,7 +279,7 @@
     "message": "Nulstil Tema"
   },
   "systemThemeLabel": {
-    "message": "System theme"
+    "message": "Systemtema"
   },
   "themeSystem": {
     "message": "System"
@@ -336,7 +336,7 @@
     "message": "Importér data og indstillinger"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Indstillinger eksporteret."
   },
   "blockReasonDomain": {
     "message": "Websted"

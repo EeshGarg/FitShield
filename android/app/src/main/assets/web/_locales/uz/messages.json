@@ -597,7 +597,7 @@
     "message": "Ma'lumotlar va sozlamalarni import qilish"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Sozlamalar eksport qilindi."
   },
   "blockReasonDomain": {
     "message": "Sayt"
@@ -789,7 +789,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Koreys Taomlari"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

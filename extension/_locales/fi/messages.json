@@ -27,13 +27,13 @@
     "message": "View Estälist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Ajastimen kesto"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Jatka appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Omat sekunnit"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long sivustot stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minuuttia"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Aloitusaika"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Päättymisaika"
   },
   "scheduleDefaultSummary": {
     "message": "Estäminen will follow your daily aikataulu when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No pikaruokasivustot match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 vastasi hakua \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the estälist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Kieli"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Näyttökieli"
   },
   "languageHint": {
     "message": "Hae for a language and select it. Choose Järjestelmä default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Tuo tiedot ja asetukset"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Asetukset viety."
   },
   "blockReasonDomain": {
     "message": "Sivusto"

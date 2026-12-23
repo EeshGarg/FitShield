@@ -594,7 +594,7 @@
     "message": "Impor data dan pengaturan"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Pengaturan diekspor."
   },
   "blockReasonDomain": {
     "message": "Situs"

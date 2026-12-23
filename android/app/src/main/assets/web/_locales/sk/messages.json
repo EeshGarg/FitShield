@@ -27,13 +27,13 @@
     "message": "View Blokovaťlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Trvanie časovača"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Pokračovať appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Vlastné sekundy"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long stránky stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minúty"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Čas začiatku"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Čas ukončenia"
   },
   "scheduleDefaultSummary": {
     "message": "Blokovanie will follow your daily plán when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No stránky rýchleho občerstvenia match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 zodpovedá „$3“."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokovaťlist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Jazyk"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Jazyk zobrazenia"
   },
   "languageHint": {
     "message": "Hľadať for a language and select it. Choose Systém default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Importovať údaje a nastavenia"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Nastavenia boli exportované."
   },
   "blockReasonDomain": {
     "message": "Web"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Kórejské Jedlo"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

@@ -597,7 +597,7 @@
     "message": "ນຳເຂົ້າຂໍ້ມູນ ແລະ ການຕັ້ງຄ່າ"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "ສົ່ງອອກການຕັ້ງຄ່າແລ້ວ."
   },
   "blockReasonDomain": {
     "message": "ເວັບໄຊ"
@@ -789,10 +789,10 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "ອາຫານເກົາຫຼີ"
   },
   "catLabelFastCasual": {
-    "message": "Fast Casual"
+    "message": "ຮ້ານອາຫານດ່ວນແບບສະບາຍ"
   },
   "catLabelGrocery": {
     "message": "Grocery"

@@ -27,13 +27,13 @@
     "message": "View Bloquejalist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Durada del temporitzador"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Continua appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Segons personalitzats"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long llocs stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minuts"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Hora d'inici"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Hora de finalització"
   },
   "scheduleDefaultSummary": {
     "message": "Bloqueig will follow your daily programació when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No llocs de menjar ràpid match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 coincideixen amb \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the bloquejalist, so it has been re-enabled."
@@ -234,7 +234,7 @@
     "message": "Idioma"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Idioma de visualització"
   },
   "languageHint": {
     "message": "Cerca for a language and select it. Choose Sistema default to follow your browser."
@@ -333,7 +333,7 @@
     "message": "Importa dades i configuració"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "S'ha exportat la configuració."
   },
   "blockReasonDomain": {
     "message": "Lloc"
@@ -525,7 +525,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Menjar Coreà"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

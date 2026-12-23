@@ -399,7 +399,7 @@
     "message": "Importer les données et paramètres"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Paramètres exportés."
   },
   "blockReasonDomain": {
     "message": "Site"

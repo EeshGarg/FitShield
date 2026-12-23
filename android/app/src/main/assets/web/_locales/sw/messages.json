@@ -606,7 +606,7 @@
     "message": "Leta data na mipangilio"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Mipangilio imehamishwa."
   },
   "blockReasonDomain": {
     "message": "Tovuti"
@@ -798,7 +798,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Chakula cha Kikorea"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

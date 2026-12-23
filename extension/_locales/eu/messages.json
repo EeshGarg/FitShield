@@ -27,13 +27,13 @@
     "message": "View Blokeatulist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Tenporizadorearen iraupena"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Jarraitu appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Segundo pertsonalizatuak"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long guneak stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minutu"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Hasierako ordua"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Amaierako ordua"
   },
   "scheduleDefaultSummary": {
     "message": "Blokeoa will follow your daily ordutegia when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No janari azkarreko guneak match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 bat etorri dira \"$3\" terminoarekin."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokeatulist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Hizkuntza"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Bistaratze-hizkuntza"
   },
   "languageHint": {
     "message": "Bilatu for a language and select it. Choose Sistema default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Inportatu datuak eta ezarpenak"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Ezarpenak esportatu dira."
   },
   "blockReasonDomain": {
     "message": "Gunea"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korear Janaria"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

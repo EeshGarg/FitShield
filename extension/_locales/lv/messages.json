@@ -27,13 +27,13 @@
     "message": "View Bloķētlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Taimera ilgums"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Turpināt appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Pielāgotas sekundes"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long vietnes stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minūtes"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Sākuma laiks"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Beigu laiks"
   },
   "scheduleDefaultSummary": {
     "message": "Bloķēšana will follow your daily grafiks when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No ātrās ēdināšanas vietnes match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 atbilda “$3”."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the bloķētlist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Valoda"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Attēlošanas valoda"
   },
   "languageHint": {
     "message": "Meklēt for a language and select it. Choose Sistēma default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Importēt datus un iestatījumus"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Iestatījumi eksportēti."
   },
   "blockReasonDomain": {
     "message": "Vietne"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korejas Virtuve"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

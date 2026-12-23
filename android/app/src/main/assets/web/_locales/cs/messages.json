@@ -27,13 +27,13 @@
     "message": "View Blokovatlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Délka časovače"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Pokračovat appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Vlastní sekundy"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long weby stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minuty"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Čas zahájení"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Čas ukončení"
   },
   "scheduleDefaultSummary": {
     "message": "Blokování will follow your daily plán when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No weby rychlého občerstvení match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 odpovídá „$3“."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokovatlist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Jazyk"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Jazyk zobrazení"
   },
   "languageHint": {
     "message": "Hledat for a language and select it. Choose Systém default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Importovat data a nastavení"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Nastavení bylo exportováno."
   },
   "blockReasonDomain": {
     "message": "Web"

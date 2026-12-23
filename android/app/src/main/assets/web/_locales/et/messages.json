@@ -27,13 +27,13 @@
     "message": "View Blokeerilist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Taimeri kestus"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Jätka appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Kohandatud sekundid"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long saidid stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minutit"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Algusaeg"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Lõppaeg"
   },
   "scheduleDefaultSummary": {
     "message": "Blokeerimine will follow your daily ajakava when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No kiirtoidu saidid match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 vastas otsingule \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokeerilist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Keel"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Kuvakeel"
   },
   "languageHint": {
     "message": "Otsi for a language and select it. Choose Süsteem default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Impordi andmed ja sätted"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Seaded eksporditud."
   },
   "blockReasonDomain": {
     "message": "Sait"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korea Toit"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

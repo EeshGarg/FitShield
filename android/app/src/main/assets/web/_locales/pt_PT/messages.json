@@ -27,22 +27,22 @@
     "message": "View Bloquearlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Duração do temporizador"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Continuar appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Segundos personalizados"
   },
   "customMinutesLabel": {
     "message": "Custom minutos"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Hora de início"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Hora de fim"
   },
   "scheduleDefaultSummary": {
     "message": "Bloqueio will follow your daily agenda when this is enabled."
@@ -171,7 +171,7 @@
     "message": "No sites de fast food match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 corresponderam a \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the bloquearlist, so it has been re-enabled."
@@ -228,7 +228,7 @@
     "message": "Idioma"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Idioma de apresentação"
   },
   "languageHint": {
     "message": "Pesquisar for a language and select it. Choose Sistema default to follow your browser."
@@ -327,7 +327,7 @@
     "message": "Importar dados e definições"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Definições exportadas."
   },
   "blockReasonDomain": {
     "message": "Site"

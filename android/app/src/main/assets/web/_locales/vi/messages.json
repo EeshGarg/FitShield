@@ -597,7 +597,7 @@
     "message": "Nhập dữ liệu và cài đặt"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Đã xuất cài đặt."
   },
   "blockReasonDomain": {
     "message": "Trang"

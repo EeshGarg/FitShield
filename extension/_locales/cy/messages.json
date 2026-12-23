@@ -27,13 +27,13 @@
     "message": "View Rhwystrolist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Hyd yr amserydd"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Parhau appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Eiliadau personol"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long gwefannau stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom munudau"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Amser dechrau"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Amser gorffen"
   },
   "scheduleDefaultSummary": {
     "message": "Rhwystro will follow your daily amserlen when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No gwefannau bwyd cyflym match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "Roedd $1 $2 yn cyfateb i \"$3\"."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the rhwystrolist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Iaith"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Iaith arddangos"
   },
   "languageHint": {
     "message": "Chwilio for a language and select it. Choose System default to follow your browser."
@@ -255,7 +255,7 @@
     "message": "Gweithredol"
   },
   "languageSystem": {
-    "message": "System default"
+    "message": "Rhagosodiad y system"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -279,7 +279,7 @@
     "message": "Ailosod Thema"
   },
   "systemThemeLabel": {
-    "message": "System theme"
+    "message": "Thema'r system"
   },
   "themeSystem": {
     "message": "System"
@@ -336,7 +336,7 @@
     "message": "Mewnforio data a gosodiadau"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Gosodiadau wedi'u hallforio."
   },
   "blockReasonDomain": {
     "message": "Safle"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Bwyd Corea"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

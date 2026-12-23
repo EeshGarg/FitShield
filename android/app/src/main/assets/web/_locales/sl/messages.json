@@ -27,13 +27,13 @@
     "message": "View Blokirajlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Trajanje časovnika"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Nadaljuj appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Sekunde po meri"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long spletna mesta stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom minuta"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Začetni čas"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Končni čas"
   },
   "scheduleDefaultSummary": {
     "message": "Blokiranje will follow your daily urnik when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No spletna mesta hitre hrane match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 ustreza »$3«."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokirajlist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Jezik"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Jezik prikaza"
   },
   "languageHint": {
     "message": "Išči for a language and select it. Choose Sistem default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Uvozi podatke in nastavitve"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Nastavitve so izvožene."
   },
   "blockReasonDomain": {
     "message": "Spletno mesto"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korejska Hrana"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

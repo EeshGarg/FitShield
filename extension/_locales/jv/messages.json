@@ -594,7 +594,7 @@
     "message": "Impor data lan setelan"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Setelan wis diekspor."
   },
   "blockReasonDomain": {
     "message": "Situs"
@@ -786,7 +786,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Panganan Korea"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"

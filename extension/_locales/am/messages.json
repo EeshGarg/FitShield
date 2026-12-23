@@ -606,7 +606,7 @@
     "message": "ውሂብ እና ቅንብሮችን አስገባ"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "ቅንብሮች ወደ ውጭ ተልከዋል።"
   },
   "blockReasonDomain": {
     "message": "ድረ-ገጽ"
@@ -798,10 +798,10 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "የኮሪያ ምግብ"
   },
   "catLabelFastCasual": {
-    "message": "Fast Casual"
+    "message": "ፈጣን ተራ ምግብ ቤት"
   },
   "catLabelGrocery": {
     "message": "Grocery"

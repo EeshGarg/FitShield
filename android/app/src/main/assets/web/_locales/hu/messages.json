@@ -27,13 +27,13 @@
     "message": "View Blokkoláslist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Időzítő időtartama"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Folytatás appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Egyéni másodpercek"
   },
   "siteOpenTimeHint": {
     "message": "Choose how long oldalak stay open after the timer ends."
@@ -42,10 +42,10 @@
     "message": "Custom perc"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Kezdési idő"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Befejezési idő"
   },
   "scheduleDefaultSummary": {
     "message": "Blokkolás will follow your daily ütemezés when this is enabled."
@@ -180,7 +180,7 @@
     "message": "No gyorséttermi oldalak match this search."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 egyezett a(z) \"$3\" kifejezéssel."
   },
   "alreadyOnBlocklist": {
     "message": "$1 is already on the blokkoláslist, so it has been re-enabled."
@@ -237,7 +237,7 @@
     "message": "Nyelv"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Megjelenítési nyelv"
   },
   "languageHint": {
     "message": "Keresés for a language and select it. Choose Rendszer default to follow your browser."
@@ -336,7 +336,7 @@
     "message": "Adatok és beállítások importálása"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Beállítások exportálva."
   },
   "blockReasonDomain": {
     "message": "Webhely"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Koreai Ételek"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
