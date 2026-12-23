@@ -964,6 +964,17 @@ addCustomSiteButton.addEventListener("click", async () => {
     return;
   }
 
+  // A suffix shared by unrelated sites ("co.uk", "github.io") would interrupt
+  // every one of them. Say so rather than add it.
+  if (core.isSharedSuffix(domain)) {
+    setNotice(tOr(
+      "customSiteSharedSuffix",
+      "“$1” is shared by many unrelated sites, so blocking it would block all of them. Add the site’s own address instead, like example.$1.",
+      [domain]
+    ));
+    return;
+  }
+
   if (addingCustomSite) {
     return;
   }
