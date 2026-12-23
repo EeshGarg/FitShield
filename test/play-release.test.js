@@ -743,9 +743,19 @@ test("the accessibility disclosure is available in the languages the app ships",
    * strings are translated the line has to go.
    */
   const resDir = path.join(ROOT, "android", "app", "src", "main", "res");
+  // A translated strings set is a locale-qualified value directory (values-<ll>,
+  // values-<ll>-r<RR>, or BCP-47 values-b+...) that holds a strings.xml. Resource
+  // qualifiers such as values-night, values-v21, values-land or values-sw600dp are
+  // not translations and must not be counted.
+  const LOCALE_VALUES_DIR = /^values-(?:[a-z]{2,3}(?:-r[A-Z]{2})?|b\+[A-Za-z0-9]+(?:\+[A-Za-z0-9]+)*)$/;
   const translated = fs
     .readdirSync(resDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && /^values-[a-z]{2}/.test(entry.name)).length;
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        LOCALE_VALUES_DIR.test(entry.name) &&
+        fs.existsSync(path.join(resDir, entry.name, "strings.xml"))
+    ).length;
 
   const bundledLocales = fs
     .readdirSync(path.join(ROOT, "android", "app", "src", "main", "assets", "web", "_locales"), {
