@@ -134,6 +134,52 @@
     return SUPPORTED_LOCALES.includes(locale) ? locale : "";
   }
 
+  // Old codes Android and Java still report, and Norwegian's two written forms.
+  const LEGACY_LANGUAGES = { iw: "he", in: "id", jw: "jv", nb: "no", nn: "no", fil: "tl" };
+
+  /**
+   * A device language tag ("fr_FR", "zh_Hans_CN", "es-MX") to the locale
+   * FitShield ships for it, or "".
+   *
+   * Android reports the full tag, region and script included. Only an exact
+   * match was accepted, so a French, German or Japanese phone ("fr_FR",
+   * "de_DE", "ja_JP") loaded English, and an Arabic one was also laid out left
+   * to right. The exact tag still wins; otherwise the language decides, with
+   * the script or region picking between the variants FitShield has.
+   */
+  function resolveDeviceLocale(tag) {
+    const parts = String(tag || "").trim().split(/[-_]/).filter(Boolean);
+
+    if (parts.length === 0) {
+      return "";
+    }
+
+    const exact = normalizeLocale(parts.map((part, index) => (index === 0 ? part.toLowerCase() : part)).join("_"));
+
+    if (exact) {
+      return exact;
+    }
+
+    const language = LEGACY_LANGUAGES[parts[0].toLowerCase()] || parts[0].toLowerCase();
+    const rest = parts.slice(1);
+    const script = (rest.find((part) => /^[A-Za-z]{4}$/.test(part)) || "").toLowerCase();
+    const region = (rest.find((part) => /^([A-Za-z]{2}|\d{3})$/.test(part)) || "").toUpperCase();
+
+    if (language === "zh") {
+      return script === "hant" || (!script && ["TW", "HK", "MO"].includes(region)) ? "zh_TW" : "zh_CN";
+    }
+
+    if (language === "pt") {
+      return region && region !== "BR" ? "pt_PT" : "pt_BR";
+    }
+
+    if (language === "es") {
+      return region && region !== "ES" && region !== "GQ" ? normalizeLocale("es_419") || "es" : "es";
+    }
+
+    return normalizeLocale(language);
+  }
+
   // Resolve positional substitutions the way chrome.i18n does: $1..$9 and $$.
   function applySubstitutions(message, substitutions) {
     if (substitutions == null) {
@@ -500,7 +546,7 @@
     // path so strings come from the bundled _locales files.
     if (!stored && !hasI18n) {
       const ui = (FS && FS.i18n && FS.i18n.getUILanguage) ? FS.i18n.getUILanguage() : "";
-      stored = normalizeLocale(ui) || "en";
+      stored = resolveDeviceLocale(ui) || "en";
     }
 
     await setLanguage(stored);
@@ -538,6 +584,7 @@
     categoryName,
     countryName,
     SUPPORTED_LOCALES,
+    resolveDeviceLocale,
     STORAGE_KEY
   };
 })(typeof self !== "undefined" ? self : globalThis);
