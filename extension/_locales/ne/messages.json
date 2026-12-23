@@ -853,5 +853,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "रेस्टुरेन्ट सफ्टवेयर"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 थपियो र यसलाई अवरुद्ध गर्न अनुकूलन URL हरू सक्रिय गरियो।"
+  },
+  "customSiteSaveFailed": {
+    "message": "त्यो साइट सुरक्षित गर्न सकिएन। तपाईंको ब्लकलिस्ट परिवर्तन भएन।"
+  },
+  "customSitesLimitReached": {
+    "message": "तपाईं $1 अनुकूलन साइटको सीमामा पुग्नुभएको छ। अर्को थप्न एउटा हटाउनुहोस्।"
   }
 }

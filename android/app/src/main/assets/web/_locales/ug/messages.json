@@ -751,5 +751,14 @@
   },
   "catLabelRestaurantGroup": {
     "message": "رېستوران گۇرۇپپىسى"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 قوشۇلدى، ھەمدە ئۇنى توسۇش ئۈچۈن ئىختىيارىي URL ئېچىلدى."
+  },
+  "customSiteSaveFailed": {
+    "message": "بۇ تور بېكەتنى ساقلىغىلى بولمىدى. توسۇش تىزىملىكىڭىز ئۆزگەرمىدى."
+  },
+  "customSitesLimitReached": {
+    "message": "ئىختىيارىي تور بېكەت چېكى $1 غا يەتتىڭىز. باشقىسىنى قوشۇش ئۈچۈن بىرىنى چىقىرىۋېتىڭ."
   }
 }

@@ -841,5 +841,14 @@
   },
   "catLabelRestaurantGroup": {
     "message": "Restoranlar topary"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 goşuldy we ol bloklanar ýaly Ýörite URL-ler açyldy."
+  },
+  "customSiteSaveFailed": {
+    "message": "Ol sahypany ýatda saklap bolmady. Blokirleme sanawyňyz üýtgemedi."
+  },
+  "customSitesLimitReached": {
+    "message": "Siz $1 ýörite sahypa çäklendirmesine ýetdiňiz. Başga birini goşmak üçin birini aýyryň."
   }
 }

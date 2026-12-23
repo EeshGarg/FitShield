@@ -607,5 +607,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Rendelés a helyszínen"
+  },
+  "quickAddEnabledCategory": {
+    "message": "A(z) $1 hozzáadva, és az Egyéni URL-ek be lettek kapcsolva, hogy blokkolva legyen."
+  },
+  "customSiteSaveFailed": {
+    "message": "Nem sikerült menteni az oldalt. A tiltólista nem változott."
+  },
+  "customSitesLimitReached": {
+    "message": "Elérte az egyéni oldalak $1 darabos korlátját. Távolítson el egyet, hogy újat adhasson hozzá."
   }
 }

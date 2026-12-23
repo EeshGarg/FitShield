@@ -865,5 +865,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "הזמנה במתחם"
+  },
+  "quickAddEnabledCategory": {
+    "message": "‏$1 נוסף, ו\"כתובות URL מותאמות\" הופעלו כדי שייחסם."
+  },
+  "customSiteSaveFailed": {
+    "message": "לא ניתן היה לשמור את האתר. רשימת החסימות שלך לא שונתה."
+  },
+  "customSitesLimitReached": {
+    "message": "הגעת למגבלה של $1 אתרים מותאמים. הסר אתר כדי להוסיף אחר."
   }
 }
