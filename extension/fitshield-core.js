@@ -1204,29 +1204,25 @@
     const withoutScheme = text.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
     // Drop path/query/fragment, then userinfo ("user:pw@") and a trailing ":port".
     let host = withoutScheme.split(/[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
-<<<<<<< HEAD
-    host = host.replace(/\.+$/, "");
-    // "www.example.com" is example.com, but "www.co.uk" is not co.uk: stripping
-    // there turned one host into every .co.uk site. Only strip when what is left
-    // is a site of its own. A stored "co.uk" is still read back as it was;
-    // Settings refuses to ADD one (isSharedSuffix).
-    if (host.startsWith("www.") && !isSharedSuffix(host.slice(4))) {
-      host = host.slice(4);
-    }
-=======
     // Same fixed-point rule as the canonical normalizeHostname (FS Engine/
     // hostnames.js): "www.www.a.com" must settle in one call, so strip repeated
     // "www." prefixes and trailing dots until nothing changes.
+    // "www.example.com" is example.com, but "www.co.uk" is not co.uk: stripping
+    // there turned one host into every .co.uk site. Only strip a "www." when what
+    // is left is a site of its own. A stored "co.uk" is still read back as it
+    // was; Settings refuses to ADD one (isSharedSuffix).
     const stripHost = (h) => {
       let prev;
       do {
         prev = h;
-        h = h.replace(/^(?:www\.)+/, "").replace(/\.+$/, "");
+        h = h.replace(/\.+$/, "");
+        if (h.startsWith("www.") && !isSharedSuffix(h.slice(4))) {
+          h = h.slice(4);
+        }
       } while (h !== prev);
       return h;
     };
     host = stripHost(host);
->>>>>>> origin/main
 
     // Unicode IDN -> punycode so it validates and matches browser hostnames.
     if (/[^\x00-\x7f]/.test(host)) {
