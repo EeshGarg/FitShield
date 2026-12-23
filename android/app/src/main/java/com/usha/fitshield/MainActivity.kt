@@ -77,7 +77,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(webView)
 
         WebViewSecurity.harden(webView)
-        webView.webViewClient = WebViewSecurity.client(this, assetLoader)
+        // A new page load (first load, reload, import) has not registered its listener yet.
+        webView.webViewClient = WebViewSecurity.client(this, assetLoader) { pageHandlesResults = false }
         webView.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(m: ConsoleMessage): Boolean {
                 if (BuildConfig.DEBUG) Log.d("FitShieldWeb", "${m.messageLevel()} ${m.message()} @${m.sourceId()}:${m.lineNumber()}")
@@ -100,6 +101,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        pageHandlesResults = false
         importDialog?.dismiss()
         importDialog = null
         WebViewSecurity.destroy(webView, "Android")
@@ -197,7 +199,11 @@ class MainActivity : AppCompatActivity() {
             !ok && reason != "cancelled" -> getString(genericFailureMessage(reason))
             else -> null
         }
-        if (text != null) toast(text)
+        // The page shows failures itself once it has acknowledged its listener; the
+        // native toast is only for failures no page can show (not acknowledged,
+        // activity finishing/destroyed). The result is still queued for lastResult().
+        val pageShowsIt = pageHandlesResults && !isFinishing && !isDestroyed
+        if (text != null && !(pageShowsIt && !ok)) toast(text)
         runOnUiThread {
             if (!isDestroyed) {
                 // json is built by JSONObject from fixed codes, so it is a valid JS literal.
@@ -208,6 +214,10 @@ class MainActivity : AppCompatActivity() {
         }
         return json
     }
+
+    /** Set by the bridge's resultListenerReady(); cleared on every page load. */
+    @Volatile
+    var pageHandlesResults: Boolean = false
 
     private fun genericFailureMessage(reason: String?): Int = when (reason) {
         "consent_required" -> R.string.native_consent_required

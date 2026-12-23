@@ -371,6 +371,14 @@ class WebAppBridge(host: AppCompatActivity) {
         return ok("importSettings")
     }
 
+    /** The page calls this once its `fitshield:native-result` listener is registered.
+     *  From then until the next page load, failures are shown by the page and the
+     *  native toast is suppressed. Never calling it keeps the native toasts. */
+    @JavascriptInterface
+    fun resultListenerReady() {
+        (activity as? MainActivity)?.pageHandlesResults = true
+    }
+
     /** The most recent action result as JSON, or "" if none happened yet. */
     @JavascriptInterface
     fun lastResult(): String = lastResultJson

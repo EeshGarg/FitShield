@@ -76,9 +76,16 @@ internal object WebViewSecurity {
      * other navigation and sub-resource, and forwards a user-tapped https link to
      * the system browser.
      */
-    fun client(activity: Activity, loader: WebViewAssetLoader): WebViewClientCompat {
+    fun client(
+        activity: Activity, loader: WebViewAssetLoader, onPageStarted: (() -> Unit)? = null
+    ): WebViewClientCompat {
         val ref = WeakReference(activity)   // a WebView client must not pin a destroyed Activity
         return object : WebViewClientCompat() {
+            override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+                onPageStarted?.invoke()
+                super.onPageStarted(view, url, favicon)
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 if (isAppOrigin(uri)) return false
