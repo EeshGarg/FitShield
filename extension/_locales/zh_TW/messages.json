@@ -676,5 +676,14 @@
   },
   "warningSentenceEnd": {
     "message": "。"
+  },
+  "quickAddEnabledCategory": {
+    "message": "已加入 $1，並已開啟自訂 URL，使其被封鎖。"
+  },
+  "customSiteSaveFailed": {
+    "message": "無法儲存該網站。你的封鎖清單未變更。"
+  },
+  "customSitesLimitReached": {
+    "message": "你已達到 $1 個自訂網站的上限。請移除一個後再新增其他網站。"
   }
 }

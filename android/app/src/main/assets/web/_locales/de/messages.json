@@ -877,5 +877,14 @@
   },
   "catLabelRecipe": {
     "message": "Rezepte"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 wurde hinzugefügt und „Eigene URLs“ wurde eingeschaltet, damit es gesperrt wird."
+  },
+  "customSiteSaveFailed": {
+    "message": "Diese Website konnte nicht gespeichert werden. Deine Sperrliste wurde nicht geändert."
+  },
+  "customSitesLimitReached": {
+    "message": "Du hast das Limit von $1 eigenen Websites erreicht. Entferne eine, um eine weitere hinzuzufügen."
   }
 }

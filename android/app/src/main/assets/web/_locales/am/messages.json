@@ -853,5 +853,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "የምግብ ቤት ሶፍትዌር"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ URLs ተከፍቷል።"
+  },
+  "customSiteSaveFailed": {
+    "message": "ያንን ጣቢያ ማስቀመጥ አልተቻለም። የማገጃ ዝርዝርዎ አልተለወጠም።"
+  },
+  "customSitesLimitReached": {
+    "message": "የ$1 ብጁ ጣቢያዎች ገደብ ላይ ደርሰዋል። ሌላ ለመጨመር አንዱን ያስወግዱ።"
   }
 }

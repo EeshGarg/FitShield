@@ -523,5 +523,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Поръчка на място"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 е добавен и «Собствени URL адреси» е включено, за да бъде блокиран."
+  },
+  "customSiteSaveFailed": {
+    "message": "Този сайт не можа да бъде запазен. Списъкът ви за блокиране не е променен."
+  },
+  "customSitesLimitReached": {
+    "message": "Достигнахте лимита от $1 собствени сайта. Премахнете един, за да добавите друг."
   }
 }
