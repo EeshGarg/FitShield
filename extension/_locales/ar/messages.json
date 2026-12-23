@@ -868,5 +868,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "طلب داخل المكان"
+  },
+  "quickAddEnabledCategory": {
+    "message": "تمت إضافة $1 وتم تشغيل «الروابط المخصصة» ليتم حظره."
+  },
+  "customSiteSaveFailed": {
+    "message": "تعذّر حفظ هذا الموقع. لم تتغير قائمة الحظر."
+  },
+  "customSitesLimitReached": {
+    "message": "لقد بلغت الحد الأقصى وهو $1 من المواقع المخصصة. أزل موقعًا لإضافة آخر."
   }
 }

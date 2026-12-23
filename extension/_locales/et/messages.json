@@ -607,5 +607,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Tellimine kohapeal"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 lisati ja Kohandatud URL-id lülitati sisse, et see blokeeritaks."
+  },
+  "customSiteSaveFailed": {
+    "message": "Seda saiti ei õnnestunud salvestada. Teie blokeerimisloendit ei muudetud."
+  },
+  "customSitesLimitReached": {
+    "message": "Olete jõudnud kohandatud saitide piirmäärani ($1). Eemaldage üks, et lisada uus."
   }
 }

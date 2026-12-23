@@ -24,7 +24,7 @@ android/
         ├── main/
         │   ├── AndroidManifest.xml
         │   ├── java/com/usha/fitshield/   Kotlin sources (below)
-        │   ├── res/                       strings, themes, launcher icon (generated), accessibility_service_config.xml
+        │   ├── res/                       strings, themes, launcher icon (generated), accessibility_service_config.xml, backup_rules.xml and data_extraction_rules.xml (nothing is backed up or transferred)
         │   └── assets/
         │       ├── android-packages.json  GENERATED: brandId -> packageIds (from data/)
         │       └── web/                   the WebView UI bundle (below)
@@ -40,8 +40,12 @@ All under `app/src/main/java/com/usha/fitshield/`.
 
 | File | Role |
 | --- | --- |
-| `MainActivity.kt` | Hosts the WebView on `https://appassets.androidplatform.net/assets/…` via `WebViewAssetLoader`; wires the bridge; settings import/export; notification-permission request. |
-| `WebAppBridge.kt` | The `@JavascriptInterface` object exposed to the UI as `Android`: key/value storage over `SharedPreferences "fitshield"`, permission and consent status, opening system settings, `blockableApps()`, keep-alive toggle, export/import. |
+| `MainActivity.kt` | Hosts the WebView on `https://appassets.androidplatform.net/assets/…` via `WebViewAssetLoader`; wires the bridge; settings import (validated) and export (system save-as document picker, share-sheet fallback); notification-permission request. |
+| `WebAppBridge.kt` | The `@JavascriptInterface` object exposed to the UI as `Android`: key/value storage over `SharedPreferences "fitshield"`, permission and consent status, opening system settings, `blockableApps()`, keep-alive toggle, export/import, and device facts for the Restricted-setting help (`sdkInt()`, `installedFromPlayStore()`). Bridge failures are reported to the page as `fitshield:native-result` events. |
+| `BackupExport.kt` | Builds the settings backup JSON and writes it to the chosen document, reading it back to verify. Never exports the consent or device-local keys. |
+| `SettingsSchema.kt`, `SettingsJson.kt` | The one canonical key/type/range table every imported or page-written value is checked against, and the stored-value JSON helpers. |
+| `PrefsMigration.kt` | Versioned, idempotent preference migration run from `FitShieldApp.onCreate`; version kept in a separate file; never deletes or clamps. |
+| `StatsStore.kt` | Single owner of the interruption counters; serializes increments against resets, imports and bridge writes. |
 | `FitShieldAccessibilityService.kt` | Receives `TYPE_WINDOW_STATE_CHANGED`, reads **only** the foreground package name, applies loop/cooldown guards, sends the blocked app home and launches `BlockActivity`. |
 | `PackageBlocklist.kt` | Loads `assets/android-packages.json`; `match(packageName)` returns the brand (O(1) map lookup). |
 | `AppBlockPolicy.kt` | `shouldBlock(brand)`: master switch, per-app allow list, category toggle, schedule window, temporary unlock — read from the same `SharedPreferences` the UI writes. Also records unlocks. |

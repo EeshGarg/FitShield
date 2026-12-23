@@ -862,5 +862,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Ордунда буйрутма берүү"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 кошулду жана аны бөгөттөө үчүн «Өз URL даректери» күйгүзүлдү."
+  },
+  "customSiteSaveFailed": {
+    "message": "Ал сайтты сактоо мүмкүн болгон жок. Бөгөттөө тизмеңиз өзгөргөн жок."
+  },
+  "customSitesLimitReached": {
+    "message": "Өз сайттарынын $1 чегине жеттиңиз. Башкасын кошуу үчүн бирин өчүрүңүз."
   }
 }

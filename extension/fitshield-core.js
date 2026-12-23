@@ -258,6 +258,9 @@
   const WEEKDAYS = [1, 2, 3, 4, 5];
   const WEEKEND = [0, 6];
   const MAX_WINDOWS = 24;
+  // Cap on custom sites kept by normalizeCustomSites; exported so Popup and
+  // Settings read it instead of probing with an oversized list.
+  const MAX_CUSTOM_SITES = 500;
 
   const SCHEDULE_PRESETS = {
     always: { id: "always", mode: "always", windows: [] },
@@ -1177,15 +1180,37 @@
     const withoutScheme = text.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
     // Drop path/query/fragment, then userinfo ("user:pw@") and a trailing ":port".
     let host = withoutScheme.split(/[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
-    host = host.replace(/^www\./, "").replace(/\.+$/, "");
+    // Same fixed-point rule as the canonical normalizeHostname (FS Engine/
+    // hostnames.js): "www.www.a.com" must settle in one call, so strip repeated
+    // "www." prefixes and trailing dots until nothing changes.
+    const stripHost = (h) => {
+      let prev;
+      do {
+        prev = h;
+        h = h.replace(/^(?:www\.)+/, "").replace(/\.+$/, "");
+      } while (h !== prev);
+      return h;
+    };
+    host = stripHost(host);
 
     // Unicode IDN -> punycode so it validates and matches browser hostnames.
     if (/[^\x00-\x7f]/.test(host)) {
       try {
-        host = new URL(`http://${host}`).hostname.replace(/\.+$/, "");
+        host = stripHost(new URL(`http://${host}`).hostname);
       } catch (error) {
         return "";
       }
+    }
+
+    // The host must survive the URL parser unchanged, otherwise it can never
+    // match a real browser hostname (this also rejects malformed punycode such
+    // as "xn--a.xn--b" while keeping valid "xn--bcher-kva.example").
+    try {
+      if (new URL(`http://${host}/`).hostname !== host) {
+        return "";
+      }
+    } catch (error) {
+      return "";
     }
 
     if (host.length > 253) {
@@ -1207,7 +1232,7 @@
 
     const byDomain = new Map();
 
-    value.slice(0, 500).forEach((entry) => {
+    value.slice(0, MAX_CUSTOM_SITES).forEach((entry) => {
       const source = typeof entry === "string" ? { domain: entry } : safeObject(entry);
       const domain = normalizeCustomDomainValue(source.domain);
 
@@ -2108,6 +2133,7 @@
   }
 
   const api = {
+    MAX_CUSTOM_SITES,
     // schema
     SCHEMA_VERSION,
     SCHEMA_KEY,
