@@ -980,6 +980,65 @@ customSitesEnabledInput.addEventListener("change", async () => {
   await saveSettings({ customSitesEnabled: customSitesEnabledInput.checked });
 });
 
+// Quick add. Identical to Settings' add: FitShieldCore.normalizeCustomSites for
+// validation, chrome.storage.local `customSites` as the store, re-enable on
+// duplicate. Reads storage (not latestState) so a stale popup cannot overwrite
+// sites added elsewhere.
+const quickAddInput = document.getElementById("quickAddInput");
+const quickAddButton = document.getElementById("quickAddButton");
+const quickAddResult = document.getElementById("quickAddResult");
+
+function showQuickAddResult(message, kind) {
+  quickAddResult.className = "quick-add-result " + kind;
+  quickAddResult.textContent = message;
+}
+
+async function quickAddSite() {
+  const [record] = FitShieldCore.normalizeCustomSites([{ domain: quickAddInput.value, enabled: true }]);
+
+  if (!record) {
+    quickAddInput.setAttribute("aria-invalid", "true");
+    showQuickAddResult(t("invalidUrlNotice"), "error");
+    quickAddInput.focus();
+    return;
+  }
+
+  quickAddInput.removeAttribute("aria-invalid");
+  quickAddButton.disabled = true;
+
+  try {
+    const stored = await chrome.storage.local.get("customSites");
+    const sites = FitShieldCore.normalizeCustomSites(stored.customSites).map((site) => ({ ...site }));
+    const existing = sites.find((site) => site.domain === record.domain);
+
+    if (existing) {
+      existing.enabled = true;
+    } else {
+      sites.push({ domain: record.domain, enabled: true });
+    }
+
+    // A site the user just added must actually block: make sure the custom
+    // bucket is on, as the Custom URLs switch beside it would show.
+    await saveSettings({ customSites: sites, customSitesEnabled: true });
+    quickAddInput.value = "";
+    showQuickAddResult(
+      t(existing ? "alreadyOnBlocklist" : "addedToBlocklist", [record.domain]),
+      "ok"
+    );
+  } finally {
+    quickAddButton.disabled = false;
+  }
+}
+
+quickAddButton.addEventListener("click", quickAddSite);
+quickAddInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    quickAddSite();
+  }
+});
+quickAddInput.addEventListener("input", () => quickAddInput.removeAttribute("aria-invalid"));
+
 toggleDeliveryListButton.addEventListener("click", () => openBlocklistSettings());
 toggleFastFoodListButton.addEventListener("click", () => openBlocklistSettings());
 toggleCustomListButton.addEventListener("click", () => openBlocklistSettings());
