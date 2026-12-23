@@ -194,7 +194,33 @@ dashboard says so rather than failing silently.
 - The `AccessibilityService` is opt-in, reads only the foreground package name,
   and uses it in memory; the package name is never logged or transmitted.
 - Settings and statistics live in private `SharedPreferences`;
-  `android:allowBackup="false"` keeps them off Google's cloud backup.
+  `android:allowBackup="false"` keeps them off Google's cloud backup, and
+  [`data_extraction_rules.xml`](../android/app/src/main/res/xml/data_extraction_rules.xml)
+  excludes every domain from both cloud backup and Android 12+ device-to-device
+  transfer. Settings move between devices only through the Export file.
+- **Export and import.** Export opens the system "save as" document picker and
+  writes `fitshield-settings.json` where the user chooses, reads it back to
+  confirm, and falls back to the share sheet only when no picker exists. The
+  consent timestamp and device-local keys are never exported. Import validates
+  every key against one canonical table (`SettingsSchema.kt`): unknown keys are
+  dropped and a wrong-type or out-of-range value is rejected per key. Save,
+  export, import and open-settings failures are reported to the page (and as a
+  toast when the page cannot show them), never swallowed.
+- **Restricted setting (Android 13+).** An app installed outside Google Play has
+  its accessibility toggle greyed out until the user allows restricted settings
+  in the app's info screen. The dashboard shows step-by-step help for exactly
+  those installs (`sdkInt() >= 33` and not installed from Play) and hides it
+  otherwise.
+- **Stored-data safety.** Preferences carry a schema version in a separate file
+  (`PrefsMigration.kt`, run at `Application` start; idempotent, never deletes,
+  untouched on downgrade). Interruption counters are owned by `StatsStore.kt`,
+  which serializes increments against resets and imports; the page cannot write
+  them.
+- **Localization.** The WebView UI reads its text through the shared message
+  catalog with English fallbacks, and native text comes from
+  `res/values/strings.xml`. The 136 `android*` keys exist in the English catalog
+  only so far; other locales fall back to English per key. The accessibility
+  service description in system settings is English only.
 - Content stays behavioural: FitShield is a decision-friction tool, not a medical
   or weight-loss product.
 

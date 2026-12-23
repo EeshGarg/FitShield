@@ -20,6 +20,9 @@ The catalog is unchanged: 2,505 brands across 111 markets, in 21 curated
 categories, answered by 88 alternatives. After 1.0 the project returned to active engineering
 (next section).
 
+Changes made on `main` since 1.0 are listed in [UNRELEASED.md](UNRELEASED.md); no
+release has been cut for them.
+
 FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation);
 versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact.
