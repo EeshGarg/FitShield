@@ -42,11 +42,12 @@ internal object WebViewSecurity {
     fun isOpenableExternally(uri: Uri?): Boolean =
         uri != null && uri.scheme == "https" && !uri.host.isNullOrEmpty()
 
-    fun openHttps(activity: Activity, uri: Uri) {
-        if (!isOpenableExternally(uri)) return
-        runCatching {
+    /** True when the link was handed to another app; false if refused or nothing could open it. */
+    fun openHttps(activity: Activity, uri: Uri): Boolean {
+        if (!isOpenableExternally(uri)) return false
+        return runCatching {
             activity.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }
+        }.isSuccess
     }
 
     /** Apply the restrictive WebView settings shared by both screens. */
@@ -75,9 +76,16 @@ internal object WebViewSecurity {
      * other navigation and sub-resource, and forwards a user-tapped https link to
      * the system browser.
      */
-    fun client(activity: Activity, loader: WebViewAssetLoader): WebViewClientCompat {
+    fun client(
+        activity: Activity, loader: WebViewAssetLoader, onPageStarted: (() -> Unit)? = null
+    ): WebViewClientCompat {
         val ref = WeakReference(activity)   // a WebView client must not pin a destroyed Activity
         return object : WebViewClientCompat() {
+            override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+                onPageStarted?.invoke()
+                super.onPageStarted(view, url, favicon)
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 if (isAppOrigin(uri)) return false

@@ -336,6 +336,9 @@
 
   <footer><span id="footerVersion"></span> · local-only · Android preview</footer>
 
+  <!-- Feedback for native actions (save, export, import, open settings). Always
+       present so assistive tech registers the live region before it is written. -->
+  <div id="nativeToast" class="native-toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="ambient.js" data-energy="calm"></script>
   <script src="android-shim.js"></script>
   <script src="i18n.js"></script>

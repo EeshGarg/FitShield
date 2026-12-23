@@ -13,6 +13,7 @@ import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -36,6 +37,24 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private var importDialog: AlertDialog? = null
 
+    // Registered at construction (before STARTED) as the ActivityResult API requires.
+    // The backup text is rebuilt from current settings when the result arrives, so
+    // nothing sensitive is held in a field and a recreated Activity still works.
+    private val exportLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument(BackupExport.MIME)
+    ) { uri -> onExportDestinationChosen(uri) }
+    private val importLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { r ->
+        if (r.resultCode == Activity.RESULT_OK) {
+            val uri = r.data?.data
+            if (uri != null) importSettingsFrom(uri)
+            else reportResult("importSettings", false, "invalid_backup", message = getString(R.string.import_failed, getString(R.string.import_reason_invalid)))
+        } else {
+            reportResult("importSettings", false, "cancelled")
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Edge-to-edge: draw the app gradient behind the status/nav bars and make
@@ -58,7 +77,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(webView)
 
         WebViewSecurity.harden(webView)
-        webView.webViewClient = WebViewSecurity.client(this, assetLoader)
+        // A new page load (first load, reload, import) has not registered its listener yet.
+        webView.webViewClient = WebViewSecurity.client(this, assetLoader) { pageHandlesResults = false }
         webView.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(m: ConsoleMessage): Boolean {
                 if (BuildConfig.DEBUG) Log.d("FitShieldWeb", "${m.messageLevel()} ${m.message()} @${m.sourceId()}:${m.lineNumber()}")
@@ -81,6 +101,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        pageHandlesResults = false
         importDialog?.dismiss()
         importDialog = null
         WebViewSecurity.destroy(webView, "Android")
@@ -125,16 +146,85 @@ class MainActivity : AppCompatActivity() {
             .addCategory(Intent.CATEGORY_OPENABLE)
             .setType("*/*")
             .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "text/*"))
-        runCatching { startActivityForResult(pick, REQUEST_IMPORT) }
-            .onFailure { toast(getString(R.string.import_no_file_picker)) }
+        runCatching { importLauncher.launch(pick) }
+            .onFailure { reportResult("importSettings", false, "no_handler", message = getString(R.string.import_no_file_picker)) }
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQUEST_IMPORT && resultCode == Activity.RESULT_OK) {
-            data?.data?.let { importSettingsFrom(it) }
+    /**
+     * Called from the bridge when the user taps Export: ask where to save a real
+     * file (Storage Access Framework, no permission). With no document provider on
+     * the device, fall back to the share sheet so export still works.
+     */
+    fun requestExportSettings() {
+        runCatching { exportLauncher.launch(BackupExport.FILE_NAME) }
+            .onFailure { shareExport() }
+    }
+
+    private fun onExportDestinationChosen(uri: Uri?) {
+        if (uri == null) {
+            reportResult("exportSettings", false, "cancelled")
+            return
         }
+        val saved = runCatching { BackupExport.writeVerified(contentResolver, uri, BackupExport.build(this)) }
+            .getOrDefault(false)
+        if (saved) reportResult("exportSettings", true, null, message = getString(R.string.export_saved))
+        else reportResult("exportSettings", false, "write_failed", message = getString(R.string.export_write_failed))
+    }
+
+    private fun shareExport() {
+        val shared = runCatching {
+            val send = Intent(Intent.ACTION_SEND).setType(BackupExport.MIME)
+                .putExtra(Intent.EXTRA_TITLE, BackupExport.FILE_NAME)
+                .putExtra(Intent.EXTRA_TEXT, BackupExport.build(this))
+            startActivity(Intent.createChooser(send, getString(R.string.export_chooser_title)))
+        }.isSuccess
+        if (shared) reportResult("exportSettings", true, null)
+        else reportResult("exportSettings", false, "no_handler", message = getString(R.string.export_no_handler))
+    }
+
+    /**
+     * Record a native action's outcome, tell the page (a `fitshield:native-result`
+     * event; see the contract in WebAppBridge.kt) and, for a real failure, tell
+     * the user with a toast. A user backing out ("cancelled") is neither. Returns
+     * the result JSON. Only fixed reason codes travel here, never user data.
+     */
+    fun reportResult(
+        action: String, ok: Boolean, reason: String?, count: Int? = null,
+        message: String? = null
+    ): String {
+        val json = WebAppBridge.resultJson(action, ok, reason, count)
+        WebAppBridge.lastResultJson = json
+        val text = when {
+            message != null -> message
+            !ok && reason != "cancelled" -> getString(genericFailureMessage(reason))
+            else -> null
+        }
+        // The page shows failures itself once it has acknowledged its listener; the
+        // native toast is only for failures no page can show (not acknowledged,
+        // activity finishing/destroyed). The result is still queued for lastResult().
+        val pageShowsIt = pageHandlesResults && !isFinishing && !isDestroyed
+        if (text != null && !(pageShowsIt && !ok)) toast(text)
+        runOnUiThread {
+            if (!isDestroyed) {
+                // json is built by JSONObject from fixed codes, so it is a valid JS literal.
+                webView.evaluateJavascript(
+                    "window.dispatchEvent(new CustomEvent('fitshield:native-result',{detail:$json}))", null
+                )
+            }
+        }
+        return json
+    }
+
+    /** Set by the bridge's resultListenerReady(); cleared on every page load. */
+    @Volatile
+    var pageHandlesResults: Boolean = false
+
+    private fun genericFailureMessage(reason: String?): Int = when (reason) {
+        "consent_required" -> R.string.native_consent_required
+        "protected_key", "save_failed" -> R.string.native_save_failed
+        "blocked_url" -> R.string.native_blocked_url
+        "no_activity" -> R.string.native_no_activity
+        else -> R.string.native_cannot_open
     }
 
     /**
@@ -210,14 +300,20 @@ class MainActivity : AppCompatActivity() {
                 .setPositiveButton(R.string.import_dialog_confirm) { _, _ ->
                     val editor = getSharedPreferences("fitshield", Context.MODE_PRIVATE).edit()
                     accepted.forEach { (k, v) -> editor.putString(k, v) }
-                    editor.apply()
+                    // commit(): the success claim below is only true if it reached disk.
+                    val written = runCatching { editor.commit() }.getOrDefault(false)
+                    if (!written) {
+                        reportResult("importSettings", false, "save_failed", message = getString(R.string.import_save_failed))
+                        return@setPositiveButton
+                    }
                     toast(
                         resources.getQuantityString(R.plurals.import_done, count, count) +
                             if (plan.skipped > 0) getString(R.string.import_done_skipped_suffix, plan.skipped) else ""
                     )
+                    reportResult("importSettings", true, null, count = count, message = null)
                     webView.reload()
                 }
-                .setNegativeButton(R.string.import_dialog_cancel, null)
+                .setNegativeButton(R.string.import_dialog_cancel) { _, _ -> reportResult("importSettings", false, "cancelled") }
                 .show()
         }.onFailure {
             Log.w("FitShieldWeb", "Import failed", it)
@@ -227,7 +323,13 @@ class MainActivity : AppCompatActivity() {
                 "no valid settings", "no settings" -> R.string.import_reason_no_settings
                 else -> R.string.import_reason_invalid
             }
-            toast(getString(R.string.import_failed, getString(why)))
+            val code = when (why) {
+                R.string.import_reason_too_large -> "too_large"
+                R.string.import_reason_newer -> "newer_format"
+                R.string.import_reason_no_settings -> "no_settings"
+                else -> "invalid_backup"
+            }
+            reportResult("importSettings", false, code, message = getString(R.string.import_failed, getString(why)))
         }
     }
 
@@ -266,7 +368,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        private const val REQUEST_IMPORT = 1002
         private const val REQUEST_NOTIFICATIONS = 1003
         private const val MAX_IMPORT_BYTES = 2 * 1024 * 1024   // matches extension/backup.js MAX_BYTES
         private const val MAX_IMPORT_KEYS = 500

@@ -207,10 +207,15 @@ class BlockActivity : AppCompatActivity() {
                 // sitting behind us. The temporary unlock keeps the service from
                 // immediately re-blocking it.
                 val launch = runCatching { packageManager.getLaunchIntentForPackage(packageId) }.getOrNull()
-                if (launch != null) {
+                val reopened = launch != null && runCatching {
                     launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    runCatching { startActivity(launch) }
-                }
+                    startActivity(launch)
+                }.isSuccess
+                // The unlock itself is saved; only the reopen failed, so say so
+                // instead of closing this screen as though it had worked.
+                if (!reopened) android.widget.Toast.makeText(
+                    this@BlockActivity, R.string.block_reopen_failed, android.widget.Toast.LENGTH_LONG
+                ).show()
                 finish()
             }
         }
@@ -225,11 +230,14 @@ class BlockActivity : AppCompatActivity() {
         @JavascriptInterface
         fun openFitShield() {
             runOnUiThread {
-                runCatching {
+                val opened = runCatching {
                     startActivity(Intent(this@BlockActivity, MainActivity::class.java)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                }
-                finish()
+                }.isSuccess
+                if (opened) finish()
+                else android.widget.Toast.makeText(
+                    this@BlockActivity, R.string.native_cannot_open, android.widget.Toast.LENGTH_LONG
+                ).show()
             }
         }
     }

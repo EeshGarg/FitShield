@@ -19,6 +19,94 @@
   // string is identical to the one already on screen almost every time.
   const setText = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
 
+  // ---- native action feedback ------------------------------------------------
+  // The native bridge reports every failure (and the final outcome of export and
+  // import) as a `fitshield:native-result` event; android-shim.js also rejects a
+  // failed storage write. Both end up here, in one polite live region, so a failed
+  // save is never presented as a success. Writing the same text twice is a no-op,
+  // so the event and the rejection of one failure announce once.
+  const NATIVE_FAILURES = {
+    consent_required: "Read and accept the accessibility explanation first.",
+    no_activity: "FitShield isn\u2019t ready for that right now. Try again.",
+    cannot_open: "Couldn\u2019t open that on this device.",
+    blocked_url: "That link can\u2019t be opened from FitShield.",
+    protected_key: "That setting can\u2019t be changed from here.",
+    save_failed: "Couldn\u2019t save that. Your phone\u2019s storage may be full.",
+    write_failed: "Couldn\u2019t write the backup file. Pick another location and try again.",
+    no_handler: "No app on this phone can handle that.",
+    too_large: "That file is too large to be a FitShield backup.",
+    newer_format: "That backup was made by a newer version of FitShield. Update FitShield and try again.",
+    no_settings: "That file has no FitShield settings in it.",
+    invalid_backup: "That file isn\u2019t a valid FitShield backup.",
+    bridge_error: "Couldn\u2019t reach the app. Try again."
+  };
+  let toastTimer;
+  // While a modal dialog is open the page behind it (including #nativeToast) is
+  // inert, so a message written there is never announced. The message goes to a
+  // role=status region inside the open dialog instead (and only there, so it is
+  // announced once); closeDialog clears it.
+  function openDialogNode() {
+    return Array.from(document.querySelectorAll('[role="dialog"]')).find((d) => !d.hidden) || null;
+  }
+  function dialogToastNode(dialog) {
+    let node = dialog.querySelector(".dialog-toast");
+    if (!node) {
+      node = el("div", "native-toast dialog-toast");
+      node.setAttribute("role", "status");
+      node.setAttribute("aria-live", "polite");
+      node.setAttribute("aria-atomic", "true");
+      dialog.appendChild(node);
+    }
+    return node;
+  }
+  function toast(message, kind) {
+    const dialog = openDialogNode();
+    const node = dialog ? dialogToastNode(dialog) : $("nativeToast");
+    if (!node) return;
+    node.dataset.kind = kind || "info";
+    setText(node, message);
+    clearTimeout(toastTimer);
+    // Cleared after a while so a stale message is not announced again on re-focus;
+    // long enough to read, and the text is also in the live region's history.
+    toastTimer = setTimeout(() => { node.textContent = ""; }, 9000);
+  }
+  function nativeFailureText(reason, action) {
+    if (reason === "no_handler" && action === "exportSettings") return "No app on this phone can save or share the backup.";
+    if (reason === "no_handler" && action === "importSettings") return "This phone has no file picker to choose a backup with.";
+    if (reason === "save_failed" && action === "importSettings") return "Couldn\u2019t save the imported settings. Your phone\u2019s storage may be full.";
+    return NATIVE_FAILURES[reason] || "Something went wrong. Try again.";
+  }
+  function onNativeResult(detail) {
+    if (!detail || typeof detail !== "object") return;
+    if (detail.ok === false) {
+      if (detail.reason === "cancelled") return;   // the user backed out: not an error
+      toast(nativeFailureText(detail.reason, detail.action), "error");
+    }
+    // Successes (export saved, import done) are shown natively; the page does not
+    // repeat them. Import also reloads the page.
+  }
+  // The result of STARTING an export/import: ok:true only means the picker opened
+  // (the outcome comes later as the event), so only a failure is reported here.
+  const startFailed = (r) => { if (r && r.ok === false) onNativeResult(r); };
+  if (typeof window.addEventListener === "function") window.addEventListener("fitshield:native-result", (e) => onNativeResult(e && e.detail));
+  // Tell native the listener exists (it then suppresses its own failure toasts).
+  // Resets on every page start, so this runs on every load.
+  try {
+    if (typeof Android !== "undefined" && Android && typeof Android.resultListenerReady === "function") Android.resultListenerReady();
+  } catch (e) { /* no bridge (tests, preview): nothing to tell */ }
+
+  // Await a save. Resolves true when it stuck; on failure says so and resolves
+  // false, so the caller can put the screen back instead of showing a lie.
+  async function saved(promise) {
+    try {
+      await promise;
+      return true;
+    } catch (e) {
+      toast(nativeFailureText(e && e.reason, e && e.action), "error");
+      return false;
+    }
+  }
+
   // ---- modal dialogs ---------------------------------------------------------
   // One pattern for every overlay (welcome, accessibility disclosure): focus moves
   // into the dialog, everything behind it is inert (no focus, no reading, no taps
@@ -40,6 +128,8 @@
   function closeDialog(dialog) {
     dialog.hidden = true;
     setBackgroundInert(dialog, false);
+    const dt = dialog.querySelector(".dialog-toast");
+    if (dt) dt.textContent = "";   // already announced inside the dialog; not repeated outside
     const back = dialogReturn.get(dialog);
     dialogReturn.delete(dialog);
     if (back && back.isConnected && typeof back.focus === "function") back.focus();
@@ -229,12 +319,12 @@
     $("scheduleEnabled").checked = !!s.scheduleEnabled;
     $("scheduleStart").value = s.scheduleStart || "18:00";
     $("scheduleEnd").value = s.scheduleEnd || "23:00";
-    const save = () => fs.storage.set({
+    const save = () => saved(fs.storage.set({
       timerSeconds: clampLimit("timerSeconds", $("timerSeconds").value, 60),
       scheduleEnabled: $("scheduleEnabled").checked,
       scheduleStart: $("scheduleStart").value || "18:00",
       scheduleEnd: $("scheduleEnd").value || "23:00"
-    });
+    }));
     ["timerSeconds", "scheduleStart", "scheduleEnd"].forEach((id) => $(id).addEventListener("change", save));
     $("scheduleEnabled").addEventListener("change", save);
   }
@@ -406,19 +496,19 @@
 
     $("themeMode").addEventListener("change", async () => {
       const m = $("themeMode").value;
-      await fs.theme.setMode(m);
+      if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = mode; return; }
       const preset = presetFor(m);
       preset.radius = Number($("radiusRange").value) || preset.radius; // keep chosen radius across light/dark
       document.documentElement.setAttribute("data-theme", m);
       populateThemeInputs(preset);
       applyThemeColors(preset);
-      await fs.storage.set({ themeColors: preset });
+      await saved(fs.storage.set({ themeColors: preset }));
     });
-    const onColor = async () => { const c = readThemeInputs(); $("radiusValue").textContent = String(c.radius); applyThemeColors(c); await fs.storage.set({ themeColors: c }); };
+    const onColor = async () => { const c = readThemeInputs(); $("radiusValue").textContent = String(c.radius); applyThemeColors(c); await saved(fs.storage.set({ themeColors: c })); };
     ["bgColor", "panelColor", "textColor", "accentColor"].forEach((id) => $(id).addEventListener("input", onColor));
     $("radiusRange").addEventListener("input", onColor);
     $("resetTheme").addEventListener("click", async () => {
-      await fs.storage.remove(["themeColors"]);
+      if (!(await saved(fs.storage.remove(["themeColors"])))) return;
       const preset = presetFor($("themeMode").value);
       populateThemeInputs(preset); applyThemeColors(preset);
     });
@@ -509,11 +599,11 @@
     // removal list so "Reset settings" sweeps it instead of orphaning it.
     const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
     const note = (m) => { $("resetNote").textContent = m; };
-    armConfirm($("resetStats"), async () => { await fs.storage.remove(STATS); note("Stats reset."); refresh(); },
+    armConfirm($("resetStats"), async () => { if (!(await saved(fs.storage.remove(STATS)))) { note("Stats were not reset."); return; } note("Stats reset."); refresh(); },
       "your counts of paused apps and the most-blocked-apps list; settings stay");
-    armConfirm($("resetSettings"), async () => { await fs.storage.remove(SETTINGS); note("Settings reset. Reloading…"); setTimeout(() => location.reload(), 500); },
+    armConfirm($("resetSettings"), async () => { if (!(await saved(fs.storage.remove(SETTINGS)))) { note("Settings were not reset."); return; } note("Settings reset. Reloading…"); setTimeout(() => location.reload(), 500); },
       "your timer, schedule, blocked categories, per-app choices, unlocks, theme and the most-blocked-apps list; other stats stay");
-    armConfirm($("factoryReset"), async () => { await fs.storage.clear(); note("Factory reset. Reloading…"); setTimeout(() => location.reload(), 500); },
+    armConfirm($("factoryReset"), async () => { if (!(await saved(fs.storage.clear()))) { note("Factory reset did not complete."); return; } note("Factory reset. Reloading…"); setTimeout(() => location.reload(), 500); },
       "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice");
   }
 
@@ -764,17 +854,21 @@
       const on = s[key] === undefined ? true : !!s[key];   // categories default ON
       pill.classList.toggle("on", on);
       pill.setAttribute("aria-pressed", String(on));
-      pill.addEventListener("click", () => {
+      pill.addEventListener("click", async () => {
         const next = !pill.classList.contains("on");
         pill.classList.toggle("on", next);
         pill.setAttribute("aria-pressed", String(next));
-        fs.storage.set({ [key]: next });
+        if (!(await saved(fs.storage.set({ [key]: next })))) {
+          // Not stored: show the real state, not the one that was tapped.
+          pill.classList.toggle("on", !next);
+          pill.setAttribute("aria-pressed", String(!next));
+        }
       });
     });
 
     $("appUnlockMinutes").value = Number(s.appUnlockMinutes) || 5;
     $("appUnlockMinutes").addEventListener("change", () =>
-      fs.storage.set({ appUnlockMinutes: clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5) }));
+      saved(fs.storage.set({ appUnlockMinutes: clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5) })));
 
     renderAppList();
     refreshA11y();
@@ -814,8 +908,12 @@
         pill.setAttribute("aria-pressed", String(on));
         pill.setAttribute("aria-label", `${a.displayName}: ${on ? "Blocked" : "Allowed"}`);
         pill.addEventListener("click", async () => {
-          if (allowed.has(a.brandId)) allowed.delete(a.brandId); else allowed.add(a.brandId);
-          await fs.storage.set({ appAllowBrands: [...allowed] });
+          const wasAllowed = allowed.has(a.brandId);
+          if (wasAllowed) allowed.delete(a.brandId); else allowed.add(a.brandId);
+          if (!(await saved(fs.storage.set({ appAllowBrands: [...allowed] })))) {
+            // Not stored: put the in-memory list back so the row shows the truth.
+            if (wasAllowed) allowed.add(a.brandId); else allowed.delete(a.brandId);
+          }
           draw();
           const again = Array.from(list.querySelectorAll("button[data-brand]")).find((b) => b.dataset.brand === a.brandId);
           if (again) again.focus();
@@ -831,14 +929,14 @@
   // ---- wiring --------------------------------------------------------------
   function wire() {
     $("toggle").addEventListener("click", async () => {
-      (await fs.blocking.isEnabled()) ? await fs.blocking.disable() : await fs.blocking.enable();
+      await saved((await fs.blocking.isEnabled()) ? fs.blocking.disable() : fs.blocking.enable());
       // The setup prompt follows the switch too.
       await renderStatus();
       refreshPermissionStatuses();
     });
-    $("exportBtn").addEventListener("click", () => fs.importExport.export());
+    $("exportBtn").addEventListener("click", () => fs.importExport.export().then(startFailed));
     const importBtn = $("importBtn");
-    if (importBtn) importBtn.addEventListener("click", () => fs.importExport.import());
+    if (importBtn) importBtn.addEventListener("click", () => fs.importExport.import().then(startFailed));
     const bmc = $("bmcBtn");
     if (bmc) bmc.addEventListener("click", () => { if (fs.tabs && fs.tabs.create) fs.tabs.create("https://buymeacoffee.com/eeshgarg"); });
   }
@@ -849,7 +947,7 @@
     const seen = (await fs.storage.get(["androidWelcomed"])).androidWelcomed;
     if (seen) return;
     openDialog(overlay, $("welcomeGo"));
-    $("welcomeGo").addEventListener("click", () => { fs.storage.set({ androidWelcomed: true }); closeDialog(overlay); });
+    $("welcomeGo").addEventListener("click", () => { saved(fs.storage.set({ androidWelcomed: true })); closeDialog(overlay); });
   }
 
   async function start() {

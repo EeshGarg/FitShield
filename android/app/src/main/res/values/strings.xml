@@ -5,6 +5,16 @@
     <string name="keepalive_notification_title">FitShield app blocking is active</string>
     <string name="keepalive_notification_text">Keeping the mindful pause ready in the background.</string>
     <string name="export_chooser_title">Export FitShield settings</string>
+    <string name="export_saved">Settings backup saved</string>
+    <string name="export_write_failed">Export failed: the file could not be written. Nothing was saved.</string>
+    <string name="export_no_handler">Export failed: no app on this device can save or share a file.</string>
+    <string name="import_save_failed">Import failed: the settings could not be saved. Your current settings were not changed.</string>
+    <string name="native_consent_required">Read and accept the app-blocking disclosure first.</string>
+    <string name="native_save_failed">Could not save that setting. Check the free space on your device.</string>
+    <string name="native_blocked_url">That link cannot be opened.</string>
+    <string name="native_no_activity">FitShield is not ready. Reopen the app and try again.</string>
+    <string name="native_cannot_open">This device has no screen for that action.</string>
+    <string name="block_reopen_failed">Unlocked, but FitShield could not reopen the app. Open it from your launcher.</string>
     <string name="import_no_file_picker">No file picker available</string>
     <string name="import_dialog_title">Import settings</string>
     <string name="import_dialog_confirm">Import</string>
