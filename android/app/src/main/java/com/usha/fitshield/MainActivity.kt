@@ -126,7 +126,7 @@ class MainActivity : AppCompatActivity() {
             .setType("*/*")
             .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "text/*"))
         runCatching { startActivityForResult(pick, REQUEST_IMPORT) }
-            .onFailure { toast("No file picker available") }
+            .onFailure { toast(getString(R.string.import_no_file_picker)) }
     }
 
     @Deprecated("Deprecated in Java")
@@ -201,29 +201,33 @@ class MainActivity : AppCompatActivity() {
         result.onSuccess { plan ->
             val accepted = plan.accepted
             val count = accepted.size
-            val skippedNote = if (plan.skipped > 0) " (${plan.skipped} unrecognised or invalid entries will be ignored.)" else ""
+            val skippedNote = if (plan.skipped > 0)
+                resources.getQuantityString(R.plurals.import_dialog_skipped_note, plan.skipped, plan.skipped) else ""
             importDialog?.dismiss()
             importDialog = AlertDialog.Builder(this)
-                .setTitle("Import settings")
-                .setMessage("Import $count settings from this backup? They will replace the matching settings on this device.$skippedNote")
-                .setPositiveButton("Import") { _, _ ->
+                .setTitle(R.string.import_dialog_title)
+                .setMessage(resources.getQuantityString(R.plurals.import_dialog_message, count, count) + skippedNote)
+                .setPositiveButton(R.string.import_dialog_confirm) { _, _ ->
                     val editor = getSharedPreferences("fitshield", Context.MODE_PRIVATE).edit()
                     accepted.forEach { (k, v) -> editor.putString(k, v) }
                     editor.apply()
-                    toast("Imported $count settings" + if (plan.skipped > 0) ", skipped ${plan.skipped}" else "")
+                    toast(
+                        resources.getQuantityString(R.plurals.import_done, count, count) +
+                            if (plan.skipped > 0) getString(R.string.import_done_skipped_suffix, plan.skipped) else ""
+                    )
                     webView.reload()
                 }
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.import_dialog_cancel, null)
                 .show()
         }.onFailure {
             Log.w("FitShieldWeb", "Import failed", it)
             val why = when (it.message) {
-                "backup too large" -> "file is too large"
-                "newer backup format" -> "backup is from a newer FitShield; update the app"
-                "no valid settings", "no settings" -> "no valid FitShield settings found"
-                else -> "not a valid FitShield backup"
+                "backup too large" -> R.string.import_reason_too_large
+                "newer backup format" -> R.string.import_reason_newer
+                "no valid settings", "no settings" -> R.string.import_reason_no_settings
+                else -> R.string.import_reason_invalid
             }
-            toast("Import failed: $why. Your current settings were not changed.")
+            toast(getString(R.string.import_failed, getString(why)))
         }
     }
 
