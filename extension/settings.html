@@ -1412,6 +1412,38 @@
     .recap-figure + .recap-figure { border-top: 1px solid var(--border); }
     .recap-value { font-weight: 700; font-variant-numeric: tabular-nums; }
 
+    /* "When interruptions happen": 24 bars, one per local hour. The chart is
+       aria-hidden; the hour-by-hour table under it carries the same counts. */
+    .rhythm-summary { margin: 0; line-height: 1.5; }
+    .rhythm-chart {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      align-items: end;
+      gap: 2px;
+      height: 96px;
+      padding: 8px 0 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .rhythm-bar {
+      display: block;
+      border-radius: 3px 3px 0 0;
+      background: var(--border);
+    }
+    .rhythm-bar.has-count { background: var(--accent); opacity: 0.55; }
+    .rhythm-bar.in-peak { opacity: 1; }
+    .rhythm-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .rhythm-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.88rem; }
+    .rhythm-table th,
+    .rhythm-table td { text-align: start; padding: 4px 0; border-top: 1px solid var(--border); }
+    .rhythm-table td:last-child,
+    .rhythm-table th:last-child { text-align: end; font-variant-numeric: tabular-nums; }
+
     @media (prefers-reduced-motion: reduce) {
       .pref-chip { transition: none; }
     }
@@ -1665,6 +1697,14 @@
           <span data-i18n="recapEnabledLabel">Show this summary</span>
         </label>
       </div>
+    </section>
+
+    <!-- Which hours of the day interruptions fall in, over the last four weeks.
+         Hour counts only, kept on this device; see docs/STORAGE.md. -->
+    <section id="interruption-rhythm" class="section">
+      <h2 data-i18n="rhythmHeading">When interruptions happen</h2>
+      <p data-i18n="rhythmIntro">The hours of the day FitShield interrupted an ordering page, over the last 4 weeks. Counted on this device only.</p>
+      <div id="rhythmBody" class="pref-list"></div>
     </section>
 
     <!-- See exactly what an interruption looks like, without visiting a real

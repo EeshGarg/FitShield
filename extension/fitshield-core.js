@@ -1017,6 +1017,21 @@
 
   const MAX_HISTORY_DAYS = 70;
 
+  // "When cravings hit": which hours of the day interruptions fall in.
+  const HOURS_PER_DAY = 24;
+  // Four weeks: long enough that one bad evening does not read as a pattern,
+  // short enough that last season's routine has aged out. Well inside the 70
+  // days of history kept, so the window is always fully backed by data.
+  const RHYTHM_DAYS = 28;
+  // Below this many hour-stamped interruptions there is no pattern to describe,
+  // only a handful of events, and the panel says so instead of naming a
+  // "busiest" stretch from two data points.
+  const RHYTHM_MIN_TIMED = 5;
+  // The busiest stretch is the 3-hour window (wrapping past midnight) holding
+  // the most interruptions: wide enough to be a stretch of the day someone can
+  // plan around, narrow enough to say something.
+  const RHYTHM_PEAK_HOURS = 3;
+
   function localDayKey(now) {
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
     return `${at.getFullYear()}-${str(at.getMonth() + 1).padStart(2, "0")}-${str(at.getDate()).padStart(2, "0")}`;
@@ -1063,6 +1078,36 @@
     return out;
   }
 
+  // Hour-of-day buckets for one day's interruptions: exactly 24 non-negative
+  // integers, index = the local hour (0-23) the interruption happened in. Only
+  // `interruptions` is bucketed, and only as a count — never a minute, a
+  // timestamp, a domain or anything else from the page.
+  //
+  // Returns null when there is nothing honest to keep: not an array of 24, all
+  // zero, or summing to MORE interruptions than the day records. The last case
+  // can only come from a hand-edited backup or a bug, and a chart that shows
+  // more interruptions than the panel beside it is exactly the disagreement the
+  // stats surfaces were rebuilt to remove. A day whose buckets sum to fewer is
+  // kept: those are interruptions counted before hours were recorded (see
+  // interruptionRhythm's `untimed`).
+  function normalizeHourBuckets(value, interruptions) {
+    if (!Array.isArray(value) || value.length !== HOURS_PER_DAY) {
+      return null;
+    }
+
+    const buckets = value.map((count) => {
+      const n = Math.floor(num(count));
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    });
+    const sum = buckets.reduce((total, n) => total + n, 0);
+
+    if (sum === 0 || sum > interruptions) {
+      return null;
+    }
+
+    return buckets;
+  }
+
   function normalizeStatHistory(value) {
     return (Array.isArray(value) ? value : [])
       .map((entry) => {
@@ -1070,7 +1115,14 @@
           return null;
         }
 
-        return { day: entry.day.slice(0, 10), ...normalizeStatTotals(entry) };
+        const day = { day: entry.day.slice(0, 10), ...normalizeStatTotals(entry) };
+        const hours = normalizeHourBuckets(entry.hours, day.interruptions);
+
+        if (hours) {
+          day.hours = hours;
+        }
+
+        return day;
       })
       .filter(Boolean)
       .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
@@ -1091,16 +1143,27 @@
     }
 
     const by = Number.isFinite(num(amount)) ? Math.max(1, Math.floor(num(amount))) : 1;
-    const day = localDayKey(now);
+    const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
+    const day = localDayKey(at);
 
     totals[event] += by;
 
-    const existing = history.find((entry) => entry.day === day);
+    let entry = history.find((item) => item.day === day);
 
-    if (existing) {
-      existing[event] += by;
+    if (entry) {
+      entry[event] += by;
     } else {
-      history.push({ day, ...emptyStatTotals(), [event]: by });
+      entry = { day, ...emptyStatTotals(), [event]: by };
+      history.push(entry);
+    }
+
+    // The one event with an hour bucket: when in the day an ordering page was
+    // interrupted, for the "When cravings hit" panel. The local hour of the
+    // clock this function was handed, so it stays pure and testable.
+    if (event === "interruptions") {
+      const hours = entry.hours ? entry.hours.slice() : new Array(HOURS_PER_DAY).fill(0);
+      hours[at.getHours()] += by;
+      entry.hours = hours;
     }
 
     return { totals, history: history.slice(-MAX_HISTORY_DAYS) };
@@ -1150,6 +1213,161 @@
       to: days[days.length - 1],
       totals,
       hasActivity: STAT_EVENTS.some((event) => totals[event] > 0)
+    };
+  }
+
+  function dayKeyToDate(key) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(key));
+    return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
+  }
+
+  // The single index holding the largest value, or null when the largest value
+  // is shared (or there is nothing at all). A tie has no "busiest", and naming
+  // one would be reporting the order of an array as if it were a finding.
+  function uniqueMaxIndex(values) {
+    let best = -1;
+    let bestValue = 0;
+    let tied = false;
+
+    values.forEach((value, index) => {
+      if (value > bestValue) {
+        best = index;
+        bestValue = value;
+        tied = false;
+      } else if (value === bestValue && value > 0) {
+        tied = true;
+      }
+    });
+
+    return best >= 0 && !tied ? best : null;
+  }
+
+  // The busiest RHYTHM_PEAK_HOURS-hour stretch of a 24-bucket day, wrapping past
+  // midnight, or null when there is no single answer.
+  //
+  // Several windows usually share the top count for ONE cluster: interruptions
+  // at 9 and 10 PM are fully inside both 8-11 PM and 9 PM-midnight. Those tied
+  // windows are consecutive starts, and the one reported is the first that
+  // opens on an hour that actually has interruptions, so the stretch starts
+  // where the cluster does. Tied windows that are NOT one consecutive run are
+  // two separate clusters of equal size, and picking one would be reporting
+  // the order of an array as if it were a finding.
+  function busiestStretch(hours) {
+    const windows = hours.map((_, start) => {
+      let count = 0;
+      for (let step = 0; step < RHYTHM_PEAK_HOURS; step += 1) {
+        count += hours[(start + step) % HOURS_PER_DAY];
+      }
+      return count;
+    });
+    const best = Math.max(...windows);
+
+    if (!(best > 0)) {
+      return null;
+    }
+
+    const tied = windows
+      .map((count, start) => (count === best ? start : -1))
+      .filter((start) => start >= 0);
+
+    if (tied.length === HOURS_PER_DAY) {
+      return null;
+    }
+
+    // Walking the circle, a single consecutive run has exactly one place where
+    // the next tied start is not the hour after this one.
+    const breaks = tied.filter((start, index) => tied[(index + 1) % tied.length] !== (start + 1) % HOURS_PER_DAY);
+
+    if (breaks.length !== 1) {
+      return null;
+    }
+
+    const runEnd = breaks[0];
+    const runStart = tied[(tied.indexOf(runEnd) + 1) % tied.length];
+    const run = [];
+    for (let start = runStart; ; start = (start + 1) % HOURS_PER_DAY) {
+      run.push(start);
+      if (start === runEnd) {
+        break;
+      }
+    }
+
+    const start = run.find((hour) => hours[hour] > 0);
+    const chosen = start === undefined ? run[0] : start;
+
+    return { start: chosen, end: (chosen + RHYTHM_PEAK_HOURS) % HOURS_PER_DAY, count: best };
+  }
+
+  /**
+   * When in the day interruptions happened, over the last RHYTHM_DAYS local
+   * days. Pure, and counts only: no score, no judgment, no projection.
+   *
+   *   hours        24 counts of hour-stamped interruptions, index = local hour
+   *   weekdays     7 counts of ALL interruptions by local weekday (0 = Sunday);
+   *                every history day knows its date, so nothing is untimed here
+   *   timed        interruptions with an hour (the sum of `hours`)
+   *   untimed      interruptions in the window counted before hours were kept
+   *   interruptions  timed + untimed: the same figure the stats panels count
+   *   hasPattern   timed >= RHYTHM_MIN_TIMED
+   *   peak         { start, end, count } for the busiest RHYTHM_PEAK_HOURS-hour
+   *                stretch (end exclusive, both 0-23, may wrap past midnight),
+   *                or null without a pattern or when two stretches tie
+   *   busiestWeekday  0-6, or null without a pattern or on a tie
+   */
+  function interruptionRhythm(stats, now) {
+    const source = safeObject(stats);
+    const history = normalizeStatHistory(source.history);
+    const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
+
+    const days = new Set();
+    for (let offset = RHYTHM_DAYS - 1; offset >= 0; offset -= 1) {
+      const day = new Date(at);
+      day.setDate(day.getDate() - offset);
+      days.add(localDayKey(day));
+    }
+
+    const hours = new Array(HOURS_PER_DAY).fill(0);
+    const weekdays = new Array(7).fill(0);
+    let interruptions = 0;
+
+    history.forEach((entry) => {
+      if (!days.has(entry.day) || entry.interruptions === 0) {
+        return;
+      }
+
+      interruptions += entry.interruptions;
+
+      const date = dayKeyToDate(entry.day);
+      if (date) {
+        weekdays[date.getDay()] += entry.interruptions;
+      }
+
+      if (entry.hours) {
+        entry.hours.forEach((count, hour) => {
+          hours[hour] += count;
+        });
+      }
+    });
+
+    const timed = hours.reduce((total, n) => total + n, 0);
+    const hasPattern = timed >= RHYTHM_MIN_TIMED;
+
+    const peak = hasPattern ? busiestStretch(hours) : null;
+
+    const ordered = Array.from(days);
+
+    return {
+      from: ordered[0],
+      to: ordered[ordered.length - 1],
+      days: RHYTHM_DAYS,
+      hours,
+      weekdays,
+      timed,
+      untimed: interruptions - timed,
+      interruptions,
+      hasPattern,
+      peak,
+      busiestWeekday: hasPattern ? uniqueMaxIndex(weekdays) : null
     };
   }
 
@@ -2185,6 +2403,12 @@
     normalizeStatHistory,
     applyStatEvent,
     weeklyRecap,
+    HOURS_PER_DAY,
+    RHYTHM_DAYS,
+    RHYTHM_MIN_TIMED,
+    RHYTHM_PEAK_HOURS,
+    normalizeHourBuckets,
+    interruptionRhythm,
     localDayKey,
 
     // preferences
