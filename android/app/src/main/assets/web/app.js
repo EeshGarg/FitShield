@@ -41,8 +41,27 @@
     bridge_error: "Couldn\u2019t reach the app. Try again."
   };
   let toastTimer;
+  // While a modal dialog is open the page behind it (including #nativeToast) is
+  // inert, so a message written there is never announced. The message goes to a
+  // role=status region inside the open dialog instead (and only there, so it is
+  // announced once); closeDialog clears it.
+  function openDialogNode() {
+    return Array.from(document.querySelectorAll('[role="dialog"]')).find((d) => !d.hidden) || null;
+  }
+  function dialogToastNode(dialog) {
+    let node = dialog.querySelector(".dialog-toast");
+    if (!node) {
+      node = el("div", "native-toast dialog-toast");
+      node.setAttribute("role", "status");
+      node.setAttribute("aria-live", "polite");
+      node.setAttribute("aria-atomic", "true");
+      dialog.appendChild(node);
+    }
+    return node;
+  }
   function toast(message, kind) {
-    const node = $("nativeToast");
+    const dialog = openDialogNode();
+    const node = dialog ? dialogToastNode(dialog) : $("nativeToast");
     if (!node) return;
     node.dataset.kind = kind || "info";
     setText(node, message);
@@ -62,17 +81,19 @@
     if (detail.ok === false) {
       if (detail.reason === "cancelled") return;   // the user backed out: not an error
       toast(nativeFailureText(detail.reason, detail.action), "error");
-    } else if (detail.action === "exportSettings") {
-      toast("Backup saved.", "info");
-    } else if (detail.action === "importSettings") {
-      const n = Number(detail.count);
-      toast(n > 0 ? `Imported ${n} setting${n === 1 ? "" : "s"}.` : "Backup imported.", "info");
     }
+    // Successes (export saved, import done) are shown natively; the page does not
+    // repeat them. Import also reloads the page.
   }
   // The result of STARTING an export/import: ok:true only means the picker opened
   // (the outcome comes later as the event), so only a failure is reported here.
   const startFailed = (r) => { if (r && r.ok === false) onNativeResult(r); };
   if (typeof window.addEventListener === "function") window.addEventListener("fitshield:native-result", (e) => onNativeResult(e && e.detail));
+  // Tell native the listener exists (it then suppresses its own failure toasts).
+  // Resets on every page start, so this runs on every load.
+  try {
+    if (typeof Android !== "undefined" && Android && typeof Android.resultListenerReady === "function") Android.resultListenerReady();
+  } catch (e) { /* no bridge (tests, preview): nothing to tell */ }
 
   // Await a save. Resolves true when it stuck; on failure says so and resolves
   // false, so the caller can put the screen back instead of showing a lie.
@@ -107,6 +128,8 @@
   function closeDialog(dialog) {
     dialog.hidden = true;
     setBackgroundInert(dialog, false);
+    const dt = dialog.querySelector(".dialog-toast");
+    if (dt) dt.textContent = "";   // already announced inside the dialog; not repeated outside
     const back = dialogReturn.get(dialog);
     dialogReturn.delete(dialog);
     if (back && back.isConnected && typeof back.focus === "function") back.focus();
