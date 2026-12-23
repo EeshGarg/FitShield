@@ -22,6 +22,10 @@
  *   2. an English FUNCTION word (the, and, your, this, will, match, ...) that is
  *      not part of a brand, an acronym, or an example domain.
  *
+ * A second detector, `findLatinHybrids`, covers Latin-script locales, where no
+ * second script exists to give a hybrid away ("Stelsel default", "Soek for a
+ * language and select it"). See its comment for the measured rule and allowlist.
+ *
  * Function words are the discriminator on purpose. A real translation routinely
  * keeps a Latin technical noun ("URL", "Timer", "Blocker", "DoorDash") and that
  * must NOT be flagged; no real translation keeps English grammar words.
@@ -272,6 +276,130 @@ function findHybrids() {
   return out;
 }
 
+
+// ---------------------------------------------------------------------------
+// English words left standing inside a LATIN-script translation
+// ---------------------------------------------------------------------------
+
+/**
+ * The gap the checks above cannot see. `findHybrids` needs a second script to
+ * mix with, so "Stelsel default", "Systeem default" and "Soek for a language and
+ * select it" are invisible to it: every letter is Latin.
+ *
+ * Rule: a word that English uses in at least three messages is a "tracked word".
+ * In a Latin-script locale, a translated (not byte-identical) message that still
+ * contains a tracked word VERBATIM, where that word is also in the English source
+ * of the same key, is a hybrid when the locale's own catalog normally translates
+ * that word. "Normally translates" is measured, not hardcoded: across every key
+ * whose English source holds the word, fewer than VERBATIM_SHARE of this locale's
+ * translations keep it as written. A loanword the catalog really uses natively
+ * ("Timer" in German, "fast food" in Turkish) is kept in most of its messages, so
+ * it clears the bar by itself.
+ *
+ * What the measurement cannot decide is listed in LATIN_ALLOWED, each with a
+ * reason, so an exception is a reviewed decision rather than a silent gap.
+ */
+const VERBATIM_SHARE = 0.34;
+const MIN_TRACKED_KEYS = 3;
+// Interface words that are translated essentially everywhere. Tracked even when
+// English uses them in only two messages ("System default", "System theme").
+const UI_WORDS = new Set(["default", "settings", "enable", "custom", "theme"]);
+const LATIN_ALLOWED = {
+  keys: {
+    // "burger, pizza, coffee" are the search terms the hint tells the user to type.
+    blockByCategoryHint: "quoted search terms are an instruction, not prose",
+    // Industry term with no established translation; kept as the name of the category.
+    catLabelFastCasual: "category name kept as the industry term"
+  },
+  // words every catalog keeps as written ("Reset & data", "Import data")
+  everywhere: ["data", "reset", "browser"],
+  // locale -> words the language uses natively as loanwords in compounds
+  words: {
+    de: ["restaurant", "food"],
+    // Filipino writes these English interface words natively ("Mga custom na site",
+    // "Default ng system", "Mga setting"); the catalog uses them throughout.
+    tl: ["custom", "default", "settings", "theme", "system"]
+  }
+};
+
+const wordsOf = (text) =>
+  (String(text).replace(/\$\d/g, " ").match(/[A-Za-z]+/g) || []).map((word) => word.toLowerCase());
+
+/** @returns {Map<string, string[]>} locale -> keys that keep a translated English word verbatim */
+function findLatinHybrids() {
+  const en = readLocale("en");
+  const out = new Map();
+  const enWords = {};
+  const documents = {};
+
+  Object.keys(en).forEach((key) => {
+    enWords[key] = new Set(wordsOf(en[key].message));
+    enWords[key].forEach((word) => { documents[word] = (documents[word] || 0) + 1; });
+  });
+
+  const tracked = (word) => word.length >= 4 && (documents[word] >= MIN_TRACKED_KEYS || (UI_WORDS.has(word) && documents[word] >= 2));
+
+  // Pass 1: per locale, how often each tracked word is kept as written.
+  const stats = new Map();
+  const shares = {};
+
+  localeCodes().forEach((code) => {
+    if (code === "en") return;
+
+    const data = readLocale(code);
+    if (isNonLatinLocale(data)) return;
+
+    const keys = Object.keys(data).filter((key) => en[key] && data[key] && data[key].message);
+    const seen = {};
+    const kept = {};
+
+    keys.forEach((key) => {
+      const words = new Set(wordsOf(data[key].message));
+      enWords[key].forEach((word) => {
+        if (!tracked(word)) return;
+        seen[word] = (seen[word] || 0) + 1;
+        if (words.has(word) && data[key].message !== en[key].message) kept[word] = (kept[word] || 0) + 1;
+      });
+    });
+
+    stats.set(code, { data, keys, seen, kept });
+    Object.keys(seen).forEach((word) => {
+      (shares[word] = shares[word] || []).push((kept[word] || 0) / seen[word]);
+    });
+  });
+
+  // Too few messages to measure (two): trust the word list, which holds only words
+  // every language in the catalog translates.
+  const normallyTranslated = (word, seen, kept) => {
+    const own = (kept[word] || 0) / seen[word];
+    return UI_WORDS.has(word) || (seen[word] >= MIN_TRACKED_KEYS && own < VERBATIM_SHARE);
+  };
+
+  stats.forEach(({ data, keys, seen, kept }, code) => {
+
+    const allowedWords = new Set([...LATIN_ALLOWED.everywhere, ...(LATIN_ALLOWED.words[code] || [])]);
+    const bad = keys.filter((key) => {
+      if (LATIN_ALLOWED.keys[key] || data[key].message === en[key].message) return false;
+
+      return wordsOf(data[key].message).some((word) =>
+        tracked(word) && enWords[key].has(word) && !allowedWords.has(word) &&
+        (seen[word] >= MIN_TRACKED_KEYS || UI_WORDS.has(word)) && seen[word] >= 2 && normallyTranslated(word, seen, kept));
+    });
+
+    if (bad.length > 0) out.set(code, bad);
+  });
+
+  return out;
+}
+
+function mergeFound(...maps) {
+  const out = new Map();
+  maps.forEach((map) => map.forEach((keys, code) => {
+    out.set(code, [...new Set([...(out.get(code) || []), ...keys])]);
+  }));
+  return out;
+}
+
 function removeHybrids(found) {
   let removed = 0;
 
@@ -287,7 +415,7 @@ function removeHybrids(found) {
 
 function audit() {
   const reporter = new Reporter("Localization — mangled hybrid strings");
-  const found = findHybrids();
+  const found = mergeFound(findHybrids(), findLatinHybrids());
 
   let total = 0;
   found.forEach((keys) => { total += keys.length; });
@@ -300,7 +428,7 @@ function audit() {
   found.forEach((keys, code) => {
     keys.forEach((key) => {
       const message = readLocale(code)[key].message;
-      reporter.fail(`${code}.${key}: English grammar inside a translated string — "${message.slice(0, 70)}"`);
+      reporter.fail(`${code}.${key}: English wording inside a translated string — "${message.slice(0, 70)}"`);
     });
   });
 
@@ -310,6 +438,8 @@ function audit() {
 
 module.exports = audit;
 module.exports.findHybrids = findHybrids;
+module.exports.findLatinHybrids = findLatinHybrids;
+module.exports.LATIN_ALLOWED = LATIN_ALLOWED;
 module.exports.FUNCTION_WORDS = FUNCTION_WORDS;
 module.exports.isEnglishPhrase = isEnglishPhrase;
 module.exports.englishInNonLatinScript = englishInNonLatinScript;
@@ -344,7 +474,7 @@ if (require.main === module) {
     process.exit(0);
   }
 
-  const found = findHybrids();
+  const found = mergeFound(findHybrids(), findLatinHybrids());
   let total = 0;
   found.forEach((keys) => { total += keys.length; });
 
