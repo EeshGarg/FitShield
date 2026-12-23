@@ -162,6 +162,55 @@ function rmrf(target) {
  * preserves key order and JSON.stringify re-emits it — and it fails loudly rather
  * than shipping a half-written file if a dataset is ever not valid JSON.
  */
+/**
+ * Keys that only the Android WebView UI references, derived mechanically.
+ *
+ * A message key is Android-only when its name appears in a hand-written file
+ * under android/app/src/main/assets/web (outside _locales) and nowhere in the
+ * browser extension's own pages, scripts or manifest. Those keys (the
+ * android* strings) are dead weight in the Chrome and Firefox packages. The
+ * Android build copies extension/_locales itself (tools/lib/android-web.js),
+ * so the source catalogs keep them. A key that Android builds dynamically never
+ * appears literally and is therefore kept: the derivation errs toward shipping.
+ */
+let androidOnlyKeysCache = null;
+function androidOnlyKeys() {
+  if (androidOnlyKeysCache) return androidOnlyKeysCache;
+  const read = (dir, filter) => fs.existsSync(dir)
+    ? fs.readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isFile() && filter.test(e.name))
+      .map((e) => fs.readFileSync(path.join(dir, e.name), "utf8")).join("\n")
+    : "";
+  const extensionText = read(EXTENSION_DIR, /\.(js|html|json)$/);
+  const androidText = read(path.join(ROOT, "android", "app", "src", "main", "assets", "web"), /\.(js|html)$/);
+  const en = JSON.parse(fs.readFileSync(path.join(EXTENSION_DIR, "_locales", "en", "messages.json"), "utf8"));
+  const word = (text, key) => new RegExp("(^|[^A-Za-z0-9]|__MSG_)" + key + "($|[^A-Za-z0-9]|__)").test(text);
+  // Keys the extension composes at runtime (`catLabel${name}`, "reason" + x)
+  // never appear whole; their literal prefix does. Treat the prefix as a use.
+  const prefixes = new Set();
+  for (const m of extensionText.matchAll(/`([A-Za-z][A-Za-z0-9]*)\$\{/g)) prefixes.add(m[1]);
+  for (const m of extensionText.matchAll(/["']([A-Za-z][A-Za-z0-9]*)["']\s*\+/g)) prefixes.add(m[1]);
+  const composed = (key) => [...prefixes].some((p) => key.startsWith(p) && key.length > p.length);
+  androidOnlyKeysCache = new Set(Object.keys(en).filter((key) => word(androidText, key) && !word(extensionText, key) && !composed(key)));
+  return androidOnlyKeysCache;
+}
+
+/** Drop `description` (translator notes, never shown) and Android-only keys from a packaged catalog. */
+function packageCatalog(parsed) {
+  const androidOnly = androidOnlyKeys();
+  const out = {};
+  for (const [key, entry] of Object.entries(parsed)) {
+    if (androidOnly.has(key)) continue;
+    if (entry && typeof entry === "object" && "description" in entry) {
+      const { description, ...rest } = entry;
+      out[key] = rest;
+    } else {
+      out[key] = entry;
+    }
+  }
+  return out;
+}
+
 function stageFile(src, target) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
 
@@ -173,7 +222,9 @@ function stageFile(src, target) {
   const text = fs.readFileSync(src, "utf8");
 
   try {
-    fs.writeFileSync(target, JSON.stringify(JSON.parse(text)));
+    let parsed = JSON.parse(text);
+    if (/[\\/]_locales[\\/][^\\/]+[\\/]messages\.json$/.test(src)) parsed = packageCatalog(parsed);
+    fs.writeFileSync(target, JSON.stringify(parsed));
   } catch (error) {
     throw new Error(`${path.relative(ROOT, src)} is not valid JSON: ${error.message}`);
   }
@@ -636,7 +687,7 @@ async function main() {
 // per-browser forms stay a checked contract. Assigned BEFORE main() may run —
 // the audit is reached from main() via validate-all, and a later assignment
 // would hand that circular require an empty exports object.
-module.exports = { main, stageEngines, bundleEngine, ENGINE_MODULES, FILES, DIRS, BACKGROUND_SCRIPTS, ANDROID_ONLY_PREFIXES, copyInto, verifyStage, assertNoAndroidPayload, zipDir, chromeManifest, firefoxManifest,
+module.exports = { main, stageEngines, bundleEngine, ENGINE_MODULES, FILES, DIRS, BACKGROUND_SCRIPTS, ANDROID_ONLY_PREFIXES, copyInto, androidOnlyKeys, packageCatalog, verifyStage, assertNoAndroidPayload, zipDir, chromeManifest, firefoxManifest,
   archiveDate, dosDateTime, removeStaleBrowserZips, BROWSER_ZIP,
   removeRetiredAppleArtifacts, RETIRED_SAFARI_ZIP, DOS_EPOCH_MS };
 

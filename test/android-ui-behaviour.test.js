@@ -573,12 +573,12 @@ test("status: enabled but accessibility not granted is not announced as On", asy
   assert.ok(!p.doc.documentElement.classList.contains("on"), "accent bloom not lit");
 });
 
-test("status: accessibility granted reads On, switched off reads Off", async () => {
+test("status: accessibility granted reads On, switched off reads the catalog Off wording", async () => {
   const on = await loadApp({ enabled: true, a11y: true, stored: { androidWelcomed: true } });
   assert.ok(/^On/.test(on.$("statusText").textContent));
   assert.ok(on.$("status").classList.contains("on"));
   const off = await loadApp({ enabled: false, a11y: true, stored: { androidWelcomed: true } });
-  assert.equal(off.$("statusText").textContent, "Off");
+  assert.equal(off.$("statusText").textContent, MESSAGES.androidStatusOff.message);
   assert.ok(!off.$("status").classList.contains("on"));
 });
 
@@ -629,7 +629,7 @@ test("reset: #resetNote is a status region and receives the 'removes' text when 
     assert.equal(btn.textContent, "Tap again to confirm");
     await p.advance(3000);
     assert.equal(btn.textContent, original, id + " disarms after 3 s");
-    assert.match(note.textContent, /cancelled/);
+    assert.equal(note.textContent, MESSAGES.androidResetCancelled.message.replace("$1", original), id + " announces the disarm");
   }
   assert.equal(p.storage.calls.remove.length, 0, "arming alone removes nothing");
   p.$("resetStats").click(); await p.settle();
