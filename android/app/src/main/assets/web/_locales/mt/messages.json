@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URLs personalizzati"
+    "message": "Siti personalizzati"
   },
   "popupCustomSubtitle": {
     "message": "Żid your own siti and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Siti tal-fast food"
   },
   "customUrlsHeading": {
-    "message": "URLs personalizzati"
+    "message": "Siti personalizzati"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Żid your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Aħbi Sites"
   },
   "showUrlsButton": {
-    "message": "Uri URLs"
+    "message": "Uri s-siti"
   },
   "hideUrlsButton": {
-    "message": "Aħbi URLs"
+    "message": "Aħbi s-siti"
   },
   "deliveryToggleTitle": {
     "message": "Ippermetti delivery sit imblokkaing"
@@ -159,10 +159,10 @@
     "message": "Ippermetti fast food sit imblokkaing"
   },
   "customToggleTitle": {
-    "message": "Ippermetti custom URL imblokkaing"
+    "message": "Ippermetti l-imblukkar tas-siti personalizzati"
   },
   "addCustomUrlLabel": {
-    "message": "Żid a custom imblokkaed URL"
+    "message": "Żid sit personalizzat biex jiġi mblukkat"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and imblokkaed across all pages."
@@ -171,7 +171,7 @@
     "message": "Għad m'hemmx siti personalizzati mblukkati. Żid dominju bħal example.com hawn fuq biex tibda timblukkah."
   },
   "customNoMatch": {
-    "message": "No URLs personalizzati match this search."
+    "message": "L-ebda sit personalizzat ma jaqbel ma' din it-tfittxija."
   },
   "emptyDeliverySearch": {
     "message": "No siti tal-kunsinna match this search."
@@ -381,7 +381,7 @@
     "message": "Irrisettja l-imblukkar"
   },
   "resetBlockingHint": {
-    "message": "Timers, skeda, swiċċijiet tas-siti, URLs personalizzati, u mblukkar skont pajjiż/kategorija."
+    "message": "Timers, skeda, swiċċijiet tas-siti, siti personalizzati, u mblukkar skont pajjiż/kategorija."
   },
   "resetAppearanceButton": {
     "message": "Irrisettja d-dehra"
@@ -429,7 +429,7 @@
     "message": "Agħżel il-lingwa tiegħek"
   },
   "welcomeLangBody": {
-    "message": "Dan jissettja l-lingwa għall-popup, l-issettjar u l-iskrin tal-imblukkar ta' FitShield."
+    "message": "Dan jissettja l-lingwa għall-popup, l-issettjar u l-paġna tal-imblukkar ta' FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Agħżel tema"
@@ -612,7 +612,7 @@
     "message": "Ftaħt"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ġie miżjud, u l-URLs personalizzati ġew attivati biex jiġi mblukkat."
+    "message": "$1 ġie miżjud, u s-siti personalizzati ġew attivati biex jiġi mblukkat."
   },
   "customSiteSaveFailed": {
     "message": "Ma stajniex naħżnu dak is-sit. Il-lista tal-blokk tiegħek ma nbidlitx."

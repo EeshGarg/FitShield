@@ -72,7 +72,7 @@
     "message": "Домени для замовлення у великих мережах."
   },
   "popupCustomLabel": {
-    "message": "Користувацькі URL"
+    "message": "Власні сайти"
   },
   "warningBackButton": {
     "message": "Назад"
@@ -93,7 +93,7 @@
     "message": "Сайти фастфуду"
   },
   "customUrlsHeading": {
-    "message": "Користувацькі URL"
+    "message": "Власні сайти"
   },
   "showSitesButton": {
     "message": "Показати Sites"
@@ -102,10 +102,10 @@
     "message": "Сховати Sites"
   },
   "showUrlsButton": {
-    "message": "Показати URLs"
+    "message": "Показати сайти"
   },
   "hideUrlsButton": {
-    "message": "Сховати URLs"
+    "message": "Сховати сайти"
   },
   "deliveryToggleTitle": {
     "message": "Увімкнути блокування сайтів доставки"
@@ -114,13 +114,16 @@
     "message": "Увімкнути блокування сайтів фастфуду"
   },
   "customToggleTitle": {
-    "message": "Увімкнути блокування власних URL"
+    "message": "Увімкнути блокування власних сайтів"
   },
   "addCustomUrlLabel": {
-    "message": "Додати власну заблоковану URL-адресу"
+    "message": "Додати власний сайт для блокування"
   },
   "customEmptyDefault": {
     "message": "Поки немає власних заблокованих сайтів. Додайте вище домен на кшталт example.com, щоб почати його блокувати."
+  },
+  "customNoMatch": {
+    "message": "Жоден власний сайт не відповідає цьому пошуку."
   },
   "noticeMatched": {
     "message": "$1 $2 відповідає запиту «$3»."
@@ -294,7 +297,7 @@
     "message": "Скинути блокування"
   },
   "resetBlockingHint": {
-    "message": "Таймери, розклад, сайти, власні URL і блокування за країною/категорією."
+    "message": "Таймери, розклад, сайти, власні сайти і блокування за країною/категорією."
   },
   "resetAppearanceButton": {
     "message": "Скинути вигляд"
@@ -342,7 +345,7 @@
     "message": "Виберіть мову"
   },
   "welcomeLangBody": {
-    "message": "Задає мову спливаючого вікна, налаштувань і екрана блокування FitShield."
+    "message": "Задає мову спливаючого вікна, налаштувань і сторінки блокування FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Виберіть тему"
@@ -525,7 +528,7 @@
     "message": "Замовлення на місці"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 додано, а «Власні URL» увімкнено, щоб його було заблоковано."
+    "message": "$1 додано, а «Власні сайти» увімкнено, щоб його було заблоковано."
   },
   "customSiteSaveFailed": {
     "message": "Не вдалося зберегти цей сайт. Ваш список блокування не змінено."

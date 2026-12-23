@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URL të personalizuara"
+    "message": "Sajte të personalizuara"
   },
   "popupCustomSubtitle": {
     "message": "Shto your own faqe and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Faqe fast food"
   },
   "customUrlsHeading": {
-    "message": "URL të personalizuara"
+    "message": "Sajte të personalizuara"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Shto your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Fshih Sites"
   },
   "showUrlsButton": {
-    "message": "Shfaq URLs"
+    "message": "Shfaq sajtet"
   },
   "hideUrlsButton": {
-    "message": "Fshih URLs"
+    "message": "Fshih sajtet"
   },
   "deliveryToggleTitle": {
     "message": "Aktivizo delivery faqe bllokoing"
@@ -159,10 +159,10 @@
     "message": "Aktivizo fast food faqe bllokoing"
   },
   "customToggleTitle": {
-    "message": "Aktivizo custom URL bllokoing"
+    "message": "Aktivizo bllokimin e sajteve të personalizuara"
   },
   "addCustomUrlLabel": {
-    "message": "Shto a custom bllokoed URL"
+    "message": "Shto një sajt të personalizuar për ta bllokuar"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and bllokoed across all pages."
@@ -171,7 +171,7 @@
     "message": "Ende asnjë sajt i bllokuar i personalizuar. Shtoni më sipër një domen si example.com për të filluar ta bllokoni."
   },
   "customNoMatch": {
-    "message": "No URL të personalizuara match this search."
+    "message": "Asnjë sajt i personalizuar nuk përputhet me këtë kërkim."
   },
   "emptyDeliverySearch": {
     "message": "No faqe dërgese match this search."
@@ -381,7 +381,7 @@
     "message": "Rivendos bllokimin"
   },
   "resetBlockingHint": {
-    "message": "Kohëmatësit, orari, çelësat e sajteve, URL-të e personalizuara dhe bllokimet sipas vendit/kategorisë."
+    "message": "Kohëmatësit, orari, çelësat e sajteve, sajtet e personalizuara dhe bllokimet sipas vendit/kategorisë."
   },
   "resetAppearanceButton": {
     "message": "Rivendos pamjen"
@@ -429,7 +429,7 @@
     "message": "Zgjidhni gjuhën tuaj"
   },
   "welcomeLangBody": {
-    "message": "Kjo cakton gjuhën për dritaren kërcyese, cilësimet dhe ekranin e bllokimit të FitShield."
+    "message": "Kjo cakton gjuhën për dritaren kërcyese, cilësimet dhe faqen e bllokimit të FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Zgjidhni një temë"
@@ -612,7 +612,7 @@
     "message": "Porosi në vend"
   },
   "quickAddEnabledCategory": {
-    "message": "U shtua $1 dhe URL-të e personalizuara u aktivizuan që ai të bllokohet."
+    "message": "U shtua $1 dhe sajtet e personalizuara u aktivizuan që ai të bllokohet."
   },
   "customSiteSaveFailed": {
     "message": "Faqja nuk u ruajt dot. Lista juaj e bllokimit nuk u ndryshua."

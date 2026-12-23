@@ -72,7 +72,7 @@
     "message": "Домены для заказа в крупных сетях."
   },
   "popupCustomLabel": {
-    "message": "Пользовательские URL"
+    "message": "Свои сайты"
   },
   "warningBackButton": {
     "message": "Назад"
@@ -93,7 +93,7 @@
     "message": "Сайты фастфуда"
   },
   "customUrlsHeading": {
-    "message": "Пользовательские URL"
+    "message": "Свои сайты"
   },
   "showSitesButton": {
     "message": "Показать Sites"
@@ -102,10 +102,10 @@
     "message": "Скрыть Sites"
   },
   "showUrlsButton": {
-    "message": "Показать URLs"
+    "message": "Показать сайты"
   },
   "hideUrlsButton": {
-    "message": "Скрыть URLs"
+    "message": "Скрыть сайты"
   },
   "deliveryToggleTitle": {
     "message": "Включить блокировку сайтов доставки"
@@ -114,13 +114,16 @@
     "message": "Включить блокировку сайтов фастфуда"
   },
   "customToggleTitle": {
-    "message": "Включить блокировку своих URL"
+    "message": "Включить блокировку своих сайтов"
   },
   "addCustomUrlLabel": {
-    "message": "Добавить свой заблокированный URL"
+    "message": "Добавить свой сайт для блокировки"
   },
   "customEmptyDefault": {
     "message": "Пока нет своих заблокированных сайтов. Добавьте выше домен вроде example.com, чтобы начать его блокировать."
+  },
+  "customNoMatch": {
+    "message": "Ни один свой сайт не соответствует этому поиску."
   },
   "noticeMatched": {
     "message": "$1 $2 соответствует запросу «$3»."
@@ -294,7 +297,7 @@
     "message": "Сбросить блокировку"
   },
   "resetBlockingHint": {
-    "message": "Таймеры, расписание, сайты, свои URL и блокировки по стране/категории."
+    "message": "Таймеры, расписание, сайты, свои сайты и блокировки по стране/категории."
   },
   "resetAppearanceButton": {
     "message": "Сбросить оформление"
@@ -342,7 +345,7 @@
     "message": "Выберите язык"
   },
   "welcomeLangBody": {
-    "message": "Задаёт язык всплывающего окна, настроек и экрана блокировки FitShield."
+    "message": "Задаёт язык всплывающего окна, настроек и страницы блокировки FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Выберите тему"
@@ -525,7 +528,7 @@
     "message": "Заказ на месте"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 добавлен, а «Свои URL» включены, чтобы он блокировался."
+    "message": "$1 добавлен, а «Свои сайты» включены, чтобы он блокировался."
   },
   "customSiteSaveFailed": {
     "message": "Не удалось сохранить этот сайт. Ваш список блокировки не изменился."

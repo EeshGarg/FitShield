@@ -102,7 +102,7 @@
     "message": "domain urutan ranté utama."
   },
   "popupCustomLabel": {
-    "message": "URL custom"
+    "message": "Loka khusus"
   },
   "popupCustomSubtitle": {
     "message": "Tambahkeun situs anjeun nyalira sareng mareuman masing-masing."
@@ -150,7 +150,7 @@
     "message": "Loka dahareun gancang"
   },
   "customUrlsHeading": {
-    "message": "URL custom"
+    "message": "Loka khusus"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Tambahkeun domain anjeun nyalira sareng mareuman masing-masing."
@@ -162,10 +162,10 @@
     "message": "Sumputkeun Loka"
   },
   "showUrlsButton": {
-    "message": "Témbongkeun URL"
+    "message": "Témbongkeun loka"
   },
   "hideUrlsButton": {
-    "message": "Sumputkeun URL"
+    "message": "Sumputkeun loka"
   },
   "deliveryToggleTitle": {
     "message": "Aktipkeun meungpeuk situs pangiriman"
@@ -174,10 +174,10 @@
     "message": "Aktipkeun meungpeuk situs dahareun gancang"
   },
   "customToggleTitle": {
-    "message": "Aktipkeun pameungpeuk URL khusus"
+    "message": "Aktipkeun pameungpeuk loka khusus"
   },
   "addCustomUrlLabel": {
-    "message": "Tambahkeun URL custom diblokir"
+    "message": "Tambahkeun loka khusus pikeun diblokir"
   },
   "customSitePlaceholder": {
     "message": "example.com atanapi https://example.com"
@@ -189,7 +189,7 @@
     "message": "Can aya situs khusus nu diblokir. Tambihkeun domain siga example.com di luhur pikeun ngamimitian ngablokir."
   },
   "customNoMatch": {
-    "message": "Henteu aya URL khusus anu cocog sareng milarian ieu."
+    "message": "Henteu aya loka khusus anu cocog sareng milarian ieu."
   },
   "emptyDeliverySearch": {
     "message": "Taya situs pangiriman cocog pilarian ieu."
@@ -639,7 +639,7 @@
     "message": "Reset pameungpeuk"
   },
   "resetBlockingHint": {
-    "message": "Timer, jadwal, toggle situs, URL khusus, jeung pameungpeuk nagara/kategori."
+    "message": "Timer, jadwal, toggle loka, loka khusus, jeung pameungpeuk nagara/kategori."
   },
   "resetAppearanceButton": {
     "message": "Reset tampilan"
@@ -687,7 +687,7 @@
     "message": "Pilih basa anjeun"
   },
   "welcomeLangBody": {
-    "message": "Ieu nyetél basa pikeun popup, setélan, jeung layar blokir FitShield."
+    "message": "Ieu nyetél basa pikeun popup, setélan, jeung kaca blokir FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Pilih téma"
@@ -819,7 +819,7 @@
     "message": "Pangiriman dahareun"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ditambahkeun, sarta URL Custom diaktipkeun supaya diblokir."
+    "message": "$1 ditambahkeun, sarta Loka Khusus diaktipkeun supaya diblokir."
   },
   "customSiteSaveFailed": {
     "message": "Situs éta teu bisa disimpen. Daptar blokir anjeun teu robih."

@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URL personalitzats"
+    "message": "Llocs personalitzats"
   },
   "popupCustomSubtitle": {
     "message": "Afegeix your own llocs and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Llocs de menjar ràpid"
   },
   "customUrlsHeading": {
-    "message": "URL personalitzats"
+    "message": "Llocs personalitzats"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Afegeix your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Amaga Sites"
   },
   "showUrlsButton": {
-    "message": "Mostra URLs"
+    "message": "Mostra els llocs"
   },
   "hideUrlsButton": {
-    "message": "Amaga URLs"
+    "message": "Amaga els llocs"
   },
   "deliveryToggleTitle": {
     "message": "Activa delivery lloc bloquejaing"
@@ -159,10 +159,10 @@
     "message": "Activa fast food lloc bloquejaing"
   },
   "customToggleTitle": {
-    "message": "Activa custom URL bloquejaing"
+    "message": "Activa el bloqueig de llocs personalitzats"
   },
   "addCustomUrlLabel": {
-    "message": "Afegeix a custom bloquejaed URL"
+    "message": "Afegeix un lloc personalitzat per bloquejar"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and bloquejaed across all pages."
@@ -171,7 +171,7 @@
     "message": "Encara no hi ha llocs bloquejats personalitzats. Afegeix a dalt un domini com example.com per començar a bloquejar-lo."
   },
   "customNoMatch": {
-    "message": "No URL personalitzats match this search."
+    "message": "Cap lloc personalitzat coincideix amb aquesta cerca."
   },
   "emptyDeliverySearch": {
     "message": "No llocs de lliurament match this search."
@@ -378,7 +378,7 @@
     "message": "Restableix el bloqueig"
   },
   "resetBlockingHint": {
-    "message": "Temporitzadors, horari, interruptors de llocs, URL personalitzats i bloquejos per país/categoria."
+    "message": "Temporitzadors, horari, interruptors de llocs, llocs personalitzats i bloquejos per país/categoria."
   },
   "resetAppearanceButton": {
     "message": "Restableix l'aparença"
@@ -426,7 +426,7 @@
     "message": "Tria el teu idioma"
   },
   "welcomeLangBody": {
-    "message": "Estableix l'idioma de la finestra emergent, la configuració i la pantalla de bloqueig de FitShield."
+    "message": "Estableix l'idioma de la finestra emergent, la configuració i la pàgina de bloqueig de FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Tria un tema"
@@ -609,7 +609,7 @@
     "message": "Has obert"
   },
   "quickAddEnabledCategory": {
-    "message": "S'ha afegit $1 i s'han activat les URL personalitzades perquè quedi bloquejat."
+    "message": "S'ha afegit $1 i s'han activat els llocs personalitzats perquè quedi bloquejat."
   },
   "customSiteSaveFailed": {
     "message": "No s'ha pogut desar aquest lloc. La llista de bloqueig no s'ha modificat."

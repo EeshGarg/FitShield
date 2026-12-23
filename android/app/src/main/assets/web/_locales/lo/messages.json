@@ -102,7 +102,7 @@
     "message": "ໂດເມນຄໍາສັ່ງລະບົບຕ່ອງໂສ້ທີ່ສໍາຄັນ."
   },
   "popupCustomLabel": {
-    "message": "URL ແບບກຳນົດເອງ"
+    "message": "ເວັບໄຊກຳນົດເອງ"
   },
   "popupCustomSubtitle": {
     "message": "ເພີ່ມເວັບໄຊຂອງທ່ານເອງແລະປິດການທໍາງານຂອງແຕ່ລະບຸກຄົນ."
@@ -150,7 +150,7 @@
     "message": "ສະຖານທີ່ອາຫານໄວ"
   },
   "customUrlsHeading": {
-    "message": "URL ແບບກຳນົດເອງ"
+    "message": "ເວັບໄຊກຳນົດເອງ"
   },
   "customUrlsSettingsSubtitle": {
     "message": "ເພີ່ມໂດເມນຂອງທ່ານເອງແລະປິດການທໍາງານຂອງເຂົາເຈົ້າສ່ວນບຸກຄົນ."
@@ -162,10 +162,10 @@
     "message": "ເຊື່ອງເວັບໄຊ"
   },
   "showUrlsButton": {
-    "message": "ສະແດງ URLs"
+    "message": "ສະແດງເວັບໄຊ"
   },
   "hideUrlsButton": {
-    "message": "ເຊື່ອງ URLs"
+    "message": "ເຊື່ອງເວັບໄຊ"
   },
   "deliveryToggleTitle": {
     "message": "ເປີດໃຊ້ການບລັອກສະຖານທີ່ຈັດສົ່ງ"
@@ -174,10 +174,10 @@
     "message": "ເປີດໃຊ້ການບລັອກເວັບໄຊອາຫານໄວ"
   },
   "customToggleTitle": {
-    "message": "ເປີດໃຊ້ການບລັອກ URL ແບບກຳນົດເອງ"
+    "message": "ເປີດໃຊ້ການບລັອກເວັບໄຊກຳນົດເອງ"
   },
   "addCustomUrlLabel": {
-    "message": "ເພີ່ມ URL ທີ່ຖືກບລັອກແບບກຳນົດເອງ"
+    "message": "ເພີ່ມເວັບໄຊກຳນົດເອງເພື່ອບລັອກ"
   },
   "customSitePlaceholder": {
     "message": "example.com ຫຼື https://example.com"
@@ -189,7 +189,7 @@
     "message": "ຍັງບໍ່ມີເວັບໄຊກຳນົດເອງທີ່ຖືກບລັອກ. ເພີ່ມໂດເມນເຊັ່ນ example.com ຂ້າງເທິງເພື່ອເລີ່ມບລັອກມັນ."
   },
   "customNoMatch": {
-    "message": "ບໍ່ມີ URL ແບບກຳນົດເອງທີ່ກົງກັບການຄົ້ນຫານີ້."
+    "message": "ບໍ່ມີເວັບໄຊກຳນົດເອງທີ່ກົງກັບການຄົ້ນຫານີ້."
   },
   "emptyDeliverySearch": {
     "message": "ບໍ່ມີສະຖານທີ່ຈັດສົ່ງທີ່ກົງກັບການຄົ້ນຫານີ້."
@@ -642,7 +642,7 @@
     "message": "ຣີເຊັດການບລັອກ"
   },
   "resetBlockingHint": {
-    "message": "ໂມງຈັບເວລາ, ຕາຕະລາງ, ສະວິດເວັບໄຊ, URL ກຳນົດເອງ, ແລະ ການບລັອກຕາມປະເທດ/ໝວດ."
+    "message": "ໂມງຈັບເວລາ, ຕາຕະລາງ, ສະວິດເວັບໄຊ, ເວັບໄຊກຳນົດເອງ, ແລະ ການບລັອກຕາມປະເທດ/ໝວດ."
   },
   "resetAppearanceButton": {
     "message": "ຣີເຊັດຮູບລັກສະນະ"
@@ -690,7 +690,7 @@
     "message": "ເລືອກພາສາຂອງເຈົ້າ"
   },
   "welcomeLangBody": {
-    "message": "ນີ້ຕັ້ງພາສາສຳລັບປັອບອັບ, ການຕັ້ງຄ່າ ແລະ ໜ້າຈໍບລັອກຂອງ FitShield."
+    "message": "ນີ້ຕັ້ງພາສາສຳລັບປັອບອັບ, ການຕັ້ງຄ່າ ແລະ ໜ້າບລັອກຂອງ FitShield."
   },
   "welcomeThemeTitle": {
     "message": "ເລືອກຮູບແບບ"
@@ -822,7 +822,7 @@
     "message": "ສູດອາຫານ"
   },
   "quickAddEnabledCategory": {
-    "message": "ເພີ່ມ $1 ແລ້ວ ແລະເປີດ URL ແບບກຳນົດເອງ ເພື່ອໃຫ້ມັນຖືກບລັອກ."
+    "message": "ເພີ່ມ $1 ແລ້ວ ແລະເປີດເວັບໄຊກຳນົດເອງ ເພື່ອໃຫ້ມັນຖືກບລັອກ."
   },
   "customSiteSaveFailed": {
     "message": "ບໍ່ສາມາດບັນທຶກເວັບໄຊນັ້ນໄດ້. ບັນຊີບລັອກຂອງທ່ານບໍ່ມີການປ່ຽນແປງ."

@@ -87,7 +87,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URLs personalizados"
+    "message": "Sites personalizados"
   },
   "popupCustomSubtitle": {
     "message": "Adicionar your own sites and disable them individually."
@@ -126,7 +126,7 @@
     "message": "Sites de fast food"
   },
   "customUrlsHeading": {
-    "message": "URLs personalizados"
+    "message": "Sites personalizados"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Adicionar your own domains and disable them individually."
@@ -138,10 +138,10 @@
     "message": "Ocultar Sites"
   },
   "showUrlsButton": {
-    "message": "Mostrar URLs"
+    "message": "Mostrar sites"
   },
   "hideUrlsButton": {
-    "message": "Ocultar URLs"
+    "message": "Ocultar sites"
   },
   "deliveryToggleTitle": {
     "message": "Ativar delivery site bloquearing"
@@ -150,10 +150,10 @@
     "message": "Ativar fast food site bloquearing"
   },
   "customToggleTitle": {
-    "message": "Ativar custom URL bloquearing"
+    "message": "Ativar o bloqueio de sites personalizados"
   },
   "addCustomUrlLabel": {
-    "message": "Adicionar a custom bloqueared URL"
+    "message": "Adicionar um site personalizado para bloquear"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and bloqueared across all pages."
@@ -162,7 +162,7 @@
     "message": "Ainda não há sites bloqueados personalizados. Adicione acima um domínio como example.com para começar a bloqueá-lo."
   },
   "customNoMatch": {
-    "message": "No URLs personalizados match this search."
+    "message": "Nenhum site personalizado corresponde a esta pesquisa."
   },
   "emptyDeliverySearch": {
     "message": "No sites de entrega match this search."
@@ -372,7 +372,7 @@
     "message": "Repor bloqueio"
   },
   "resetBlockingHint": {
-    "message": "Timers, agenda, sites, URLs personalizadas e bloqueios por país/categoria."
+    "message": "Timers, agenda, interruptores de sites, sites personalizados e bloqueios por país/categoria."
   },
   "resetAppearanceButton": {
     "message": "Repor aparência"
@@ -420,7 +420,7 @@
     "message": "Escolha seu idioma"
   },
   "welcomeLangBody": {
-    "message": "Define o idioma do popup, das definições e do ecrã de bloqueio do FitShield."
+    "message": "Define o idioma do popup, das definições e da página de bloqueio do FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Escolha um tema"
@@ -603,7 +603,7 @@
     "message": "Abriu"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 foi adicionado e os URL personalizados foram ativados para que fique bloqueado."
+    "message": "$1 foi adicionado e os sites personalizados foram ativados para que fique bloqueado."
   },
   "customSiteSaveFailed": {
     "message": "Não foi possível guardar esse site. A sua lista de bloqueio não foi alterada."

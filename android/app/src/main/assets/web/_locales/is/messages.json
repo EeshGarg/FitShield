@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Sérsniðnar slóðir"
+    "message": "Sérsniðnar síður"
   },
   "popupCustomSubtitle": {
     "message": "Bæta við your own síður and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Skyndibitasíður"
   },
   "customUrlsHeading": {
-    "message": "Sérsniðnar slóðir"
+    "message": "Sérsniðnar síður"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Bæta við your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Fela Sites"
   },
   "showUrlsButton": {
-    "message": "Sýna URLs"
+    "message": "Sýna síður"
   },
   "hideUrlsButton": {
-    "message": "Fela URLs"
+    "message": "Fela síður"
   },
   "deliveryToggleTitle": {
     "message": "Virkja delivery síða lokaing"
@@ -159,10 +159,10 @@
     "message": "Virkja fast food síða lokaing"
   },
   "customToggleTitle": {
-    "message": "Virkja custom URL lokaing"
+    "message": "Virkja lokun sérsniðinna síðna"
   },
   "addCustomUrlLabel": {
-    "message": "Bæta við a custom lokaed URL"
+    "message": "Bæta við sérsniðinni síðu til að loka"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and lokaed across all pages."
@@ -171,7 +171,7 @@
     "message": "Engir sérsniðnir lokaðir vefir enn. Bættu við léni eins og example.com að ofan til að byrja að loka á það."
   },
   "customNoMatch": {
-    "message": "No sérsniðnar slóðir match this search."
+    "message": "Engar sérsniðnar síður passa við þessa leit."
   },
   "emptyDeliverySearch": {
     "message": "No afhendingarsíður match this search."
@@ -381,7 +381,7 @@
     "message": "Endurstilla lokun"
   },
   "resetBlockingHint": {
-    "message": "Teljarar, áætlun, vefrofar, sérsniðnar slóðir og land-/flokkalokanir."
+    "message": "Teljarar, áætlun, vefrofar, sérsniðnar síður og land-/flokkalokanir."
   },
   "resetAppearanceButton": {
     "message": "Endurstilla útlit"
@@ -429,7 +429,7 @@
     "message": "Veldu tungumál"
   },
   "welcomeLangBody": {
-    "message": "Þetta stillir tungumál sprettiglugga, stillinga og lokunarskjás FitShield."
+    "message": "Þetta stillir tungumál sprettiglugga, stillinga og lokunarsíðu FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Veldu þema"
@@ -612,7 +612,7 @@
     "message": "Þú opnaðir"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 var bætt við og Sérsniðnar vefslóðir voru kveiktar svo það sé lokað."
+    "message": "$1 var bætt við og Sérsniðnar síður voru kveiktar svo það sé lokað."
   },
   "customSiteSaveFailed": {
     "message": "Ekki tókst að vista þann vef. Lokunarlistinn þinn breyttist ekki."

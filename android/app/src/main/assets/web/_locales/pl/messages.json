@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Niestandardowe adresy URL"
+    "message": "Własne witryny"
   },
   "popupCustomSubtitle": {
     "message": "Dodaj your own strony and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Strony fast food"
   },
   "customUrlsHeading": {
-    "message": "Niestandardowe adresy URL"
+    "message": "Własne witryny"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Dodaj your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Ukryj Sites"
   },
   "showUrlsButton": {
-    "message": "Pokaż URLs"
+    "message": "Pokaż witryny"
   },
   "hideUrlsButton": {
-    "message": "Ukryj URLs"
+    "message": "Ukryj witryny"
   },
   "deliveryToggleTitle": {
     "message": "Włącz delivery strona blokujing"
@@ -159,10 +159,10 @@
     "message": "Włącz fast food strona blokujing"
   },
   "customToggleTitle": {
-    "message": "Włącz custom URL blokujing"
+    "message": "Włącz blokowanie własnych witryn"
   },
   "addCustomUrlLabel": {
-    "message": "Dodaj a custom blokujed URL"
+    "message": "Dodaj własną witrynę do zablokowania"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokujed across all pages."
@@ -171,7 +171,7 @@
     "message": "Brak własnych zablokowanych witryn. Dodaj powyżej domenę taką jak example.com, aby zacząć ją blokować."
   },
   "customNoMatch": {
-    "message": "No niestandardowe adresy URL match this search."
+    "message": "Żadna własna witryna nie pasuje do tego wyszukiwania."
   },
   "emptyDeliverySearch": {
     "message": "No strony dostaw match this search."
@@ -381,7 +381,7 @@
     "message": "Resetuj blokowanie"
   },
   "resetBlockingHint": {
-    "message": "Liczniki, harmonogram, witryny, własne adresy URL i blokady według kraju/kategorii."
+    "message": "Liczniki, harmonogram, przełączniki witryn, własne witryny i blokady według kraju/kategorii."
   },
   "resetAppearanceButton": {
     "message": "Resetuj wygląd"
@@ -429,7 +429,7 @@
     "message": "Wybierz język"
   },
   "welcomeLangBody": {
-    "message": "Ustawia język wyskakującego okienka, ustawień i ekranu blokady FitShield."
+    "message": "Ustawia język wyskakującego okienka, ustawień i strony blokady FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Wybierz motyw"
@@ -612,7 +612,7 @@
     "message": "Zamówienie na miejscu"
   },
   "quickAddEnabledCategory": {
-    "message": "Dodano $1 i włączono Własne adresy URL, aby witryna była blokowana."
+    "message": "Dodano $1 i włączono Własne witryny, aby witryna była blokowana."
   },
   "customSiteSaveFailed": {
     "message": "Nie udało się zapisać tej witryny. Twoja lista blokowania nie została zmieniona."

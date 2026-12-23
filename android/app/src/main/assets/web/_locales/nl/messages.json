@@ -87,7 +87,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Aangepaste URL's"
+    "message": "Eigen sites"
   },
   "popupCustomSubtitle": {
     "message": "Toevoegen your own sites and disable them individually."
@@ -126,7 +126,7 @@
     "message": "Fastfoodsites"
   },
   "customUrlsHeading": {
-    "message": "Aangepaste URL's"
+    "message": "Eigen sites"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Toevoegen your own domains and disable them individually."
@@ -138,10 +138,10 @@
     "message": "Verbergen Sites"
   },
   "showUrlsButton": {
-    "message": "Tonen URLs"
+    "message": "Sites tonen"
   },
   "hideUrlsButton": {
-    "message": "Verbergen URLs"
+    "message": "Sites verbergen"
   },
   "deliveryToggleTitle": {
     "message": "Inschakelen delivery site blokkerening"
@@ -150,10 +150,10 @@
     "message": "Inschakelen fast food site blokkerening"
   },
   "customToggleTitle": {
-    "message": "Inschakelen custom URL blokkerening"
+    "message": "Blokkeren van eigen sites inschakelen"
   },
   "addCustomUrlLabel": {
-    "message": "Toevoegen a custom blokkerened URL"
+    "message": "Een eigen site toevoegen om te blokkeren"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokkerened across all pages."
@@ -162,7 +162,7 @@
     "message": "Nog geen eigen geblokkeerde sites. Voeg hierboven een domein toe zoals example.com om het te blokkeren."
   },
   "customNoMatch": {
-    "message": "No aangepaste URL's match this search."
+    "message": "Geen eigen sites komen overeen met deze zoekopdracht."
   },
   "emptyDeliverySearch": {
     "message": "No bezorgsites match this search."
@@ -372,7 +372,7 @@
     "message": "Blokkering resetten"
   },
   "resetBlockingHint": {
-    "message": "Timers, schema, sites, eigen URL's en land-/categorieblokkades."
+    "message": "Timers, schema, sites, eigen sites en land-/categorieblokkades."
   },
   "resetAppearanceButton": {
     "message": "Weergave resetten"
@@ -420,7 +420,7 @@
     "message": "Kies je taal"
   },
   "welcomeLangBody": {
-    "message": "Dit stelt de taal in voor de popup, instellingen en het blokkeerscherm van FitShield."
+    "message": "Dit stelt de taal in voor de popup, instellingen en de blokkeerpagina van FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Kies een thema"
@@ -603,7 +603,7 @@
     "message": "Je opende"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 is toegevoegd en Eigen URL's is ingeschakeld zodat het wordt geblokkeerd."
+    "message": "$1 is toegevoegd en Eigen sites is ingeschakeld zodat het wordt geblokkeerd."
   },
   "customSiteSaveFailed": {
     "message": "Die site kon niet worden opgeslagen. Je blokkeerlijst is niet gewijzigd."

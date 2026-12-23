@@ -102,7 +102,7 @@
     "message": "ਵੱਡੀਆਂ ਚੇਨਾਂ ਦੇ ਆਰਡਰਿੰਗ ਡੋਮੇਨ।"
   },
   "popupCustomLabel": {
-    "message": "ਕਸਟਮ URL"
+    "message": "ਕਸਟਮ ਸਾਈਟਾਂ"
   },
   "popupCustomSubtitle": {
     "message": "ਆਪਣੀਆਂ ਸਾਈਟਾਂ ਜੋੜੋ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਵੱਖ-ਵੱਖ ਅਯੋਗ ਕਰੋ।"
@@ -150,7 +150,7 @@
     "message": "ਫਾਸਟ ਫੂਡ ਸਾਈਟਾਂ"
   },
   "customUrlsHeading": {
-    "message": "ਕਸਟਮ URL"
+    "message": "ਕਸਟਮ ਸਾਈਟਾਂ"
   },
   "customUrlsSettingsSubtitle": {
     "message": "ਆਪਣੇ ਡੋਮੇਨ ਜੋੜੋ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਵੱਖ-ਵੱਖ ਅਯੋਗ ਕਰੋ।"
@@ -162,10 +162,10 @@
     "message": "ਸਾਈਟਾਂ ਲੁਕਾਓ"
   },
   "showUrlsButton": {
-    "message": "URL ਦਿਖਾਓ"
+    "message": "ਸਾਈਟਾਂ ਦਿਖਾਓ"
   },
   "hideUrlsButton": {
-    "message": "URL ਲੁਕਾਓ"
+    "message": "ਸਾਈਟਾਂ ਲੁਕਾਓ"
   },
   "deliveryToggleTitle": {
     "message": "ਡਿਲਿਵਰੀ ਸਾਈਟ ਬਲਾਕਿੰਗ ਚਾਲੂ ਕਰੋ"
@@ -174,10 +174,10 @@
     "message": "ਫਾਸਟ ਫੂਡ ਸਾਈਟ ਬਲਾਕਿੰਗ ਚਾਲੂ ਕਰੋ"
   },
   "customToggleTitle": {
-    "message": "ਕਸਟਮ URL ਬਲਾਕਿੰਗ ਚਾਲੂ ਕਰੋ"
+    "message": "ਕਸਟਮ ਸਾਈਟ ਬਲਾਕਿੰਗ ਚਾਲੂ ਕਰੋ"
   },
   "addCustomUrlLabel": {
-    "message": "ਬਲਾਕ ਕਰਨ ਲਈ ਕਸਟਮ URL ਜੋੜੋ"
+    "message": "ਬਲਾਕ ਕਰਨ ਲਈ ਕਸਟਮ ਸਾਈਟ ਜੋੜੋ"
   },
   "customSitePlaceholder": {
     "message": "example.com ਜਾਂ https://example.com"
@@ -189,7 +189,7 @@
     "message": "ਹਾਲੇ ਕੋਈ ਕਸਟਮ ਰੋਕੀ ਸਾਈਟ ਨਹੀਂ। ਬਲਾਕ ਕਰਨਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਉੱਪਰ example.com ਵਰਗਾ ਡੋਮੇਨ ਜੋੜੋ।"
   },
   "customNoMatch": {
-    "message": "ਇਸ ਖੋਜ ਨਾਲ ਕੋਈ ਕਸਟਮ URL ਨਹੀਂ ਮਿਲਦਾ।"
+    "message": "ਇਸ ਖੋਜ ਨਾਲ ਕੋਈ ਕਸਟਮ ਸਾਈਟ ਨਹੀਂ ਮਿਲਦੀ।"
   },
   "emptyDeliverySearch": {
     "message": "ਇਸ ਖੋਜ ਨਾਲ ਕੋਈ ਡਿਲਿਵਰੀ ਸਾਈਟ ਨਹੀਂ ਮਿਲਦੀ।"
@@ -450,7 +450,7 @@
     "message": "ਬਲਾਕਿੰਗ ਰੀਸੈਟ ਕਰੋ"
   },
   "resetBlockingHint": {
-    "message": "ਟਾਈਮਰ, ਸ਼ਡਿਊਲ, ਸਾਈਟਾਂ, ਕਸਟਮ URL ਅਤੇ ਦੇਸ਼/ਸ਼੍ਰੇਣੀ ਬਲਾਕ।"
+    "message": "ਟਾਈਮਰ, ਸ਼ਡਿਊਲ, ਸਾਈਟਾਂ, ਕਸਟਮ ਸਾਈਟਾਂ ਅਤੇ ਦੇਸ਼/ਸ਼੍ਰੇਣੀ ਬਲਾਕ।"
   },
   "resetAppearanceButton": {
     "message": "ਦਿੱਖ ਰੀਸੈਟ ਕਰੋ"
@@ -498,7 +498,7 @@
     "message": "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ"
   },
   "welcomeLangBody": {
-    "message": "ਇਹ FitShield ਦੇ ਪੌਪਅੱਪ, ਸੈਟਿੰਗਾਂ ਅਤੇ ਬਲਾਕ ਸਕ੍ਰੀਨ ਦੀ ਭਾਸ਼ਾ ਤੈਅ ਕਰਦਾ ਹੈ।"
+    "message": "ਇਹ FitShield ਦੇ ਪੌਪਅੱਪ, ਸੈਟਿੰਗਾਂ ਅਤੇ ਬਲਾਕ ਪੰਨੇ ਦੀ ਭਾਸ਼ਾ ਤੈਅ ਕਰਦਾ ਹੈ।"
   },
   "welcomeThemeTitle": {
     "message": "ਇੱਕ ਥੀਮ ਚੁਣੋ"
@@ -675,7 +675,7 @@
     "message": "ਰੈਸਟੋਰੈਂਟ ਸਾਫਟਵੇਅਰ"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ਜੋੜਿਆ ਗਿਆ ਅਤੇ ਇਸਨੂੰ ਬਲਾਕ ਕਰਨ ਲਈ ਕਸਟਮ URL ਚਾਲੂ ਕੀਤੇ ਗਏ।"
+    "message": "$1 ਜੋੜਿਆ ਗਿਆ ਅਤੇ ਇਸਨੂੰ ਬਲਾਕ ਕਰਨ ਲਈ ਕਸਟਮ ਸਾਈਟਾਂ ਚਾਲੂ ਕੀਤੀਆਂ ਗਈਆਂ।"
   },
   "customSiteSaveFailed": {
     "message": "ਉਹ ਸਾਈਟ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਤੁਹਾਡੀ ਬਲਾਕਲਿਸਟ ਨਹੀਂ ਬਦਲੀ।"

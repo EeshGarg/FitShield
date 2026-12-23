@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Kohandatud URL-id"
+    "message": "Kohandatud saidid"
   },
   "popupCustomSubtitle": {
     "message": "Lisa your own saidid and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Kiirtoidu saidid"
   },
   "customUrlsHeading": {
-    "message": "Kohandatud URL-id"
+    "message": "Kohandatud saidid"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Lisa your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Peida Sites"
   },
   "showUrlsButton": {
-    "message": "Näita URLs"
+    "message": "Näita saite"
   },
   "hideUrlsButton": {
-    "message": "Peida URLs"
+    "message": "Peida saite"
   },
   "deliveryToggleTitle": {
     "message": "Luba delivery sait blokeeriing"
@@ -159,10 +159,10 @@
     "message": "Luba fast food sait blokeeriing"
   },
   "customToggleTitle": {
-    "message": "Luba custom URL blokeeriing"
+    "message": "Luba kohandatud saitide blokeerimine"
   },
   "addCustomUrlLabel": {
-    "message": "Lisa a custom blokeeried URL"
+    "message": "Lisa blokeeritav kohandatud sait"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokeeried across all pages."
@@ -171,7 +171,7 @@
     "message": "Kohandatud blokeeritud saite veel pole. Lisa ülal domeen nagu example.com, et selle blokeerimist alustada."
   },
   "customNoMatch": {
-    "message": "No kohandatud URL-id match this search."
+    "message": "Ükski kohandatud sait ei vasta sellele otsingule."
   },
   "emptyDeliverySearch": {
     "message": "No kohaletoimetamise saidid match this search."
@@ -381,7 +381,7 @@
     "message": "Lähtesta blokeerimine"
   },
   "resetBlockingHint": {
-    "message": "Taimerid, ajakava, saidilülitid, kohandatud URL-id ning riigi/kategooria blokeeringud."
+    "message": "Taimerid, ajakava, saidilülitid, kohandatud saidid ning riigi/kategooria blokeeringud."
   },
   "resetAppearanceButton": {
     "message": "Lähtesta välimus"
@@ -429,7 +429,7 @@
     "message": "Vali keel"
   },
   "welcomeLangBody": {
-    "message": "See määrab FitShieldi hüpikakna, seadete ja blokeerimisekraani keele."
+    "message": "See määrab FitShieldi hüpikakna, seadete ja blokeerimislehe keele."
   },
   "welcomeThemeTitle": {
     "message": "Vali teema"
@@ -609,7 +609,7 @@
     "message": "Tellimine kohapeal"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 lisati ja Kohandatud URL-id lülitati sisse, et see blokeeritaks."
+    "message": "$1 lisati ja Kohandatud saidid lülitati sisse, et see blokeeritaks."
   },
   "customSiteSaveFailed": {
     "message": "Seda saiti ei õnnestunud salvestada. Teie blokeerimisloendit ei muudetud."

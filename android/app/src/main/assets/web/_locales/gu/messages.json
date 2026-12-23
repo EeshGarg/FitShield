@@ -102,7 +102,7 @@
     "message": "મુખ્ય સાંકળ ઓર્ડરિંગ ડોમેન્સ."
   },
   "popupCustomLabel": {
-    "message": "કસ્ટમ URL"
+    "message": "કસ્ટમ સાઇટ્સ"
   },
   "popupCustomSubtitle": {
     "message": "તમારી પોતાની સાઇટ્સ ઉમેરો અને તેમને વ્યક્તિગત રીતે અક્ષમ કરો."
@@ -150,7 +150,7 @@
     "message": "ફાસ્ટ ફૂડ સાઇટ્સ"
   },
   "customUrlsHeading": {
-    "message": "કસ્ટમ URL"
+    "message": "કસ્ટમ સાઇટ્સ"
   },
   "customUrlsSettingsSubtitle": {
     "message": "તમારા પોતાના ડોમેન્સ ઉમેરો અને તેમને વ્યક્તિગત રીતે અક્ષમ કરો."
@@ -162,10 +162,10 @@
     "message": "સાઇટ્સ છુપાવો"
   },
   "showUrlsButton": {
-    "message": "URL બતાવો"
+    "message": "સાઇટ્સ બતાવો"
   },
   "hideUrlsButton": {
-    "message": "URL છુપાવો"
+    "message": "સાઇટ્સ છુપાવો"
   },
   "deliveryToggleTitle": {
     "message": "ડિલિવરી સાઇટ બ્લોકિંગ સક્ષમ કરો"
@@ -174,10 +174,10 @@
     "message": "ફાસ્ટ ફૂડ સાઇટ બ્લોકિંગ સક્ષમ કરો"
   },
   "customToggleTitle": {
-    "message": "કસ્ટમ URL અવરોધિત કરવાનું સક્ષમ કરો"
+    "message": "કસ્ટમ સાઇટ અવરોધિત કરવાનું સક્ષમ કરો"
   },
   "addCustomUrlLabel": {
-    "message": "કસ્ટમ અવરોધિત URL ઉમેરો"
+    "message": "અવરોધવા માટે કસ્ટમ સાઇટ ઉમેરો"
   },
   "customSitePlaceholder": {
     "message": "example.com અથવા https://example.com"
@@ -189,7 +189,7 @@
     "message": "હજી કોઈ કસ્ટમ અવરોધિત સાઇટ નથી. અવરોધવાનું શરૂ કરવા ઉપર example.com જેવું ડોમેન ઉમેરો."
   },
   "customNoMatch": {
-    "message": "કોઈ કસ્ટમ URL આ શોધ સાથે મેળ ખાતા નથી."
+    "message": "કોઈ કસ્ટમ સાઇટ આ શોધ સાથે મેળ ખાતી નથી."
   },
   "emptyDeliverySearch": {
     "message": "કોઈ ડિલિવરી સાઇટ આ શોધ સાથે મેળ ખાતી નથી."
@@ -642,7 +642,7 @@
     "message": "અવરોધન રીસેટ કરો"
   },
   "resetBlockingHint": {
-    "message": "ટાઈમર, શેડ્યૂલ, સાઇટ ટૉગલ, કસ્ટમ URL અને દેશ/શ્રેણી અવરોધ."
+    "message": "ટાઈમર, શેડ્યૂલ, સાઇટ ટૉગલ, કસ્ટમ સાઇટ્સ અને દેશ/શ્રેણી અવરોધ."
   },
   "resetAppearanceButton": {
     "message": "દેખાવ રીસેટ કરો"
@@ -690,7 +690,7 @@
     "message": "તમારી ભાષા પસંદ કરો"
   },
   "welcomeLangBody": {
-    "message": "આ FitShield ના પોપઅપ, સેટિંગ્સ અને બ્લોક સ્ક્રીનની ભાષા સેટ કરે છે."
+    "message": "આ FitShield ના પોપઅપ, સેટિંગ્સ અને બ્લોક પેજની ભાષા સેટ કરે છે."
   },
   "welcomeThemeTitle": {
     "message": "થીમ પસંદ કરો"
@@ -867,7 +867,7 @@
     "message": "રેસ્ટોરન્ટ સૉફ્ટવેર"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ઉમેરવામાં આવ્યું અને તેને અવરોધિત કરવા માટે કસ્ટમ URL ચાલુ કરવામાં આવ્યા."
+    "message": "$1 ઉમેરવામાં આવ્યું અને તેને અવરોધિત કરવા માટે કસ્ટમ સાઇટ્સ ચાલુ કરવામાં આવી."
   },
   "customSiteSaveFailed": {
     "message": "તે સાઇટ સાચવી શકાઈ નથી. તમારી બ્લોકલિસ્ટ બદલાઈ નથી."

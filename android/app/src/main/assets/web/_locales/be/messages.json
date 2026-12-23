@@ -72,7 +72,7 @@
     "message": "Дамены для заказу ў буйных сетках."
   },
   "popupCustomLabel": {
-    "message": "Карыстальніцкія URL"
+    "message": "Свае сайты"
   },
   "warningBackButton": {
     "message": "Назад"
@@ -93,7 +93,7 @@
     "message": "Сайты фастфуду"
   },
   "customUrlsHeading": {
-    "message": "Карыстальніцкія URL"
+    "message": "Свае сайты"
   },
   "showSitesButton": {
     "message": "Паказаць Sites"
@@ -102,10 +102,10 @@
     "message": "Схаваць Sites"
   },
   "showUrlsButton": {
-    "message": "Паказаць URLs"
+    "message": "Паказаць сайты"
   },
   "hideUrlsButton": {
-    "message": "Схаваць URLs"
+    "message": "Схаваць сайты"
   },
   "deliveryToggleTitle": {
     "message": "Уключыць блакіраванне сайтаў дастаўкі"
@@ -114,13 +114,16 @@
     "message": "Уключыць блакіраванне сайтаў фастфуду"
   },
   "customToggleTitle": {
-    "message": "Уключыць блакіраванне ўласных URL"
+    "message": "Уключыць блакіраванне ўласных сайтаў"
   },
   "addCustomUrlLabel": {
-    "message": "Дадаць уласны заблакіраваны URL"
+    "message": "Дадаць уласны сайт для блакіравання"
   },
   "customEmptyDefault": {
     "message": "Пакуль няма ўласных заблакіраваных сайтаў. Дадайце вышэй дамен накшталт example.com, каб пачаць яго блакіраваць."
+  },
+  "customNoMatch": {
+    "message": "Ніводзін уласны сайт не адпавядае гэтаму пошуку."
   },
   "noticeMatched": {
     "message": "$1 $2 адпавядае запыту «$3»."
@@ -294,7 +297,7 @@
     "message": "Скінуць блакіроўку"
   },
   "resetBlockingHint": {
-    "message": "Таймеры, расклад, пераключальнікі сайтаў, уласныя URL і блакіроўкі па краіне/катэгорыі."
+    "message": "Таймеры, расклад, пераключальнікі сайтаў, уласныя сайты і блакіроўкі па краіне/катэгорыі."
   },
   "resetAppearanceButton": {
     "message": "Скінуць выгляд"
@@ -342,7 +345,7 @@
     "message": "Выберыце мову"
   },
   "welcomeLangBody": {
-    "message": "Задае мову ўсплывальнага акна, налад і экрана блакіроўкі FitShield."
+    "message": "Задае мову ўсплывальнага акна, налад і старонкі блакіроўкі FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Выберыце тэму"
@@ -525,7 +528,7 @@
     "message": "Заказ на месцы"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 дададзены, і «Свае URL» уключаны, каб ён блакіраваўся."
+    "message": "$1 дададзены, і «Свае сайты» уключаны, каб ён блакіраваўся."
   },
   "customSiteSaveFailed": {
     "message": "Не атрымалася захаваць гэты сайт. Ваш спіс блакіроўкі не змяніўся."

@@ -102,7 +102,7 @@
     "message": "প্রধান চেইন অর্ডারিং ডোমেন।"
   },
   "popupCustomLabel": {
-    "message": "কাস্টম ইউআরএল"
+    "message": "কাস্টম সাইট"
   },
   "popupCustomSubtitle": {
     "message": "আপনার নিজস্ব সাইট যোগ করুন এবং পৃথকভাবে তাদের নিষ্ক্রিয়."
@@ -150,7 +150,7 @@
     "message": "ফাস্ট ফুড সাইট"
   },
   "customUrlsHeading": {
-    "message": "কাস্টম ইউআরএল"
+    "message": "কাস্টম সাইট"
   },
   "customUrlsSettingsSubtitle": {
     "message": "আপনার নিজস্ব ডোমেন যোগ করুন এবং পৃথকভাবে তাদের নিষ্ক্রিয় করুন."
@@ -162,10 +162,10 @@
     "message": "সাইট লুকান"
   },
   "showUrlsButton": {
-    "message": "ইউআরএল দেখান"
+    "message": "সাইট দেখান"
   },
   "hideUrlsButton": {
-    "message": "ইউআরএল লুকান"
+    "message": "সাইট লুকান"
   },
   "deliveryToggleTitle": {
     "message": "ডেলিভারি সাইট ব্লকিং সক্ষম করুন"
@@ -174,10 +174,10 @@
     "message": "ফাস্ট ফুড সাইট ব্লকিং সক্ষম করুন"
   },
   "customToggleTitle": {
-    "message": "কাস্টম URL ব্লকিং সক্ষম করুন"
+    "message": "কাস্টম সাইট ব্লকিং সক্ষম করুন"
   },
   "addCustomUrlLabel": {
-    "message": "একটি কাস্টম অবরুদ্ধ URL যোগ করুন"
+    "message": "ব্লক করার জন্য একটি কাস্টম সাইট যোগ করুন"
   },
   "customSitePlaceholder": {
     "message": "example.com বা https://example.com"
@@ -189,7 +189,7 @@
     "message": "এখনও কোনো কাস্টম ব্লক করা সাইট নেই। ব্লক করা শুরু করতে উপরে example.com-এর মতো একটি ডোমেইন যোগ করুন।"
   },
   "customNoMatch": {
-    "message": "কোনো কাস্টম URL এই অনুসন্ধানের সাথে মেলে না।"
+    "message": "কোনো কাস্টম সাইট এই অনুসন্ধানের সাথে মেলে না।"
   },
   "emptyDeliverySearch": {
     "message": "কোনো ডেলিভারি সাইট এই অনুসন্ধানের সাথে মেলে না।"
@@ -639,7 +639,7 @@
     "message": "ব্লকিং রিসেট করুন"
   },
   "resetBlockingHint": {
-    "message": "টাইমার, সময়সূচি, সাইট টগল, কাস্টম URL এবং দেশ/বিভাগ ব্লক।"
+    "message": "টাইমার, সময়সূচি, সাইট টগল, কাস্টম সাইট এবং দেশ/বিভাগ ব্লক।"
   },
   "resetAppearanceButton": {
     "message": "চেহারা রিসেট করুন"
@@ -687,7 +687,7 @@
     "message": "আপনার ভাষা বেছে নিন"
   },
   "welcomeLangBody": {
-    "message": "এটি FitShield-এর পপআপ, সেটিংস ও ব্লক স্ক্রিনের ভাষা নির্ধারণ করে।"
+    "message": "এটি FitShield-এর পপআপ, সেটিংস ও ব্লক পৃষ্ঠার ভাষা নির্ধারণ করে।"
   },
   "welcomeThemeTitle": {
     "message": "একটি থিম বাছুন"
@@ -864,7 +864,7 @@
     "message": "রেস্তোরাঁ সফটওয়্যার"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 যোগ করা হয়েছে এবং ব্লক করার জন্য কাস্টম URL চালু করা হয়েছে।"
+    "message": "$1 যোগ করা হয়েছে এবং ব্লক করার জন্য কাস্টম সাইট চালু করা হয়েছে।"
   },
   "customSiteSaveFailed": {
     "message": "সাইটটি সংরক্ষণ করা যায়নি। আপনার ব্লকলিস্ট পরিবর্তিত হয়নি।"

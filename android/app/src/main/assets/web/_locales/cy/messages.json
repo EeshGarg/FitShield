@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URLau personol"
+    "message": "Safleoedd personol"
   },
   "popupCustomSubtitle": {
     "message": "Ychwanegu your own gwefannau and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Gwefannau bwyd cyflym"
   },
   "customUrlsHeading": {
-    "message": "URLau personol"
+    "message": "Safleoedd personol"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Ychwanegu your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Cuddio Sites"
   },
   "showUrlsButton": {
-    "message": "Dangos URLs"
+    "message": "Dangos safleoedd"
   },
   "hideUrlsButton": {
-    "message": "Cuddio URLs"
+    "message": "Cuddio safleoedd"
   },
   "deliveryToggleTitle": {
     "message": "Galluogi delivery gwefan rhwystroing"
@@ -159,10 +159,10 @@
     "message": "Galluogi fast food gwefan rhwystroing"
   },
   "customToggleTitle": {
-    "message": "Galluogi custom URL rhwystroing"
+    "message": "Galluogi rhwystro safleoedd personol"
   },
   "addCustomUrlLabel": {
-    "message": "Ychwanegu a custom rhwystroed URL"
+    "message": "Ychwanegu safle personol i'w rwystro"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and rhwystroed across all pages."
@@ -171,7 +171,7 @@
     "message": "Dim safleoedd personol wedi'u rhwystro eto. Ychwanegwch barth fel example.com uchod i ddechrau ei rwystro."
   },
   "customNoMatch": {
-    "message": "No URLau personol match this search."
+    "message": "Does dim safleoedd personol yn cyfateb i'r chwiliad hwn."
   },
   "emptyDeliverySearch": {
     "message": "No gwefannau danfon match this search."
@@ -381,7 +381,7 @@
     "message": "Ailosod rhwystro"
   },
   "resetBlockingHint": {
-    "message": "Amseryddion, amserlen, switshys safleoedd, URLau personol, a rhwystrau gwlad/categori."
+    "message": "Amseryddion, amserlen, switshys safleoedd, safleoedd personol, a rhwystrau gwlad/categori."
   },
   "resetAppearanceButton": {
     "message": "Ailosod golwg"
@@ -429,7 +429,7 @@
     "message": "Dewiswch eich iaith"
   },
   "welcomeLangBody": {
-    "message": "Mae hyn yn gosod yr iaith ar gyfer ffenestr naid, gosodiadau a sgrin rwystro FitShield."
+    "message": "Mae hyn yn gosod yr iaith ar gyfer ffenestr naid, gosodiadau a thudalen rwystro FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Dewiswch thema"
@@ -612,7 +612,7 @@
     "message": "Rydych wedi agor"
   },
   "quickAddEnabledCategory": {
-    "message": "Ychwanegwyd $1, a throwyd URLau personol ymlaen i'w rwystro."
+    "message": "Ychwanegwyd $1, a throwyd safleoedd personol ymlaen i'w rwystro."
   },
   "customSiteSaveFailed": {
     "message": "Doedd dim modd cadw'r wefan honno. Ni newidiwyd eich rhestr rwystro."

@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Vlastní URL"
+    "message": "Vlastní weby"
   },
   "popupCustomSubtitle": {
     "message": "Přidat your own weby and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Weby rychlého občerstvení"
   },
   "customUrlsHeading": {
-    "message": "Vlastní URL"
+    "message": "Vlastní weby"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Přidat your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Skrýt Sites"
   },
   "showUrlsButton": {
-    "message": "Zobrazit URLs"
+    "message": "Zobrazit weby"
   },
   "hideUrlsButton": {
-    "message": "Skrýt URLs"
+    "message": "Skrýt weby"
   },
   "deliveryToggleTitle": {
     "message": "Povolit delivery web blokovating"
@@ -159,10 +159,10 @@
     "message": "Povolit fast food web blokovating"
   },
   "customToggleTitle": {
-    "message": "Povolit custom URL blokovating"
+    "message": "Povolit blokování vlastních webů"
   },
   "addCustomUrlLabel": {
-    "message": "Přidat a custom blokovated URL"
+    "message": "Přidat vlastní web k blokování"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokovated across all pages."
@@ -171,7 +171,7 @@
     "message": "Zatím žádné vlastní blokované weby. Výše přidejte doménu jako example.com a začněte ji blokovat."
   },
   "customNoMatch": {
-    "message": "No vlastní URL match this search."
+    "message": "Tomuto hledání neodpovídají žádné vlastní weby."
   },
   "emptyDeliverySearch": {
     "message": "No doručovací weby match this search."
@@ -381,7 +381,7 @@
     "message": "Obnovit blokování"
   },
   "resetBlockingHint": {
-    "message": "Časovače, plán, přepínače webů, vlastní URL a bloky podle země/kategorie."
+    "message": "Časovače, plán, přepínače webů, vlastní weby a bloky podle země/kategorie."
   },
   "resetAppearanceButton": {
     "message": "Obnovit vzhled"
@@ -429,7 +429,7 @@
     "message": "Zvolte jazyk"
   },
   "welcomeLangBody": {
-    "message": "Nastaví jazyk vyskakovacího okna, nastavení a blokovací obrazovky FitShieldu."
+    "message": "Nastaví jazyk vyskakovacího okna, nastavení a blokovací stránky FitShieldu."
   },
   "welcomeThemeTitle": {
     "message": "Vyberte motiv"
@@ -612,7 +612,7 @@
     "message": "Objednávka na místě"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 bylo přidáno a vlastní adresy URL byly zapnuty, aby byl blokován."
+    "message": "$1 bylo přidáno a Vlastní weby byly zapnuty, aby byl blokován."
   },
   "customSiteSaveFailed": {
     "message": "Tento web se nepodařilo uložit. Váš seznam blokování se nezměnil."

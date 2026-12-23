@@ -105,7 +105,7 @@
     "message": "Zuia tu wakati wa saa zilizopangwa"
   },
   "popupCustomLabel": {
-    "message": "URL maalum"
+    "message": "Tovuti maalum"
   },
   "popupScheduleSubtitle": {
     "message": "Inatumika kwa bajeti ya chakula, kuagiza usiku wa manane, au saa za kazi."
@@ -141,7 +141,7 @@
     "message": "Chaguzi za Kuzuia"
   },
   "customUrlsHeading": {
-    "message": "URL maalum"
+    "message": "Tovuti maalum"
   },
   "fastFoodSitesHeading": {
     "message": "Maeneo ya Chakula cha Haraka"
@@ -156,7 +156,7 @@
     "message": "Ongeza vikoa vyako na uzime kibinafsi."
   },
   "hideUrlsButton": {
-    "message": "Ficha za URL"
+    "message": "Ficha tovuti"
   },
   "showSitesButton": {
     "message": "Onyesha Tovuti"
@@ -165,25 +165,25 @@
     "message": "Ficha Maeneo"
   },
   "showUrlsButton": {
-    "message": "Onyesha URL"
+    "message": "Onyesha tovuti"
   },
   "fastFoodToggleTitle": {
     "message": "Washa uzuiaji wa tovuti ya chakula cha haraka"
   },
   "addCustomUrlLabel": {
-    "message": "Ongeza URL maalum iliyozuiwa"
+    "message": "Ongeza tovuti maalum ya kuzuia"
   },
   "deliveryToggleTitle": {
     "message": "Washa uzuiaji wa tovuti ya uwasilishaji"
   },
   "customToggleTitle": {
-    "message": "Washa kizuizi maalum cha URL"
+    "message": "Washa kuzuia tovuti maalum"
   },
   "customEmptyDefault": {
     "message": "Bado hakuna tovuti maalum zilizozuiwa. Ongeza kikoa kama example.com hapo juu ili kuanza kukizuia."
   },
   "customNoMatch": {
-    "message": "Hakuna URL maalum zinazolingana na utafutaji huu."
+    "message": "Hakuna tovuti maalum zinazolingana na utafutaji huu."
   },
   "customNormalizeHint": {
     "message": "Maingizo yanarekebishwa kwa vikoa na kuzuiwa kwenye kurasa zote."
@@ -651,7 +651,7 @@
     "message": "Weka upya kuzuia"
   },
   "resetBlockingHint": {
-    "message": "Vipima muda, ratiba, swichi za tovuti, URL maalum, na vizuizi vya nchi/kategoria."
+    "message": "Vipima muda, ratiba, swichi za tovuti, tovuti maalum, na vizuizi vya nchi/kategoria."
   },
   "resetAppearanceButton": {
     "message": "Weka upya muonekano"
@@ -699,7 +699,7 @@
     "message": "Chagua lugha yako"
   },
   "welcomeLangBody": {
-    "message": "Hii huweka lugha ya kibubujiko, mipangilio na skrini ya kuzuia ya FitShield."
+    "message": "Hii huweka lugha ya kibubujiko, mipangilio na ukurasa wa kuzuia wa FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Chagua mandhari"
@@ -879,7 +879,7 @@
     "message": "Kuagiza ukumbini"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 imeongezwa, na URL Maalum zimewashwa ili izuiwe."
+    "message": "$1 imeongezwa, na Tovuti Maalum zimewashwa ili izuiwe."
   },
   "customSiteSaveFailed": {
     "message": "Imeshindwa kuhifadhi tovuti hiyo. Orodha yako ya kuzuia haikubadilishwa."

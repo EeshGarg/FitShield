@@ -102,7 +102,7 @@
     "message": "Bestelldomains großer Ketten."
   },
   "popupCustomLabel": {
-    "message": "Eigene URLs"
+    "message": "Eigene Seiten"
   },
   "popupCustomSubtitle": {
     "message": "Füge eigene Seiten hinzu und deaktiviere sie einzeln."
@@ -180,7 +180,7 @@
     "message": "Fastfood-Seiten"
   },
   "customUrlsHeading": {
-    "message": "Eigene URLs"
+    "message": "Eigene Seiten"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Füge eigene Domains hinzu und deaktiviere sie einzeln."
@@ -192,10 +192,10 @@
     "message": "Seiten ausblenden"
   },
   "showUrlsButton": {
-    "message": "URLs anzeigen"
+    "message": "Seiten anzeigen"
   },
   "hideUrlsButton": {
-    "message": "URLs ausblenden"
+    "message": "Seiten ausblenden"
   },
   "deliveryToggleTitle": {
     "message": "Sperrung von Lieferseiten aktivieren"
@@ -204,10 +204,10 @@
     "message": "Sperrung von Fastfood-Seiten aktivieren"
   },
   "customToggleTitle": {
-    "message": "Sperrung eigener URLs aktivieren"
+    "message": "Sperrung eigener Seiten aktivieren"
   },
   "addCustomUrlLabel": {
-    "message": "Eigene gesperrte URL hinzufügen"
+    "message": "Eigene Seite zum Sperren hinzufügen"
   },
   "customSitePlaceholder": {
     "message": "example.com oder https://example.com"
@@ -219,7 +219,7 @@
     "message": "Noch keine eigenen gesperrten Seiten. Füge oben eine Domain wie example.com hinzu, um sie zu sperren."
   },
   "customNoMatch": {
-    "message": "Keine eigenen URLs entsprechen dieser Suche."
+    "message": "Keine eigenen Seiten entsprechen dieser Suche."
   },
   "emptyDeliverySearch": {
     "message": "Keine Lieferseiten entsprechen dieser Suche."
@@ -651,7 +651,7 @@
     "message": "Sperreinstellungen zurücksetzen"
   },
   "resetBlockingHint": {
-    "message": "Timer, Zeitplan, Seitenschalter, eigene URLs sowie Land-/Kategoriesperren."
+    "message": "Timer, Zeitplan, Seitenschalter, eigene Seiten sowie Land-/Kategoriesperren."
   },
   "resetAppearanceButton": {
     "message": "Darstellung zurücksetzen"
@@ -696,7 +696,7 @@
     "message": "Wähle deine Sprache"
   },
   "welcomeLangBody": {
-    "message": "Dies legt die Sprache für FitShields Popup, Einstellungen und Sperrbildschirm fest."
+    "message": "Dies legt die Sprache für FitShields Popup, Einstellungen und Sperrseite fest."
   },
   "welcomeThemeTitle": {
     "message": "Wähle ein Design"
@@ -879,7 +879,7 @@
     "message": "Rezepte"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 wurde hinzugefügt und „Eigene URLs“ wurde eingeschaltet, damit es gesperrt wird."
+    "message": "$1 wurde hinzugefügt und „Eigene Seiten“ wurde eingeschaltet, damit es gesperrt wird."
   },
   "customSiteSaveFailed": {
     "message": "Diese Website konnte nicht gespeichert werden. Deine Sperrliste wurde nicht geändert."

@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URL pertsonalizatuak"
+    "message": "Gune pertsonalizatuak"
   },
   "popupCustomSubtitle": {
     "message": "Gehitu your own guneak and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Janari azkarreko guneak"
   },
   "customUrlsHeading": {
-    "message": "URL pertsonalizatuak"
+    "message": "Gune pertsonalizatuak"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Gehitu your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Ezkutatu Sites"
   },
   "showUrlsButton": {
-    "message": "Erakutsi URLs"
+    "message": "Erakutsi guneak"
   },
   "hideUrlsButton": {
-    "message": "Ezkutatu URLs"
+    "message": "Ezkutatu guneak"
   },
   "deliveryToggleTitle": {
     "message": "Gaitu delivery gune blokeatuing"
@@ -159,10 +159,10 @@
     "message": "Gaitu fast food gune blokeatuing"
   },
   "customToggleTitle": {
-    "message": "Gaitu custom URL blokeatuing"
+    "message": "Gaitu gune pertsonalizatuen blokeoa"
   },
   "addCustomUrlLabel": {
-    "message": "Gehitu a custom blokeatued URL"
+    "message": "Gehitu blokeatzeko gune pertsonalizatu bat"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokeatued across all pages."
@@ -171,7 +171,7 @@
     "message": "Oraindik ez dago gune blokeatu pertsonalizaturik. Gehitu goian example.com bezalako domeinu bat blokeatzen hasteko."
   },
   "customNoMatch": {
-    "message": "No URL pertsonalizatuak match this search."
+    "message": "Ez dago bilaketa honekin bat datorren gune pertsonalizaturik."
   },
   "emptyDeliverySearch": {
     "message": "No banaketa guneak match this search."
@@ -381,7 +381,7 @@
     "message": "Berrezarri blokeoa"
   },
   "resetBlockingHint": {
-    "message": "Tenporizadoreak, ordutegia, guneen aldagailuak, URL pertsonalizatuak eta herrialde/kategoria blokeoak."
+    "message": "Tenporizadoreak, ordutegia, guneen aldagailuak, gune pertsonalizatuak eta herrialde/kategoria blokeoak."
   },
   "resetAppearanceButton": {
     "message": "Berrezarri itxura"
@@ -429,7 +429,7 @@
     "message": "Aukeratu zure hizkuntza"
   },
   "welcomeLangBody": {
-    "message": "FitShield-en laster-leihoaren, ezarpenen eta blokeo-pantailaren hizkuntza ezartzen du."
+    "message": "FitShield-en laster-leihoaren, ezarpenen eta blokeo-orriaren hizkuntza ezartzen du."
   },
   "welcomeThemeTitle": {
     "message": "Aukeratu gai bat"
@@ -609,7 +609,7 @@
     "message": "Errezetak"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 gehitu da, eta URL pertsonalizatuak aktibatu dira blokeatuta egon dadin."
+    "message": "$1 gehitu da, eta gune pertsonalizatuak aktibatu dira blokeatuta egon dadin."
   },
   "customSiteSaveFailed": {
     "message": "Ezin izan da gune hori gorde. Zure blokeo-zerrenda ez da aldatu."

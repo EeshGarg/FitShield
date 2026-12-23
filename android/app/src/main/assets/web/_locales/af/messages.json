@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Pasgemaakte URL's"
+    "message": "Eie werwe"
   },
   "popupCustomSubtitle": {
     "message": "Voeg by your own werwe and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Kitskoswerwe"
   },
   "customUrlsHeading": {
-    "message": "Pasgemaakte URL's"
+    "message": "Eie werwe"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Voeg by your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Versteek Sites"
   },
   "showUrlsButton": {
-    "message": "Wys URLs"
+    "message": "Wys werwe"
   },
   "hideUrlsButton": {
-    "message": "Versteek URLs"
+    "message": "Versteek werwe"
   },
   "deliveryToggleTitle": {
     "message": "Aktiveer delivery werf blokkeering"
@@ -159,10 +159,10 @@
     "message": "Aktiveer fast food werf blokkeering"
   },
   "customToggleTitle": {
-    "message": "Aktiveer custom URL blokkeering"
+    "message": "Aktiveer blokkering van eie werwe"
   },
   "addCustomUrlLabel": {
-    "message": "Voeg by a custom blokkeered URL"
+    "message": "Voeg 'n eie werf by om te blokkeer"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokkeered across all pages."
@@ -171,7 +171,7 @@
     "message": "Nog geen pasgemaakte geblokte werwe nie. Voeg hierbo ’n domein soos example.com by om dit te begin blokkeer."
   },
   "customNoMatch": {
-    "message": "No pasgemaakte URL's match this search."
+    "message": "Geen eie werwe pas by hierdie soektog nie."
   },
   "emptyDeliverySearch": {
     "message": "No afleweringswerwe match this search."
@@ -381,7 +381,7 @@
     "message": "Herstel blokkering"
   },
   "resetBlockingHint": {
-    "message": "Tydhouers, skedule, werfwisselaars, pasgemaakte URL’s en land-/kategorieblokke."
+    "message": "Tydhouers, skedule, werfwisselaars, eie werwe en land-/kategorieblokke."
   },
   "resetAppearanceButton": {
     "message": "Herstel voorkoms"
@@ -429,7 +429,7 @@
     "message": "Kies jou taal"
   },
   "welcomeLangBody": {
-    "message": "Dit stel die taal vir FitShield se opspringer, instellings en blokskerm."
+    "message": "Dit stel die taal vir FitShield se opspringer, instellings en blokkeerbladsy."
   },
   "welcomeThemeTitle": {
     "message": "Kies ’n tema"
@@ -609,7 +609,7 @@
     "message": "Resepte"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 is bygevoeg en Eie URL's is aangeskakel sodat dit geblokkeer word."
+    "message": "$1 is bygevoeg en Eie werwe is aangeskakel sodat dit geblokkeer word."
   },
   "customSiteSaveFailed": {
     "message": "Kon nie daardie werf stoor nie. Jou blokkeerlys is nie verander nie."

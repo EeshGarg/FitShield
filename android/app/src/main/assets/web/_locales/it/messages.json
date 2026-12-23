@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URL personalizzati"
+    "message": "Siti personalizzati"
   },
   "popupCustomSubtitle": {
     "message": "Aggiungi your own siti and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Siti fast food"
   },
   "customUrlsHeading": {
-    "message": "URL personalizzati"
+    "message": "Siti personalizzati"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Aggiungi your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Nascondi Sites"
   },
   "showUrlsButton": {
-    "message": "Mostra URLs"
+    "message": "Mostra siti"
   },
   "hideUrlsButton": {
-    "message": "Nascondi URLs"
+    "message": "Nascondi siti"
   },
   "deliveryToggleTitle": {
     "message": "Abilita delivery sito bloccaing"
@@ -159,10 +159,10 @@
     "message": "Abilita fast food sito bloccaing"
   },
   "customToggleTitle": {
-    "message": "Abilita custom URL bloccaing"
+    "message": "Abilita il blocco dei siti personalizzati"
   },
   "addCustomUrlLabel": {
-    "message": "Aggiungi a custom bloccaed URL"
+    "message": "Aggiungi un sito personalizzato da bloccare"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and bloccaed across all pages."
@@ -171,7 +171,7 @@
     "message": "Ancora nessun sito bloccato personalizzato. Aggiungi sopra un dominio come example.com per iniziare a bloccarlo."
   },
   "customNoMatch": {
-    "message": "No URL personalizzati match this search."
+    "message": "Nessun sito personalizzato corrisponde a questa ricerca."
   },
   "emptyDeliverySearch": {
     "message": "No siti di consegna match this search."
@@ -381,7 +381,7 @@
     "message": "Reimposta blocco"
   },
   "resetBlockingHint": {
-    "message": "Timer, programmazione, siti, URL personalizzati e blocchi per paese/categoria."
+    "message": "Timer, programmazione, siti, siti personalizzati e blocchi per paese/categoria."
   },
   "resetAppearanceButton": {
     "message": "Reimposta aspetto"
@@ -429,7 +429,7 @@
     "message": "Scegli la lingua"
   },
   "welcomeLangBody": {
-    "message": "Imposta la lingua del popup, delle impostazioni e della schermata di blocco di FitShield."
+    "message": "Imposta la lingua del popup, delle impostazioni e della pagina di blocco di FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Scegli un tema"
@@ -612,7 +612,7 @@
     "message": "Hai aperto"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 è stato aggiunto e gli URL personalizzati sono stati attivati affinché venga bloccato."
+    "message": "$1 è stato aggiunto e i siti personalizzati sono stati attivati affinché venga bloccato."
   },
   "customSiteSaveFailed": {
     "message": "Impossibile salvare quel sito. La tua lista di blocco non è stata modificata."

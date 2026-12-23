@@ -102,7 +102,7 @@
     "message": "مجالات ترتيب السلسلة الرئيسية."
   },
   "popupCustomLabel": {
-    "message": "عناوين URL المخصصة"
+    "message": "المواقع المخصصة"
   },
   "popupCustomSubtitle": {
     "message": "أضف مواقعك الخاصة وقم بتعطيلها بشكل فردي."
@@ -150,7 +150,7 @@
     "message": "مواقع الوجبات السريعة"
   },
   "customUrlsHeading": {
-    "message": "عناوين URL المخصصة"
+    "message": "المواقع المخصصة"
   },
   "customUrlsSettingsSubtitle": {
     "message": "أضف المجالات الخاصة بك وقم بتعطيلها بشكل فردي."
@@ -162,10 +162,10 @@
     "message": "إخفاء المواقع"
   },
   "showUrlsButton": {
-    "message": "إظهار عناوين URL"
+    "message": "إظهار المواقع"
   },
   "hideUrlsButton": {
-    "message": "إخفاء عناوين URL"
+    "message": "إخفاء المواقع"
   },
   "deliveryToggleTitle": {
     "message": "تمكين حظر موقع التسليم"
@@ -174,10 +174,10 @@
     "message": "تفعيل حجب مواقع الوجبات السريعة"
   },
   "customToggleTitle": {
-    "message": "تمكين حظر عناوين URL المخصصة"
+    "message": "تمكين حظر المواقع المخصصة"
   },
   "addCustomUrlLabel": {
-    "message": "أضف عنوان URL محظورًا مخصصًا"
+    "message": "أضف موقعًا مخصصًا للحظر"
   },
   "customSitePlaceholder": {
     "message": "example.com أو https://example.com"
@@ -189,7 +189,7 @@
     "message": "لا توجد مواقع محظورة مخصصة بعد. أضِف نطاقًا مثل example.com بالأعلى لبدء حظره."
   },
   "customNoMatch": {
-    "message": "لا توجد عناوين URL مخصصة تتطابق مع هذا البحث."
+    "message": "لا توجد مواقع مخصصة تتطابق مع هذا البحث."
   },
   "emptyDeliverySearch": {
     "message": "لا توجد مواقع تسليم تطابق هذا البحث."
@@ -642,7 +642,7 @@
     "message": "إعادة ضبط الحظر"
   },
   "resetBlockingHint": {
-    "message": "المؤقتات والجدول والمواقع وعناوين URL المخصصة وحظر الدول/الفئات."
+    "message": "المؤقتات والجدول ومفاتيح المواقع والمواقع المخصصة وحظر الدول/الفئات."
   },
   "resetAppearanceButton": {
     "message": "إعادة ضبط المظهر"
@@ -690,7 +690,7 @@
     "message": "اختر لغتك"
   },
   "welcomeLangBody": {
-    "message": "يحدد لغة النافذة المنبثقة والإعدادات وشاشة الحظر في FitShield."
+    "message": "يحدد لغة النافذة المنبثقة والإعدادات وصفحة الحظر في FitShield."
   },
   "welcomeThemeTitle": {
     "message": "اختر سمة"
@@ -870,7 +870,7 @@
     "message": "طلب داخل المكان"
   },
   "quickAddEnabledCategory": {
-    "message": "تمت إضافة $1 وتم تشغيل «الروابط المخصصة» ليتم حظره."
+    "message": "تمت إضافة $1 وتم تشغيل «المواقع المخصصة» ليتم حظره."
   },
   "customSiteSaveFailed": {
     "message": "تعذّر حفظ هذا الموقع. لم تتغير قائمة الحظر."

@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URL-uri personalizate"
+    "message": "Site-uri personalizate"
   },
   "popupCustomSubtitle": {
     "message": "Adaugă your own site-uri and disable them individually."
@@ -132,7 +132,7 @@
     "message": "Site-uri fast food"
   },
   "customUrlsHeading": {
-    "message": "URL-uri personalizate"
+    "message": "Site-uri personalizate"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Adaugă your own domains and disable them individually."
@@ -144,10 +144,10 @@
     "message": "Ascunde Sites"
   },
   "showUrlsButton": {
-    "message": "Arată URLs"
+    "message": "Arată site-urile"
   },
   "hideUrlsButton": {
-    "message": "Ascunde URLs"
+    "message": "Ascunde site-urile"
   },
   "deliveryToggleTitle": {
     "message": "Activează delivery site blocheazăing"
@@ -156,10 +156,10 @@
     "message": "Activează fast food site blocheazăing"
   },
   "customToggleTitle": {
-    "message": "Activează custom URL blocheazăing"
+    "message": "Activează blocarea site-urilor personalizate"
   },
   "addCustomUrlLabel": {
-    "message": "Adaugă a custom blocheazăed URL"
+    "message": "Adaugă un site personalizat de blocat"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blocheazăed across all pages."
@@ -168,7 +168,7 @@
     "message": "Încă niciun site blocat personalizat. Adaugă mai sus un domeniu precum example.com pentru a începe să-l blochezi."
   },
   "customNoMatch": {
-    "message": "No URL-uri personalizate match this search."
+    "message": "Niciun site personalizat nu corespunde acestei căutări."
   },
   "emptyDeliverySearch": {
     "message": "No site-uri de livrare match this search."
@@ -378,7 +378,7 @@
     "message": "Resetează blocarea"
   },
   "resetBlockingHint": {
-    "message": "Cronometre, program, comutatoare de site, URL-uri personalizate și blocări pe țară/categorie."
+    "message": "Cronometre, program, comutatoare de site, site-uri personalizate și blocări pe țară/categorie."
   },
   "resetAppearanceButton": {
     "message": "Resetează aspectul"
@@ -426,7 +426,7 @@
     "message": "Alege-ți limba"
   },
   "welcomeLangBody": {
-    "message": "Setează limba pentru fereastra pop-up, setările și ecranul de blocare ale FitShield."
+    "message": "Setează limba pentru fereastra pop-up, setările și pagina de blocare ale FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Alege o temă"
@@ -609,7 +609,7 @@
     "message": "Comandă la fața locului"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 a fost adăugat, iar URL-urile personalizate au fost activate pentru ca site-ul să fie blocat."
+    "message": "$1 a fost adăugat, iar site-urile personalizate au fost activate pentru ca site-ul să fie blocat."
   },
   "customSiteSaveFailed": {
     "message": "Nu am putut salva acest site. Lista ta de blocare nu a fost modificată."

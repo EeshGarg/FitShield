@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URL-ji po meri"
+    "message": "Spletna mesta po meri"
   },
   "popupCustomSubtitle": {
     "message": "Dodaj your own spletna mesta and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Spletna mesta hitre hrane"
   },
   "customUrlsHeading": {
-    "message": "URL-ji po meri"
+    "message": "Spletna mesta po meri"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Dodaj your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Skrij Sites"
   },
   "showUrlsButton": {
-    "message": "Prikaži URLs"
+    "message": "Prikaži spletna mesta"
   },
   "hideUrlsButton": {
-    "message": "Skrij URLs"
+    "message": "Skrij spletna mesta"
   },
   "deliveryToggleTitle": {
     "message": "Omogoči delivery spletno mesto blokirajing"
@@ -159,10 +159,10 @@
     "message": "Omogoči fast food spletno mesto blokirajing"
   },
   "customToggleTitle": {
-    "message": "Omogoči custom URL blokirajing"
+    "message": "Omogoči blokiranje spletnih mest po meri"
   },
   "addCustomUrlLabel": {
-    "message": "Dodaj a custom blokirajed URL"
+    "message": "Dodaj spletno mesto po meri za blokiranje"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokirajed across all pages."
@@ -171,7 +171,7 @@
     "message": "Še ni blokiranih spletnih mest po meri. Zgoraj dodajte domeno, kot je example.com, da jo začnete blokirati."
   },
   "customNoMatch": {
-    "message": "No URL-ji po meri match this search."
+    "message": "Nobeno spletno mesto po meri ne ustreza temu iskanju."
   },
   "emptyDeliverySearch": {
     "message": "No spletna mesta za dostavo match this search."
@@ -381,7 +381,7 @@
     "message": "Ponastavi blokiranje"
   },
   "resetBlockingHint": {
-    "message": "Časovniki, urnik, stikala spletnih mest, URL-ji po meri ter blokade po državi/kategoriji."
+    "message": "Časovniki, urnik, stikala spletnih mest, spletna mesta po meri ter blokade po državi/kategoriji."
   },
   "resetAppearanceButton": {
     "message": "Ponastavi videz"
@@ -429,7 +429,7 @@
     "message": "Izberite jezik"
   },
   "welcomeLangBody": {
-    "message": "Nastavi jezik pojavnega okna, nastavitev in zaslona blokiranja FitShielda."
+    "message": "Nastavi jezik pojavnega okna, nastavitev in strani blokiranja FitShielda."
   },
   "welcomeThemeTitle": {
     "message": "Izberite temo"
@@ -612,7 +612,7 @@
     "message": "Naročilo na prizorišču"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 je bil dodan, vključeni pa so bili tudi URL-ji po meri, da bo blokiran."
+    "message": "$1 je bil dodan, vključena pa so bila tudi spletna mesta po meri, da bo blokiran."
   },
   "customSiteSaveFailed": {
     "message": "Tega spletnega mesta ni bilo mogoče shraniti. Vaš seznam blokiranja ni bil spremenjen."
