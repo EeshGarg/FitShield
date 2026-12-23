@@ -23,7 +23,7 @@
     .welcome-card { max-width:440px; width:100%; text-align:center; animation:pop var(--dur-3) var(--ease-spring) both; }
     .welcome-card img { width:64px; height:64px; border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,.4), 0 0 0 1px var(--border); }
     .welcome-card h2 { margin:12px 0 6px; }
-    .welcome-card .limits { text-align:left; margin-top:10px; }
+    .welcome-card .limits { text-align:start; margin-top:10px; }
     .welcome-card button { margin-top:14px; width:100%; }
     .support { text-align:center; margin:18px 0 8px; }
     .support p { color:var(--muted); font-size:.84rem; margin:0 0 10px; }
@@ -50,10 +50,10 @@
   <div id="accentGlow" aria-hidden="true"></div>
 
   <!-- First-run welcome (shown once; dismissal stored on device) -->
-  <div id="welcome" hidden>
+  <div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="welcome-card panel" data-tilt>
-      <img src="icon-128.png" alt="FitShield">
-      <h2>Welcome to FitShield</h2>
+      <img src="icon-128.png" alt="" aria-hidden="true">
+      <h2 id="welcomeTitle">Welcome to FitShield</h2>
       <p class="note">A local-first nudge against impulse food-delivery and fast-food ordering. No accounts, no cloud, no tracking — everything stays on your device.</p>
       <ul class="limits">
         <li>Turn on FitShield to pause food-delivery &amp; fast-food apps on this phone. Websites are blocked by the FitShield browser extension.</li>
@@ -189,15 +189,15 @@
     <!-- Optional "background protection" (opt-in hardening). App blocking already
          works without this; it helps on phones that aggressively pause idle apps. -->
     <div id="keepAliveCard" style="margin-top:10px">
-      <label><input type="checkbox" id="keepAliveEnabled"> <span>Extra reliability: keep blocking active in the background</span></label>
+      <label class="check"><input type="checkbox" id="keepAliveEnabled"> <span>Extra reliability: keep blocking active in the background</span></label>
       <p class="note" id="keepAliveNote">Optional. Runs a quiet always-on notification so your phone won't pause app blocking after long idle. Turn this on if blocking ever stops working when FitShield has been closed for a while.</p>
       <p class="note" id="batteryStatus" style="margin-top:6px"></p>
       <button class="secondary" id="batteryOpen" style="margin-top:6px">Allow unrestricted battery</button>
     </div>
     <p class="note" id="appBlockCount"></p>
     <div style="margin-top:10px">
-      <div class="l muted" style="font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Block which apps</div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <div class="l muted" id="blockWhichLabel" style="font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Block which apps</div>
+      <div role="group" aria-labelledby="blockWhichLabel" style="display:flex;flex-wrap:wrap;gap:8px">
         <button class="pill" data-cat="delivery">Delivery</button>
         <button class="pill" data-cat="fast_food">Fast food</button>
         <button class="pill" data-cat="restaurant">Restaurant</button>
@@ -239,7 +239,7 @@
     -->
     <label data-i18n="timerDurationLabel" for="timerSeconds">Timer duration</label>
     <input id="timerSeconds" type="number" min="10" max="900" step="5" inputmode="numeric">
-    <label><input type="checkbox" id="scheduleEnabled"> <span data-i18n="popupScheduleLabel">Block only during scheduled hours</span></label>
+    <label class="check"><input type="checkbox" id="scheduleEnabled"> <span data-i18n="popupScheduleLabel">Block only during scheduled hours</span></label>
     <div class="row" style="margin-top:8px">
       <div style="flex:1"><label data-i18n="startTimeLabel" for="scheduleStart">Start time</label><input id="scheduleStart" type="time"></div>
       <div style="flex:1"><label data-i18n="endTimeLabel" for="scheduleEnd">End time</label><input id="scheduleEnd" type="time"></div>
@@ -299,7 +299,7 @@
       <button class="secondary" id="resetSettings" data-i18n="resetBlockingButton">Reset settings</button>
       <button class="secondary" id="factoryReset" data-i18n="factoryResetButton">Factory reset</button>
     </div>
-    <div id="resetNote" class="note"></div>
+    <div id="resetNote" class="note" role="status" aria-live="polite"></div>
   </div></details>
 
   <!-- Backup -->

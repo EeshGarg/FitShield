@@ -9,6 +9,11 @@
   --bg:#0d1117; --panel:rgba(22,28,37,0.55); --panel-soft:rgba(31,39,49,0.50); --text:#f3f8fb;
   --muted:#a8b4c3; --accent:#7ef0a8; --accent-ink:#07120b; --border:rgba(255,255,255,0.12); --radius:18px;
   --accent-soft:rgba(126,240,168,0.28);
+  /* --accent is a FILL colour (buttons, dots, glows). As TEXT on the light theme it
+     is ~1.5:1, so text uses these: the accent pulled toward --text, the same
+     construction the extension uses. Both follow a user-picked accent/text. */
+  --accent-text:color-mix(in srgb, var(--accent) 45%, var(--text));
+  --accent-text-2:color-mix(in srgb, var(--accent-text) 70%, var(--text));
   /* glass */
   --glass-hi:rgba(255,255,255,0.10);      /* lit top edge (Aero highlight) */
   --glass-bloom:rgba(255,255,255,0.06);   /* frosted top bloom */
@@ -41,22 +46,22 @@ html.on #accentGlow { opacity:.55; }
 header { display:flex; align-items:center; gap:12px; margin-bottom:4px; }
 header img { width:40px; height:40px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.4), 0 0 0 1px var(--border); }
 header h1 { font-size:1.4rem; margin:0;
-  background:linear-gradient(100deg,var(--text) 0%,var(--accent) 40%,#6fd6c0 56%,var(--text) 84%);
+  background:linear-gradient(100deg,var(--text) 0%,var(--accent-text) 40%,var(--accent-text-2) 56%,var(--text) 84%);
   background-size:220% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
-  animation:statSheen 14s ease-in-out infinite; }
+  animation:statSheen 14s ease-in-out 1; }
 .badge { font-size:.6rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink);
-  background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 60%),var(--accent); border-radius:999px; padding:4px 9px; margin-left:auto;
+  background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 60%),var(--accent); border-radius:999px; padding:4px 9px; margin-inline-start:auto;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 4px 12px -4px var(--accent); }
 .sub { color:var(--muted); font-size:.88rem; margin:0 0 14px; position:relative; padding-bottom:12px; }
 /* Soft gradient hairline under the header block — theme-aware, static. */
-.sub::after { content:""; position:absolute; bottom:0; left:6%; right:6%; height:1px;
+.sub::after { content:""; position:absolute; bottom:0; inset-inline:6%; height:1px;
   background:linear-gradient(90deg, transparent, var(--accent-soft), transparent); }
 /* The stats heading drifts through the same slow brand gradient as the title. */
 h2[data-i18n="protectionStatusHeading"] {
-  background:linear-gradient(100deg,var(--text) 0%,var(--accent) 42%,#6fd6c0 58%,var(--text) 86%);
+  background:linear-gradient(100deg,var(--text) 0%,var(--accent-text) 42%,var(--accent-text-2) 58%,var(--text) 86%);
   background-size:220% 100%; -webkit-background-clip:text; background-clip:text;
   -webkit-text-fill-color:transparent; color:transparent;
-  animation:statSheen 16s ease-in-out infinite; }
+  animation:statSheen 16s ease-in-out 1; }
 /* ---- the shared glass surface ---- */
 .panel { position:relative; border:1px solid var(--border); border-radius:var(--radius); padding:var(--sp-3) var(--sp-4); margin-bottom:12px;
   background:linear-gradient(180deg, var(--glass-bloom), transparent 42%), var(--panel);
@@ -65,18 +70,18 @@ h2[data-i18n="protectionStatusHeading"] {
   transition:transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
   transform-style:preserve-3d; animation:rise var(--dur-3) var(--ease) both; }
 .panel > h2, details > summary { font-size:1rem; font-weight:700; }
-details > summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; min-height:26px; }
+details > summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; min-height:44px; }
 details > summary::-webkit-details-marker { display:none; }
-details > summary::after { content:"▾"; color:var(--muted); transition:transform var(--dur-2) var(--ease); }
+details > summary::after { content:"▾" / ""; color:var(--muted); transition:transform var(--dur-2) var(--ease); }
 details[open] > summary::after { transform:rotate(180deg); }
 details > .body { padding-top:12px; }
 details[open] > .body { animation:bodyIn var(--dur-2) var(--ease) both; }
 p.note { color:var(--muted); font-size:.84rem; margin:8px 0 0; }
 .toggle-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.status { font-weight:700; } .status .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--muted); margin-right:7px; transition:background var(--dur-2) var(--ease); }
+.status { font-weight:700; } .status .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--muted); margin-inline-end:7px; transition:background var(--dur-2) var(--ease); }
 .status.on .dot { background:var(--accent); box-shadow:0 0 10px var(--accent); animation:pulse 2.6s var(--ease) infinite; }
 /* ---- Aero-gloss controls (One UI touch sizing) ---- */
-button { font:inherit; font-weight:700; border:none; border-radius:12px; padding:12px 18px; cursor:pointer; color:var(--accent-ink);
+button { font:inherit; font-weight:700; border:none; border-radius:12px; padding:12px 18px; min-height:44px; cursor:pointer; color:var(--accent-ink);
   background:linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,0) 55%), var(--accent);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.42), 0 8px 20px -8px var(--accent);
   transition:transform var(--dur-1) var(--ease-spring), box-shadow var(--dur-2) var(--ease), filter var(--dur-1) var(--ease); }
@@ -93,6 +98,10 @@ input:focus, select:focus { outline:none; border-color:var(--accent); box-shadow
 input[type=color] { padding:2px; height:40px; width:100%; }
 input[type=range] { accent-color:var(--accent); }
 label { display:block; font-size:.82rem; color:var(--muted); margin:10px 0 4px; }
+/* A checkbox and its text are ONE target: a >=44px row, with a 24px box. */
+label.check { display:flex; align-items:center; gap:10px; min-height:44px; margin:6px 0; font-size:.9rem; color:var(--text); }
+label.check input[type=checkbox] { width:24px; height:24px; flex:none; margin:0; accent-color:var(--accent); }
+.sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .row { display:flex; gap:8px; } .row input { flex:1; min-width:0; }
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:10px; }
 .stat { position:relative; border:1px solid var(--border); border-radius:14px; padding:14px;
@@ -104,8 +113,8 @@ label { display:block; font-size:.82rem; color:var(--muted); margin:10px 0 4px; 
 ol.list, ul.list { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:6px; max-height:280px; overflow:auto; }
 .item { display:flex; justify-content:space-between; align-items:center; gap:10px; border-radius:11px; padding:10px 12px; font-size:.9rem;
   background:var(--panel-soft); box-shadow:inset 0 1px 0 var(--glass-hi); }
-.item .c { color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
-.pill { border:1px solid var(--border); border-radius:999px; padding:5px 11px; font-size:.78rem; background:transparent; color:var(--muted);
+.item .c { color:var(--accent-text); font-weight:600; font-variant-numeric:tabular-nums; }
+.pill { border:1px solid var(--border); border-radius:999px; padding:5px 14px; min-height:44px; min-width:44px; font-size:.78rem; background:transparent; color:var(--muted);
   transition:transform var(--dur-1) var(--ease-spring), background var(--dur-2) var(--ease), color var(--dur-2) var(--ease); }
 .pill:active { transform:scale(.94); }
 .pill.on { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); box-shadow:0 4px 12px -4px var(--accent); }
@@ -113,9 +122,9 @@ ol.list, ul.list { list-style:none; margin:8px 0 0; padding:0; display:flex; fle
   background:linear-gradient(180deg, var(--glass-bloom), transparent 55%), var(--panel-soft); box-shadow:inset 0 1px 0 var(--glass-hi); }
 .recipe h4 { margin:0 0 4px; font-size:.98rem; } .recipe .m { color:var(--muted); font-size:.78rem; margin-bottom:6px; }
 .recipe details summary { font-size:.84rem; font-weight:600; }
-.limits { margin:0; padding-left:18px; color:var(--muted); font-size:.86rem; } .limits li { margin-bottom:5px; }
+.limits { margin:0; padding-inline-start:18px; color:var(--muted); font-size:.86rem; } .limits li { margin-bottom:5px; }
 footer { color:var(--muted); font-size:.74rem; text-align:center; margin-top:12px; opacity:.8; }
-.ok { color:var(--accent); font-weight:600; } .muted { color:var(--muted); }
+.ok { color:var(--accent-text); font-weight:600; } .muted { color:var(--muted); }
 @keyframes statSheen { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
 @keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
 @keyframes bodyIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }

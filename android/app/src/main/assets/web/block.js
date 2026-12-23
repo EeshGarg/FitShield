@@ -12,7 +12,6 @@
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const t = (k, s) => (self.FitShieldI18n ? self.FitShieldI18n.t(k, s) : k);
-  const reduceMotion = !!(self.matchMedia && self.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function locale() {
     const ui = (self.FitShieldI18n && self.FitShieldI18n.getLanguage) ? self.FitShieldI18n.getLanguage() : "";
@@ -230,6 +229,17 @@
   }
 
   // ---- timer + actions ------------------------------------------------------
+  // The countdown is kept for EVERYONE. Reduced motion changes how the pause is
+  // drawn, never whether there is one: extension/warning.js keeps the timer under
+  // prefers-reduced-motion and skips only the ring animation, and this button label
+  // has no animation to skip. Screen-reader users get the same milestones the
+  // extension announces (60/30/10/5/0 s) through a visually hidden status region,
+  // using its existing keys.
+  const ANNOUNCE_AT = new Set([60, 30, 10, 5, 0]);
+  function announce(text) {
+    const node = $("timerAnnounce");
+    if (node) node.textContent = text;
+  }
   function startTimer(seconds, unlockMinutes, appName) {
     const btn = $("openAnyway");
     const open = t("openButton");   // reuse the extension's already-translated "Open"
@@ -237,10 +247,13 @@
       btn.disabled = false;
       btn.textContent = `${open} ${appName}`;
     };
-    if (reduceMotion || !seconds || seconds <= 0) { enable(); return; }
+    if (!seconds || seconds <= 0) { enable(); return; }
     let left = seconds;
     btn.disabled = true;
     const tick = () => {
+      if (ANNOUNCE_AT.has(left)) {
+        announce(left === 0 ? t("timerDoneAnnounce") : t("timerRemainingAnnounce", [String(left)]));
+      }
       if (left <= 0) { enable(); return; }
       // Countdown lives in the button label (there is no separate ring); the
       // verb is localized and the app name / seconds stay verbatim.

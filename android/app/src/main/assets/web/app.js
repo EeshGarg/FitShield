@@ -19,6 +19,32 @@
   // string is identical to the one already on screen almost every time.
   const setText = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
 
+  // ---- modal dialogs ---------------------------------------------------------
+  // One pattern for every overlay (welcome, accessibility disclosure): focus moves
+  // into the dialog, everything behind it is inert (no focus, no reading, no taps
+  // by assistive tech), and closing puts focus back where it came from.
+  const dialogReturn = new Map();
+  function setBackgroundInert(dialog, on) {
+    Array.from(document.body.children).forEach((node) => {
+      if (node === dialog || node.tagName === "SCRIPT") return;
+      if (node.getAttribute && node.getAttribute("role") === "dialog" && !node.hidden) return;
+      if (on) node.setAttribute("inert", ""); else node.removeAttribute("inert");
+    });
+  }
+  function openDialog(dialog, focusTarget) {
+    dialogReturn.set(dialog, document.activeElement);
+    setBackgroundInert(dialog, true);
+    dialog.hidden = false;
+    if (focusTarget) focusTarget.focus();
+  }
+  function closeDialog(dialog) {
+    dialog.hidden = true;
+    setBackgroundInert(dialog, false);
+    const back = dialogReturn.get(dialog);
+    dialogReturn.delete(dialog);
+    if (back && back.isConnected && typeof back.focus === "function") back.focus();
+  }
+
   // ---- dashboard / status --------------------------------------------------
   //
   // WRITE-IF-CHANGED. extension/popup.js states the rule where it implements the
@@ -59,8 +85,10 @@
     $("status").className = active ? "status on" : "status";
     document.documentElement.classList.toggle("on", active); // context-aware accent lighting
 
+    // The switch being on is not the same as blocking: without the accessibility
+    // service nothing is paused, so the text must not open with "On".
     $("statusText").textContent = !enabled ? "Off"
-      : (a11y ? "On — blocking apps" : "On — turn on the accessibility service to block apps");
+      : (a11y ? "On — blocking apps" : "Switched on, but not blocking yet — turn on the accessibility service");
     $("toggle").textContent = enabled ? "Disable FitShield" : "Enable FitShield";
   }
 
@@ -265,6 +293,7 @@
     return text;
   }
 
+  let recipeSearchHandler = null;
   async function renderRecipes() {
     let recipes = [];
     // `load()` resolves the WHOLE catalog document — the selector needs the
@@ -272,11 +301,21 @@
     // That threw inside an async function nobody awaited, so there was no crash
     // and no log: the panel was simply empty on every device, permanently.
     // `loadEntries()` is the accessor that returns the flat array.
-    try { recipes = await fs.recipes.loadEntries(); } catch (e) {}
-    const all = Array.isArray(recipes) ? recipes : [];
+    let failed = false;
+    try { recipes = await fs.recipes.loadEntries(); } catch (e) { failed = true; }
+    if (!Array.isArray(recipes)) { recipes = []; failed = true; }
+    const all = recipes;
     const wrap = $("recipeList");
     const search = $("recipeSearch");
     const count = $("recipeCount");
+    if (failed) {
+      // A load failure is not "0 alternatives": say so and offer a retry.
+      if (count) count.textContent = "Couldn’t load the alternatives.";
+      const retry = el("button", "secondary", "Try again");
+      retry.addEventListener("click", () => renderRecipes());
+      wrap.replaceChildren(retry);
+      return;
+    }
 
     // The search haystack, derived ONCE, parallel to `all`.
     //
@@ -336,7 +375,12 @@
       wrap.appendChild(card);
     }
 
-    if (search) search.addEventListener("input", draw);
+    if (search) {
+      // Re-rendered on a language change: swap the handler, never stack them.
+      if (recipeSearchHandler) search.removeEventListener("input", recipeSearchHandler);
+      recipeSearchHandler = draw;
+      search.addEventListener("input", draw);
+    }
     draw();
   }
 
@@ -407,9 +451,14 @@
         row.append(el("span", null, label));
         const on = o.value === cur;
         const pill = el("button", on ? "pill on" : "pill", on ? "✓" : "Use");
+        pill.dataset.lang = o.value;
+        pill.setAttribute("aria-pressed", String(on));
+        pill.setAttribute("aria-label", `${name}${on ? " (selected)" : ""}`);
         pill.addEventListener("click", async () => {
           await i18n.setLanguage(o.value, { persist: true }); // re-localizes static labels
           refresh(); renderRecipes(); draw(); // re-render dynamic strings
+          const again = list.querySelector(`button[data-lang="${o.value}"]`);
+          if (again) again.focus();   // draw() rebuilt the list; keep the user's place
         });
         row.appendChild(pill);
         list.appendChild(row);
@@ -420,11 +469,22 @@
   }
 
   // ---- reset (tap-again confirm; no JS dialog dependency) ------------------
-  function armConfirm(btn, action) {
+  // First tap arms, second tap (within 3 s) confirms. The armed state is spoken
+  // through #resetNote (role=status) together with what the action removes, so the
+  // label change on the button is not the only signal.
+  function armConfirm(btn, action, removes) {
     let armed = false, timer;
     const orig = btn.textContent;
+    const note = $("resetNote");
+    const say = (m) => { if (note) note.textContent = m; };
     btn.addEventListener("click", async () => {
-      if (!armed) { armed = true; btn.textContent = "Tap again to confirm"; timer = setTimeout(() => { armed = false; btn.textContent = orig; }, 3000); return; }
+      if (!armed) {
+        armed = true;
+        btn.textContent = "Tap again to confirm";
+        say(`${orig}: this removes ${removes}. Tap the button again within 3 seconds to confirm.`);
+        timer = setTimeout(() => { armed = false; btn.textContent = orig; say(`${orig} cancelled. Nothing was changed.`); }, 3000);
+        return;
+      }
       clearTimeout(timer); armed = false; btn.textContent = orig;
       await action();
     });
@@ -449,9 +509,12 @@
     // removal list so "Reset settings" sweeps it instead of orphaning it.
     const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
     const note = (m) => { $("resetNote").textContent = m; };
-    armConfirm($("resetStats"), async () => { await fs.storage.remove(STATS); note("Stats reset."); refresh(); });
-    armConfirm($("resetSettings"), async () => { await fs.storage.remove(SETTINGS); note("Settings reset. Reloading…"); setTimeout(() => location.reload(), 500); });
-    armConfirm($("factoryReset"), async () => { await fs.storage.clear(); note("Factory reset. Reloading…"); setTimeout(() => location.reload(), 500); });
+    armConfirm($("resetStats"), async () => { await fs.storage.remove(STATS); note("Stats reset."); refresh(); },
+      "your counts of paused apps and the most-blocked-apps list; settings stay");
+    armConfirm($("resetSettings"), async () => { await fs.storage.remove(SETTINGS); note("Settings reset. Reloading…"); setTimeout(() => location.reload(), 500); },
+      "your timer, schedule, blocked categories, per-app choices, unlocks, theme and the most-blocked-apps list; other stats stay");
+    armConfirm($("factoryReset"), async () => { await fs.storage.clear(); note("Factory reset. Reloading…"); setTimeout(() => location.reload(), 500); },
+      "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice");
   }
 
   // ---- tilting tiles (Aero/One-UI press tilt; reduced-motion aware) --------
@@ -540,17 +603,15 @@
       // well as the boolean, because the label is localised text that a language
       // change moves while the boolean stands still.
       //
-      // The visible text and the aria-label are behind the SAME comparison on
-      // purpose: guarding only the text would leave a screen reader announcing
-      // "off" on a row a sighted user reads as "On" — the row's state is one fact
-      // and both renderings of it move together or neither does.
+      // The state is real TEXT ("Accessibility service · On"), read by every
+      // screen reader. It used to be mirrored into aria-label on a role-less span,
+      // which assistive tech ignores, so the state was announced by nobody.
       const sig = `${on}|${label}`;
       if (wrap.dataset.mark === sig) return;
       wrap.dataset.mark = sig;
       wrap.classList.toggle("on", on);
       const tspan = wrap.querySelector(".t");
       if (tspan) tspan.textContent = `${label} · ${on ? "On" : "Off"}`;
-      wrap.setAttribute("aria-label", `${label}: ${on ? "on" : "off"}`);
     }
     async function refreshStatuses() {
       let a11y = false, overlay = false;
@@ -617,8 +678,7 @@
     const disclosure = $("a11yDisclosure");
     function showDisclosure() {
       if (!disclosure) { ab.openSettings(); return; }
-      disclosure.hidden = false;
-      $("a11yAccept").focus();
+      openDialog(disclosure, $("a11yAccept"));
     }
     async function requestAccessibility() {
       let consented = false;
@@ -638,13 +698,13 @@
     if (disclosure) {
       $("a11yAccept").addEventListener("click", async () => {
         try { if (ab.recordConsent) await ab.recordConsent(); } catch (e) {}
-        disclosure.hidden = true;
+        closeDialog(disclosure);
         ab.openSettings();
       });
       $("a11yDecline").addEventListener("click", () => {
         // Declining records nothing and enables nothing. The accessibility
         // service stays off, so no app is blocked.
-        disclosure.hidden = true;
+        closeDialog(disclosure);
       });
     }
     $("overlayOpen").addEventListener("click", () => ab.openOverlaySettings());
@@ -703,9 +763,11 @@
       const key = CATS[pill.dataset.cat];
       const on = s[key] === undefined ? true : !!s[key];   // categories default ON
       pill.classList.toggle("on", on);
+      pill.setAttribute("aria-pressed", String(on));
       pill.addEventListener("click", () => {
         const next = !pill.classList.contains("on");
         pill.classList.toggle("on", next);
+        pill.setAttribute("aria-pressed", String(next));
         fs.storage.set({ [key]: next });
       });
     });
@@ -723,12 +785,24 @@
     const search = $("appSearch"), list = $("appList");
     if (!search || !list) return;
     let apps = [];
-    try { apps = await fs.appBlocking.list(); } catch (e) {}
+    let failed = false;
+    try { apps = await fs.appBlocking.list(); } catch (e) { failed = true; }
+    if (!Array.isArray(apps)) { apps = []; failed = true; }
     apps.sort((a, b) => String(a.displayName).localeCompare(String(b.displayName)));
     let allowed = new Set(((await fs.storage.get(["appAllowBrands"])).appAllowBrands) || []);
     function draw() {
       const q = (search.value || "").trim().toLowerCase();
       list.replaceChildren();
+      if (failed) {
+        // A load failure is not "no apps": say what happened and offer a retry.
+        const row = el("li", "item");
+        row.append(el("span", null, "Couldn’t load the app list."));
+        const retry = el("button", "secondary", "Try again");
+        retry.addEventListener("click", () => { search.removeEventListener("input", draw); renderAppList(); });
+        row.appendChild(retry);
+        list.appendChild(row);
+        return;
+      }
       const matches = apps.filter((a) => !q || String(a.displayName).toLowerCase().includes(q) || String(a.brandId).includes(q));
       if (!matches.length) { list.appendChild(el("li", "item muted", apps.length ? "No matches" : "No apps mapped yet.")); return; }
       matches.slice(0, 60).forEach((a) => {
@@ -736,10 +810,15 @@
         row.append(el("span", null, a.displayName));
         const on = !allowed.has(a.brandId);   // "on" = blocked
         const pill = el("button", on ? "pill on" : "pill", on ? "Blocked" : "Allowed");
+        pill.dataset.brand = a.brandId;
+        pill.setAttribute("aria-pressed", String(on));
+        pill.setAttribute("aria-label", `${a.displayName}: ${on ? "Blocked" : "Allowed"}`);
         pill.addEventListener("click", async () => {
           if (allowed.has(a.brandId)) allowed.delete(a.brandId); else allowed.add(a.brandId);
           await fs.storage.set({ appAllowBrands: [...allowed] });
           draw();
+          const again = Array.from(list.querySelectorAll("button[data-brand]")).find((b) => b.dataset.brand === a.brandId);
+          if (again) again.focus();
         });
         row.appendChild(pill);
         list.appendChild(row);
@@ -769,8 +848,8 @@
     if (!overlay) return;
     const seen = (await fs.storage.get(["androidWelcomed"])).androidWelcomed;
     if (seen) return;
-    overlay.hidden = false;
-    $("welcomeGo").addEventListener("click", () => { fs.storage.set({ androidWelcomed: true }); overlay.hidden = true; });
+    openDialog(overlay, $("welcomeGo"));
+    $("welcomeGo").addEventListener("click", () => { fs.storage.set({ androidWelcomed: true }); closeDialog(overlay); });
   }
 
   async function start() {

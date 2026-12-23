@@ -20,14 +20,14 @@
     .bhead img { width:44px; height:44px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.4), 0 0 0 1px var(--border); }
     .brandline { font-weight:800; font-size:1.05rem;
       /* FitShield wordmark carries the same slow brand gradient as the titles. */
-      background:linear-gradient(100deg,var(--text) 0%,var(--accent) 44%,#6fd6c0 58%,var(--text) 86%);
+      background:linear-gradient(100deg,var(--text) 0%,var(--accent-text) 44%,var(--accent-text-2) 58%,var(--text) 86%);
       background-size:220% 100%; -webkit-background-clip:text; background-clip:text;
       -webkit-text-fill-color:transparent; color:transparent;
-      animation:statSheen 16s ease-in-out infinite; }
+      animation:statSheen 16s ease-in-out 1; }
     .card h1 { margin:6px 0 8px; font-size:1.5rem; line-height:1.2;
-      background:linear-gradient(100deg,var(--text) 0%,var(--accent) 46%,#6fd6c0 60%,var(--text) 88%);
+      background:linear-gradient(100deg,var(--text) 0%,var(--accent-text) 46%,var(--accent-text-2) 60%,var(--text) 88%);
       background-size:220% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
-      animation:statSheen 14s ease-in-out infinite; }
+      animation:statSheen 14s ease-in-out 1; }
     .message { color:var(--muted); margin:0 0 14px; font-size:.98rem; }
     .stats { margin-bottom:12px; }
     #recipeWrap .l { font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
@@ -36,10 +36,13 @@
     .actions::before { content:""; position:absolute; top:0; left:8%; right:8%; height:1px;
       background:linear-gradient(90deg, transparent, var(--accent-soft), transparent); }
     .actions button { width:100%; }
-    .linkbtn { background:none; box-shadow:none; color:var(--muted); font-weight:600; width:100%; margin-top:6px; padding:8px; }
+    .linkbtn { background:none; box-shadow:none; color:var(--muted); font-weight:600; width:100%; margin-top:6px; padding:8px; min-height:44px; }
     .linkbtn:active { transform:none; filter:none; box-shadow:none; }
     .learn-more { margin-top:16px; padding-top:14px; border-top:1px solid var(--border); font-size:.82rem; color:var(--muted); line-height:1.5; }
-    .learn-more a { display:inline-block; margin-top:4px; color:var(--accent); font-weight:600; text-decoration:none; }
+    .learn-more a { display:inline-flex; align-items:center; min-height:44px; margin-top:4px; color:var(--accent-text); font-weight:600; text-decoration:none; }
+    .reason, .sched { font-size:.82rem; margin:0 0 6px; }
+    .sched { margin-block-end:12px; }
+    #catLabel { margin:0; }
     .learn-more a:active { text-decoration:underline; }
   </style>
 </head>
@@ -52,14 +55,14 @@
         <img src="icon-128.png" alt="FitShield">
         <div>
           <div class="brandline">FitShield</div>
-          <div class="sub" id="catLabel" style="margin:0">Mindful pause</div>
+          <div class="sub" id="catLabel">Mindful pause</div>
         </div>
       </div>
 
       <h1 id="title">Pause before you order</h1>
       <p class="message" id="message">Take a breath. This craving will pass.</p>
-      <p class="reason muted" id="reason" style="font-size:.82rem;margin:0 0 6px"></p>
-      <p class="sched muted" id="sched" hidden style="font-size:.82rem;margin:0 0 12px"></p>
+      <p class="reason muted" id="reason"></p>
+      <p class="sched muted" id="sched" hidden></p>
 
       <!--
         One counter, and it is the count of a thing that happened. The savings
@@ -79,6 +82,8 @@
         <div class="l muted" data-i18n="alternativeQuickHeading">A quick alternative</div>
         <div id="recipeList"></div>
       </div>
+
+      <p class="sr-only" id="timerAnnounce" role="status" aria-live="polite"></p>
 
       <div class="actions">
         <button id="notNow" class="secondary">Not now — I'll skip it</button>
