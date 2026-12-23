@@ -303,6 +303,16 @@
       ],
       (value) => {
         const preset = core.schedulePresetValues(value);
+
+        // "Always" is a mode, not a list of windows. An always-on schedule keeps
+        // the windows it had (a fresh install is seeded with 18:00-23:00, and
+        // the worker writes a legacy window back after Always is picked), so
+        // comparing windows left the chip unpressed in exactly the state it
+        // names, while the status line said "on all the time".
+        if (preset.mode === "always") {
+          return current.mode === "always";
+        }
+
         return JSON.stringify(core.normalizeSchedule(preset).windows) === JSON.stringify(current.windows) &&
           preset.mode === current.mode;
       },
