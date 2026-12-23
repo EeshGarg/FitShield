@@ -49,7 +49,8 @@ this hostname be blocked?" and ships no data of its own. The extension receives
 it as a generated single-file bundle, `extension/blocklist.js`.
 
 **Custom site.** A domain the user adds themselves. Stored in `customSites`
-and normalised by `normalizeCustomSites` in `extension/fitshield-core.js`.
+and normalised by `normalizeCustomSites` in `extension/fitshield-core.js`; at most
+500 are kept (`MAX_CUSTOM_SITES`).
 
 **Site key.** The stable id the UI and storage use for a blocklist entry
 (derived from the hostname plus its bucket). Built identically in

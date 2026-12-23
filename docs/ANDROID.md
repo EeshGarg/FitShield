@@ -166,8 +166,10 @@ data/generated/android-packages.json ── bundled ──▶ assets/android-pac
    scoped `<queries>` (MAIN/LAUNCHER only, **not** `QUERY_ALL_PACKAGES`) lets the
    launch intent resolve.
 
-**Loop and battery safety:** own-package events are ignored; a per-package
-cooldown debounces repeats; the service exits early when app blocking is off;
+**Loop and battery safety:** own-package, system UI and keyboard (input
+method) windows are ignored without resetting the repeat guard, so a keyboard
+opening over a blocked app does not trigger the pause screen again; a
+per-package cooldown debounces repeats; the service exits early when app blocking is off;
 `BlockActivity` is its own task, excluded from recents.
 
 **Overlay permission (opt-in):** `SYSTEM_ALERT_WINDOW` lets the pause screen

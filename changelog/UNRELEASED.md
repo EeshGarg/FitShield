@@ -20,6 +20,18 @@ messages.
 
 ## Extension (Chrome, Firefox)
 
+- **Quick-add a custom site from the popup.** The popup has an "Add a custom
+  blocked URL" field and Add button (Enter also adds). It accepts a bare domain
+  or a pasted URL, using the same normaliser as Settings. A site already on the
+  list is re-enabled instead of duplicated. If the Custom URLs category was off,
+  it is turned on and the message says so, so the new site actually blocks. The
+  list holds at most 500 custom sites: at the limit the popup says so and adds
+  nothing. If storage fails, it says "Your blocklist was not changed."
+- **Custom site entries are normalised consistently.** Repeated `www.` prefixes
+  and trailing dots are stripped until the host settles, and malformed
+  internationalised (punycode) domains are rejected instead of stored.
+- **"What's new" badge spacing is correct in right-to-left languages.**
+
 - **Settings jump navigation.** A row of links at the top of Settings jumps to
   each section (stats, blocking options, friction, schedule, kitchen, backup and
   restore, reset, and the rest).
@@ -35,6 +47,16 @@ messages.
   to about 35 KB). Behaviour is unchanged.
 
 ## Android app
+
+- **Layout clear of system bars, cutouts and the keyboard.** The WebView is now
+  laid out inside the status bar, navigation bar, display cutout and on-screen
+  keyboard insets, so content is not hidden under them and a focused field stays
+  visible. Status and navigation bar icon contrast follows the light or dark
+  theme.
+- **Keyboard over a blocked app no longer re-triggers the pause screen.** The
+  accessibility service ignores system UI and keyboard windows without
+  resetting its repeat guard, so a keyboard opening over a blocked app does not
+  show the pause screen again. It still sees only the foreground package name.
 
 - **Backup import is validated field by field.** Every key in an imported file
   is checked against one canonical table of allowed keys, types and ranges
