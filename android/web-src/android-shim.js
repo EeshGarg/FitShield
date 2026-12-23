@@ -244,6 +244,11 @@
     appBlocking: {
       available: true,
       accessibilityEnabled: () => Promise.resolve(!!(A.accessibilityEnabled && A.accessibilityEnabled())),
+      // Device facts for the restricted-settings help. Each resolves null when
+      // the bridge predates the method (older APKs) or the call throws, so the
+      // page falls back to showing the help rather than guessing.
+      sdkInt: () => { try { const v = typeof A.sdkInt === "function" ? Number(A.sdkInt()) : NaN; return Promise.resolve(Number.isFinite(v) ? v : null); } catch (e) { return Promise.resolve(null); } },
+      installedFromPlayStore: () => { try { return Promise.resolve(typeof A.installedFromPlayStore === "function" ? A.installedFromPlayStore() === true : null); } catch (e) { return Promise.resolve(null); } },
       // openSettings does nothing until consentGiven() is true. Google's
       // prominent-disclosure rules require the explanation to be shown in the
       // app and accepted by an affirmative action BEFORE the request, so the

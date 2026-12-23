@@ -692,6 +692,25 @@
   let appBlockingOn = true;
 
   // ---- native app blocking (Android AccessibilityService) ------------------
+  // Whether the restricted-settings help applies to this install: Android 13+
+  // (SDK 33) and not installed from Google Play. Neither value changes while
+  // the app runs, so both are read once per page load and the promise is kept.
+  // A missing bridge method or a null result counts as "unknown", which the
+  // caller treats as "show the help".
+  let restrictedSettingsPromise = null;
+  function restrictedSettingsApply(ab) {
+    if (!restrictedSettingsPromise) {
+      restrictedSettingsPromise = (async () => {
+        let sdk = null, playStore = null;
+        try { if (typeof ab.sdkInt === "function") sdk = await ab.sdkInt(); } catch (e) { sdk = null; }
+        try { if (typeof ab.installedFromPlayStore === "function") playStore = await ab.installedFromPlayStore(); } catch (e) { playStore = null; }
+        if (typeof sdk !== "number" || typeof playStore !== "boolean") return true;
+        return sdk >= 33 && !playStore;
+      })();
+    }
+    return restrictedSettingsPromise;
+  }
+
   async function renderAppBlocking() {
     const ab = fs.appBlocking;
     const panel = $("appBlockPanel");
@@ -733,10 +752,12 @@
         ? tr("androidA11yOn", "Accessibility service is on — app blocking can run.")
         : tr("androidA11yOff", "Turn on the FitShield accessibility service to block apps. It only reads which app comes to the front — never screen content."));
       $("a11yOpen").hidden = a11y;
-      // "Toggle greyed out?" help. The bridge cannot say whether this is a
-      // sideloaded install or which Android version runs, so it is offered
-      // whenever the service is off rather than guessed at.
-      document.querySelectorAll(".restricted-help").forEach((d) => { d.hidden = a11y; });
+      // "Toggle greyed out?" help. Android 13+ greys out the accessibility
+      // toggle only for sideloaded installs, so the help is offered when the
+      // service is off AND this is Android 13+ AND not a Play Store install.
+      // If either fact cannot be read, the help is shown (the old behaviour).
+      const restrictedHelp = !a11y && (await restrictedSettingsApply(ab));
+      document.querySelectorAll(".restricted-help").forEach((d) => { d.hidden = !restrictedHelp; });
       $("overlayCard").hidden = overlay;   // shown only when the permission is missing
 
       // Dashboard prompt for the one step that is left. Shown only when app
