@@ -35,7 +35,7 @@ const { loadBackground } = require("./helpers/background-harness.js");
 
 const plain = (value) => JSON.parse(JSON.stringify(value === undefined ? null : value));
 
-const hasDomain = (rules, domain) => rules.some((r) => r.condition.urlFilter === `||${domain}`);
+const { hasDomain, requestDomains, bareDomains, signature } = require("./helpers/dnr.js");
 
 // ---------------------------------------------------------------------------
 // Rule building
@@ -49,7 +49,8 @@ test("default settings block delivery + fast food with anchored main_frame rules
   assert.ok(rules.length > 0);
   assert.ok(hasDomain(rules, "doordash.com"), "delivery domain should block");
   assert.ok(hasDomain(rules, "kfc.com"), "fast-food domain should block");
-  assert.ok(rules.every((r) => r.condition.urlFilter.startsWith("||")), "apex/subdomain anchored");
+  assert.ok(rules.every((r) => !("urlFilter" in r.condition) && bareDomains(r).length > 0), "every rule matches by requestDomains (label-boundary host match)");
+  assert.ok(rules.every((r) => bareDomains(r).every((d) => requestDomains(r).includes(`${d}.`))), "every domain also lists its trailing-dot twin");
   assert.ok(rules.every((r) => r.condition.resourceTypes.includes("main_frame")));
   assert.ok(rules.every((r) => r.action.redirect.url.includes("warning.html")));
 
@@ -57,7 +58,7 @@ test("default settings block delivery + fast food with anchored main_frame rules
   assert.equal(new Set(ids).size, ids.length, "rule ids are unique");
 });
 
-test("every generated rule has a valid ASCII urlFilter (IDN domains are punycoded)", async () => {
+test("every generated rule has only valid ASCII requestDomains (IDN domains are punycoded)", async () => {
   const bg = loadBackground();
   await bg.context.queueRefreshBlockingState();
   const rules = bg.rules();
@@ -65,10 +66,10 @@ test("every generated rule has a valid ASCII urlFilter (IDN domains are punycode
   // A single non-ASCII urlFilter makes Chrome reject the whole updateDynamicRules
   // batch, silently disabling all blocking. Every filter must be ASCII.
   rules.forEach((r) => {
-    assert.match(r.condition.urlFilter, /^\|\|[a-z0-9.-]+$/, `bad urlFilter: ${r.condition.urlFilter}`);
+    requestDomains(r).forEach((d) => assert.match(d, /^[a-z0-9][a-z0-9.-]*$/, `bad requestDomain: ${d}`));
   });
 
-  assert.ok(rules.some((r) => r.condition.urlFilter.includes("xn--")), "expected a punycoded IDN rule");
+  assert.ok(rules.some((r) => requestDomains(r).some((d) => d.includes("xn--"))), "expected a punycoded IDN rule");
 });
 
 test("disabling the delivery bucket drops delivery rules but keeps fast food", async () => {
@@ -849,14 +850,14 @@ test("changing the pause length does not touch the rule set", async () => {
   const bg = loadBackground();
   await bg.context.queueRefreshBlockingState();
 
-  const before = bg.rules().map((rule) => rule.condition.urlFilter).sort();
+  const before = signature(bg.rules());
   const writes = bg.ruleWrites();
 
   await bg.changeStorage({ timerSeconds: 300 });
   await bg.changeStorage({ passDurationMinutes: 45 });
 
   assert.equal(bg.ruleWrites(), writes, "a pause-length change wrote rules");
-  assert.deepEqual(bg.rules().map((rule) => rule.condition.urlFilter).sort(), before);
+  assert.deepEqual(signature(bg.rules()), before);
 
   // …and the new value is still what the block page is told.
   const context = await bg.message({ type: "getBlockContext", siteKey: "delivery-doordash-com" });
@@ -898,7 +899,7 @@ test("the block-page redirect URL is exactly the site key and the token", async 
   await bg.context.queueRefreshBlockingState();
 
   const token = await bg.evalIn("ensureBlockPageToken()");
-  const rule = bg.rules().find((r) => r.condition.urlFilter === "||doordash.com");
+  const rule = bg.rules().find((r) => bareDomains(r).includes("doordash.com"));
 
   assert.ok(rule, "doordash.com is not blocked by default");
 

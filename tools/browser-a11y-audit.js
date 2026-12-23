@@ -31,7 +31,7 @@
 const fs = require("fs");
 const path = require("path");
 const { Reporter, runCli } = require("./lib/report.js");
-const { launch, sleep } = require("./lib/cdp.js");
+const { launch, sleep, reportSuspended } = require("./lib/cdp.js");
 
 const ROOT = path.join(__dirname, "..");
 const PACKAGE_DIR = path.join(ROOT, "dist", "chrome");
@@ -196,6 +196,10 @@ async function browserA11yAudit() {
     try {
       browser = await launch({ extensionDir: PACKAGE_DIR });
     } catch (error) {
+      if (error.code === "CHROMIUM_SUSPENDED") {
+        return reportSuspended(reporter, "computed-tree accessibility audit", error);
+      }
+
       if (error.code === "NO_BROWSER") {
         // Not a failure: a checkout without Chromium still validates everything
         // else. Saying so plainly beats a green tick that hides a skipped audit.

@@ -1153,9 +1153,29 @@
 
     // Accept a pasted URL as well as a bare domain.
     const withoutScheme = text.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
-    const host = withoutScheme.split(/[/?#]/)[0].replace(/^www\./, "").replace(/\.+$/, "");
+    // Drop path/query/fragment, then userinfo ("user:pw@") and a trailing ":port".
+    let host = withoutScheme.split(/[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
+    host = host.replace(/^www\./, "").replace(/\.+$/, "");
 
-    return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(host) ? host : "";
+    // Unicode IDN -> punycode so it validates and matches browser hostnames.
+    if (/[^\x00-\x7f]/.test(host)) {
+      try {
+        host = new URL(`http://${host}`).hostname.replace(/\.+$/, "");
+      } catch (error) {
+        return "";
+      }
+    }
+
+    if (host.length > 253) {
+      return "";
+    }
+
+    const labels = host.split(".");
+    const validLabels = labels.every((label) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
+
+    return validLabels && labels.length >= 2 && /^[a-z]{2,}$|^xn--[a-z0-9-]+$/.test(labels[labels.length - 1])
+      ? host
+      : "";
   }
 
   function normalizeCustomSites(value) {

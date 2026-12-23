@@ -23,6 +23,81 @@ const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 
+/**
+ * Circuit breaker. Automated Chromium has been linked to repeated operating
+ * system authentication failures (and account lockouts) on some Windows hosts.
+ * A machine can therefore be marked "Chromium automation suspended" by creating
+ * a marker file in the home directory (override the path with
+ * FS_CHROMIUM_SUSPEND_FILE) whose text is the reason, or by setting
+ * FS_CHROMIUM_SUSPENDED. While either is present NO Chromium is spawned, on any
+ * platform. The marker is machine-local; absence means normal operation.
+ * To lift it: verify the remediation, then delete the marker / unset the env var.
+ */
+function suspendMarkerPath() {
+  return process.env.FS_CHROMIUM_SUSPEND_FILE || path.join(os.homedir(), ".fitshield-chromium-suspended");
+}
+
+function chromiumSuspension() {
+  const file = suspendMarkerPath();
+  const envValue = String(process.env.FS_CHROMIUM_SUSPENDED || "").trim();
+  const envOn = envValue !== "" && !/^(0|false|no|off)$/i.test(envValue);
+  let reason = null;
+
+  if (fs.existsSync(file)) {
+    let text = "";
+    try {
+      text = fs.readFileSync(file, "utf8").trim().split(/\r?\n/)[0].trim();
+    } catch (_) {
+      /* unreadable marker still suspends */
+    }
+    reason = text || "no reason recorded in the marker file";
+  } else if (envOn) {
+    reason = "FS_CHROMIUM_SUSPENDED is set";
+  }
+
+  if (reason === null) {
+    return null;
+  }
+
+  return {
+    reason,
+    file,
+    message:
+      `Chromium automation suspended on this machine: ${reason.replace(/[.\s]+$/, "")}. ` +
+      `To lift: verify the remediation, then delete ${file} and unset FS_CHROMIUM_SUSPENDED.`
+  };
+}
+
+/**
+ * Why a browser-driven check cannot run here, or null when it should. In CI a
+ * suspension returns null on purpose: the check must then run into launch()'s
+ * CHROMIUM_SUSPENDED error and FAIL rather than skip.
+ */
+function browserSkipReason() {
+  const suspended = chromiumSuspension();
+
+  if (suspended && !process.env.CI) {
+    return `SUSPENDED (${suspended.message})`;
+  }
+
+  return findChrome() || suspended ? null : "no Chromium found — set FS_CHROME to a browser binary";
+}
+
+/**
+ * Records a CHROMIUM_SUSPENDED refusal on an audit's reporter. Locally it is a
+ * warning that validate-all tallies as "suspended" (never as a pass); in CI a
+ * suspension is a failure, like every other skipped gate there.
+ */
+function reportSuspended(reporter, auditName, error) {
+  if (process.env.CI) {
+    reporter.fail(`${auditName} could not run: ${error.message}`);
+  } else {
+    reporter.warn(`${auditName} SUSPENDED (${error.message})`);
+  }
+
+  return reporter;
+}
+
 // Playwright ships a Chromium build; a system Chrome works equally well. Both
 // are searched so this runs on a machine that has either.
 function findChrome() {
@@ -202,7 +277,18 @@ class Connection {
  * one is rather than killed mid-write. `extraArgs` exists for the same caller —
  * `--restore-last-session` is meaningless without a profile to restore.
  */
-async function launch({ extensionDir, headless = true, chrome = findChrome(), profileDir = null, extraArgs = [] } = {}) {
+async function launch({ extensionDir, headless = true, chrome, profileDir = null, extraArgs = [] } = {}) {
+  const suspended = chromiumSuspension();
+
+  if (suspended) {
+    const error = new Error(suspended.message);
+    error.code = "CHROMIUM_SUSPENDED";
+    error.reason = suspended.reason;
+    throw error;
+  }
+
+  chrome = chrome || findChrome();
+
   if (!chrome) {
     const error = new Error("no Chrome/Chromium binary found");
     error.code = "NO_BROWSER";
@@ -413,4 +499,4 @@ async function launch({ extensionDir, headless = true, chrome = findChrome(), pr
   return browser;
 }
 
-module.exports = { launch, findChrome, unpackedExtensionId, sleep, until };
+module.exports = { launch, findChrome, chromiumSuspension, browserSkipReason, reportSuspended, unpackedExtensionId, sleep, until };

@@ -297,10 +297,13 @@ class WebAppBridge(private val activity: AppCompatActivity) {
 
     @JavascriptInterface
     fun openUrl(url: String) {
+        // Only https links with a host are opened; anything else from the web layer is ignored.
+        val parsed = runCatching { Uri.parse(url) }.getOrNull() ?: return
+        if (parsed.scheme != "https" || parsed.host.isNullOrEmpty()) return
         activity.runOnUiThread {
             runCatching {
                 activity.startActivity(
-                    Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    Intent(Intent.ACTION_VIEW, parsed).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             }
         }
@@ -310,19 +313,23 @@ class WebAppBridge(private val activity: AppCompatActivity) {
      *  sheet. Permission-free; nothing is uploaded by FitShield. */
     @JavascriptInterface
     fun exportSettings() {
+        // Typed export: each stored value is JSON text (android-shim.js stores
+        // JSON.stringify output), so emit the parsed value ("dark", 90, {...}) the
+        // way the extension does. Device-local / native-internal state and the
+        // accessibility consent are never exported (consent is given per device).
         val settings = JSONObject()
         prefs.all.forEach { (k, v) ->
+            if (k == ACCESSIBILITY_CONSENT_KEY || k in SettingsJson.DEVICE_LOCAL_KEYS) return@forEach
             val s = v as? String ?: return@forEach
-            settings.put(k, runCatching { JSONObject(s) }.getOrNull()
-                ?: runCatching { JSONArray(s) }.getOrNull()
-                ?: runCatching { s.toInt() }.getOrNull()
-                ?: s)
+            settings.put(k, SettingsJson.parseStored(s))
         }
         val backup = JSONObject()
             .put("_type", "fitshield-settings-backup")
             .put("schema", 1)
+            .put("valueFormat", "typed")
             .put("version", getVersion())
             .put("exportedAt", java.time.Instant.now().toString())
+            .put("keyCount", settings.length())
             .put("settings", settings)
         activity.runOnUiThread {
             runCatching {
@@ -335,14 +342,15 @@ class WebAppBridge(private val activity: AppCompatActivity) {
     }
 
     /** Import a JSON backup via the system document picker. The Activity handles
-     *  the picker result, merges it into SharedPreferences, and reloads the UI.
+     *  the picker result, validates it, asks the user to confirm, merges the user settings into
+     *  SharedPreferences, and reloads the UI.
      *  Permission-free (Storage Access Framework): no storage permission needed. */
     @JavascriptInterface
     fun importSettings() {
         activity.runOnUiThread { (activity as? MainActivity)?.requestImportSettings() }
     }
 
-    private companion object {
+    companion object {
         /** ISO timestamp of the user's acceptance of the accessibility disclosure. */
         const val ACCESSIBILITY_CONSENT_KEY = "accessibilityDisclosureAcceptedAt"
     }

@@ -110,3 +110,7 @@ tools/
 
 See [`../CONTRIBUTING.md`](../CONTRIBUTING.md) for how to add brands, countries,
 categories, recipes, and locales.
+
+## Chromium circuit breaker
+
+`tools/lib/cdp.js` refuses to start any Chromium while a suspension is in force: the marker file `~/.fitshield-chromium-suspended` (override the path with `FS_CHROMIUM_SUSPEND_FILE`; its first line is the reason) or a truthy `FS_CHROMIUM_SUSPENDED`. `launch()` throws an error with `code = "CHROMIUM_SUSPENDED"` before any spawn. Locally the browser audits report `SUSPENDED (...)` and `validate-all` tallies them separately from ordinary skips; browser tests `t.skip` with the same text. With `CI` set a suspension fails instead. To lift it, verify the remediation and delete the marker. Firefox is unaffected.

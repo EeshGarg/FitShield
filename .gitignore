@@ -35,3 +35,12 @@ translations/
 .queue/
 .queue-source.json
 .queue.closures/
+
+# Local, untracked operating notes (never committed)
+CLAUDE.local.md
+
+# Sibling repositories and release archive kept inside this folder for convenience.
+# Each is its own git repository (or private archive) and must never be committed here.
+/site/
+/engine-mirror/
+/releases/

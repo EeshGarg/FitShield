@@ -139,7 +139,7 @@ function loadWorker(initialStore) {
   };
 }
 
-const blocks = (worker, domain) => worker.rules().some((r) => r.condition.urlFilter === `||${domain}`);
+const blocks = (worker, domain) => require("./helpers/dnr.js").hasDomain(worker.rules(), domain);
 
 let catalogReady = false;
 async function withCatalog() {

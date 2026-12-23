@@ -30,6 +30,20 @@ function normalizeHostname(hostname) {
   host = host.replace(/\.+$/, ""); // trailing dot(s)
   host = host.replace(/^www\./, "");
 
+  // Compare in ASCII (punycode) form so "bücher.de" and "xn--bcher-kva.de" are
+  // one host. Browsers hand extensions punycode; curated data may hold unicode.
+  // URL is available in Node, MV3 workers and Firefox. Unparseable input is kept.
+  if (/[^\x00-\x7f]/.test(host)) {
+    try {
+      const ascii = new URL(`http://${host}`).hostname;
+      if (ascii) {
+        host = ascii.replace(/\.+$/, "").replace(/^www\./, "");
+      }
+    } catch (error) {
+      // Keep the unicode form; it simply will not match an ASCII host.
+    }
+  }
+
   return host;
 }
 

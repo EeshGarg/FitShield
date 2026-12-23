@@ -74,6 +74,15 @@ got a 1.0 note or a link fix.
   current and 3.2 to 3.4 as history. The 1.0 story is in
   [changelog/1.0.md](../../changelog/1.0.md).
 
+## LESSONS.md
+
+[LESSONS.md](LESSONS.md) is the one document in this folder written as
+institutional knowledge rather than as a snapshot: 33 lessons from the history
+(the VpnService removal, blocking-policy decisions, the passes races, locale
+corruption, real-browser accessibility audits, reproducible builds, governance
+incidents and deleted functionality), each with its evidence and what still
+enforces it.
+
 ## Link policy
 
 Relative links inside these files were corrected when they moved (the targets,

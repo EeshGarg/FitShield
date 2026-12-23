@@ -368,7 +368,7 @@ function getRuleCatalog(settings) {
   return [...byDomain.values()];
 }
 
-// declarativeNetRequest urlFilter values must be ASCII. Convert IDN / unicode
+// declarativeNetRequest requestDomains values must be ASCII. Convert IDN / unicode
 // hostnames to punycode so they still block, and drop anything that cannot be
 // made into a valid host — a single invalid rule makes Chrome reject the ENTIRE
 // updateDynamicRules batch, which silently disables all blocking.
@@ -412,17 +412,29 @@ function createRules(settings, blockToken) {
       .map(toUrlFilterHost)
       .filter(Boolean);
 
-    new Set(matchDomains).forEach((matchDomain) => {
-      rules.push({
-        priority: 1,
-        action: { type: "redirect", redirect: { url: redirectUrl } },
-        condition: {
-          // "||" anchors to a domain-name boundary so subdomains match but
-          // look-alikes (e.g. fake-mcdonalds.com) do not.
-          urlFilter: `||${matchDomain}`,
-          resourceTypes: ["main_frame"]
-        }
-      });
+    // ONE rule per site, matching by host (requestDomains) rather than by URL
+    // text. requestDomains matches the domain and its subdomains on a label
+    // boundary, so look-alikes (kfc.community, kfc.co.evil.example,
+    // fake-mcdonalds.com) never match - an unanchored urlFilter "||kfc.co" did.
+    // A "||d^" urlFilter fixes that but stops matching trailing-dot FQDNs
+    // (a host written "kfc.com." with a trailing dot), a trivial bypass. Adding "||d.^" as a second rule per
+    // domain would double the count past the 5000 dynamic-rule cap in both
+    // Chrome (unsafe rules) and Firefox, which rejects the whole update and
+    // silently disables all blocking. So each domain is listed twice INSIDE the
+    // single rule: Chrome ignores the dot itself, Firefox needs the dotted copy.
+    const requestDomains = [...new Set(matchDomains)].flatMap((domain) => [domain, `${domain}.`]);
+
+    if (requestDomains.length === 0) {
+      return;
+    }
+
+    rules.push({
+      priority: 1,
+      action: { type: "redirect", redirect: { url: redirectUrl } },
+      condition: {
+        requestDomains,
+        resourceTypes: ["main_frame"]
+      }
     });
   });
 
@@ -700,10 +712,53 @@ async function refreshBlockingState() {
     return;
   }
 
+  // An over-cap batch is rejected whole by the browser, which would otherwise
+  // leave blocking silently stale or off. Record it in diagnostics and keep the
+  // previously installed rules in place; never truncate the user's list.
+  const dnr = chrome.declarativeNetRequest;
+  const ruleCap =
+    dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? dnr.MAX_NUMBER_OF_DYNAMIC_RULES ?? 5000;
+
+  if (rules.length > ruleCap) {
+    FS_DIAG.lastDecision = `rules NOT updated — ${rules.length} rules exceeds the browser limit of ${ruleCap}`;
+    fsError(
+      "Too many blocking rules for this browser; the previous rules were kept",
+      `${rules.length} > ${ruleCap}`
+    );
+    await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
+    return;
+  }
+
   FS_DIAG.lastRuleCount = rules.length;
   FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s)`;
   fsLog(`blocking active — ${rules.length} redirect rule(s)`);
-  await updateDynamicRules(rules);
+
+  try {
+    await updateDynamicRules(rules);
+  } catch (error) {
+    // An older supported browser may reject a dotted requestDomains entry, which
+    // fails the whole batch. Retry once without the trailing-dot copies so
+    // blocking still works (only the trailing-dot FQDN form goes uncovered).
+    const undotted = rules.map((rule) => ({
+      ...rule,
+      condition: {
+        ...rule.condition,
+        requestDomains: rule.condition.requestDomains.filter((domain) => !domain.endsWith("."))
+      }
+    }));
+
+    try {
+      await updateDynamicRules(undotted);
+    } catch (retryError) {
+      FS_DIAG.lastDecision = "rules NOT updated — the browser rejected the rule update";
+      fsError("Failed to install blocking rules; the previous rules were kept", error);
+      throw error;
+    }
+
+    FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s) (trailing-dot coverage unavailable in this browser)`;
+    fsError("This browser rejected trailing-dot rule entries; blocking is active without them", error);
+  }
+
   await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
 }
 

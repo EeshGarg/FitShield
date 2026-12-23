@@ -15,6 +15,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -109,48 +110,100 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Read a FitShield JSON backup and merge its settings into the SAME
-     *  SharedPreferences the web UI and the app-blocking service use, then reload the UI. Values
-     *  are stored in the JSON-encoded string form the web shim expects. */
+    /**
+     * Read a FitShield JSON backup, validate it, ask the user to confirm (as the
+     * extension's settings page does), then merge its settings into the SAME
+     * SharedPreferences the web UI and the app-blocking service use, and reload.
+     *
+     * The file is hostile input (same stance as extension/backup.js):
+     *  - size capped at MAX_IMPORT_BYTES (2 MB, the extension's cap);
+     *  - `_type` must match and `schema` must not be newer than IMPORT_MAX_SCHEMA;
+     *  - only user settings are written: key names must look like settings keys and
+     *    must not be in [IMPORT_EXCLUDED_KEYS] (device-local / native-internal state,
+     *    and the accessibility consent, which must be given on THIS device).
+     *    An explicit exclusion set is used rather than an allowlist because the web
+     *    UI stores many keys through android-shim.js (theme, app limits, allow list,
+     *    stats...) and an allowlist would silently drop any not enumerated.
+     *
+     * Value format (see [encodeForStore]): the web shim JSON.parses every stored
+     * value. New Android exports are typed (`"valueFormat":"typed"`) and extension
+     * backups are typed too, so every String is a real string and is JSON-quoted on
+     * import. Android 1.0 exports (no marker, `schema` 1, no `keyCount`) emitted
+     * stored JSON text as strings (`"\"dark\""`, `"true"`), so in that legacy format a
+     * String that is already valid JSON text is kept verbatim.
+     */
     private fun importSettingsFrom(uri: Uri) {
         val result = runCatching {
-            val text = contentResolver.openInputStream(uri)?.use {
-                it.readBytes().toString(Charsets.UTF_8)
+            val bytes = contentResolver.openInputStream(uri)?.use {
+                // Read at most MAX_IMPORT_BYTES + 1 so an arbitrary file cannot exhaust memory.
+                it.readNBytesCompat(MAX_IMPORT_BYTES + 1)
             } ?: throw IllegalStateException("empty")
+            require(bytes.size <= MAX_IMPORT_BYTES) { "backup too large" }
+            val text = bytes.toString(Charsets.UTF_8)
 
             val backup = JSONObject(text)
             require(backup.optString("_type") == "fitshield-settings-backup") { "not a FitShield backup" }
+            require(backup.optInt("schema", 1) <= IMPORT_MAX_SCHEMA) { "newer backup format" }
             val settings = backup.optJSONObject("settings") ?: throw IllegalStateException("no settings")
 
-            val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
-            val editor = prefs.edit()
-            var applied = 0
+            val legacy = backup.optString("valueFormat") != "typed" &&
+                backup.optInt("schema", 1) == 1 && !backup.has("keyCount")
+
+            // Only known user-setting keys are accepted; everything else is skipped.
+            val accepted = LinkedHashMap<String, String>()
             val keys = settings.keys()
             while (keys.hasNext()) {
                 val key = keys.next()
-                editor.putString(key, encodeForStore(settings.get(key)))
-                applied++
+                if (key == WebAppBridge.ACCESSIBILITY_CONSENT_KEY) continue   // consent is never imported
+                if (!IMPORT_KEY_PATTERN.matches(key) || key in IMPORT_EXCLUDED_KEYS) continue
+                if (accepted.size >= MAX_IMPORT_KEYS) break
+                accepted[key] = encodeForStore(settings.get(key), legacy)
             }
-            editor.apply()
-            applied
+            require(accepted.isNotEmpty()) { "no settings" }
+            accepted
         }
 
-        result.onSuccess { count ->
-            toast("Imported $count settings")
-            webView.reload()
+        result.onSuccess { accepted ->
+            val count = accepted.size
+            AlertDialog.Builder(this)
+                .setTitle("Import settings")
+                .setMessage("Import $count settings from this backup? They will replace the matching settings on this device.")
+                .setPositiveButton("Import") { _, _ ->
+                    val editor = getSharedPreferences("fitshield", Context.MODE_PRIVATE).edit()
+                    accepted.forEach { (k, v) -> editor.putString(k, v) }
+                    editor.apply()
+                    toast("Imported $count settings")
+                    webView.reload()
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
         }.onFailure {
             Log.w("FitShieldWeb", "Import failed", it)
             toast("Import failed — not a valid FitShield backup")
         }
     }
 
+    private fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(8192)
+        while (out.size() < limit) {
+            val n = read(buf, 0, minOf(buf.size, limit - out.size()))
+            if (n < 0) break
+            out.write(buf, 0, n)
+        }
+        return out.toByteArray()
+    }
+
     // Reproduce the JSON.stringify form the web shim stores (android-shim.js
-    // JSON.parses every value): objects/arrays serialize compactly, string
-    // values already carry their JSON quotes from export, numbers/bools stringify.
-    private fun encodeForStore(value: Any?): String = when (value) {
+    // JSON.parses every value). Typed formats (extension backups, Android exports
+    // with valueFormat=typed): a String is a real string, so it is JSON-quoted.
+    // Legacy Android 1.0 format: a String that is already valid JSON text is kept
+    // verbatim, any other String is quoted (never stored bare, which would read as unset).
+    private fun encodeForStore(value: Any?, legacy: Boolean): String = when (value) {
+        JSONObject.NULL -> "null"
         is JSONObject -> value.toString()
         is JSONArray -> value.toString()
-        is String -> value
+        is String -> if (legacy && SettingsJson.isJsonText(value)) value.trim() else JSONObject.quote(value)
         is Boolean -> value.toString()
         is Int -> value.toString()
         is Long -> value.toString()
@@ -165,5 +218,10 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val REQUEST_IMPORT = 1002
         private const val REQUEST_NOTIFICATIONS = 1003
+        private const val MAX_IMPORT_BYTES = 2 * 1024 * 1024   // matches extension/backup.js MAX_BYTES
+        private const val MAX_IMPORT_KEYS = 500
+        private const val IMPORT_MAX_SCHEMA = 2                 // matches extension/backup.js SCHEMA_VERSION
+        private val IMPORT_KEY_PATTERN = Regex("^[A-Za-z][A-Za-z0-9_]{0,63}$")
+        private val IMPORT_EXCLUDED_KEYS = SettingsJson.DEVICE_LOCAL_KEYS
     }
 }

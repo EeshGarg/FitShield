@@ -102,7 +102,7 @@ So an untranslated string renders **in English**, not blank and not broken. That
 is what makes a partial locale a safe state to ship.
 
 The alternative — refusing to ship any new English string until it has been
-translated into 82 languages — sounds stricter but is worse in practice. It
+translated into all 82 non-English locales (83 locales including English) — sounds stricter but is worse in practice. It
 either blocks product work indefinitely or invites bulk machine translation,
 which produces fluent, confident, wrong copy in languages nobody on the project
 can review. A cooking instruction that has been mistranslated is not a cosmetic
@@ -128,7 +128,7 @@ Every other row is a fault. A missing key is the **designed** behaviour: both
 runtime paths fall back to English, a test proves the fallback works, and this
 document commits to partial locales on purpose.
 
-Reporting it per locale produced 82 warnings that never went down and never
+Reporting it per locale produced 82 warnings (one per non-English locale) that never went down and never
 could, because the condition they described is the policy. Eighty-two standing
 warnings for an accepted condition is how the one warning that matters gets
 scrolled past — so the coverage figure moved to the notes, where measurements
@@ -230,7 +230,7 @@ so neither `chrome.i18n` nor `i18n.js` will reach for English, and the locale
 goes on rendering a sentence the product retired.
 
 That is not hypothetical. `learnMoreLink` moved from "Visit fitshield.net" to
-"About FitShield" in the block-page rework, and all 82 other locales kept the old
+"About FitShield" in the block-page rework, and all 82 non-English locales kept the old
 English verbatim — so every non-English block page ended with an instruction the
 English build no longer gave. Six more strings on the same page (`warningTitle`,
 `warningIntro`, `warningEyebrow`, `warningContinueButton`, `warningLockedButton`,
@@ -239,7 +239,7 @@ product had dropped. All 567 of those entries were deleted; the English fallback
 now renders the current copy.
 
 Two more English strings were rewritten in the same 0.55 pass, and their
-translations went the same way — 164 entries across 82 locales, deleted so the
+translations went the same way — 164 entries across the 82 non-English locales, deleted so the
 new English falls through:
 
 - `statusShieldUp` said "Shield up. 5 seconds countdown, 15 minutes pass." Read
@@ -323,7 +323,7 @@ number to quote anywhere else (a store listing, a release note, a README badge)
 is the tool's, not this one's.
 
 After the honesty pass: **582 English keys across 83 locales**. No locale but
-English is complete. The other 82 sit between **30% and 50%**, median 39%,
+English is complete. The other 82 (the non-English locales) sit between **30% and 50%**, median 39%,
 averaging 240 translated and 342 untranslated each — 28,006 untranslated strings
 across the corpus, every one of which renders in English. **285** of the English
 keys are translated in no locale at all: those are the strings added since the

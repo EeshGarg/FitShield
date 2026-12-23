@@ -46,6 +46,19 @@ const AUDITS = [
   require("./check-doc-links")
 ];
 
+/** Which audits could not run, and which of those are suspended. */
+function classify(reporters) {
+  const SKIPPED = /\b(skipped|SUSPENDED|is not built|not installed|no [A-Za-z]+ found)\b/i;
+  const skipped = reporters.filter((r) => r.warnings.some((w) => SKIPPED.test(w)));
+  // Suspended audits (Chromium automation switched off on this machine) are a
+  // subset of the skipped ones, named and tallied separately so they can never
+  // pass for an all-clear.
+  const SUSPENDED = /\bSUSPENDED\b/;
+  const suspended = reporters.filter((r) => r.warnings.some((w) => SUSPENDED.test(w)));
+
+  return { skipped, suspended };
+}
+
 async function validateAll(options) {
   const opts = options || {};
   const reporters = [];
@@ -77,28 +90,29 @@ async function validateAll(options) {
   // "could not run". So the wording goes when the skip that used it goes.
   // test/validate-all-skip.test.js pins both directions: every real skip message
   // any tool emits must match, and none of these findings may.
-  const SKIPPED = /\b(skipped|is not built|not installed|no [A-Za-z]+ found)\b/i;
-  const skipped = reporters.filter((r) => r.warnings.some((w) => SKIPPED.test(w)));
+  const { skipped, suspended } = classify(reporters);
 
   if (!opts.quiet) {
     const status = ok ? (warnings || skipped.length ? WARN : TICK) : CROSS;
     const ran = reporters.length - skipped.length;
     const scope = skipped.length
-      ? `${ran} of ${reporters.length} audits (${skipped.length} could not run)`
+      ? `${ran} of ${reporters.length} audits (${skipped.length} could not run${suspended.length ? `, ${suspended.length} suspended` : ""})`
       : `${reporters.length} audits`;
 
     console.log(`
 ${status} validate-all: ${ok ? "PASS" : "FAIL"} — ${errors} error(s), ${warnings} warning(s) across ${scope}
 `);
 
-    skipped.forEach((r) => console.log(`  ${WARN} did not run: ${r.name}`));
+    skipped.forEach((r) =>
+      console.log(`  ${WARN} ${suspended.includes(r) ? "SUSPENDED (Chromium automation suspended on this machine)" : "did not run"}: ${r.name}`)
+    );
 
     if (skipped.length) {
       console.log("");
     }
   }
 
-  return { ok, errors, warnings, skipped: skipped.map((r) => r.name), reporters };
+  return { ok, errors, warnings, skipped: skipped.map((r) => r.name), suspended: suspended.map((r) => r.name), reporters };
 }
 
 if (require.main === module) {
@@ -110,4 +124,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { AUDITS, validateAll };
+module.exports = { AUDITS, validateAll, classify };

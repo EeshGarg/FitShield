@@ -47,7 +47,7 @@ const EXPECTED_SCRIPT = "node tools/validate-all.js";
 
 // A warning that says a check did not happen, as opposed to a warning about
 // something a check found. Only the first kind is a problem.
-const SKIP_SHAPES = [/\bskipped\b/i, /\bis not built\b/i, /\bno \S+ found\b/i, /\bnot installed\b/i];
+const SKIP_SHAPES = [/\bSUSPENDED\b/,/\bskipped\b/i, /\bis not built\b/i, /\bno \S+ found\b/i, /\bnot installed\b/i];
 
 // Reporter.print() writes a warning as exactly two spaces, U+26A0, a space,
 // then the message. Audit headings carry the same glyph at column zero, so the

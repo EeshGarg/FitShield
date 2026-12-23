@@ -75,7 +75,7 @@ test("the rule catalog still labels Jollibee with its bucket", async () => {
   assert.equal(entry.category, "fastfood", "the rule bookkeeping lost its bucket");
   // And the rule built from it still redirects that domain.
   assert.ok(
-    bg.rules().some((rule) => rule.condition.urlFilter === "||jollibee.com"),
+    bg.rules().some((rule) => require("./helpers/dnr.js").hasDomain([rule], "jollibee.com")),
     "the redirect rule for the brand disappeared"
   );
 });

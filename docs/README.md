@@ -66,6 +66,7 @@ FitShield 1.0 is the final feature release; the project is in maintenance mode
 | Doc | What it is for |
 | --- | --- |
 | [`history/README.md`](history/README.md) | Index of archived one-off reports (audits, verification rounds, handoffs). Records of what was true at the time, not current instructions |
+| [`history/LESSONS.md`](history/LESSONS.md) | Engineering lessons from the project's history: problem, root cause, fix, evidence and what still enforces it |
 
 ## Working with AI agents
 

@@ -26,7 +26,8 @@ const { Reporter, runCli } = require("./lib/report.js");
 const { launchFirefox, sleep } = require("./lib/bidi.js");
 
 const ROOT = path.join(__dirname, "..");
-const PACKAGE_DIR = path.join(ROOT, "dist", "firefox");
+// FS_FIREFOX_PACKAGE points the audit at another unpacked package (used to prove it still fails on an injected extension error).
+const PACKAGE_DIR = process.env.FS_FIREFOX_PACKAGE ? path.resolve(process.env.FS_FIREFOX_PACKAGE) : path.join(ROOT, "dist", "firefox");
 
 // Firefox refuses top-level navigation to an extension page that is not a
 // web-accessible resource — a real difference from Chrome, and a security one.
@@ -334,8 +335,9 @@ async function firefoxAudit() {
     // our block page, from the event page, or from anywhere else still fails —
     // and a probe that never got blocked has already failed above, so no
     // FitShield defect can hide behind this.
+    await firefox.settleConsole();
     const errors = firefox.consoleErrors.filter(
-      (entry) => !/favicon|net::ERR_FILE_NOT_FOUND/i.test(entry.text) && !foreignContexts.has(entry.context)
+      (entry) => !/favicon|net::ERR_FILE_NOT_FOUND/i.test(entry.text) && isOurError(entry, firefox.uuid, foreignContexts)
     );
 
     errors.slice(0, 8).forEach((entry) => {
@@ -351,6 +353,14 @@ async function firefoxAudit() {
       `${errors.length} console error(s) from FitShield across the session` +
         (thirdParty > 0 ? ` (${thirdParty} more came from a third-party page and are not ours)` : "")
     );
+    // Measured, not assumed: an injected console.error, uncaught throw and rejected
+    // promise in warning.js, and a throw in background.js, produced NO log.entryAdded
+    // event over BiDi (Firefox does not forward extension-principal messages), while a
+    // web page's errors do arrive. So this count is "errors BiDi reported that are
+    // attributable to FitShield"; a script failure inside an extension page is caught
+    // by the functional checks above (countdown, continue control, brand, lang,
+    // unresolved i18n keys), not by this list.
+    reporter.note("extension-page script errors are not visible over BiDi; the render and control checks above cover them");
     reporter.note("driven over WebDriver BiDi — Firefox 153 no longer answers the DevTools protocol");
   } finally {
     await firefox.close();
@@ -359,11 +369,35 @@ async function firefoxAudit() {
   return reporter;
 }
 
+/**
+ * Does this console entry belong to FitShield? Decided from what Firefox says
+ * about the SOURCE, never from the message text, so page noise cannot trip it:
+ *   1. the top stack frame's script URL, when reported: ours only if it is
+ *      moz-extension://<uuid>/;
+ *   2. otherwise the origin of the realm that logged it: ours only if it is
+ *      moz-extension://<uuid>;
+ *   3. otherwise (Firefox told us nothing about the source) the conservative
+ *      fallback: ours unless it came from a tab that provably ended on a
+ *      third-party site. An error with no source information can therefore never
+ *      hide a FitShield defect.
+ * A third-party page's sub-frame has its own browsing context and realm, which is
+ * why context alone (step 3) was not enough: a Report-Only CSP message from a
+ * sub-frame of doordash.com used to be reported as a FitShield console error.
+ */
+function isOurError(entry, uuid, foreignContexts) {
+  const prefix = `moz-extension://${uuid}`;
+  const isOurs = (value) => value === prefix || String(value).startsWith(`${prefix}/`);
+  if (entry.url) return isOurs(entry.url);
+  if (entry.origin) return isOurs(entry.origin);
+  return !(foreignContexts && foreignContexts.has(entry.context));
+}
+
 module.exports = firefoxAudit;
 // Exported for test/firefox-gate.test.js, which drives the retry, the render
 // wait and the third-party console-error attribution against stub tabs. Every
 // one of those was an intermittent build-gate failure that no test could see.
 module.exports.reachBlockPage = reachBlockPage;
+module.exports.isOurError = isOurError;
 module.exports.launchWithRetry = launchWithRetry;
 module.exports.BLOCK_PAGE_RENDERED = BLOCK_PAGE_RENDERED;
 module.exports.BLOCKED_PROBE = BLOCKED_PROBE;

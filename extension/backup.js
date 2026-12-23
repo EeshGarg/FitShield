@@ -264,6 +264,20 @@
       );
     }
 
+    // A profile (wrapped or bare) stamped with a newer schemaVersion would be
+    // re-stamped as current by normalizeImported, silently mislabelling data this
+    // build does not understand. Reject it like a newer wrapper `schema`.
+    const coreForSchema = getCore();
+    const schemaKey = (coreForSchema && coreForSchema.SCHEMA_KEY) || "schemaVersion";
+    const profileSchema = Number(settings[schemaKey]);
+    if (Number.isFinite(profileSchema) && profileSchema > SCHEMA_VERSION) {
+      throw backupError(
+        "backupErrorNewerFormat",
+        `That backup was written by a newer version of FitShield (format ${settings[schemaKey]}). Update FitShield, then import it.`,
+        [settings[schemaKey]]
+      );
+    }
+
     const known = Object.keys(settings).filter(
       (key) => DURABLE_KEYS.includes(key) && !EXCLUDED_KEYS.includes(key)
     );

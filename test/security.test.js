@@ -1232,7 +1232,7 @@ test("blocking survives every corrupt value a profile can hold", async () => {
       `${label}: blocking collapsed to ${bg.rules().length} rules — a corrupt profile must not unblock the user`
     );
     assert.ok(
-      bg.rules().some((rule) => rule.condition.urlFilter === "||doordash.com"),
+      bg.rules().some((rule) => require("./helpers/dnr.js").hasDomain([rule], "doordash.com")),
       `${label}: a known brand stopped being blocked`
     );
 

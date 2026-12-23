@@ -167,16 +167,42 @@ async function launchFirefox({
     }
 
     if (message.method === "log.entryAdded" && message.params && message.params.level === "error") {
-      consoleErrors.push({
+      const frames = (message.params.stackTrace && message.params.stackTrace.callFrames) || [];
+      const entry = {
         text: message.params.text || "",
         source: (message.params.source && message.params.source.realm) || "",
         // Which browsing context produced it. Without this a caller cannot tell
         // an error thrown by one of OUR pages from one thrown by a third-party
         // website it happened to open in a tab.
-        context: (message.params.source && message.params.source.context) || ""
-      });
+        context: (message.params.source && message.params.source.context) || "",
+        // Script URL of the top stack frame, when Firefox reports one.
+        url: (frames[0] && frames[0].url) || "",
+        // Origin of the realm that logged it (filled in below, best effort: the
+        // realm can already be gone by the time it is asked about).
+        origin: ""
+      };
+      consoleErrors.push(entry);
+      originLookups.push(lookupOrigin(entry));
     }
   });
+
+  // realm id -> origin, snapshotted when an error arrives so a page that is
+  // navigated away afterwards still attributes correctly.
+  const realmOrigins = new Map();
+  const originLookups = [];
+
+  async function lookupOrigin(entry) {
+    if (!entry.source) return;
+    try {
+      if (!realmOrigins.has(entry.source)) {
+        const { realms } = await send("script.getRealms", {});
+        (realms || []).forEach((realm) => realmOrigins.set(realm.realm, realm.origin || ""));
+      }
+      entry.origin = realmOrigins.get(entry.source) || "";
+    } catch (_) {
+      // Unknown origin stays "": attribution then falls back to the conservative path.
+    }
+  }
 
   function send(method, params = {}) {
     const id = ++nextId;
@@ -220,6 +246,8 @@ async function launchFirefox({
     geckoId,
     uuid,
     consoleErrors,
+    /** Resolves once every console error seen so far has had its origin looked up. */
+    settleConsole: () => Promise.all(originLookups.splice(0)),
     url: (page) => `moz-extension://${uuid}/${page}`,
     async newPage() {
       const { context } = await send("browsingContext.create", { type: "tab" });

@@ -72,7 +72,7 @@ async function capture() {
   try {
     browser = await launch({ extensionDir: PACKAGE_DIR });
   } catch (error) {
-    console.error(error.code === "NO_BROWSER" ? "No Chromium found. Set FS_CHROME to a browser binary." : error.message);
+    console.error(error.code === "NO_BROWSER" ? "No Chromium found. Set FS_CHROME to a browser binary." : error.message); // CHROMIUM_SUSPENDED message is self-explanatory
     process.exit(1);
   }
 

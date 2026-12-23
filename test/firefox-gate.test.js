@@ -223,6 +223,31 @@ test("only tabs left on a third-party site are marked foreign", async () => {
   );
 });
 
+test("console errors are attributed by source, so page noise cannot trip the gate", () => {
+  const { isOurError } = require("../tools/firefox-audit.js");
+  const uuid = "1234-abcd";
+  const foreign = new Set(["ctx-1"]);
+  const ours = (entry) => isOurError({ text: "", context: "", url: "", origin: "", ...entry }, uuid, foreign);
+
+  // The flake: a Report-Only CSP message from a SUB-FRAME of the third-party page.
+  // The frame has its own browsing context (not in foreign), so context alone
+  // called it ours; its realm origin says otherwise.
+  assert.equal(ours({ context: "ctx-frame", origin: "https://www.doordash.com", text: "Content-Security-Policy: (Report-Only policy) ... inline script" }), false);
+  assert.equal(ours({ context: "ctx-frame", url: "https://www.doordash.com/app.js" }), false);
+  // A page that merely embeds our name in its text or URL is not ours.
+  assert.equal(ours({ url: "https://evil.example/moz-extension://1234-abcd/x.js" }), false);
+  assert.equal(ours({ origin: "moz-extension://other-uuid" }), false);
+  assert.equal(ours({ url: "moz-extension://1234-abcd-evil/x.js" }), false);
+
+  // Genuine extension errors still count, whatever context they came from.
+  assert.equal(ours({ url: "moz-extension://1234-abcd/warning.js", context: "ctx-1" }), true);
+  assert.equal(ours({ origin: "moz-extension://1234-abcd", context: "ctx-2" }), true);
+  // No source information at all: conservative, counted unless the tab is provably foreign.
+  assert.equal(ours({ text: "background page threw on load" }), true);
+  assert.equal(ours({ context: "ctx-2", text: "TypeError: state.info is undefined" }), true);
+  assert.equal(ours({ context: "ctx-1", text: "0" }), false);
+});
+
 test("a clean run marks nothing foreign", async () => {
   const firefox = stubFirefox([GOOD_BLOCK_PAGE]);
   const arrival = await reachBlockPage(firefox, FAST);

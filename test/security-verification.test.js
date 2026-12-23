@@ -34,7 +34,7 @@ const { spawn } = require("node:child_process");
 
 const build = require("../build.js");
 const core = require("../extension/fitshield-core.js");
-const { launch, findChrome, unpackedExtensionId, sleep, until } = require("../tools/lib/cdp.js");
+const { launch, browserSkipReason, unpackedExtensionId, sleep, until } = require("../tools/lib/cdp.js");
 
 const ROOT = path.join(__dirname, "..");
 const BACKGROUND = fs.readFileSync(path.join(ROOT, "extension", "background.js"), "utf8");
@@ -269,7 +269,7 @@ async function brandFromRules(control, exclude = []) {
       const out = [];
 
       for (const rule of rules) {
-        const host = String((rule.condition || {}).urlFilter || "").replace(/^\\|\\|/, "");
+        const host = (((rule.condition || {}).requestDomains) || []).find((d) => !d.endsWith(".")) || "";
         let key = "";
         try { key = new URL(rule.action.redirect.url).searchParams.get("site") || ""; } catch (_) { key = ""; }
 
@@ -438,11 +438,11 @@ test("retiring repeatWindowMinutes did not change how long repeat history is kep
 // Real browser
 // ---------------------------------------------------------------------------
 
-const noBrowser = !findChrome();
+const noBrowser = browserSkipReason();
 
 test("a website cannot forge an interruption by navigating the tab to the block page", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -542,7 +542,7 @@ test("a website cannot forge an interruption by navigating the tab to the block 
 
 test("a genuine block still redirects, renders, and counts exactly once", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -694,7 +694,7 @@ test("a genuine block still redirects, renders, and counts exactly once", { conc
 
 test("the block-page token is not readable from a website", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -823,7 +823,7 @@ test("the block-page token is not readable from a website", { concurrency: 1 }, 
 
 test("the extension pages work under the declared CSP, and load nothing remote", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1013,7 +1013,7 @@ async function frameTheBlockPage(extraCsp, options = {}) {
 
 test("a hostile page can embed the running block page, and frame-ancestors stops it", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1073,7 +1073,7 @@ test("a hostile page can embed the running block page, and frame-ancestors stops
 
 test("a browser restart does not lose a real interruption", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1254,7 +1254,7 @@ test("a browser restart does not lose a real interruption", { concurrency: 1 }, 
 
 test("a cold worker with no session storage adopts the token from the persisted rules", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1374,7 +1374,7 @@ const LOCAL_ADDRESS = (ip) => ip === "" || ip === "127.0.0.1" || ip === "::1" ||
 
 test("the whole product runs without one request leaving the machine", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1470,7 +1470,7 @@ test("the whole product runs without one request leaving the machine", { concurr
 
 test("the block-page token never reaches disk, a backup, or the diagnostics page", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1527,7 +1527,7 @@ test("the block-page token never reaches disk, a backup, or the diagnostics page
 
 test("the token is a bearer credential, and it does not rotate in normal use", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1613,7 +1613,7 @@ test("the token is a bearer credential, and it does not rotate in normal use", {
 
 test("two block pages granting at the same moment both keep their pass", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1695,7 +1695,7 @@ test("two block pages granting at the same moment both keep their pass", { concu
 
 test("a preview block page changes no durable state", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1782,7 +1782,7 @@ test("a preview block page changes no durable state", { concurrency: 1 }, async 
 
 test("a block page the user still has open never becomes a dead end", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1894,7 +1894,7 @@ test("a block page the user still has open never becomes a dead end", { concurre
 
 test("a website that opens the block page gets no channel into it", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -1988,7 +1988,7 @@ test("a website that opens the block page gets no channel into it", { concurrenc
 
 test("the token is random per install, not derived from anything a site knows", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -2018,7 +2018,7 @@ test("the token is random per install, not derived from anything a site knows", 
 
 test("many passes granted and revoked at once neither hang nor survive an End all", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -2108,7 +2108,7 @@ test("many passes granted and revoked at once neither hang nor survive an End al
 
 test("every enforced rule carries the token, however many there are", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 
@@ -2145,20 +2145,20 @@ test("every enforced rule carries the token, however many there are", { concurre
           try { url = new URL(rule.action.redirect.url); } catch (_) { url = null; }
 
           if (!url || !url.pathname.endsWith("/warning.html")) {
-            if (bad.notBlockPage.length < 5) bad.notBlockPage.push(rule.condition.urlFilter);
+            if (bad.notBlockPage.length < 5) bad.notBlockPage.push(String((rule.condition.requestDomains || [])[0]));
             continue;
           }
 
           const token = url.searchParams.get("k") || "";
           const site = url.searchParams.get("site") || "";
 
-          if (!token && bad.noToken.length < 5) bad.noToken.push(rule.condition.urlFilter);
-          if (!site && bad.noSite.length < 5) bad.noSite.push(rule.condition.urlFilter);
+          if (!token && bad.noToken.length < 5) bad.noToken.push(String((rule.condition.requestDomains || [])[0]));
+          if (!site && bad.noSite.length < 5) bad.noSite.push(String((rule.condition.requestDomains || [])[0]));
           if (token) tokens.add(token);
 
           const types = rule.condition.resourceTypes || [];
           if (types.length !== 1 || types[0] !== "main_frame") {
-            if (bad.wrongResource.length < 5) bad.wrongResource.push(rule.condition.urlFilter + " " + types.join(","));
+            if (bad.wrongResource.length < 5) bad.wrongResource.push(String((rule.condition.requestDomains || [])[0]) + " " + types.join(","));
           }
         }
 
@@ -2213,7 +2213,7 @@ test("every enforced rule carries the token, however many there are", { concurre
 
 test("End all passes means it, even with a settings change in flight", { concurrency: 1 }, async (t) => {
   if (noBrowser) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(noBrowser);
     return;
   }
 

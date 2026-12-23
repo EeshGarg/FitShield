@@ -56,6 +56,11 @@ function srcPath(rel) {
  * @param {object} [initialStore] Seed contents of chrome.storage.local.
  * @param {object} [options]
  * @param {Array}  [options.openTabs] What chrome.tabs.query resolves to.
+ * @param {number} [options.ruleCap] Value of declarativeNetRequest.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES
+ *   (the real constant the worker's over-cap guard reads).
+ * @param {Function} [options.rejectUpdate] Called with each updateDynamicRules config; return a
+ *   message string to make the browser reject that batch (chrome.runtime.lastError is set for the
+ *   callback and nothing is installed), anything else to accept it.
  * @param {Function} [options.onStorageGet] Called before every storage read with
  *   the requested keys. Throw from it to simulate an unreadable profile.
  * @param {Function} [options.onFetch] Called before every fetch with the packaged
@@ -135,7 +140,9 @@ function loadBackground(initialStore, options) {
       onAlarm: { addListener: (fn) => { listeners.alarm = fn; } }
     },
     declarativeNetRequest: {
+      ...(opts.ruleCap !== undefined ? { MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES: opts.ruleCap } : {}),
       _rules: [],
+      _updateCalls: [],
       // How many times the worker actually asked the browser to REPLACE the rule
       // set. Chrome persists dynamic rules and re-indexes its matcher on every
       // such call, so "did this action write rules at all" is a behaviour worth
@@ -143,6 +150,13 @@ function loadBackground(initialStore, options) {
       _writes: 0,
       getDynamicRules: (cb) => cb(chrome.declarativeNetRequest._rules),
       updateDynamicRules: (config, cb) => {
+        chrome.declarativeNetRequest._updateCalls.push(config);
+        const rejection = opts.rejectUpdate ? opts.rejectUpdate(config) : undefined;
+        if (typeof rejection === "string") {
+          chrome.runtime.lastError = { message: rejection };
+          try { cb(); } finally { chrome.runtime.lastError = null; }
+          return;
+        }
         chrome.declarativeNetRequest._writes += 1;
         chrome.declarativeNetRequest._rules = config.addRules || [];
         cb();
@@ -231,6 +245,9 @@ function loadBackground(initialStore, options) {
     setOpenTabs: (tabs) => { openTabs = tabs; },
     rules: () => chrome.declarativeNetRequest._rules,
     ruleWrites: () => chrome.declarativeNetRequest._writes,
+    setRuleCap: (n) => { chrome.declarativeNetRequest.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES = n; },
+    updateCalls: () => chrome.declarativeNetRequest._updateCalls,
+    diag: () => JSON.parse(context && require("node:vm").runInContext("JSON.stringify(FS_DIAG)", context)),
     fetchCount: () => fetchCount,
 
     /**

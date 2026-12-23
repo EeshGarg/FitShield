@@ -150,7 +150,7 @@ async function blockedHosts() {
 
     assert.ok(rules.length > 2000, `the worker installed only ${rules.length} rules — nothing below would mean anything`);
 
-    installedFilters = rules.map((rule) => String(rule.condition.urlFilter).replace(/^\|\|/, ""));
+    installedFilters = [...require("./helpers/dnr.js").blockedDomains(rules)];
   }
 
   return installedFilters;
@@ -254,7 +254,7 @@ test("the one non-ASCII domain reaches the rule list punycoded and still matches
   assert.ok(await isBlockedByWorker(entry.domain), `${entry.domain} produced no usable rule`);
   assert.ok(
     (await blockedHosts()).some((filter) => filter.startsWith("xn--")),
-    "no punycoded rule reached the worker — Chrome rejects a non-ASCII urlFilter and drops the WHOLE batch"
+    "no punycoded rule reached the worker — Chrome rejects a non-ASCII requestDomain and drops the WHOLE batch"
   );
 
   // The name must not be the domain: this record is what the block page prints.
@@ -344,7 +344,7 @@ test("the country picker still reaches every market the datasets name", () => {
 test("selecting a country blocks the brands that claim it, and not the rest", async () => {
   const bg = loadBackground({ deliverySitesEnabled: false, fastFoodSitesEnabled: false, enabledCountries: ["LV"] });
   await bg.context.queueRefreshBlockingState();
-  const filters = new Set(bg.rules().map((rule) => String(rule.condition.urlFilter).replace(/^\|\|/, "")));
+  const filters = require("./helpers/dnr.js").blockedDomains(bg.rules());
 
   const latvian = ALL.filter((entry) => (entry.countries || []).includes("LV"));
   assert.ok(latvian.length > 3, `only ${latvian.length} Latvian brands — pick a busier country for this probe`);
@@ -636,7 +636,7 @@ test("the categories in the data are exactly the ones the picker offers", () => 
 test("selecting a category blocks that category and nothing else", async () => {
   const bg = loadBackground({ deliverySitesEnabled: false, fastFoodSitesEnabled: false, enabledCategories: ["tea"] });
   await bg.context.queueRefreshBlockingState();
-  const filters = new Set(bg.rules().map((rule) => String(rule.condition.urlFilter).replace(/^\|\|/, "")));
+  const filters = require("./helpers/dnr.js").blockedDomains(bg.rules());
 
   const tea = ALL.filter((entry) => entry.category === "tea");
   assert.ok(tea.length > 20, `only ${tea.length} tea brands — the merge lost the bubble-tea chains`);
@@ -800,7 +800,7 @@ test("each brand the rewrite moved answers to exactly one popup switch, in both 
   const withSwitches = async (delivery, fastFood) => {
     const bg = loadBackground({ deliverySitesEnabled: delivery, fastFoodSitesEnabled: fastFood });
     await bg.context.queueRefreshBlockingState();
-    return new Set(bg.rules().map((rule) => String(rule.condition.urlFilter).replace(/^\|\|/, "")));
+    return require("./helpers/dnr.js").blockedDomains(bg.rules());
   };
 
   const deliveryOnly = await withSwitches(true, false);

@@ -27,11 +27,7 @@ const plain = (list) => Array.from(list || []);
 // Match the rule's own filter rather than a substring of the whole rule: a bare
 // includes("kfc.com") also matches kfc.com.au and reports a pass as ignored
 // when it was honoured.
-const hasDomain = (rules, domain) =>
-  rules.some((rule) => {
-    const filter = ((rule.condition || {}).urlFilter) || "";
-    return filter.includes("||" + domain + "^") || filter === domain;
-  });
+const { hasDomain } = require("./helpers/dnr.js");
 
 // Fire the grants without awaiting between them, which is what two block pages
 // in two tabs actually do. Awaiting each in turn hides the defect completely.

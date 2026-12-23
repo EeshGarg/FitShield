@@ -89,7 +89,7 @@ test("turning a brand off in Settings really stops it being blocked", async () =
 
   // Spread out of the worker's sandbox before asserting: arrays created in the
   // vm realm are not deepStrictEqual to arrays created here, whatever is in them.
-  const still = [...after.rules()].filter((rule) => String(rule.condition.urlFilter) === `||${probe.domain}`);
+  const still = [...after.rules()].filter((rule) => require("./helpers/dnr.js").blocksDomain(rule, probe.domain));
 
   assert.equal(
     still.length,
@@ -100,7 +100,7 @@ test("turning a brand off in Settings really stops it being blocked", async () =
   // And the counterpart: it really was blocked before the toggle.
   const baseline = [...before.rules()];
   assert.ok(
-    baseline.length === 0 || baseline.some((rule) => String(rule.condition.urlFilter) === `||${probe.domain}`),
+    baseline.length === 0 || baseline.some((rule) => require("./helpers/dnr.js").blocksDomain(rule, probe.domain)),
     `${probe.domain} was never blocked, so turning it off proves nothing`
   );
 });
@@ -546,7 +546,7 @@ test("one brand means one switch and one category, however the brand writes its 
 
 test("turning off one blocklist does not leave the other one's brands blocked", async () => {
   const blocked = (rules, domain) =>
-    rules.some((rule) => (((rule.condition || {}).urlFilter) || "") === `||${domain}`);
+    rules.some((rule) => require("./helpers/dnr.js").blocksDomain(rule, domain));
 
   // A marketplace and a chain from each of the brands that used to straddle.
   const marketplaces = ["wolt.de", "just-eat.fr", "foodpanda.vn", "pedidosya.pe"];
@@ -589,7 +589,7 @@ test("no messenger, fitness app, holding company or courier is blocked", async (
   await bg.context.queueRefreshBlockingState();
   const rules = bg.rules();
   const blocked = (domain) =>
-    rules.some((rule) => (((rule.condition || {}).urlFilter) || "") === `||${domain}`);
+    rules.some((rule) => require("./helpers/dnr.js").blocksDomain(rule, domain));
 
   const notOrderingSurfaces = [
     ["line.me", "the LINE messenger — blocking it takes out LINE Login and the web client"],

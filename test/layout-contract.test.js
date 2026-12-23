@@ -44,7 +44,7 @@ const path = require("node:path");
 
 const build = require("../build.js");
 const core = require("../extension/fitshield-core.js");
-const { launch, findChrome } = require("../tools/lib/cdp.js");
+const { launch, browserSkipReason } = require("../tools/lib/cdp.js");
 const { launchFirefox, findFirefox } = require("../tools/lib/bidi.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -199,7 +199,7 @@ test("both packages ship the byte-identical contract", () => {
 // 3. Behaviour — real Chromium, real package, real narrow viewports
 // ---------------------------------------------------------------------------
 
-const NO_CHROME = !findChrome();
+const NO_CHROME = browserSkipReason();
 
 /** Well under the floor, at the floor, and comfortably above it. */
 const NARROW = [120, 180, 300, 419];
@@ -207,7 +207,7 @@ const NORMAL = [520, 1024, 1280];
 
 test("Chromium: no surface shrinks below the floor, however narrow the viewport", { concurrency: 1 }, async (t) => {
   if (NO_CHROME) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(NO_CHROME);
     return;
   }
 
@@ -263,7 +263,7 @@ test("Chromium: no surface shrinks below the floor, however narrow the viewport"
 
 test("Chromium: controls stay on screen and reachable at a collapsed viewport", { concurrency: 1 }, async (t) => {
   if (NO_CHROME) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(NO_CHROME);
     return;
   }
 
@@ -331,7 +331,7 @@ test("Chromium: controls stay on screen and reachable at a collapsed viewport", 
 
 test("Chromium: a normal viewport gains no horizontal scrollbar", { concurrency: 1 }, async (t) => {
   if (NO_CHROME) {
-    t.skip("no Chromium found — set FS_CHROME to a browser binary");
+    t.skip(NO_CHROME);
     return;
   }
 
