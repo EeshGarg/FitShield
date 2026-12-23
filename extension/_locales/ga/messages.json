@@ -183,13 +183,13 @@
     "message": "Mheaitseáil $1 $2 le \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blocáillist, so it has been re-enabled."
+    "message": "Tá $1 i do shuíomhanna saincheaptha cheana, mar sin cumasaíodh arís é."
   },
   "addedToBlocklist": {
-    "message": "Cuireadh $1 leis an liosta bactha saincheaptha."
+    "message": "Cuireadh $1 le do shuíomhanna saincheaptha."
   },
   "removedFromBlocklist": {
-    "message": "Baineadh $1 den liosta bactha saincheaptha."
+    "message": "Baineadh $1 de do shuíomhanna saincheaptha."
   },
   "metadataHeading": {
     "message": "Bac de réir tíre agus catagóra"
@@ -411,7 +411,7 @@
     "message": "Athshocrú monarchan FitShield? Scriosann sé seo gach socrú, suíomh saincheaptha agus staitistic ar an ngléas seo. Ní féidir é a chealú."
   },
   "confirmRemoveCustomSite": {
-    "message": "Bain $1 de do liosta bactha saincheaptha?"
+    "message": "Bain $1 de do shuíomhanna saincheaptha?"
   },
   "resetDoneNotice": {
     "message": "Déanta. Ag athlódáil…"

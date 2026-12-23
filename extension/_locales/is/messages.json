@@ -183,13 +183,13 @@
     "message": "$1 $2 passaði við \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the lokalist, so it has been re-enabled."
+    "message": "$1 er þegar í sérsniðnu síðunum þínum og var því virkjað aftur."
   },
   "addedToBlocklist": {
-    "message": "$1 var bætt við sérsniðna lokunarlistann."
+    "message": "$1 var bætt við sérsniðnu síðurnar þínar."
   },
   "removedFromBlocklist": {
-    "message": "$1 var fjarlægt af sérsniðna lokunarlistanum."
+    "message": "$1 var fjarlægt af sérsniðnu síðunum þínum."
   },
   "metadataHeading": {
     "message": "Lokun eftir landi og flokki"
@@ -411,7 +411,7 @@
     "message": "Verksmiðjuendurstilla FitShield? Þetta eyðir öllum stillingum, sérsniðnum vefjum og tölfræði í þessu tæki. Ekki er hægt að afturkalla."
   },
   "confirmRemoveCustomSite": {
-    "message": "Fjarlægja $1 af sérsniðna lokunarlistanum þínum?"
+    "message": "Fjarlægja $1 af sérsniðnu síðunum þínum?"
   },
   "resetDoneNotice": {
     "message": "Lokið. Endurhleð…"

@@ -204,13 +204,13 @@
     "message": "該 URL 看起來尚未有效。請嘗試像 example.com 這樣的網域。"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 已在封鎖清單中，因此已重新啟用。"
+    "message": "$1 已在你的自訂網站中，因此已重新啟用。"
   },
   "addedToBlocklist": {
-    "message": "$1 已加入自訂封鎖清單。"
+    "message": "已將 $1 加入你的自訂網站。"
   },
   "removedFromBlocklist": {
-    "message": "$1 已從自訂封鎖清單移除。"
+    "message": "已將 $1 從你的自訂網站移除。"
   },
   "metadataHeading": {
     "message": "依國家和類別封鎖"
@@ -477,7 +477,7 @@
     "message": "將 FitShield 還原原廠設定？這會清除本裝置上的所有設定、自訂網站和統計。無法復原。"
   },
   "confirmRemoveCustomSite": {
-    "message": "將 $1 從你的自訂攔截清單中移除？"
+    "message": "要將 $1 從你的自訂網站移除嗎？"
   },
   "resetDoneNotice": {
     "message": "完成。正在重新載入…"

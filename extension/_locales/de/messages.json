@@ -234,13 +234,13 @@
     "message": "Diese URL sieht noch nicht gültig aus. Versuch eine Domain wie example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 steht bereits auf der Sperrliste und wurde wieder aktiviert."
+    "message": "$1 ist bereits in deinen eigenen Seiten, daher wurde es wieder aktiviert."
   },
   "addedToBlocklist": {
-    "message": "$1 wurde zur eigenen Sperrliste hinzugefügt."
+    "message": "$1 wurde zu deinen eigenen Seiten hinzugefügt."
   },
   "removedFromBlocklist": {
-    "message": "$1 wurde von der eigenen Sperrliste entfernt."
+    "message": "$1 wurde aus deinen eigenen Seiten entfernt."
   },
   "metadataHeading": {
     "message": "Sperrung nach Land & Kategorie"
@@ -681,7 +681,7 @@
     "message": "FitShield auf Werkseinstellungen zurücksetzen? Dies löscht alle Einstellungen, eigenen Seiten und Statistiken auf diesem Gerät. Das kann nicht rückgängig gemacht werden."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 aus deiner eigenen Sperrliste entfernen?"
+    "message": "$1 aus deinen eigenen Seiten entfernen?"
   },
   "resetDoneNotice": {
     "message": "Fertig. Wird neu geladen…"

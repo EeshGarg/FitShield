@@ -183,13 +183,13 @@
     "message": "$1 $2 vastas otsingule \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokeerilist, so it has been re-enabled."
+    "message": "$1 on juba sinu kohandatud saitides, seega lülitati see uuesti sisse."
   },
   "addedToBlocklist": {
-    "message": "$1 lisati kohandatud blokeerimisloendisse."
+    "message": "$1 lisati sinu kohandatud saitidele."
   },
   "removedFromBlocklist": {
-    "message": "$1 eemaldati kohandatud blokeerimisloendist."
+    "message": "$1 eemaldati sinu kohandatud saitidelt."
   },
   "metadataHeading": {
     "message": "Riigi ja kategooria blokeerimine"
@@ -411,7 +411,7 @@
     "message": "Kas taastada FitShieldi tehaseseaded? See kustutab kõik seaded, kohandatud saidid ja statistika selles seadmes. Seda ei saa tagasi võtta."
   },
   "confirmRemoveCustomSite": {
-    "message": "Kas eemaldada $1 sinu kohandatud blokeerimisloendist?"
+    "message": "Kas eemaldada $1 sinu kohandatud saitidelt?"
   },
   "resetDoneNotice": {
     "message": "Valmis. Laaditakse uuesti…"

@@ -128,6 +128,15 @@
   "noticeMatched": {
     "message": "$1 $2 відповідає запиту «$3»."
   },
+  "alreadyOnBlocklist": {
+    "message": "$1 уже є у ваших власних сайтах, тому його знову ввімкнено."
+  },
+  "addedToBlocklist": {
+    "message": "$1 додано до ваших власних сайтів."
+  },
+  "removedFromBlocklist": {
+    "message": "$1 вилучено з ваших власних сайтів."
+  },
   "metadataHeading": {
     "message": "Country & Category Блокування"
   },
@@ -327,7 +336,7 @@
     "message": "Скинути FitShield до заводських налаштувань? Це зітре всі налаштування, власні сайти й статистику на цьому пристрої. Скасувати неможливо."
   },
   "confirmRemoveCustomSite": {
-    "message": "Вилучити $1 з вашого списку блокування?"
+    "message": "Вилучити $1 з ваших власних сайтів?"
   },
   "resetDoneNotice": {
     "message": "Готово. Перезавантаження…"

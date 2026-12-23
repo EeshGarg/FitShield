@@ -204,16 +204,16 @@
     "message": "ያ URL እስካሁን የሚሰራ አይመስልም። እንደ example.com ያለ ጎራ ይሞክሩ።"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 አስቀድሞ በብሎክ ዝርዝሩ ውስጥ አለ፣ ስለዚህ እንደገና ነቅቷል።"
+    "message": "$1 አስቀድሞ በብጁ ጣቢያዎችዎ ውስጥ አለ፣ ስለዚህ እንደገና ነቅቷል።"
   },
   "metadataIntro": {
     "message": "አንድ የምርት ስም የሚሠራበትን ወይም የሚያቀርበውን የምግብ ዓይነት በአገሩ ያግዱ። እነዚህ ብሎኮች ወደ እርስዎ ጣቢያ እና ብጁ-URL ብሎኮች ይጨምራሉ።"
   },
   "addedToBlocklist": {
-    "message": "$1 ወደ ብጁ የማገጃ ዝርዝሩ ታክሏል።"
+    "message": "$1 ወደ ብጁ ጣቢያዎችዎ ታክሏል።"
   },
   "removedFromBlocklist": {
-    "message": "$1 ከብጁ የማገጃ ዝርዝሩ ተወግዷል።"
+    "message": "$1 ከብጁ ጣቢያዎችዎ ተወግዷል።"
   },
   "metadataHeading": {
     "message": "አገር እና ምድብ ማገድ"
@@ -681,7 +681,7 @@
     "message": "FitShield የፋብሪካ ዳግም ይጀምሩ? ይህ በዚህ መሣሪያ ላይ ያሉትን ሁሉንም ቅንብሮች፣ ብጁ ጣቢያዎች እና ስታትስቲክስ ይሰርዛል። መቀልበስ አይቻልም።"
   },
   "confirmRemoveCustomSite": {
-    "message": "$1ን ከብጁ የእገዳ ዝርዝርዎ ያስወግዱ?"
+    "message": "$1ን ከብጁ ጣቢያዎችዎ ይወገድ?"
   },
   "resetDoneNotice": {
     "message": "ተጠናቋል። እንደገና በመጫን ላይ…"

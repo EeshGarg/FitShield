@@ -183,13 +183,13 @@
     "message": "$1 $2 odgovara pojmu \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokirajlist, so it has been re-enabled."
+    "message": "$1 već je u vašim prilagođenim stranicama, pa je ponovno uključen."
   },
   "addedToBlocklist": {
-    "message": "$1 je dodan na prilagođeni popis blokiranih."
+    "message": "$1 je dodan u vaše prilagođene stranice."
   },
   "removedFromBlocklist": {
-    "message": "$1 je uklonjen s prilagođenog popisa blokiranih."
+    "message": "$1 je uklonjen iz vaših prilagođenih stranica."
   },
   "metadataHeading": {
     "message": "Blokiranje po državi i kategoriji"
@@ -411,7 +411,7 @@
     "message": "Vratiti FitShield na tvorničke postavke? Ovo briše sve postavke, prilagođene stranice i statistiku na ovom uređaju. Ne može se poništiti."
   },
   "confirmRemoveCustomSite": {
-    "message": "Ukloniti $1 s vašeg prilagođenog popisa blokiranja?"
+    "message": "Ukloniti $1 iz vaših prilagođenih stranica?"
   },
   "resetDoneNotice": {
     "message": "Gotovo. Ponovno učitavanje…"

@@ -183,13 +183,13 @@
     "message": "$1 $2 corrispondono a \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the bloccalist, so it has been re-enabled."
+    "message": "$1 è già nei tuoi siti personalizzati, quindi è stato riattivato."
   },
   "addedToBlocklist": {
-    "message": "$1 è stato aggiunto all'elenco di blocco personalizzato."
+    "message": "$1 è stato aggiunto ai tuoi siti personalizzati."
   },
   "removedFromBlocklist": {
-    "message": "$1 è stato rimosso dall'elenco di blocco personalizzato."
+    "message": "$1 è stato rimosso dai tuoi siti personalizzati."
   },
   "metadataHeading": {
     "message": "Blocco per paese e categoria"
@@ -411,7 +411,7 @@
     "message": "Ripristino di fabbrica di FitShield? Cancella tutte le impostazioni, i siti personalizzati e le statistiche su questo dispositivo. Non è reversibile."
   },
   "confirmRemoveCustomSite": {
-    "message": "Rimuovere $1 dal tuo elenco di blocco personalizzato?"
+    "message": "Rimuovere $1 dai tuoi siti personalizzati?"
   },
   "resetDoneNotice": {
     "message": "Fatto. Ricaricamento…"

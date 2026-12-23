@@ -183,13 +183,13 @@
     "message": "$1 $2 vastasi hakua \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the estälist, so it has been re-enabled."
+    "message": "$1 on jo omissa sivustoissasi, joten se otettiin uudelleen käyttöön."
   },
   "addedToBlocklist": {
-    "message": "$1 lisättiin omaan estolistaan."
+    "message": "$1 lisättiin omiin sivustoihisi."
   },
   "removedFromBlocklist": {
-    "message": "$1 poistettiin omasta estolistasta."
+    "message": "$1 poistettiin omista sivustoistasi."
   },
   "metadataHeading": {
     "message": "Maa- ja luokkaesto"
@@ -411,7 +411,7 @@
     "message": "Palautetaanko FitShield tehdasasetuksiin? Tämä pyyhkii kaikki asetukset, omat sivustot ja tilastot tältä laitteelta. Ei voi kumota."
   },
   "confirmRemoveCustomSite": {
-    "message": "Poistetaanko $1 omasta estolistastasi?"
+    "message": "Poistetaanko $1 omista sivustoistasi?"
   },
   "resetDoneNotice": {
     "message": "Valmis. Ladataan uudelleen…"

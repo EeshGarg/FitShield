@@ -204,13 +204,13 @@
     "message": "Mukhang hindi pa valid ang URL na iyon. Subukan ang isang domain tulad ng example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "Ang $1 ay nasa blocklist na, kaya ito ay muling pinagana."
+    "message": "Nasa iyong mga custom na site na ang $1, kaya muli itong pinagana."
   },
   "addedToBlocklist": {
-    "message": "Ang $1 ay idinagdag sa custom na blocklist."
+    "message": "Naidagdag ang $1 sa iyong mga custom na site."
   },
   "removedFromBlocklist": {
-    "message": "$1 ay inalis mula sa custom na blocklist."
+    "message": "Naalis ang $1 sa iyong mga custom na site."
   },
   "metadataHeading": {
     "message": "Pag-block ng Bansa at Kategorya"
@@ -669,7 +669,7 @@
     "message": "Factory reset ang FitShield? Buburahin nito ang lahat ng setting, custom na site, at stats sa device na ito. Hindi ito maibabalik."
   },
   "confirmRemoveCustomSite": {
-    "message": "Alisin ang $1 sa iyong custom na block list?"
+    "message": "Alisin ang $1 sa iyong mga custom na site?"
   },
   "resetDoneNotice": {
     "message": "Tapos na. Niri-reload…"

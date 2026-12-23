@@ -204,13 +204,13 @@
     "message": "该网址似乎尚不有效。请尝试类似 example.com 的域名。"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 已在屏蔽列表中，因此已重新启用。"
+    "message": "$1 已在你的自定义网站中，因此已重新启用。"
   },
   "addedToBlocklist": {
-    "message": "$1 已添加到自定义屏蔽列表。"
+    "message": "已将 $1 添加到你的自定义网站。"
   },
   "removedFromBlocklist": {
-    "message": "$1 已从自定义屏蔽列表中移除。"
+    "message": "已将 $1 从你的自定义网站中移除。"
   },
   "metadataHeading": {
     "message": "按国家和类别屏蔽"
@@ -489,7 +489,7 @@
     "message": "将 FitShield 恢复出厂设置？这会清除本设备上的所有设置、自定义网站和统计。无法撤销。"
   },
   "confirmRemoveCustomSite": {
-    "message": "将 $1 从你的自定义拦截列表中移除？"
+    "message": "要将 $1 从你的自定义网站中移除吗？"
   },
   "resetDoneNotice": {
     "message": "完成。正在重新加载…"

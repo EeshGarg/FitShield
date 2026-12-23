@@ -183,13 +183,13 @@
     "message": "$1 $2 atitiko „$3“."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokuotilist, so it has been re-enabled."
+    "message": "$1 jau yra jūsų pasirinktinėse svetainėse, todėl ji vėl įjungta."
   },
   "addedToBlocklist": {
-    "message": "$1 pridėta prie pasirinktinio blokavimo sąrašo."
+    "message": "$1 pridėta prie jūsų pasirinktinių svetainių."
   },
   "removedFromBlocklist": {
-    "message": "$1 pašalinta iš pasirinktinio blokavimo sąrašo."
+    "message": "$1 pašalinta iš jūsų pasirinktinių svetainių."
   },
   "metadataHeading": {
     "message": "Blokavimas pagal šalį ir kategoriją"
@@ -411,7 +411,7 @@
     "message": "Gamykliškai atstatyti FitShield? Tai ištrins visus nustatymus, pasirinktines svetaines ir statistiką šiame įrenginyje. Negalima atšaukti."
   },
   "confirmRemoveCustomSite": {
-    "message": "Pašalinti $1 iš jūsų pasirinktinio blokavimo sąrašo?"
+    "message": "Pašalinti $1 iš jūsų pasirinktinių svetainių?"
   },
   "resetDoneNotice": {
     "message": "Atlikta. Įkeliama iš naujo…"

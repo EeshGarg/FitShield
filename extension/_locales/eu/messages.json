@@ -183,13 +183,13 @@
     "message": "$1 $2 bat etorri dira \"$3\" terminoarekin."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokeatulist, so it has been re-enabled."
+    "message": "$1 dagoeneko zure gune pertsonalizatuetan dago, beraz berriro gaitu da."
   },
   "addedToBlocklist": {
-    "message": "$1 blokeo-zerrenda pertsonalizatuan gehitu da."
+    "message": "$1 zure gune pertsonalizatuetan gehitu da."
   },
   "removedFromBlocklist": {
-    "message": "$1 blokeo-zerrenda pertsonalizatutik kendu da."
+    "message": "$1 zure gune pertsonalizatuetatik kendu da."
   },
   "metadataHeading": {
     "message": "Herrialde eta kategoria bidezko blokeoa"
@@ -411,7 +411,7 @@
     "message": "FitShield fabrikako balioetara berrezarri? Honek gailu honetako ezarpen, gune pertsonalizatu eta estatistika guztiak ezabatzen ditu. Ezin da desegin."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 zure blokeo-zerrenda pertsonalizatutik kendu?"
+    "message": "$1 zure gune pertsonalizatuetatik kendu nahi duzu?"
   },
   "resetDoneNotice": {
     "message": "Eginda. Birkargatzen…"

@@ -204,13 +204,13 @@
     "message": "URL itu tidak kelihatan sah lagi. Cuba domain seperti example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 sudah pun berada dalam senarai sekat, jadi ia telah didayakan semula."
+    "message": "$1 sudah ada dalam tapak tersuai anda, jadi ia didayakan semula."
   },
   "addedToBlocklist": {
-    "message": "$1 telah ditambahkan pada senarai sekat tersuai."
+    "message": "$1 telah ditambah ke tapak tersuai anda."
   },
   "removedFromBlocklist": {
-    "message": "$1 telah dialih keluar daripada senarai sekatan tersuai."
+    "message": "$1 telah dialih keluar daripada tapak tersuai anda."
   },
   "metadataHeading": {
     "message": "Penyekatan Negara & Kategori"
@@ -669,7 +669,7 @@
     "message": "Set semula kilang FitShield? Ini memadam semua tetapan, tapak tersuai, dan statistik pada peranti ini. Tidak boleh dibatalkan."
   },
   "confirmRemoveCustomSite": {
-    "message": "Buang $1 daripada senarai sekatan tersuai anda?"
+    "message": "Alih keluar $1 daripada tapak tersuai anda?"
   },
   "resetDoneNotice": {
     "message": "Selesai. Memuat semula…"

@@ -204,13 +204,13 @@
     "message": "その URL はまだ有効ではないようです。example.com のようなドメインを試してください。"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 はすでにブロックリストにあるため、再度有効化されました。"
+    "message": "$1 はすでにカスタムサイトにあるため、再び有効にしました。"
   },
   "addedToBlocklist": {
-    "message": "$1 をカスタムブロックリストに追加しました。"
+    "message": "$1 をカスタムサイトに追加しました。"
   },
   "removedFromBlocklist": {
-    "message": "$1 をカスタムブロックリストから削除しました。"
+    "message": "$1 をカスタムサイトから削除しました。"
   },
   "metadataHeading": {
     "message": "国・カテゴリ別ブロック"
@@ -489,7 +489,7 @@
     "message": "FitShield を初期化しますか？この端末上のすべての設定、カスタムサイト、統計が消去されます。元に戻せません。"
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 をカスタムブロックリストから削除しますか？"
+    "message": "$1 をカスタムサイトから削除しますか？"
   },
   "resetDoneNotice": {
     "message": "完了しました。再読み込みしています…"

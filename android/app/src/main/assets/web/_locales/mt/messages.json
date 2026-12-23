@@ -183,13 +183,13 @@
     "message": "$1 $2 taqbel ma' \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the imblokkalist, so it has been re-enabled."
+    "message": "$1 diġà qiegħed fis-siti personalizzati tiegħek, għalhekk reġa' ġie attivat."
   },
   "addedToBlocklist": {
-    "message": "$1 ġie miżjud mal-lista personalizzata tal-imblukkar."
+    "message": "$1 ġie miżjud mas-siti personalizzati tiegħek."
   },
   "removedFromBlocklist": {
-    "message": "$1 tneħħa mil-lista personalizzata tal-imblukkar."
+    "message": "$1 tneħħa mis-siti personalizzati tiegħek."
   },
   "metadataHeading": {
     "message": "Imblukkar skont pajjiż u kategorija"
@@ -411,7 +411,7 @@
     "message": "Tirrisettja FitShield għall-fabbrika? Dan iħassar l-issettjar kollu, is-siti personalizzati u l-istatistika fuq dan it-tagħmir. Ma jistax jitreġġa' lura."
   },
   "confirmRemoveCustomSite": {
-    "message": "Tneħħi $1 mil-lista personalizzata tal-imblukkar tiegħek?"
+    "message": "Tneħħi $1 mis-siti personalizzati tiegħek?"
   },
   "resetDoneNotice": {
     "message": "Lest. Qed jerġa' jitgħabba…"

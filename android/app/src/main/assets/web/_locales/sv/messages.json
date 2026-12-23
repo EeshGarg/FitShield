@@ -183,13 +183,13 @@
     "message": "$1 $2 matchade \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blockeralist, so it has been re-enabled."
+    "message": "$1 finns redan i dina egna webbplatser och har därför aktiverats igen."
   },
   "addedToBlocklist": {
-    "message": "$1 lades till i den egna blockeringslistan."
+    "message": "$1 lades till i dina egna webbplatser."
   },
   "removedFromBlocklist": {
-    "message": "$1 togs bort från den egna blockeringslistan."
+    "message": "$1 togs bort från dina egna webbplatser."
   },
   "metadataHeading": {
     "message": "Land- och kategoriblockering"
@@ -411,7 +411,7 @@
     "message": "Fabriksåterställa FitShield? Detta raderar alla inställningar, egna webbplatser och statistik på den här enheten. Kan inte ångras."
   },
   "confirmRemoveCustomSite": {
-    "message": "Ta bort $1 från din egna blockeringslista?"
+    "message": "Ta bort $1 från dina egna webbplatser?"
   },
   "resetDoneNotice": {
     "message": "Klart. Läser om…"

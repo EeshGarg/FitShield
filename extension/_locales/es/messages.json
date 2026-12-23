@@ -204,13 +204,13 @@
     "message": "Esa URL aún no parece válida. Prueba con un dominio como example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 ya está en la lista de bloqueo, así que se volvió a activar."
+    "message": "$1 ya está en tus sitios personalizados, así que se volvió a activar."
   },
   "addedToBlocklist": {
-    "message": "$1 se añadió a la lista de bloqueo personalizada."
+    "message": "Se añadió $1 a tus sitios personalizados."
   },
   "removedFromBlocklist": {
-    "message": "$1 se quitó de la lista de bloqueo personalizada."
+    "message": "Se quitó $1 de tus sitios personalizados."
   },
   "metadataHeading": {
     "message": "Bloqueo por país y categoría"
@@ -483,7 +483,7 @@
     "message": "¿Restablecer FitShield de fábrica? Esto borra todos los ajustes, sitios personalizados y estadísticas de este dispositivo. No se puede deshacer."
   },
   "confirmRemoveCustomSite": {
-    "message": "¿Quitar $1 de tu lista de bloqueo personalizada?"
+    "message": "¿Quitar $1 de tus sitios personalizados?"
   },
   "resetDoneNotice": {
     "message": "Listo. Recargando…"

@@ -174,13 +174,13 @@
     "message": "$1 $2 kwamen overeen met \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokkerenlist, so it has been re-enabled."
+    "message": "$1 staat al in je eigen sites en is daarom opnieuw ingeschakeld."
   },
   "addedToBlocklist": {
-    "message": "$1 is toegevoegd aan de eigen blokkeerlijst."
+    "message": "$1 is toegevoegd aan je eigen sites."
   },
   "removedFromBlocklist": {
-    "message": "$1 is verwijderd uit de eigen blokkeerlijst."
+    "message": "$1 is verwijderd uit je eigen sites."
   },
   "metadataHeading": {
     "message": "Blokkeren op land en categorie"
@@ -402,7 +402,7 @@
     "message": "FitShield fabrieksreset uitvoeren? Dit wist alle instellingen, eigen sites en stats op dit apparaat. Dit kan niet ongedaan worden gemaakt."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 uit je eigen blokkeerlijst verwijderen?"
+    "message": "$1 verwijderen uit je eigen sites?"
   },
   "resetDoneNotice": {
     "message": "Klaar. Opnieuw laden…"

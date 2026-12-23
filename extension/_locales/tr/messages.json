@@ -180,13 +180,13 @@
     "message": "$1 $2 \"$3\" ile eşleşti."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the engellelist, so it has been re-enabled."
+    "message": "$1 zaten özel sitelerinizde olduğundan yeniden etkinleştirildi."
   },
   "addedToBlocklist": {
-    "message": "$1 özel engelleme listesine eklendi."
+    "message": "$1 özel sitelerinize eklendi."
   },
   "removedFromBlocklist": {
-    "message": "$1 özel engelleme listesinden kaldırıldı."
+    "message": "$1 özel sitelerinizden kaldırıldı."
   },
   "metadataHeading": {
     "message": "Ülke ve kategoriye göre engelleme"
@@ -408,7 +408,7 @@
     "message": "FitShield fabrika ayarlarına döndürülsün mü? Bu, bu cihazdaki tüm ayarları, özel siteleri ve istatistikleri siler. Geri alınamaz."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 özel engelleme listenden kaldırılsın mı?"
+    "message": "$1 özel sitelerinizden kaldırılsın mı?"
   },
   "resetDoneNotice": {
     "message": "Tamam. Yeniden yükleniyor…"

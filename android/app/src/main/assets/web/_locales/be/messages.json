@@ -128,6 +128,15 @@
   "noticeMatched": {
     "message": "$1 $2 адпавядае запыту «$3»."
   },
+  "alreadyOnBlocklist": {
+    "message": "$1 ужо ў вашых уласных сайтах, таму ён зноў уключаны."
+  },
+  "addedToBlocklist": {
+    "message": "$1 дададзены ў вашы ўласныя сайты."
+  },
+  "removedFromBlocklist": {
+    "message": "$1 выдалены з вашых уласных сайтаў."
+  },
   "metadataHeading": {
     "message": "Country & Category Блакіраванне"
   },
@@ -327,7 +336,7 @@
     "message": "Зрабіць заводскі скід FitShield? Гэта сцірае ўсе налады, уласныя сайты і статыстыку на гэтай прыладзе. Нельга адмяніць."
   },
   "confirmRemoveCustomSite": {
-    "message": "Выдаліць $1 з вашага ўласнага спіса блакіроўкі?"
+    "message": "Выдаліць $1 з вашых уласных сайтаў?"
   },
   "resetDoneNotice": {
     "message": "Гатова. Перазагрузка…"

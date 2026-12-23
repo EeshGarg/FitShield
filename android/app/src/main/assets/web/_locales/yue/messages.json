@@ -204,13 +204,13 @@
     "message": "呢個網址暫時睇落未有效。試下用 example.com 呢類網域。"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 已經喺封鎖清單入面，所以已重新啟用。"
+    "message": "$1 已經喺你嘅自訂網站入面，所以已重新啟用。"
   },
   "addedToBlocklist": {
-    "message": "$1 已加入自訂封鎖清單。"
+    "message": "已將 $1 加入你嘅自訂網站。"
   },
   "removedFromBlocklist": {
-    "message": "$1 已從自訂封鎖清單移除。"
+    "message": "已將 $1 從你嘅自訂網站移除。"
   },
   "metadataHeading": {
     "message": "按國家同類別封鎖"
@@ -477,7 +477,7 @@
     "message": "將 FitShield 還原原廠設定？呢個會清除本機所有設定、自訂網站同統計。冇得復原。"
   },
   "confirmRemoveCustomSite": {
-    "message": "將 $1 喺你自訂攔截清單度移除？"
+    "message": "要將 $1 從你嘅自訂網站移除嗎？"
   },
   "resetDoneNotice": {
     "message": "完成。重新載入緊…"

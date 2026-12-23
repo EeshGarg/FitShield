@@ -183,13 +183,13 @@
     "message": "$1 $2 coincideixen amb \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the bloquejalist, so it has been re-enabled."
+    "message": "$1 ja és als teus llocs personalitzats, així que s'ha tornat a activar."
   },
   "addedToBlocklist": {
-    "message": "$1 s'ha afegit a la llista de bloqueig personalitzada."
+    "message": "$1 s'ha afegit als teus llocs personalitzats."
   },
   "removedFromBlocklist": {
-    "message": "$1 s'ha eliminat de la llista de bloqueig personalitzada."
+    "message": "$1 s'ha eliminat dels teus llocs personalitzats."
   },
   "metadataHeading": {
     "message": "Bloqueig per país i categoria"
@@ -408,7 +408,7 @@
     "message": "Vols restablir FitShield de fàbrica? Això esborra tota la configuració, els llocs personalitzats i les estadístiques d'aquest dispositiu. No es pot desfer."
   },
   "confirmRemoveCustomSite": {
-    "message": "Vols treure $1 de la teva llista de bloqueig personalitzada?"
+    "message": "Vols eliminar $1 dels teus llocs personalitzats?"
   },
   "resetDoneNotice": {
     "message": "Fet. Tornant a carregar…"

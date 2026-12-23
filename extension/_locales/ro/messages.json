@@ -180,13 +180,13 @@
     "message": "$1 $2 au corespuns cu „$3”."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blocheazălist, so it has been re-enabled."
+    "message": "$1 este deja în site-urile tale personalizate, așa că a fost reactivat."
   },
   "addedToBlocklist": {
-    "message": "$1 a fost adăugat în lista de blocare personalizată."
+    "message": "$1 a fost adăugat la site-urile tale personalizate."
   },
   "removedFromBlocklist": {
-    "message": "$1 a fost eliminat din lista de blocare personalizată."
+    "message": "$1 a fost eliminat din site-urile tale personalizate."
   },
   "metadataHeading": {
     "message": "Blocare după țară și categorie"
@@ -408,7 +408,7 @@
     "message": "Resetezi FitShield din fabrică? Aceasta șterge toate setările, site-urile personalizate și statisticile de pe acest dispozitiv. Nu poate fi anulată."
   },
   "confirmRemoveCustomSite": {
-    "message": "Elimini $1 din lista ta de blocare personalizată?"
+    "message": "Elimini $1 din site-urile tale personalizate?"
   },
   "resetDoneNotice": {
     "message": "Gata. Se reîncarcă…"

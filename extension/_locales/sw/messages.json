@@ -204,16 +204,16 @@
     "message": "Hakuna tovuti za vyakula vya haraka zinazolingana na utafutaji huu."
   },
   "addedToBlocklist": {
-    "message": "$1 iliongezwa kwenye orodha maalum ya kuzuia."
+    "message": "$1 imeongezwa kwenye tovuti zako maalum."
   },
   "removedFromBlocklist": {
-    "message": "$1 iliondolewa kutoka kwa orodha maalum ya kuzuia."
+    "message": "$1 imeondolewa kwenye tovuti zako maalum."
   },
   "metadataHeading": {
     "message": "Kuzuia Nchi na Aina"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 tayari iko kwenye orodha ya waliozuiwa, kwa hivyo imewashwa tena."
+    "message": "$1 tayari iko kwenye tovuti zako maalum, kwa hivyo imewashwa tena."
   },
   "blockByCountryLabel": {
     "message": "Zuia kwa nchi"
@@ -681,7 +681,7 @@
     "message": "Uweke upya FitShield kiwandani? Hii hufuta mipangilio yote, tovuti maalum, na takwimu kwenye kifaa hiki. Haiwezi kutenduliwa."
   },
   "confirmRemoveCustomSite": {
-    "message": "Uondoe $1 kutoka kwenye orodha yako maalum ya kuzuia?"
+    "message": "Ondoa $1 kwenye tovuti zako maalum?"
   },
   "resetDoneNotice": {
     "message": "Imekamilika. Inapakia upya…"

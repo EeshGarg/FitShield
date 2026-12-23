@@ -204,13 +204,13 @@
     "message": "URL kasebut durung katon valid. Coba domain kaya example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 wis ana ing dhaptar blokir, mula wis diaktifake maneh."
+    "message": "$1 wis ana ing situs khusus sampeyan, mula diaktifake maneh."
   },
   "addedToBlocklist": {
-    "message": "$1 ditambahake menyang dhaptar blokir khusus."
+    "message": "$1 wis ditambahake menyang situs khusus sampeyan."
   },
   "removedFromBlocklist": {
-    "message": "$1 dibusak saka dhaptar blokir khusus."
+    "message": "$1 wis dibusak saka situs khusus sampeyan."
   },
   "metadataHeading": {
     "message": "Pamblokiran Negara & Kategori"
@@ -669,7 +669,7 @@
     "message": "Reset pabrik FitShield? Iki mbusak kabeh setelan, situs khusus, lan statistik ing piranti iki. Ora bisa dibatalake."
   },
   "confirmRemoveCustomSite": {
-    "message": "Busak $1 saka dhaptar blokir khususmu?"
+    "message": "Busak $1 saka situs khusus sampeyan?"
   },
   "resetDoneNotice": {
     "message": "Rampung. Mbukak maneh…"

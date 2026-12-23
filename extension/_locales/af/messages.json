@@ -183,13 +183,13 @@
     "message": "$1 $2 het by \"$3\" gepas."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokkeerlist, so it has been re-enabled."
+    "message": "$1 is reeds in jou eie werwe, so dit is weer geaktiveer."
   },
   "addedToBlocklist": {
-    "message": "$1 is by die eie blokkeerlys gevoeg."
+    "message": "$1 is by jou eie werwe gevoeg."
   },
   "removedFromBlocklist": {
-    "message": "$1 is van die eie blokkeerlys verwyder."
+    "message": "$1 is van jou eie werwe verwyder."
   },
   "metadataHeading": {
     "message": "Land- en kategorieblokkering"
@@ -411,7 +411,7 @@
     "message": "Fabriekherstel FitShield? Dit vee alle instellings, pasgemaakte werwe en statistiek op hierdie toestel uit. Dit kan nie ongedaan gemaak word nie."
   },
   "confirmRemoveCustomSite": {
-    "message": "Verwyder $1 uit jou pasgemaakte bloklys?"
+    "message": "Verwyder $1 van jou eie werwe?"
   },
   "resetDoneNotice": {
     "message": "Klaar. Herlaai tans…"

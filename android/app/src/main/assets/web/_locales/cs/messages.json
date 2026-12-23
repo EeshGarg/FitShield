@@ -183,13 +183,13 @@
     "message": "$1 $2 odpovídá „$3“."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokovatlist, so it has been re-enabled."
+    "message": "$1 už je ve vašich vlastních webech, proto bylo znovu povoleno."
   },
   "addedToBlocklist": {
-    "message": "$1 bylo přidáno do vlastního seznamu blokování."
+    "message": "$1 bylo přidáno do vašich vlastních webů."
   },
   "removedFromBlocklist": {
-    "message": "$1 bylo odebráno z vlastního seznamu blokování."
+    "message": "$1 bylo odebráno z vašich vlastních webů."
   },
   "metadataHeading": {
     "message": "Blokování podle země a kategorie"
@@ -411,7 +411,7 @@
     "message": "Obnovit FitShield do továrního nastavení? Smaže to všechna nastavení, vlastní weby a statistiky v tomto zařízení. Nelze vrátit zpět."
   },
   "confirmRemoveCustomSite": {
-    "message": "Odebrat $1 z vašeho vlastního seznamu blokování?"
+    "message": "Odebrat $1 z vašich vlastních webů?"
   },
   "resetDoneNotice": {
     "message": "Hotovo. Načítání…"

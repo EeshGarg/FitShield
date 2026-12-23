@@ -204,13 +204,13 @@
     "message": "URL tersebut tampaknya belum valid. Coba domain seperti example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 sudah ada dalam daftar blokir, jadi telah diaktifkan kembali."
+    "message": "$1 sudah ada di situs khusus Anda, jadi diaktifkan kembali."
   },
   "addedToBlocklist": {
-    "message": "$1 telah ditambahkan ke daftar blokir khusus."
+    "message": "$1 ditambahkan ke situs khusus Anda."
   },
   "removedFromBlocklist": {
-    "message": "$1 telah dihapus dari daftar blokir khusus."
+    "message": "$1 dihapus dari situs khusus Anda."
   },
   "metadataHeading": {
     "message": "Pemblokiran Negara & Kategori"
@@ -669,7 +669,7 @@
     "message": "Reset pabrik FitShield? Ini menghapus semua setelan, situs khusus, dan statistik di perangkat ini. Tidak bisa dibatalkan."
   },
   "confirmRemoveCustomSite": {
-    "message": "Hapus $1 dari daftar blokir khususmu?"
+    "message": "Hapus $1 dari situs khusus Anda?"
   },
   "resetDoneNotice": {
     "message": "Selesai. Memuat ulang…"

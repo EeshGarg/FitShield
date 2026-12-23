@@ -204,13 +204,13 @@
     "message": "Cette URL ne semble pas encore valide. Essayez un domaine comme example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 est déjà dans la liste de blocage, il a donc été réactivé."
+    "message": "$1 figure déjà dans vos sites personnalisés, il a donc été réactivé."
   },
   "addedToBlocklist": {
-    "message": "$1 a été ajouté à la liste de blocage personnalisée."
+    "message": "$1 a été ajouté à vos sites personnalisés."
   },
   "removedFromBlocklist": {
-    "message": "$1 a été supprimé de la liste de blocage personnalisée."
+    "message": "$1 a été retiré de vos sites personnalisés."
   },
   "metadataHeading": {
     "message": "Blocage par pays et catégorie"
@@ -474,7 +474,7 @@
     "message": "Réinitialiser FitShield d'usine ? Cela efface tous les réglages, sites personnalisés et stats de cet appareil. Action irréversible."
   },
   "confirmRemoveCustomSite": {
-    "message": "Retirer $1 de votre liste de blocage personnalisée ?"
+    "message": "Retirer $1 de vos sites personnalisés ?"
   },
   "resetDoneNotice": {
     "message": "Terminé. Rechargement…"

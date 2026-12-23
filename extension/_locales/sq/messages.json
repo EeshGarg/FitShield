@@ -183,13 +183,13 @@
     "message": "$1 $2 përputhen me \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the bllokolist, so it has been re-enabled."
+    "message": "$1 është tashmë te sajtet tuaja të personalizuara, ndaj u riaktivizua."
   },
   "addedToBlocklist": {
-    "message": "$1 u shtua në listën e personalizuar të bllokimit."
+    "message": "$1 u shtua te sajtet tuaja të personalizuara."
   },
   "removedFromBlocklist": {
-    "message": "$1 u hoq nga lista e personalizuar e bllokimit."
+    "message": "$1 u hoq nga sajtet tuaja të personalizuara."
   },
   "metadataHeading": {
     "message": "Bllokim sipas vendit dhe kategorisë"
@@ -411,7 +411,7 @@
     "message": "Të rivendoset FitShield në fabrikë? Kjo fshin të gjitha cilësimet, sajtet e personalizuara dhe statistikat në këtë pajisje. Nuk mund të zhbëhet."
   },
   "confirmRemoveCustomSite": {
-    "message": "Të hiqet $1 nga lista juaj e personalizuar e bllokimit?"
+    "message": "Të hiqet $1 nga sajtet tuaja të personalizuara?"
   },
   "resetDoneNotice": {
     "message": "U krye. Po ringarkohet…"

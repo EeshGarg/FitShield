@@ -204,13 +204,13 @@
     "message": "Bu URL hali haqiqiy emas. example.com kabi domenni sinab ko'ring."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 allaqachon bloklangan roʻyxatda, shuning uchun u qayta yoqildi."
+    "message": "$1 maxsus saytlaringizda allaqachon bor, shuning uchun qayta yoqildi."
   },
   "addedToBlocklist": {
-    "message": "$1 maxsus bloklash ro‘yxatiga qo‘shildi."
+    "message": "$1 maxsus saytlaringizga qo‘shildi."
   },
   "removedFromBlocklist": {
-    "message": "$1 maxsus bloklash roʻyxatidan olib tashlandi."
+    "message": "$1 maxsus saytlaringizdan olib tashlandi."
   },
   "metadataHeading": {
     "message": "Mamlakat va toifalarni bloklash"
@@ -672,7 +672,7 @@
     "message": "FitShield'ni zavod sozlamalariga tiklaymizmi? Bu qurilmadagi barcha sozlamalar, maxsus saytlar va statistikani o'chiradi. Buni qaytarib bo'lmaydi."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1'ni maxsus bloklash ro'yxatingizdan olib tashlaymizmi?"
+    "message": "$1 maxsus saytlaringizdan olib tashlansinmi?"
   },
   "resetDoneNotice": {
     "message": "Tayyor. Qayta yuklanmoqda…"

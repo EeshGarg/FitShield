@@ -204,13 +204,13 @@
     "message": "Şol URL entek dogry görünmeýär. example.com ýaly domeni synap görüň."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 eýýäm blok sanawynda, şonuň üçin gaýtadan işledildi."
+    "message": "$1 eýýäm ýörite sahypalaryňyzda bar, şonuň üçin ýene açyldy."
   },
   "addedToBlocklist": {
-    "message": "$1 ýörite blokirleme sanawyna goşuldy."
+    "message": "$1 siziň ýörite sahypalaryňyza goşuldy."
   },
   "removedFromBlocklist": {
-    "message": "$1 adaty blok sanawyndan aýryldy."
+    "message": "$1 siziň ýörite sahypalaryňyzdan aýryldy."
   },
   "metadataHeading": {
     "message": "& Urt we kategoriýa blokirlemesi"
@@ -672,7 +672,7 @@
     "message": "FitShield zawod ýagdaýyna dikeldilsinmi? Bu bu enjamdaky ähli sazlamalary, ýörite sahypalary we statistikany öçürýär. Yzyna gaýtaryp bolmaýar."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 ýörite petik sanawyňyzdan aýrylsynmy?"
+    "message": "$1 ýörite sahypalaryňyzdan aýrylsynmy?"
   },
   "resetDoneNotice": {
     "message": "Taýýar. Täzeden ýüklenýär…"

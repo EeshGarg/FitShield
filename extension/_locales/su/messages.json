@@ -204,13 +204,13 @@
     "message": "URL nu teu kasampak valid acan. Coba domain kawas example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 parantos aya dina daptar blokir, janten parantos diaktipkeun deui."
+    "message": "$1 geus aya dina loka khusus anjeun, jadi diaktipkeun deui."
   },
   "addedToBlocklist": {
-    "message": "$1 ditambahkeun kana daptar pameungpeuk khusus."
+    "message": "$1 ditambahkeun kana loka khusus anjeun."
   },
   "removedFromBlocklist": {
-    "message": "$1 dikaluarkeun tina daptar blokir khusus."
+    "message": "$1 dipiceun tina loka khusus anjeun."
   },
   "metadataHeading": {
     "message": "Pameungpeuk nurutkeun nagara & kategori"
@@ -669,7 +669,7 @@
     "message": "Reset pabrik FitShield? Ieu mupus sadaya setélan, situs khusus, jeung statistik dina alat ieu. Teu bisa dibatalkeun."
   },
   "confirmRemoveCustomSite": {
-    "message": "Pupus $1 tina daptar pameungpeuk khusus anjeun?"
+    "message": "Piceun $1 tina loka khusus anjeun?"
   },
   "resetDoneNotice": {
     "message": "Réngsé. Ngamuat deui…"

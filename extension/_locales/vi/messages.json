@@ -204,13 +204,13 @@
     "message": "URL đó có vẻ chưa hợp lệ. Hãy thử một tên miền như example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 đã có trong danh sách chặn nên đã được kích hoạt lại."
+    "message": "$1 đã có trong các trang web tùy chỉnh của bạn nên đã được bật lại."
   },
   "addedToBlocklist": {
-    "message": "$1 đã được thêm vào danh sách chặn tùy chỉnh."
+    "message": "Đã thêm $1 vào các trang web tùy chỉnh của bạn."
   },
   "removedFromBlocklist": {
-    "message": "$1 đã bị xóa khỏi danh sách chặn tùy chỉnh."
+    "message": "Đã xóa $1 khỏi các trang web tùy chỉnh của bạn."
   },
   "metadataHeading": {
     "message": "Chặn quốc gia và danh mục"
@@ -672,7 +672,7 @@
     "message": "Đặt lại FitShield về mặc định gốc? Thao tác này xóa mọi cài đặt, trang tùy chỉnh và thống kê trên thiết bị này. Không thể hoàn tác."
   },
   "confirmRemoveCustomSite": {
-    "message": "Xóa $1 khỏi danh sách chặn tùy chỉnh của bạn?"
+    "message": "Xóa $1 khỏi các trang web tùy chỉnh của bạn?"
   },
   "resetDoneNotice": {
     "message": "Xong. Đang tải lại…"

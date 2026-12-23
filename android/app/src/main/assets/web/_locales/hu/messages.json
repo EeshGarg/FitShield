@@ -183,13 +183,13 @@
     "message": "$1 $2 egyezett a(z) \"$3\" kifejezéssel."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokkoláslist, so it has been re-enabled."
+    "message": "A(z) $1 már szerepel az egyéni webhelyeid között, ezért újra engedélyeztük."
   },
   "addedToBlocklist": {
-    "message": "A(z) $1 hozzáadva az egyéni blokkolási listához."
+    "message": "A(z) $1 hozzáadva az egyéni webhelyeidhez."
   },
   "removedFromBlocklist": {
-    "message": "A(z) $1 eltávolítva az egyéni blokkolási listáról."
+    "message": "A(z) $1 eltávolítva az egyéni webhelyeidről."
   },
   "metadataHeading": {
     "message": "Ország és kategória szerinti blokkolás"
@@ -411,7 +411,7 @@
     "message": "Gyárilag visszaállítod a FitShieldet? Ez töröl minden beállítást, egyéni webhelyet és statisztikát ezen az eszközön. Nem vonható vissza."
   },
   "confirmRemoveCustomSite": {
-    "message": "Eltávolítod a(z) $1 elemet az egyéni letiltási listádból?"
+    "message": "Eltávolítod a(z) $1 webhelyet az egyéni webhelyeid közül?"
   },
   "resetDoneNotice": {
     "message": "Kész. Újratöltés…"

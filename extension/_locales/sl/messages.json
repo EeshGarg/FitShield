@@ -183,13 +183,13 @@
     "message": "$1 $2 ustreza »$3«."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokirajlist, so it has been re-enabled."
+    "message": "$1 je že med vašimi spletnimi mesti po meri, zato je znova omogočen."
   },
   "addedToBlocklist": {
-    "message": "$1 je bil dodan na seznam blokiranih po meri."
+    "message": "$1 je bil dodan med vaša spletna mesta po meri."
   },
   "removedFromBlocklist": {
-    "message": "$1 je bil odstranjen s seznama blokiranih po meri."
+    "message": "$1 je bil odstranjen iz vaših spletnih mest po meri."
   },
   "metadataHeading": {
     "message": "Blokiranje po državi in kategoriji"
@@ -411,7 +411,7 @@
     "message": "Tovarniško ponastavim FitShield? To izbriše vse nastavitve, spletna mesta po meri in statistiko v tej napravi. Tega ni mogoče razveljaviti."
   },
   "confirmRemoveCustomSite": {
-    "message": "Odstranim $1 z vašega seznama blokiranja po meri?"
+    "message": "Odstranim $1 iz vaših spletnih mest po meri?"
   },
   "resetDoneNotice": {
     "message": "Končano. Ponovno nalaganje…"

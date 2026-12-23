@@ -183,13 +183,13 @@
     "message": "$1 $2 atbilda “$3”."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the bloķētlist, so it has been re-enabled."
+    "message": "$1 jau ir jūsu pielāgotajās vietnēs, tāpēc tas tika ieslēgts vēlreiz."
   },
   "addedToBlocklist": {
-    "message": "$1 tika pievienots pielāgotajam bloķēšanas sarakstam."
+    "message": "$1 tika pievienots jūsu pielāgotajām vietnēm."
   },
   "removedFromBlocklist": {
-    "message": "$1 tika noņemts no pielāgotā bloķēšanas saraksta."
+    "message": "$1 tika noņemts no jūsu pielāgotajām vietnēm."
   },
   "metadataHeading": {
     "message": "Bloķēšana pēc valsts un kategorijas"
@@ -411,7 +411,7 @@
     "message": "Atiestatīt FitShield uz rūpnīcas iestatījumiem? Tas izdzēš visus iestatījumus, pielāgotās vietnes un statistiku šajā ierīcē. To nevar atsaukt."
   },
   "confirmRemoveCustomSite": {
-    "message": "Noņemt $1 no jūsu pielāgotā bloķēšanas saraksta?"
+    "message": "Vai noņemt $1 no jūsu pielāgotajām vietnēm?"
   },
   "resetDoneNotice": {
     "message": "Pabeigts. Notiek atkārtota ielāde…"

@@ -183,13 +183,13 @@
     "message": "$1 $2 pasuje do „$3”."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokujlist, so it has been re-enabled."
+    "message": "$1 jest już w Twoich własnych witrynach, więc został ponownie włączony."
   },
   "addedToBlocklist": {
-    "message": "Dodano $1 do własnej listy blokowanych."
+    "message": "Dodano $1 do Twoich własnych witryn."
   },
   "removedFromBlocklist": {
-    "message": "Usunięto $1 z własnej listy blokowanych."
+    "message": "Usunięto $1 z Twoich własnych witryn."
   },
   "metadataHeading": {
     "message": "Blokowanie według kraju i kategorii"
@@ -411,7 +411,7 @@
     "message": "Przywrócić FitShield do ustawień fabrycznych? To usunie wszystkie ustawienia, własne witryny i statystyki na tym urządzeniu. Nie można cofnąć."
   },
   "confirmRemoveCustomSite": {
-    "message": "Usunąć $1 z Twojej własnej listy blokowania?"
+    "message": "Usunąć $1 z Twoich własnych witryn?"
   },
   "resetDoneNotice": {
     "message": "Gotowe. Ponowne ładowanie…"

@@ -322,15 +322,15 @@
     "message": "That URL does not look valid yet. Try a domain like example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blocklist, so it has been re-enabled.",
+    "message": "$1 is already in your custom sites, so it has been re-enabled.",
     "description": "$1 is a domain."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blocklist.",
+    "message": "$1 was added to your custom sites.",
     "description": "$1 is a domain."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blocklist.",
+    "message": "$1 was removed from your custom sites.",
     "description": "$1 is a domain."
   },
   "metadataHeading": {
@@ -996,7 +996,7 @@
     "message": "Factory reset FitShield? This erases all settings, custom sites, and stats on this device. This cannot be undone."
   },
   "confirmRemoveCustomSite": {
-    "message": "Remove $1 from your custom blocklist?",
+    "message": "Remove $1 from your custom sites?",
     "description": "$1 is the domain being removed."
   },
   "resetDoneNotice": {
@@ -2407,7 +2407,7 @@
   },
   "quickAddEnabledCategory": {
     "message": "$1 was added, and Custom sites was turned on so it is blocked.",
-    "description": "Popup quick-add success when the Custom URLs switch had been off and adding the site turned it on. $1 is a domain."
+    "description": "Popup quick-add success when the Custom sites switch had been off and adding the site turned it on. $1 is a domain."
   },
   "customSiteSaveFailed": {
     "message": "Couldn't save that site. Your blocklist was not changed.",

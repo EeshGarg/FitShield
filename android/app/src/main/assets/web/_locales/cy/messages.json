@@ -183,13 +183,13 @@
     "message": "Roedd $1 $2 yn cyfateb i \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the rhwystrolist, so it has been re-enabled."
+    "message": "Mae $1 eisoes yn eich safleoedd personol, felly mae wedi'i ail-alluogi."
   },
   "addedToBlocklist": {
-    "message": "Ychwanegwyd $1 at y rhestr rwystro bersonol."
+    "message": "Ychwanegwyd $1 at eich safleoedd personol."
   },
   "removedFromBlocklist": {
-    "message": "Tynnwyd $1 o'r rhestr rwystro bersonol."
+    "message": "Tynnwyd $1 o'ch safleoedd personol."
   },
   "metadataHeading": {
     "message": "Rhwystro yn ôl gwlad a chategori"
@@ -411,7 +411,7 @@
     "message": "Ailosod FitShield i'r ffatri? Mae hyn yn dileu pob gosodiad, safle personol ac ystadegyn ar y ddyfais hon. Ni ellir ei ddadwneud."
   },
   "confirmRemoveCustomSite": {
-    "message": "Tynnu $1 o'ch rhestr rwystro bersonol?"
+    "message": "Tynnu $1 o'ch safleoedd personol?"
   },
   "resetDoneNotice": {
     "message": "Wedi gorffen. Aillwytho…"

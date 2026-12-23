@@ -183,13 +183,13 @@
     "message": "$1 $2 samsvarte med «$3»."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokkerlist, so it has been re-enabled."
+    "message": "$1 finnes allerede i dine egne nettsteder, så det er aktivert igjen."
   },
   "addedToBlocklist": {
-    "message": "$1 ble lagt til i den egne blokkeringslisten."
+    "message": "$1 ble lagt til i dine egne nettsteder."
   },
   "removedFromBlocklist": {
-    "message": "$1 ble fjernet fra den egne blokkeringslisten."
+    "message": "$1 ble fjernet fra dine egne nettsteder."
   },
   "metadataHeading": {
     "message": "Land- og kategoriblokkering"
@@ -411,7 +411,7 @@
     "message": "Fabrikktilbakestille FitShield? Dette sletter alle innstillinger, egne nettsteder og statistikk på denne enheten. Kan ikke angres."
   },
   "confirmRemoveCustomSite": {
-    "message": "Fjerne $1 fra din egen blokkeringsliste?"
+    "message": "Fjerne $1 fra dine egne nettsteder?"
   },
   "resetDoneNotice": {
     "message": "Ferdig. Laster inn på nytt…"
