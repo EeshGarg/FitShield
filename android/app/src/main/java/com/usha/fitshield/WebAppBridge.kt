@@ -39,9 +39,27 @@ import org.json.JSONObject
  *  4. Keep the latest one readable via [lastResult] (JSON, or "" before any).
  *
  * Reason codes: consent_required, no_activity, cannot_open, blocked_url,
- * protected_key, save_failed, write_failed, no_handler, cancelled, too_large,
+ * protected_key, invalid_key, invalid_field, invalid_amount, limit_reached, save_failed, write_failed, no_handler, cancelled, too_large,
  * newer_format, no_settings, invalid_backup. Codes are fixed words; no backup
  * content, key values or paths ever appear in a result, toast or log.
+ *
+ * READ-ONLY HELP QUERIES (no permission, no result event)
+ *
+ *  - `sdkInt(): Int` is Build.VERSION.SDK_INT. Android 13 (33) and later put the
+ *    "Restricted setting" gate on sideloaded apps' accessibility access.
+ *  - `installedFromPlayStore(): Boolean` is true when this app's installer is
+ *    com.android.vending (Play); false for sideloads and on any error.
+ *
+ * ATOMIC STATS INCREMENT
+ *
+ *  - `statsIncrement(key, field, by): String` adds `by` (1..1000) to a counter inside
+ *    the native stats lock, so concurrent callers and the block screen's own ticks
+ *    cannot lose updates and a reset still wins. `key` is blockedVisits or
+ *    recipesChosen (pass `field` null or ""), or blockedByApp / blockedByDomain /
+ *    blockedByCategory / blockedByCountry (`field` = label, 1..200 chars, no control
+ *    characters). Returns `{"action":"statsIncrement","ok":true,"count":<new value>}`
+ *    or the failure shape with reason invalid_key, invalid_field, invalid_amount,
+ *    limit_reached or save_failed. Counts are clamped to the schema maximum.
  *
  * Export first offers the Storage Access Framework save dialog (CREATE_DOCUMENT,
  * fitshield-settings.json) and falls back to the share sheet only when the device
@@ -161,6 +179,20 @@ class WebAppBridge(host: AppCompatActivity) {
     @JavascriptInterface
     fun storageKeys(): String = JSONArray(prefs.all.keys.toList()).toString()
 
+    /**
+     * Atomic counter increment; see the contract above. The write goes through
+     * [StatsStore.increment] (lock + schema validation), never read-modify-write in JS.
+     */
+    @JavascriptInterface
+    fun statsIncrement(key: String, field: String?, by: Int): String {
+        val r = runCatching { StatsStore.increment(prefs, key, field?.takeIf { it.isNotEmpty() }, by) }
+            .getOrElse { StatsStore.Result(null, "save_failed") }
+        return if (r.ok) resultJson("statsIncrement", true, null, null).let { JSONObject(it).put("count", r.count).toString() }
+        else if (r.reason == "save_failed") report("statsIncrement", false, "save_failed")
+        // Caller errors (bad key/field/amount, full map) are not the user's to fix: no toast.
+        else resultJson("statsIncrement", false, r.reason, null).also { lastResultJson = it }
+    }
+
     // ---- runtime / i18n ------------------------------------------------------
 
     @JavascriptInterface
@@ -173,6 +205,23 @@ class WebAppBridge(host: AppCompatActivity) {
         val tag = context.resources.configuration.locales[0].toLanguageTag()
         return tag.replace('-', '_')
     }
+
+    /** The device's Android API level (Build.VERSION.SDK_INT). Read-only. */
+    @JavascriptInterface
+    fun sdkInt(): Int = android.os.Build.VERSION.SDK_INT
+
+    /** True when Google Play installed this app. Read-only; false on any error. */
+    @JavascriptInterface
+    fun installedFromPlayStore(): Boolean = runCatching {
+        val pkg = context.packageName
+        val installer = if (android.os.Build.VERSION.SDK_INT >= 30) {
+            context.packageManager.getInstallSourceInfo(pkg).installingPackageName
+        } else {
+            @Suppress("DEPRECATION")
+            context.packageManager.getInstallerPackageName(pkg)
+        }
+        installer == "com.android.vending"
+    }.getOrDefault(false)
 
     // ---- app blocking (accessibility) ---------------------------------------
 

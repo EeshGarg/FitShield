@@ -117,6 +117,25 @@ internal object SettingsSchema {
         "androidWelcomed" to bool()
     )
 
+    /** True when [key] is a count map (label -> count) that an increment may touch. */
+    fun isCountMapKey(key: String): Boolean = TABLE[key]?.kind == Kind.COUNT_MAP && isKnown(key)
+
+    /** Max labels in a count map and max label length, as [sanitize] enforces on import. */
+    fun countMapMaxItems(): Int = 5_000
+
+    /** True when [field] is an acceptable count-map label (what [sanitize] would keep). */
+    fun isValidCountField(field: String): Boolean =
+        field.isNotEmpty() && field.length <= 200 && field !in FORBIDDEN && field.none { it.isISOControl() }
+
+    /** The inclusive upper bound a stored counter may reach for scalar [key], or null if not a scalar counter. */
+    fun scalarCounterMax(key: String): Long? {
+        val spec = TABLE[key] ?: return null
+        return if (spec.kind == Kind.INT && isKnown(key)) spec.max.toLong() else null
+    }
+
+    /** Upper bound for one count-map entry. */
+    fun countMapEntryMax(): Long = MAX_COUNT.toLong()
+
     /** True when [key] is a known, importable setting. */
     fun isKnown(key: String): Boolean =
         key in TABLE && key != WebAppBridge.ACCESSIBILITY_CONSENT_KEY && key !in SettingsJson.DEVICE_LOCAL_KEYS
