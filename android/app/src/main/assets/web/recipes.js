@@ -365,6 +365,25 @@
    *
    * @returns {{ score: number, hits: number }}
    */
+  // "potatoes" -> "potato", "lentils" -> "lentil", "berries" -> "berry". Only
+  // the pantry matcher uses this; it needs plurals to meet, not real stemming.
+  function foldPlural(word) {
+    if (word.length > 4 && word.endsWith("ies")) {
+      return `${word.slice(0, -3)}y`;
+    }
+    if (word.length > 4 && word.endsWith("oes")) {
+      return word.slice(0, -2);
+    }
+    if (word.length > 3 && word.endsWith("s") && !word.endsWith("ss")) {
+      return word.slice(0, -1);
+    }
+    return word;
+  }
+
+  function pantryWords(text) {
+    return (normalize(text).match(/[\p{L}\p{N}]+/gu) || []).map(foldPlural);
+  }
+
   function pantryScore(entry, pantry) {
     const owned = new Set((Array.isArray(pantry) ? pantry : []).map(normalize).filter(Boolean));
 
@@ -386,9 +405,18 @@
       .map((ingredient) => normalize(typeof ingredient === "string" ? ingredient : ingredient.item))
       .filter(Boolean);
 
+    // Matched on whole words, every word of the staple present in the
+    // ingredient, with plurals folded ("eggs" keeps "2 eggs" and "egg"). It was
+    // a raw substring match in both directions, so "rice" was found in "iced
+    // coffee", "peanut butter" in plain "butter" and "milk" in "buttermilk",
+    // and the block page told the user an iced latte "uses 1 thing you keep".
+    const ingredientWords = ingredients.map((item) => new Set(pantryWords(item)));
+
     let hits = 0;
     owned.forEach((staple) => {
-      if (ingredients.some((item) => item.includes(staple) || staple.includes(item))) {
+      const needed = pantryWords(staple);
+
+      if (needed.length && ingredientWords.some((have) => needed.every((word) => have.has(word)))) {
         hits += 1;
       }
     });
