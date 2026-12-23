@@ -147,7 +147,6 @@ function renderReleases(entries) {
       const badge = document.createElement("span");
       badge.className = "release-badge";
       badge.textContent = t("whatsNewBadge");
-      badge.style.marginLeft = "8px";
       versionWrap.appendChild(badge);
     }
 
