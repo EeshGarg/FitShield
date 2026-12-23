@@ -659,6 +659,14 @@ test("the wizard does not claim 'Always' for a schedule no preset describes", as
 
   const fresh = await renderWelcome({});
   assert.deepEqual(fresh.pressed("whenChoices"), ["schedulePresetAlways"], "and a fresh profile is Always");
+
+  // A real fresh install is seeded with an always-on schedule that keeps the
+  // legacy 18:00-23:00 window; that is still "Always", not a custom schedule.
+  const seeded = core.readSettings({}).schedule;
+  assert.equal(seeded.mode, "always");
+  assert.ok(seeded.windows.length > 0, "precondition: the seeded schedule keeps a window");
+  const installed = await renderWelcome({ schedule: seeded });
+  assert.deepEqual(installed.pressed("whenChoices"), ["schedulePresetAlways"], "a seeded install is still Always");
 });
 
 test("the wizard's import states the real reason it failed", async () => {
