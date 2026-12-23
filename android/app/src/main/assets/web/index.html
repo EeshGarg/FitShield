@@ -132,6 +132,17 @@
     <div id="appBlockSetup" hidden style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(127,255,180,.07);border:1px solid rgba(127,255,180,.22)">
       <p class="note" id="appBlockSetupText" style="margin:0 0 10px"></p>
       <button id="appBlockSetupOpen" class="secondary" style="margin:0" data-i18n="androidSetupOpenButton">Turn on app blocking</button>
+      <details class="restricted-help">
+        <summary data-i18n="androidRestrictedHelpTitle">Toggle greyed out?</summary>
+        <div class="body">
+          <p class="note" style="margin-top:0" data-i18n="androidRestrictedHelpIntro">On Android 13 and newer, Android keeps some settings switched off for apps installed outside the Play Store. It is a safety feature, and you can allow it yourself:</p>
+          <ol class="note">
+            <li data-i18n="androidRestrictedHelpStep1">Open Android Settings, then Apps, then FitShield.</li>
+            <li data-i18n="androidRestrictedHelpStep2">Tap the ⋮ menu in the top corner, then Allow restricted settings.</li>
+            <li data-i18n="androidRestrictedHelpStep3">Come back here and turn on the FitShield accessibility service.</li>
+          </ol>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -176,6 +187,17 @@
     </div>
     <p class="note" id="a11yStatus" data-i18n="androidA11yChecking">Checking accessibility status…</p>
     <button class="secondary" id="a11yOpen" hidden style="margin-top:8px" data-i18n="androidA11yOpenButton">Open accessibility settings</button>
+    <details class="restricted-help" hidden>
+      <summary data-i18n="androidRestrictedHelpTitle">Toggle greyed out?</summary>
+      <div class="body">
+        <p class="note" style="margin-top:0" data-i18n="androidRestrictedHelpIntro">On Android 13 and newer, Android keeps some settings switched off for apps installed outside the Play Store. It is a safety feature, and you can allow it yourself:</p>
+        <ol class="note">
+          <li data-i18n="androidRestrictedHelpStep1">Open Android Settings, then Apps, then FitShield.</li>
+          <li data-i18n="androidRestrictedHelpStep2">Tap the ⋮ menu in the top corner, then Allow restricted settings.</li>
+          <li data-i18n="androidRestrictedHelpStep3">Come back here and turn on the FitShield accessibility service.</li>
+        </ol>
+      </div>
+    </details>
     <!--
       Notification permission is a runtime grant on Android 13+. The optional
       keep-alive notification below needs it. Shown only when notifications are

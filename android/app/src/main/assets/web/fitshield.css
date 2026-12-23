@@ -75,6 +75,11 @@ details > summary::-webkit-details-marker { display:none; }
 details > summary::after { content:"▾" / ""; color:var(--muted); transition:transform var(--dur-2) var(--ease); }
 details[open] > summary::after { transform:rotate(180deg); }
 details > .body { padding-top:12px; }
+details.restricted-help { margin-top:10px; }
+details.restricted-help[hidden] { display:none; }
+details.restricted-help > summary { font-size:.88rem; font-weight:600; min-height:44px; gap:8px; }
+details.restricted-help ol { margin:6px 0 0; padding-inline-start:1.4em; }
+details.restricted-help li { margin:4px 0; }
 details[open] > .body { animation:bodyIn var(--dur-2) var(--ease) both; }
 p.note { color:var(--muted); font-size:.84rem; margin:8px 0 0; }
 .toggle-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }

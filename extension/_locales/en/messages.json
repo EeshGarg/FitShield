@@ -1857,6 +1857,26 @@
     "message": "Open accessibility settings",
     "description": "Android app-blocking panel: accessibility-service status or button."
   },
+  "androidRestrictedHelpTitle": {
+    "message": "Toggle greyed out?",
+    "description": "Android: summary of the collapsible help section under the accessibility step. Shown when the accessibility toggle is unavailable because Android restricts it."
+  },
+  "androidRestrictedHelpIntro": {
+    "message": "On Android 13 and newer, Android keeps some settings switched off for apps installed outside the Play Store. It is a safety feature, and you can allow it yourself:",
+    "description": "Android: intro to the help section explaining Android's \"Restricted setting\" safety feature for apps installed outside the Play Store. Leads into the numbered steps."
+  },
+  "androidRestrictedHelpStep1": {
+    "message": "Open Android Settings, then Apps, then FitShield.",
+    "description": "Android: step 1 of the Restricted setting help. Names the path to the FitShield app info screen."
+  },
+  "androidRestrictedHelpStep2": {
+    "message": "Tap the ⋮ menu in the top corner, then Allow restricted settings.",
+    "description": "Android: step 2 of the Restricted setting help. \"Allow restricted settings\" is Android's own menu label; translators should use the system wording for their locale, not a literal translation."
+  },
+  "androidRestrictedHelpStep3": {
+    "message": "Come back here and turn on the FitShield accessibility service.",
+    "description": "Android: step 3 of the Restricted setting help. Returns the user to FitShield to enable the accessibility service."
+  },
   "androidAccessibilityService": {
     "message": "Accessibility service",
     "description": "Android WebView UI string."

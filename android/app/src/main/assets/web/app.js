@@ -733,6 +733,10 @@
         ? tr("androidA11yOn", "Accessibility service is on — app blocking can run.")
         : tr("androidA11yOff", "Turn on the FitShield accessibility service to block apps. It only reads which app comes to the front — never screen content."));
       $("a11yOpen").hidden = a11y;
+      // "Toggle greyed out?" help. The bridge cannot say whether this is a
+      // sideloaded install or which Android version runs, so it is offered
+      // whenever the service is off rather than guessed at.
+      document.querySelectorAll(".restricted-help").forEach((d) => { d.hidden = a11y; });
       $("overlayCard").hidden = overlay;   // shown only when the permission is missing
 
       // Dashboard prompt for the one step that is left. Shown only when app
