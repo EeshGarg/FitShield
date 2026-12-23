@@ -1,0 +1,104 @@
+package com.usha.fitshield
+
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * Backup import is hostile input: every field must pass the one canonical table
+ * in [SettingsSchema]. Run: `./gradlew connectedAndroidTest`.
+ */
+@RunWith(AndroidJUnit4::class)
+class SettingsSchemaTest {
+
+    @Test
+    fun consentAndDeviceLocalKeysAreNeverImportable() {
+        assertFalse(SettingsSchema.isKnown(WebAppBridge.ACCESSIBILITY_CONSENT_KEY))
+        assertNull(SettingsSchema.sanitize(WebAppBridge.ACCESSIBILITY_CONSENT_KEY, "\"2026-01-01\""))
+        for (k in SettingsJson.DEVICE_LOCAL_KEYS) assertNull(k, SettingsSchema.sanitize(k, true))
+    }
+
+    @Test
+    fun unknownKeysAreDropped() {
+        assertNull(SettingsSchema.sanitize("somethingElse", true))
+        assertNull(SettingsSchema.sanitize("__proto__", JSONObject()))
+    }
+
+    @Test
+    fun wrongTypesAreRejectedPerKey() {
+        assertNull(SettingsSchema.sanitize("enabled", "true"))
+        assertNull(SettingsSchema.sanitize("timerSeconds", "60"))
+        assertNull(SettingsSchema.sanitize("timerSeconds", JSONObject()))
+        assertNull(SettingsSchema.sanitize("appAllowBrands", "dominos"))
+        assertNull(SettingsSchema.sanitize("themeMode", 3))
+        assertNull(SettingsSchema.sanitize("themeMode", "neon"))
+        assertNull(SettingsSchema.sanitize("scheduleStart", "25:99"))
+        assertNull(SettingsSchema.sanitize("stats", JSONArray()))
+        assertNull(SettingsSchema.sanitize("enabled", JSONObject.NULL))
+    }
+
+    @Test
+    fun numbersAreClampedAndMustBeFinite() {
+        assertEquals(900L, SettingsSchema.sanitize("timerSeconds", 1_000_000))
+        assertEquals(10L, SettingsSchema.sanitize("timerSeconds", -5))
+        assertEquals(240L, SettingsSchema.sanitize("appUnlockMinutes", 9999.4))
+        assertNull(SettingsSchema.sanitize("timerSeconds", Double.NaN))
+        assertNull(SettingsSchema.sanitize("avgMealCost", Double.POSITIVE_INFINITY))
+        assertEquals(0.0, SettingsSchema.sanitize("avgMealCost", -3.0))
+    }
+
+    @Test
+    fun stringsAndListsAreBounded() {
+        assertNull(SettingsSchema.sanitize("currency", "x".repeat(500)))
+        assertEquals("USD", SettingsSchema.sanitize("currency", "USD"))
+        val big = JSONArray().also { a -> repeat(100_000) { a.put("brand$it") } }
+        val out = SettingsSchema.sanitize("appAllowBrands", big) as JSONArray
+        assertEquals(2_000, out.length())
+        val mixed = JSONArray().put("ok").put(7).put(JSONObject()).put("")
+            .put("y".repeat(500))
+        val cleaned = SettingsSchema.sanitize("appAllowBrands", mixed) as JSONArray
+        assertEquals(1, cleaned.length())
+        assertEquals("ok", cleaned.getString(0))
+    }
+
+    @Test
+    fun nestedStructuresAreDepthAndPollutionChecked() {
+        var deep: Any = JSONObject().put("x", 1)
+        repeat(20) { deep = JSONObject().put("n", deep) }
+        assertNull(SettingsSchema.sanitize("stats", deep))
+        val polluted = JSONObject("{\"totals\":{\"a\":1},\"__proto__\":{\"x\":1}}")
+        val clean = SettingsSchema.sanitize("stats", polluted) as JSONObject
+        assertFalse(clean.has("__proto__"))
+        assertTrue(clean.has("totals"))
+    }
+
+    @Test
+    fun countMapsAndThemeColorsAreValidated() {
+        val m = JSONObject().put("a.com", 3).put("b.com", -9).put("c.com", "x")
+        val out = SettingsSchema.sanitize("blockedByDomain", m) as JSONObject
+        assertEquals(3L, out.getLong("a.com"))
+        assertEquals(0L, out.getLong("b.com"))
+        assertFalse(out.has("c.com"))
+        val colors = JSONObject().put("bg", "#112233").put("text", "javascript:1").put("radius", 999)
+        val c = SettingsSchema.sanitize("themeColors", colors) as JSONObject
+        assertEquals("#112233", c.getString("bg"))
+        assertFalse(c.has("text"))
+        assertEquals(48L, c.getLong("radius"))
+        assertNull(SettingsSchema.sanitize("themeColors", JSONObject().put("bg", "red")))
+    }
+
+    @Test
+    fun validValuesPassThrough() {
+        assertEquals(true, SettingsSchema.sanitize("appBlockingEnabled", true))
+        assertEquals("dark", SettingsSchema.sanitize("themeMode", "dark"))
+        assertEquals("18:00", SettingsSchema.sanitize("scheduleStart", "18:00"))
+        assertNotNull(SettingsSchema.sanitize("schedule", JSONObject("{\"mode\":\"always\",\"windows\":[]}")))
+    }
+}

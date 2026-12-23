@@ -178,38 +178,56 @@ class MainActivity : AppCompatActivity() {
 
             // Only known user-setting keys are accepted; everything else is skipped.
             val accepted = LinkedHashMap<String, String>()
+            var skipped = 0
             val keys = settings.keys()
             while (keys.hasNext()) {
                 val key = keys.next()
                 if (key == WebAppBridge.ACCESSIBILITY_CONSENT_KEY) continue   // consent is never imported
                 if (!IMPORT_KEY_PATTERN.matches(key) || key in IMPORT_EXCLUDED_KEYS) continue
                 if (accepted.size >= MAX_IMPORT_KEYS) break
-                accepted[key] = encodeForStore(settings.get(key), legacy)
+                // Every field goes through the ONE canonical table (SettingsSchema):
+                // unknown keys and wrong-typed values are skipped, the device keeps its
+                // current value for them, and numbers/strings/lists are clamped.
+                var raw = settings.get(key)
+                if (legacy && raw is String && SettingsJson.isJsonText(raw)) raw = SettingsJson.parseStored(raw)
+                val checked = SettingsSchema.sanitize(key, raw)
+                if (checked == null) { skipped++; continue }
+                accepted[key] = encodeForStore(checked, false)
             }
-            require(accepted.isNotEmpty()) { "no settings" }
-            accepted
+            require(accepted.isNotEmpty()) { "no valid settings" }
+            ImportPlan(accepted, skipped)
         }
 
-        result.onSuccess { accepted ->
+        result.onSuccess { plan ->
+            val accepted = plan.accepted
             val count = accepted.size
+            val skippedNote = if (plan.skipped > 0) " (${plan.skipped} unrecognised or invalid entries will be ignored.)" else ""
             importDialog?.dismiss()
             importDialog = AlertDialog.Builder(this)
                 .setTitle("Import settings")
-                .setMessage("Import $count settings from this backup? They will replace the matching settings on this device.")
+                .setMessage("Import $count settings from this backup? They will replace the matching settings on this device.$skippedNote")
                 .setPositiveButton("Import") { _, _ ->
                     val editor = getSharedPreferences("fitshield", Context.MODE_PRIVATE).edit()
                     accepted.forEach { (k, v) -> editor.putString(k, v) }
                     editor.apply()
-                    toast("Imported $count settings")
+                    toast("Imported $count settings" + if (plan.skipped > 0) ", skipped ${plan.skipped}" else "")
                     webView.reload()
                 }
                 .setNegativeButton("Cancel", null)
                 .show()
         }.onFailure {
             Log.w("FitShieldWeb", "Import failed", it)
-            toast("Import failed — not a valid FitShield backup")
+            val why = when (it.message) {
+                "backup too large" -> "file is too large"
+                "newer backup format" -> "backup is from a newer FitShield; update the app"
+                "no valid settings", "no settings" -> "no valid FitShield settings found"
+                else -> "not a valid FitShield backup"
+            }
+            toast("Import failed: $why. Your current settings were not changed.")
         }
     }
+
+    private class ImportPlan(val accepted: Map<String, String>, val skipped: Int)
 
     private fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {
         val out = java.io.ByteArrayOutputStream()
