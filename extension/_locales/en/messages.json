@@ -1840,5 +1840,549 @@
   "alternativeQuickHeading": {
     "message": "A quick alternative",
     "description": "Android: the label above the two alternative cards on the pause screen. The extension block page introduces its single alternative differently, so this key is Android-only."
+  },
+  "androidA11yChecking": {
+    "message": "Checking accessibility status…",
+    "description": "Android app-blocking panel: accessibility-service status or button."
+  },
+  "androidA11yOff": {
+    "message": "Turn on the FitShield accessibility service to block apps. It only reads which app comes to the front — never screen content.",
+    "description": "Android app-blocking panel: accessibility-service status or button."
+  },
+  "androidA11yOn": {
+    "message": "Accessibility service is on — app blocking can run.",
+    "description": "Android app-blocking panel: accessibility-service status or button."
+  },
+  "androidA11yOpenButton": {
+    "message": "Open accessibility settings",
+    "description": "Android app-blocking panel: accessibility-service status or button."
+  },
+  "androidAccessibilityService": {
+    "message": "Accessibility service",
+    "description": "Android WebView UI string."
+  },
+  "androidAllowed": {
+    "message": "Allowed",
+    "description": "Android WebView UI string."
+  },
+  "androidAltsCount": {
+    "message": "$1 alternatives.",
+    "description": "Android Alternatives panel: how many alternatives are listed (2 or more). $1 is number of alternatives (2 or more)."
+  },
+  "androidAltsCountOne": {
+    "message": "1 alternative.",
+    "description": "Android Alternatives panel: exactly one alternative is listed."
+  },
+  "androidAltsLoadFailed": {
+    "message": "Couldn’t load the alternatives.",
+    "description": "Android WebView UI string."
+  },
+  "androidAltsMatchCount": {
+    "message": "$1 of $2 alternatives match “$3”.",
+    "description": "Android Alternatives panel: result count while searching. $3 is the search text. $1 is number matching. $2 is total number. $3 is the text the user typed in the search box."
+  },
+  "androidAppBlockHeading": {
+    "message": "Block apps on this phone",
+    "description": "Android WebView UI string."
+  },
+  "androidAppCount": {
+    "message": "$1 apps can be blocked (more brands added over time).",
+    "description": "Android app-blocking panel: how many apps FitShield can block (2 or more). $1 is number of apps (2 or more)."
+  },
+  "androidAppCountOne": {
+    "message": "1 app can be blocked (more brands added over time).",
+    "description": "Android app-blocking panel: exactly one app can be blocked."
+  },
+  "androidAppCountZero": {
+    "message": "No apps can be blocked on this build — FitShield could not read its bundled app list, so app blocking is inactive. Reinstalling the app should restore it.",
+    "description": "Android app-blocking panel: shown when the bundled app list could not be read, so no app can be blocked."
+  },
+  "androidAppListFailed": {
+    "message": "Couldn’t load the app list.",
+    "description": "Android WebView UI string."
+  },
+  "androidBackupFileNote": {
+    "message": "Choose a FitShield backup file. Settings in the file are merged into your device.",
+    "description": "Android WebView UI string."
+  },
+  "androidBatteryAllowButton": {
+    "message": "Allow unrestricted battery",
+    "description": "Android app-blocking panel: battery-optimization status line."
+  },
+  "androidBatteryOptimized": {
+    "message": "Battery: optimized. For best reliability, set FitShield to unrestricted.",
+    "description": "Android app-blocking panel: battery-optimization status line."
+  },
+  "androidBatteryUnrestricted": {
+    "message": "Battery: unrestricted — the background service won't be stopped.",
+    "description": "Android app-blocking panel: battery-optimization status line."
+  },
+  "androidBlockMessageCoffee": {
+    "message": "A cup made at home costs pennies and skips the queue. The numbers below show how fast it adds up.",
+    "description": "Android block screen nudge under the headline, for one app grouping."
+  },
+  "androidBlockMessageDefault": {
+    "message": "Take a breath. This craving will pass.",
+    "description": "Android block screen: nudge shown before the app grouping is known (replaced immediately)."
+  },
+  "androidBlockMessageDelivery": {
+    "message": "Delivery fees, tips, and the wait add up fast. A quick homemade option is minutes away — and the numbers below are proof it's working.",
+    "description": "Android block screen nudge under the headline, for one app grouping."
+  },
+  "androidBlockMessageDessert": {
+    "message": "Sweet cravings pass quickly. A moment now beats the sugar dip later — here's a lighter idea.",
+    "description": "Android block screen nudge under the headline, for one app grouping."
+  },
+  "androidBlockMessageFastFood": {
+    "message": "The craving passes fast. Something lighter you make yourself will feel better in twenty minutes. Here's an idea to get you started.",
+    "description": "Android block screen nudge under the headline, for one app grouping."
+  },
+  "androidBlockMessageGrocery": {
+    "message": "A quick moment before you shop. Stick to what you planned — your stats below show it pays off.",
+    "description": "Android block screen nudge under the headline, for one app grouping."
+  },
+  "androidBlockMessageMealKit": {
+    "message": "You likely have what you need already. Something simple from your own kitchen wins — your stats prove it.",
+    "description": "Android block screen nudge under the headline, for one app grouping."
+  },
+  "androidBlockMessageRestaurant": {
+    "message": "A mindful minute now. You've already saved plenty by cooking in — keep it going.",
+    "description": "Android block screen nudge under the headline, for one app grouping."
+  },
+  "androidBlockTitleCoffee": {
+    "message": "Skip the $1 run?",
+    "description": "Android block screen headline for one app grouping. $1 is the blocked app's name. $1 is name of the blocked app, e.g. Starbucks."
+  },
+  "androidBlockTitleDefault": {
+    "message": "Before you order",
+    "description": "Android block screen: headline shown before the app name is known (replaced immediately)."
+  },
+  "androidBlockTitleDelivery": {
+    "message": "Skip the $1 order?",
+    "description": "Android block screen headline for one app grouping. $1 is the blocked app's name. $1 is name of the blocked app, e.g. DoorDash."
+  },
+  "androidBlockTitleDessert": {
+    "message": "Before you open $1",
+    "description": "Android block screen headline for one app grouping. $1 is the blocked app's name. $1 is name of the blocked app."
+  },
+  "androidBlockTitleFastFood": {
+    "message": "Before you open $1",
+    "description": "Android block screen headline for one app grouping. $1 is the blocked app's name. $1 is name of the blocked app, e.g. McDonald's."
+  },
+  "androidBlockTitleGrocery": {
+    "message": "Opening $1?",
+    "description": "Android block screen headline for one app grouping. $1 is the blocked app's name. $1 is name of the blocked app."
+  },
+  "androidBlockTitleMealKit": {
+    "message": "Opening $1?",
+    "description": "Android block screen headline for one app grouping. $1 is the blocked app's name. $1 is name of the blocked app."
+  },
+  "androidBlockTitleRestaurant": {
+    "message": "Before you open $1",
+    "description": "Android block screen headline for one app grouping. $1 is the blocked app's name. $1 is name of the blocked app."
+  },
+  "androidBlockWhichLabel": {
+    "message": "Block which apps",
+    "description": "Android WebView UI string."
+  },
+  "androidBlocked": {
+    "message": "Blocked",
+    "description": "Android WebView UI string."
+  },
+  "androidBlockingOptionsNote": {
+    "message": "Saved on device. The schedule limits when app blocking applies. The timer is the countdown on the block screen a blocked app shows.",
+    "description": "Android WebView UI string."
+  },
+  "androidBridgeUnavailable": {
+    "message": "Platform bridge unavailable.",
+    "description": "Android WebView UI string."
+  },
+  "androidChooseAppsHeading": {
+    "message": "Choose specific apps",
+    "description": "Android WebView UI string."
+  },
+  "androidChooseAppsNote": {
+    "message": "Turn individual apps off even if their category is on.",
+    "description": "Android WebView UI string."
+  },
+  "androidDisableButton": {
+    "message": "Disable FitShield",
+    "description": "Android WebView UI string."
+  },
+  "androidDisclosureAccept": {
+    "message": "I understand — open Accessibility settings",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureDecline": {
+    "message": "Not now",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureGoesBody": {
+    "message": "nowhere. It is compared against the on-device list and discarded. No accounts, no cloud, no analytics, nothing uploaded, nothing logged.",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureGoesLabel": {
+    "message": "Where it goes:",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureIntro": {
+    "message": "To show a mindful block screen when you open a food app you chose to block, FitShield uses an Android accessibility service. Here is exactly what that means.",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureNeverBody": {
+    "message": "your screen contents, text you type, messages, passwords, or anything inside any app. The service is configured with canRetrieveWindowContent=\"false\", so the system does not hand it that data at all.",
+    "description": "Android prominent disclosure. Follows the bold label androidDisclosureNeverLabel. canRetrieveWindowContent=\"false\" is a literal Android attribute: keep it verbatim."
+  },
+  "androidDisclosureNeverLabel": {
+    "message": "What it never reads:",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureOffBody": {
+    "message": "switch FitShield off in Android's Accessibility settings at any time.",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureOffLabel": {
+    "message": "Turning it off:",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureOptional": {
+    "message": "You do not have to enable this. Without it, FitShield cannot block food apps on this phone.",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureReadsBody": {
+    "message": "only the package name of the app currently in the foreground — for example com.dd.doordash. Nothing else.",
+    "description": "Android prominent disclosure. Follows the bold label androidDisclosureReadsLabel. The package name example com.dd.doordash is a literal and must not be translated."
+  },
+  "androidDisclosureReadsLabel": {
+    "message": "What it reads:",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureTitle": {
+    "message": "Before you turn on app blocking",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureUsedBody": {
+    "message": "deciding whether to show the FitShield block screen. That is the only use.",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisclosureUsedLabel": {
+    "message": "What it is used for:",
+    "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
+  },
+  "androidDisplayOverApps": {
+    "message": "Display over other apps",
+    "description": "Android WebView UI string."
+  },
+  "androidEnableButton": {
+    "message": "Enable FitShield",
+    "description": "Android WebView UI string."
+  },
+  "androidFactoryNotReset": {
+    "message": "Factory reset did not complete.",
+    "description": "Android WebView UI string."
+  },
+  "androidFailureBlockedUrl": {
+    "message": "That link can’t be opened from FitShield.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureBridgeError": {
+    "message": "Couldn’t reach the app. Try again.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureCannotOpen": {
+    "message": "Couldn’t open that on this device.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureConsentRequired": {
+    "message": "Read and accept the accessibility explanation first.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureGeneric": {
+    "message": "Something went wrong. Try again.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureInvalidBackup": {
+    "message": "That file isn’t a valid FitShield backup.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureNewerFormat": {
+    "message": "That backup was made by a newer version of FitShield. Update FitShield and try again.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureNoActivity": {
+    "message": "FitShield isn’t ready for that right now. Try again.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureNoHandler": {
+    "message": "No app on this phone can handle that.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureNoHandlerExport": {
+    "message": "No app on this phone can save or share the backup.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureNoHandlerImport": {
+    "message": "This phone has no file picker to choose a backup with.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureNoSettings": {
+    "message": "That file has no FitShield settings in it.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureProtectedKey": {
+    "message": "That setting can’t be changed from here.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureSaveFailed": {
+    "message": "Couldn’t save that. Your phone’s storage may be full.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureSaveFailedImport": {
+    "message": "Couldn’t save the imported settings. Your phone’s storage may be full.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureTooLarge": {
+    "message": "That file is too large to be a FitShield backup.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFailureWriteFailed": {
+    "message": "Couldn’t write the backup file. Pick another location and try again.",
+    "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
+  },
+  "androidFooterTail": {
+    "message": "Local-only · Android preview",
+    "description": "Android footer text after the version, e.g. 'FitShield 1.0 · Local-only · Android preview'."
+  },
+  "androidGetStarted": {
+    "message": "Get started",
+    "description": "Android WebView UI string."
+  },
+  "androidHowToTest1": {
+    "message": "Turn FitShield on, then enable the FitShield accessibility service under \"Block apps on this phone\".",
+    "description": "Android dashboard: step in the 'How to test this preview' list."
+  },
+  "androidHowToTest2": {
+    "message": "Open a blocked food app — the FitShield block screen should appear. Open any other app — it should open normally.",
+    "description": "Android dashboard: step in the 'How to test this preview' list."
+  },
+  "androidHowToTest3": {
+    "message": "Turn FitShield off to stop blocking. Uninstalling also stops it.",
+    "description": "Android dashboard: step in the 'How to test this preview' list."
+  },
+  "androidHowToTestHeading": {
+    "message": "How to test this preview",
+    "description": "Android dashboard: step in the 'How to test this preview' list."
+  },
+  "androidItemSelected": {
+    "message": "$1 (selected)",
+    "description": "Android: accessible name of the language that is currently in use, e.g. 'Deutsch (selected)'. $1 is a language name, e.g. Deutsch."
+  },
+  "androidKeepAliveLabel": {
+    "message": "Extra reliability: keep blocking active in the background",
+    "description": "Android WebView UI string."
+  },
+  "androidKeepAliveNote": {
+    "message": "Optional. Runs a quiet always-on notification so your phone won't stop app blocking after long idle. Turn this on if blocking ever stops working when FitShield has been closed for a while.",
+    "description": "Android WebView UI string."
+  },
+  "androidLabelColon": {
+    "message": "$1: $2",
+    "description": "Android: accessible name of a per-app toggle, e.g. 'DoorDash: Blocked'. $2 is androidBlocked or androidAllowed. $1 is a name, e.g. DoorDash. $2 is its state, e.g. Blocked."
+  },
+  "androidLabelState": {
+    "message": "$1 · $2",
+    "description": "Android: a permission row label joined to its state, e.g. 'Accessibility service · On'. $1 is the label, $2 is androidStateOn/androidStateOff. $1 is a permission name, e.g. Accessibility service. $2 is On or Off (androidStateOn / androidStateOff)."
+  },
+  "androidLanguageHint": {
+    "message": "Choose the language FitShield uses.",
+    "description": "Android Language panel hint. Unlike the extension's languageHint it does not mention a 'System default' entry, because the Android picker has none."
+  },
+  "androidMindfulPause": {
+    "message": "Mindful moment",
+    "description": "Android block screen: the small badge shown when the blocked app's category is unknown."
+  },
+  "androidMostBlockedApps": {
+    "message": "Most blocked apps",
+    "description": "Android WebView UI string."
+  },
+  "androidNoAppsMapped": {
+    "message": "No apps mapped yet.",
+    "description": "Android WebView UI string."
+  },
+  "androidNoMatches": {
+    "message": "No matches",
+    "description": "Android WebView UI string."
+  },
+  "androidNotifAllowButton": {
+    "message": "Allow notifications",
+    "description": "Android WebView UI string."
+  },
+  "androidNotifOff": {
+    "message": "Notifications are turned off for FitShield, so the optional background-reliability notification cannot be shown.",
+    "description": "Android WebView UI string."
+  },
+  "androidOpenAnyway": {
+    "message": "Open anyway",
+    "description": "Android block screen: label of the disabled continue button before the countdown starts."
+  },
+  "androidOpenApp": {
+    "message": "Open $1",
+    "description": "Android block screen: label of the 'open anyway' button once the pause is over. $1 is the app name. $1 is name of the blocked app."
+  },
+  "androidOpenAppCountdown": {
+    "message": "Open $1 · $2s",
+    "description": "Android block screen: the same button while the pause counts down. $2 is the whole seconds remaining. $1 is name of the blocked app. $2 is seconds left, digits only; keep the s or use the local abbreviation."
+  },
+  "androidOpenFitShield": {
+    "message": "Open FitShield",
+    "description": "Android WebView UI string."
+  },
+  "androidOverlayAllowButton": {
+    "message": "Allow display over other apps",
+    "description": "Android WebView UI string."
+  },
+  "androidOverlayNote": {
+    "message": "Optional: allow Display over other apps so the FitShield block screen reliably appears over a blocked app. FitShield uses this only to show the block screen for the food apps you choose — it never reads your screen, messages, or other content.",
+    "description": "Android WebView UI string."
+  },
+  "androidPreviewBadge": {
+    "message": "Android preview",
+    "description": "Android header badge next to the app name."
+  },
+  "androidPreviewQuality": {
+    "message": "This Android build is preview quality.",
+    "description": "Android WebView UI string."
+  },
+  "androidPrivacyHeading": {
+    "message": "Privacy & about",
+    "description": "Android dashboard: Privacy & about section."
+  },
+  "androidPrivacyLocalFirst": {
+    "message": "Local-first. No accounts, no cloud, no sync, no telemetry, no analytics. FitShield does not upload your browsing history, and never logs the apps you open.",
+    "description": "Android dashboard: Privacy & about section."
+  },
+  "androidPrivacyScope": {
+    "message": "The Android app blocks food-delivery apps only: an optional app blocker reads just which app is in the foreground (never screen content) to show a mindful block screen. Websites are blocked by the FitShield browser extension, not by this app. It does not tunnel or inspect any network traffic.",
+    "description": "Android dashboard: Privacy & about section."
+  },
+  "androidResetArmed": {
+    "message": "$1: this removes $2. Tap the button again within 3 seconds to confirm.",
+    "description": "Android Reset & data section: tap-again confirmation text. $1 is the button label, e.g. Reset settings. $2 is what the action removes (one of androidResetRemoves*), lower-case clause."
+  },
+  "androidResetCancelled": {
+    "message": "$1 canceled. Nothing was changed.",
+    "description": "Android Reset & data section: tap-again confirmation text. $1 is the button label."
+  },
+  "androidResetRemovesFactory": {
+    "message": "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice",
+    "description": "Android Reset & data section: tap-again confirmation text."
+  },
+  "androidResetRemovesSettings": {
+    "message": "your timer, schedule, blocked categories, per-app choices, unlocks, theme and the most-blocked-apps list; other stats stay",
+    "description": "Android Reset & data section: tap-again confirmation text."
+  },
+  "androidResetRemovesStats": {
+    "message": "your counts of interrupted apps and the most-blocked-apps list; settings stay",
+    "description": "Android Reset & data section: tap-again confirmation text."
+  },
+  "androidResetSettingsButton": {
+    "message": "Reset settings",
+    "description": "Android Reset & data: resets ALL settings including theme, so it must not say 'blocking settings' like the extension's resetBlockingButton does."
+  },
+  "androidResetTapAgain": {
+    "message": "Tap again to confirm",
+    "description": "Android Reset & data section: tap-again confirmation text."
+  },
+  "androidScheduleTimerApply": {
+    "message": "The schedule and the timer above do apply — the schedule limits when app blocking applies, the timer is the countdown on the block screen a blocked app shows.",
+    "description": "Android WebView UI string."
+  },
+  "androidScheduleWindow": {
+    "message": "On your schedule · $1–$2",
+    "description": "Android block screen: the schedule line when a schedule is enabled. $1 and $2 are clock times; keep the en dash between them or use the local range style. $1 is start time, e.g. 18:00. $2 is end time, e.g. 23:00."
+  },
+  "androidSearchAlternatives": {
+    "message": "Search alternatives…",
+    "description": "Android WebView UI string."
+  },
+  "androidSearchApps": {
+    "message": "Search apps…",
+    "description": "Android WebView UI string."
+  },
+  "androidSettingsNotReset": {
+    "message": "Settings were not reset.",
+    "description": "Android WebView UI string."
+  },
+  "androidSetupOpenButton": {
+    "message": "Turn on app blocking",
+    "description": "Android WebView UI string."
+  },
+  "androidSetupText": {
+    "message": "To block food apps on this phone, FitShield needs Android's accessibility service — it only reads which app comes to the front, never screen content.",
+    "description": "Android WebView UI string."
+  },
+  "androidStatPaused": {
+    "message": "Food apps interrupted",
+    "description": "Android WebView UI string."
+  },
+  "androidStateOff": {
+    "message": "Turned off",
+    "description": "Android: the 'Off' half of 'Accessibility service · Off'."
+  },
+  "androidStateOn": {
+    "message": "Turned on",
+    "description": "Android: the 'On' half of 'Accessibility service · On' (see androidLabelState)."
+  },
+  "androidStatsNotReset": {
+    "message": "Stats were not reset.",
+    "description": "Android WebView UI string."
+  },
+  "androidStatsReset": {
+    "message": "Stats reset.",
+    "description": "Android WebView UI string."
+  },
+  "androidStatusNeedsService": {
+    "message": "Switched on, but not blocking yet — turn on the accessibility service",
+    "description": "Android dashboard headline status: switched on but nothing is paused until the accessibility service is enabled."
+  },
+  "androidStatusOff": {
+    "message": "Turned off",
+    "description": "Android dashboard headline status when FitShield is switched off."
+  },
+  "androidStatusOn": {
+    "message": "On — blocking apps",
+    "description": "Android dashboard headline status when FitShield is on and the accessibility service is running."
+  },
+  "androidThisApp": {
+    "message": "this app",
+    "description": "Android block screen: stands in for the app name when the app is unknown; used inside 'Pause before $1' style titles."
+  },
+  "androidTryAgain": {
+    "message": "Try again",
+    "description": "Android: retry button after a load failure."
+  },
+  "androidUnlockMinutesLabel": {
+    "message": "Temporary unlock (minutes)",
+    "description": "Android WebView UI string."
+  },
+  "androidUnlockNote": {
+    "message": "Opening a blocked app shows a FitShield block screen. “Open anyway” unlocks that app for this many minutes. The schedule in Blocking options applies here too.",
+    "description": "Android WebView UI string."
+  },
+  "androidWelcomeIntro": {
+    "message": "A local-first nudge against impulse food-delivery and fast-food ordering. No accounts, no cloud, no tracking — everything stays on your device.",
+    "description": "Android first-run welcome dialog."
+  },
+  "androidWelcomePointPause": {
+    "message": "Turn on FitShield to block food-delivery & fast-food apps on this phone. Websites are blocked by the FitShield browser extension.",
+    "description": "Android first-run welcome dialog."
+  },
+  "androidWelcomePointStats": {
+    "message": "See what actually happened: every food app FitShield interrupted, counted on this device and nowhere else.",
+    "description": "Android first-run welcome dialog."
+  },
+  "androidWelcomePointTheme": {
+    "message": "Make it yours: theme colors, language and more below.",
+    "description": "Android first-run welcome dialog."
   }
 }
