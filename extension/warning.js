@@ -203,6 +203,51 @@ function resolvePalette(theme, themeMode) {
   return { theme: resolved, light: isLightColor(preset.bg) };
 }
 
+// The accent is user-pickable, so the text and ink derived from it are computed
+// to clear WCAG 4.5:1 rather than assumed from a fixed mix (pure yellow on the
+// Light preset is ~4:1 under a fixed 65% mix). Sets --accent-text on every
+// surface text can land on (page, panel, tinted panel) and --accent-ink for the
+// label drawn on an accent fill. Presets that already pass are left unchanged.
+function applyAccentContrast(root, theme) {
+  const hexRe = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+  const rgb = (h) => {
+    let x = String(h).slice(1);
+    if (x.length === 3) { x = x.split("").map((c) => c + c).join(""); }
+    return [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16));
+  };
+  const lum = (c) => {
+    const [r, g, b] = c.map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const mix = (a, b, w) => a.map((v, i) => v * w + b[i] * (1 - w));
+  const hex = (c) => "#" + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+  if (![theme.accent, theme.text, theme.bg].every((v) => hexRe.test(String(v)))) { return; }
+  const accent = rgb(theme.accent), text = rgb(theme.text), bg = rgb(theme.bg);
+  const panel = hexRe.test(String(theme.panel)) ? rgb(theme.panel) : bg;
+  const surfaces = [bg, panel, mix(text, panel, 0.06), mix(text, bg, 0.06)];
+  const worst = (c) => Math.min(...surfaces.map((s) => ratio(c, s)));
+  let chosen = null;
+  for (let w = 0.65; w > 0 && !chosen; w -= 0.05) {
+    const m = mix(accent, text, w);
+    if (worst(m) >= 4.5) { chosen = m; }
+  }
+  if (!chosen && worst(text) >= 4.5) { chosen = text; }
+  if (!chosen) {
+    const ext = worst([0, 0, 0]) >= worst([255, 255, 255]) ? [0, 0, 0] : [255, 255, 255];
+    for (let w = 0.9; w > 0 && !chosen; w -= 0.1) {
+      const m = mix(ext, text, w);
+      if (worst(m) >= 4.5) { chosen = m; }
+    }
+    chosen = chosen || ext;
+  }
+  const dark = [16, 32, 22], light = [255, 255, 255];
+  let ink = ratio(dark, accent) >= ratio(light, accent) ? dark : light;
+  if (ratio(ink, accent) < 4.5) { ink = lum(accent) > 0.179 ? [0, 0, 0] : [255, 255, 255]; }
+  root.style.setProperty("--accent-text", hex(chosen));
+  root.style.setProperty("--accent-ink", hex(ink));
+}
+
 function applyTheme(theme, options) {
   const merged = { ...DEFAULT_THEME, ...(theme || {}) };
   const root = document.documentElement;
@@ -213,6 +258,7 @@ function applyTheme(theme, options) {
   root.style.setProperty("--text", merged.text);
   root.style.setProperty("--muted", merged.muted);
   root.style.setProperty("--accent", merged.accent);
+  applyAccentContrast(root, merged);
   root.style.setProperty("--accent-dim", merged.accentDim);
   root.style.setProperty("--panel-radius", `${merged.radius}px`);
 
