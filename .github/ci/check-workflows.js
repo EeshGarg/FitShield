@@ -215,7 +215,7 @@ function checkStep(file, jobName, step, index) {
   }
 
   if (hasUses) {
-    if (!/^[\w.-]+\/[\w.-]+@v?[\w.-]+$/.test(step.uses)) {
+    if (!/^[\w.-]+\/[\w.-]+(?:\/[\w.-]+)?@v?[\w.-]+$/.test(step.uses)) {
       fail(`${where}: \`uses: ${step.uses}\` is not owner/repo@ref — pin it`);
     }
     if (!step.uses.startsWith("actions/")) {
