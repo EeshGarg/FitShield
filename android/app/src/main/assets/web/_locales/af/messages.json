@@ -607,5 +607,14 @@
   },
   "catLabelRecipe": {
     "message": "Resepte"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 is bygevoeg en Eie URL's is aangeskakel sodat dit geblokkeer word."
+  },
+  "customSiteSaveFailed": {
+    "message": "Kon nie daardie werf stoor nie. Jou blokkeerlys is nie verander nie."
+  },
+  "customSitesLimitReached": {
+    "message": "Jy het die limiet van $1 eie werwe bereik. Verwyder een om nog een by te voeg."
   }
 }

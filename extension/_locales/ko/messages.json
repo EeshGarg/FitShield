@@ -682,5 +682,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "좌석 주문"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1을(를) 추가했고, 차단되도록 사용자 지정 URL을 켰습니다."
+  },
+  "customSiteSaveFailed": {
+    "message": "해당 사이트를 저장하지 못했습니다. 차단 목록은 변경되지 않았습니다."
+  },
+  "customSitesLimitReached": {
+    "message": "사용자 지정 사이트 한도($1개)에 도달했습니다. 다른 사이트를 추가하려면 하나를 삭제하세요."
   }
 }

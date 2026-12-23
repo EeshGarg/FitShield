@@ -862,5 +862,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Орнында тапсырыс беру"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 қосылды және оны бұғаттау үшін «Өз URL мекенжайлары» қосылды."
+  },
+  "customSiteSaveFailed": {
+    "message": "Бұл сайтты сақтау мүмкін болмады. Бұғаттау тізімі өзгерген жоқ."
+  },
+  "customSitesLimitReached": {
+    "message": "Өз сайттарының $1 шегіне жеттіңіз. Басқасын қосу үшін біреуін жойыңыз."
   }
 }

@@ -610,5 +610,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Narudžba na licu mjesta"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 je dodan i prilagođeni URL-ovi su uključeni kako bi bio blokiran."
+  },
+  "customSiteSaveFailed": {
+    "message": "Nije moguće spremiti to web-mjesto. Vaš popis blokiranja nije promijenjen."
+  },
+  "customSitesLimitReached": {
+    "message": "Dosegnuli ste ograničenje od $1 prilagođenih web-mjesta. Uklonite jedno da biste dodali drugo."
   }
 }

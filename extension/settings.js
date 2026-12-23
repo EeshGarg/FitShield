@@ -978,6 +978,8 @@ fastFoodList.addEventListener("change", async (event) => {
   await editStoredList("disabledFastFoodSiteKeys", (list) => withKeyDisabled(list, key, disabled));
 });
 
+let addingCustomSite = false;
+
 addCustomSiteButton.addEventListener("click", async () => {
   const domain = normalizeCustomDomain(customSiteInput.value);
 
@@ -986,22 +988,59 @@ addCustomSiteButton.addEventListener("click", async () => {
     return;
   }
 
-  customSiteInput.value = "";
+  if (addingCustomSite) {
+    return;
+  }
 
-  await editStoredList("customSites", (stored) => {
-    const updatedSites = core.normalizeCustomSites(stored);
-    const existingSite = updatedSites.find((site) => site.domain === domain);
+  addingCustomSite = true;
+  addCustomSiteButton.disabled = true;
 
-    if (existingSite) {
-      existingSite.enabled = true;
-      setNotice(t("alreadyOnBlocklist", [domain]));
-    } else {
+  try {
+    // Decided against a FRESH read of the stored list (editStoredList), not the
+    // page's last snapshot: the snapshot is [] before the block state loads,
+    // and stale while another tab edits the list, and writing from it replaced
+    // the user's custom sites with this one domain.
+    let outcome = "added";
+    const cap = core.MAX_CUSTOM_SITES;
+
+    await editStoredList("customSites", (stored) => {
+      const updatedSites = core.normalizeCustomSites(stored);
+      const existingSite = updatedSites.find((site) => site.domain === domain);
+
+      if (existingSite) {
+        existingSite.enabled = true;
+        outcome = "existing";
+        return updatedSites;
+      }
+
+      // The engine drops custom sites past its cap on every read; it exports the
+      // cap as MAX_CUSTOM_SITES so this page never keeps a second copy of it.
+      if (updatedSites.length >= cap) {
+        outcome = "full";
+        return undefined;
+      }
+
       updatedSites.push({ domain, enabled: true });
-      setNotice(t("addedToBlocklist", [domain]));
+      return updatedSites;
+    });
+
+    if (outcome === "full") {
+      setNotice(tOr(
+        "customSitesLimitReached",
+        `You've reached the limit of ${cap} custom sites. Remove one to add another.`,
+        [String(cap)]
+      ));
+      return;
     }
 
-    return updatedSites;
-  });
+    customSiteInput.value = "";
+    setNotice(t(outcome === "existing" ? "alreadyOnBlocklist" : "addedToBlocklist", [domain]));
+  } catch (error) {
+    setNotice(tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."));
+  } finally {
+    addingCustomSite = false;
+    addCustomSiteButton.disabled = false;
+  }
 });
 
 customSiteInput.addEventListener("keydown", (event) => {

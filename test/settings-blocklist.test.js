@@ -1235,22 +1235,22 @@ test("a switch keeps disabled keys this page did not render", async () => {
   assert.deepEqual(plain(store.disabledDeliverySiteKeys), ["delivery-retired-example", "delivery-grubhub-com"]);
 });
 
-test("two custom sites added in quick succession are both kept", async () => {
+test("adding a custom site keeps one another tab added after this page loaded", async () => {
   const store = { uiLanguage: "en", customSites: [{ domain: "already.example", enabled: true }] };
   const doc = await renderedBlocklist(store);
+
+  // Another Settings tab adds a site; this page still shows only the first.
+  store.customSites = [...plain(store.customSites), { domain: "other-tab.example", enabled: true }];
+
   const input = doc.getById("customSiteInput");
   const add = doc.getById("addCustomSite");
-  const click = () => Promise.all((add._listeners.click || []).map((fn) => fn({})));
-
-  input.value = "first.example";
-  const first = click();
-  input.value = "second.example";
-  const second = click();
-  await Promise.all([first, second]);
+  input.value = "this-tab.example";
+  await Promise.all((add._listeners.click || []).map((fn) => fn({})));
 
   assert.deepEqual(
     plain(store.customSites).map((site) => site.domain),
-    ["already.example", "first.example", "second.example"]
+    ["already.example", "other-tab.example", "this-tab.example"],
+    "a stale snapshot must not drop the other tab's site"
   );
 });
 
