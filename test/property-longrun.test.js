@@ -277,6 +277,13 @@ async function simulate(rng, options) {
   const tabsArray = () => Array.from(openTabs).map((id) => ({ id }));
   let passes = []; // oracle: { target, scope, created, exp, maxMs, tabId, backJumped }
   let dirty = false; // a clock/zone change nobody has been told about yet
+  let dirtySince = 0;
+  const markDirty = () => {
+    if (!dirty) {
+      dirtySince = clockMs;
+    }
+    dirty = true;
+  };
   let bg = boot({ ...model }, null, tabsArray());
   await bg.context.queueRefreshBlockingState();
   await settle(bg);
@@ -309,18 +316,38 @@ async function simulate(rng, options) {
   }
 
   // ---- delivery of due alarms ----------------------------------------------
+  // A periodic alarm is armed with periodInMinutes only; the browser first fires
+  // it one period after creation and then every period, coalescing missed ones.
+  const armPeriodic = () => {
+    Object.values(bg.alarms()).forEach((cfg) => {
+      if (cfg.periodInMinutes && cfg.when === undefined) {
+        cfg.when = clockMs + cfg.periodInMinutes * MIN;
+      }
+    });
+  };
+
   async function deliverDueAlarms() {
     for (let round = 0; round < 6; round += 1) {
+      armPeriodic();
       const due = Object.entries(bg.alarms()).filter(([, cfg]) => cfg.when <= clockMs);
       if (due.length === 0) {
         return;
       }
       for (const [name] of due.sort((a, b) => a[1].when - b[1].when)) {
-        delete bg.alarms()[name];
+        const cfg = bg.alarms()[name];
+        if (!cfg) {
+          continue; // re-armed or cleared by an earlier handler's refresh
+        }
+        if (cfg.periodInMinutes) {
+          delete cfg.when; // re-armed one period from now by armPeriodic()
+        } else {
+          delete bg.alarms()[name];
+        }
         counters.alarms += 1;
         bg.listeners.alarm({ name });
         await settle(bg);
         dirty = false;
+        armPeriodic();
       }
     }
     assert.fail(`alarm storm: alarms keep re-arming in the past at ${where()} ${JSON.stringify(bg.alarms())}`);
@@ -329,6 +356,7 @@ async function simulate(rng, options) {
   // ---- the properties --------------------------------------------------------
   function verify(label) {
     counters.checks += 1;
+    armPeriodic();
     const rules = rulesNow();
     const ctx = `${label} @ ${where()}`;
     const stored = Array.from(bg.store.passes || []);
@@ -349,6 +377,10 @@ async function simulate(rng, options) {
     });
 
     if (dirty) {
+      // The safety alarm is the refresh trigger for a change nothing announces:
+      // state may be stale, but only for one safety period.
+      const periodMs = (bg.evalIn("SAFETY_PERIOD_MINUTES") + 1) * MIN;
+      assert.ok(clockMs - dirtySince <= periodMs, `state still stale ${(clockMs - dirtySince) / MIN} min after a clock/zone change; safety alarm did not refresh (${ctx})`);
       return;
     }
 
@@ -479,12 +511,20 @@ async function simulate(rng, options) {
         passes.forEach((pass) => {
           pass.backJumped = true;
         });
-        dirty = true;
+        markDirty();
+        // Model assumption: a browser's periodic timer is a delay, not an
+        // absolute wall-clock deadline, so a backward step cannot push it out
+        // by more than one period.
+        Object.values(bg.alarms()).forEach((cfg) => {
+          if (cfg.periodInMinutes && cfg.when !== undefined) {
+            cfg.when = Math.min(cfg.when, clockMs + cfg.periodInMinutes * MIN);
+          }
+        });
         break;
       }
       case "zoneChange": {
         process.env.TZ = pick(rng, ZONES).tz;
-        dirty = true;
+        markDirty();
         break;
       }
       case "workerDeath": {
@@ -771,7 +811,7 @@ test("backward clock jumps never extend a pass or strand blocking off", async ()
   });
 });
 
-test("ending all passes then granting again always keeps the new grant, even after the clock stepped back", { todo: "DEFECT: grantPass drops a grant when the clock stepped back after End all passes (lastRevokeAt >= startedAt), background.js grantPass seed deterministic (no PRNG)" }, async () => {
+test("ending all passes then granting again always keeps the new grant, even after the clock stepped back", async () => {
   // grantPass drops a grant when lastRevokeAt >= startedAt, both read from
   // Date.now(). After the clock steps back, lastRevokeAt is in the future, so
   // every grant is dropped silently while the worker answers granted:true.
