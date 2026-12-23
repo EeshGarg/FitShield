@@ -270,7 +270,7 @@ test("a site added in Settings after the popup opened is not lost", async () => 
 // popup.js is fixed.
 const KNOWN = { todo: "known popup.js defect, see qa report" };
 
-test("customSitesEnabled becomes true, and the message tells the user when it was off", KNOWN, async () => {
+test("customSitesEnabled becomes true, and the message tells the user when it was off", async () => {
   const page = await openPopup({ uiLanguage: "en", customSites: [], customSitesEnabled: false });
   await page.add("example.com");
   assert.equal(page.store.customSitesEnabled, true, "the added site must actually block");
@@ -306,7 +306,7 @@ test("rapid double click writes once and the button is disabled while saving", a
   assert.equal(page.button.disabled, false, "re-enabled afterwards");
 });
 
-test("rapid double Enter does not write twice", KNOWN, async () => {
+test("rapid double Enter does not write twice", async () => {
   let release;
   const gate = new Promise((r) => { release = r; });
   const page = await openPopup({ uiLanguage: "en", customSites: [] }, { beforeSet: () => gate });
@@ -320,7 +320,7 @@ test("rapid double Enter does not write twice", KNOWN, async () => {
   assert.deepEqual(page.store.customSites, [{ domain: "twice.com", enabled: true }]);
 });
 
-test("a failing storage write leaves the button usable and tells the user", KNOWN, async () => {
+test("a failing storage write leaves the button usable and tells the user", async () => {
   let fail = true;
   const page = await openPopup({ uiLanguage: "en", customSites: [] }, {
     beforeSet: () => { if (fail) throw new Error("quota"); }
@@ -339,7 +339,7 @@ test("a failing storage write leaves the button usable and tells the user", KNOW
   assert.equal(unhandled.length, 0, "no unhandled rejection from a failed save");
 });
 
-test("at the 500-site cap a quick add never claims success for a site the engine will drop", KNOWN, async () => {
+test("at the 500-site cap a quick add never claims success for a site the engine will drop", async () => {
   const many = Array.from({ length: 500 }, (_, i) => ({ domain: `site${i}.com`, enabled: true }));
   const page = await openPopup({ uiLanguage: "en", customSites: many });
   await page.add("extra.com");

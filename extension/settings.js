@@ -954,6 +954,8 @@ fastFoodList.addEventListener("change", async (event) => {
   });
 });
 
+let addingCustomSite = false;
+
 addCustomSiteButton.addEventListener("click", async () => {
   const domain = normalizeCustomDomain(customSiteInput.value);
 
@@ -962,20 +964,49 @@ addCustomSiteButton.addEventListener("click", async () => {
     return;
   }
 
-  const currentSites = latestBlockState?.customSites || [];
+  if (addingCustomSite) {
+    return;
+  }
+
+  const currentSites = (latestBlockState?.customSites || []).map((site) => ({ ...site }));
   const updatedSites = [...currentSites];
   const existingSite = updatedSites.find((site) => site.domain === domain);
 
-  if (existingSite) {
-    existingSite.enabled = true;
-    setNotice(t("alreadyOnBlocklist", [domain]));
-  } else {
-    updatedSites.push({ domain, enabled: true });
-    setNotice(t("addedToBlocklist", [domain]));
+  if (!existingSite) {
+    // The engine drops custom sites past its cap on every read; measure it from
+    // the engine rather than keeping a second copy of the number.
+    const probe = Array.from({ length: 5000 }, (_, i) => ({ domain: `cap-probe-${i}.example`, enabled: true }));
+    const cap = core.normalizeCustomSites(probe).length;
+
+    if (updatedSites.length >= cap) {
+      setNotice(tOr(
+        "customSitesLimitReached",
+        `You've reached the limit of ${cap} custom sites. Remove one to add another.`,
+        [String(cap)]
+      ));
+      return;
+    }
   }
 
-  customSiteInput.value = "";
-  await saveSettings({ customSites: updatedSites });
+  addingCustomSite = true;
+  addCustomSiteButton.disabled = true;
+
+  try {
+    if (existingSite) {
+      existingSite.enabled = true;
+    } else {
+      updatedSites.push({ domain, enabled: true });
+    }
+
+    await saveSettings({ customSites: updatedSites });
+    customSiteInput.value = "";
+    setNotice(t(existingSite ? "alreadyOnBlocklist" : "addedToBlocklist", [domain]));
+  } catch (error) {
+    setNotice(tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."));
+  } finally {
+    addingCustomSite = false;
+    addCustomSiteButton.disabled = false;
+  }
 });
 
 customSiteInput.addEventListener("keydown", (event) => {

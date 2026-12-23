@@ -993,7 +993,26 @@ function showQuickAddResult(message, kind) {
   quickAddResult.textContent = message;
 }
 
+// English fallback for sentences added after the locale files were last synced.
+function tOr(key, fallback, subs) {
+  const value = t(key, subs);
+  return value === key ? fallback : value;
+}
+
+// The engine silently drops custom sites beyond its cap on every read. Measure
+// the cap from the engine itself (no second copy of the number to drift).
+function customSitesCap() {
+  const probe = Array.from({ length: 5000 }, (_, i) => ({ domain: `cap-probe-${i}.example`, enabled: true }));
+  return FitShieldCore.normalizeCustomSites(probe).length;
+}
+
+let quickAddBusy = false;
+
 async function quickAddSite() {
+  if (quickAddBusy) {
+    return;
+  }
+
   const [record] = FitShieldCore.normalizeCustomSites([{ domain: quickAddInput.value, enabled: true }]);
 
   if (!record) {
@@ -1004,28 +1023,53 @@ async function quickAddSite() {
   }
 
   quickAddInput.removeAttribute("aria-invalid");
+  quickAddBusy = true;
   quickAddButton.disabled = true;
 
   try {
-    const stored = await chrome.storage.local.get("customSites");
+    const stored = await chrome.storage.local.get(["customSites", "customSitesEnabled"]);
     const sites = FitShieldCore.normalizeCustomSites(stored.customSites).map((site) => ({ ...site }));
     const existing = sites.find((site) => site.domain === record.domain);
+    const wasEnabled = stored.customSitesEnabled !== false;
 
-    if (existing) {
-      existing.enabled = true;
-    } else {
+    if (!existing) {
+      const cap = customSitesCap();
+      if (sites.length >= cap) {
+        showQuickAddResult(
+          tOr("customSitesLimitReached", `You've reached the limit of ${cap} custom sites. Remove one to add another.`, [String(cap)]),
+          "error"
+        );
+        return;
+      }
       sites.push({ domain: record.domain, enabled: true });
+    } else {
+      existing.enabled = true;
     }
 
     // A site the user just added must actually block: make sure the custom
     // bucket is on, as the Custom URLs switch beside it would show.
     await saveSettings({ customSites: sites, customSitesEnabled: true });
+    customSitesEnabledInput.checked = true;
     quickAddInput.value = "";
+
+    let message;
+    if (!wasEnabled) {
+      message = tOr(
+        "quickAddEnabledCategory",
+        `${record.domain} was added, and Custom URLs was turned on so it is blocked.`,
+        [record.domain]
+      );
+    } else {
+      message = t(existing ? "alreadyOnBlocklist" : "addedToBlocklist", [record.domain]);
+    }
+    showQuickAddResult(message, "ok");
+  } catch (error) {
     showQuickAddResult(
-      t(existing ? "alreadyOnBlocklist" : "addedToBlocklist", [record.domain]),
-      "ok"
+      tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."),
+      "error"
     );
   } finally {
+    quickAddBusy = false;
     quickAddButton.disabled = false;
   }
 }
