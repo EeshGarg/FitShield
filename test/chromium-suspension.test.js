@@ -244,11 +244,14 @@ test("shared() starts one process for equal options and a new one for different 
     await env.cdp.shared({ chrome: BIN, headless: false });
     assert.equal(env.procs.length, 2, "different options need a different browser");
 
+    await env.cdp.shared({ chrome: BIN, headless: false, profileDir: require("node:os").tmpdir() });
+    assert.equal(env.procs.length, 3, "a different profile directory needs a different browser");
+
     await env.cdp.closeShared();
     assert.ok(env.procs.every((p) => p.killed), "closeShared() leaves no browser running");
 
     await env.cdp.shared({ chrome: BIN });
-    assert.equal(env.procs.length, 3, "after closeShared a new browser is started");
+    assert.equal(env.procs.length, 4, "after closeShared a new browser is started");
     await env.cdp.closeShared();
   } finally {
     env.restore();

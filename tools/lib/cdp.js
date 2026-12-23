@@ -573,7 +573,15 @@ async function launch({ extensionDir, headless = true, chrome, profileDir = null
 const sharedBrowsers = new Map();
 
 function shared(options = {}) {
-  const key = JSON.stringify([options.extensionDir ? path.resolve(options.extensionDir) : null, options.headless, options.chrome, options.extraArgs]);
+  // Every launch() option is part of the key: two callers share a browser only
+  // when they asked for exactly the same one (including the profile directory).
+  const key = JSON.stringify([
+    options.extensionDir ? path.resolve(options.extensionDir) : null,
+    options.headless ?? true,
+    options.chrome ?? null,
+    options.profileDir ? path.resolve(options.profileDir) : null,
+    options.extraArgs ?? []
+  ]);
 
   if (!sharedBrowsers.has(key)) {
     const pending = launch(options);
