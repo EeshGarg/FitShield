@@ -318,7 +318,7 @@ const LATIN_ALLOWED = {
     de: ["restaurant", "food"],
     // Filipino writes these English interface words natively ("Mga custom na site",
     // "Default ng system", "Mga setting"); the catalog uses them throughout.
-    tl: ["custom", "default", "settings", "theme", "system"]
+    tl: ["custom", "default", "settings", "system"]
   }
 };
 

@@ -77,12 +77,6 @@ test("allowlisted keys are exempt even when they hold English words", () => {
   assert.ok(!(found.get("af") || []).includes("catLabelFastCasual"));
 });
 
-// Defect reported to the coordinator: tools/locale-hybrid-audit.js allows "theme"
-// for tl, but no translated tl message uses the English word (tl says "Tema").
-// It is listed here so the suite stays honest; once the tool entry is removed the
-// "known stale" test below fails and this exemption must be deleted with it.
-const KNOWN_STALE = { tl: ["theme"] };
-
 test("allowlist integrity: every entry refers to something that exists", () => {
   const en = read("en");
   const enText = Object.values(en).map((entry) => entry.message.toLowerCase()).join("\n");
@@ -105,24 +99,8 @@ test("allowlist integrity: every entry refers to something that exists", () => {
       .map((key) => own[key].message.toLowerCase())
       .join("\n");
     LATIN_ALLOWED.words[code].forEach((word) => {
-      if ((KNOWN_STALE[code] || []).includes(word)) return;
       assert.ok(has(enText, word), `LATIN_ALLOWED.words.${code} "${word}" appears in no English message`);
       assert.ok(has(ownText, word), `LATIN_ALLOWED.words.${code} "${word}" is not used in any translated ${code} message (stale entry)`);
-    });
-  });
-});
-
-test("known stale allowlist entries are still stale (remove the exemption when fixed)", () => {
-  Object.keys(KNOWN_STALE).forEach((code) => {
-    const en = read("en");
-    const own = read(code);
-    const text = Object.keys(own).filter((k) => en[k] && own[k].message !== en[k].message)
-      .map((k) => own[k].message.toLowerCase()).join("\n");
-    KNOWN_STALE[code].forEach((word) => {
-      assert.ok((LATIN_ALLOWED.words[code] || []).includes(word),
-        `${code} "${word}" is gone from LATIN_ALLOWED: delete it from KNOWN_STALE`);
-      assert.ok(!new RegExp(`(?:^|[^\\p{L}])${word}(?:[^\\p{L}]|$)`, "u").test(text),
-        `${code} "${word}" is now used: delete it from KNOWN_STALE`);
     });
   });
 });
@@ -132,6 +110,6 @@ test("allowlist does not grow silently", () => {
     Object.keys(LATIN_ALLOWED.keys).length +
     LATIN_ALLOWED.everywhere.length +
     Object.values(LATIN_ALLOWED.words).reduce((n, list) => n + list.length, 0);
-  assert.equal(size, 12,
+  assert.equal(size, 11,
     "LATIN_ALLOWED changed size: an addition needs a written reason in tools/locale-hybrid-audit.js and a deliberate update of this pinned number");
 });
