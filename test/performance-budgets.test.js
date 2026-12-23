@@ -124,6 +124,36 @@ test("locale files stay inside their size budget", () => {
   assert.ok(largest.size <= LOCALE_BUDGET.perFileBytes, `${largest.rel} is ${largest.size} bytes, budget ${LOCALE_BUDGET.perFileBytes}`);
 });
 
+// The budget above applies to what SHIPS (the staged, compacted package).
+// The source catalog is larger on purpose: it carries translator `description`
+// notes and the android* keys that only the Android WebView reads (the Android
+// build copies extension/_locales as-is). Measured 83,881 bytes (en, indented)
+// -> +12%. The packaged copy drops both, so the browser user never downloads them.
+const SOURCE_EN_BUDGET = 94000;
+
+test("source en catalog stays inside its own ceiling", () => {
+  const size = fs.statSync(path.join(ROOT, "extension", "_locales", "en", "messages.json")).size;
+  report("locales.sourceEn", size);
+  assert.ok(size <= SOURCE_EN_BUDGET, `source en/messages.json is ${size} bytes, ceiling ${SOURCE_EN_BUDGET}`);
+});
+
+test("packaged catalogs drop descriptions and Android-only keys, derived not listed", () => {
+  const source = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "_locales", "en", "messages.json"), "utf8"));
+  const androidOnly = build.androidOnlyKeys();
+  assert.ok(androidOnly.size >= 100, "the android* keys must be detected as Android-only");
+  assert.ok([...androidOnly].every((k) => k in source));
+  const stage = path.join(tmpRoot, "chrome", "_locales", "en", "messages.json");
+  const shipped = JSON.parse(fs.readFileSync(stage, "utf8"));
+  for (const key of androidOnly) assert.ok(!(key in shipped), `${key} is Android-only and must not ship in the extension`);
+  for (const [key, entry] of Object.entries(shipped)) {
+    assert.ok(!("description" in entry), `${key} ships a description`);
+    assert.equal(entry.message, source[key].message, `${key} message changed in packaging`);
+  }
+  assert.equal(Object.keys(shipped).length, Object.keys(source).length - androidOnly.size);
+  // The manifest's own keys must survive packaging.
+  for (const m of JSON.stringify(manifestBase).matchAll(/__MSG_(\w+)__/g)) assert.ok(m[1] in shipped, `manifest needs ${m[1]}`);
+});
+
 // ---------------------------------------------------------------------------
 // Rule count against the browser's cap (Chrome's unsafe dynamic rule cap is 5000).
 // ---------------------------------------------------------------------------

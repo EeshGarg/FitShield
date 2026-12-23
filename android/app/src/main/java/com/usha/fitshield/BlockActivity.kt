@@ -98,6 +98,7 @@ class BlockActivity : AppCompatActivity() {
         // A reused activity is still a fresh pause over a fresh app open, so the
         // once-only latch reopens with the new extras.
         recorded = false
+        interruptionGeneration = StatsStore.generation
         recordInterruption()
         runCatching { webView.reload() }
     }
@@ -154,20 +155,14 @@ class BlockActivity : AppCompatActivity() {
      * only thing that clears them.
      */
     @Volatile private var recorded = false
+    // Generation seen when this pause began; a stats reset after it drops the tick.
+    private var interruptionGeneration = StatsStore.generation
     private fun recordInterruption() {
         if (recorded) return
         recorded = true
         val prefs = getSharedPreferences("fitshield", MODE_PRIVATE)
-        synchronized(prefs) {
-            val visits = (prefs.getString("blockedVisits", "0")?.trim('"')?.toIntOrNull() ?: 0) + 1
-            val byApp = try { JSONObject(prefs.getString("blockedByApp", "{}") ?: "{}") } catch (e: Exception) { JSONObject() }
-            val label = displayName.ifEmpty { brandId }
-            byApp.put(label, byApp.optInt(label, 0) + 1)
-            prefs.edit()
-                .putString("blockedVisits", visits.toString())
-                .putString("blockedByApp", byApp.toString())
-                .apply()
-        }
+        val label = displayName.ifEmpty { brandId }
+        StatsStore.recordInterruption(prefs, label, interruptionGeneration)
     }
 
     // ---- bridge exposed to block.js as `AndroidBlock` -----------------------
@@ -207,10 +202,15 @@ class BlockActivity : AppCompatActivity() {
                 // sitting behind us. The temporary unlock keeps the service from
                 // immediately re-blocking it.
                 val launch = runCatching { packageManager.getLaunchIntentForPackage(packageId) }.getOrNull()
-                if (launch != null) {
+                val reopened = launch != null && runCatching {
                     launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    runCatching { startActivity(launch) }
-                }
+                    startActivity(launch)
+                }.isSuccess
+                // The unlock itself is saved; only the reopen failed, so say so
+                // instead of closing this screen as though it had worked.
+                if (!reopened) android.widget.Toast.makeText(
+                    this@BlockActivity, R.string.block_reopen_failed, android.widget.Toast.LENGTH_LONG
+                ).show()
                 finish()
             }
         }
@@ -225,11 +225,14 @@ class BlockActivity : AppCompatActivity() {
         @JavascriptInterface
         fun openFitShield() {
             runOnUiThread {
-                runCatching {
+                val opened = runCatching {
                     startActivity(Intent(this@BlockActivity, MainActivity::class.java)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                }
-                finish()
+                }.isSuccess
+                if (opened) finish()
+                else android.widget.Toast.makeText(
+                    this@BlockActivity, R.string.native_cannot_open, android.widget.Toast.LENGTH_LONG
+                ).show()
             }
         }
     }

@@ -75,6 +75,11 @@ details > summary::-webkit-details-marker { display:none; }
 details > summary::after { content:"▾" / ""; color:var(--muted); transition:transform var(--dur-2) var(--ease); }
 details[open] > summary::after { transform:rotate(180deg); }
 details > .body { padding-top:12px; }
+details.restricted-help { margin-top:10px; }
+details.restricted-help[hidden] { display:none; }
+details.restricted-help > summary { font-size:.88rem; font-weight:600; min-height:44px; gap:8px; }
+details.restricted-help ol { margin:6px 0 0; padding-inline-start:1.4em; }
+details.restricted-help li { margin:4px 0; }
 details[open] > .body { animation:bodyIn var(--dur-2) var(--ease) both; }
 p.note { color:var(--muted); font-size:.84rem; margin:8px 0 0; }
 .toggle-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -134,3 +139,11 @@ footer { color:var(--muted); font-size:.74rem; text-align:center; margin-top:12p
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
 }
+
+/* Result of a native action (save failed, export saved, ...). Empty = invisible.
+   Read aloud through role=status; no timer-only information. */
+.native-toast { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 50; padding: 12px 14px; border-radius: var(--radius); background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(0,0,0,.4); font-size: 14px; line-height: 1.4; }
+.native-toast:empty { display: none; }
+.native-toast[data-kind="error"] { border-color: #ff8a80; }

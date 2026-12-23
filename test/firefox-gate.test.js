@@ -319,3 +319,132 @@ test("a Firefox that never starts is reported, not thrown as a stack trace", asy
     delete require.cache[require.resolve("../tools/firefox-audit.js")];
   }
 });
+
+// ---------------------------------------------------------------------------
+// 5. A browser that hangs must fail with a reason and must not be left behind
+// ---------------------------------------------------------------------------
+//
+// Root cause of the never-finishing `npm test` runs on a loaded machine: the
+// launcher awaited a WebSocket upgrade with no bound, left Firefox's stdout
+// pipe undrained, and never killed the browser when start-up failed part-way —
+// so the orphan (and its open pipes) kept the node process alive indefinitely.
+// These drive the real launcher against fakes; no browser is started.
+
+const net = require("node:net");
+const { EventEmitter } = require("node:events");
+const bidi = require("../tools/lib/bidi.js");
+
+function fakeSpawn(record) {
+  return (binary, args, options) => {
+    const proc = new EventEmitter();
+    proc.pid = 0; // 0: killTree has no OS process to touch
+    proc.stderr = new EventEmitter();
+    proc.kill = () => {
+      record.killed += 1;
+    };
+    record.options = options;
+    record.args = args;
+    return proc;
+  };
+}
+
+test("a Remote Agent that accepts TCP but never completes the handshake fails fast, names the step, and reaps the browser", { timeout: 60000 }, async () => {
+  const server = net.createServer((socket) => socket.on("error", () => {})); // accepts, never answers
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const port = server.address().port;
+  const record = { killed: 0 };
+  const before = bidi.liveCount();
+  const started = Date.now();
+
+  try {
+    await assert.rejects(
+      bidi.launchFirefox({
+        binary: "fake-firefox",
+        port,
+        startupTimeoutMs: 1500,
+        spawnImpl: fakeSpawn(record)
+      }),
+      /never answered on \d+ within 1500ms \(step: websocket connect\)/
+    );
+  } finally {
+    server.close();
+  }
+
+  assert.ok(Date.now() - started < 30000, "an unresponsive agent must be abandoned within the bound, not awaited forever");
+  assert.equal(record.killed, 1, "the spawned browser must be killed when launch fails");
+  assert.equal(bidi.liveCount(), before, "a failed launch must not leave a registered live browser");
+});
+
+test("a Firefox that exits before listening fails immediately with its stderr", { timeout: 30000 }, async () => {
+  const record = { killed: 0 };
+  const spawnImpl = (...args) => {
+    const proc = fakeSpawn(record)(...args);
+    setTimeout(() => {
+      proc.stderr.emit("data", Buffer.from("profile locked"));
+      proc.emit("exit", 1);
+    }, 50);
+    return proc;
+  };
+  const started = Date.now();
+
+  await assert.rejects(
+    bidi.launchFirefox({ binary: "fake-firefox", startupTimeoutMs: 20000, spawnImpl }),
+    /exited \(1\) before the Remote Agent answered[\s\S]*profile locked/
+  );
+
+  assert.ok(Date.now() - started < 10000, "a dead browser must not be polled until the start-up deadline");
+});
+
+test("a BiDi command whose reply never arrives times out naming the command, and the browser is reaped", { timeout: 60000 }, async () => {
+  // A real WebSocket server that completes the handshake and then stays silent.
+  const crypto = require("node:crypto");
+  const sockets = [];
+  const server = net.createServer((socket) => {
+    sockets.push(socket);
+    socket.on("error", () => {});
+    socket.once("data", (data) => {
+      const key = /Sec-WebSocket-Key: (.+)\r\n/i.exec(data.toString())[1].trim();
+      const accept = crypto.createHash("sha1").update(key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").digest("base64");
+      socket.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
+    });
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const record = { killed: 0 };
+  const before = bidi.liveCount();
+
+  try {
+    await assert.rejects(
+      bidi.launchFirefox({
+        binary: "fake-firefox",
+        port: server.address().port,
+        commandTimeoutMs: 400,
+        handshakeTimeoutMs: 400,
+        spawnImpl: fakeSpawn(record)
+      }),
+      /BiDi timeout: session\.new/
+    );
+  } finally {
+    sockets.forEach((socket) => socket.destroy());
+    server.close();
+  }
+
+  assert.equal(record.killed, 1, "session.new timing out used to leave Firefox running");
+  assert.equal(bidi.liveCount(), before);
+});
+
+test("the launcher never pipes stdout (an undrained pipe blocks Firefox) and never uses a pid-derived port", { timeout: 30000 }, async () => {
+  const record = { killed: 0 };
+  const spawnImpl = (...args) => {
+    const proc = fakeSpawn(record)(...args);
+    setTimeout(() => proc.emit("exit", 0), 20);
+    return proc;
+  };
+
+  await assert.rejects(bidi.launchFirefox({ binary: "fake-firefox", spawnImpl }));
+
+  assert.notEqual(record.options.stdio[1], "pipe", "stdout nobody reads fills and stalls the child on Windows");
+  const flag = record.args.find((arg) => arg.startsWith("--remote-debugging-port="));
+  const port = Number(flag.split("=")[1]);
+  assert.ok(port > 0 && port !== 9500 + (process.pid % 400), "the port comes from the OS, so parallel runs cannot collide");
+  assert.ok(bidi.launchCount() >= 1);
+});

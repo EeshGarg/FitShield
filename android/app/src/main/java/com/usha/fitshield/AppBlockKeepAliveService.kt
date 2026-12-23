@@ -55,7 +55,7 @@ class AppBlockKeepAliveService : Service() {
         val channelId = "fitshield_keepalive"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             getSystemService(NotificationManager::class.java).createNotificationChannel(
-                NotificationChannel(channelId, "App blocking", NotificationManager.IMPORTANCE_MIN)
+                NotificationChannel(channelId, getString(R.string.keepalive_channel_name),NotificationManager.IMPORTANCE_MIN)
                     .apply { setShowBadge(false) }
             )
         }
@@ -63,8 +63,8 @@ class AppBlockKeepAliveService : Service() {
             this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
         return Notification.Builder(this, channelId)
-            .setContentTitle("FitShield app blocking is active")
-            .setContentText("Keeping the mindful pause ready in the background.")
+            .setContentTitle(getString(R.string.keepalive_notification_title))
+            .setContentText(getString(R.string.keepalive_notification_text))
             .setSmallIcon(android.R.drawable.ic_lock_lock)
             .setContentIntent(open)
             .setOngoing(true)

@@ -1,0 +1,21 @@
+# Pin line endings so generators (which write LF) and checkouts agree on
+# Windows with core.autocrlf=true. Committed blobs are LF.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.jar binary
+*.apk binary
+*.aab binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.keystore binary
+*.jks binary

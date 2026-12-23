@@ -9,7 +9,7 @@ dependencies).
 ## Run everything
 
 ```bash
-npm test                # the test suite
+npm test                # the test suite (tools/run-tests.js: console + .test-results/ record)
 npm run validate        # node tools/validate-all.js — all 19 audits
 ```
 
@@ -44,7 +44,8 @@ build. `build.js` runs it automatically before packaging.
 
 | Command | Tool | Writes |
 | --- | --- | --- |
-| `npm run sync` | `sync-extension.js` | `extension/`'s runtime artifacts **and** the Android web assets. Run after editing `FS Engine/` or `data/`. |
+| `npm run sync` | `sync-extension.js`, then `update-doc-counts.js` | `extension/`'s runtime artifacts **and** the Android web assets (`sync-extension.js`), then the counted figures in the acceptance report (`update-doc-counts.js`). Run after editing `FS Engine/`, `data/` or the set of audits or test files. |
+| `npm run docs:counts` | `update-doc-counts.js` | rewrites the audit count and test-file count in `docs/history/SKEPTICAL_BUYER_ACCEPTANCE_REPORT.md` from the real data (`lib/doc-counts.js`). `--check` only reports drift and exits 1 without writing. Run on its own when only the report needs refreshing. |
 | `npm run toolchain:android` | `provision-android-toolchain.js` | fetches JDK 17 + the Android SDK (platform 36, build-tools 36) into `~/.fitshield-toolchain`, outside the repo. Nothing system-wide is changed and nothing is committed; `build-android.js` finds it and hands Gradle its own environment. Idempotent — anything already present is left alone. |
 | `npm run capture` | `capture-surfaces.js` | screenshots every surface into `dist/acceptance/` — both palettes, at the sizes where layouts break. Shrinks human acceptance from installing a build and clicking through twice to opening one folder; the judgement calls it supports are listed in `docs/ACCEPTANCE.md`. |
 | `npm run capture:docs` | `capture-surfaces.js --docs` | the five screenshots used by `CONSUMERS.md` into `docs/assets/screenshots/` (light theme, English). Needs `dist/chrome` (`node build.js`) and a Chromium. |
@@ -62,6 +63,7 @@ fails `npm run validate` and `npm test` rather than shipping silently.
 | --- | --- | --- |
 | `npm run build` | `../build.js` | validation-gated `dist/chrome/`, `dist/firefox/`, and the store zips |
 | `npm run build:android` | `build-android.js` | stages `dist/android/` and builds a debug APK when the SDK + Gradle are present; `--bundle --versionCode=N` builds the signed release AAB (needs the local, gitignored `android/keystore.properties`) and refuses a bundle whose manifest carries a forbidden permission or service |
+| `npm test` | `run-tests.js` | runs `node --test` with two reporters: spec to the console, TAP to `.test-results/last.tap` on every run. A failing run (non-zero exit or any `not ok`) is also copied to `.test-results/failed-<UTC stamp>.tap`, keeping the newest 10 (`lib/failure-history.js`). Extra arguments go to `node --test`, e.g. `npm test -- test/schedule.test.js`. `FS_TEST_RESULTS_DIR` moves the directory. |
 | `npm run verify:unpacked` | `verify-unpacked.js` | loads a built package and proves the engine blocks a real brand |
 | `npm run locales:status` | `locale-status.js` | translation coverage per locale; `--todo <locale>` writes a worklist |
 | `npm run locales:prune` | `locale-prune.js` | finds (and removes) unreachable locale keys: those no source file references, and those English has dropped but translations still carry |
@@ -80,6 +82,9 @@ tools/
     report.js   # Reporter class + CLI runner
     load.js     # paths, loaders, locale dirs, ISO country set,
                 # country→region map, isApexDomain()
+    failure-history.js # failure records for `npm test` (run-tests.js)
+    doc-counts.js # counted figures (audits, test files) shared by the
+                  # writer and test/docs-claims.test.js
   validate-all.js               # runs the 19 audits above
   validate-datasets.js  alternatives-audit.js  alias-audit.js
   country-audit.js      category-audit.js      locale-parity.js
@@ -96,6 +101,7 @@ tools/
   port-android-apps.js
   build-android.js      verify-unpacked.js
   locale-status.js      locale-prune.js
+  update-doc-counts.js
 ```
 
 ## Adding a check

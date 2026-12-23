@@ -17,6 +17,48 @@ import org.json.JSONObject
  *   service reads its settings from.
  * - accessibility*, overlay*, notification*, battery*, keepAlive* -> state and
  *   deep links for the app-blocking permissions and the opt-in keep-alive.
+ *
+ * RESULT CONTRACT (for the web layer; old callers that ignore it keep working)
+ *
+ * Every ACTION method (storageSet/Remove/Clear, the open...Settings deep links,
+ * setKeepAlive, openUrl, recordAccessibilityConsent, clearAccessibilityConsent,
+ * exportSettings, importSettings) used to return nothing and swallow errors, so a
+ * failure was indistinguishable from success. They now:
+ *
+ *  1. RETURN a JSON string, `{"action":"...","ok":true}` or
+ *     `{"action":"...","ok":false,"reason":"<code>"}` (plus `"count"` for import).
+ *     `ok:true` from an open-settings, export or import method means "started"; the final
+ *     outcome of anything asynchronous arrives as the event below.
+ *  2. Dispatch a DOM event on `window`: `fitshield:native-result`, with the same
+ *     object as `event.detail`. Fired for every failure, and for the final outcome
+ *     of export and import (success, cancelled or failed). Wire it with
+ *     `window.addEventListener('fitshield:native-result', e => ...e.detail)`.
+ *  3. Show a native toast (string resources) for failures, so the user is told even
+ *     while nothing listens. `reason` is `cancelled` when the user backed out; that
+ *     is not an error and shows no toast.
+ *  4. Keep the latest one readable via [lastResult] (JSON, or "" before any).
+ *
+ * Reason codes: consent_required, no_activity, cannot_open, blocked_url,
+ * protected_key, save_failed, write_failed, no_handler, cancelled, too_large,
+ * newer_format, no_settings, invalid_backup. Codes are fixed words; no backup
+ * content, key values or paths ever appear in a result, toast or log.
+ *
+ * READ-ONLY HELP QUERIES (no permission, no result event)
+ *
+ *  - `sdkInt(): Int` is Build.VERSION.SDK_INT. Android 13 (33) and later put the
+ *    "Restricted setting" gate on sideloaded apps' accessibility access.
+ *  - `installedFromPlayStore(): Boolean` is true when this app's installer is
+ *    com.android.vending (Play); false for sideloads and on any error.
+ *
+ * COUNTERS: storageSet / storageSetChecked refuse the native-owned counter keys
+ * (blockedVisits, blockedByApp, stats, blockedByDomain/Category/Country) with
+ * `protected_key`, because a page read-modify-write would overwrite increments the
+ * block screen made meanwhile. No page code writes them; storageRemove / storageClear
+ * (resets) are unaffected. See [StatsStore].
+ *
+ * Export first offers the Storage Access Framework save dialog (CREATE_DOCUMENT,
+ * fitshield-settings.json) and falls back to the share sheet only when the device
+ * has no document provider. Neither needs a permission.
  */
 class WebAppBridge(host: AppCompatActivity) {
 
@@ -85,32 +127,48 @@ class WebAppBridge(host: AppCompatActivity) {
     }
 
     @JavascriptInterface
-    fun storageSet(key: String, value: String) {
+    fun storageSet(key: String, value: String): String {
         // The consent record is written only by recordAccessibilityConsent().
-        if (key == ACCESSIBILITY_CONSENT_KEY) return
-        prefs.edit().putString(key, value).apply()
+        if (key == ACCESSIBILITY_CONSENT_KEY || StatsStore.isCounterKey(key)) return report("storageSet", false, "protected_key")
+        return runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).apply() } }
+            .fold({ ok("storageSet") }, { report("storageSet", false, "save_failed") })
+    }
+
+    /**
+     * Like [storageSet] but waits for the write to reach disk and says so. A full
+     * disk makes `apply()` fail in the background where nothing can see it; use
+     * this for a write the user must be able to trust (a backup restore, a reset).
+     */
+    @JavascriptInterface
+    fun storageSetChecked(key: String, value: String): String {
+        if (key == ACCESSIBILITY_CONSENT_KEY || StatsStore.isCounterKey(key)) return report("storageSetChecked", false, "protected_key")
+        val written = runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).commit() } }.getOrDefault(false)
+        return if (written) ok("storageSetChecked") else report("storageSetChecked", false, "save_failed")
     }
 
     @JavascriptInterface
-    fun storageRemove(key: String) {
+    fun storageRemove(key: String): String {
         // ...and withdrawn only by clearAccessibilityConsent().
-        if (key == ACCESSIBILITY_CONSENT_KEY) return
-        prefs.edit().remove(key).apply()
+        if (key == ACCESSIBILITY_CONSENT_KEY) return report("storageRemove", false, "protected_key")
+        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().remove(key).apply() } }
+            .fold({ ok("storageRemove") }, { report("storageRemove", false, "save_failed") })
     }
 
     @JavascriptInterface
-    fun storageClear() {
+    fun storageClear(): String {
         // "Factory reset" erases settings, custom sites and stats. The accessibility
         // consent is none of those: it records what the user agreed to on this
         // device, and the system-level service stays enabled regardless, so wiping
         // it would only send an existing user back through the disclosure for no
         // reason. Withdrawing it is the explicit clearAccessibilityConsent().
-        val consent = prefs.getString(ACCESSIBILITY_CONSENT_KEY, null)
+        val consent = runCatching { prefs.getString(ACCESSIBILITY_CONSENT_KEY, null) }.getOrNull()
         val editor = prefs.edit().clear()
         if (consent != null) editor.putString(ACCESSIBILITY_CONSENT_KEY, consent)
-        editor.apply()
+        // commit(): a reset that did not reach disk must say so, not look done.
+        val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
         // keepAliveEnabled was just erased, so the service must not outlive its switch.
         runCatching { AppBlockKeepAliveService.stop(context) }
+        return if (written) ok("storageClear") else report("storageClear", false, "save_failed")
     }
 
     @JavascriptInterface
@@ -128,6 +186,23 @@ class WebAppBridge(host: AppCompatActivity) {
         val tag = context.resources.configuration.locales[0].toLanguageTag()
         return tag.replace('-', '_')
     }
+
+    /** The device's Android API level (Build.VERSION.SDK_INT). Read-only. */
+    @JavascriptInterface
+    fun sdkInt(): Int = android.os.Build.VERSION.SDK_INT
+
+    /** True when Google Play installed this app. Read-only; false on any error. */
+    @JavascriptInterface
+    fun installedFromPlayStore(): Boolean = runCatching {
+        val pkg = context.packageName
+        val installer = if (android.os.Build.VERSION.SDK_INT >= 30) {
+            context.packageManager.getInstallSourceInfo(pkg).installingPackageName
+        } else {
+            @Suppress("DEPRECATION")
+            context.packageManager.getInstallerPackageName(pkg)
+        }
+        installer == "com.android.vending"
+    }.getOrDefault(false)
 
     // ---- app blocking (accessibility) ---------------------------------------
 
@@ -163,15 +238,10 @@ class WebAppBridge(host: AppCompatActivity) {
      * never route around it: without a recorded consent this does nothing.
      */
     @JavascriptInterface
-    fun openAccessibilitySettings() {
-        if (!accessibilityConsentGiven()) return
-        activity?.runOnUiThread {
-            runCatching {
-                activity?.startActivity(
-                    Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
-            }
-        }
+    fun openAccessibilitySettings(): String {
+        if (!accessibilityConsentGiven()) return report("openAccessibilitySettings", false, "consent_required")
+        return launch("openAccessibilitySettings",
+            { Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS) })
     }
 
     /** True once the user has accepted the in-app disclosure. */
@@ -185,16 +255,22 @@ class WebAppBridge(host: AppCompatActivity) {
      * than a bare boolean somebody could have flipped by accident.
      */
     @JavascriptInterface
-    fun recordAccessibilityConsent() {
-        prefs.edit()
-            .putString(ACCESSIBILITY_CONSENT_KEY, "\"${java.time.Instant.now()}\"")
-            .apply()
+    fun recordAccessibilityConsent(): String {
+        val written = runCatching {
+            prefs.edit()
+                .putString(ACCESSIBILITY_CONSENT_KEY, "\"${java.time.Instant.now()}\"")
+                .commit()
+        }.getOrDefault(false)
+        return if (written) ok("recordAccessibilityConsent")
+        else report("recordAccessibilityConsent", false, "save_failed")
     }
 
     /** Withdraw it, so the disclosure is shown again next time. */
     @JavascriptInterface
-    fun clearAccessibilityConsent() {
-        prefs.edit().remove(ACCESSIBILITY_CONSENT_KEY).apply()
+    fun clearAccessibilityConsent(): String {
+        val written = runCatching { prefs.edit().remove(ACCESSIBILITY_CONSENT_KEY).commit() }.getOrDefault(false)
+        return if (written) ok("clearAccessibilityConsent")
+        else report("clearAccessibilityConsent", false, "save_failed")
     }
 
     /**
@@ -210,24 +286,12 @@ class WebAppBridge(host: AppCompatActivity) {
 
     /** Open this app's notification settings. */
     @JavascriptInterface
-    fun openNotificationSettings() {
-        activity?.runOnUiThread {
-            runCatching {
-                activity?.startActivity(
-                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
-            }.onFailure {
-                runCatching {
-                    activity?.startActivity(
-                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    )
-                }
-            }
-        }
-    }
+    fun openNotificationSettings(): String = launch("openNotificationSettings",
+        {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        },
+        { Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}")) })
 
     /** True when "display over other apps" is granted (makes the block screen
      *  launch reliably over a blocked app). Optional; blocking works without it. */
@@ -236,21 +300,10 @@ class WebAppBridge(host: AppCompatActivity) {
 
     /** Open the "display over other apps" permission screen for this app. */
     @JavascriptInterface
-    fun openOverlaySettings() {
-        activity?.runOnUiThread {
-            runCatching {
-                activity?.startActivity(
-                    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}"))
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
-            }.onFailure {
-                // Fallback: some OEMs reject the package-scoped intent — open the list.
-                runCatching {
-                    activity?.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                }
-            }
-        }
-    }
+    fun openOverlaySettings(): String = launch("openOverlaySettings",
+        { Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}")) },
+        // Fallback: some OEMs reject the package-scoped intent; open the list.
+        { Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION) })
 
     /** Number of Android app packages FitShield can block (from the generated set). */
     @JavascriptInterface
@@ -279,16 +332,22 @@ class WebAppBridge(host: AppCompatActivity) {
 
     /** Enable/disable the background keep-alive foreground service and persist it. */
     @JavascriptInterface
-    fun setKeepAlive(on: Boolean) {
-        prefs.edit().putString("keepAliveEnabled", on.toString()).apply()
-        activity?.runOnUiThread {
+    fun setKeepAlive(on: Boolean): String {
+        val written = runCatching { prefs.edit().putString("keepAliveEnabled", on.toString()).commit() }
+            .getOrDefault(false)
+        if (!written) return report("setKeepAlive", false, "save_failed")
+        val host = activity ?: return report("setKeepAlive", false, "no_activity")
+        host.runOnUiThread {
             // The keep-alive is the one thing that posts a notification, so this
             // is where Android 13+ is asked for permission to show it.
-            if (on) (activity as? MainActivity)?.requestNotificationPermission()
+            if (on) (host as? MainActivity)?.requestNotificationPermission()
+            // The preference is saved either way; only the service start can fail
+            // (e.g. background-start limits), and the page is told when it does.
             runCatching {
                 if (on) AppBlockKeepAliveService.start(context) else AppBlockKeepAliveService.stop(context)
-            }
+            }.onFailure { report("setKeepAlive", false, "cannot_open") }
         }
+        return ok("setKeepAlive")
     }
 
     /** True when the user has exempted FitShield from battery optimization.
@@ -303,61 +362,32 @@ class WebAppBridge(host: AppCompatActivity) {
      *  unrestricted. Uses the permission-free settings list (never the one-tap
      *  ACTION_REQUEST_… dialog, which would require an extra permission). */
     @JavascriptInterface
-    fun openBatterySettings() {
-        activity?.runOnUiThread {
-            runCatching {
-                activity?.startActivity(
-                    Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
-            }.onFailure {
-                runCatching {
-                    activity?.startActivity(
-                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    )
-                }
-            }
-        }
-    }
+    fun openBatterySettings(): String = launch("openBatterySettings",
+        { Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS) },
+        { Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}")) })
 
     @JavascriptInterface
-    fun openUrl(url: String) {
-        // Only https links with a host are opened; anything else from the web layer is ignored.
-        val parsed = runCatching { Uri.parse(url) }.getOrNull() ?: return
-        if (!WebViewSecurity.isOpenableExternally(parsed)) return
-        activity?.runOnUiThread { activity?.let { WebViewSecurity.openHttps(it, parsed) } }
+    fun openUrl(url: String): String {
+        // Only https links with a host are opened; anything else from the web layer is refused.
+        val parsed = runCatching { Uri.parse(url) }.getOrNull()
+        if (parsed == null || !WebViewSecurity.isOpenableExternally(parsed)) return report("openUrl", false, "blocked_url")
+        val host = activity ?: return report("openUrl", false, "no_activity")
+        host.runOnUiThread {
+            if (!WebViewSecurity.openHttps(host, parsed)) report("openUrl", false, "cannot_open")
+        }
+        return ok("openUrl")
     }
 
-    /** Export all local settings + stats as a JSON backup via the system share
-     *  sheet. Permission-free; nothing is uploaded by FitShield. */
+    /** Export all local settings + stats as a JSON backup. Offers the system
+     *  "save as" dialog (Storage Access Framework) so the user gets a real file,
+     *  falling back to the share sheet when no document provider exists. The
+     *  final outcome (saved / shared / cancelled / failed) arrives as a
+     *  `fitshield:native-result` event. Permission-free; nothing is uploaded. */
     @JavascriptInterface
-    fun exportSettings() {
-        // Typed export: each stored value is JSON text (android-shim.js stores
-        // JSON.stringify output), so emit the parsed value ("dark", 90, {...}) the
-        // way the extension does. Device-local / native-internal state and the
-        // accessibility consent are never exported (consent is given per device).
-        val settings = JSONObject()
-        prefs.all.forEach { (k, v) ->
-            if (k == ACCESSIBILITY_CONSENT_KEY || k in SettingsJson.DEVICE_LOCAL_KEYS) return@forEach
-            val s = v as? String ?: return@forEach
-            settings.put(k, SettingsJson.parseStored(s))
-        }
-        val backup = JSONObject()
-            .put("_type", "fitshield-settings-backup")
-            .put("schema", 1)
-            .put("valueFormat", "typed")
-            .put("version", getVersion())
-            .put("exportedAt", java.time.Instant.now().toString())
-            .put("keyCount", settings.length())
-            .put("settings", settings)
-        activity?.runOnUiThread {
-            runCatching {
-                val send = Intent(Intent.ACTION_SEND).setType("application/json")
-                    .putExtra(Intent.EXTRA_TITLE, "fitshield-settings.json")
-                    .putExtra(Intent.EXTRA_TEXT, backup.toString(2))
-                activity?.startActivity(Intent.createChooser(send, "Export FitShield settings"))
-            }
-        }
+    fun exportSettings(): String {
+        val host = activity as? MainActivity ?: return report("exportSettings", false, "no_activity")
+        host.runOnUiThread { host.requestExportSettings() }
+        return ok("exportSettings")
     }
 
     /** Import a JSON backup via the system document picker. The Activity handles
@@ -365,12 +395,61 @@ class WebAppBridge(host: AppCompatActivity) {
      *  SharedPreferences, and reloads the UI.
      *  Permission-free (Storage Access Framework): no storage permission needed. */
     @JavascriptInterface
-    fun importSettings() {
-        activity?.runOnUiThread { (activity as? MainActivity)?.requestImportSettings() }
+    fun importSettings(): String {
+        val host = activity as? MainActivity ?: return report("importSettings", false, "no_activity")
+        host.runOnUiThread { host.requestImportSettings() }
+        return ok("importSettings")
+    }
+
+    /** The page calls this once its `fitshield:native-result` listener is registered.
+     *  From then until the next page load, failures are shown by the page and the
+     *  native toast is suppressed. Never calling it keeps the native toasts. */
+    @JavascriptInterface
+    fun resultListenerReady() {
+        (activity as? MainActivity)?.pageHandlesResults = true
+    }
+
+    /** The most recent action result as JSON, or "" if none happened yet. */
+    @JavascriptInterface
+    fun lastResult(): String = lastResultJson
+
+    // ---- result plumbing ------------------------------------------------------
+
+    private fun ok(action: String): String = JSONObject().put("action", action).put("ok", true).toString()
+
+    /** Record, announce (event + toast) and return a failure result. */
+    private fun report(action: String, ok: Boolean, reason: String): String =
+        (activity as? MainActivity)?.let { it.reportResult(action, ok, reason) }
+            ?: resultJson(action, ok, reason, null).also { lastResultJson = it }
+
+    /**
+     * Start the first of [intents] that the device can handle, on the UI thread.
+     * Returns immediately; if every candidate fails (or the Activity is gone) the
+     * failure is reported through the event and a toast.
+     */
+    private fun launch(action: String, vararg intents: () -> Intent): String {
+        val host = activity ?: return report(action, false, "no_activity")
+        host.runOnUiThread {
+            val started = intents.any { make ->
+                runCatching { host.startActivity(make().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+            }
+            if (!started) report(action, false, "cannot_open")
+        }
+        return ok(action)
     }
 
     companion object {
         /** ISO timestamp of the user's acceptance of the accessibility disclosure. */
         const val ACCESSIBILITY_CONSENT_KEY = "accessibilityDisclosureAcceptedAt"
+
+        @Volatile
+        internal var lastResultJson: String = ""
+
+        /** The one JSON shape every result takes; see the contract above. */
+        internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?): String =
+            JSONObject().put("action", action).put("ok", ok).apply {
+                if (reason != null) put("reason", reason)
+                if (count != null) put("count", count)
+            }.toString()
     }
 }

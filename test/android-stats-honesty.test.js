@@ -189,11 +189,41 @@ test("the Android block screen does not manufacture a calorie figure any more", 
       !/"avgMealCalories"/.test(source),
       `${file} still reads avgMealCalories; nothing on Android estimates calories any more`
     );
-    assert.ok(
-      /putString\(\s*"blockedVisits"/.test(source),
-      `${file} stopped recording interruptions, which are an observed event and must still be counted`
-    );
   }
+
+  /*
+   * The interruption counter is written in exactly one place: StatsStore, the
+   * single owner of the stats keys (it serializes the read-modify-write against
+   * resets). BlockActivity must still record each interruption, and it must do
+   * so by handing the tick to StatsStore rather than writing the key itself.
+   */
+  const statsStore = stripComments(read(path.join(KOTLIN_DIR, "StatsStore.kt")));
+  // StatsStore's only function that matters here is the last member of the
+  // object, so the body runs from its declaration to the object's closing brace.
+  const storeStart = statsStore.indexOf("fun recordInterruption(");
+  const storeEnd = statsStore.indexOf("\n}", storeStart);
+  assert.ok(
+    storeStart >= 0 && storeEnd > storeStart,
+    "StatsStore.recordInterruption is no longer readable by this guard"
+  );
+  assert.match(
+    statsStore.slice(storeStart, storeEnd),
+    /putString\(\s*"blockedVisits"/,
+    "StatsStore.recordInterruption no longer writes blockedVisits, so interruptions are not counted"
+  );
+
+  const activity = stripComments(read(path.join(KOTLIN_DIR, "BlockActivity.kt")));
+  assert.ok(
+    !/putString\(\s*"blockedVisits"/.test(activity),
+    "BlockActivity writes blockedVisits directly, bypassing StatsStore's ordering with resets"
+  );
+  const activityRecord = /private fun recordInterruption\(\)[\s\S]*?\n    \}/.exec(activity);
+  assert.ok(activityRecord, "BlockActivity.recordInterruption is no longer readable by this guard");
+  assert.match(
+    activityRecord[0],
+    /StatsStore\.recordInterruption\(/,
+    "BlockActivity.recordInterruption no longer hands the interruption to StatsStore, so it is never counted"
+  );
 });
 
 test("an interrupted app open is counted whether or not the user pushes through", () => {

@@ -176,3 +176,131 @@ test("tools/README.md documents every tool and cites only real commands", () => 
   );
   assert.deepEqual(ghosts, [], `tools/README.md cites files that do not exist: ${ghosts.join(", ")}`);
 });
+
+
+// `npm test` is tools/run-tests.js: the same node --test run, with a TAP record
+// kept on disk so an intermittent failure survives the console. These tests
+// drive the recording against temporary directories and real child processes,
+// because what must not regress is what lands on disk.
+test("the failure history keeps the newest ten records and the TAP of each failed run", (t) => {
+  const fs = require("node:fs");
+  const os = require("node:os");
+  const path = require("node:path");
+  const history = require("../tools/lib/failure-history");
+
+  assert.equal(history.stamp(new Date("2026-12-23T14:05:09.123Z")), "2026-12-23T14-05-09-123Z");
+  assert.equal(history.hasFailure("TAP version 13\n1..1\nok 1 - a\n"), false);
+  assert.equal(history.hasFailure("TAP version 13\n# Subtest: s\n    not ok 1 - nested\n"), true, "nested failures count");
+  assert.equal(history.hasFailure("ok 1 - fine\nnot ok 2 - broke\n"), true);
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fs-history-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const tap = "TAP version 13\nnot ok 1 - flaky\n";
+  fs.writeFileSync(path.join(dir, history.LAST_FILE), tap);
+
+  // A passing run is not archived, even when its TAP is the only evidence.
+  fs.writeFileSync(path.join(dir, history.LAST_FILE), "TAP version 13\nok 1 - fine\n");
+  const passing = history.recordRun({ dir, exitCode: 0, now: new Date("2026-01-01T00:00:00Z") });
+  fs.writeFileSync(path.join(dir, history.LAST_FILE), tap);
+  assert.equal(passing.failed, false);
+  assert.equal(passing.archived, null);
+  assert.deepEqual(history.listFailed(dir), []);
+
+  // A run whose TAP reports a failure is archived byte for byte under a UTC stamp.
+  const failing = history.recordRun({ dir, exitCode: 1, now: new Date("2026-12-23T14:05:09.123Z") });
+  assert.equal(failing.failed, true);
+  assert.equal(path.basename(failing.archived), "failed-2026-12-23T14-05-09-123Z.tap");
+  assert.equal(fs.readFileSync(failing.archived, "utf8"), tap);
+
+  // A non-zero exit with no TAP at all has nothing to copy, and says so.
+  fs.rmSync(path.join(dir, history.LAST_FILE));
+  const crashed = history.recordRun({ dir, exitCode: 7, now: new Date("2026-12-23T14:06:00Z") });
+  assert.equal(crashed.failed, true);
+  assert.equal(crashed.archived, null);
+
+  // Twelve failed runs, then pruning: exactly the newest ten remain, and files
+  // that are not failure records are never touched.
+  const pruneDir = fs.mkdtempSync(path.join(os.tmpdir(), "fs-prune-"));
+  t.after(() => fs.rmSync(pruneDir, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(pruneDir, history.LAST_FILE), tap);
+  fs.writeFileSync(path.join(pruneDir, "unrelated.txt"), "keep me");
+  for (let i = 0; i < 12; i++) {
+    const when = new Date(Date.UTC(2026, 0, 1, 0, i));
+    history.recordRun({ dir: pruneDir, exitCode: 1, now: when, keep: 100 });
+  }
+  assert.equal(history.listFailed(pruneDir).length, 12);
+  const removed = history.prune(pruneDir);
+  const remaining = history.listFailed(pruneDir);
+  assert.equal(removed.length, 2, "two oldest removed");
+  assert.equal(remaining.length, 10, "newest ten kept");
+  assert.equal(remaining[0], "failed-2026-01-01T00-11-00-000Z.tap", "newest first");
+  assert.equal(remaining[9], "failed-2026-01-01T00-02-00-000Z.tap", "tenth newest is the oldest kept");
+  assert.ok(fs.existsSync(path.join(pruneDir, "unrelated.txt")));
+  assert.ok(fs.existsSync(path.join(pruneDir, history.LAST_FILE)));
+});
+
+test("npm test writes last.tap, keeps the console reporter, and passes the exit status through", () => {
+  const fs = require("node:fs");
+  const os = require("node:os");
+  const path = require("node:path");
+  const { spawnSync } = require("node:child_process");
+  const history = require("../tools/lib/failure-history");
+  const ROOT = path.join(__dirname, "..");
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), "fs-runner-"));
+  try {
+    const passing = path.join(work, "pass.test.js");
+    const failing = path.join(work, "fail.test.js");
+    fs.writeFileSync(passing, "const { test } = require('node:test');\ntest('fine', () => {});\n");
+    fs.writeFileSync(failing, "const { test } = require('node:test');\ntest('broke', () => { throw new Error('x'); });\n");
+    const results = path.join(work, "results");
+    // Run under node --test, as the suite is, so NODE_TEST_CONTEXT is set and the
+    // runner must still write the file itself.
+    const env = { ...process.env, FS_TEST_RESULTS_DIR: results };
+    const runner = path.join(ROOT, "tools", "run-tests.js");
+
+    const ok = spawnSync(process.execPath, [runner, passing], { cwd: ROOT, env, encoding: "utf8" });
+    assert.equal(ok.status, 0, ok.stderr);
+    assert.match(fs.readFileSync(path.join(results, "last.tap"), "utf8"), /^ok 1 - fine/m);
+    assert.match(ok.stdout, /pass\s+1\b/, "the spec reporter still writes the console summary");
+    assert.deepEqual(history.listFailed(results), []);
+
+    const bad = spawnSync(process.execPath, [runner, failing], { cwd: ROOT, env, encoding: "utf8" });
+    assert.equal(bad.status, 1, "the child's exit status is the wrapper's");
+    assert.match(fs.readFileSync(path.join(results, "last.tap"), "utf8"), /^not ok 1 - broke/m);
+    const archived = history.listFailed(results);
+    assert.equal(archived.length, 1, "a failing run is archived");
+    assert.match(bad.stderr, /failure recorded at .*failed-.*\.tap/);
+    assert.equal(
+      fs.readFileSync(path.join(results, archived[0]), "utf8"),
+      fs.readFileSync(path.join(results, "last.tap"), "utf8"),
+      "the archive is the TAP of the failing run"
+    );
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
+});
+
+test("the console output is the reporter plain node --test prints, so the CI log does not change", () => {
+  const fs = require("node:fs");
+  const os = require("node:os");
+  const path = require("node:path");
+  const { spawnSync } = require("node:child_process");
+  const ROOT = path.join(__dirname, "..");
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), "fs-console-"));
+  try {
+    const fixture = path.join(work, "console.test.js");
+    fs.writeFileSync(fixture, "const { test } = require('node:test');\ntest('one', () => {});\ntest('two', () => { throw new Error('two'); });\n");
+    const env = { ...process.env, FS_TEST_RESULTS_DIR: path.join(work, "results") };
+    // Both children must see a non-TTY stdout, as CI does, and neither may inherit
+    // the reporter channel of this very test run.
+    delete env.NODE_TEST_CONTEXT;
+    const plain = spawnSync(process.execPath, ["--test", fixture], { cwd: ROOT, env, encoding: "utf8" });
+    const wrapped = spawnSync(process.execPath, [path.join(ROOT, "tools", "run-tests.js"), fixture], { cwd: ROOT, env, encoding: "utf8" });
+    // Durations and counts vary run to run; the shape of the log must not.
+    const shape = (text) => text.replace(/\d+(\.\d+)?/g, "N");
+    assert.equal(shape(wrapped.stdout), shape(plain.stdout));
+    assert.equal(wrapped.status, plain.status);
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
+});

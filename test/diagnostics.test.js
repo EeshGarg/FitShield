@@ -321,7 +321,20 @@ function diagnosticsPage({ messages = "en", answer } = {}) {
     isNaN, parseInt, parseFloat,
     // The page waits 4s for a worker that never answers. The wait is the
     // behaviour under test, not its duration.
-    setTimeout: (fn, ms) => setTimeout(fn, ms >= 1000 ? 5 : ms),
+    //
+    // Only for a worker that NEVER answers. When the harness answers (on a 0 ms
+    // timer), compressing the page's 4 s deadline to 5 ms put two real timers in
+    // a race that a loaded machine can lose: the deadline wins, the page paints
+    // its failure text, and the domain check reads as "could not check" for
+    // reasons unrelated to the code. An answered page gets its real deadline,
+    // unref'd so it never holds the process open; the answer always beats it.
+    setTimeout: (fn, ms) => {
+      if (ms < 1000) { return setTimeout(fn, ms); }
+      if (answer === undefined) { return setTimeout(fn, 5); }
+      const timer = setTimeout(fn, ms);
+      if (timer && timer.unref) { timer.unref(); }
+      return timer;
+    },
     clearTimeout,
     setInterval: () => 0,
     clearInterval() {}
@@ -587,7 +600,7 @@ test("the domain check reports in the user's language, whichever answer comes ba
     await settleUntil(() => {
       const shown = page.byId.get("test-result").textContent;
       return shown.length > 0 && !/^Checking/.test(shown);
-    });
+    }, { timeoutMs: 30000 });
 
     const result = page.byId.get("test-result").textContent;
 

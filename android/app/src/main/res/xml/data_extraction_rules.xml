@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ backup and device-to-device transfer rules.
+
+  Decision: FitShield copies NOTHING off the device via Android backup, for either
+  channel. The product is local-first with no accounts, and the privacy notes
+  promise that nothing leaves the device. The consent key (accessibility
+  disclosure) must be given on the device that enables the service, and the
+  prefs-schema meta file must stay paired with the prefs it describes, so a
+  partial restore is worse than none. User settings travel only through the
+  explicit Export / Import backup file, which filters device-local keys.
+  allowBackup="false" in the manifest says the same thing; these rules make the
+  Android 12+ behaviour explicit instead of implied.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </device-transfer>
+</data-extraction-rules>

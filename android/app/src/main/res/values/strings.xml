@@ -1,5 +1,41 @@
 <resources>
     <string name="app_name">FitShield</string>
     <string name="accessibility_summary">Pause before opening blocked food-delivery &amp; fast-food apps</string>
+    <string name="keepalive_channel_name">App blocking</string>
+    <string name="keepalive_notification_title">FitShield app blocking is active</string>
+    <string name="keepalive_notification_text">Keeping the mindful pause ready in the background.</string>
+    <string name="export_chooser_title">Export FitShield settings</string>
+    <string name="export_saved">Settings backup saved</string>
+    <string name="export_write_failed">Export failed: the file could not be written. Nothing was saved.</string>
+    <string name="export_no_handler">Export failed: no app on this device can save or share a file.</string>
+    <string name="import_save_failed">Import failed: the settings could not be saved. Your current settings were not changed.</string>
+    <string name="native_consent_required">Read and accept the app-blocking disclosure first.</string>
+    <string name="native_save_failed">Could not save that setting. Check the free space on your device.</string>
+    <string name="native_blocked_url">That link cannot be opened.</string>
+    <string name="native_no_activity">FitShield is not ready. Reopen the app and try again.</string>
+    <string name="native_cannot_open">This device has no screen for that action.</string>
+    <string name="block_reopen_failed">Unlocked, but FitShield could not reopen the app. Open it from your launcher.</string>
+    <string name="import_no_file_picker">No file picker available</string>
+    <string name="import_dialog_title">Import settings</string>
+    <string name="import_dialog_confirm">Import</string>
+    <string name="import_dialog_cancel">Cancel</string>
+    <plurals name="import_dialog_message">
+        <item quantity="one">Import %1$d setting from this backup? It will replace the matching setting on this device.</item>
+        <item quantity="other">Import %1$d settings from this backup? They will replace the matching settings on this device.</item>
+    </plurals>
+    <plurals name="import_dialog_skipped_note">
+        <item quantity="one"> (%1$d unrecognised or invalid entry will be ignored.)</item>
+        <item quantity="other"> (%1$d unrecognised or invalid entries will be ignored.)</item>
+    </plurals>
+    <plurals name="import_done">
+        <item quantity="one">Imported %1$d setting</item>
+        <item quantity="other">Imported %1$d settings</item>
+    </plurals>
+    <string name="import_done_skipped_suffix">, skipped %1$d</string>
+    <string name="import_failed">Import failed: %1$s. Your current settings were not changed.</string>
+    <string name="import_reason_too_large">file is too large</string>
+    <string name="import_reason_newer">backup is from a newer FitShield; update the app</string>
+    <string name="import_reason_no_settings">no valid FitShield settings found</string>
+    <string name="import_reason_invalid">not a valid FitShield backup</string>
     <string name="accessibility_description">FitShield shows a mindful pause when you open a food-delivery or fast-food app you chose to block. It only reads which app comes to the foreground — never screen content, text, messages, or passwords — and nothing leaves your device.</string>
 </resources>

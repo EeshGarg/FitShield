@@ -130,16 +130,59 @@
     return Promise.resolve(out);
   }
 
+  // Native action methods return {"action","ok","reason"?} as JSON (see the RESULT
+  // CONTRACT in WebAppBridge.kt). An older bridge returns nothing, and that must
+  // keep meaning "no failure was reported" — so only an explicit ok:false is a
+  // failure; undefined, "", or text that is not an object are treated as success.
+  function parseResult(raw) {
+    if (raw === null || raw === undefined || raw === "") return null;
+    if (typeof raw === "object") return raw;
+    try {
+      const r = JSON.parse(raw);
+      return r && typeof r === "object" ? r : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Run a native action, never throwing: a bridge call that throws is a failed
+  // action ("bridge_error"), not a crashed UI.
+  function callNative(fn) {
+    try {
+      return parseResult(fn());
+    } catch (e) {
+      return { ok: false, reason: "bridge_error" };
+    }
+  }
+
+  function failure(result) {
+    const err = new Error("FitShield native action failed: " + (result.reason || "unknown"));
+    err.reason = result.reason || "unknown";
+    err.action = result.action || "";
+    err.nativeResult = result;
+    return err;
+  }
+
+  // Resolve when every call reported success (or reported nothing); otherwise
+  // reject with the FIRST failure, after still attempting the rest so one bad key
+  // cannot silently drop its neighbours.
+  function settle(results) {
+    const bad = results.find((r) => r && r.ok === false);
+    return bad ? Promise.reject(failure(bad)) : Promise.resolve();
+  }
+
+  // storageSetChecked waits for the write to reach disk, so a full disk is
+  // reported instead of lost; an older bridge without it uses storageSet.
+  function writeKey(k, json) {
+    return A.storageSetChecked ? A.storageSetChecked(k, json) : A.storageSet(k, json);
+  }
+
   function storageSet(obj) {
-    Object.keys(obj || {}).forEach((k) => {
-      A.storageSet(k, JSON.stringify(obj[k]));
-    });
-    return Promise.resolve();
+    return settle(Object.keys(obj || {}).map((k) => callNative(() => writeKey(k, JSON.stringify(obj[k])))));
   }
 
   function storageRemove(keys) {
-    (Array.isArray(keys) ? keys : [keys]).forEach((k) => A.storageRemove(k));
-    return Promise.resolve();
+    return settle((Array.isArray(keys) ? keys : [keys]).map((k) => callNative(() => A.storageRemove(k))));
   }
 
   // ---- values that cannot change while this process lives -------------------
@@ -166,7 +209,7 @@
       get: storageGet,
       set: storageSet,
       remove: storageRemove,
-      clear: () => { A.storageClear(); return Promise.resolve(); },
+      clear: () => settle([callNative(() => A.storageClear())]),
       // Single WebView context: no cross-context change events needed. The UI
       // re-reads after actions / on resume.
       onChanged: () => {}
@@ -201,6 +244,11 @@
     appBlocking: {
       available: true,
       accessibilityEnabled: () => Promise.resolve(!!(A.accessibilityEnabled && A.accessibilityEnabled())),
+      // Device facts for the restricted-settings help. Each resolves null when
+      // the bridge predates the method (older APKs) or the call throws, so the
+      // page falls back to showing the help rather than guessing.
+      sdkInt: () => { try { const v = typeof A.sdkInt === "function" ? Number(A.sdkInt()) : NaN; return Promise.resolve(Number.isFinite(v) ? v : null); } catch (e) { return Promise.resolve(null); } },
+      installedFromPlayStore: () => { try { return Promise.resolve(typeof A.installedFromPlayStore === "function" ? A.installedFromPlayStore() === true : null); } catch (e) { return Promise.resolve(null); } },
       // openSettings does nothing until consentGiven() is true. Google's
       // prominent-disclosure rules require the explanation to be shown in the
       // app and accepted by an affirmative action BEFORE the request, so the
@@ -287,8 +335,13 @@
       // Export collects all settings/stats and hands them to the Android share
       // sheet (permission-free). Import opens the system document picker; the
       // native side merges the backup and reloads the UI when the user confirms.
-      export: () => { A.exportSettings(); return Promise.resolve(); },
-      import: () => { if (A.importSettings) { A.importSettings(); } return Promise.resolve({ supported: true }); }
+      // Resolve with the start result ({ok:false, reason} when it could not start).
+      // The final outcome arrives later as the `fitshield:native-result` event.
+      export: () => Promise.resolve(callNative(() => A.exportSettings()) || { ok: true }),
+      import: () => {
+        const r = A.importSettings ? callNative(() => A.importSettings()) : null;
+        return Promise.resolve(Object.assign({ supported: true }, r || {}));
+      }
     },
 
     theme: {

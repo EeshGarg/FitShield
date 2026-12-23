@@ -199,11 +199,16 @@ const between = (src, from, to) => {
 };
 const importBody = between(mainActivity, "private fun importSettingsFrom", "private fun encodeForStore");
 const encodeBody = between(mainActivity, "private fun encodeForStore", "private fun toast");
-const exportBody = between(bridge, "fun exportSettings()", "fun importSettings");
+// Export moved from WebAppBridge.exportSettings into BackupExport.build.
+const backupExport = stripKt(fs.readFileSync(path.join(KT, "BackupExport.kt"), "utf8"));
+const exportBody = between(backupExport, "fun build(context: Context)", "fun writeVerified");
+const settingsSchema = stripKt(fs.readFileSync(path.join(KT, "SettingsSchema.kt"), "utf8"));
 
 test("regression: Android import never restores the accessibility-disclosure consent key, and export never writes it", () => {
   assert.match(importBody, /if \(key == WebAppBridge\.ACCESSIBILITY_CONSENT_KEY\) continue/);
-  assert.match(exportBody, /k == ACCESSIBILITY_CONSENT_KEY \|\| k in SettingsJson\.DEVICE_LOCAL_KEYS\) return@forEach/);
+  assert.match(exportBody, /k == WebAppBridge\.ACCESSIBILITY_CONSENT_KEY \|\| k in SettingsJson\.DEVICE_LOCAL_KEYS\) return@forEach/);
+  // The schema table is a second line of defence: it refuses the consent key and device-local keys.
+  assert.match(settingsSchema, /key != WebAppBridge\.ACCESSIBILITY_CONSENT_KEY && key !in SettingsJson\.DEVICE_LOCAL_KEYS/);
   assert.match(settingsJson, /DEVICE_LOCAL_KEYS[^=]*=\s*setOf\(\s*WebAppBridge\.ACCESSIBILITY_CONSENT_KEY/);
 });
 
@@ -224,6 +229,10 @@ test("regression: Android import is key-filtered, excludes device-local state an
 test("regression: Android import JSON-quotes bare strings (typed/extension) and keeps JSON text only for legacy 1.0 exports", () => {
   const stringArm = encodeBody.split("\n").find((l) => /is String ->/.test(l)) || "";
   assert.match(stringArm, /if \(legacy && SettingsJson\.isJsonText\(value\)\) value\.trim\(\) else JSONObject\.quote\(value\)/);
+  // Legacy JSON text is decoded before schema sanitising; the result is always stored through
+  // encodeForStore(checked, false), so a typed String is JSON-quoted, never stored bare.
+  assert.match(importBody, /if \(legacy && raw is String && SettingsJson\.isJsonText\(raw\)\) raw = SettingsJson\.parseStored\(raw\)/);
+  assert.match(importBody, /accepted\[key\] = encodeForStore\(checked, false\)/);
   assert.match(importBody, /val legacy = backup\.optString\("valueFormat"\) != "typed" &&\s*backup\.optInt\("schema", 1\) == 1 && !backup\.has\("keyCount"\)/);
   assert.match(exportBody, /\.put\("valueFormat", "typed"\)/);
   assert.match(exportBody, /\.put\("keyCount", settings\.length\(\)\)/);
