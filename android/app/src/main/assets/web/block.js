@@ -12,6 +12,14 @@
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const t = (k, s) => (self.FitShieldI18n ? self.FitShieldI18n.t(k, s) : k);
+  // Localized string with an English fallback (t() answers with the KEY when a
+  // catalog lacks it). The fallback takes $1..$9 placeholders like a catalog message.
+  const tr = (key, fallback, subs) => {
+    const value = t(key, subs);
+    if (value && value !== key) return value;
+    const list = subs == null ? [] : (Array.isArray(subs) ? subs : [subs]);
+    return String(fallback).replace(/\$([1-9])|\$\$/g, (m, n) => (m === "$$" ? "$" : (list[Number(n) - 1] == null ? "" : String(list[Number(n) - 1]))));
+  };
 
   function locale() {
     const ui = (self.FitShieldI18n && self.FitShieldI18n.getLanguage) ? self.FitShieldI18n.getLanguage() : "";
@@ -55,40 +63,52 @@
   // with tools/generate-android-packages.js APP_CATEGORIES by
   // test/android-controls.test.js — a missing entry silently borrows fast_food's
   // tone, and a surplus entry is copy no blocked app can ever reach.
+  //
+  // The WORDS live in the locale catalogs (androidBlockTitle<Category> takes the
+  // app name as $1, androidBlockMessage<Category>); the English here is the
+  // fallback for a catalog that does not have them yet. The category NAME on the
+  // badge is not here: it comes from FitShieldI18n.categoryName.
   const COPY = {
     delivery: {
-      label: "Food delivery",
-      title: (n) => `Skip the ${n} order?`,
+      titleKey: "androidBlockTitleDelivery",
+      title: "Skip the $1 order?",
+      messageKey: "androidBlockMessageDelivery",
       message: "Delivery fees, tips, and the wait add up fast. A quick homemade option is minutes away — and the numbers below are proof it's working."
     },
     fast_food: {
-      label: "Fast food",
-      title: (n) => `Pause before ${n}`,
+      titleKey: "androidBlockTitleFastFood",
+      title: "Pause before $1",
+      messageKey: "androidBlockMessageFastFood",
       message: "The craving passes fast. Something lighter you make yourself will feel better in twenty minutes. Here's an idea to get you started."
     },
     restaurant: {
-      label: "Restaurant",
-      title: (n) => `Pause before ${n}`,
+      titleKey: "androidBlockTitleRestaurant",
+      title: "Pause before $1",
+      messageKey: "androidBlockMessageRestaurant",
       message: "A mindful minute now. You've already saved plenty by cooking in — keep the streak going."
     },
     grocery: {
-      label: "Groceries",
-      title: (n) => `Opening ${n}?`,
+      titleKey: "androidBlockTitleGrocery",
+      title: "Opening $1?",
+      messageKey: "androidBlockMessageGrocery",
       message: "A quick pause before you shop. Stick to what you planned — your stats below show it pays off."
     },
     coffee: {
-      label: "Coffee",
-      title: (n) => `Skip the ${n} run?`,
+      titleKey: "androidBlockTitleCoffee",
+      title: "Skip the $1 run?",
+      messageKey: "androidBlockMessageCoffee",
       message: "A cup made at home costs pennies and skips the queue. The numbers below show how fast it adds up."
     },
     dessert: {
-      label: "Dessert",
-      title: (n) => `Pause before ${n}`,
+      titleKey: "androidBlockTitleDessert",
+      title: "Pause before $1",
+      messageKey: "androidBlockMessageDessert",
       message: "Sweet cravings pass quickly. A moment now beats the sugar dip later — here's a lighter idea."
     },
     meal_kit: {
-      label: "Meal kit",
-      title: (n) => `Opening ${n}?`,
+      titleKey: "androidBlockTitleMealKit",
+      title: "Opening $1?",
+      messageKey: "androidBlockMessageMealKit",
       message: "You likely have what you need already. Something simple from your own kitchen wins — your stats prove it."
     }
   };
@@ -130,7 +150,7 @@
     // exact fault renderReason above was rewritten to stop committing.
     // scheduleAlwaysSummary already says it, and already ships in all 83 locales.
     el.textContent = s.scheduleEnabled
-      ? `On your schedule · ${s.scheduleStart || "18:00"}–${s.scheduleEnd || "23:00"}`
+      ? tr("androidScheduleWindow", "On your schedule · $1–$2", [s.scheduleStart || "18:00", s.scheduleEnd || "23:00"])
       : t("scheduleAlwaysSummary", []);
   }
 
@@ -242,10 +262,9 @@
   }
   function startTimer(seconds, unlockMinutes, appName) {
     const btn = $("openAnyway");
-    const open = t("openButton");   // reuse the extension's already-translated "Open"
     const enable = () => {
       btn.disabled = false;
-      btn.textContent = `${open} ${appName}`;
+      btn.textContent = tr("androidOpenApp", "Open $1", [appName]);
     };
     if (!seconds || seconds <= 0) { enable(); return; }
     let left = seconds;
@@ -257,7 +276,7 @@
       if (left <= 0) { enable(); return; }
       // Countdown lives in the button label (there is no separate ring); the
       // verb is localized and the app name / seconds stay verbatim.
-      btn.textContent = `${open} ${appName} · ${left}s`;
+      btn.textContent = tr("androidOpenAppCountdown", "Open $1 · $2s", [appName, String(left)]);
       left -= 1;
       setTimeout(tick, 1000);
     };
@@ -266,7 +285,7 @@
 
   function start() {
     const meta = info();
-    const name = meta.displayName || "this app";
+    const name = meta.displayName || tr("androidThisApp", "this app");
     // TONE is keyed on the app grouping — COPY has one entry per Settings pill,
     // and the grouping is the thing that always resolves to one of them.
     const copy = copyFor(meta.category);
@@ -274,9 +293,9 @@
     // bubble-tea shop reads "Tea", not "Fast food". Swapping the COPY table for
     // FitShieldI18n.categoryName fixed the mechanism but kept feeding it the
     // grouping, so on a device that tea shop was still labelled "Fast food".
-    $("catLabel").textContent = categoryName(foodCategory(meta)) || copy.label;
-    $("title").textContent = copy.title(name);
-    $("message").textContent = copy.message;
+    $("catLabel").textContent = categoryName(foodCategory(meta)) || categoryName(meta.category) || tr("androidMindfulPause", "Mindful pause");
+    $("title").textContent = tr(copy.titleKey, copy.title, [name]);
+    $("message").textContent = tr(copy.messageKey, copy.message);
     // The REASON names the switch that caused the interruption, so it stays on
     // the grouping — AppBlockPolicy.categoryEnabled switches on exactly that, and
     // "Tea apps are blocked" would send the user hunting for a Tea pill that
@@ -290,10 +309,8 @@
     renderRecipe();
     startTimer(Number(meta.timerSeconds), Number(meta.unlockMinutes) || 5, name);
 
-    // Localized button labels — reuse the extension's already-translated keys, so
-    // non-English users get real translations with no Android-only locale strings.
-    $("notNow").textContent = t("warningBackButton");
-    $("openFs").textContent = `${t("openButton")} FitShield`;
+    // The buttons carry data-i18n in block.html, so they are already localized by
+    // the time this runs ("Go back" is the extension's own key).
 
     $("notNow").addEventListener("click", () => { if (AB) AB.leave(); });
     $("openAnyway").addEventListener("click", () => { if (AB && !$("openAnyway").disabled) AB.unlock(Number(meta.unlockMinutes) || 5); });

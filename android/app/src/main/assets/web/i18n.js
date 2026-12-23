@@ -427,7 +427,10 @@
 
         const value = t(data[key]);
 
-        if (value) {
+        // t() answers with the KEY when nothing resolves. Writing that would
+        // replace the authored English fallback with a raw identifier, so an
+        // unresolved key leaves the markup as it was.
+        if (value && value !== data[key]) {
           TARGETS[i][2](element, value);
         }
       }

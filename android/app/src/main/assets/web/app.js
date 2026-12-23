@@ -10,6 +10,16 @@
 
   const fs = self.fitshield;
   const t = (k, s) => (self.FitShieldI18n ? self.FitShieldI18n.t(k, s) : k);
+  // Localized string with an English fallback. FitShieldI18n.t answers with the
+  // KEY when nothing resolves, so a string whose key is not in a catalog yet
+  // would otherwise render as an identifier. The fallback also takes $1..$9
+  // placeholders, exactly as a catalog message does.
+  const tr = (key, fallback, subs) => {
+    const value = t(key, subs);
+    if (value && value !== key) return value;
+    const list = subs == null ? [] : (Array.isArray(subs) ? subs : [subs]);
+    return String(fallback).replace(/\$([1-9])|\$\$/g, (m, n) => (m === "$$" ? "$" : (list[Number(n) - 1] == null ? "" : String(list[Number(n) - 1]))));
+  };
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   // Write only when there is something different to write — the rule
@@ -25,20 +35,21 @@
   // failed storage write. Both end up here, in one polite live region, so a failed
   // save is never presented as a success. Writing the same text twice is a no-op,
   // so the event and the rejection of one failure announce once.
+  // reason -> [message key, English fallback]
   const NATIVE_FAILURES = {
-    consent_required: "Read and accept the accessibility explanation first.",
-    no_activity: "FitShield isn\u2019t ready for that right now. Try again.",
-    cannot_open: "Couldn\u2019t open that on this device.",
-    blocked_url: "That link can\u2019t be opened from FitShield.",
-    protected_key: "That setting can\u2019t be changed from here.",
-    save_failed: "Couldn\u2019t save that. Your phone\u2019s storage may be full.",
-    write_failed: "Couldn\u2019t write the backup file. Pick another location and try again.",
-    no_handler: "No app on this phone can handle that.",
-    too_large: "That file is too large to be a FitShield backup.",
-    newer_format: "That backup was made by a newer version of FitShield. Update FitShield and try again.",
-    no_settings: "That file has no FitShield settings in it.",
-    invalid_backup: "That file isn\u2019t a valid FitShield backup.",
-    bridge_error: "Couldn\u2019t reach the app. Try again."
+    consent_required: ["androidFailureConsentRequired", "Read and accept the accessibility explanation first."],
+    no_activity: ["androidFailureNoActivity", "FitShield isn\u2019t ready for that right now. Try again."],
+    cannot_open: ["androidFailureCannotOpen", "Couldn\u2019t open that on this device."],
+    blocked_url: ["androidFailureBlockedUrl", "That link can\u2019t be opened from FitShield."],
+    protected_key: ["androidFailureProtectedKey", "That setting can\u2019t be changed from here."],
+    save_failed: ["androidFailureSaveFailed", "Couldn\u2019t save that. Your phone\u2019s storage may be full."],
+    write_failed: ["androidFailureWriteFailed", "Couldn\u2019t write the backup file. Pick another location and try again."],
+    no_handler: ["androidFailureNoHandler", "No app on this phone can handle that."],
+    too_large: ["androidFailureTooLarge", "That file is too large to be a FitShield backup."],
+    newer_format: ["androidFailureNewerFormat", "That backup was made by a newer version of FitShield. Update FitShield and try again."],
+    no_settings: ["androidFailureNoSettings", "That file has no FitShield settings in it."],
+    invalid_backup: ["androidFailureInvalidBackup", "That file isn\u2019t a valid FitShield backup."],
+    bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."]
   };
   let toastTimer;
   // While a modal dialog is open the page behind it (including #nativeToast) is
@@ -71,10 +82,11 @@
     toastTimer = setTimeout(() => { node.textContent = ""; }, 9000);
   }
   function nativeFailureText(reason, action) {
-    if (reason === "no_handler" && action === "exportSettings") return "No app on this phone can save or share the backup.";
-    if (reason === "no_handler" && action === "importSettings") return "This phone has no file picker to choose a backup with.";
-    if (reason === "save_failed" && action === "importSettings") return "Couldn\u2019t save the imported settings. Your phone\u2019s storage may be full.";
-    return NATIVE_FAILURES[reason] || "Something went wrong. Try again.";
+    if (reason === "no_handler" && action === "exportSettings") return tr("androidFailureNoHandlerExport", "No app on this phone can save or share the backup.");
+    if (reason === "no_handler" && action === "importSettings") return tr("androidFailureNoHandlerImport", "This phone has no file picker to choose a backup with.");
+    if (reason === "save_failed" && action === "importSettings") return tr("androidFailureSaveFailedImport", "Couldn\u2019t save the imported settings. Your phone\u2019s storage may be full.");
+    const known = NATIVE_FAILURES[reason];
+    return known ? tr(known[0], known[1]) : tr("androidFailureGeneric", "Something went wrong. Try again.");
   }
   function onNativeResult(detail) {
     if (!detail || typeof detail !== "object") return;
@@ -153,6 +165,7 @@
     appBlockingOn = enabled;
     let a11y = false;
     try { a11y = !!(await fs.appBlocking.accessibilityEnabled()); } catch (e) {}
+    const lang = self.FitShieldI18n && self.FitShieldI18n.getLanguage ? self.FitShieldI18n.getLanguage() : "";
 
     // IMMUTABLE for the life of the process, so derived once rather than per
     // tick: `rulesVersion` is the APK's own version string. (The shim memoises
@@ -165,7 +178,7 @@
       statusMetaDrawn = !!version;
     }
 
-    const sig = `${enabled}|${a11y}`;
+    const sig = `${enabled}|${a11y}|${lang}`;   // language: the text below is localized
     if (sig === statusSig) return;
     statusSig = sig;
 
@@ -177,9 +190,9 @@
 
     // The switch being on is not the same as blocking: without the accessibility
     // service nothing is paused, so the text must not open with "On".
-    $("statusText").textContent = !enabled ? "Off"
-      : (a11y ? "On — blocking apps" : "Switched on, but not blocking yet — turn on the accessibility service");
-    $("toggle").textContent = enabled ? "Disable FitShield" : "Enable FitShield";
+    $("statusText").textContent = !enabled ? tr("androidStatusOff", "Off")
+      : (a11y ? tr("androidStatusOn", "On — blocking apps") : tr("androidStatusNeedsService", "Switched on, but not blocking yet — turn on the accessibility service"));
+    $("toggle").textContent = enabled ? tr("androidDisableButton", "Disable FitShield") : tr("androidEnableButton", "Enable FitShield");
   }
 
   // ---- stats (observed counts only; parity with the extension) -------------
@@ -400,8 +413,8 @@
     const count = $("recipeCount");
     if (failed) {
       // A load failure is not "0 alternatives": say so and offer a retry.
-      if (count) count.textContent = "Couldn’t load the alternatives.";
-      const retry = el("button", "secondary", "Try again");
+      if (count) count.textContent = tr("androidAltsLoadFailed", "Couldn’t load the alternatives.");
+      const retry = el("button", "secondary", tr("androidTryAgain", "Try again"));
       retry.addEventListener("click", () => renderRecipes());
       wrap.replaceChildren(retry);
       return;
@@ -428,8 +441,10 @@
         : all;
       if (count) {
         count.textContent = query
-          ? `${matches.length} of ${all.length} alternatives match “${search.value.trim()}”.`
-          : `${all.length} alternative${all.length === 1 ? "" : "s"}.`;
+          ? tr("androidAltsMatchCount", "$1 of $2 alternatives match “$3”.", [String(matches.length), String(all.length), search.value.trim()])
+          : (all.length === 1
+            ? tr("androidAltsCountOne", "1 alternative.")
+            : tr("androidAltsCount", "$1 alternatives.", [String(all.length)]));
       }
       wrap.replaceChildren();
       matches.forEach(renderRecipeCard);
@@ -533,20 +548,20 @@
         || (o.native || "").toLowerCase().includes(q)
         || nameOf(o).toLowerCase().includes(q)
         || o.value.toLowerCase().includes(q));
-      if (!matches.length) { list.appendChild(el("li", "item muted", "No matches")); return; }
+      if (!matches.length) { list.appendChild(el("li", "item muted", tr("noLanguagesMatch", "No languages match that search."))); return; }
       matches.slice(0, 80).forEach((o) => {
         const name = nameOf(o);
         const label = (o.native && o.native !== name) ? `${o.native} · ${name}` : name;
         const row = el("li", "item");
         row.append(el("span", null, label));
         const on = o.value === cur;
-        const pill = el("button", on ? "pill on" : "pill", on ? "✓" : "Use");
+        const pill = el("button", on ? "pill on" : "pill", on ? "✓" : tr("languageUseButton", "Use"));
         pill.dataset.lang = o.value;
         pill.setAttribute("aria-pressed", String(on));
-        pill.setAttribute("aria-label", `${name}${on ? " (selected)" : ""}`);
+        pill.setAttribute("aria-label", on ? tr("androidItemSelected", "$1 (selected)", [name]) : name);
         pill.addEventListener("click", async () => {
           await i18n.setLanguage(o.value, { persist: true }); // re-localizes static labels
-          refresh(); renderRecipes(); draw(); // re-render dynamic strings
+          draw(); // the dynamic strings elsewhere redraw from the onChange handler in start()
           const again = list.querySelector(`button[data-lang="${o.value}"]`);
           if (again) again.focus();   // draw() rebuilt the list; keep the user's place
         });
@@ -563,16 +578,17 @@
   // through #resetNote (role=status) together with what the action removes, so the
   // label change on the button is not the only signal.
   function armConfirm(btn, action, removes) {
-    let armed = false, timer;
-    const orig = btn.textContent;
+    let armed = false, timer, orig = "";
     const note = $("resetNote");
     const say = (m) => { if (note) note.textContent = m; };
     btn.addEventListener("click", async () => {
       if (!armed) {
+        // Read at the tap, not at wiring: the label follows the chosen language.
+        orig = btn.textContent;
         armed = true;
-        btn.textContent = "Tap again to confirm";
-        say(`${orig}: this removes ${removes}. Tap the button again within 3 seconds to confirm.`);
-        timer = setTimeout(() => { armed = false; btn.textContent = orig; say(`${orig} cancelled. Nothing was changed.`); }, 3000);
+        btn.textContent = tr("androidResetTapAgain", "Tap again to confirm");
+        say(tr("androidResetArmed", "$1: this removes $2. Tap the button again within 3 seconds to confirm.", [orig, removes()]));
+        timer = setTimeout(() => { armed = false; btn.textContent = orig; say(tr("androidResetCancelled", "$1 cancelled. Nothing was changed.", [orig])); }, 3000);
         return;
       }
       clearTimeout(timer); armed = false; btn.textContent = orig;
@@ -599,12 +615,12 @@
     // removal list so "Reset settings" sweeps it instead of orphaning it.
     const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
     const note = (m) => { $("resetNote").textContent = m; };
-    armConfirm($("resetStats"), async () => { if (!(await saved(fs.storage.remove(STATS)))) { note("Stats were not reset."); return; } note("Stats reset."); refresh(); },
-      "your counts of paused apps and the most-blocked-apps list; settings stay");
-    armConfirm($("resetSettings"), async () => { if (!(await saved(fs.storage.remove(SETTINGS)))) { note("Settings were not reset."); return; } note("Settings reset. Reloading…"); setTimeout(() => location.reload(), 500); },
-      "your timer, schedule, blocked categories, per-app choices, unlocks, theme and the most-blocked-apps list; other stats stay");
-    armConfirm($("factoryReset"), async () => { if (!(await saved(fs.storage.clear()))) { note("Factory reset did not complete."); return; } note("Factory reset. Reloading…"); setTimeout(() => location.reload(), 500); },
-      "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice");
+    armConfirm($("resetStats"), async () => { if (!(await saved(fs.storage.remove(STATS)))) { note(tr("androidStatsNotReset", "Stats were not reset.")); return; } note(tr("androidStatsReset", "Stats reset.")); refresh(); },
+      () => tr("androidResetRemovesStats", "your counts of paused apps and the most-blocked-apps list; settings stay"));
+    armConfirm($("resetSettings"), async () => { if (!(await saved(fs.storage.remove(SETTINGS)))) { note(tr("androidSettingsNotReset", "Settings were not reset.")); return; } note(tr("resetDoneNotice", "Done. Reloading…")); setTimeout(() => location.reload(), 500); },
+      () => tr("androidResetRemovesSettings", "your timer, schedule, blocked categories, per-app choices, unlocks, theme and the most-blocked-apps list; other stats stay"));
+    armConfirm($("factoryReset"), async () => { if (!(await saved(fs.storage.clear()))) { note(tr("androidFactoryNotReset", "Factory reset did not complete.")); return; } note(tr("resetDoneNotice", "Done. Reloading…")); setTimeout(() => location.reload(), 500); },
+      () => tr("androidResetRemovesFactory", "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice"));
   }
 
   // ---- tilting tiles (Aero/One-UI press tilt; reduced-motion aware) --------
@@ -663,6 +679,10 @@
   // the stats but none of the permission rows, so a granted permission stayed
   // shown as "Off" until the app was backgrounded and brought back.
   let refreshPermissionStatuses = () => {};
+  // Redraw hooks for text that is built once and not on the poll; the language
+  // change handler in start() calls them.
+  let appCountDraw = () => {};
+  let appListDraw = () => {};
 
   // Mirrors the stored `appBlockingEnabled`, defaulting ON like AppBlockPolicy.
   // Held here rather than re-read inside refreshStatuses so renderAppBlocking
@@ -701,17 +721,17 @@
       wrap.dataset.mark = sig;
       wrap.classList.toggle("on", on);
       const tspan = wrap.querySelector(".t");
-      if (tspan) tspan.textContent = `${label} · ${on ? "On" : "Off"}`;
+      if (tspan) tspan.textContent = tr("androidLabelState", "$1 · $2", [label, on ? tr("androidStateOn", "On") : tr("androidStateOff", "Off")]);
     }
     async function refreshStatuses() {
       let a11y = false, overlay = false;
       try { a11y = await ab.accessibilityEnabled(); } catch (e) {}
       try { overlay = await ab.overlayEnabled(); } catch (e) {}
-      mark("stAccessibility", a11y, "Accessibility service");
-      mark("stOverlay", overlay, "Display over other apps");
+      mark("stAccessibility", a11y, tr("androidAccessibilityService", "Accessibility service"));
+      mark("stOverlay", overlay, tr("androidDisplayOverApps", "Display over other apps"));
       setText($("a11yStatus"), a11y
-        ? "Accessibility service is on — app blocking can run."
-        : "Turn on the FitShield accessibility service to block apps. It only reads which app comes to the front — never screen content.");
+        ? tr("androidA11yOn", "Accessibility service is on — app blocking can run.")
+        : tr("androidA11yOff", "Turn on the FitShield accessibility service to block apps. It only reads which app comes to the front — never screen content."));
       $("a11yOpen").hidden = a11y;
       $("overlayCard").hidden = overlay;   // shown only when the permission is missing
 
@@ -724,8 +744,7 @@
         setup.hidden = a11y || !appBlockingOn;
         if (!setup.hidden) {
           setText($("appBlockSetupText"),
-            "To pause food apps on this phone, FitShield needs Android's " +
-            "accessibility service — it only reads which app comes to the front, never screen content.");
+            tr("androidSetupText", "To pause food apps on this phone, FitShield needs Android's accessibility service — it only reads which app comes to the front, never screen content."));
         }
       }
 
@@ -741,7 +760,7 @@
         $("notifOpen").hidden = notifications;
         if (!notifications) {
           setText($("notifStatus"),
-            "Notifications are turned off for FitShield, so the optional background-reliability notification cannot be shown.");
+            tr("androidNotifOff", "Notifications are turned off for FitShield, so the optional background-reliability notification cannot be shown."));
         }
       }
       // Optional background-protection status (battery-optimization exemption).
@@ -749,8 +768,8 @@
         let unrestricted = false;
         try { unrestricted = await ab.batteryUnrestricted(); } catch (e) {}
         setText($("batteryStatus"), unrestricted
-          ? "Battery: unrestricted — the background service won't be paused."
-          : "Battery: optimized. For best reliability, set FitShield to unrestricted.");
+          ? tr("androidBatteryUnrestricted", "Battery: unrestricted — the background service won't be paused.")
+          : tr("androidBatteryOptimized", "Battery: optimized. For best reliability, set FitShield to unrestricted."));
         $("batteryOpen").hidden = unrestricted;
       }
     }
@@ -832,10 +851,13 @@
     // it.
     try {
       const n = await ab.packageCount();
-      setText($("appBlockCount"), n
-        ? `${n} app${n === 1 ? "" : "s"} can be blocked (more brands added over time).`
-        : "No apps can be blocked on this build — FitShield could not read its bundled app list, so app blocking " +
-          "is inactive. Reinstalling the app should restore it.");
+      // Redrawn on a language change, from the same count.
+      appCountDraw = () => setText($("appBlockCount"), n
+        ? (n === 1
+          ? tr("androidAppCountOne", "1 app can be blocked (more brands added over time).")
+          : tr("androidAppCount", "$1 apps can be blocked (more brands added over time).", [String(n)]))
+        : tr("androidAppCountZero", "No apps can be blocked on this build — FitShield could not read its bundled app list, so app blocking is inactive. Reinstalling the app should restore it."));
+      appCountDraw();
     } catch (e) {}
 
     // Read the key for EVERY pill, not a hand-written subset. This listed four of
@@ -890,23 +912,24 @@
       if (failed) {
         // A load failure is not "no apps": say what happened and offer a retry.
         const row = el("li", "item");
-        row.append(el("span", null, "Couldn’t load the app list."));
-        const retry = el("button", "secondary", "Try again");
+        row.append(el("span", null, tr("androidAppListFailed", "Couldn’t load the app list.")));
+        const retry = el("button", "secondary", tr("androidTryAgain", "Try again"));
         retry.addEventListener("click", () => { search.removeEventListener("input", draw); renderAppList(); });
         row.appendChild(retry);
         list.appendChild(row);
         return;
       }
       const matches = apps.filter((a) => !q || String(a.displayName).toLowerCase().includes(q) || String(a.brandId).includes(q));
-      if (!matches.length) { list.appendChild(el("li", "item muted", apps.length ? "No matches" : "No apps mapped yet.")); return; }
+      if (!matches.length) { list.appendChild(el("li", "item muted", apps.length ? tr("androidNoMatches", "No matches") : tr("androidNoAppsMapped", "No apps mapped yet."))); return; }
       matches.slice(0, 60).forEach((a) => {
         const row = el("li", "item");
         row.append(el("span", null, a.displayName));
         const on = !allowed.has(a.brandId);   // "on" = blocked
-        const pill = el("button", on ? "pill on" : "pill", on ? "Blocked" : "Allowed");
+        const stateText = on ? tr("androidBlocked", "Blocked") : tr("androidAllowed", "Allowed");
+        const pill = el("button", on ? "pill on" : "pill", stateText);
         pill.dataset.brand = a.brandId;
         pill.setAttribute("aria-pressed", String(on));
-        pill.setAttribute("aria-label", `${a.displayName}: ${on ? "Blocked" : "Allowed"}`);
+        pill.setAttribute("aria-label", tr("androidLabelColon", "$1: $2", [a.displayName, stateText]));
         pill.addEventListener("click", async () => {
           const wasAllowed = allowed.has(a.brandId);
           if (wasAllowed) allowed.delete(a.brandId); else allowed.add(a.brandId);
@@ -923,6 +946,7 @@
       });
     }
     search.addEventListener("input", draw);
+    appListDraw = draw;
     draw();
   }
 
@@ -951,7 +975,7 @@
   }
 
   async function start() {
-    if (!fs || !fs.blocking) { $("statusText").textContent = "Platform bridge unavailable."; return; }
+    if (!fs || !fs.blocking) { $("statusText").textContent = tr("androidBridgeUnavailable", "Platform bridge unavailable."); return; }
     renderWelcome();
     wire();
     renderTheme();
@@ -977,6 +1001,19 @@
     // is stale on resume" and "two thirds of the screen is". It is registered
     // here, unconditionally, rather than behind renderAppBlocking's early return.
     document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+
+    // A language change re-localizes the static markup by itself (i18n.js); this
+    // redraws the text this file builds. It is fired by setLanguage, whichever
+    // surface asked for the change.
+    if (self.FitShieldI18n && self.FitShieldI18n.onChange) {
+      self.FitShieldI18n.onChange(() => {
+        refresh();
+        renderRecipes();
+        appCountDraw();
+        appListDraw();
+        refreshPermissionStatuses();
+      });
+    }
 
     // THE POLL STAYS, AT THE SAME PERIOD. ARCHITECTURE.md records why: the
     // permission rows are polled rather than latched because Android publishes no
