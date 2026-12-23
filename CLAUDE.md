@@ -32,9 +32,14 @@ Docs: [`docs/README.md`](docs/README.md) is the index. Then
 [`ARCHITECTURE.md`](ARCHITECTURE.md), [`docs/MAINTAINING.md`](docs/MAINTAINING.md)
 and [`docs/GLOSSARY.md`](docs/GLOSSARY.md).
 
-Scope: FitShield 1.0 is the final feature release. This is maintenance mode —
-fixes and policy compliance only, no new features. The lane map in §4 says who
-owns which files; agent definitions are in [`.claude/agents/`](.claude/agents/).
+Scope: FitShield is in **active engineering** (§7). 1.0 shipped on every
+platform and is the foundation, not the finish: improve correctness, reliability,
+usability, accessibility, performance, privacy and maturity across the
+extension, the Android app, the engine and the website, inside the product scope
+and invariants in §6. The lane map in §4 says who owns which files; agent
+definitions are in [`.claude/agents/`](.claude/agents/). Operations (CI,
+toolchains, offloaded execution, storage, efficiency) are in
+[`DevOps.md`](DevOps.md).
 
 ---
 
@@ -118,8 +123,8 @@ rather than merely present, and a person answering the four questions in
 Before writing any item down as external, try it. These never justify leaving
 unrelated repository work unfinished.
 
-FitShield 1.0 is the final feature release; afterwards the project is in
-maintenance mode (fixes and policy compliance only, no new features).
+The project is in active engineering (§7); maturity is measured against
+[`docs/MATURITY.md`](docs/MATURITY.md), never declared.
 
 ---
 
@@ -143,11 +148,16 @@ explicit do-not-edit list.
 | `ui-ux-engineer` | page markup, `<style>` blocks, page scripts and layout CSS (`extension/popup.*`, `settings.*`, `warning.*`, `welcome.*`, `whats-new.*`, `diagnostics.*`, `ambient.js`, `i18n.js`, `currency.js`, `recipes.js`, `languages.js`, `fitshield-layout.css`); `extension/icons/**`; `android/app/src/main/res/**` |
 | `privacy-security-engineer` | `extension/fitshield-core.js`, `extension/background.js`, the engine support modules (`backup.js`, `preferences.js`, `blocklist.js`, `blocklist-records.js`, `browser-shim.js`), `extension/manifest.json` permissions and wiring, `FS Engine/**` (canonical engine source), Android Kotlin `android/app/src/main/java/**` and `android/app/src/androidTest/**`, `AndroidManifest.xml`, `android/app/build.gradle`, `android/build.gradle` |
 | `build-infrastructure-engineer` | `build.js`, `tools/**` (except the locale tools above), `test/**`, `package.json` (except `version`), `.github/**`, `.gitignore`, Gradle wrapper and settings files (`android/gradle.properties`, `android/settings.gradle`, `android/gradlew*`, `android/gradle/wrapper/**`); runs generators for synced and generated copies (`extension/blocklists`, `extension/data`, `android/app/src/main/assets/android-packages.json`, and the copied files in `android/app/src/main/assets/web/`) |
-| `release-engineer` | `changelog/**`, version fields (`package.json` `version`, `extension/manifest.json` `version`), and all documentation not listed against another lane: `docs/**` (including `docs/history/**`, except `docs/LOCALIZATION.md`), root `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CONSUMERS.md`, `LICENSE`, `DATA_LICENSE.md`, `BRANDING_LICENSE.md`, `android/README.md`, `brand/**` |
+| `release-engineer` | `changelog/**`, version fields (`package.json` `version`, `extension/manifest.json` `version`), and all documentation not listed against another lane: `docs/**` (except `docs/LOCALIZATION.md` and `docs/history/**`), root `DevOps.md`, root `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CONSUMERS.md`, `LICENSE`, `DATA_LICENSE.md`, `BRANDING_LICENSE.md`, `android/README.md`, `brand/**` |
 | `qa-engineer` | adversarial verification; adds new files under `test/**` only (edits to existing tests go to `build-infrastructure-engineer`) |
+| `repository-historian` | `docs/history/**` (including `LESSONS.md`): architecture and decision history, institutional continuity |
+| `git-historian` | nothing tracked — read-only analysis of commits, regressions, reverts and deleted implementations; hands findings to `repository-historian` and the owning lane |
+| `efficiency-engineer` | nothing tracked — measures build, test, runtime and agent cost and hands measured proposals to the owning lane |
+| `storage-engineer` | nothing tracked — audits repository and working-copy storage; may delete only untracked, regenerable local artifacts after verifying they can be regenerated |
 
 Every file under `docs/` has exactly one owner: `docs/LOCALIZATION.md` belongs to
-`localization-engineer`, every other `docs/**` file to `release-engineer`. There
+`localization-engineer`, `docs/history/**` to `repository-historian`, every other
+`docs/**` file to `release-engineer`. There
 is no separate docs lane. `extension/manifest.json` is written by two lanes
 (`privacy-security-engineer` for permissions and wiring, `release-engineer` for
 `version`), so the version bump is serialized after any permissions or wiring
@@ -218,3 +228,42 @@ A green suite is necessary, not sufficient. Reason about behaviour.
   safe on missing or malformed input.
 - **Scope discipline.** FitShield is a blocker and a decision-friction tool. It is
   not a fitness app, calorie tracker, meal planner, or social product.
+
+---
+
+## 7. Active engineering
+
+FitShield is not in maintenance mode. 1.0 is a foundation that still needs
+substantial refinement, and the work is to find everything that makes the
+product feel unfinished, inconsistent or harder to use than it should be, and fix
+it. That covers the Android app's architecture, UX, visual consistency, battery
+and memory use, permissions and error recovery; engine correctness; platform
+compatibility; installation and updates; documentation; and release maturity.
+
+- **Product scope still holds (§6).** New capability is welcome when it makes
+  FitShield a better blocker and decision-friction tool. It is never a fitness,
+  calorie, meal-planning or social feature, and never relaxes an invariant:
+  permissions, no network, no telemetry, no dependencies, no silent data loss.
+- **One canonical engine.** `FS Engine/` is the only engine implementation.
+  `extension/blocklist.js`, the Android web copies and the public engine mirror
+  are generated from it; none may become independently maintained. Improve
+  generation, sync and parity tests rather than patching a copy.
+- **Never idle on a running job.** While a test, build, CI run or benchmark runs,
+  start the next independent piece of work in its own branch or worktree. Work
+  that could not yet be tested is reported as untested, never as verified.
+- **Commit meaningful units promptly.** One logical change per commit; no empty
+  commits, artificial fragmentation or churn. One writer per component (§4).
+- **Repeated reasoning becomes a mechanism.** When the same check or fix is done
+  by hand twice, turn it into a script, test or validator.
+- **Routine reports are not stopping points.** Report, then continue.
+
+## 8. Release maturity
+
+Maturity is earned against measurable criteria in
+[`docs/MATURITY.md`](docs/MATURITY.md) (stability, correctness, usability,
+privacy, performance, recovery), each with the command or evidence that proves
+it. A status label (beta, stable, 1.x) changes only when its criteria are met and
+evidenced — never to imply progress. Signing keys, user data and production
+credentials are never read, copied or committed outside an owner-run signed
+release.
+

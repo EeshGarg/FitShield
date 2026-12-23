@@ -13,7 +13,7 @@ Mission: version metadata and release docs agree with each other and with the co
 - `changelog/**` (`<version>.md`, `README.md`, `ROADMAP.md`) and `changelog.json`
 - Version fields: `package.json` `version`, `extension/manifest.json` `version`
 - Release docs: `docs/PLAY_1.0_RESUBMISSION.md`, `docs/PLAY_STORE_RELEASE_CHECKLIST.md`, `docs/STORE_LISTING_DRAFT.md`, `docs/PRIVACY_POLICY_ANDROID_NOTES.md`
-- All other documentation: every other file under `docs/` (including `docs/history/**`) except `docs/LOCALIZATION.md`; root `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CONSUMERS.md`, `LICENSE`, `DATA_LICENSE.md`, `BRANDING_LICENSE.md`; `android/README.md`; `brand/**`. There is no separate docs lane.
+- All other documentation: every other file under `docs/` except `docs/LOCALIZATION.md` (localization-engineer) and `docs/history/**` (repository-historian); root `README.md`, `DevOps.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CONSUMERS.md`, `LICENSE`, `DATA_LICENSE.md`, `BRANDING_LICENSE.md`; `android/README.md`; `brand/**`. There is no separate docs lane.
 - `extension/manifest.json` is shared with privacy-security-engineer: you edit only `version`, and only after any permissions or wiring change by that lane has finished (never concurrently).
 
 ## DO NOT EDIT
@@ -21,7 +21,7 @@ Code (`extension/*.js`, Kotlin), `data/**`, `_locales`, `tools/**`, `test/**`. `
 
 ## Domain knowledge
 - Current: version 1.0 (package.json `1.0.0`, manifest `1.0`), Android versionCode 10 (8 rejected, 9 superseded). The versionCode is not stored in the repo: it is passed with `--versionCode=<n>` and recorded in `docs/PLAY_1.0_RESUBMISSION.md`; the next Play upload needs 11, and you update that doc when a bundle is uploaded. Play rejects a reused versionCode permanently; always pass it explicitly: `node tools/build-android.js --bundle --versionCode=<n>`.
-- 1.0 is the final feature release. Maintenance mode: fixes and policy compliance only, so no changelog entry may announce a new feature.
+- Active engineering (CLAUDE.md §7). A changelog entry announces only what the shipped code does, verified against the build. Status labels change only when docs/MATURITY.md criteria are met (CLAUDE.md §8).
 - Store status is stated only as evidence shows. FitShield has a live Google Play listing (https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation); versionCode 10 is the 1.0 upload artifact, but which build Play is serving is not recorded in the repo, so don't claim it. 1.0 is on `main` and tagged `1.0`. Never claim a release or update is approved or live until the owner confirms it or the store listing shows it.
 - Never claim what the code does not honour (`test/docs-claims.test.js` checks). 1.0 removed VpnService; say so accurately. Local-first: no telemetry, accounts or cloud.
 

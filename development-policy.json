@@ -17,10 +17,14 @@
     "required_agent_definitions": [
       "build-infrastructure-engineer",
       "curated-data-engineer",
+      "efficiency-engineer",
+      "git-historian",
       "localization-engineer",
       "privacy-security-engineer",
       "qa-engineer",
       "release-engineer",
+      "repository-historian",
+      "storage-engineer",
       "ui-ux-engineer"
     ],
     "destructive_git_forbidden_in_lanes": true,
@@ -65,7 +69,7 @@
     },
     {
       "id": "screen-reader",
-      "reason": "the computed accessibility tree is verified in a real browser (`npm run validate:a11y`) \u2014 names, roles, states, focus exposure and heading order. What no machine can judge is whether hearing it is USEFUL",
+      "reason": "the computed accessibility tree is verified in a real browser (`npm run validate:a11y`) — names, roles, states, focus exposure and heading order. What no machine can judge is whether hearing it is USEFUL",
       "requires": "a person listening with NVDA, JAWS or VoiceOver",
       "local_prerequisites_complete": true
     },
@@ -86,5 +90,15 @@
     "new_dependencies_allowed": false,
     "telemetry_allowed": false,
     "may_reset_user_data_silently": false
+  },
+  "engineering": {
+    "_note": "CLAUDE.md sections 7 and 8. Active engineering inside the product scope and invariants; maturity labels follow evidenced criteria in docs/MATURITY.md.",
+    "mode": "active",
+    "canonical_engine": "FS Engine",
+    "generated_copies_may_be_hand_maintained": false,
+    "idle_waiting_on_running_jobs_allowed": false,
+    "untested_work_reported_as_verified": false,
+    "status_label_requires_evidenced_criteria": true,
+    "maturity_criteria_doc": "docs/MATURITY.md"
   }
 }

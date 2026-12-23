@@ -37,6 +37,6 @@ Page markup and styles (ui-ux-engineer), `extension/_locales/**`, `data/**`, `to
 - You may `git add` / `git commit` only your exact owned paths, and only when the coordinator asks.
 - No new dependencies, network calls, telemetry or accounts. Permissions stay exactly `storage`, `declarativeNetRequest`, `alarms`.
 - Never silently reset user data; migrations are idempotent, versioned and safe on missing or malformed input.
-- Maintenance mode: 1.0 is the final feature release; fixes and policy compliance only.
+- Active engineering (CLAUDE.md §7): improve correctness, reliability, usability, accessibility, performance and maturity inside the product scope and invariants. While a job runs, start the next independent task; report untested work as untested.
 - Return findings in your final message, not in a report file. It may not contain an open, remaining or follow-up section for work still doable here.
 - Done means: tests 0 failures, validators 0 errors (never loosened), Chrome and Firefox packages build, no dead control, no known data-loss path, no claim the code does not honour.

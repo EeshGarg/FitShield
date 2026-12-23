@@ -44,3 +44,6 @@ CLAUDE.local.md
 /site/
 /engine-mirror/
 /releases/
+
+# Local, untracked agent roles (organization-internal coordination)
+/.claude/agents/local-*.md
