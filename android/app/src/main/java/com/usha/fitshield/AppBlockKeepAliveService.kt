@@ -29,9 +29,27 @@ class AppBlockKeepAliveService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        startForeground(NOTIF_ID, buildNotification())
+        // A null intent is the system re-creating a START_STICKY service after it was
+        // killed. If the user has since switched the keep-alive off (or reset the
+        // app) there is nothing to resume.
+        if (intent == null && !enabledInPrefs()) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
+        // From the background (a sticky restart) Android 12+ can refuse a foreground
+        // start, and a missing grant can raise SecurityException. Neither may crash
+        // the process: give up quietly. MainActivity.onResume starts it again.
+        val started = runCatching { startForeground(NOTIF_ID, buildNotification()) }.isSuccess
+        if (!started) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
         return START_STICKY
     }
+
+    private fun enabledInPrefs(): Boolean =
+        getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+            .getString("keepAliveEnabled", null)?.trim('"') == "true"
 
     private fun buildNotification(): Notification {
         val channelId = "fitshield_keepalive"

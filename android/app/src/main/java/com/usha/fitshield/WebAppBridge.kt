@@ -18,9 +18,15 @@ import org.json.JSONObject
  * - accessibility*, overlay*, notification*, battery*, keepAlive* -> state and
  *   deep links for the app-blocking permissions and the opt-in keep-alive.
  */
-class WebAppBridge(private val activity: AppCompatActivity) {
+class WebAppBridge(host: AppCompatActivity) {
 
-    private val context: Context = activity.applicationContext
+    // Weak: the WebView (and with it this bridge) can briefly outlive the Activity.
+    // A strong reference would pin a destroyed Activity; once it is gone the
+    // methods that need it simply do nothing.
+    private val hostRef = java.lang.ref.WeakReference(host)
+    private val activity: AppCompatActivity? get() = hostRef.get()
+
+    private val context: Context = host.applicationContext
     private val prefs = context.getSharedPreferences("fitshield", Context.MODE_PRIVATE)
 
     /**
@@ -35,7 +41,7 @@ class WebAppBridge(private val activity: AppCompatActivity) {
      * for the number on screen to disagree with the number in effect, which is what
      * lets app.js treat 0 as the honest signal that the dataset did not load.
      */
-    private val packages by lazy { PackageBlocklist.fromAssets(context) }
+    private val packages: PackageBlocklist get() = PackageBlocklist.shared(context)
 
     // ---- storage (backs fitshield.storage) ----------------------------------
 
@@ -80,17 +86,31 @@ class WebAppBridge(private val activity: AppCompatActivity) {
 
     @JavascriptInterface
     fun storageSet(key: String, value: String) {
+        // The consent record is written only by recordAccessibilityConsent().
+        if (key == ACCESSIBILITY_CONSENT_KEY) return
         prefs.edit().putString(key, value).apply()
     }
 
     @JavascriptInterface
     fun storageRemove(key: String) {
+        // ...and withdrawn only by clearAccessibilityConsent().
+        if (key == ACCESSIBILITY_CONSENT_KEY) return
         prefs.edit().remove(key).apply()
     }
 
     @JavascriptInterface
     fun storageClear() {
-        prefs.edit().clear().apply()
+        // "Factory reset" erases settings, custom sites and stats. The accessibility
+        // consent is none of those: it records what the user agreed to on this
+        // device, and the system-level service stays enabled regardless, so wiping
+        // it would only send an existing user back through the disclosure for no
+        // reason. Withdrawing it is the explicit clearAccessibilityConsent().
+        val consent = prefs.getString(ACCESSIBILITY_CONSENT_KEY, null)
+        val editor = prefs.edit().clear()
+        if (consent != null) editor.putString(ACCESSIBILITY_CONSENT_KEY, consent)
+        editor.apply()
+        // keepAliveEnabled was just erased, so the service must not outlive its switch.
+        runCatching { AppBlockKeepAliveService.stop(context) }
     }
 
     @JavascriptInterface
@@ -115,12 +135,17 @@ class WebAppBridge(private val activity: AppCompatActivity) {
     @JavascriptInterface
     fun accessibilityEnabled(): Boolean {
         return runCatching {
+            // The global accessibility master switch must be on, and our service must
+            // appear in the list as exactly this component (a substring match would
+            // also accept another package that merely contains our name).
+            if (Settings.Secure.getInt(context.contentResolver, Settings.Secure.ACCESSIBILITY_ENABLED, 0) != 1) {
+                return false
+            }
             val flat = Settings.Secure.getString(
                 context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
             ) ?: return false
-            flat.split(":").any {
-                it.contains(context.packageName) && it.contains("FitShieldAccessibilityService")
-            }
+            val ours = android.content.ComponentName(context, FitShieldAccessibilityService::class.java)
+            flat.split(':').any { android.content.ComponentName.unflattenFromString(it.trim()) == ours }
         }.getOrDefault(false)
     }
 
@@ -140,9 +165,9 @@ class WebAppBridge(private val activity: AppCompatActivity) {
     @JavascriptInterface
     fun openAccessibilitySettings() {
         if (!accessibilityConsentGiven()) return
-        activity.runOnUiThread {
+        activity?.runOnUiThread {
             runCatching {
-                activity.startActivity(
+                activity?.startActivity(
                     Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             }
@@ -186,16 +211,16 @@ class WebAppBridge(private val activity: AppCompatActivity) {
     /** Open this app's notification settings. */
     @JavascriptInterface
     fun openNotificationSettings() {
-        activity.runOnUiThread {
+        activity?.runOnUiThread {
             runCatching {
-                activity.startActivity(
+                activity?.startActivity(
                     Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                         .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             }.onFailure {
                 runCatching {
-                    activity.startActivity(
+                    activity?.startActivity(
                         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     )
@@ -212,16 +237,16 @@ class WebAppBridge(private val activity: AppCompatActivity) {
     /** Open the "display over other apps" permission screen for this app. */
     @JavascriptInterface
     fun openOverlaySettings() {
-        activity.runOnUiThread {
+        activity?.runOnUiThread {
             runCatching {
-                activity.startActivity(
+                activity?.startActivity(
                     Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}"))
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             }.onFailure {
                 // Fallback: some OEMs reject the package-scoped intent — open the list.
                 runCatching {
-                    activity.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    activity?.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
             }
         }
@@ -256,7 +281,7 @@ class WebAppBridge(private val activity: AppCompatActivity) {
     @JavascriptInterface
     fun setKeepAlive(on: Boolean) {
         prefs.edit().putString("keepAliveEnabled", on.toString()).apply()
-        activity.runOnUiThread {
+        activity?.runOnUiThread {
             // The keep-alive is the one thing that posts a notification, so this
             // is where Android 13+ is asked for permission to show it.
             if (on) (activity as? MainActivity)?.requestNotificationPermission()
@@ -279,14 +304,14 @@ class WebAppBridge(private val activity: AppCompatActivity) {
      *  ACTION_REQUEST_… dialog, which would require an extra permission). */
     @JavascriptInterface
     fun openBatterySettings() {
-        activity.runOnUiThread {
+        activity?.runOnUiThread {
             runCatching {
-                activity.startActivity(
+                activity?.startActivity(
                     Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             }.onFailure {
                 runCatching {
-                    activity.startActivity(
+                    activity?.startActivity(
                         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     )
@@ -299,14 +324,8 @@ class WebAppBridge(private val activity: AppCompatActivity) {
     fun openUrl(url: String) {
         // Only https links with a host are opened; anything else from the web layer is ignored.
         val parsed = runCatching { Uri.parse(url) }.getOrNull() ?: return
-        if (parsed.scheme != "https" || parsed.host.isNullOrEmpty()) return
-        activity.runOnUiThread {
-            runCatching {
-                activity.startActivity(
-                    Intent(Intent.ACTION_VIEW, parsed).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
-            }
-        }
+        if (!WebViewSecurity.isOpenableExternally(parsed)) return
+        activity?.runOnUiThread { activity?.let { WebViewSecurity.openHttps(it, parsed) } }
     }
 
     /** Export all local settings + stats as a JSON backup via the system share
@@ -331,12 +350,12 @@ class WebAppBridge(private val activity: AppCompatActivity) {
             .put("exportedAt", java.time.Instant.now().toString())
             .put("keyCount", settings.length())
             .put("settings", settings)
-        activity.runOnUiThread {
+        activity?.runOnUiThread {
             runCatching {
                 val send = Intent(Intent.ACTION_SEND).setType("application/json")
                     .putExtra(Intent.EXTRA_TITLE, "fitshield-settings.json")
                     .putExtra(Intent.EXTRA_TEXT, backup.toString(2))
-                activity.startActivity(Intent.createChooser(send, "Export FitShield settings"))
+                activity?.startActivity(Intent.createChooser(send, "Export FitShield settings"))
             }
         }
     }
@@ -347,7 +366,7 @@ class WebAppBridge(private val activity: AppCompatActivity) {
      *  Permission-free (Storage Access Framework): no storage permission needed. */
     @JavascriptInterface
     fun importSettings() {
-        activity.runOnUiThread { (activity as? MainActivity)?.requestImportSettings() }
+        activity?.runOnUiThread { (activity as? MainActivity)?.requestImportSettings() }
     }
 
     companion object {

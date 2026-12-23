@@ -1,0 +1,78 @@
+package com.usha.fitshield
+
+import android.app.Activity
+import android.content.Context
+import android.net.Uri
+import android.webkit.JavascriptInterface
+import org.json.JSONArray
+import org.json.JSONObject
+import java.lang.ref.WeakReference
+
+/**
+ * The reduced `Android` bridge for the block screen.
+ *
+ * block.html loads android-shim.js, i18n.js, recipes.js, theme.js and block.js.
+ * Between them they call exactly these native methods: storageGet /
+ * storageGetMany (settings, stats, language), storageSet (the language choice),
+ * storageKeys (the shim's get-all path), getVersion, getUiLanguage and openUrl
+ * (the fitshield.net link). Nothing else is reachable from this screen: no
+ * storageClear / storageRemove, no import / export, no keep-alive switch, no
+ * consent recorder or withdrawal, no settings deep links. The screen's own
+ * actions (unlock, leave, open FitShield) live on the separate `AndroidBlock`
+ * bridge in [BlockActivity].
+ *
+ * Writes are further limited: [SettingsJson.DEVICE_LOCAL_KEYS] (the accessibility
+ * consent, active app unlocks, the keep-alive switch, ...) can never be written
+ * from here, so a page that somehow ran in this WebView could not grant itself an
+ * unlock or forge consent.
+ *
+ * Holds the Activity weakly so a retained bridge cannot keep a destroyed Activity alive.
+ */
+class BlockPageBridge(activity: Activity) {
+
+    private val activityRef = WeakReference(activity)
+    private val context: Context = activity.applicationContext
+    private val prefs = context.getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+
+    @JavascriptInterface
+    fun storageGet(key: String): String? = prefs.getString(key, null)
+
+    @JavascriptInterface
+    fun storageGetMany(keysJson: String): String {
+        val keys = runCatching { JSONArray(keysJson) }.getOrNull() ?: JSONArray()
+        val out = JSONObject()
+        for (i in 0 until keys.length()) {
+            val key = keys.optString(i, "")
+            if (key.isEmpty()) continue
+            val value = runCatching { prefs.getString(key, null) }.getOrNull() ?: continue
+            out.put(key, value)
+        }
+        return out.toString()
+    }
+
+    @JavascriptInterface
+    fun storageSet(key: String, value: String) {
+        if (key in SettingsJson.DEVICE_LOCAL_KEYS) return
+        prefs.edit().putString(key, value).apply()
+    }
+
+    @JavascriptInterface
+    fun storageKeys(): String = JSONArray(prefs.all.keys.toList()).toString()
+
+    @JavascriptInterface
+    fun getVersion(): String =
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+            .getOrDefault("") ?: ""
+
+    @JavascriptInterface
+    fun getUiLanguage(): String =
+        context.resources.configuration.locales[0].toLanguageTag().replace('-', '_')
+
+    @JavascriptInterface
+    fun openUrl(url: String) {
+        val parsed = runCatching { Uri.parse(url) }.getOrNull() ?: return
+        if (!WebViewSecurity.isOpenableExternally(parsed)) return
+        val activity = activityRef.get() ?: return
+        activity.runOnUiThread { WebViewSecurity.openHttps(activity, parsed) }
+    }
+}

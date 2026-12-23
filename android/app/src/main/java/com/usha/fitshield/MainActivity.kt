@@ -11,8 +11,6 @@ import android.os.Bundle
 import android.util.Log
 import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
-import android.webkit.WebResourceRequest
-import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -21,7 +19,6 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.webkit.WebViewAssetLoader
-import androidx.webkit.WebViewClientCompat
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -37,6 +34,7 @@ import org.json.JSONObject
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private var importDialog: AlertDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,14 +57,8 @@ class MainActivity : AppCompatActivity() {
         webView.setBackgroundColor(Color.TRANSPARENT)   // let the app gradient show behind the bars
         setContentView(webView)
 
-        webView.settings.javaScriptEnabled = true
-        webView.settings.domStorageEnabled = true
-        webView.webViewClient = object : WebViewClientCompat() {
-            override fun shouldInterceptRequest(
-                view: WebView,
-                request: WebResourceRequest
-            ): WebResourceResponse? = assetLoader.shouldInterceptRequest(request.url)
-        }
+        WebViewSecurity.harden(webView)
+        webView.webViewClient = WebViewSecurity.client(this, assetLoader)
         webView.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(m: ConsoleMessage): Boolean {
                 if (BuildConfig.DEBUG) Log.d("FitShieldWeb", "${m.messageLevel()} ${m.message()} @${m.sourceId()}:${m.lineNumber()}")
@@ -74,8 +66,43 @@ class MainActivity : AppCompatActivity() {
             }
         }
         webView.addJavascriptInterface(WebAppBridge(this), "Android")
-        webView.loadUrl("https://appassets.androidplatform.net/assets/web/index.html")
+        webView.loadUrl(WebViewSecurity.START_URL)
+    }
 
+    override fun onResume() {
+        super.onResume()
+        webView.onResume()
+        reconcileKeepAlive()
+    }
+
+    override fun onPause() {
+        webView.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        importDialog?.dismiss()
+        importDialog = null
+        WebViewSecurity.destroy(webView, "Android")
+        super.onDestroy()
+    }
+
+    /**
+     * Make the keep-alive foreground service match the user's saved choice.
+     *
+     * The switch is a stored preference, but the service it controls does not
+     * survive a reboot or an app update (FitShield declares no boot receiver and
+     * no RECEIVE_BOOT_COMPLETED), so "on" could silently mean "not running". Opening
+     * the app is the one moment that is both foreground (a foreground service may
+     * start) and user-initiated, so reconcile here. Never throws.
+     */
+    private fun reconcileKeepAlive() {
+        val on = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+            .getString("keepAliveEnabled", null)?.trim('"') == "true"
+        runCatching {
+            if (on) AppBlockKeepAliveService.start(applicationContext)
+            else AppBlockKeepAliveService.stop(applicationContext)
+        }
     }
 
     /**
@@ -165,7 +192,8 @@ class MainActivity : AppCompatActivity() {
 
         result.onSuccess { accepted ->
             val count = accepted.size
-            AlertDialog.Builder(this)
+            importDialog?.dismiss()
+            importDialog = AlertDialog.Builder(this)
                 .setTitle("Import settings")
                 .setMessage("Import $count settings from this backup? They will replace the matching settings on this device.")
                 .setPositiveButton("Import") { _, _ ->
