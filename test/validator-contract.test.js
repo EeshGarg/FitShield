@@ -631,32 +631,26 @@ test("every packaging contract ARCHITECTURE.md claims has a live audit", () => {
   });
 });
 
-test("every audit named in validate-all is reachable and returns a reporter", async () => {
-  // Reachability, not a full run. This used to call validateAll(), which now
-  // launches Chromium AND Firefox — two browsers, inside a suite that runs its
-  // files in parallel. The ports clashed and the failure had nothing to do with
-  // the contract being checked.
-  //
-  // The browser-driven audits are exercised by `npm run validate` and by their
-  // own tests; what belongs here is that every entry in the list is callable
-  // and answers with a reporter.
-  const { AUDITS } = require("../tools/validate-all.js");
+test("every audit named in validate-all is a distinct function", () => {
+  // Wiring only. The audits are not run here: test/tools.test.js runs every
+  // non-browser audit once and asserts each returns a well-formed reporter, and
+  // `npm run validate` (run by CI through .github/ci/run-validate.js) runs the
+  // browser ones. Running them a third time in this file cost ~50 s and proved
+  // nothing the first run had not. Calling validateAll() from here at all
+  // launched Chromium AND Firefox inside a suite that runs files in parallel,
+  // and the port clashes had nothing to do with the contract being checked.
+  const { AUDITS, BROWSER_AUDITS } = require("../tools/validate-all.js");
 
   assert.ok(AUDITS.length >= 12, `expected the full audit set, got ${AUDITS.length}`);
 
-  const DRIVES_A_BROWSER = new Set(["browserA11yAudit", "announcementAudit", "firefoxAudit"]);
-
+  const names = AUDITS.map((audit) => audit.name);
   for (const audit of AUDITS) {
     assert.equal(typeof audit, "function", "every entry must be callable");
+  }
+  assert.equal(new Set(AUDITS).size, AUDITS.length, "an audit is listed twice");
 
-    if (DRIVES_A_BROWSER.has(audit.name)) {
-      continue;
-    }
-
-    const reporter = await audit();
-    assert.ok(Array.isArray(reporter.errors), `${audit.name} must report errors as an array`);
-    assert.ok(Array.isArray(reporter.warnings), `${audit.name} must report warnings as an array`);
-    assert.equal(typeof reporter.name, "string", `${audit.name} must name itself`);
+  for (const browser of BROWSER_AUDITS) {
+    assert.ok(names.includes(browser), `${browser} is exempted from the in-process run but is not in AUDITS`);
   }
 });
 
