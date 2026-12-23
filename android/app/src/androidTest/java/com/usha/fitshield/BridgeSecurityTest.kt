@@ -57,6 +57,24 @@ class BridgeSecurityTest {
     // ---- finding 12: consent is written only by recordAccessibilityConsent -----
 
     @Test
+    fun pageCannotOverwriteNativeCountersButCanResetThem() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                prefs.edit().putString("blockedVisits", "5").commit()
+                val bridge = WebAppBridge(activity)
+                for (k in listOf("blockedVisits", "blockedByApp", "stats")) {
+                    assertTrue(bridge.storageSet(k, "{}").contains("protected_key"))
+                    assertTrue(bridge.storageSetChecked(k, "{}").contains("protected_key"))
+                }
+                assertEquals("5", bridge.storageGet("blockedVisits"))
+                bridge.storageRemove("blockedVisits")
+                prefs.edit().commit()
+                assertEquals(null, bridge.storageGet("blockedVisits"))
+            }
+        }
+    }
+
+    @Test
     fun consentCannotBeForgedOrErasedThroughGenericStorage() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->

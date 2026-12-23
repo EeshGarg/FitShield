@@ -39,7 +39,7 @@ import org.json.JSONObject
  *  4. Keep the latest one readable via [lastResult] (JSON, or "" before any).
  *
  * Reason codes: consent_required, no_activity, cannot_open, blocked_url,
- * protected_key, invalid_key, invalid_field, invalid_amount, limit_reached, save_failed, write_failed, no_handler, cancelled, too_large,
+ * protected_key, save_failed, write_failed, no_handler, cancelled, too_large,
  * newer_format, no_settings, invalid_backup. Codes are fixed words; no backup
  * content, key values or paths ever appear in a result, toast or log.
  *
@@ -50,16 +50,11 @@ import org.json.JSONObject
  *  - `installedFromPlayStore(): Boolean` is true when this app's installer is
  *    com.android.vending (Play); false for sideloads and on any error.
  *
- * ATOMIC STATS INCREMENT
- *
- *  - `statsIncrement(key, field, by): String` adds `by` (1..1000) to a counter inside
- *    the native stats lock, so concurrent callers and the block screen's own ticks
- *    cannot lose updates and a reset still wins. `key` is blockedVisits or
- *    recipesChosen (pass `field` null or ""), or blockedByApp / blockedByDomain /
- *    blockedByCategory / blockedByCountry (`field` = label, 1..200 chars, no control
- *    characters). Returns `{"action":"statsIncrement","ok":true,"count":<new value>}`
- *    or the failure shape with reason invalid_key, invalid_field, invalid_amount,
- *    limit_reached or save_failed. Counts are clamped to the schema maximum.
+ * COUNTERS: storageSet / storageSetChecked refuse the native-owned counter keys
+ * (blockedVisits, blockedByApp, stats, blockedByDomain/Category/Country) with
+ * `protected_key`, because a page read-modify-write would overwrite increments the
+ * block screen made meanwhile. No page code writes them; storageRemove / storageClear
+ * (resets) are unaffected. See [StatsStore].
  *
  * Export first offers the Storage Access Framework save dialog (CREATE_DOCUMENT,
  * fitshield-settings.json) and falls back to the share sheet only when the device
@@ -134,8 +129,8 @@ class WebAppBridge(host: AppCompatActivity) {
     @JavascriptInterface
     fun storageSet(key: String, value: String): String {
         // The consent record is written only by recordAccessibilityConsent().
-        if (key == ACCESSIBILITY_CONSENT_KEY) return report("storageSet", false, "protected_key")
-        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().putString(key, value).apply() } }
+        if (key == ACCESSIBILITY_CONSENT_KEY || StatsStore.isCounterKey(key)) return report("storageSet", false, "protected_key")
+        return runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).apply() } }
             .fold({ ok("storageSet") }, { report("storageSet", false, "save_failed") })
     }
 
@@ -146,8 +141,8 @@ class WebAppBridge(host: AppCompatActivity) {
      */
     @JavascriptInterface
     fun storageSetChecked(key: String, value: String): String {
-        if (key == ACCESSIBILITY_CONSENT_KEY) return report("storageSetChecked", false, "protected_key")
-        val written = runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().putString(key, value).commit() } }.getOrDefault(false)
+        if (key == ACCESSIBILITY_CONSENT_KEY || StatsStore.isCounterKey(key)) return report("storageSetChecked", false, "protected_key")
+        val written = runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).commit() } }.getOrDefault(false)
         return if (written) ok("storageSetChecked") else report("storageSetChecked", false, "save_failed")
     }
 
@@ -178,20 +173,6 @@ class WebAppBridge(host: AppCompatActivity) {
 
     @JavascriptInterface
     fun storageKeys(): String = JSONArray(prefs.all.keys.toList()).toString()
-
-    /**
-     * Atomic counter increment; see the contract above. The write goes through
-     * [StatsStore.increment] (lock + schema validation), never read-modify-write in JS.
-     */
-    @JavascriptInterface
-    fun statsIncrement(key: String, field: String?, by: Int): String {
-        val r = runCatching { StatsStore.increment(prefs, key, field?.takeIf { it.isNotEmpty() }, by) }
-            .getOrElse { StatsStore.Result(null, "save_failed") }
-        return if (r.ok) resultJson("statsIncrement", true, null, null).let { JSONObject(it).put("count", r.count).toString() }
-        else if (r.reason == "save_failed") report("statsIncrement", false, "save_failed")
-        // Caller errors (bad key/field/amount, full map) are not the user's to fix: no toast.
-        else resultJson("statsIncrement", false, r.reason, null).also { lastResultJson = it }
-    }
 
     // ---- runtime / i18n ------------------------------------------------------
 
