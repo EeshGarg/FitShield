@@ -437,7 +437,23 @@ async function launchFirefox({
     settleConsole: () => Promise.all(originLookups.splice(0)),
     url: (page) => `moz-extension://${uuid}/${page}`,
     async newPage() {
-      const { context } = await send("browsingContext.create", { type: "tab" });
+      // Creating a tab is idempotent in effect (a failed create opens nothing),
+      // and right after startup under load Firefox can answer with an error
+      // while its first browser window is still being set up. Retry only
+      // error responses, for a bounded time, and surface the last real error.
+      const createDeadline = Date.now() + 20000;
+      let context;
+
+      for (;;) {
+        try {
+          ({ context } = await send("browsingContext.create", { type: "tab" }));
+          break;
+        } catch (error) {
+          const answered = /^browsingContext\.create: /.test(error.message);
+          if (!answered || Date.now() > createDeadline) throw error;
+          await sleep(500);
+        }
+      }
 
       return {
         context,
