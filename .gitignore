@@ -48,3 +48,6 @@ CLAUDE.local.md
 # Local, untracked agent roles (organization-internal coordination)
 /.claude/agents/local-*.md
 /.local/
+
+# Test runs: console plus a machine-readable TAP record (tools/run-tests.js).
+/.test-results/

@@ -9,7 +9,7 @@ dependencies).
 ## Run everything
 
 ```bash
-npm test                # the test suite
+npm test                # the test suite (tools/run-tests.js: console + .test-results/ record)
 npm run validate        # node tools/validate-all.js — all 19 audits
 ```
 
@@ -63,6 +63,7 @@ fails `npm run validate` and `npm test` rather than shipping silently.
 | --- | --- | --- |
 | `npm run build` | `../build.js` | validation-gated `dist/chrome/`, `dist/firefox/`, and the store zips |
 | `npm run build:android` | `build-android.js` | stages `dist/android/` and builds a debug APK when the SDK + Gradle are present; `--bundle --versionCode=N` builds the signed release AAB (needs the local, gitignored `android/keystore.properties`) and refuses a bundle whose manifest carries a forbidden permission or service |
+| `npm test` | `run-tests.js` | runs `node --test` with two reporters: spec to the console, TAP to `.test-results/last.tap` on every run. A failing run (non-zero exit or any `not ok`) is also copied to `.test-results/failed-<UTC stamp>.tap`, keeping the newest 10 (`lib/failure-history.js`). Extra arguments go to `node --test`, e.g. `npm test -- test/schedule.test.js`. `FS_TEST_RESULTS_DIR` moves the directory. |
 | `npm run verify:unpacked` | `verify-unpacked.js` | loads a built package and proves the engine blocks a real brand |
 | `npm run locales:status` | `locale-status.js` | translation coverage per locale; `--todo <locale>` writes a worklist |
 | `npm run locales:prune` | `locale-prune.js` | finds (and removes) unreachable locale keys: those no source file references, and those English has dropped but translations still carry |
@@ -81,6 +82,7 @@ tools/
     report.js   # Reporter class + CLI runner
     load.js     # paths, loaders, locale dirs, ISO country set,
                 # country→region map, isApexDomain()
+    failure-history.js # failure records for `npm test` (run-tests.js)
     doc-counts.js # counted figures (audits, test files) shared by the
                   # writer and test/docs-claims.test.js
   validate-all.js               # runs the 19 audits above
