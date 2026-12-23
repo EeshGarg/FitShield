@@ -2404,5 +2404,9 @@
   "androidWelcomePointTheme": {
     "message": "Make it yours: theme colors, language and more below.",
     "description": "Android first-run welcome dialog."
+  },
+  "androidAppListShowing": {
+    "message": "Showing $1 of $2 apps. Search by name to find the rest.",
+    "description": "Android app-blocking panel: under the per-app list when it is cut short. $1 rows shown, $2 apps matching."
   }
 }

@@ -783,3 +783,76 @@ test("app: while a dialog is open failures go to its .dialog-toast, not #nativeT
   assert.match(p.$(TOAST).textContent, /isn.t ready/);
   assert.equal(dt.textContent, "", "dialog toast stays empty after close");
 });
+
+// ---------------------------------------------------------------------------
+// Part 4: the dashboard shows what is true, and all of it
+// ---------------------------------------------------------------------------
+
+test("app: the unlock field shows the length Open anyway will grant after an extension backup restore", async () => {
+  // AppBlockPolicy.unlockMinutes reads appUnlockMinutes and falls back to
+  // passDurationMinutes, which an imported extension backup carries alone. The
+  // field read only appUnlockMinutes and showed 5 while the block screen
+  // granted 15.
+  const p = await loadApp({ a11y: true, stored: { androidWelcomed: true, passDurationMinutes: 15 } });
+  assert.equal(String(p.$("appUnlockMinutes").value), "15");
+});
+
+test("app: an explicit app unlock length still wins over the extension pass length", async () => {
+  const p = await loadApp({ a11y: true, stored: { androidWelcomed: true, appUnlockMinutes: 7, passDurationMinutes: 15 } });
+  assert.equal(String(p.$("appUnlockMinutes").value), "7");
+});
+
+test("app: a stored unlock length is shown inside the range the policy honours", async () => {
+  const p = await loadApp({ a11y: true, stored: { androidWelcomed: true, appUnlockMinutes: 99999 } });
+  const shown = Number(p.$("appUnlockMinutes").value);
+  assert.ok(shown >= 1 && shown <= 240, `showed ${shown}, which AppBlockPolicy would clamp`);
+});
+
+const manyApps = (count) => async () =>
+  Array.from({ length: count }, (_, i) => ({ brandId: `b${i}`, displayName: `App ${String(i).padStart(4, "0")}` }));
+
+test("app: a long app list says how much of it is showing", async () => {
+  const p = await loadApp({ a11y: true, list: manyApps(300), stored: { androidWelcomed: true } });
+  const rows = p.doc.querySelectorAll("#appList button[data-brand]");
+  assert.ok(rows.length > 0 && rows.length < 300, "precondition: the list is capped");
+  assert.match(p.$("appList").textContent, new RegExp(`Showing ${rows.length} of 300 apps`));
+});
+
+test("app: an app the user allowed is listed even when it sorts past the cap", async () => {
+  const p = await loadApp({ a11y: true, list: manyApps(300), stored: { androidWelcomed: true, appAllowBrands: ["b250"] } });
+  const pill = brandPill(p, "b250");
+  assert.ok(pill, "an Allowed app must be visible without searching for it");
+  assert.equal(pill.textContent, "Allowed");
+});
+
+test("app: a short app list has no 'showing' line", async () => {
+  const p = await loadApp({ a11y: true, list: APPS, stored: { androidWelcomed: true } });
+  assert.doesNotMatch(p.$("appList").textContent, /Showing/);
+});
+
+test("app: every language is in the picker without typing", async () => {
+  const p = await loadApp({ a11y: true, stored: { androidWelcomed: true } });
+  const offered = (p.sandbox || p.window || p.ctx || {}).FITSHIELD_LANGUAGE_OPTIONS;
+  const rows = p.doc.querySelectorAll("#langResults button[data-lang]").map((b) => b.dataset.lang);
+  const expected = (offered || []).filter((o) => o.value).length;
+  assert.ok(rows.length >= 83, `only ${rows.length} languages drawn`);
+  if (expected) {
+    assert.equal(rows.length, expected);
+  }
+  ["pt_BR", "sw", "am"].forEach((code) => assert.ok(rows.includes(code), `${code} is not reachable without typing`));
+});
+
+test("app: the corner radius slider can be set to 0", async () => {
+  const p = await loadApp({ a11y: true, stored: { androidWelcomed: true } });
+  const range = p.$("radiusRange");
+  range.value = "0";
+  if (range.dispatch) {
+    await range.dispatch("input");
+  } else {
+    (range._listeners && range._listeners.input || []).forEach((fn) => fn({ target: range }));
+  }
+  await p.settle();
+
+  assert.equal(String(p.$("radiusValue").textContent), "0");
+  assert.equal(p.storage.data.themeColors.radius, 0);
+});
