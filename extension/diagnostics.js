@@ -332,14 +332,20 @@ async function testDomain() {
       );
       out.className = "test-result ok";
     } else {
+      // Why it would open, from the worker's reason. An older worker sends no
+      // reason, and for it "not on the blocklist" is the only thing it checked.
+      const host = [test.host];
+      const why = {
+        switchedOff: () => tOr("diagTestSwitchedOff", "“$1” is on a blocklist you have switched off, so it would open normally.", host),
+        off: () => tOr("diagTestFitShieldOff", "“$1” is on your blocklist, but FitShield is off, so it would open normally.", host),
+        pass: () => tOr("diagTestPass", "“$1” is on your blocklist, but a temporary pass covers it right now, so it would open normally until the pass ends.", host),
+        outsideSchedule: () => tOr("diagTestOutsideSchedule", "“$1” is on your blocklist, but this is outside your scheduled hours, so it would open normally right now.", host)
+      }[test.reason];
+
       writeResult(
         out,
         "✕",
-        tOr(
-          "diagTestOpen",
-          "“$1” is not on the blocklist — it would open normally.",
-          [test.host]
-        )
+        why ? why() : tOr("diagTestOpen", "“$1” is not on the blocklist — it would open normally.", host)
       );
       out.className = "test-result warn";
     }
