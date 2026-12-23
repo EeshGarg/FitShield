@@ -862,5 +862,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "შეკვეთა ადგილზე"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 დაემატა და მორგებული URL-ები ჩაირთო, რათა დაიბლოკოს."
+  },
+  "customSiteSaveFailed": {
+    "message": "ამ საიტის შენახვა ვერ მოხერხდა. თქვენი ბლოკირების სია არ შეცვლილა."
+  },
+  "customSitesLimitReached": {
+    "message": "მიაღწიეთ მორგებული საიტების $1-ის ლიმიტს. წაშალეთ ერთი, რომ სხვა დაამატოთ."
   }
 }

@@ -523,5 +523,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Замовлення на місці"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 додано, а «Власні URL» увімкнено, щоб його було заблоковано."
+  },
+  "customSiteSaveFailed": {
+    "message": "Не вдалося зберегти цей сайт. Ваш список блокування не змінено."
+  },
+  "customSitesLimitReached": {
+    "message": "Ви досягли ліміту в $1 власних сайтів. Видаліть один, щоб додати інший."
   }
 }

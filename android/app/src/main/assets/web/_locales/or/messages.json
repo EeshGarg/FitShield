@@ -769,5 +769,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "ରେଷ୍ଟୁରାଣ୍ଟ ସଫ୍ଟୱେୟାର"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 ଯୋଡାଗଲା, ଏବଂ ଏହାକୁ ବ୍ଲକ୍ କରିବାକୁ କଷ୍ଟମ୍ URL ଚାଲୁ କରାଗଲା।"
+  },
+  "customSiteSaveFailed": {
+    "message": "ସେହି ସାଇଟ୍ ସେଭ୍ କରାଯାଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ବ୍ଲକ୍ ତାଲିକା ବଦଳିନାହିଁ।"
+  },
+  "customSitesLimitReached": {
+    "message": "ଆପଣ $1 କଷ୍ଟମ୍ ସାଇଟ୍ ସୀମାରେ ପହଞ୍ଚିଛନ୍ତି। ଅନ୍ୟଟିଏ ଯୋଡିବାକୁ ଗୋଟିଏ ହଟାନ୍ତୁ।"
   }
 }

@@ -610,5 +610,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Porosi në vend"
+  },
+  "quickAddEnabledCategory": {
+    "message": "U shtua $1 dhe URL-të e personalizuara u aktivizuan që ai të bllokohet."
+  },
+  "customSiteSaveFailed": {
+    "message": "Faqja nuk u ruajt dot. Lista juaj e bllokimit nuk u ndryshua."
+  },
+  "customSitesLimitReached": {
+    "message": "Keni arritur kufirin prej $1 faqesh të personalizuara. Hiqni një për të shtuar një tjetër."
   }
 }

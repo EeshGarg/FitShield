@@ -107,6 +107,14 @@ jobs:
           /usr/bin/google-chrome --version
           /usr/bin/firefox --version
 
+      - name: Record the checksum of the staged packages
+        # What the validators below grade is dist/chrome and dist/firefox as
+        # `node build.js` left them. Their sha256 is written now and verified
+        # again after the validators and the CI self-check, so "the packages the
+        # real-browsers job may reuse" is provably the bytes this job validated.
+        if: matrix.node == 22
+        run: node .github/ci/dist-checksum.js write
+
       - name: Validators
         # Run again now that dist/chrome and dist/firefox exist: both browser
         # audits drive the BUILT package, so during the pass inside
@@ -137,6 +145,25 @@ jobs:
             fi
           done
           echo "chrome and firefox packages both built"
+
+      - name: Confirm the staged packages are unchanged since they were checksummed
+        if: matrix.node == 22
+        run: node .github/ci/dist-checksum.js verify
+
+      - name: Save the validated packages for the real-browsers job
+        # Same Node as the real-browsers job (22), so the bytes come from the
+        # toolchain that will reuse them. Keyed on the content that determines
+        # the package, so a re-run of an unchanged tree skips the rebuild. A
+        # cache is scoped to its ref: a push and its pull request do not share
+        # one, and a miss simply builds, exactly as before.
+        if: matrix.node == 22
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            dist/chrome
+            dist/firefox
+            dist/dist.sha256
+          key: dist-${{ runner.os }}-${{ hashFiles('extension/**', 'FS Engine/**', 'data/**', 'changelog/**', 'changelog.json', 'android/app/src/main/assets/web/**', 'build.js', 'package.json') }}
 
       - name: Keep the packages
         if: matrix.node == 24
@@ -186,9 +213,30 @@ jobs:
           /usr/bin/google-chrome --version
           /usr/bin/firefox --version
 
+      - name: Reuse the packages the Gate validated, when it already has
+        id: dist
+        # Restores dist/chrome and dist/firefox saved by Gate (Node 22) for the
+        # same package inputs. Not trusted blindly: the next step re-verifies
+        # every file against the recorded sha256 and falls back to a build.
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            dist/chrome
+            dist/firefox
+            dist/dist.sha256
+          key: dist-${{ runner.os }}-${{ hashFiles('extension/**', 'FS Engine/**', 'data/**', 'changelog/**', 'changelog.json', 'android/app/src/main/assets/web/**', 'build.js', 'package.json') }}
+
+      - name: Verify the restored packages
+        id: verify
+        if: steps.dist.outputs.cache-hit == 'true'
+        continue-on-error: true
+        run: node .github/ci/dist-checksum.js verify
+
       - name: Build the packages the audits drive
         # Both audits load a BUILT package as an unpacked extension - dist/chrome
         # and dist/firefox - so they check the shipped surfaces, not the sources.
+        # Skipped only when a restored copy has just verified byte-for-byte.
+        if: steps.dist.outputs.cache-hit != 'true' || steps.verify.outcome != 'success'
         run: node build.js
 
       - name: Read the computed accessibility tree

@@ -685,5 +685,14 @@
   },
   "warningSentenceEnd": {
     "message": "。"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 を追加し、ブロックされるようにカスタム URL をオンにしました。"
+  },
+  "customSiteSaveFailed": {
+    "message": "そのサイトを保存できませんでした。ブロックリストは変更されていません。"
+  },
+  "customSitesLimitReached": {
+    "message": "カスタムサイトの上限($1 件)に達しました。別のサイトを追加するには、1 件削除してください。"
   }
 }

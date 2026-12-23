@@ -676,5 +676,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "สั่งถึงที่นั่ง"
+  },
+  "quickAddEnabledCategory": {
+    "message": "เพิ่ม $1 แล้ว และเปิด URL ที่กำหนดเองเพื่อให้ถูกบล็อก"
+  },
+  "customSiteSaveFailed": {
+    "message": "ไม่สามารถบันทึกเว็บไซต์นั้นได้ รายการบล็อกของคุณไม่มีการเปลี่ยนแปลง"
+  },
+  "customSitesLimitReached": {
+    "message": "คุณถึงขีดจำกัด $1 เว็บไซต์ที่กำหนดเองแล้ว ลบหนึ่งรายการเพื่อเพิ่มรายการอื่น"
   }
 }

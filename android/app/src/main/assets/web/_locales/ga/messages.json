@@ -610,5 +610,14 @@
   },
   "warningTriggeredByPrefix": {
     "message": "D'oscail tú"
+  },
+  "quickAddEnabledCategory": {
+    "message": "Cuireadh $1 leis, agus cuireadh URLanna saincheaptha ar siúl le go mbeidh sé blocáilte."
+  },
+  "customSiteSaveFailed": {
+    "message": "Níorbh fhéidir an suíomh sin a shábháil. Níor athraíodh do liosta blocála."
+  },
+  "customSitesLimitReached": {
+    "message": "Tá teorainn $1 suíomh saincheaptha sroichte agat. Bain ceann amach chun ceann eile a chur leis."
   }
 }
