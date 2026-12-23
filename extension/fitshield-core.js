@@ -1225,8 +1225,6 @@
       : "";
   }
 
-  const MAX_CUSTOM_SITES = 500;
-
   function normalizeCustomSites(value) {
     if (!Array.isArray(value)) {
       return [];
@@ -2179,7 +2177,6 @@
     scheduleFromLegacy,
     scheduleToLegacy,
     scheduleIsFlatExpressible,
-    MAX_CUSTOM_SITES,
     normalizeCustomSites,
     evaluateSchedule,
     scheduleOverrideActive,
