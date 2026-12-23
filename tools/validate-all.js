@@ -46,6 +46,15 @@ const AUDITS = [
   require("./check-doc-links")
 ];
 
+/**
+ * The audits that launch a real browser against the BUILT package. They are the
+ * only ones that need dist/ and a browser, so the in-process test suite runs
+ * every other audit once (test/tools.test.js) and leaves these to `npm run
+ * validate`, which CI runs through .github/ci/run-validate.js and
+ * test/ci-workflow.test.js proves CI does.
+ */
+const BROWSER_AUDITS = ["browserA11yAudit", "announcementAudit", "firefoxAudit"];
+
 /** Which audits could not run, and which of those are suspended. */
 function classify(reporters) {
   const SKIPPED = /\b(skipped|SUSPENDED|is not built|not installed|no [A-Za-z]+ found)\b/i;
@@ -62,7 +71,7 @@ function classify(reporters) {
 async function validateAll(options) {
   const opts = options || {};
   const reporters = [];
-  for (const audit of AUDITS) {
+  for (const audit of opts.audits || AUDITS) {
     reporters.push(await audit());
   }
 
@@ -124,4 +133,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { AUDITS, validateAll, classify };
+module.exports = { AUDITS, BROWSER_AUDITS, validateAll, classify };
