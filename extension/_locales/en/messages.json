@@ -153,6 +153,14 @@
     "message": "FitShield is on, but this is outside your scheduled hours. It will block from $1.",
     "description": "$1 is a time range. The subject is always \"FitShield\"."
   },
+  "statusOutsideScheduleResumes": {
+    "message": "FitShield is on, but this is outside your scheduled hours. It will block again from $1.",
+    "description": "Popup status for a schedule that is not one window every day. $1 is when blocking next starts: a time (11:00 AM), or a weekday and time (Monday 11:00 AM) when that is not today. The subject is always \"FitShield\"."
+  },
+  "statusOutsideScheduleNoTime": {
+    "message": "FitShield is on, but this is outside your scheduled hours.",
+    "description": "Popup status when the next scheduled start cannot be worked out. The subject is always \"FitShield\"."
+  },
   "statusShieldUp": {
     "message": "FitShield is on. $1-second pause, then the site stays open for $2 $3.",
     "description": "$1 pause length in seconds, $2 how long the site stays open, $3 the localized minute/minutes unit for $2. Same wording as frictionSummary. The subject is always \"FitShield\" — never \"the blocker\", \"the shield\" or \"armed\"."

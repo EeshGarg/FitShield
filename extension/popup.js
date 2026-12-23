@@ -224,6 +224,21 @@ function formatTimeRemaining(ms) {
   return `${seconds}s`;
 }
 
+// When blocking next starts: the time alone when that is today, and the weekday
+// with it when it is not (a weekday-only schedule seen on Friday evening resumes
+// on Monday, and "11:00 AM" alone would read as tomorrow).
+function formatResumeMoment(at, now) {
+  const moment = new Date(at);
+  const today = new Date(now);
+  const sameDay = moment.getFullYear() === today.getFullYear()
+    && moment.getMonth() === today.getMonth()
+    && moment.getDate() === today.getDate();
+
+  return moment.toLocaleString([], sameDay
+    ? { hour: "numeric", minute: "2-digit" }
+    : { weekday: "long", hour: "numeric", minute: "2-digit" });
+}
+
 function formatScheduleText(start, end) {
   const [startHour, startMinute] = start.split(":").map(Number);
   const [endHour, endMinute] = end.split(":").map(Number);
@@ -318,7 +333,13 @@ function describeSimpleSchedule(schedule, scheduleEnabled, scheduleStart, schedu
     // A response that carried the flag but not the schedule behind it cannot be
     // counted, and an invented "0 windows" would be one more untrue sentence.
     // The disabled pair says enough on its own.
-    return windows > 0 ? t("scheduleWindowsSummary", [String(windows)]) : "";
+    if (windows === 0) {
+      return "";
+    }
+
+    // One window read "1 time windows set." The schedule editor already has the
+    // singular for exactly this case.
+    return windows === 1 ? t("scheduleWindowsSummaryOne") : t("scheduleWindowsSummary", [String(windows)]);
   }
 
   return t("currentScheduleSummary", [formatScheduleText(scheduleStart, scheduleEnd) + t("everyDaySuffix")]);
@@ -514,6 +535,20 @@ function getStatusMessage(state) {
   }
 
   if (scheduleEnabled && !scheduleActive) {
+    // The flat start/end pair is only the user's schedule when the schedule is
+    // one window every day. For anything else ("Workday lunch", "Evenings and
+    // weekends", per-day windows) readSettings fills it with placeholder times,
+    // and this line told someone whose schedule was weekdays 11:00-14:00 that
+    // FitShield would block from 6:00 PM to 11:00 PM. Say instead when blocking
+    // next starts, from the real schedule.
+    if (state.scheduleSimple === false) {
+      const resumes = state.schedule ? core.nextScheduleStart(state.schedule, new Date(now)) : null;
+
+      return resumes
+        ? t("statusOutsideScheduleResumes", [formatResumeMoment(resumes, now)])
+        : t("statusOutsideScheduleNoTime");
+    }
+
     return t("statusOutsideSchedule", [formatScheduleText(scheduleStart, scheduleEnd)]);
   }
 
