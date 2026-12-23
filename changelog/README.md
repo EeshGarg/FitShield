@@ -19,6 +19,8 @@ browser-compatibility notes.
 
 ## Releases
 
+Changes on `main` since the newest release are listed in [UNRELEASED.md](UNRELEASED.md). It is not a release and has no version.
+
 | Version | Date | Theme |
 | --- | --- | --- |
 | [1.0](1.0.md) | 2026-11-25 | Final release: Google Play compliance |
