@@ -163,7 +163,7 @@ jobs:
             dist/chrome
             dist/firefox
             dist/dist.sha256
-          key: dist-${{ runner.os }}-${{ hashFiles('extension/**', 'FS Engine/**', 'data/**', 'changelog/**', 'changelog.json', 'build.js', 'package.json') }}
+          key: dist-${{ runner.os }}-${{ hashFiles('extension/**', 'FS Engine/**', 'data/**', 'changelog/**', 'changelog.json', 'android/app/src/main/assets/web/**', 'build.js', 'package.json') }}
 
       - name: Keep the packages
         if: matrix.node == 24
@@ -224,7 +224,7 @@ jobs:
             dist/chrome
             dist/firefox
             dist/dist.sha256
-          key: dist-${{ runner.os }}-${{ hashFiles('extension/**', 'FS Engine/**', 'data/**', 'changelog/**', 'changelog.json', 'build.js', 'package.json') }}
+          key: dist-${{ runner.os }}-${{ hashFiles('extension/**', 'FS Engine/**', 'data/**', 'changelog/**', 'changelog.json', 'android/app/src/main/assets/web/**', 'build.js', 'package.json') }}
 
       - name: Verify the restored packages
         id: verify

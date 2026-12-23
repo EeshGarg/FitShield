@@ -109,3 +109,30 @@ test("dist-checksum detects a changed, a missing and an extra file", () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("the package cache key covers every repository path build.js reads", () => {
+  const source = fs.readFileSync(path.join(ROOT, "build.js"), "utf8");
+
+  // Every root-relative path build.js touches: path.join(ROOT, "a", "b", ...)
+  // and the *_DIR constants derived from ROOT, which is where the package
+  // bytes come from. A new read that the key misses would restore a stale dist
+  // that the checksum still accepts, because the checksums are self-consistent.
+  const read = new Set();
+  for (const m of source.matchAll(/path\.join\(ROOT((?:\s*,\s*"[^"]+")+)\s*\)/g)) {
+    const parts = [...m[1].matchAll(/"([^"]+)"/g)].map((p) => p[1]);
+    if (parts[0] !== "dist") read.add(parts.join("/"));
+  }
+  assert.ok(read.has("extension") && read.has("FS Engine") && read.has("data") && read.has("changelog.json"), "the path scan went blind");
+  assert.ok(read.has("android/app/src/main/assets/web"), "the Android web assets feed androidOnlyKeys()");
+
+  const key = stepsOf("real-browsers").find((s) => /actions\/cache\/restore/.test(s.uses || "")).with.key;
+  const globs = [...key.matchAll(/'([^']+)'/g)].map((g) => g[1]);
+
+  for (const rel of read) {
+    const covered = globs.some((g) => g === rel || g.startsWith(rel + "/") || (g.endsWith("/**") && (rel + "/").startsWith(g.slice(0, -2))));
+    assert.ok(covered, `build.js reads ${rel} but the dist cache key (${globs.join(", ")}) does not hash it`);
+  }
+  for (const own of ["build.js", "package.json"]) {
+    assert.ok(globs.includes(own), `${own} shapes the package and must be in the key`);
+  }
+});
