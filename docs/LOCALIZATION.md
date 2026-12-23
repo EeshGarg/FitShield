@@ -60,6 +60,17 @@ everything for 30 minutes"), and un-blocking *one* country ("Blocking — click 
 pause"). The test allowlists the eleven keys that describe the countdown; any
 other English string containing "pause" fails.
 
+**The Android disclosure keys call the countdown screen "the pause screen".**
+The Google Play accessibility declaration, the review-video script and the
+privacy notes all say "pause screen", and the in-app prominent disclosure and
+consent text must say what was declared. The pause screen is the screen that
+shows the block-page countdown, so this is the same meaning of "pause". Four
+`android*` keys therefore say "pause screen" (every other Android string keeps
+"block screen"): `androidDisclosureIntro`, `androidDisclosureUsedBody`,
+`androidOverlayNote` (the "Display over other apps" consent note) and
+`androidPrivacyScope` (the privacy statement mirroring the declaration). Do not
+reword them without changing the Play-filed text first.
+
 ### The statistic verbs
 
 Each event has exactly one verb, and they may not borrow each other's:
@@ -322,7 +333,7 @@ transcription can go stale. If the two disagree, the tool is right — and the
 number to quote anywhere else (a store listing, a release note, a README badge)
 is the tool's, not this one's.
 
-After the honesty pass: **582 English keys across 83 locales**. No locale but
+After the honesty pass: **718 English keys across 83 locales**. No locale but
 English is complete. The other 82 (the non-English locales) sit between **30% and 50%**, median 39%,
 averaging 240 translated and 342 untranslated each — 28,006 untranslated strings
 across the corpus, every one of which renders in English. **285** of the English

@@ -190,7 +190,14 @@ test('"pause" means the block-page countdown and nothing else', () => {
     "frictionCustomSummary",
     "repeatFrictionLabel",
     "repeatFrictionHint",
-    "onboardingPreviewBody"
+    "onboardingPreviewBody",
+    // The Google Play accessibility declaration names the countdown screen
+    // "the pause screen", so these Android disclosure strings describe it that
+    // way too (see docs/LOCALIZATION.md). They are the only other allowed uses.
+    "androidDisclosureIntro",
+    "androidDisclosureUsedBody",
+    "androidOverlayNote",
+    "androidPrivacyScope"
   ]);
 
   const offenders = Object.entries(en)

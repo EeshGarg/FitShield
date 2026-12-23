@@ -52,15 +52,15 @@
   <main class="wrap">
     <div class="panel card" data-tilt>
       <div class="bhead">
-        <img src="icon-128.png" alt="FitShield">
+        <img src="icon-128.png" alt="FitShield" data-i18n-alt="appName">
         <div>
-          <div class="brandline">FitShield</div>
-          <div class="sub" id="catLabel">Mindful pause</div>
+          <div class="brandline" data-i18n="appName">FitShield</div>
+          <div class="sub" id="catLabel" data-i18n="androidMindfulPause">Mindful moment</div>
         </div>
       </div>
 
-      <h1 id="title">Pause before you order</h1>
-      <p class="message" id="message">Take a breath. This craving will pass.</p>
+      <h1 id="title" data-i18n="androidBlockTitleDefault">Before you order</h1>
+      <p class="message" id="message" data-i18n="androidBlockMessageDefault">Take a breath. This craving will pass.</p>
       <p class="reason muted" id="reason"></p>
       <p class="sched muted" id="sched" hidden></p>
 
@@ -86,13 +86,13 @@
       <p class="sr-only" id="timerAnnounce" role="status" aria-live="polite"></p>
 
       <div class="actions">
-        <button id="notNow" class="secondary">Not now — I'll skip it</button>
-        <button id="openAnyway" disabled>Open anyway</button>
+        <button id="notNow" class="secondary" data-i18n="warningBackButton">Go back</button>
+        <button id="openAnyway" disabled data-i18n="androidOpenAnyway">Open anyway</button>
       </div>
-      <button id="openFs" class="linkbtn">Open FitShield</button>
+      <button id="openFs" class="linkbtn" data-i18n="androidOpenFitShield">Open FitShield</button>
 
       <p class="learn-more">
-        <a href="https://fitshield.net" id="learnMore" data-i18n="learnMoreLink">Visit fitshield.net</a>
+        <a href="https://fitshield.net" id="learnMore" data-i18n="learnMoreLink">About FitShield</a>
       </p>
     </div>
   </main>
