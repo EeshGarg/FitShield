@@ -82,13 +82,13 @@
   <div id="a11yDisclosure" hidden role="dialog" aria-modal="true" aria-labelledby="a11yDisclosureTitle">
     <div class="panel disclosure-card">
       <h2 id="a11yDisclosureTitle" data-i18n="androidDisclosureTitle">Before you turn on app blocking</h2>
-      <p class="note" data-i18n="androidDisclosureIntro">To show a mindful block screen when you open a food app you chose to block, FitShield uses an Android accessibility service. Here is exactly what that means.</p>
+      <p class="note" data-i18n="androidDisclosureIntro">To show a mindful pause screen when you open a food app you chose to block, FitShield uses an Android accessibility service. Here is exactly what that means.</p>
       <ul class="limits">
         <!-- Each point is a bold label and its text as two separately translated
              strings: a message cannot carry markup, and the label must stay bold. -->
         <li><strong data-i18n="androidDisclosureReadsLabel">What it reads:</strong> <span data-i18n="androidDisclosureReadsBody">only the package name of the app currently in the foreground — for example com.dd.doordash. Nothing else.</span></li>
         <li><strong data-i18n="androidDisclosureNeverLabel">What it never reads:</strong> <span data-i18n="androidDisclosureNeverBody">your screen contents, text you type, messages, passwords, or anything inside any app. The service is configured with canRetrieveWindowContent="false", so the system does not hand it that data at all.</span></li>
-        <li><strong data-i18n="androidDisclosureUsedLabel">What it is used for:</strong> <span data-i18n="androidDisclosureUsedBody">deciding whether to show the FitShield block screen. That is the only use.</span></li>
+        <li><strong data-i18n="androidDisclosureUsedLabel">What it is used for:</strong> <span data-i18n="androidDisclosureUsedBody">deciding whether to show the FitShield pause screen. That is the only use.</span></li>
         <li><strong data-i18n="androidDisclosureGoesLabel">Where it goes:</strong> <span data-i18n="androidDisclosureGoesBody">nowhere. It is compared against the on-device list and discarded. No accounts, no cloud, no analytics, nothing uploaded, nothing logged.</span></li>
         <li><strong data-i18n="androidDisclosureOffLabel">Turning it off:</strong> <span data-i18n="androidDisclosureOffBody">switch FitShield off in Android's Accessibility settings at any time.</span></li>
       </ul>
@@ -185,7 +185,7 @@
     <button class="secondary" id="notifOpen" hidden style="margin-top:6px" data-i18n="androidNotifAllowButton">Allow notifications</button>
     <!-- Optional overlay permission (shown only when missing). -->
     <div id="overlayCard" hidden style="margin-top:10px">
-      <p class="note" data-i18n="androidOverlayNote">Optional: allow Display over other apps so the FitShield block screen reliably appears over a blocked app. FitShield uses this only to show the block screen for the food apps you choose — it never reads your screen, messages, or other content.</p>
+      <p class="note" data-i18n="androidOverlayNote">Optional: allow Display over other apps so the FitShield pause screen reliably appears over a blocked app. FitShield uses this only to show the pause screen for the food apps you choose — it never reads your screen, messages, or other content.</p>
       <button class="secondary" id="overlayOpen" style="margin-top:6px" data-i18n="androidOverlayAllowButton">Allow display over other apps</button>
     </div>
     <!-- Optional "background protection" (opt-in hardening). App blocking already
@@ -318,7 +318,7 @@
   <div class="panel">
     <h2 data-i18n="androidPrivacyHeading">Privacy &amp; about</h2>
     <p class="note" data-i18n="androidPrivacyLocalFirst">Local-first. No accounts, no cloud, no sync, no telemetry, no analytics. FitShield does not upload your browsing history, and never logs the apps you open.</p>
-    <p class="note" data-i18n="androidPrivacyScope">The Android app blocks food-delivery apps only: an optional app blocker reads just which app is in the foreground (never screen content) to show a mindful block screen. Websites are blocked by the FitShield browser extension, not by this app. It does not tunnel or inspect any network traffic.</p>
+    <p class="note" data-i18n="androidPrivacyScope">The Android app blocks food-delivery apps only: an optional app blocker reads just which app is in the foreground (never screen content) to show a mindful pause screen. Websites are blocked by the FitShield browser extension, not by this app. It does not tunnel or inspect any network traffic.</p>
     <ul class="limits" style="margin-top:8px">
       <li data-i18n="androidPreviewQuality">This Android build is preview quality.</li>
       <li data-i18n="androidScheduleTimerApply">The schedule and the timer above do apply — the schedule limits when app blocking applies, the timer is the countdown on the block screen a blocked app shows.</li>
