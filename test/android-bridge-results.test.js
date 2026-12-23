@@ -623,3 +623,103 @@ test("app: the toast clears itself after the timeout", async () => {
   await p.advance(9001);
   assert.equal(p.$(TOAST).textContent, "");
 });
+
+// ---------------------------------------------------------------------------
+// Part 3: other saves revert on rejection
+// ---------------------------------------------------------------------------
+
+async function loadAppPatched(o, patch) {
+  const bridge = appBridge(o);
+  patch(bridge.fitshield, bridge.storage);
+  const page = loadPage({ html: "index.html", scripts: ["languages.js", "theme.js", "app.js"], fitshield: bridge.fitshield });
+  await page.settle();
+  return Object.assign(page, bridge);
+}
+
+const APPS = async () => [{ brandId: "foodly", displayName: "Foodly" }, { brandId: "bitez", displayName: "Bitez" }];
+const brandPill = (p, id) => p.doc.querySelector(`#appList button[data-brand="${id}"]`);
+
+test("app: a rejected per-app allow-list save leaves the app Blocked and says so", async () => {
+  const p = await loadAppPatched({ a11y: true, list: APPS, stored: { androidWelcomed: true } }, (fsh, st) => {
+    st.set = async () => { throw failErr("save_failed"); };
+  });
+  const pill = brandPill(p, "foodly");
+  assert.ok(pill, "Foodly row present");
+  assert.equal(pill.getAttribute("aria-pressed"), "true");
+  pill.click();
+  await p.settle();
+  const after = brandPill(p, "foodly");
+  assert.equal(after.getAttribute("aria-pressed"), "true", "still blocked: the allow was not stored");
+  assert.equal(after.textContent, "Blocked");
+  assert.match(after.getAttribute("aria-label"), /Foodly: Blocked/);
+  assert.match(p.$(TOAST).textContent, /Couldn.t save that/);
+});
+
+test("app: a rejected un-allow leaves a previously allowed app Allowed", async () => {
+  const p = await loadAppPatched({ a11y: true, list: APPS, stored: { androidWelcomed: true, appAllowBrands: ["foodly"] } }, (fsh, st) => {
+    st.set = async () => { throw failErr("save_failed"); };
+  });
+  assert.equal(brandPill(p, "foodly").getAttribute("aria-pressed"), "false");
+  brandPill(p, "foodly").click();
+  await p.settle();
+  assert.equal(brandPill(p, "foodly").getAttribute("aria-pressed"), "false");
+  assert.equal(brandPill(p, "foodly").textContent, "Allowed");
+  assert.match(p.$(TOAST).textContent, /Couldn.t save that/);
+});
+
+test("app: a successful allow flips the row to Allowed", async () => {
+  const p = await loadApp({ a11y: true, list: APPS, stored: { androidWelcomed: true } });
+  brandPill(p, "foodly").click();
+  await p.settle();
+  assert.equal(brandPill(p, "foodly").textContent, "Allowed");
+  assert.deepEqual(Array.from(p.storage.data.appAllowBrands), ["foodly"]);
+});
+
+test("app: a rejected theme-mode save puts the selector and theme back", async () => {
+  const p = await loadAppPatched({ a11y: true, stored: { androidWelcomed: true } }, (fsh) => {
+    fsh.theme.setMode = async () => { throw failErr("save_failed"); };
+  });
+  const sel = p.$("themeMode");
+  assert.equal(sel.value, "dark");
+  const bgBefore = p.$("bgColor").value;
+  const themeBefore = p.doc.documentElement.getAttribute("data-theme");
+  sel.value = "light";
+  await sel.dispatch("change");
+  await p.settle();
+  assert.equal(sel.value, "dark", "selector reverted");
+  assert.equal(p.doc.documentElement.getAttribute("data-theme"), themeBefore, "theme not switched");
+  assert.equal(p.$("bgColor").value, bgBefore, "colour inputs untouched");
+  assert.match(p.$(TOAST).textContent, /Couldn.t save that/);
+});
+
+test("app: a successful theme-mode change applies it", async () => {
+  const p = await loadApp({ a11y: true, stored: { androidWelcomed: true } });
+  p.$("themeMode").value = "light";
+  await p.$("themeMode").dispatch("change");
+  await p.settle();
+  assert.equal(p.doc.documentElement.getAttribute("data-theme"), "light");
+  assert.equal(p.$(TOAST).textContent, "");
+});
+
+test("app: a rejected theme reset keeps the user's colours and says so; success restores the preset", async () => {
+  const mk = async (failRemove) => {
+    const p = await loadAppPatched({ a11y: true, stored: { androidWelcomed: true } }, (fsh, st) => {
+      if (failRemove) st.remove = async () => { throw failErr("save_failed", "storageRemove"); };
+    });
+    const bg = p.$("bgColor");
+    const preset = bg.value;
+    bg.value = "#123456";
+    await bg.dispatch("input");
+    await p.settle();
+    p.$(TOAST).textContent = "";
+    p.$("resetTheme").click();
+    await p.settle();
+    return { p, bg, preset };
+  };
+  const bad = await mk(true);
+  assert.equal(bad.bg.value, "#123456", "custom colour kept when the reset did not stick");
+  assert.match(bad.p.$(TOAST).textContent, /Couldn.t save that/);
+  const good = await mk(false);
+  assert.equal(good.bg.value, good.preset, "preset restored when the reset stuck");
+  assert.equal(good.p.$(TOAST).textContent, "");
+});
