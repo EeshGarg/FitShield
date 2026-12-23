@@ -176,7 +176,7 @@ function assertPhrase(text, where, pattern, value, what) {
   assert.ok(
     new RegExp(source, "i").test(text),
     `${where} no longer states the real ${what} (${value}). Expected to match /${source}/ — ` +
-      "the data changed, so the documentation must."
+      "the data changed, so the documentation must. If this is a counted figure (audits, test files), run `npm run docs:counts`."
   );
 }
 
@@ -426,11 +426,7 @@ test("the acceptance report states the real number of validators and test files"
    * validate-all stops running silently, and the summary line keeps saying
    * PASS. The report names the number, so the report is where it gets checked.
    */
-  const validateAll = read("tools", "validate-all.js");
-  const block = validateAll.match(/const AUDITS = \[([\s\S]*?)\n\];/);
-  assert.ok(block, "tools/validate-all.js no longer declares an AUDITS array");
-  const audits = [...block[1].matchAll(/require\("\.\/([a-zA-Z0-9-]+)"\)/g)].map((m) => m[1]);
-  assert.ok(audits.length > 0, "no audits parsed out of validate-all.js");
+  const audits = { length: require("../tools/lib/doc-counts").countAudits() };
 
   assertPhrase(
     ACCEPTANCE_REPORT,
@@ -440,7 +436,7 @@ test("the acceptance report states the real number of validators and test files"
     "validator count"
   );
 
-  const testFiles = fs.readdirSync(path.join(ROOT, "test")).filter((f) => f.endsWith(".test.js")).length;
+  const testFiles = require("../tools/lib/doc-counts").countTestFiles();
   assertPhrase(
     ACCEPTANCE_REPORT,
     "SKEPTICAL_BUYER_ACCEPTANCE_REPORT.md",
