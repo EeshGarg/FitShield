@@ -355,7 +355,7 @@ class WebAppBridge(host: AppCompatActivity) {
                 val send = Intent(Intent.ACTION_SEND).setType("application/json")
                     .putExtra(Intent.EXTRA_TITLE, "fitshield-settings.json")
                     .putExtra(Intent.EXTRA_TEXT, backup.toString(2))
-                activity?.startActivity(Intent.createChooser(send, "Export FitShield settings"))
+                activity?.startActivity(Intent.createChooser(send, activity?.getString(R.string.export_chooser_title)))
             }
         }
     }
