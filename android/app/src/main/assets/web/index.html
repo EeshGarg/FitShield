@@ -56,8 +56,8 @@
       <h2 id="welcomeTitle" data-i18n="welcomeTitle">Welcome to FitShield</h2>
       <p class="note" data-i18n="androidWelcomeIntro">A local-first nudge against impulse food-delivery and fast-food ordering. No accounts, no cloud, no tracking — everything stays on your device.</p>
       <ul class="limits">
-        <li data-i18n="androidWelcomePointPause">Turn on FitShield to pause food-delivery &amp; fast-food apps on this phone. Websites are blocked by the FitShield browser extension.</li>
-        <li data-i18n="androidWelcomePointStats">See what actually happened: every food app FitShield paused, counted on this device and nowhere else.</li>
+        <li data-i18n="androidWelcomePointPause">Turn on FitShield to block food-delivery &amp; fast-food apps on this phone. Websites are blocked by the FitShield browser extension.</li>
+        <li data-i18n="androidWelcomePointStats">See what actually happened: every food app FitShield interrupted, counted on this device and nowhere else.</li>
         <li data-i18n="androidWelcomePointTheme">Make it yours: theme colors, language and more below.</li>
       </ul>
       <button id="welcomeGo" data-i18n="androidGetStarted">Get started</button>
@@ -82,17 +82,17 @@
   <div id="a11yDisclosure" hidden role="dialog" aria-modal="true" aria-labelledby="a11yDisclosureTitle">
     <div class="panel disclosure-card">
       <h2 id="a11yDisclosureTitle" data-i18n="androidDisclosureTitle">Before you turn on app blocking</h2>
-      <p class="note" data-i18n="androidDisclosureIntro">To show a mindful pause when you open a food app you chose to block, FitShield uses an Android accessibility service. Here is exactly what that means.</p>
+      <p class="note" data-i18n="androidDisclosureIntro">To show a mindful block screen when you open a food app you chose to block, FitShield uses an Android accessibility service. Here is exactly what that means.</p>
       <ul class="limits">
         <!-- Each point is a bold label and its text as two separately translated
              strings: a message cannot carry markup, and the label must stay bold. -->
         <li><strong data-i18n="androidDisclosureReadsLabel">What it reads:</strong> <span data-i18n="androidDisclosureReadsBody">only the package name of the app currently in the foreground — for example com.dd.doordash. Nothing else.</span></li>
         <li><strong data-i18n="androidDisclosureNeverLabel">What it never reads:</strong> <span data-i18n="androidDisclosureNeverBody">your screen contents, text you type, messages, passwords, or anything inside any app. The service is configured with canRetrieveWindowContent="false", so the system does not hand it that data at all.</span></li>
-        <li><strong data-i18n="androidDisclosureUsedLabel">What it is used for:</strong> <span data-i18n="androidDisclosureUsedBody">deciding whether to show the FitShield pause screen. That is the only use.</span></li>
+        <li><strong data-i18n="androidDisclosureUsedLabel">What it is used for:</strong> <span data-i18n="androidDisclosureUsedBody">deciding whether to show the FitShield block screen. That is the only use.</span></li>
         <li><strong data-i18n="androidDisclosureGoesLabel">Where it goes:</strong> <span data-i18n="androidDisclosureGoesBody">nowhere. It is compared against the on-device list and discarded. No accounts, no cloud, no analytics, nothing uploaded, nothing logged.</span></li>
         <li><strong data-i18n="androidDisclosureOffLabel">Turning it off:</strong> <span data-i18n="androidDisclosureOffBody">switch FitShield off in Android's Accessibility settings at any time.</span></li>
       </ul>
-      <p class="note" data-i18n="androidDisclosureOptional">You do not have to enable this. Without it, FitShield cannot pause food apps on this phone.</p>
+      <p class="note" data-i18n="androidDisclosureOptional">You do not have to enable this. Without it, FitShield cannot block food apps on this phone.</p>
       <div class="row" style="margin-top:14px">
         <button id="a11yDecline" class="secondary" data-i18n="androidDisclosureDecline">Not now</button>
         <button id="a11yAccept" data-i18n="androidDisclosureAccept">I understand — open Accessibility settings</button>
@@ -159,7 +159,7 @@
     -->
     <p class="note" data-i18n="statsIntro">Counts of things that actually happened, kept on this device. Every number is one observed event — nothing here is inferred, and nothing is uploaded.</p>
     <div class="grid">
-      <div class="stat"><div class="v" id="visits">0</div><div class="l" data-i18n="androidStatPaused">Food apps paused</div></div>
+      <div class="stat"><div class="v" id="visits">0</div><div class="l" data-i18n="androidStatPaused">Food apps interrupted</div></div>
     </div>
     <div id="mostBlockedAppsWrap" hidden style="margin-top:12px">
       <div class="l muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.04em" data-i18n="androidMostBlockedApps">Most blocked apps</div>
@@ -175,7 +175,7 @@
       <span class="status" id="stOverlay"><span class="dot"></span><span class="t" data-i18n="androidDisplayOverApps">Display over other apps</span></span>
     </div>
     <p class="note" id="a11yStatus" data-i18n="androidA11yChecking">Checking accessibility status…</p>
-    <button class="secondary" id="a11yOpen" hidden style="margin-top:8px" data-i18n="androidA11yOpenButton">Open Accessibility settings</button>
+    <button class="secondary" id="a11yOpen" hidden style="margin-top:8px" data-i18n="androidA11yOpenButton">Open accessibility settings</button>
     <!--
       Notification permission is a runtime grant on Android 13+. The optional
       keep-alive notification below needs it. Shown only when notifications are
@@ -185,14 +185,14 @@
     <button class="secondary" id="notifOpen" hidden style="margin-top:6px" data-i18n="androidNotifAllowButton">Allow notifications</button>
     <!-- Optional overlay permission (shown only when missing). -->
     <div id="overlayCard" hidden style="margin-top:10px">
-      <p class="note" data-i18n="androidOverlayNote">Optional: allow Display over other apps so the FitShield pause reliably appears over a blocked app. FitShield uses this only to show the block screen for the food apps you choose — it never reads your screen, messages, or other content.</p>
+      <p class="note" data-i18n="androidOverlayNote">Optional: allow Display over other apps so the FitShield block screen reliably appears over a blocked app. FitShield uses this only to show the block screen for the food apps you choose — it never reads your screen, messages, or other content.</p>
       <button class="secondary" id="overlayOpen" style="margin-top:6px" data-i18n="androidOverlayAllowButton">Allow display over other apps</button>
     </div>
     <!-- Optional "background protection" (opt-in hardening). App blocking already
          works without this; it helps on phones that aggressively pause idle apps. -->
     <div id="keepAliveCard" style="margin-top:10px">
       <label class="check"><input type="checkbox" id="keepAliveEnabled"> <span data-i18n="androidKeepAliveLabel">Extra reliability: keep blocking active in the background</span></label>
-      <p class="note" id="keepAliveNote" data-i18n="androidKeepAliveNote">Optional. Runs a quiet always-on notification so your phone won't pause app blocking after long idle. Turn this on if blocking ever stops working when FitShield has been closed for a while.</p>
+      <p class="note" id="keepAliveNote" data-i18n="androidKeepAliveNote">Optional. Runs a quiet always-on notification so your phone won't stop app blocking after long idle. Turn this on if blocking ever stops working when FitShield has been closed for a while.</p>
       <p class="note" id="batteryStatus" style="margin-top:6px"></p>
       <button class="secondary" id="batteryOpen" style="margin-top:6px" data-i18n="androidBatteryAllowButton">Allow unrestricted battery</button>
     </div>
@@ -211,7 +211,7 @@
     </div>
     <label for="appUnlockMinutes" style="margin-top:12px" data-i18n="androidUnlockMinutesLabel">Temporary unlock (minutes)</label>
     <input id="appUnlockMinutes" type="number" min="1" max="240" step="1" inputmode="numeric">
-    <p class="note" data-i18n="androidUnlockNote">Opening a blocked app shows a FitShield pause screen. “Open anyway” unlocks that app for this many minutes. The schedule in Blocking options applies here too.</p>
+    <p class="note" data-i18n="androidUnlockNote">Opening a blocked app shows a FitShield block screen. “Open anyway” unlocks that app for this many minutes. The schedule in Blocking options applies here too.</p>
     <details style="margin-top:8px"><summary class="muted" style="font-size:.9rem" data-i18n="androidChooseAppsHeading">Choose specific apps</summary><div class="body">
       <p class="note" data-i18n="androidChooseAppsNote">Turn individual apps off even if their category is on.</p>
       <input id="appSearch" type="text" placeholder="Search apps…" data-i18n-placeholder="androidSearchApps">
@@ -229,7 +229,7 @@
       as a dead control, pointed the other way — they turn it on and disbelieve
       the result.
     -->
-    <p class="note" data-i18n="androidBlockingOptionsNote">Saved on device. The schedule limits when app blocking applies. The timer is the countdown on the pause screen a blocked app shows.</p>
+    <p class="note" data-i18n="androidBlockingOptionsNote">Saved on device. The schedule limits when app blocking applies. The timer is the countdown on the block screen a blocked app shows.</p>
     <!--
       min AND max on both, matching the ranges extension/fitshield-core.js
       exports (timerSeconds 10..900, unlock minutes 1..240) and the
@@ -318,14 +318,14 @@
   <div class="panel">
     <h2 data-i18n="androidPrivacyHeading">Privacy &amp; about</h2>
     <p class="note" data-i18n="androidPrivacyLocalFirst">Local-first. No accounts, no cloud, no sync, no telemetry, no analytics. FitShield does not upload your browsing history, and never logs the apps you open.</p>
-    <p class="note" data-i18n="androidPrivacyScope">The Android app blocks food-delivery apps only: an optional app blocker reads just which app is in the foreground (never screen content) to show a mindful pause. Websites are blocked by the FitShield browser extension, not by this app. It does not tunnel or inspect any network traffic.</p>
+    <p class="note" data-i18n="androidPrivacyScope">The Android app blocks food-delivery apps only: an optional app blocker reads just which app is in the foreground (never screen content) to show a mindful block screen. Websites are blocked by the FitShield browser extension, not by this app. It does not tunnel or inspect any network traffic.</p>
     <ul class="limits" style="margin-top:8px">
       <li data-i18n="androidPreviewQuality">This Android build is preview quality.</li>
-      <li data-i18n="androidScheduleTimerApply">The schedule and the timer above do apply — the schedule limits when app blocking applies, the timer is the countdown on the pause screen a blocked app shows.</li>
+      <li data-i18n="androidScheduleTimerApply">The schedule and the timer above do apply — the schedule limits when app blocking applies, the timer is the countdown on the block screen a blocked app shows.</li>
     </ul>
     <details style="margin-top:8px"><summary class="muted" data-i18n="androidHowToTestHeading">How to test this preview</summary><ol class="limits">
       <li data-i18n="androidHowToTest1">Turn FitShield on, then enable the FitShield accessibility service under "Block apps on this phone".</li>
-      <li data-i18n="androidHowToTest2">Open a blocked food app — the FitShield pause screen should appear. Open any other app — it should open normally.</li>
+      <li data-i18n="androidHowToTest2">Open a blocked food app — the FitShield block screen should appear. Open any other app — it should open normally.</li>
       <li data-i18n="androidHowToTest3">Turn FitShield off to stop blocking. Uninstalling also stops it.</li>
     </ol></details>
   </div>

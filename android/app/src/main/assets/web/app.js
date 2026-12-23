@@ -190,7 +190,7 @@
 
     // The switch being on is not the same as blocking: without the accessibility
     // service nothing is paused, so the text must not open with "On".
-    $("statusText").textContent = !enabled ? tr("androidStatusOff", "Off")
+    $("statusText").textContent = !enabled ? tr("androidStatusOff", "Turned off")
       : (a11y ? tr("androidStatusOn", "On — blocking apps") : tr("androidStatusNeedsService", "Switched on, but not blocking yet — turn on the accessibility service"));
     $("toggle").textContent = enabled ? tr("androidDisableButton", "Disable FitShield") : tr("androidEnableButton", "Enable FitShield");
   }
@@ -588,7 +588,7 @@
         armed = true;
         btn.textContent = tr("androidResetTapAgain", "Tap again to confirm");
         say(tr("androidResetArmed", "$1: this removes $2. Tap the button again within 3 seconds to confirm.", [orig, removes()]));
-        timer = setTimeout(() => { armed = false; btn.textContent = orig; say(tr("androidResetCancelled", "$1 cancelled. Nothing was changed.", [orig])); }, 3000);
+        timer = setTimeout(() => { armed = false; btn.textContent = orig; say(tr("androidResetCancelled", "$1 canceled. Nothing was changed.", [orig])); }, 3000);
         return;
       }
       clearTimeout(timer); armed = false; btn.textContent = orig;
@@ -616,7 +616,7 @@
     const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
     const note = (m) => { $("resetNote").textContent = m; };
     armConfirm($("resetStats"), async () => { if (!(await saved(fs.storage.remove(STATS)))) { note(tr("androidStatsNotReset", "Stats were not reset.")); return; } note(tr("androidStatsReset", "Stats reset.")); refresh(); },
-      () => tr("androidResetRemovesStats", "your counts of paused apps and the most-blocked-apps list; settings stay"));
+      () => tr("androidResetRemovesStats", "your counts of interrupted apps and the most-blocked-apps list; settings stay"));
     armConfirm($("resetSettings"), async () => { if (!(await saved(fs.storage.remove(SETTINGS)))) { note(tr("androidSettingsNotReset", "Settings were not reset.")); return; } note(tr("resetDoneNotice", "Done. Reloading…")); setTimeout(() => location.reload(), 500); },
       () => tr("androidResetRemovesSettings", "your timer, schedule, blocked categories, per-app choices, unlocks, theme and the most-blocked-apps list; other stats stay"));
     armConfirm($("factoryReset"), async () => { if (!(await saved(fs.storage.clear()))) { note(tr("androidFactoryNotReset", "Factory reset did not complete.")); return; } note(tr("resetDoneNotice", "Done. Reloading…")); setTimeout(() => location.reload(), 500); },
@@ -721,7 +721,7 @@
       wrap.dataset.mark = sig;
       wrap.classList.toggle("on", on);
       const tspan = wrap.querySelector(".t");
-      if (tspan) tspan.textContent = tr("androidLabelState", "$1 · $2", [label, on ? tr("androidStateOn", "On") : tr("androidStateOff", "Off")]);
+      if (tspan) tspan.textContent = tr("androidLabelState", "$1 · $2", [label, on ? tr("androidStateOn", "Turned on") : tr("androidStateOff", "Turned off")]);
     }
     async function refreshStatuses() {
       let a11y = false, overlay = false;
@@ -744,7 +744,7 @@
         setup.hidden = a11y || !appBlockingOn;
         if (!setup.hidden) {
           setText($("appBlockSetupText"),
-            tr("androidSetupText", "To pause food apps on this phone, FitShield needs Android's accessibility service — it only reads which app comes to the front, never screen content."));
+            tr("androidSetupText", "To block food apps on this phone, FitShield needs Android's accessibility service — it only reads which app comes to the front, never screen content."));
         }
       }
 
@@ -768,7 +768,7 @@
         let unrestricted = false;
         try { unrestricted = await ab.batteryUnrestricted(); } catch (e) {}
         setText($("batteryStatus"), unrestricted
-          ? tr("androidBatteryUnrestricted", "Battery: unrestricted — the background service won't be paused.")
+          ? tr("androidBatteryUnrestricted", "Battery: unrestricted — the background service won't be stopped.")
           : tr("androidBatteryOptimized", "Battery: optimized. For best reliability, set FitShield to unrestricted."));
         $("batteryOpen").hidden = unrestricted;
       }

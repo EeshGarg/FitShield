@@ -77,21 +77,21 @@
     },
     fast_food: {
       titleKey: "androidBlockTitleFastFood",
-      title: "Pause before $1",
+      title: "Before you open $1",
       messageKey: "androidBlockMessageFastFood",
       message: "The craving passes fast. Something lighter you make yourself will feel better in twenty minutes. Here's an idea to get you started."
     },
     restaurant: {
       titleKey: "androidBlockTitleRestaurant",
-      title: "Pause before $1",
+      title: "Before you open $1",
       messageKey: "androidBlockMessageRestaurant",
-      message: "A mindful minute now. You've already saved plenty by cooking in — keep the streak going."
+      message: "A mindful minute now. You've already saved plenty by cooking in — keep it going."
     },
     grocery: {
       titleKey: "androidBlockTitleGrocery",
       title: "Opening $1?",
       messageKey: "androidBlockMessageGrocery",
-      message: "A quick pause before you shop. Stick to what you planned — your stats below show it pays off."
+      message: "A quick moment before you shop. Stick to what you planned — your stats below show it pays off."
     },
     coffee: {
       titleKey: "androidBlockTitleCoffee",
@@ -101,7 +101,7 @@
     },
     dessert: {
       titleKey: "androidBlockTitleDessert",
-      title: "Pause before $1",
+      title: "Before you open $1",
       messageKey: "androidBlockMessageDessert",
       message: "Sweet cravings pass quickly. A moment now beats the sugar dip later — here's a lighter idea."
     },
@@ -293,7 +293,7 @@
     // bubble-tea shop reads "Tea", not "Fast food". Swapping the COPY table for
     // FitShieldI18n.categoryName fixed the mechanism but kept feeding it the
     // grouping, so on a device that tea shop was still labelled "Fast food".
-    $("catLabel").textContent = categoryName(foodCategory(meta)) || categoryName(meta.category) || tr("androidMindfulPause", "Mindful pause");
+    $("catLabel").textContent = categoryName(foodCategory(meta)) || categoryName(meta.category) || tr("androidMindfulPause", "Mindful moment");
     $("title").textContent = tr(copy.titleKey, copy.title, [name]);
     $("message").textContent = tr(copy.messageKey, copy.message);
     // The REASON names the switch that caused the interruption, so it stays on
