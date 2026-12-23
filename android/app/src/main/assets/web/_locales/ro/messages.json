@@ -607,5 +607,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Comandă la fața locului"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 a fost adăugat, iar URL-urile personalizate au fost activate pentru ca site-ul să fie blocat."
+  },
+  "customSiteSaveFailed": {
+    "message": "Nu am putut salva acest site. Lista ta de blocare nu a fost modificată."
+  },
+  "customSitesLimitReached": {
+    "message": "Ai atins limita de $1 site-uri personalizate. Elimină unul pentru a adăuga altul."
   }
 }

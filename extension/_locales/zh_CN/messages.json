@@ -688,5 +688,14 @@
   },
   "warningSentenceEnd": {
     "message": "。"
+  },
+  "quickAddEnabledCategory": {
+    "message": "已添加 $1，并已开启自定义 URL，使其被屏蔽。"
+  },
+  "customSiteSaveFailed": {
+    "message": "无法保存该网站。你的屏蔽列表未更改。"
+  },
+  "customSitesLimitReached": {
+    "message": "你已达到 $1 个自定义网站的上限。请移除一个后再添加其他网站。"
   }
 }

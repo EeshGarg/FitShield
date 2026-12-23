@@ -18,7 +18,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.core.view.WindowCompat
 import androidx.webkit.WebViewAssetLoader
 import org.json.JSONArray
 import org.json.JSONObject
@@ -55,14 +54,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        WindowInsetsSupport.updateBarContrast(this)   // uiMode is handled here, not by recreation
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Edge-to-edge: draw the app gradient behind the status/nav bars and make
         // both transparent (One UI weather style). Content is kept clear of the
-        // bars by CSS safe-area insets in the WebView (viewport-fit=cover).
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = Color.TRANSPARENT
-        window.navigationBarColor = Color.TRANSPARENT
+        // bars by padding the WebView container (WindowInsetsSupport).
 
         val assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -73,8 +74,8 @@ class MainActivity : AppCompatActivity() {
         if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true)
 
         webView = WebView(this)
-        webView.setBackgroundColor(Color.TRANSPARENT)   // let the app gradient show behind the bars
-        setContentView(webView)
+        webView.setBackgroundColor(Color.TRANSPARENT)   // the themed window background shows through
+        WindowInsetsSupport.install(this, webView)
 
         WebViewSecurity.harden(webView)
         // A new page load (first load, reload, import) has not registered its listener yet.
