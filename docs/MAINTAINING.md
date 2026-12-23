@@ -1,13 +1,11 @@
 # Maintaining FitShield
 
-_At a glance: the runbook for keeping FitShield alive after 1.0. What counts as
-maintenance, how to triage a report, how to cut an extension or Android patch
+_At a glance: the maintainer's guide. How to triage a report, how to cut an extension or Android patch
 release, what to do when a store rejects something, and what to check
 periodically. Accurate as of 1.0 (2026-11-25). Where this file and
 [`CLAUDE.md`](../CLAUDE.md) disagree, `CLAUDE.md` wins._
 
-FitShield 1.0 is the final feature release. The project is in **maintenance
-mode**. FitShield is available on
+FitShield is under active engineering (`CLAUDE.md` section 7). FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation)
 (versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact),
 `main` is at 1.0 and tagged `1.0`, and the Chrome and Firefox zips are attached to
@@ -21,9 +19,9 @@ Console steps and evidence), [ANDROID.md](ANDROID.md) (how the app works),
 
 ---
 
-## 1. What counts as maintenance work
+## 1. Triage: what gets work
 
-Only these get work:
+These classes are prioritised first; refinement work in `CLAUDE.md` section 7 follows them:
 
 | Class | Examples |
 | --- | --- |
@@ -33,9 +31,9 @@ Only these get work:
 | **Publication blocker** | A store rejection or policy notice that stops the extension or app being listed or updated |
 | **Data correction** | A wrong brand domain, a delisted app package, wrong-country metadata, a translation error |
 
-Not maintenance, so declined: new features, new platforms, new categories of
-blocking, redesigns, and anything that would make FitShield a fitness, calorie or
-meal-planning product (`CLAUDE.md` section 6). Permissions stay exactly
+Declined: anything that would make FitShield a fitness, calorie, meal-planning
+or social product (`CLAUDE.md` section 6), and anything that breaks an invariant.
+Improvements inside product scope are accepted (`CLAUDE.md` section 7). Permissions stay exactly
 `storage`, `declarativeNetRequest`, `alarms` (extension) and the Android set in
 [ANDROID.md](ANDROID.md). Dependencies stay at zero.
 
@@ -43,11 +41,11 @@ meal-planning product (`CLAUDE.md` section 6). Permissions stay exactly
 flowchart TD
     A[Issue or report arrives] --> B{Reproduce it. Is it real?}
     B -- no --> B1[Reply with what was tried, close]
-    B -- yes --> C{Critical defect, security or privacy,<br/>compatibility, publication blocker,<br/>or data correction?}
-    C -- no --> D[Decline: not maintenance mode.<br/>Say so and why, close]
+    B -- yes --> C{In product scope and<br/>inside the invariants?}
+    C -- no --> D[Decline: out of scope or breaks an invariant.<br/>Say so and why, close]
     C -- yes --> E{Which kind?}
     E -- data correction --> F[Fix in data/, run sync + validators<br/>section 6]
-    E -- defect / security / compat --> G[Fix root cause, add a behavioural test]
+    E -- defect / security / compat / refinement --> G[Fix root cause, add a behavioural test]
     E -- publication blocker --> H[Rejection playbook<br/>section 7]
     F --> I[npm test and npm run validate green]
     G --> I
@@ -409,7 +407,7 @@ dates); each is a prompt to check the source, not a known deadline:
 
 | # | Step | Extension | Android | Evidence |
 | --- | --- | :-: | :-: | --- |
-| 1 | Issue reproduced and classified as maintenance work | x | x | section 1 |
+| 1 | Issue reproduced and classified (section 1) | x | x | section 1 |
 | 2 | Fix with a behavioural regression test | x | x | `npm test` |
 | 3 | Versions bumped everywhere (section 3.1) | x | x | `tools/changelog-validator.js` |
 | 4 | versionCode is new and strictly greater (11 or higher) | | x | Play App bundle explorer |

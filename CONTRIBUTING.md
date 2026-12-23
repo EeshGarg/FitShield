@@ -13,13 +13,14 @@ New here? Read [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) first (clone
 to first verified change), keep [`docs/GLOSSARY.md`](docs/GLOSSARY.md) open for
 the vocabulary, and see [`docs/README.md`](docs/README.md) for every other doc.
 
-## What we accept (maintenance mode)
+## What we accept
 
-FitShield 1.0 is the final feature release. The project is in **maintenance
-mode**: fixes and policy compliance only, no new features. Changes in scope:
+FitShield is under active engineering (`CLAUDE.md` section 7). Improvements
+that make it a better blocker and decision-friction tool are welcome, inside
+the product scope and invariants below. In scope:
 
-- **Critical defects**: blocking that does not block, data loss, a control that
-  does nothing, a claim in the product or docs that the code does not honour.
+- **Defects**: blocking that does not block, data loss, a control that does
+  nothing, a claim in the product or docs that the code does not honour.
 - **Security and privacy**: anything that weakens the no-network, no-telemetry,
   three-permission guarantees.
 - **Compatibility**: a browser or Android release that breaks FitShield.
@@ -27,10 +28,16 @@ mode**: fixes and policy compliance only, no new features. Changes in scope:
   Add-ons or Google Play from accepting a build.
 - **Data corrections**: a wrong or dead domain, country, category, alias,
   Android package id, recipe, or translation.
+- **Refinement**: correctness, Android maturity, UX and visual consistency,
+  accessibility, performance, battery and memory use, error recovery,
+  installation and updates, engine parity, documentation.
+- **New capability** that makes FitShield a better blocker. Open an issue first.
 
-Out of scope: new features, new surfaces, new platforms, and anything that turns
-FitShield into a fitness app, calorie tracker, meal planner or social product.
-It is a blocker and a decision-friction tool, nothing more.
+Out of scope: anything that turns FitShield into a fitness app, calorie tracker,
+meal planner or social product, and anything that adds a permission, network
+call, telemetry, account or dependency. It is a blocker and a decision-friction
+tool, nothing more. The engine is canonical in `FS Engine/`; send engine
+changes there, never to a generated copy.
 
 ## How to propose a change
 

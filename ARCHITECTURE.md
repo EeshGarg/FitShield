@@ -11,7 +11,7 @@ from one repository:
   not block websites; VpnService and website blocking were removed in 1.0.
 
 Both are entirely local: no accounts, no network calls, no telemetry. FitShield
-1.0 is the final feature release; the project is in maintenance mode.
+1.0 is a foundation under active engineering (see [CLAUDE.md](CLAUDE.md) section 7): the canonical engine stays in `FS Engine/`, and every other copy is generated from it.
 
 Where to read next: [docs/EXTENSION.md](docs/EXTENSION.md) (build, manifests,
 block-page runbook), [docs/ANDROID.md](docs/ANDROID.md) (the native app),

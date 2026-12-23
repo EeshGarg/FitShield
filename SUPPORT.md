@@ -15,17 +15,21 @@ Open an issue using the templates:
 
 Security vulnerabilities must not be filed as issues. See [SECURITY.md](SECURITY.md).
 
-## Maintenance mode
+## What the project accepts
 
-FitShield 1.0 is the final feature release. The project accepts only:
+FitShield is under active engineering. Welcome:
 
-- critical defects
-- security issues
+- defects of any severity
+- security and privacy issues
 - compatibility updates (browser or Android changes)
 - publication blockers
 - data corrections
+- improvements to correctness, usability, accessibility, performance, battery use,
+  error recovery and installation or updates
 
-Feature requests are not being accepted and will be closed. Response times are
+Requests that would turn FitShield into a fitness, calorie, meal-planning or
+social product, or that would add a permission, a network call, telemetry, an
+account or a dependency, are out of scope and will be closed. Response times are
 best-effort; this is not a commercial support channel.
 
 To contribute a fix, read [CONTRIBUTING.md](CONTRIBUTING.md) and use the pull

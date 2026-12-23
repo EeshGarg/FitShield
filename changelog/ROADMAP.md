@@ -2,13 +2,13 @@
 
 Living documentation of where FitShield is and where it's heading. This file is
 meant to evolve with the project — update it whenever direction changes. It
-avoids speculative promises; the ideas section lists candidates that will not be built.
+avoids speculative promises: it names the kinds of work in scope, not features or dates.
 
-_Last updated: 2026-11-25 (1.0)_
+_Last updated: 2026-12-23 (1.0 is the current release)_
 
 ## Current version
 
-**1.0 — Final release: Google Play compliance.** See [1.0.md](1.0.md). Google Play
+**1.0 — Google Play compliance.** See [1.0.md](1.0.md). Google Play
 rejected 0.56 because the Android app used `VpnService`, which is not a permitted
 use case. 1.0 removes it, with the boot receiver and the `INTERNET` and
 `RECEIVE_BOOT_COMPLETED` permissions. The Android app now blocks food-delivery and
@@ -17,7 +17,8 @@ only); it **no longer blocks websites** — the Chrome and Firefox extension doe
 and is unchanged. App blocking, schedules, the pause timer, categories, per-app
 allow, the keep-alive, 83 locales, export/import and stored data are unchanged.
 The catalog is unchanged: 2,505 brands across 111 markets, in 21 curated
-categories, answered by 88 alternatives. FitShield now enters maintenance mode.
+categories, answered by 88 alternatives. After 1.0 the project returned to active engineering
+(next section).
 
 FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation);
@@ -87,14 +88,28 @@ the suite rather than inferred from source.
   head-office pages. The catalog is 2,505 brands across 111 markets, in 21
   curated categories.
 
-## Maintenance mode (after 1.0)
+## Active engineering (after 1.0)
 
-The runbook for this phase is [`docs/MAINTAINING.md`](../docs/MAINTAINING.md).
+1.0 is a foundation, not a finished product. Work now is refinement inside the
+product scope and invariants (`CLAUDE.md` sections 6 and 7); what a status label
+must evidence is in [`docs/MATURITY.md`](../docs/MATURITY.md). No feature or date
+is promised here. The kinds of work in scope:
 
-FitShield 1.0 is the final feature release. From here the project is in
-**maintenance mode**: fixes, data corrections (the `needs_review` app tail,
-delisted-app re-verification, wrong-country metadata), platform and store-policy
-compliance, and translation fixes. No new features are planned.
+- **Correctness:** engine behaviour, decisions, schedules and passes, migrations,
+  and every claim the product and docs make.
+- **Android maturity:** architecture, error recovery, permissions flow, and
+  behaviour across Android versions and devices.
+- **UX consistency:** one visual and interaction language across popup,
+  settings, block page and the Android app.
+- **Performance and battery:** worker wake-ups, rule updates, memory, and the
+  Android service's cost while idle.
+- **Accessibility:** keyboard, focus, announcements, contrast, reduced motion.
+- **Engine parity:** one canonical engine in `FS Engine/`; generated copies,
+  sync and parity tests kept deterministic so no copy drifts.
+- **Install and update robustness:** upgrade paths, restore and import, store
+  and policy compliance.
+- **Data and translation quality:** the `needs_review` app tail, delisted-app
+  re-verification, wrong-country metadata, and translation fixes.
 
 The 1.0 Play resubmission is recorded in
 [PLAY_1.0_RESUBMISSION.md](../docs/PLAY_1.0_RESUBMISSION.md). On-device
@@ -145,7 +160,7 @@ verification of the accessibility app-block flow, and of Firefox for Android's
     Not-now/unlock/re-block, non-blocked apps ignored, VPN coexisted (removed in 1.0). See
     [`docs/ANDROID.md`](../docs/ANDROID.md) §3b.
 
-## Carried-forward themes (maintenance scope only)
+## Carried-forward themes
 
 - **Finish category localization.** English defines all 37 category keys — the 21
   the data uses plus 16 retired ids kept so existing lifetime stats keep a proper
@@ -160,10 +175,12 @@ verification of the accessibility app-block flow, and of Firefox for Android's
   coverage where it can be verified. Maintain ISO 3166-1 alpha-2 standards; never
   invent unsupported regions.
 
-## Ideas that will not be built in maintenance mode (kept for history)
+## Ideas not planned (kept for history)
 
-These were candidates before 1.0 and are not planned; maintenance mode accepts no
-new features. Optional stats time-range framing belonged here too:
+These were candidates before 1.0. They were set aside when 1.0 closed its feature
+list and are not planned; any of them would have to justify itself against the
+product scope and invariants before being taken up. Optional stats time-range
+framing belonged here too:
 
 - Localized recipe content.
 - Richer metadata fields (normalized brand, parent company, confidence) if and
@@ -186,14 +203,14 @@ delivery and fast-food ordering:
 - Documentation (this folder) grows into the project's complete historical
   record, so each release is cheap to document and easy to look back on.
 
-After 1.0 the project is in maintenance mode: depth and polish only, no feature
-work.
+After 1.0 the project is under active engineering: depth, polish and
+maturity first.
 
 ## Completed milestones
 
 - **1.0** — Removed `VpnService` and the connection filter, the boot receiver and
   the `INTERNET` / `RECEIVE_BOOT_COMPLETED` permissions for Google Play policy
-  compliance; Android blocks apps only; maintenance mode begins.
+  compliance; Android blocks apps only.
 - **0.56** — First contact with real hardware (Galaxy S24 Ultra, Android 16 /
   One UI 8.5): seven device-only defects fixed, including IPv6 connections being
   accepted and reset on networks without IPv6 (which broke unrelated browsing),

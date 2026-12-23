@@ -200,8 +200,8 @@ experiment when you finish.
 6. **Commit** with a `data:` or `fix(catalog):` style message (see
    [`../CONTRIBUTING.md`](../CONTRIBUTING.md#commits-and-pull-requests)).
 
-Brand and data changes are only accepted in maintenance mode when they are
-corrections; see the scope section of CONTRIBUTING.
+Brand and data changes must stay inside the product scope; see the scope
+section of CONTRIBUTING.
 
 ## 8. Common pitfalls
 

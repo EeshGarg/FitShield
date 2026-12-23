@@ -1,8 +1,8 @@
 # FitShield on Android
 
 _Accurate as of FitShield 1.0 (2026-11-25). Update this file in the same change
-as any behaviour it describes. FitShield 1.0 is the final feature release; the
-project is in maintenance mode afterwards._
+as any behaviour it describes. The Android app ships as 1.0; maturity criteria
+are in [`MATURITY.md`](MATURITY.md)._
 
 The app is available on [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation); building it from source (below) remains an option for developers.
 

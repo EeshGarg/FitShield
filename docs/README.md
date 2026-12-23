@@ -3,8 +3,9 @@
 The hub for everything written down about FitShield. Pick the row that matches
 what you are here to do.
 
-FitShield 1.0 is the final feature release; the project is in maintenance mode
-(fixes and policy compliance only).
+FitShield is under active engineering; 1.0 is the foundation. What a status
+label must evidence is in [`MATURITY.md`](MATURITY.md), and the operating
+runbook for automation and agents is [`../DevOps.md`](../DevOps.md).
 
 ## Using FitShield
 
@@ -12,7 +13,7 @@ FitShield 1.0 is the final feature release; the project is in maintenance mode
 | --- | --- |
 | [`../CONSUMERS.md`](../CONSUMERS.md) | Install, set up and use FitShield (end-user guide) |
 | [`../README.md`](../README.md) | The project front page |
-| [`../SUPPORT.md`](../SUPPORT.md) | Getting help, and what maintenance mode accepts |
+| [`../SUPPORT.md`](../SUPPORT.md) | Getting help, and what the project accepts |
 
 ## Learning the codebase
 
@@ -37,7 +38,9 @@ FitShield 1.0 is the final feature release; the project is in maintenance mode
 
 | Doc | What it is for |
 | --- | --- |
-| [`MAINTAINING.md`](MAINTAINING.md) | Running the project in maintenance mode, cutting a release, and [building the release packages](MAINTAINING.md#building-the-release-packages) |
+| [`MATURITY.md`](MATURITY.md) | Measurable criteria a status label (beta, stable, 1.x) must meet, and the current per-platform evidence |
+| [`../DevOps.md`](../DevOps.md) | Deterministic automation, queues and operating practice for engineering sessions |
+| [`MAINTAINING.md`](MAINTAINING.md) | The maintainer's guide: triage, cutting a release, and [building the release packages](MAINTAINING.md#building-the-release-packages) |
 | [`../changelog/README.md`](../changelog/README.md) | The canonical release history (one file per version); the roadmap is [`../changelog/ROADMAP.md`](../changelog/ROADMAP.md) |
 | [`../SECURITY.md`](../SECURITY.md) | How to report a vulnerability privately |
 | [`ACCEPTANCE.md`](ACCEPTANCE.md) | The four human judgements no machine can make, and how to review them quickly |

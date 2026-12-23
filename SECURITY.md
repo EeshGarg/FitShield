@@ -7,7 +7,7 @@
 | 1.0.x | Yes |
 | Earlier than 1.0 | No |
 
-FitShield is in maintenance mode. Security fixes are accepted and prioritised.
+Security fixes are accepted and prioritised.
 
 ## Reporting a vulnerability
 

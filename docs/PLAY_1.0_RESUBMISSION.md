@@ -141,5 +141,5 @@ Record the pair `versionName 1.0 ↔ versionCode 10` (already noted in
 bundle is rejected and you rebuild, use 11.
 
 If Play rejects 1.0 for a different reason, read the message, fix it in the
-repository (FitShield is in maintenance mode, so fixes are welcome), and upload
+repository (fixes are welcome), and upload
 the next versionCode.

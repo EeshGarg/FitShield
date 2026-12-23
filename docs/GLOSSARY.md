@@ -193,8 +193,9 @@ partial and fall back to English per key. See [`LOCALIZATION.md`](LOCALIZATION.m
 or malformed input and never a silent reset (`migrateState` in
 `extension/fitshield-core.js`; see [`STORAGE.md`](STORAGE.md)).
 
-**Maintenance mode.** FitShield 1.0 is the final feature release; afterwards
-only fixes and policy compliance (see [`../CONTRIBUTING.md`](../CONTRIBUTING.md)).
+**Active engineering.** The current mode: 1.0 is a foundation being refined
+(see [`../CLAUDE.md`](../CLAUDE.md) sections 7 and 8). Status labels are earned
+against [`MATURITY.md`](MATURITY.md).
 
 **Finding.** A defect, gap or inconsistency discovered during work. In this
 repository a finding is work, whatever its severity ([`../CLAUDE.md`](../CLAUDE.md)).
