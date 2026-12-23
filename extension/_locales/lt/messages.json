@@ -607,5 +607,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Užsakymas vietoje"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 pridėtas ir įjungti pasirinktiniai URL, kad jis būtų blokuojamas."
+  },
+  "customSiteSaveFailed": {
+    "message": "Nepavyko išsaugoti šios svetainės. Jūsų blokavimo sąrašas nepakeistas."
+  },
+  "customSitesLimitReached": {
+    "message": "Pasiekėte $1 pasirinktinių svetainių ribą. Pašalinkite vieną, kad pridėtumėte kitą."
   }
 }

@@ -862,5 +862,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Pesan dari tempat duduk"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 ditambahkan, dan URL Khusus diaktifkan agar situs ini diblokir."
+  },
+  "customSiteSaveFailed": {
+    "message": "Tidak dapat menyimpan situs itu. Daftar blokir Anda tidak berubah."
+  },
+  "customSitesLimitReached": {
+    "message": "Anda telah mencapai batas $1 situs khusus. Hapus satu untuk menambahkan yang lain."
   }
 }
