@@ -1,0 +1,74 @@
+package com.usha.fitshield
+
+import android.content.ContentResolver
+import android.content.Context
+import android.net.Uri
+import android.provider.DocumentsContract
+import org.json.JSONObject
+
+/**
+ * Builds and writes the settings backup. Backup contents are never logged.
+ *
+ * The file holds the same typed JSON the share path always produced: each stored
+ * value is JSON text (android-shim.js stores JSON.stringify output), so the parsed
+ * value ("dark", 90, {...}) is emitted the way the extension does. Device-local /
+ * native-internal state and the accessibility consent are never exported (consent
+ * is given per device).
+ */
+internal object BackupExport {
+
+    const val FILE_NAME = "fitshield-settings.json"
+    const val MIME = "application/json"
+
+    fun build(context: Context): String {
+        val prefs = context.getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+        val settings = JSONObject()
+        prefs.all.forEach { (k, v) ->
+            if (k == WebAppBridge.ACCESSIBILITY_CONSENT_KEY || k in SettingsJson.DEVICE_LOCAL_KEYS) return@forEach
+            val s = v as? String ?: return@forEach
+            settings.put(k, SettingsJson.parseStored(s))
+        }
+        val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+            .getOrNull() ?: ""
+        return JSONObject()
+            .put("_type", "fitshield-settings-backup")
+            .put("schema", 1)
+            .put("valueFormat", "typed")
+            .put("version", version)
+            .put("exportedAt", java.time.Instant.now().toString())
+            .put("keyCount", settings.length())
+            .put("settings", settings)
+            .toString(2)
+    }
+
+    /**
+     * Write [text] to [uri] and read it back to confirm every byte landed. Returns
+     * true only when the file verifiably holds the full backup; on any failure the
+     * freshly created (empty or partial) document is deleted on a best-effort basis
+     * so no half-written backup is left looking like a real one.
+     */
+    fun writeVerified(resolver: ContentResolver, uri: Uri, text: String): Boolean {
+        val bytes = text.toByteArray(Charsets.UTF_8)
+        val ok = runCatching {
+            // "wt" truncates, so a pre-existing longer file cannot leave a stale tail.
+            val out = resolver.openOutputStream(uri, "wt") ?: return@runCatching false
+            out.use {
+                it.write(bytes)
+                it.flush()
+            }
+            val back = resolver.openInputStream(uri)?.use { input ->
+                var n = 0L
+                val buf = ByteArray(8192)
+                while (true) {
+                    val r = input.read(buf)
+                    if (r < 0) break
+                    n += r
+                }
+                n
+            }
+            back == bytes.size.toLong()
+        }.getOrDefault(false)
+        if (!ok) runCatching { DocumentsContract.deleteDocument(resolver, uri) }
+        return ok
+    }
+}

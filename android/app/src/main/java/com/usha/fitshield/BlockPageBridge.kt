@@ -51,9 +51,12 @@ class BlockPageBridge(activity: Activity) {
     }
 
     @JavascriptInterface
-    fun storageSet(key: String, value: String) {
-        if (key in SettingsJson.DEVICE_LOCAL_KEYS) return
-        prefs.edit().putString(key, value).apply()
+    fun storageSet(key: String, value: String): String {
+        // Returns {"ok":true} or {"ok":false,"reason":"protected_key"|"save_failed"}
+        // (the old void signature is call-compatible; callers may ignore it).
+        if (key in SettingsJson.DEVICE_LOCAL_KEYS) return """{"ok":false,"reason":"protected_key"}"""
+        val written = runCatching { prefs.edit().putString(key, value).commit() }.getOrDefault(false)
+        return if (written) """{"ok":true}""" else """{"ok":false,"reason":"save_failed"}"""
     }
 
     @JavascriptInterface
@@ -69,10 +72,11 @@ class BlockPageBridge(activity: Activity) {
         context.resources.configuration.locales[0].toLanguageTag().replace('-', '_')
 
     @JavascriptInterface
-    fun openUrl(url: String) {
-        val parsed = runCatching { Uri.parse(url) }.getOrNull() ?: return
-        if (!WebViewSecurity.isOpenableExternally(parsed)) return
-        val activity = activityRef.get() ?: return
+    fun openUrl(url: String): String {
+        val parsed = runCatching { Uri.parse(url) }.getOrNull()
+        if (parsed == null || !WebViewSecurity.isOpenableExternally(parsed)) return """{"ok":false,"reason":"blocked_url"}"""
+        val activity = activityRef.get() ?: return """{"ok":false,"reason":"no_activity"}"""
         activity.runOnUiThread { WebViewSecurity.openHttps(activity, parsed) }
+        return """{"ok":true}"""
     }
 }
