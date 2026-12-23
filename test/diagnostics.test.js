@@ -334,7 +334,16 @@ function diagnosticsPage({ messages = "en", answer } = {}) {
     vm.runInContext(read(file), context, { filename: file });
   });
 
-  return { sandbox, byId, shown: () => [...byId.values()].map(shownText).join("\n") };
+  // The page's first render ends in exactly one place: render() or renderError()
+  // sets #v-sw, on every path (healthy, failed, reported error, our own
+  // timeout), synchronously, after the last await. So "#v-sw has been written"
+  // means the whole render is on screen. Waiting on that, instead of a fixed
+  // 60ms, is what keeps this suite green on a loaded machine: the page needs the
+  // i18n fetch and a message round-trip, and a clock cannot know how long a busy
+  // machine takes to run them.
+  const rendered = () => settleUntil(() => byId.get("v-sw").writes.length > 0, { timeoutMs: 30000 });
+
+  return { sandbox, byId, rendered, shown: () => [...byId.values()].map(shownText).join("\n") };
 }
 
 const settle = (ms = 60) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -394,7 +403,7 @@ const STATES = [
   STATES.forEach(({ what, response }) => {
     test(`(${messages} messages) nothing developer-facing reaches the screen when ${what}`, async () => {
       const page = diagnosticsPage({ messages, answer: response });
-      await settle();
+      await page.rendered();
 
       const text = page.shown();
 
@@ -404,7 +413,7 @@ const STATES = [
 
     test(`(${messages} messages) no raw message key is shown when ${what}`, async () => {
       const page = diagnosticsPage({ messages, answer: response });
-      await settle();
+      await page.rendered();
 
       const text = page.shown();
       const leaked = PAIRS.map((pair) => pair.key).filter((key) => text.includes(key));
@@ -427,7 +436,7 @@ const STATES = [
 
 test("a healthy install is told, in the same place a broken one is", async () => {
   const page = diagnosticsPage({ answer: HEALTHY });
-  await settle();
+  await page.rendered();
 
   const banner = page.byId.get("banner");
 
@@ -444,7 +453,7 @@ test("a cold service worker does not read as a broken install", async () => {
   // "Brands loaded: 0" beside "Live redirect rules: 2538". A verdict that
   // depended on that number would flicker with worker lifecycle.
   const page = diagnosticsPage({ answer: { ...HEALTHY, blocklistCount: 0, deliveryCount: 0, fastFoodCount: 0 } });
-  await settle();
+  await page.rendered();
 
   const banner = page.byId.get("banner");
   assert.equal(banner.hidden, false, "a cold worker made the page withhold its verdict");
@@ -459,7 +468,7 @@ test("the healthy verdict does not claim protection the user may have paused", a
   const page = diagnosticsPage({
     answer: { ...HEALTHY, dynamicRuleCount: 0, lastDecision: "paused — blocking is off" }
   });
-  await settle();
+  await page.rendered();
 
   const banner = page.byId.get("banner");
   assert.equal(banner.hidden, false, "switching blocking off is not a fault and must not silence the verdict");
@@ -480,7 +489,7 @@ test("the healthy verdict does not claim protection the user may have paused", a
 ].forEach(([what, response]) => {
   test(`the page never says all-clear when ${what}`, async () => {
     const page = diagnosticsPage({ answer: response });
-    await settle();
+    await page.rendered();
 
     const banner = page.byId.get("banner");
     assert.ok(
@@ -492,7 +501,7 @@ test("the healthy verdict does not claim protection the user may have paused", a
 
 test("the banner names what is wrong and what the customer can do about it", async () => {
   const page = diagnosticsPage({ answer: undefined });
-  await settle();
+  await page.rendered();
 
   const banner = page.byId.get("banner");
 
@@ -508,7 +517,7 @@ test("the banner names what is wrong and what the customer can do about it", asy
 
 test("the block page row is a link a person can read, not a filename", async () => {
   const page = diagnosticsPage({ answer: HEALTHY });
-  await settle();
+  await page.rendered();
 
   const link = page.byId.get("v-blockurl").children[0];
 
@@ -521,7 +530,7 @@ test("the block page row is a link a person can read, not a filename", async () 
 
 test("our own timeout adds no untranslated line under the banner", async () => {
   const page = diagnosticsPage({ answer: undefined });
-  await settle();
+  await page.rendered();
 
   const banner = page.byId.get("banner");
 
@@ -542,7 +551,7 @@ test("what the browser DID report is still quoted, so it can be pasted into a su
 
 test("the banner is visible before it is written, so a screen reader announces it", async () => {
   const page = diagnosticsPage({ answer: undefined });
-  await settle();
+  await page.rendered();
 
   const writes = page.byId.get("banner").writes;
   const firstText = writes.findIndex((entry) => entry.what === "text" && entry.value.length > 0);
@@ -567,14 +576,18 @@ test("the domain check reports in the user's language, whichever answer comes ba
     const page = diagnosticsPage({
       answer: (message) => (message.domain ? { ...HEALTHY, test: entry.test } : HEALTHY)
     });
-    await settle();
+    await page.rendered();
 
     page.byId.get("domain").value = entry.test.input;
     await page.sandbox.testDomain();
     // testDomain paints "Checking…" and resolves its own promise before the
     // message round-trip completes, so the result is read one turn too early
-    // without this.
-    await settle();
+    // without this. Wait for the result itself, not for a guess at how long the
+    // round-trip takes.
+    await settleUntil(() => {
+      const shown = page.byId.get("test-result").textContent;
+      return shown.length > 0 && !/^Checking/.test(shown);
+    });
 
     const result = page.byId.get("test-result").textContent;
 
