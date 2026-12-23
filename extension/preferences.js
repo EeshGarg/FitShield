@@ -80,6 +80,21 @@
   const toOptions = (values, labeller) =>
     values.map((value) => ({ value, label: labeller ? labeller(value) : value }));
 
+  // A chip's translated label, or the stored value when this locale (or an old
+  // locale file) has no string for it. The pantry, equipment and craving chips
+  // printed the raw stored value in every language, because none of them had a
+  // message key at all; the allergen chips next to them always had.
+  //
+  // `keyFor` receives the value with every non-word run turned into "_"
+  // ("canned beans" -> "canned_beans") and returns the message key. It is
+  // written out at each call site as a template literal so tools/locale-prune.js
+  // can see the key family is in use.
+  const chipLabel = (keyFor) => (value) => {
+    const key = keyFor(String(value).replace(/\W+/g, "_"));
+    const label = t(key);
+    return label && label !== key ? label : String(value).replace(/-/g, " ");
+  };
+
   // ---------------------------------------------------------------------------
   // Friction
   // ---------------------------------------------------------------------------
@@ -404,7 +419,7 @@
 
     renderChips(
       el("equipmentChips"),
-      toOptions(core.EQUIPMENT_ITEMS),
+      toOptions(core.EQUIPMENT_ITEMS, chipLabel((slug) => `equipment_${slug}`)),
       (value) => settings.equipment.includes(value),
       async (value) => {
         const next = settings.equipment.includes(value)
@@ -420,7 +435,7 @@
 
     renderChips(
       el("pantryChips"),
-      toOptions(core.PANTRY_ITEMS),
+      toOptions(core.PANTRY_ITEMS, chipLabel((slug) => `pantry_${slug}`)),
       (value) => settings.pantry.includes(value),
       async (value) => {
         const next = settings.pantry.includes(value)
@@ -530,7 +545,7 @@
 
     renderChips(
       el("customAltEquipment"),
-      toOptions(core.EQUIPMENT_ITEMS),
+      toOptions(core.EQUIPMENT_ITEMS, chipLabel((slug) => `equipment_${slug}`)),
       (value) => formDraft.equipment.includes(value),
       (value) => {
         formDraft.equipment = formDraft.equipment.includes(value)
@@ -542,7 +557,7 @@
 
     renderChips(
       el("customAltCravings"),
-      toOptions(CUSTOM_CRAVINGS, (value) => value.replace(/-/g, " ")),
+      toOptions(CUSTOM_CRAVINGS, chipLabel((slug) => `craving_${slug}`)),
       (value) => formDraft.cravings.includes(value),
       (value) => {
         formDraft.cravings = formDraft.cravings.includes(value)

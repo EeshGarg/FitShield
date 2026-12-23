@@ -28,7 +28,8 @@
  *
  * Some keys ARE referenced, just not by a literal name — the code builds them
  * from data (`catLabel${PascalCase}`, `diet_${diet}`, `allergen_${name}`,
- * `dietOption_${diet}`). Those prefixes are declared below and are never
+ * `dietOption_${diet}`, and the Settings chips' `pantry_`, `equipment_` and
+ * `craving_` families). Those prefixes are declared below and are never
  * reported, because a text search cannot see them.
  *
  *   node tools/locale-prune.js            # report only
@@ -55,7 +56,10 @@ const DYNAMIC_PREFIXES = [
   { prefix: "catLabel", site: "settings.js — `catLabel${pascal}`" },
   { prefix: "diet_", site: "warning.js — t(`diet_${entry.diet}`)" },
   { prefix: "dietOption_", site: "preferences.js — t(`dietOption_${value}`)" },
-  { prefix: "allergen_", site: "preferences.js — t(`allergen_${value}`)" }
+  { prefix: "allergen_", site: "preferences.js — t(`allergen_${value}`)" },
+  { prefix: "pantry_", site: "preferences.js — chipLabel((slug) => `pantry_${slug}`)" },
+  { prefix: "equipment_", site: "preferences.js — chipLabel((slug) => `equipment_${slug}`)" },
+  { prefix: "craving_", site: "preferences.js — chipLabel((slug) => `craving_${slug}`)" }
 ];
 
 // Keys the manifest references via __MSG_name__ rather than in JS.
