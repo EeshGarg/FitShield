@@ -47,3 +47,4 @@ CLAUDE.local.md
 
 # Local, untracked agent roles (organization-internal coordination)
 /.claude/agents/local-*.md
+/.local/
