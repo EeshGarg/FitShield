@@ -610,5 +610,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Naročilo na prizorišču"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 je bil dodan, vključeni pa so bili tudi URL-ji po meri, da bo blokiran."
+  },
+  "customSiteSaveFailed": {
+    "message": "Tega spletnega mesta ni bilo mogoče shraniti. Vaš seznam blokiranja ni bil spremenjen."
+  },
+  "customSitesLimitReached": {
+    "message": "Dosegli ste omejitev $1 spletnih mest po meri. Odstranite eno, če želite dodati drugo."
   }
 }

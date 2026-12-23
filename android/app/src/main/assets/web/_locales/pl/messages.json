@@ -610,5 +610,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Zamówienie na miejscu"
+  },
+  "quickAddEnabledCategory": {
+    "message": "Dodano $1 i włączono Własne adresy URL, aby witryna była blokowana."
+  },
+  "customSiteSaveFailed": {
+    "message": "Nie udało się zapisać tej witryny. Twoja lista blokowania nie została zmieniona."
+  },
+  "customSitesLimitReached": {
+    "message": "Osiągnięto limit $1 własnych witryn. Usuń jedną, aby dodać kolejną."
   }
 }

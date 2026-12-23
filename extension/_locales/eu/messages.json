@@ -607,5 +607,14 @@
   },
   "catLabelRecipe": {
     "message": "Errezetak"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 gehitu da, eta URL pertsonalizatuak aktibatu dira blokeatuta egon dadin."
+  },
+  "customSiteSaveFailed": {
+    "message": "Ezin izan da gune hori gorde. Zure blokeo-zerrenda ez da aldatu."
+  },
+  "customSitesLimitReached": {
+    "message": "$1 gune pertsonalizatuen mugara iritsi zara. Kendu bat beste bat gehitzeko."
   }
 }

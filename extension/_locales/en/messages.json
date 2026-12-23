@@ -2405,6 +2405,18 @@
     "message": "Make it yours: theme colors, language and more below.",
     "description": "Android first-run welcome dialog."
   },
+  "quickAddEnabledCategory": {
+    "message": "$1 was added, and Custom URLs was turned on so it is blocked.",
+    "description": "Popup quick-add success when the Custom URLs switch had been off and adding the site turned it on. $1 is a domain."
+  },
+  "customSiteSaveFailed": {
+    "message": "Couldn't save that site. Your blocklist was not changed.",
+    "description": "Shown when saving a custom site to storage fails."
+  },
+  "customSitesLimitReached": {
+    "message": "You've reached the limit of $1 custom sites. Remove one to add another.",
+    "description": "Shown when adding a custom site would exceed the maximum number of custom sites. $1 is the number (500)."
+  },
   "rhythmHeading": {
     "message": "When interruptions happen",
     "description": "Settings card title. Sentence case. Shows which hours of the day ordering pages were interrupted."

@@ -610,5 +610,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Objednávka na místě"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 bylo přidáno a vlastní adresy URL byly zapnuty, aby byl blokován."
+  },
+  "customSiteSaveFailed": {
+    "message": "Tento web se nepodařilo uložit. Váš seznam blokování se nezměnil."
+  },
+  "customSitesLimitReached": {
+    "message": "Dosáhli jste limitu $1 vlastních webů. Chcete-li přidat další, jeden odeberte."
   }
 }

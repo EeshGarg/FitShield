@@ -258,6 +258,9 @@
   const WEEKDAYS = [1, 2, 3, 4, 5];
   const WEEKEND = [0, 6];
   const MAX_WINDOWS = 24;
+  // Cap on custom sites kept by normalizeCustomSites; exported so Popup and
+  // Settings read it instead of probing with an oversized list.
+  const MAX_CUSTOM_SITES = 500;
 
   const SCHEDULE_PRESETS = {
     always: { id: "always", mode: "always", windows: [] },
@@ -1425,7 +1428,7 @@
 
     const byDomain = new Map();
 
-    value.slice(0, 500).forEach((entry) => {
+    value.slice(0, MAX_CUSTOM_SITES).forEach((entry) => {
       const source = typeof entry === "string" ? { domain: entry } : safeObject(entry);
       const domain = normalizeCustomDomainValue(source.domain);
 
@@ -2369,6 +2372,7 @@
     scheduleFromLegacy,
     scheduleToLegacy,
     scheduleIsFlatExpressible,
+    MAX_CUSTOM_SITES,
     normalizeCustomSites,
     evaluateSchedule,
     scheduleOverrideActive,
