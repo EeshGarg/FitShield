@@ -338,6 +338,29 @@ test("a pause-everything pass is refused while block-until-tomorrow is on", asyn
   assert.deepEqual(plain(bg.store.passes || []), [], "no pass was written");
 });
 
+test("block-until-tomorrow wins over a pause-everything pass taken before it", async () => {
+  // grantPass refuses a NEW pause while the override lasts, but one taken a
+  // minute earlier kept blocking off until it ran out, while Settings said
+  // "Blocking everything until tomorrow".
+  const now = Date.now();
+  const pause = {
+    id: "p-all", scope: "all", target: "", preset: "allTomorrow", tabId: null,
+    createdAt: now - 60 * 1000, expiresAt: now + 5 * 60 * 60 * 1000, maxDurationMs: 24 * 60 * 60 * 1000
+  };
+  const bg = loadBackground({ passes: [pause] });
+  await bg.context.queueRefreshBlockingState();
+  assert.ok(!hasDomain(bg.rules(), "doordash.com"), "precondition: the pause has blocking off");
+
+  bg.store.schedule = { mode: "always", windows: [], until: now + 6 * 60 * 60 * 1000 };
+  await bg.context.queueRefreshBlockingState();
+
+  assert.ok(hasDomain(bg.rules(), "doordash.com"), "the commitment turns blocking back on");
+  assert.ok(hasDomain(bg.rules(), "kfc.com"));
+
+  const state = await bg.message({ type: "getBlockState" });
+  assert.ok(!plain(state.passes).some((pass) => pass.scope === "all"), "and the popup is not told a pause is running");
+});
+
 test("the override never becomes a trap: site passes and the master switch still work", async () => {
   const until = Date.now() + 6 * 60 * 60 * 1000;
   const bg = loadBackground({ schedule: { mode: "always", windows: [], until } });
