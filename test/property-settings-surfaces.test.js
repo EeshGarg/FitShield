@@ -148,8 +148,7 @@ test("property: normalizeCustomSites never throws and returns a bounded array of
   }
 });
 
-// todo: DEFECT: normalizeCustomDomainValue strips only one leading www., so www.www.a.com -> www.a.com -> a.com (not idempotent). Fix: strip repeatedly (loop) in extension/fitshield-core.js
-test("property: normalizeCustomSites is idempotent", { todo: "DEFECT: normalizeCustomDomainValue strips only one leading www., so www.www.a.com -> www.a.com -> a.com (not idempotent). Fix: strip repeatedly (loop) in extension/fitshield-core.js" }, () => {
+test("property: normalizeCustomSites is idempotent", () => {
   const g = gen("cs-idempotent", 2);
   for (let i = 0; i < RUNS * 2; i += 1) {
     const value = input(g);
@@ -159,8 +158,7 @@ test("property: normalizeCustomSites is idempotent", { todo: "DEFECT: normalizeC
   }
 });
 
-// todo: DEFECT: labels like xn--a.xn--b pass validation but are not valid hosts (new URL throws). Fix: reject xn-- labels that fail punycode/URL parsing in extension/fitshield-core.js
-test("property: every output domain is one the engine's own matcher accepts as a blocklist host", { todo: "DEFECT: labels like xn--a.xn--b pass validation but are not valid hosts (new URL throws). Fix: reject xn-- labels that fail punycode/URL parsing in extension/fitshield-core.js" }, () => {
+test("property: every output domain is one the engine's own matcher accepts as a blocklist host", () => {
   const g = gen("cs-matcher", 3);
   const matcher = core.matchesDomain || core.hostMatchesDomain || core.domainMatches;
   for (let i = 0; i < RUNS; i += 1) {
@@ -234,8 +232,7 @@ test("property: huge arrays are capped and extra entries cannot displace earlier
   }
 });
 
-// todo: DEFECT: normalizeCustomDomainValue strips only one leading www., so www.www.a.com -> www.a.com -> a.com (not idempotent). Fix: strip repeatedly (loop) in extension/fitshield-core.js
-test("property: readSettings keeps customSites normalized and stable (the only consumer path)", { todo: "DEFECT: normalizeCustomDomainValue strips only one leading www., so www.www.a.com -> www.a.com -> a.com (not idempotent). Fix: strip repeatedly (loop) in extension/fitshield-core.js" }, () => {
+test("property: readSettings keeps customSites normalized and stable (the only consumer path)", () => {
   const g = gen("cs-readsettings", 7);
   for (let i = 0; i < RUNS; i += 1) {
     const once = core.readSettings({ customSites: input(g) }, { now: 1_700_000_000_000 });
@@ -371,8 +368,7 @@ test("property: mutated backups never throw uncaught, never write outside the du
   assert.ok(accepted > 10 && rejected > 10, `generator must hit both paths (accepted=${accepted} rejected=${rejected} seed=${SEED})`);
 });
 
-// todo: DEFECT: normalizeCustomDomainValue strips only one leading www., so www.www.a.com -> www.a.com -> a.com (not idempotent). Fix: strip repeatedly (loop) in extension/fitshield-core.js
-test("property: custom sites that come out of an import are already normalized and capped", { todo: "DEFECT: normalizeCustomDomainValue strips only one leading www., so www.www.a.com -> www.a.com -> a.com (not idempotent). Fix: strip repeatedly (loop) in extension/fitshield-core.js" }, async () => {
+test("property: custom sites that come out of an import are already normalized and capped", async () => {
   const g = gen("import-customsites", 9);
   for (let i = 0; i < RUNS; i += 1) {
     const file = validFile();
@@ -380,10 +376,19 @@ test("property: custom sites that come out of an import are already normalized a
     let text;
     try { text = JSON.stringify(file); } catch (error) { continue; }
     let out;
+    let parsed;
     try {
-      out = backup.normalizeImported(backup.parseBackup(text));
+      parsed = backup.parseBackup(text);
+      out = backup.normalizeImported(parsed);
     } catch (error) {
       assert.ok(error.i18nKey, fail(g, i, `undefined error ${error.stack}`));
+      continue;
+    }
+    // The oracle is the scrubbed map parseBackup returns: a key the file did not carry stays absent.
+    // When present, the result must be canonical (migration prunes empty entries before the cap, so
+    // it is compared to its own normalization, not to a re-normalization of the raw input).
+    if (!Object.prototype.hasOwnProperty.call(parsed, "customSites")) {
+      assert.equal(out.customSites, undefined, fail(g, i, "absent key must stay absent"));
       continue;
     }
     assert.deepEqual(out.customSites, core.normalizeCustomSites(out.customSites), fail(g, i, "imported sites not canonical"));
