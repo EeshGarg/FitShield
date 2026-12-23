@@ -201,6 +201,20 @@ test("the pass countdown carries hours, so a day-long pause is readable", async 
 // F039 — say what is actually paused
 // ===========================================================================
 
+test("a pause-everything countdown is the pause's own, not a longer site pass beside it", async () => {
+  // "Until I close this tab" on one site (12 hours) plus "Pause everything for
+  // 30 minutes": the popup said blocking resumes in 12 hours.
+  const { sandbox } = renderPopup({ uiLanguage: "en" }, blockStateWith({}));
+  await settle();
+  const passes = [sitePass("doordash.com", 720), allPass(30)];
+  const state = blockStateWith({ passes, bypassUntil: Math.max(...passes.map((p) => p.expiresAt)) });
+
+  const message = sandbox.getStatusMessage(state);
+
+  assert.match(message, /Blocking resumes in (29m|30m)/, `the 30-minute pause is what ends first: "${message}"`);
+  assert.doesNotMatch(message, /\d+h/, "no hours: everything else comes back in half an hour");
+});
+
 test("a site-scoped pass does not claim that all blocking is paused", async () => {
   const { sandbox } = renderPopup({ uiLanguage: "en" }, blockStateWith({}));
   await settle();
