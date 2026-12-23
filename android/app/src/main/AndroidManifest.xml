@@ -59,6 +59,7 @@
       icons; minSdk is 26, so there is no device that cannot resolve them.
     -->
     <application
+        android:name=".FitShieldApp"
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
