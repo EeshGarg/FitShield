@@ -323,7 +323,7 @@ const LATIN_ALLOWED = {
 };
 
 const wordsOf = (text) =>
-  (String(text).replace(/\$\d/g, " ").match(/[A-Za-z]+/g) || []).map((word) => word.toLowerCase());
+  (String(text).replace(/\$\d/g, " ").match(/\p{L}+/gu) || []).map((word) => word.toLowerCase());
 
 /** @returns {Map<string, string[]>} locale -> keys that keep a translated English word verbatim */
 function findLatinHybrids() {
