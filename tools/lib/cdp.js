@@ -209,7 +209,7 @@ function installExitHook() {
       }
     });
 
-    if (launches > 0) {
+    if (launches > 0 && !process.env.FS_QUIET_LAUNCH_COUNT) {
       process.stderr.write(`chromium launches: ${launches}\n`);
     }
   });
