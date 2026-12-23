@@ -102,7 +102,7 @@
     "message": "主要连锁点单域名。"
   },
   "popupCustomLabel": {
-    "message": "自定义网址"
+    "message": "自定义网站"
   },
   "popupCustomSubtitle": {
     "message": "添加你自己的网站并可单独停用。"
@@ -150,7 +150,7 @@
     "message": "快餐网站"
   },
   "customUrlsHeading": {
-    "message": "自定义网址"
+    "message": "自定义网站"
   },
   "customUrlsSettingsSubtitle": {
     "message": "添加你自己的域名并可单独停用。"
@@ -162,10 +162,10 @@
     "message": "隐藏网站"
   },
   "showUrlsButton": {
-    "message": "显示网址"
+    "message": "显示网站"
   },
   "hideUrlsButton": {
-    "message": "隐藏网址"
+    "message": "隐藏网站"
   },
   "deliveryToggleTitle": {
     "message": "启用外卖网站屏蔽"
@@ -174,10 +174,10 @@
     "message": "启用快餐网站屏蔽"
   },
   "customToggleTitle": {
-    "message": "启用自定义网址屏蔽"
+    "message": "启用自定义网站屏蔽"
   },
   "addCustomUrlLabel": {
-    "message": "添加要屏蔽的自定义网址"
+    "message": "添加要屏蔽的自定义网站"
   },
   "customSitePlaceholder": {
     "message": "example.com 或 https://example.com"
@@ -189,7 +189,7 @@
     "message": "还没有自定义拦截的网站。在上方添加像 example.com 这样的域名即可开始拦截。"
   },
   "customNoMatch": {
-    "message": "没有与此搜索匹配的自定义网址。"
+    "message": "没有与此搜索匹配的自定义网站。"
   },
   "emptyDeliverySearch": {
     "message": "没有与此搜索匹配的外卖网站。"
@@ -459,7 +459,7 @@
     "message": "重置拦截设置"
   },
   "resetBlockingHint": {
-    "message": "计时器、计划、网站开关、自定义网址，以及国家/类别拦截。"
+    "message": "计时器、计划、网站开关、自定义网站，以及国家/类别拦截。"
   },
   "resetAppearanceButton": {
     "message": "重置外观"
@@ -690,7 +690,7 @@
     "message": "。"
   },
   "quickAddEnabledCategory": {
-    "message": "已添加 $1，并已开启自定义 URL，使其被屏蔽。"
+    "message": "已添加 $1，并已开启自定义网站，使其被屏蔽。"
   },
   "customSiteSaveFailed": {
     "message": "无法保存该网站。你的屏蔽列表未更改。"

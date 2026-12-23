@@ -102,7 +102,7 @@
     "message": "Domain pesanan rantaian utama."
   },
   "popupCustomLabel": {
-    "message": "URL tersuai"
+    "message": "Tapak tersuai"
   },
   "popupCustomSubtitle": {
     "message": "Tambahkan tapak anda sendiri dan lumpuhkannya secara individu."
@@ -150,7 +150,7 @@
     "message": "Tapak Makanan Segera"
   },
   "customUrlsHeading": {
-    "message": "URL tersuai"
+    "message": "Tapak tersuai"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Tambahkan domain anda sendiri dan lumpuhkannya secara individu."
@@ -162,10 +162,10 @@
     "message": "Sembunyikan Tapak"
   },
   "showUrlsButton": {
-    "message": "Tunjukkan URL"
+    "message": "Tunjukkan tapak"
   },
   "hideUrlsButton": {
-    "message": "Sembunyikan URL"
+    "message": "Sembunyikan tapak"
   },
   "deliveryToggleTitle": {
     "message": "Dayakan penyekatan tapak penghantaran"
@@ -174,10 +174,10 @@
     "message": "Dayakan penyekatan tapak makanan segera"
   },
   "customToggleTitle": {
-    "message": "Dayakan penyekatan URL tersuai"
+    "message": "Dayakan penyekatan tapak tersuai"
   },
   "addCustomUrlLabel": {
-    "message": "Tambahkan URL tersuai yang disekat"
+    "message": "Tambahkan tapak tersuai untuk disekat"
   },
   "customSitePlaceholder": {
     "message": "example.com atau https://example.com"
@@ -189,7 +189,7 @@
     "message": "Belum ada tapak tersuai disekat. Tambah domain seperti example.com di atas untuk mula menyekatnya."
   },
   "customNoMatch": {
-    "message": "Tiada URL tersuai sepadan dengan carian ini."
+    "message": "Tiada tapak tersuai sepadan dengan carian ini."
   },
   "emptyDeliverySearch": {
     "message": "Tiada tapak penghantaran yang sepadan dengan carian ini."
@@ -639,7 +639,7 @@
     "message": "Set semula penyekatan"
   },
   "resetBlockingHint": {
-    "message": "Pemasa, jadual, tapak, URL tersuai, dan sekatan negara/kategori."
+    "message": "Pemasa, jadual, suis tapak, tapak tersuai, dan sekatan negara/kategori."
   },
   "resetAppearanceButton": {
     "message": "Set semula penampilan"
@@ -687,7 +687,7 @@
     "message": "Pilih bahasa anda"
   },
   "welcomeLangBody": {
-    "message": "Ini menetapkan bahasa untuk popup, tetapan, dan skrin sekatan FitShield."
+    "message": "Ini menetapkan bahasa untuk popup, tetapan, dan halaman sekatan FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Pilih tema"
@@ -867,7 +867,7 @@
     "message": "Pesan dari tempat duduk"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 telah ditambah, dan URL Tersuai dihidupkan supaya ia disekat."
+    "message": "$1 telah ditambah, dan Tapak Tersuai dihidupkan supaya ia disekat."
   },
   "customSiteSaveFailed": {
     "message": "Tidak dapat menyimpan tapak itu. Senarai sekat anda tidak berubah."

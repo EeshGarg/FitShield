@@ -102,7 +102,7 @@
     "message": "Domain pesenan chain utama."
   },
   "popupCustomLabel": {
-    "message": "URL khusus"
+    "message": "Situs khusus"
   },
   "popupCustomSubtitle": {
     "message": "Tambahake situs sampeyan dhewe lan mateni dhewe-dhewe."
@@ -150,7 +150,7 @@
     "message": "Situs Fast Food"
   },
   "customUrlsHeading": {
-    "message": "URL khusus"
+    "message": "Situs khusus"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Tambah domain sampeyan dhewe lan mateni siji-sijine."
@@ -162,10 +162,10 @@
     "message": "Singidaken Situs"
   },
   "showUrlsButton": {
-    "message": "Tampilake URL"
+    "message": "Tampilake situs"
   },
   "hideUrlsButton": {
-    "message": "Singidaken URL"
+    "message": "Singidaken situs"
   },
   "deliveryToggleTitle": {
     "message": "Aktifake pamblokiran situs pangiriman"
@@ -174,10 +174,10 @@
     "message": "Aktifake pamblokiran situs panganan cepet"
   },
   "customToggleTitle": {
-    "message": "Aktifake pamblokiran URL khusus"
+    "message": "Aktifake pamblokiran situs khusus"
   },
   "addCustomUrlLabel": {
-    "message": "Tambah URL sing diblokir khusus"
+    "message": "Tambah situs khusus sing arep diblokir"
   },
   "customSitePlaceholder": {
     "message": "example.com utawa https://example.com"
@@ -189,7 +189,7 @@
     "message": "Durung ana situs khusus sing diblokir. Tambahake domain kaya example.com ing ndhuwur kanggo miwiti mblokir."
   },
   "customNoMatch": {
-    "message": "Ora ana URL khusus sing cocog karo panelusuran iki."
+    "message": "Ora ana situs khusus sing cocog karo panelusuran iki."
   },
   "emptyDeliverySearch": {
     "message": "Ora ana situs pangiriman sing cocog karo panelusuran iki."
@@ -639,7 +639,7 @@
     "message": "Reset pamblokiran"
   },
   "resetBlockingHint": {
-    "message": "Timer, jadwal, ganti situs, URL khusus, lan blokir negara/kategori."
+    "message": "Timer, jadwal, ganti situs, situs khusus, lan blokir negara/kategori."
   },
   "resetAppearanceButton": {
     "message": "Reset tampilan"
@@ -687,7 +687,7 @@
     "message": "Pilih basamu"
   },
   "welcomeLangBody": {
-    "message": "Iki nyetel basa kanggo popup, setelan, lan layar blokir FitShield."
+    "message": "Iki nyetel basa kanggo popup, setelan, lan kaca blokir FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Pilih tema"
@@ -825,7 +825,7 @@
     "message": "Resep"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 wis ditambahake, lan URL Kustom diaktifake supaya diblokir."
+    "message": "$1 wis ditambahake, lan Situs Khusus diaktifake supaya diblokir."
   },
   "customSiteSaveFailed": {
     "message": "Situs kuwi ora bisa disimpen. Dhaptar blokir sampeyan ora owah."

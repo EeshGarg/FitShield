@@ -102,7 +102,7 @@
     "message": "Mga pangunahing domain ng pag-order ng chain."
   },
   "popupCustomLabel": {
-    "message": "Mga custom na URL"
+    "message": "Mga custom na site"
   },
   "popupCustomSubtitle": {
     "message": "Idagdag ang iyong sariling mga site at huwag paganahin ang mga ito nang paisa-isa."
@@ -150,7 +150,7 @@
     "message": "Mga Fast Food Site"
   },
   "customUrlsHeading": {
-    "message": "Mga custom na URL"
+    "message": "Mga custom na site"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Idagdag ang iyong sariling mga domain at i-disable ang mga ito nang paisa-isa."
@@ -162,10 +162,10 @@
     "message": "Itago ang Mga Site"
   },
   "showUrlsButton": {
-    "message": "Ipakita ang mga URL"
+    "message": "Ipakita ang mga site"
   },
   "hideUrlsButton": {
-    "message": "Itago ang mga URL"
+    "message": "Itago ang mga site"
   },
   "deliveryToggleTitle": {
     "message": "Paganahin ang pagharang sa site ng paghahatid"
@@ -174,10 +174,10 @@
     "message": "Paganahin ang pag-block ng site ng fast food"
   },
   "customToggleTitle": {
-    "message": "Paganahin ang custom na pag-block ng URL"
+    "message": "Paganahin ang pag-block ng custom na site"
   },
   "addCustomUrlLabel": {
-    "message": "Magdagdag ng custom na naka-block na URL"
+    "message": "Magdagdag ng custom na site na iba-block"
   },
   "customSitePlaceholder": {
     "message": "example.com o https://example.com"
@@ -189,7 +189,7 @@
     "message": "Wala pang custom na naka-block na site. Magdagdag ng domain tulad ng example.com sa itaas para simulang i-block ito."
   },
   "customNoMatch": {
-    "message": "Walang custom na URL ang tumutugma sa paghahanap na ito."
+    "message": "Walang custom na site ang tumutugma sa paghahanap na ito."
   },
   "emptyDeliverySearch": {
     "message": "Walang mga site ng paghahatid na tumutugma sa paghahanap na ito."
@@ -639,7 +639,7 @@
     "message": "I-reset ang pag-block"
   },
   "resetBlockingHint": {
-    "message": "Mga timer, iskedyul, site toggle, custom na URL, at block kada bansa/kategorya."
+    "message": "Mga timer, iskedyul, site toggle, custom na site, at block kada bansa/kategorya."
   },
   "resetAppearanceButton": {
     "message": "I-reset ang itsura"
@@ -687,7 +687,7 @@
     "message": "Piliin ang iyong wika"
   },
   "welcomeLangBody": {
-    "message": "Itinatakda nito ang wika para sa popup, mga setting, at block screen ng FitShield."
+    "message": "Itinatakda nito ang wika para sa popup, mga setting, at block page ng FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Pumili ng tema"
@@ -855,7 +855,7 @@
     "message": "Pag-order sa upuan"
   },
   "quickAddEnabledCategory": {
-    "message": "Naidagdag ang $1, at in-on ang Custom URLs para ma-block ito."
+    "message": "Naidagdag ang $1, at in-on ang Mga custom na site para ma-block ito."
   },
   "customSiteSaveFailed": {
     "message": "Hindi ma-save ang site na iyon. Hindi nabago ang iyong blocklist."

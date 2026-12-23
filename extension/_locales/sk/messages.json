@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Vlastné URL"
+    "message": "Vlastné weby"
   },
   "popupCustomSubtitle": {
     "message": "Pridať your own stránky and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Stránky rýchleho občerstvenia"
   },
   "customUrlsHeading": {
-    "message": "Vlastné URL"
+    "message": "Vlastné weby"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Pridať your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Skryť Sites"
   },
   "showUrlsButton": {
-    "message": "Zobraziť URLs"
+    "message": "Zobraziť weby"
   },
   "hideUrlsButton": {
-    "message": "Skryť URLs"
+    "message": "Skryť weby"
   },
   "deliveryToggleTitle": {
     "message": "Povoliť delivery stránka blokovaťing"
@@ -159,10 +159,10 @@
     "message": "Povoliť fast food stránka blokovaťing"
   },
   "customToggleTitle": {
-    "message": "Povoliť custom URL blokovaťing"
+    "message": "Povoliť blokovanie vlastných webov"
   },
   "addCustomUrlLabel": {
-    "message": "Pridať a custom blokovaťed URL"
+    "message": "Pridať vlastný web na blokovanie"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokovaťed across all pages."
@@ -171,7 +171,7 @@
     "message": "Zatiaľ žiadne vlastné blokované weby. Vyššie pridajte doménu ako example.com a začnite ju blokovať."
   },
   "customNoMatch": {
-    "message": "No vlastné URL match this search."
+    "message": "Tomuto hľadaniu nezodpovedajú žiadne vlastné weby."
   },
   "emptyDeliverySearch": {
     "message": "No doručovacie stránky match this search."
@@ -381,7 +381,7 @@
     "message": "Obnoviť blokovanie"
   },
   "resetBlockingHint": {
-    "message": "Časovače, plán, prepínače webov, vlastné URL a bloky podľa krajiny/kategórie."
+    "message": "Časovače, plán, prepínače webov, vlastné weby a bloky podľa krajiny/kategórie."
   },
   "resetAppearanceButton": {
     "message": "Obnoviť vzhľad"
@@ -429,7 +429,7 @@
     "message": "Zvoľte jazyk"
   },
   "welcomeLangBody": {
-    "message": "Nastaví jazyk vyskakovacieho okna, nastavení a blokovacej obrazovky FitShieldu."
+    "message": "Nastaví jazyk vyskakovacieho okna, nastavení a blokovacej stránky FitShieldu."
   },
   "welcomeThemeTitle": {
     "message": "Vyberte motív"
@@ -612,7 +612,7 @@
     "message": "Objednávka na mieste"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 bolo pridané a vlastné adresy URL boli zapnuté, aby bolo blokované."
+    "message": "$1 bolo pridané a Vlastné weby boli zapnuté, aby bolo blokované."
   },
   "customSiteSaveFailed": {
     "message": "Túto stránku sa nepodarilo uložiť. Váš zoznam blokovania sa nezmenil."

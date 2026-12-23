@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Mukautetut URL-osoitteet"
+    "message": "Omat sivustot"
   },
   "popupCustomSubtitle": {
     "message": "Lisää your own sivustot and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Pikaruokasivustot"
   },
   "customUrlsHeading": {
-    "message": "Mukautetut URL-osoitteet"
+    "message": "Omat sivustot"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Lisää your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Piilota Sites"
   },
   "showUrlsButton": {
-    "message": "Näytä URLs"
+    "message": "Näytä sivustot"
   },
   "hideUrlsButton": {
-    "message": "Piilota URLs"
+    "message": "Piilota sivustot"
   },
   "deliveryToggleTitle": {
     "message": "Ota käyttöön delivery sivusto estäing"
@@ -159,10 +159,10 @@
     "message": "Ota käyttöön fast food sivusto estäing"
   },
   "customToggleTitle": {
-    "message": "Ota käyttöön custom URL estäing"
+    "message": "Ota omien sivustojen esto käyttöön"
   },
   "addCustomUrlLabel": {
-    "message": "Lisää a custom estäed URL"
+    "message": "Lisää oma estettävä sivusto"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and estäed across all pages."
@@ -171,7 +171,7 @@
     "message": "Ei vielä omia estettyjä sivustoja. Lisää yllä verkkotunnus, kuten example.com, aloittaaksesi sen eston."
   },
   "customNoMatch": {
-    "message": "No mukautetut URL-osoitteet match this search."
+    "message": "Mikään oma sivusto ei vastaa hakua."
   },
   "emptyDeliverySearch": {
     "message": "No toimitussivustot match this search."
@@ -381,7 +381,7 @@
     "message": "Nollaa esto"
   },
   "resetBlockingHint": {
-    "message": "Ajastimet, aikataulu, sivustokytkimet, omat URL-osoitteet sekä maa-/luokkaestot."
+    "message": "Ajastimet, aikataulu, sivustokytkimet, omat sivustot sekä maa-/luokkaestot."
   },
   "resetAppearanceButton": {
     "message": "Nollaa ulkoasu"
@@ -429,7 +429,7 @@
     "message": "Valitse kielesi"
   },
   "welcomeLangBody": {
-    "message": "Tämä asettaa FitShieldin ponnahdusikkunan, asetusten ja estonäytön kielen."
+    "message": "Tämä asettaa FitShieldin ponnahdusikkunan, asetusten ja estosivun kielen."
   },
   "welcomeThemeTitle": {
     "message": "Valitse teema"
@@ -612,7 +612,7 @@
     "message": "Avasit"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 lisättiin ja Omat URL-osoitteet otettiin käyttöön, jotta se estetään."
+    "message": "$1 lisättiin ja Omat sivustot otettiin käyttöön, jotta se estetään."
   },
   "customSiteSaveFailed": {
     "message": "Sivustoa ei voitu tallentaa. Estolistaasi ei muutettu."

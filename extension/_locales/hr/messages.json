@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Prilagođeni URL-ovi"
+    "message": "Prilagođene stranice"
   },
   "popupCustomSubtitle": {
     "message": "Dodaj your own stranice and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Stranice brze hrane"
   },
   "customUrlsHeading": {
-    "message": "Prilagođeni URL-ovi"
+    "message": "Prilagođene stranice"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Dodaj your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Sakrij Sites"
   },
   "showUrlsButton": {
-    "message": "Prikaži URLs"
+    "message": "Prikaži stranice"
   },
   "hideUrlsButton": {
-    "message": "Sakrij URLs"
+    "message": "Sakrij stranice"
   },
   "deliveryToggleTitle": {
     "message": "Omogući delivery stranica blokirajing"
@@ -159,10 +159,10 @@
     "message": "Omogući fast food stranica blokirajing"
   },
   "customToggleTitle": {
-    "message": "Omogući custom URL blokirajing"
+    "message": "Omogući blokiranje prilagođenih stranica"
   },
   "addCustomUrlLabel": {
-    "message": "Dodaj a custom blokirajed URL"
+    "message": "Dodaj prilagođenu stranicu za blokiranje"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokirajed across all pages."
@@ -171,7 +171,7 @@
     "message": "Još nema prilagođenih blokiranih stranica. Gore dodajte domenu poput example.com da je počnete blokirati."
   },
   "customNoMatch": {
-    "message": "No prilagođeni URL-ovi match this search."
+    "message": "Nijedna prilagođena stranica ne odgovara ovom pretraživanju."
   },
   "emptyDeliverySearch": {
     "message": "No stranice dostave match this search."
@@ -381,7 +381,7 @@
     "message": "Resetiraj blokiranje"
   },
   "resetBlockingHint": {
-    "message": "Mjerači vremena, raspored, prekidači stranica, prilagođeni URL-ovi te blokade po državi/kategoriji."
+    "message": "Mjerači vremena, raspored, prekidači stranica, prilagođene stranice te blokade po državi/kategoriji."
   },
   "resetAppearanceButton": {
     "message": "Resetiraj izgled"
@@ -429,7 +429,7 @@
     "message": "Odaberite jezik"
   },
   "welcomeLangBody": {
-    "message": "Postavlja jezik skočnog prozora, postavki i zaslona blokiranja FitShielda."
+    "message": "Postavlja jezik skočnog prozora, postavki i stranice blokiranja FitShielda."
   },
   "welcomeThemeTitle": {
     "message": "Odaberite temu"
@@ -612,7 +612,7 @@
     "message": "Narudžba na licu mjesta"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 je dodan i prilagođeni URL-ovi su uključeni kako bi bio blokiran."
+    "message": "$1 je dodan i prilagođene stranice su uključene kako bi bio blokiran."
   },
   "customSiteSaveFailed": {
     "message": "Nije moguće spremiti to web-mjesto. Vaš popis blokiranja nije promijenjen."

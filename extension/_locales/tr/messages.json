@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Özel URL'ler"
+    "message": "Özel siteler"
   },
   "popupCustomSubtitle": {
     "message": "Ekle your own siteler and disable them individually."
@@ -132,7 +132,7 @@
     "message": "Fast food siteleri"
   },
   "customUrlsHeading": {
-    "message": "Özel URL'ler"
+    "message": "Özel siteler"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Ekle your own domains and disable them individually."
@@ -144,10 +144,10 @@
     "message": "Gizle Sites"
   },
   "showUrlsButton": {
-    "message": "Göster URLs"
+    "message": "Siteleri göster"
   },
   "hideUrlsButton": {
-    "message": "Gizle URLs"
+    "message": "Siteleri gizle"
   },
   "deliveryToggleTitle": {
     "message": "Etkinleştir delivery site engelleing"
@@ -156,10 +156,10 @@
     "message": "Etkinleştir fast food site engelleing"
   },
   "customToggleTitle": {
-    "message": "Etkinleştir custom URL engelleing"
+    "message": "Özel site engellemeyi etkinleştir"
   },
   "addCustomUrlLabel": {
-    "message": "Ekle a custom engelleed URL"
+    "message": "Engellemek için özel site ekle"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and engelleed across all pages."
@@ -168,7 +168,7 @@
     "message": "Henüz özel engellenen site yok. Engellemeye başlamak için yukarıya example.com gibi bir alan adı ekle."
   },
   "customNoMatch": {
-    "message": "No özel URL'ler match this search."
+    "message": "Bu aramayla eşleşen özel site yok."
   },
   "emptyDeliverySearch": {
     "message": "No teslimat siteleri match this search."
@@ -378,7 +378,7 @@
     "message": "Engellemeyi sıfırla"
   },
   "resetBlockingHint": {
-    "message": "Zamanlayıcılar, program, siteler, özel URL'ler ve ülke/kategori engelleri."
+    "message": "Zamanlayıcılar, program, siteler, özel siteler ve ülke/kategori engelleri."
   },
   "resetAppearanceButton": {
     "message": "Görünümü sıfırla"
@@ -426,7 +426,7 @@
     "message": "Dilini seç"
   },
   "welcomeLangBody": {
-    "message": "FitShield'in açılır penceresi, ayarları ve engelleme ekranı için dili belirler."
+    "message": "FitShield'in açılır penceresi, ayarları ve engelleme sayfası için dili belirler."
   },
   "welcomeThemeTitle": {
     "message": "Bir tema seç"
@@ -606,7 +606,7 @@
     "message": "Mekânda sipariş"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 eklendi ve engellenmesi için Özel URL'ler açıldı."
+    "message": "$1 eklendi ve engellenmesi için Özel siteler açıldı."
   },
   "customSiteSaveFailed": {
     "message": "Bu site kaydedilemedi. Engelleme listeniz değiştirilmedi."

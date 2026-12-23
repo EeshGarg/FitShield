@@ -102,7 +102,7 @@
     "message": "اہم سلسلہ ترتیب دینے والے ڈومینز۔"
   },
   "popupCustomLabel": {
-    "message": "حسب ضرورت URLs"
+    "message": "حسب ضرورت سائٹس"
   },
   "popupCustomSubtitle": {
     "message": "اپنی سائٹیں شامل کریں اور انہیں انفرادی طور پر غیر فعال کریں۔"
@@ -150,7 +150,7 @@
     "message": "فاسٹ فوڈ سائٹس"
   },
   "customUrlsHeading": {
-    "message": "حسب ضرورت URLs"
+    "message": "حسب ضرورت سائٹس"
   },
   "customUrlsSettingsSubtitle": {
     "message": "اپنے ڈومینز شامل کریں اور انہیں انفرادی طور پر غیر فعال کریں۔"
@@ -162,10 +162,10 @@
     "message": "سائٹس کو چھپائیں۔"
   },
   "showUrlsButton": {
-    "message": "یو آر ایل دکھائیں۔"
+    "message": "سائٹس دکھائیں۔"
   },
   "hideUrlsButton": {
-    "message": "یو آر ایل چھپائیں۔"
+    "message": "سائٹس کو چھپائیں۔"
   },
   "deliveryToggleTitle": {
     "message": "ڈیلیوری سائٹ بلاکنگ کو فعال کریں۔"
@@ -174,10 +174,10 @@
     "message": "فاسٹ فوڈ سائٹ بلاکنگ کو فعال کریں۔"
   },
   "customToggleTitle": {
-    "message": "حسب ضرورت یو آر ایل کو مسدود کرنے کو فعال کریں۔"
+    "message": "حسب ضرورت سائٹس کو مسدود کرنے کو فعال کریں۔"
   },
   "addCustomUrlLabel": {
-    "message": "ایک حسب ضرورت مسدود URL شامل کریں۔"
+    "message": "مسدود کرنے کے لیے ایک حسب ضرورت سائٹ شامل کریں۔"
   },
   "customSitePlaceholder": {
     "message": "example.com یا https://example.com"
@@ -189,7 +189,7 @@
     "message": "ابھی کوئی حسب ضرورت مسدود سائٹ نہیں۔ اسے بلاک کرنا شروع کرنے کے لیے اوپر example.com جیسا ڈومین شامل کریں۔"
   },
   "customNoMatch": {
-    "message": "کوئی حسب ضرورت URL اس تلاش سے مماثل نہیں ہے۔"
+    "message": "کوئی حسب ضرورت سائٹ اس تلاش سے مماثل نہیں ہے۔"
   },
   "emptyDeliverySearch": {
     "message": "کوئی ڈیلیوری سائٹ اس تلاش سے مماثل نہیں ہے۔"
@@ -642,7 +642,7 @@
     "message": "بلاکنگ ری سیٹ کریں"
   },
   "resetBlockingHint": {
-    "message": "ٹائمر، شیڈول، سائٹ ٹوگلز، حسب ضرورت URLs، اور ملک/زمرہ بلاکس۔"
+    "message": "ٹائمر، شیڈول، سائٹ ٹوگلز، حسب ضرورت سائٹس، اور ملک/زمرہ بلاکس۔"
   },
   "resetAppearanceButton": {
     "message": "ظاہری شکل ری سیٹ کریں"
@@ -690,7 +690,7 @@
     "message": "اپنی زبان منتخب کریں"
   },
   "welcomeLangBody": {
-    "message": "یہ FitShield کے پاپ اپ، ترتیبات اور بلاک اسکرین کی زبان طے کرتا ہے۔"
+    "message": "یہ FitShield کے پاپ اپ، ترتیبات اور بلاک صفحے کی زبان طے کرتا ہے۔"
   },
   "welcomeThemeTitle": {
     "message": "ایک تھیم منتخب کریں"
@@ -867,7 +867,7 @@
     "message": "ریستوران سافٹ ویئر"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 شامل کر دیا گیا اور اسے بلاک کرنے کے لیے حسب ضرورت URLs آن کر دیے گئے۔"
+    "message": "$1 شامل کر دیا گیا اور اسے بلاک کرنے کے لیے حسب ضرورت سائٹس آن کر دی گئیں۔"
   },
   "customSiteSaveFailed": {
     "message": "وہ سائٹ محفوظ نہیں ہو سکی۔ آپ کی بلاک لسٹ تبدیل نہیں ہوئی۔"

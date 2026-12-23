@@ -102,7 +102,7 @@
     "message": "Domain pemesanan rantai utama."
   },
   "popupCustomLabel": {
-    "message": "URL khusus"
+    "message": "Situs khusus"
   },
   "popupCustomSubtitle": {
     "message": "Tambahkan situs Anda sendiri dan nonaktifkan satu per satu."
@@ -150,7 +150,7 @@
     "message": "Situs Makanan Cepat Saji"
   },
   "customUrlsHeading": {
-    "message": "URL khusus"
+    "message": "Situs khusus"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Tambahkan domain Anda sendiri dan nonaktifkan satu per satu."
@@ -162,10 +162,10 @@
     "message": "Sembunyikan Situs"
   },
   "showUrlsButton": {
-    "message": "Tampilkan URL"
+    "message": "Tampilkan situs"
   },
   "hideUrlsButton": {
-    "message": "Sembunyikan URL"
+    "message": "Sembunyikan situs"
   },
   "deliveryToggleTitle": {
     "message": "Aktifkan pemblokiran situs pengiriman"
@@ -174,10 +174,10 @@
     "message": "Aktifkan pemblokiran situs makanan cepat saji"
   },
   "customToggleTitle": {
-    "message": "Aktifkan pemblokiran URL khusus"
+    "message": "Aktifkan pemblokiran situs khusus"
   },
   "addCustomUrlLabel": {
-    "message": "Tambahkan URL khusus yang diblokir"
+    "message": "Tambahkan situs khusus untuk diblokir"
   },
   "customSitePlaceholder": {
     "message": "example.com atau https://example.com"
@@ -189,7 +189,7 @@
     "message": "Belum ada situs khusus yang diblokir. Tambahkan domain seperti example.com di atas untuk mulai memblokirnya."
   },
   "customNoMatch": {
-    "message": "Tidak ada URL khusus yang cocok dengan penelusuran ini."
+    "message": "Tidak ada situs khusus yang cocok dengan penelusuran ini."
   },
   "emptyDeliverySearch": {
     "message": "Tidak ada situs pengiriman yang cocok dengan penelusuran ini."
@@ -639,7 +639,7 @@
     "message": "Reset pemblokiran"
   },
   "resetBlockingHint": {
-    "message": "Timer, jadwal, situs, URL khusus, dan blokir per negara/kategori."
+    "message": "Timer, jadwal, situs, situs khusus, dan blokir per negara/kategori."
   },
   "resetAppearanceButton": {
     "message": "Reset tampilan"
@@ -687,7 +687,7 @@
     "message": "Pilih bahasamu"
   },
   "welcomeLangBody": {
-    "message": "Ini menetapkan bahasa untuk popup, pengaturan, dan layar blokir FitShield."
+    "message": "Ini menetapkan bahasa untuk popup, pengaturan, dan halaman blokir FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Pilih tema"
@@ -864,7 +864,7 @@
     "message": "Pesan dari tempat duduk"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ditambahkan, dan URL Khusus diaktifkan agar situs ini diblokir."
+    "message": "$1 ditambahkan, dan Situs Khusus diaktifkan agar situs ini diblokir."
   },
   "customSiteSaveFailed": {
     "message": "Tidak dapat menyimpan situs itu. Daftar blokir Anda tidak berubah."

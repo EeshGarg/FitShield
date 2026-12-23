@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Egyéni URL-ek"
+    "message": "Egyéni webhelyek"
   },
   "popupCustomSubtitle": {
     "message": "Hozzáadás your own oldalak and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Gyorséttermi oldalak"
   },
   "customUrlsHeading": {
-    "message": "Egyéni URL-ek"
+    "message": "Egyéni webhelyek"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Hozzáadás your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Elrejtés Sites"
   },
   "showUrlsButton": {
-    "message": "Megjelenítés URLs"
+    "message": "Webhelyek megjelenítése"
   },
   "hideUrlsButton": {
-    "message": "Elrejtés URLs"
+    "message": "Webhelyek elrejtése"
   },
   "deliveryToggleTitle": {
     "message": "Engedélyezés delivery oldal blokkolásing"
@@ -159,10 +159,10 @@
     "message": "Engedélyezés fast food oldal blokkolásing"
   },
   "customToggleTitle": {
-    "message": "Engedélyezés custom URL blokkolásing"
+    "message": "Egyéni webhelyek blokkolásának engedélyezése"
   },
   "addCustomUrlLabel": {
-    "message": "Hozzáadás a custom blokkolásed URL"
+    "message": "Blokkolandó egyéni webhely hozzáadása"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokkolásed across all pages."
@@ -171,7 +171,7 @@
     "message": "Még nincs egyéni letiltott webhely. Adj hozzá fent egy domaint, például example.com, hogy elkezdd letiltani."
   },
   "customNoMatch": {
-    "message": "No egyéni URL-ek match this search."
+    "message": "Egyetlen egyéni webhely sem felel meg ennek a keresésnek."
   },
   "emptyDeliverySearch": {
     "message": "No kiszállítási oldalak match this search."
@@ -381,7 +381,7 @@
     "message": "Letiltás visszaállítása"
   },
   "resetBlockingHint": {
-    "message": "Időzítők, ütemezés, webhelykapcsolók, egyéni URL-ek és ország/kategória letiltások."
+    "message": "Időzítők, ütemezés, webhelykapcsolók, egyéni webhelyek és ország/kategória letiltások."
   },
   "resetAppearanceButton": {
     "message": "Megjelenés visszaállítása"
@@ -429,7 +429,7 @@
     "message": "Válaszd ki a nyelved"
   },
   "welcomeLangBody": {
-    "message": "Ez állítja be a FitShield felugró ablakának, beállításainak és letiltási képernyőjének nyelvét."
+    "message": "Ez állítja be a FitShield felugró ablakának, beállításainak és letiltási oldalának nyelvét."
   },
   "welcomeThemeTitle": {
     "message": "Válassz témát"
@@ -609,7 +609,7 @@
     "message": "Rendelés a helyszínen"
   },
   "quickAddEnabledCategory": {
-    "message": "A(z) $1 hozzáadva, és az Egyéni URL-ek be lettek kapcsolva, hogy blokkolva legyen."
+    "message": "A(z) $1 hozzáadva, és az Egyéni webhelyek be lettek kapcsolva, hogy blokkolva legyen."
   },
   "customSiteSaveFailed": {
     "message": "Nem sikerült menteni az oldalt. A tiltólista nem változott."

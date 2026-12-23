@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Pielāgoti URL"
+    "message": "Pielāgotas vietnes"
   },
   "popupCustomSubtitle": {
     "message": "Pievienot your own vietnes and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Ātrās ēdināšanas vietnes"
   },
   "customUrlsHeading": {
-    "message": "Pielāgoti URL"
+    "message": "Pielāgotas vietnes"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Pievienot your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Paslēpt Sites"
   },
   "showUrlsButton": {
-    "message": "Rādīt URLs"
+    "message": "Rādīt vietnes"
   },
   "hideUrlsButton": {
-    "message": "Paslēpt URLs"
+    "message": "Paslēpt vietnes"
   },
   "deliveryToggleTitle": {
     "message": "Iespējot delivery vietne bloķēting"
@@ -159,10 +159,10 @@
     "message": "Iespējot fast food vietne bloķēting"
   },
   "customToggleTitle": {
-    "message": "Iespējot custom URL bloķēting"
+    "message": "Iespējot pielāgoto vietņu bloķēšanu"
   },
   "addCustomUrlLabel": {
-    "message": "Pievienot a custom bloķēted URL"
+    "message": "Pievienot pielāgotu vietni bloķēšanai"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and bloķēted across all pages."
@@ -171,7 +171,7 @@
     "message": "Vēl nav pielāgotu bloķētu vietņu. Pievienojiet augšā domēnu, piemēram, example.com, lai sāktu to bloķēt."
   },
   "customNoMatch": {
-    "message": "No pielāgoti URL match this search."
+    "message": "Neviena pielāgota vietne neatbilst šim meklējumam."
   },
   "emptyDeliverySearch": {
     "message": "No piegādes vietnes match this search."
@@ -381,7 +381,7 @@
     "message": "Atiestatīt bloķēšanu"
   },
   "resetBlockingHint": {
-    "message": "Taimeri, grafiks, vietņu slēdži, pielāgoti URL un valsts/kategorijas bloķēšana."
+    "message": "Taimeri, grafiks, vietņu slēdži, pielāgotas vietnes un valsts/kategorijas bloķēšana."
   },
   "resetAppearanceButton": {
     "message": "Atiestatīt izskatu"
@@ -429,7 +429,7 @@
     "message": "Izvēlieties valodu"
   },
   "welcomeLangBody": {
-    "message": "Tas iestata FitShield uznirstošā loga, iestatījumu un bloķēšanas ekrāna valodu."
+    "message": "Tas iestata FitShield uznirstošā loga, iestatījumu un bloķēšanas lapas valodu."
   },
   "welcomeThemeTitle": {
     "message": "Izvēlieties motīvu"
@@ -609,7 +609,7 @@
     "message": "Pasūtīšana uz vietas"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 tika pievienots, un pielāgotie URL tika ieslēgti, lai tas tiktu bloķēts."
+    "message": "$1 tika pievienots, un pielāgotās vietnes tika ieslēgtas, lai tas tiktu bloķēts."
   },
   "customSiteSaveFailed": {
     "message": "Šo vietni neizdevās saglabāt. Jūsu bloķēšanas saraksts netika mainīts."

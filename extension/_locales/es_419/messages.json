@@ -102,7 +102,7 @@
     "message": "Dominios de pedidos de grandes cadenas."
   },
   "popupCustomLabel": {
-    "message": "URL personalizadas"
+    "message": "Sitios personalizados"
   },
   "popupCustomSubtitle": {
     "message": "Agrega tus propios sitios y desactívalos de forma individual."
@@ -150,7 +150,7 @@
     "message": "Sitios de comida rápida"
   },
   "customUrlsHeading": {
-    "message": "URL personalizadas"
+    "message": "Sitios personalizados"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Agrega tus propios dominios y desactívalos de forma individual."
@@ -162,10 +162,10 @@
     "message": "Ocultar sitios"
   },
   "showUrlsButton": {
-    "message": "Mostrar URL"
+    "message": "Mostrar sitios"
   },
   "hideUrlsButton": {
-    "message": "Ocultar URL"
+    "message": "Ocultar sitios"
   },
   "deliveryToggleTitle": {
     "message": "Activar el bloqueo de sitios de entrega"
@@ -174,10 +174,10 @@
     "message": "Activar el bloqueo de sitios de comida rápida"
   },
   "customToggleTitle": {
-    "message": "Activar el bloqueo de URL personalizadas"
+    "message": "Activar el bloqueo de sitios personalizados"
   },
   "addCustomUrlLabel": {
-    "message": "Agregar una URL personalizada para bloquear"
+    "message": "Agregar un sitio personalizado para bloquear"
   },
   "customSitePlaceholder": {
     "message": "example.com o https://example.com"
@@ -189,7 +189,7 @@
     "message": "Aún no hay sitios bloqueados personalizados. Añade arriba un dominio como example.com para empezar a bloquearlo."
   },
   "customNoMatch": {
-    "message": "Ninguna URL personalizada coincide con esta búsqueda."
+    "message": "Ningún sitio personalizado coincide con esta búsqueda."
   },
   "emptyDeliverySearch": {
     "message": "Ningún sitio de entrega coincide con esta búsqueda."
@@ -450,7 +450,7 @@
     "message": "Restablecer bloqueo"
   },
   "resetBlockingHint": {
-    "message": "Temporizadores, horario, sitios, URLs personalizadas y bloqueos por país/categoría."
+    "message": "Temporizadores, horario, interruptores de sitios, sitios personalizados y bloqueos por país/categoría."
   },
   "resetAppearanceButton": {
     "message": "Restablecer apariencia"
@@ -498,7 +498,7 @@
     "message": "Elige tu idioma"
   },
   "welcomeLangBody": {
-    "message": "Define el idioma del popup, los ajustes y la pantalla de bloqueo de FitShield."
+    "message": "Define el idioma del popup, los ajustes y la página de bloqueo de FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Elige un tema"
@@ -678,7 +678,7 @@
     "message": "Abriste"
   },
   "quickAddEnabledCategory": {
-    "message": "Se agregó $1 y se activaron las URL personalizadas para que quede bloqueado."
+    "message": "Se agregó $1 y se activaron los sitios personalizados para que quede bloqueado."
   },
   "customSiteSaveFailed": {
     "message": "No se pudo guardar ese sitio. Tu lista de bloqueo no cambió."

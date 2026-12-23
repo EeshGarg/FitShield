@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Pasirinktiniai URL"
+    "message": "Pasirinktinės svetainės"
   },
   "popupCustomSubtitle": {
     "message": "Pridėti your own svetainės and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Greito maisto svetainės"
   },
   "customUrlsHeading": {
-    "message": "Pasirinktiniai URL"
+    "message": "Pasirinktinės svetainės"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Pridėti your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Slėpti Sites"
   },
   "showUrlsButton": {
-    "message": "Rodyti URLs"
+    "message": "Rodyti svetaines"
   },
   "hideUrlsButton": {
-    "message": "Slėpti URLs"
+    "message": "Slėpti svetaines"
   },
   "deliveryToggleTitle": {
     "message": "Įjungti delivery svetainė blokuotiing"
@@ -159,10 +159,10 @@
     "message": "Įjungti fast food svetainė blokuotiing"
   },
   "customToggleTitle": {
-    "message": "Įjungti custom URL blokuotiing"
+    "message": "Įjungti pasirinktinių svetainių blokavimą"
   },
   "addCustomUrlLabel": {
-    "message": "Pridėti a custom blokuotied URL"
+    "message": "Pridėti blokuotiną pasirinktinę svetainę"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokuotied across all pages."
@@ -171,7 +171,7 @@
     "message": "Pasirinktinių užblokuotų svetainių dar nėra. Pridėkite domeną, pvz., example.com, viršuje, kad pradėtumėte jį blokuoti."
   },
   "customNoMatch": {
-    "message": "No pasirinktiniai URL match this search."
+    "message": "Nė viena pasirinktinė svetainė neatitinka šios paieškos."
   },
   "emptyDeliverySearch": {
     "message": "No pristatymo svetainės match this search."
@@ -381,7 +381,7 @@
     "message": "Atstatyti blokavimą"
   },
   "resetBlockingHint": {
-    "message": "Laikmačiai, tvarkaraštis, svetainių jungikliai, pasirinktiniai URL ir šalies/kategorijos blokai."
+    "message": "Laikmačiai, tvarkaraštis, svetainių jungikliai, pasirinktinės svetainės ir šalies/kategorijos blokai."
   },
   "resetAppearanceButton": {
     "message": "Atstatyti išvaizdą"
@@ -429,7 +429,7 @@
     "message": "Pasirinkite kalbą"
   },
   "welcomeLangBody": {
-    "message": "Tai nustato FitShield iškylančiojo lango, nustatymų ir blokavimo ekrano kalbą."
+    "message": "Tai nustato FitShield iškylančiojo lango, nustatymų ir blokavimo puslapio kalbą."
   },
   "welcomeThemeTitle": {
     "message": "Pasirinkite temą"
@@ -609,7 +609,7 @@
     "message": "Užsakymas vietoje"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 pridėtas ir įjungti pasirinktiniai URL, kad jis būtų blokuojamas."
+    "message": "$1 pridėtas ir įjungtos pasirinktinės svetainės, kad jis būtų blokuojamas."
   },
   "customSiteSaveFailed": {
     "message": "Nepavyko išsaugoti šios svetainės. Jūsų blokavimo sąrašas nepakeistas."

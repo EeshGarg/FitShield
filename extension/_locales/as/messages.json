@@ -102,7 +102,7 @@
     "message": "প্ৰধান শৃংখল অৰ্ডাৰিং ডমেইন।"
   },
   "popupCustomLabel": {
-    "message": "স্বনিৰ্বাচিত URLসমূহ"
+    "message": "স্বনিৰ্বাচিত চাইটসমূহ"
   },
   "popupCustomSubtitle": {
     "message": "আপোনাৰ নিজৰ চাইটসমূহ যোগ কৰক আৰু সিহতক পৃথকে পৃথকে নিষ্ক্ৰিয় কৰক।"
@@ -150,7 +150,7 @@
     "message": "ফাষ্ট ফুড চাইট"
   },
   "customUrlsHeading": {
-    "message": "স্বনিৰ্বাচিত URLসমূহ"
+    "message": "স্বনিৰ্বাচিত চাইটসমূহ"
   },
   "customUrlsSettingsSubtitle": {
     "message": "আপোনাৰ নিজৰ ডমেইনসমূহ যোগ কৰক আৰু সিহতক পৃথকে পৃথকে নিষ্ক্ৰিয় কৰক।"
@@ -162,10 +162,10 @@
     "message": "চাইটসমূহ লুকুৱাওক"
   },
   "showUrlsButton": {
-    "message": "URLসমূহ দেখুৱাওক"
+    "message": "চাইটসমূহ দেখুৱাওক"
   },
   "hideUrlsButton": {
-    "message": "URL সমূহ লুকুৱাওক"
+    "message": "চাইটসমূহ লুকুৱাওক"
   },
   "deliveryToggleTitle": {
     "message": "ডেলিভাৰী চাইট ব্লক সামৰ্থবান কৰক"
@@ -174,10 +174,10 @@
     "message": "ফাষ্ট ফুড চাইট ব্লক কৰা সক্ষম কৰক"
   },
   "customToggleTitle": {
-    "message": "স্বনিৰ্বাচিত URL ব্লক সামৰ্থবান কৰক"
+    "message": "স্বনিৰ্বাচিত চাইট ব্লক সামৰ্থবান কৰক"
   },
   "addCustomUrlLabel": {
-    "message": "এটা স্বনিৰ্বাচিত ব্লক কৰা URL যোগ কৰক"
+    "message": "ব্লক কৰিবলৈ এটা স্বনিৰ্বাচিত চাইট যোগ কৰক"
   },
   "customSitePlaceholder": {
     "message": "example.com বা https://example.com"
@@ -189,7 +189,7 @@
     "message": "এতিয়াও কোনো কাষ্টম অৱৰোধিত ছাইট নাই। অৱৰোধ আৰম্ভ কৰিবলৈ ওপৰত example.com-ৰ দৰে এটা ডমেইন যোগ কৰক।"
   },
   "customNoMatch": {
-    "message": "এই সন্ধানৰ সৈতে কোনো স্বনিৰ্বাচিত URL মিল নাই।"
+    "message": "এই সন্ধানৰ সৈতে কোনো স্বনিৰ্বাচিত চাইট মিল নাই।"
   },
   "emptyDeliverySearch": {
     "message": "এই সন্ধানৰ সৈতে কোনো ডেলিভাৰী চাইট মিল নাই।"
@@ -639,7 +639,7 @@
     "message": "অৱৰোধ ৰিছেট কৰক"
   },
   "resetBlockingHint": {
-    "message": "টাইমাৰ, সময়সূচী, ছাইট টগল, কাষ্টম URL, আৰু দেশ/শ্ৰেণী অৱৰোধ।"
+    "message": "টাইমাৰ, সময়সূচী, ছাইট টগল, স্বনিৰ্বাচিত চাইট, আৰু দেশ/শ্ৰেণী অৱৰোধ।"
   },
   "resetAppearanceButton": {
     "message": "ৰূপ ৰিছেট কৰক"
@@ -687,7 +687,7 @@
     "message": "আপোনাৰ ভাষা বাছক"
   },
   "welcomeLangBody": {
-    "message": "ই FitShield-ৰ পপআপ, ছেটিং আৰু ব্লক স্ক্ৰীনৰ ভাষা নিৰ্ধাৰণ কৰে।"
+    "message": "ই FitShield-ৰ পপআপ, ছেটিং আৰু ব্লক পৃষ্ঠাৰ ভাষা নিৰ্ধাৰণ কৰে।"
   },
   "welcomeThemeTitle": {
     "message": "এটা থীম বাছক"
@@ -834,7 +834,7 @@
     "message": "ৰেষ্টুৰেণ্ট গোট"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 যোগ কৰা হ'ল, আৰু ব্লক কৰিবলৈ স্বনিৰ্বাচিত URL চালু কৰা হ'ল।"
+    "message": "$1 যোগ কৰা হ'ল, আৰু ব্লক কৰিবলৈ স্বনিৰ্বাচিত চাইটসমূহ চালু কৰা হ'ল।"
   },
   "customSiteSaveFailed": {
     "message": "সেই ছাইট সংৰক্ষণ কৰিব নোৱাৰিলোঁ। আপোনাৰ ব্লকলিষ্ট সলনি কৰা হোৱা নাই।"

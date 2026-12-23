@@ -105,7 +105,7 @@
     "message": "Sites de fast food"
   },
   "popupCustomLabel": {
-    "message": "URLs personalizados"
+    "message": "Sites personalizados"
   },
   "popupScheduleLabel": {
     "message": "Bloquear apenas durante horários programados"
@@ -141,7 +141,7 @@
     "message": "Escolha quais grupos integrados estão ativos, ative ou desative sites individuais e adicione seus próprios domínios."
   },
   "customUrlsHeading": {
-    "message": "URLs personalizados"
+    "message": "Sites personalizados"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Adicione seus próprios domínios e desative-os individualmente."
@@ -156,10 +156,10 @@
     "message": "Locais de entrega"
   },
   "hideUrlsButton": {
-    "message": "Ocultar URLs"
+    "message": "Ocultar sites"
   },
   "showUrlsButton": {
-    "message": "Mostrar URLs"
+    "message": "Mostrar sites"
   },
   "showSitesButton": {
     "message": "Mostrar sites"
@@ -171,13 +171,13 @@
     "message": "Habilite o bloqueio de sites de fast food"
   },
   "customToggleTitle": {
-    "message": "Habilitar bloqueio URL personalizado"
+    "message": "Ativar o bloqueio de sites personalizados"
   },
   "deliveryToggleTitle": {
     "message": "Ativar bloqueio de site de entrega"
   },
   "addCustomUrlLabel": {
-    "message": "Adicionar um URL bloqueado personalizado"
+    "message": "Adicionar um site personalizado para bloquear"
   },
   "customEmptyDefault": {
     "message": "Ainda não há sites bloqueados personalizados. Adicione acima um domínio como example.com para começar a bloqueá-lo."
@@ -186,7 +186,7 @@
     "message": "As entradas são normalizadas para domínios e bloqueadas em todas as páginas."
   },
   "customNoMatch": {
-    "message": "Nenhum URL personalizado corresponde a esta pesquisa."
+    "message": "Nenhum site personalizado corresponde a esta pesquisa."
   },
   "emptyDeliverySearch": {
     "message": "Nenhum site de entrega corresponde a esta pesquisa."
@@ -648,7 +648,7 @@
     "message": "Redefinir bloqueio"
   },
   "resetBlockingHint": {
-    "message": "Timers, agenda, sites, URLs personalizadas e bloqueios por país/categoria."
+    "message": "Timers, agenda, interruptores de sites, sites personalizados e bloqueios por país/categoria."
   },
   "resetAppearanceButton": {
     "message": "Redefinir aparência"
@@ -696,7 +696,7 @@
     "message": "Escolha seu idioma"
   },
   "welcomeLangBody": {
-    "message": "Define o idioma do popup, das configurações e da tela de bloqueio do FitShield."
+    "message": "Define o idioma do popup, das configurações e da página de bloqueio do FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Escolha um tema"
@@ -876,7 +876,7 @@
     "message": "Você abriu"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 foi adicionado e as URLs personalizadas foram ativadas para que ele seja bloqueado."
+    "message": "$1 foi adicionado e os sites personalizados foram ativados para que ele seja bloqueado."
   },
   "customSiteSaveFailed": {
     "message": "Não foi possível salvar esse site. Sua lista de bloqueio não foi alterada."

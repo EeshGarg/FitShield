@@ -99,7 +99,7 @@
     "message": "ፈጣን ምግብ ጣቢያዎች"
   },
   "popupCustomLabel": {
-    "message": "ብጁ URLs"
+    "message": "ብጁ ጣቢያዎች"
   },
   "popupCustomSubtitle": {
     "message": "የራስዎን ጣቢያዎች ያክሉ እና በተናጥል ያሰናክሏቸው።"
@@ -141,7 +141,7 @@
     "message": "የማገጃ መዝገብ ያብጁ"
   },
   "customUrlsHeading": {
-    "message": "ብጁ URLs"
+    "message": "ብጁ ጣቢያዎች"
   },
   "customizeBlocklistIntro": {
     "message": "የትኛዎቹ አብሮገነብ ቡድኖች ንቁ እንደሆኑ ይምረጡ፣ ነጠላ ጣቢያዎችን ያብሩ ወይም ያጥፉ እና የራስዎን ጎራዎች ያክሉ።"
@@ -159,31 +159,31 @@
     "message": "የራስዎን ጎራዎች ያክሉ እና በተናጥል ያሰናክሏቸው።"
   },
   "hideUrlsButton": {
-    "message": "URLs ደብቅ"
+    "message": "ጣቢያዎችን ደብቅ"
   },
   "hideSitesButton": {
     "message": "ጣቢያዎችን ደብቅ"
   },
   "showUrlsButton": {
-    "message": "URLs አሳይ"
+    "message": "ጣቢያዎችን አሳይ"
   },
   "deliveryToggleTitle": {
     "message": "የመላኪያ ቦታን ማገድን አንቃ"
   },
   "addCustomUrlLabel": {
-    "message": "ብጁ የታገደ URL ያክሉ"
+    "message": "ለማገድ ብጁ ጣቢያ ያክሉ"
   },
   "fastFoodToggleTitle": {
     "message": "ፈጣን ምግብ ጣቢያን ማገድን አንቃ"
   },
   "customToggleTitle": {
-    "message": "ብጁ URL እገዳን አንቃ"
+    "message": "ብጁ ጣቢያ እገዳን አንቃ"
   },
   "customSitePlaceholder": {
     "message": "example.com ወይም https://example.com"
   },
   "customNoMatch": {
-    "message": "ምንም ብጁ URLs ከዚህ ፍለጋ ጋር አይዛመድም።"
+    "message": "ምንም ብጁ ጣቢያዎች ከዚህ ፍለጋ ጋር አይዛመዱም።"
   },
   "emptyDeliverySearch": {
     "message": "ምንም የመላኪያ ጣቢያዎች ከዚህ ፍለጋ ጋር አይዛመዱም።"
@@ -651,7 +651,7 @@
     "message": "ማገድን ዳግም አስጀምር"
   },
   "resetBlockingHint": {
-    "message": "ቆጣሪዎች፣ መርሐ ግብር፣ የጣቢያ መቀየሪያዎች፣ ብጁ URLዎች እና የአገር/ምድብ እገዳዎች።"
+    "message": "ቆጣሪዎች፣ መርሐ ግብር፣ የጣቢያ መቀየሪያዎች፣ ብጁ ጣቢያዎች እና የአገር/ምድብ እገዳዎች።"
   },
   "resetAppearanceButton": {
     "message": "መልክን ዳግም አስጀምር"
@@ -699,7 +699,7 @@
     "message": "ቋንቋዎን ይምረጡ"
   },
   "welcomeLangBody": {
-    "message": "ይህ ለFitShield ብቅ-ባይ፣ ቅንብሮች እና የእገዳ ማያ ገጽ ቋንቋን ያዘጋጃል።"
+    "message": "ይህ ለFitShield ብቅ-ባይ፣ ቅንብሮች እና የእገዳ ገጽ ቋንቋን ያዘጋጃል።"
   },
   "welcomeThemeTitle": {
     "message": "ገጽታ ይምረጡ"
@@ -855,7 +855,7 @@
     "message": "የምግብ ቤት ሶፍትዌር"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ URLs ተከፍቷል።"
+    "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ ጣቢያዎች ተከፍተዋል።"
   },
   "customSiteSaveFailed": {
     "message": "ያንን ጣቢያ ማስቀመጥ አልተቻለም። የማገጃ ዝርዝርዎ አልተለወጠም።"

@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "URLanna saincheaptha"
+    "message": "Suíomhanna saincheaptha"
   },
   "popupCustomSubtitle": {
     "message": "Cuir leis your own suíomhanna and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Suíomhanna mearbhia"
   },
   "customUrlsHeading": {
-    "message": "URLanna saincheaptha"
+    "message": "Suíomhanna saincheaptha"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Cuir leis your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Folaigh Sites"
   },
   "showUrlsButton": {
-    "message": "Taispeáin URLs"
+    "message": "Taispeáin suíomhanna"
   },
   "hideUrlsButton": {
-    "message": "Folaigh URLs"
+    "message": "Folaigh suíomhanna"
   },
   "deliveryToggleTitle": {
     "message": "Cumasaigh delivery suíomh blocáiling"
@@ -159,10 +159,10 @@
     "message": "Cumasaigh fast food suíomh blocáiling"
   },
   "customToggleTitle": {
-    "message": "Cumasaigh custom URL blocáiling"
+    "message": "Cumasaigh bacadh suíomhanna saincheaptha"
   },
   "addCustomUrlLabel": {
-    "message": "Cuir leis a custom blocáiled URL"
+    "message": "Cuir suíomh saincheaptha leis le bacadh"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blocáiled across all pages."
@@ -171,7 +171,7 @@
     "message": "Níl aon suíomh saincheaptha bactha fós. Cuir fearann mar example.com leis thuas chun tús a chur lena bhacadh."
   },
   "customNoMatch": {
-    "message": "No URLanna saincheaptha match this search."
+    "message": "Níl aon suíomh saincheaptha a mheaitseálann an cuardach seo."
   },
   "emptyDeliverySearch": {
     "message": "No suíomhanna seachadta match this search."
@@ -381,7 +381,7 @@
     "message": "Athshocraigh bacainn"
   },
   "resetBlockingHint": {
-    "message": "Amadóirí, sceideal, lasca suíomh, URLanna saincheaptha, agus bacanna tír/catagóir."
+    "message": "Amadóirí, sceideal, lasca suíomh, suíomhanna saincheaptha, agus bacanna tír/catagóir."
   },
   "resetAppearanceButton": {
     "message": "Athshocraigh cuma"
@@ -429,7 +429,7 @@
     "message": "Roghnaigh do theanga"
   },
   "welcomeLangBody": {
-    "message": "Socraíonn sé seo an teanga do phreabfhuinneog, socruithe agus scáileán bactha FitShield."
+    "message": "Socraíonn sé seo an teanga do phreabfhuinneog, socruithe agus leathanach bactha FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Roghnaigh téama"
@@ -612,7 +612,7 @@
     "message": "D'oscail tú"
   },
   "quickAddEnabledCategory": {
-    "message": "Cuireadh $1 leis, agus cuireadh URLanna saincheaptha ar siúl le go mbeidh sé blocáilte."
+    "message": "Cuireadh $1 leis, agus cuireadh suíomhanna saincheaptha ar siúl le go mbeidh sé blocáilte."
   },
   "customSiteSaveFailed": {
     "message": "Níorbh fhéidir an suíomh sin a shábháil. Níor athraíodh do liosta blocála."

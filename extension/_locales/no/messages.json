@@ -90,7 +90,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Egendefinerte URL-er"
+    "message": "Egne nettsteder"
   },
   "popupCustomSubtitle": {
     "message": "Legg til your own sider and disable them individually."
@@ -135,7 +135,7 @@
     "message": "Hurtigmat-sider"
   },
   "customUrlsHeading": {
-    "message": "Egendefinerte URL-er"
+    "message": "Egne nettsteder"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Legg til your own domains and disable them individually."
@@ -147,10 +147,10 @@
     "message": "Skjul Sites"
   },
   "showUrlsButton": {
-    "message": "Vis URLs"
+    "message": "Vis nettsteder"
   },
   "hideUrlsButton": {
-    "message": "Skjul URLs"
+    "message": "Skjul nettsteder"
   },
   "deliveryToggleTitle": {
     "message": "Aktiver delivery side blokkering"
@@ -159,10 +159,10 @@
     "message": "Aktiver fast food side blokkering"
   },
   "customToggleTitle": {
-    "message": "Aktiver custom URL blokkering"
+    "message": "Aktiver blokkering av egne nettsteder"
   },
   "addCustomUrlLabel": {
-    "message": "Legg til a custom blokkered URL"
+    "message": "Legg til et eget nettsted som skal blokkeres"
   },
   "customNormalizeHint": {
     "message": "Entries are normalized to domains and blokkered across all pages."
@@ -171,7 +171,7 @@
     "message": "Ingen egne blokkerte nettsteder ennå. Legg til et domene som example.com over for å begynne å blokkere det."
   },
   "customNoMatch": {
-    "message": "No egendefinerte URL-er match this search."
+    "message": "Ingen egne nettsteder samsvarer med dette søket."
   },
   "emptyDeliverySearch": {
     "message": "No leveringssider match this search."
@@ -381,7 +381,7 @@
     "message": "Tilbakestill blokkering"
   },
   "resetBlockingHint": {
-    "message": "Tidtakere, timeplan, nettstedsbrytere, egne URL-er og land-/kategoriblokker."
+    "message": "Tidtakere, timeplan, nettstedsbrytere, egne nettsteder og land-/kategoriblokker."
   },
   "resetAppearanceButton": {
     "message": "Tilbakestill utseende"
@@ -429,7 +429,7 @@
     "message": "Velg språk"
   },
   "welcomeLangBody": {
-    "message": "Dette angir språket for FitShields popup, innstillinger og blokkeringsskjerm."
+    "message": "Dette angir språket for FitShields popup, innstillinger og blokkeringsside."
   },
   "welcomeThemeTitle": {
     "message": "Velg et tema"
@@ -612,7 +612,7 @@
     "message": "Du åpnet"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ble lagt til, og Egne URL-er ble slått på slik at det blokkeres."
+    "message": "$1 ble lagt til, og Egne nettsteder ble slått på slik at det blokkeres."
   },
   "customSiteSaveFailed": {
     "message": "Kunne ikke lagre det nettstedet. Blokkeringslisten din ble ikke endret."
