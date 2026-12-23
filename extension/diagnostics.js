@@ -355,6 +355,60 @@ async function testDomain() {
   }
 }
 
+// Theme: resolved exactly as whats-new.js does (stored preset re-resolved
+// against the OS when Theme = System; hand-picked colours are left alone).
+function isLightSurface(color) {
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(color || "").trim());
+
+  if (!hex) {
+    return false;
+  }
+
+  const d = hex[1].length === 3 ? hex[1].split("").map((c) => c + c).join("") : hex[1];
+  const [r, g, b] = [0, 2, 4].map((i) => Number.parseInt(d.slice(i, i + 2), 16));
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.5;
+}
+
+function applyTheme(theme, themeMode) {
+  const core = typeof FitShieldCore !== "undefined" ? FitShieldCore : null;
+  let resolved = theme || {};
+
+  if (core && core.shouldUseResolvedPreset && core.shouldUseResolvedPreset(theme, themeMode)) {
+    const prefersLight = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+    resolved = { ...resolved, ...core.THEME_MODE_PRESETS[core.resolveThemeMode(themeMode, prefersLight)] };
+  }
+
+  const root = document.documentElement;
+  const map = { bg: "--bg", panel: "--panel", border: "--border", text: "--text", muted: "--muted", accent: "--accent" };
+
+  for (const [key, prop] of Object.entries(map)) {
+    if (typeof resolved[key] === "string" && resolved[key]) {
+      root.style.setProperty(prop, resolved[key]);
+    }
+  }
+
+  const light = isLightSurface(resolved.bg);
+  root.dataset.scheme = light ? "light" : "dark";
+  root.style.colorScheme = light ? "light" : "dark";
+}
+
+async function loadTheme() {
+  try {
+    const { theme, themeMode } = await chrome.storage.local.get(["theme", "themeMode"]);
+    applyTheme(theme, themeMode);
+  } catch (error) {
+    // Keep the default dark palette; the page is still fully usable.
+  }
+}
+
+loadTheme();
+
+if (window.matchMedia) {
+  const query = window.matchMedia("(prefers-color-scheme: light)");
+  const again = () => { loadTheme(); };
+  if (query.addEventListener) { query.addEventListener("change", again); }
+}
+
 el("refresh").addEventListener("click", refresh);
 el("test").addEventListener("click", testDomain);
 el("domain").addEventListener("keydown", (event) => {

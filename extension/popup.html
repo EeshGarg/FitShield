@@ -181,7 +181,9 @@
       position: absolute;
       inset: 0;
       border-radius: 999px;
-      background: #334155;
+      /* Off-state track follows the theme's muted text colour, which is already
+         held to text contrast against the panel (>= 3:1 non-text needed). */
+      background: var(--muted);
       cursor: pointer;
       transition: 0.2s ease;
     }
@@ -194,7 +196,7 @@
       left: 4px;
       top: 4px;
       border-radius: 50%;
-      background: white;
+      background: var(--panel);
       transition: 0.2s ease;
     }
 
@@ -561,11 +563,11 @@
           </div>
           <span id="timerDisplay" class="value-chip">60s</span>
         </div>
-        <input id="timerSlider" class="range-input" type="range" min="10" max="300" step="5">
+        <input id="timerSlider" class="range-input" type="range" min="10" max="900" step="5">
         <div class="dual-inputs">
           <div>
             <label for="timerSeconds" data-i18n="customSecondsLabel">Custom seconds</label>
-            <input id="timerSeconds" class="number-input" type="number" min="10" step="1">
+            <input id="timerSeconds" class="number-input" type="number" min="10" max="900" step="1">
           </div>
         </div>
       </div>
@@ -603,11 +605,11 @@
           </div>
           <span id="passDurationDisplay" class="value-chip">5m</span>
         </div>
-        <input id="passDurationSlider" class="range-input" type="range" min="1" max="120" step="1">
+        <input id="passDurationSlider" class="range-input" type="range" min="1" max="240" step="1">
         <div class="dual-inputs">
           <div>
             <label for="passDurationMinutes" data-i18n="customMinutesLabel">Custom minutes</label>
-            <input id="passDurationMinutes" class="number-input" type="number" min="1" step="1">
+            <input id="passDurationMinutes" class="number-input" type="number" min="1" max="240" step="1">
           </div>
         </div>
       </div>
