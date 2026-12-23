@@ -129,7 +129,7 @@ class WebAppBridge(host: AppCompatActivity) {
     @JavascriptInterface
     fun storageSet(key: String, value: String): String {
         // The consent record is written only by recordAccessibilityConsent().
-        if (key == ACCESSIBILITY_CONSENT_KEY || StatsStore.isCounterKey(key)) return report("storageSet", false, "protected_key")
+        if (isPageProtected(key, value)) return report("storageSet", false, "protected_key")
         return runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).apply() } }
             .fold({ ok("storageSet") }, { report("storageSet", false, "save_failed") })
     }
@@ -141,7 +141,7 @@ class WebAppBridge(host: AppCompatActivity) {
      */
     @JavascriptInterface
     fun storageSetChecked(key: String, value: String): String {
-        if (key == ACCESSIBILITY_CONSENT_KEY || StatsStore.isCounterKey(key)) return report("storageSetChecked", false, "protected_key")
+        if (isPageProtected(key, value)) return report("storageSetChecked", false, "protected_key")
         val written = runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).commit() } }.getOrDefault(false)
         return if (written) ok("storageSetChecked") else report("storageSetChecked", false, "save_failed")
     }
@@ -441,6 +441,20 @@ class WebAppBridge(host: AppCompatActivity) {
     companion object {
         /** ISO timestamp of the user's acceptance of the accessibility disclosure. */
         const val ACCESSIBILITY_CONSENT_KEY = "accessibilityDisclosureAcceptedAt"
+
+        private const val MAX_PAGE_KEY = 200
+        private const val MAX_PAGE_VALUE = 2 * 1024 * 1024
+
+        /**
+         * Keys and values a page may never write: the consent record, the native
+         * counters, the active unlocks and keep-alive switch (native-owned; the page
+         * has dedicated methods or no write at all), plus an empty/oversize key or an
+         * oversize value. Removal (reset) is separate and stays allowed.
+         */
+        internal fun isPageProtected(key: String, value: String): Boolean =
+            key.isEmpty() || key.length > MAX_PAGE_KEY || value.length > MAX_PAGE_VALUE ||
+                key == ACCESSIBILITY_CONSENT_KEY || key == "appUnlocks" || key == "keepAliveEnabled" ||
+                StatsStore.isCounterKey(key)
 
         @Volatile
         internal var lastResultJson: String = ""
