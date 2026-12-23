@@ -868,5 +868,14 @@
   },
   "catLabelVenueOrdering": {
     "message": "Đặt món tại chỗ ngồi"
+  },
+  "quickAddEnabledCategory": {
+    "message": "Đã thêm $1 và bật URL tùy chỉnh để trang này bị chặn."
+  },
+  "customSiteSaveFailed": {
+    "message": "Không thể lưu trang đó. Danh sách chặn của bạn không thay đổi."
+  },
+  "customSitesLimitReached": {
+    "message": "Bạn đã đạt giới hạn $1 trang tùy chỉnh. Hãy xóa một trang để thêm trang khác."
   }
 }

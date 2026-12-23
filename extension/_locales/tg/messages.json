@@ -835,5 +835,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "Нармафзори тарабхона"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 илова шуд ва URL-ҳои фармоишӣ фаъол карда шуданд, то он баста шавад."
+  },
+  "customSiteSaveFailed": {
+    "message": "Ин сайтро захира карда нашуд. Рӯйхати бастабандии шумо тағйир наёфт."
+  },
+  "customSitesLimitReached": {
+    "message": "Шумо ба ҳадди $1 сайти фармоишӣ расидед. Барои иловаи сайти дигар яке аз онҳоро тоза кунед."
   }
 }
