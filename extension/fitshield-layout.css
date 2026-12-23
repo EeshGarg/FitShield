@@ -48,6 +48,10 @@
 
 :root {
   --fs-min-layout-width: 420px;
+
+  /* Shared default accent. Every page started from this same value; the live
+     theme (applyTheme) still overrides it inline on the root element. */
+  --accent: #7ef0a8;
 }
 
 html,

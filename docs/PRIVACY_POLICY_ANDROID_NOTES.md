@@ -82,8 +82,14 @@ The manifest sets **`android:allowBackup="false"`**. Without it, Android's
 automatic cloud backup would copy the app's `SharedPreferences` — settings and
 statistics — to the user's Google Drive, and a Data safety form claiming nothing
 leaves the device would be wrong through no fault of the app's own code. With it,
-cloud backup is off. (Android 12+ device-to-device transfer moves data phone to
-phone without a server, so it does not change the answer either.)
+cloud backup is off. On Android 12+ the manifest also points
+`android:dataExtractionRules` at
+[`data_extraction_rules.xml`](../android/app/src/main/res/xml/data_extraction_rules.xml),
+which excludes every domain (root, file, database, shared preferences, external)
+from **both** `<cloud-backup>` and `<device-transfer>`, and
+`android:fullBackupContent` points at `backup_rules.xml` for older versions. So
+device-to-device transfer copies nothing either; settings leave a phone only
+through the explicit Export file the user saves.
 
 ### Data stored on-device only (never transmitted)
 - **Settings**: which categories and apps to block or allow, schedule,

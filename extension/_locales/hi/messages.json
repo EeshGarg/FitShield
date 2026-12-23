@@ -682,5 +682,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "रेस्तरां सॉफ़्टवेयर"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 जोड़ा गया और उसे ब्लॉक करने के लिए कस्टम URL चालू किए गए।"
+  },
+  "customSiteSaveFailed": {
+    "message": "वह साइट सहेजी नहीं जा सकी। आपकी ब्लॉकलिस्ट नहीं बदली गई।"
+  },
+  "customSitesLimitReached": {
+    "message": "आप $1 कस्टम साइटों की सीमा तक पहुँच गए हैं। दूसरी जोड़ने के लिए एक हटाएँ।"
   }
 }

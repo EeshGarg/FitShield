@@ -670,5 +670,14 @@
   },
   "warningTriggeredByPrefix": {
     "message": "Vous avez ouvert"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 a été ajouté et les URL personnalisées ont été activées pour qu'il soit bloqué."
+  },
+  "customSiteSaveFailed": {
+    "message": "Impossible d'enregistrer ce site. Votre liste de blocage n'a pas été modifiée."
+  },
+  "customSitesLimitReached": {
+    "message": "Vous avez atteint la limite de $1 sites personnalisés. Supprimez-en un pour en ajouter un autre."
   }
 }

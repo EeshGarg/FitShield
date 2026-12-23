@@ -823,5 +823,14 @@
   },
   "catLabelRecipe": {
     "message": "Resep"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 wis ditambahake, lan URL Kustom diaktifake supaya diblokir."
+  },
+  "customSiteSaveFailed": {
+    "message": "Situs kuwi ora bisa disimpen. Dhaptar blokir sampeyan ora owah."
+  },
+  "customSitesLimitReached": {
+    "message": "Sampeyan wis tekan wates $1 situs kustom. Busak siji kanggo nambah liyane."
   }
 }
