@@ -1,4 +1,4 @@
-<!-- FitShield 1.0 is in maintenance mode. See CLAUDE.md sections 5 and 6. -->
+<!-- FitShield is under active engineering (CLAUDE.md section 7). Product scope and invariants: CLAUDE.md section 6. -->
 
 ## What and why
 
@@ -6,7 +6,8 @@
 
 ## Scope
 
-- [ ] This is maintenance-eligible: a critical defect, security issue, compatibility update, publication blocker, or data correction. It is not a new feature.
+- [ ] This change is inside product scope and the invariants in CLAUDE.md section 6 (a blocker and decision-friction tool; no fitness, calorie, meal-planning or social feature; no new permission, network call, telemetry, account or dependency).
+- [ ] Engine changes are made in `FS Engine/`, not in a generated copy (`extension/blocklist.js`, Android web copies, the engine mirror).
 
 ## Checklist
 

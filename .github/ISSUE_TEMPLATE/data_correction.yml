@@ -7,8 +7,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        FitShield is in **maintenance mode**, but data corrections are accepted: a wrong or missing food-delivery or fast-food brand, domain, or Android app package id.
-        Requests for new categories, alternatives, recipes or unrelated sites are features and will be closed.
+        FitShield is under **active engineering**. Data corrections are accepted: a wrong or missing food-delivery or fast-food brand, domain, or Android app package id.
+        Requests to add new categories, alternatives, recipes or unrelated sites are feature requests, not data corrections; see SUPPORT.md#what-the-project-accepts.
   - type: dropdown
     id: kind
     attributes:

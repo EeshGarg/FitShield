@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in FitShield 1.0 is broken (critical defects and compatibility problems only).
+description: Something in FitShield is broken or behaves incorrectly (defects, compatibility problems, data loss).
 title: "[Bug] "
 labels:
   - bug
@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        FitShield is in **maintenance mode**. Only critical defects, security issues, compatibility updates, publication blockers and data corrections are accepted. Feature requests and cosmetic wishes will be closed.
+        FitShield is under **active engineering**. Defects of any severity, security and privacy issues, compatibility updates, publication blockers, data corrections and improvements to correctness, usability, accessibility, performance, battery use and error recovery are welcome. Larger feature ideas start as an issue and are judged against CLAUDE.md section 6: fitness, calorie, meal-planning or social features, and changes that add a permission, network call, telemetry, account or dependency, are closed.
         Security vulnerabilities: do not file here, see SECURITY.md.
   - type: dropdown
     id: platform

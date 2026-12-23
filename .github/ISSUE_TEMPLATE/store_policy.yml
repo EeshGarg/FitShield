@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        FitShield is in **maintenance mode**. Publication blockers are accepted: a store rejection, a policy change FitShield no longer satisfies, or a listing problem that stops installs.
+        FitShield is under **active engineering**. Publication blockers are accepted: a store rejection, a policy change FitShield no longer satisfies, or a listing problem that stops installs.
   - type: dropdown
     id: store
     attributes:
