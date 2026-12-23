@@ -51,6 +51,8 @@ measurement, the lesson says so.
 | 31 | Deleted functionality and failed approaches | failed-approaches |
 | 32 | Measured performance work: stop doing work you do not need | engine |
 | 33 | Measure the DNR rule cap and browser matching before multiplying rules | blocking-policy, engine, testing |
+| 34 | Wait for a signal, not a clock | testing |
+| 35 | Share a browser only for read-only checks | testing, build |
 
 ---
 
@@ -935,6 +937,52 @@ to carry something.
   a rejected batch disables everything. Model browser matching semantics in tests,
   then confirm them in real browsers, because Chrome and Firefox differ on edge
   cases such as trailing dots.
+
+## 34. Wait for a signal, not a clock
+
+- **Finding.** Diagnostics page tests slept a fixed 60 ms after building the page
+  and then asserted. They passed on an idle machine and failed under load.
+- **Original problem.** The page needs an i18n fetch and a message round-trip
+  before it renders; under heavy parallel load those outlast the sleep, so the
+  assertions ran against an empty page (40 of 96 runs failed under load).
+- **Root cause.** A fixed delay was used as synchronisation. It encodes a guess
+  about speed, not the event the assertion depends on.
+- **Solution.** Wait until `#v-sw` is written, which every render path does
+  synchronously after its last await. No assertions changed.
+- **Evidence.** `d39a009`, `test/diagnostics.test.js`: 0 of 96 failures under the
+  same load.
+- **Current applicability.** Live in `test/diagnostics.test.js`. Other tests are
+  not audited for fixed sleeps by a mechanism.
+- **Measured improvement.** 40/96 failures to 0/96 under the same load
+  (`d39a009` message).
+- **Classification.** testing.
+- **Transferability.** A test waits for the event it depends on, with a bounded
+  timeout as a failure guard, never a fixed sleep as the synchronisation.
+
+## 35. Share a browser only for read-only checks
+
+- **Finding.** Reusing one browser across tests cut launch cost, but the first
+  cache key for the shared instance left out `profileDir`.
+- **Original problem.** `shared()` in `tools/lib/cdp.js` ignored `profileDir`, so
+  two callers asking for different profiles would have been handed the same
+  browser and the same profile.
+- **Root cause.** The key listed some launch parameters, not all of them, so a
+  caller needing isolation could silently receive shared state.
+- **Solution.** Key shared browsers on every launch option, including
+  `profileDir`, with defaults normalised; a test asserts a different profile
+  gets its own process. Tests that mutate state use an isolated page or profile.
+- **Evidence.** Reuse landed in `2545f43` (merge of the browser-context-reuse
+  work: `tools/lib/cdp.js`, `test/layout-contract.test.js`,
+  `test/chromium-suspension.test.js`); the key fix is `86f4e71`, with the
+  assertion in `test/chromium-suspension.test.js`.
+- **Current applicability.** Live in `tools/lib/cdp.js` `shared()` and its unit
+  test. No launch-time saving is recorded in these commits.
+- **Classification.** testing, build.
+- **Transferability.** Key a shared instance on every launch parameter (extension
+  directory, headless, binary, profile directory, extra arguments), and give any
+  test that mutates state its own page or profile.
+
+---
 
 ---
 
