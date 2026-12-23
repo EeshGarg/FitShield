@@ -1317,6 +1317,31 @@ async function markAlternativeMade(id, options) {
   return recordEvent("alternativesMade");
 }
 
+// "Not this time" on the popup's "did you make it?" prompt. It clears the
+// pending record and counts nothing: not making it is not a failure FitShield
+// keeps a number for. The popup used to do this itself, a read-modify-write of
+// pendingAlternatives outside the worker's queue, so a choice made on a block
+// page while the popup was clearing another was silently dropped. It now runs
+// here, on the same queue as every other pendingAlternatives write.
+async function dismissAlternativeMade(id, options) {
+  if (options && options.preview === true) {
+    return { ok: true, preview: true };
+  }
+
+  await ensureMigrated();
+  const cleanId = String(id || "").slice(0, 64);
+
+  await queueStatsUpdate(async () => {
+    const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+    const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
+    await chrome.storage.local.set({
+      pendingAlternatives: pending.filter((item) => item.id !== cleanId)
+    });
+  });
+
+  return { ok: true };
+}
+
 // ---------------------------------------------------------------------------
 // Temporary passes
 // ---------------------------------------------------------------------------
@@ -1773,7 +1798,8 @@ const HANDLERS = {
   recordAlternativeShown: (message) => recordAlternativeShown(message.id, message),
   recordAlternativeSelected: (message) => recordAlternativeSelected(message.id, message),
   recordAlternativeDismissed: (message) => recordAlternativeDismissed(message.id, message),
-  markAlternativeMade: (message) => markAlternativeMade(message.id, message)
+  markAlternativeMade: (message) => markAlternativeMade(message.id, message),
+  dismissAlternativeMade: (message) => dismissAlternativeMade(message.id, message)
   // A "refreshBlocking" handler lived here. Nothing in the product ever sent it
   // — no page, no shim, no shipped script — while it rebuilt every rule and
   // rewrote passes and repeat history on demand. A message handler with no
@@ -1863,6 +1889,7 @@ const WEB_FORGEABLE = new Set([
   "recordAlternativeSelected",
   "recordAlternativeDismissed",
   "markAlternativeMade",
+  "dismissAlternativeMade",
   "grantPass",
   "revokeAllPasses"
 ]);
