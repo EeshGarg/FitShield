@@ -10,7 +10,6 @@ import androidx.activity.OnBackPressedCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.WindowCompat
 import androidx.webkit.WebViewAssetLoader
 import org.json.JSONObject
 
@@ -35,14 +34,16 @@ class BlockActivity : AppCompatActivity() {
     @Volatile private var foodType: String = ""
     @Volatile private var specialties: List<String> = emptyList()
 
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        WindowInsetsSupport.updateBarContrast(this)   // uiMode is handled here, not by recreation
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Edge-to-edge: draw the block screen's gradient behind the status/nav
         // bars and make both transparent (One UI weather style). Content clears
-        // the bars via CSS safe-area insets (block.html sets viewport-fit=cover).
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = Color.TRANSPARENT
-        window.navigationBarColor = Color.TRANSPARENT
+        // the bars via container padding (WindowInsetsSupport).
         readExtras(intent)
 
         val assetLoader = WebViewAssetLoader.Builder()
@@ -51,8 +52,8 @@ class BlockActivity : AppCompatActivity() {
 
         if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true)
         webView = WebView(this)
-        webView.setBackgroundColor(Color.TRANSPARENT)   // let the app gradient show behind the bars
-        setContentView(webView)
+        webView.setBackgroundColor(Color.TRANSPARENT)   // the themed window background shows through
+        WindowInsetsSupport.install(this, webView)
         WebViewSecurity.harden(webView)
         webView.webViewClient = WebViewSecurity.client(this, assetLoader)
         webView.webChromeClient = object : WebChromeClient() {
