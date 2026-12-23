@@ -2026,7 +2026,7 @@
     "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
   },
   "androidDisclosureIntro": {
-    "message": "To show a mindful block screen when you open a food app you chose to block, FitShield uses an Android accessibility service. Here is exactly what that means.",
+    "message": "To show a mindful pause screen when you open a food app you chose to block, FitShield uses an Android accessibility service. Here is exactly what that means.",
     "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
   },
   "androidDisclosureNeverBody": {
@@ -2062,7 +2062,7 @@
     "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
   },
   "androidDisclosureUsedBody": {
-    "message": "deciding whether to show the FitShield block screen. That is the only use.",
+    "message": "deciding whether to show the FitShield pause screen. That is the only use.",
     "description": "Android prominent disclosure dialog shown before the accessibility-service request (a Google Play requirement). Must stay accurate and complete; do not soften or shorten what the service reads."
   },
   "androidDisclosureUsedLabel": {
@@ -2242,7 +2242,7 @@
     "description": "Android WebView UI string."
   },
   "androidOverlayNote": {
-    "message": "Optional: allow Display over other apps so the FitShield block screen reliably appears over a blocked app. FitShield uses this only to show the block screen for the food apps you choose — it never reads your screen, messages, or other content.",
+    "message": "Optional: allow Display over other apps so the FitShield pause screen reliably appears over a blocked app. FitShield uses this only to show the pause screen for the food apps you choose — it never reads your screen, messages, or other content.",
     "description": "Android WebView UI string."
   },
   "androidPreviewBadge": {
@@ -2262,7 +2262,7 @@
     "description": "Android dashboard: Privacy & about section."
   },
   "androidPrivacyScope": {
-    "message": "The Android app blocks food-delivery apps only: an optional app blocker reads just which app is in the foreground (never screen content) to show a mindful block screen. Websites are blocked by the FitShield browser extension, not by this app. It does not tunnel or inspect any network traffic.",
+    "message": "The Android app blocks food-delivery apps only: an optional app blocker reads just which app is in the foreground (never screen content) to show a mindful pause screen. Websites are blocked by the FitShield browser extension, not by this app. It does not tunnel or inspect any network traffic.",
     "description": "Android dashboard: Privacy & about section."
   },
   "androidResetArmed": {
