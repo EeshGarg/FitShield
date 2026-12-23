@@ -124,6 +124,8 @@ class BridgeSecurityTest {
                 bridge.storageSet(WebAppBridge.ACCESSIBILITY_CONSENT_KEY, "\"forged\"")
                 assertEquals(null, bridge.storageGet("appUnlocks"))
                 assertEquals(null, bridge.storageGet(WebAppBridge.ACCESSIBILITY_CONSENT_KEY))
+                assertTrue(bridge.storageSet("blockedVisits", "99").contains("protected_key"))
+                assertTrue(bridge.storageSet("k".repeat(201), "x").contains("protected_key"))
                 assertNotNull(bridge.getVersion())
             }
         }
