@@ -264,12 +264,6 @@ test("a site added in Settings after the popup opened is not lost", async () => 
   ]);
 });
 
-// The three tests below assert behaviour popup.js does not have yet (reported
-// to the coordinator). They are registered as `todo` so they keep running and
-// reporting their failure without turning the suite red; remove the option when
-// popup.js is fixed.
-const KNOWN = { todo: "known popup.js defect, see qa report" };
-
 test("customSitesEnabled becomes true, and the message tells the user when it was off", async () => {
   const page = await openPopup({ uiLanguage: "en", customSites: [], customSitesEnabled: false });
   await page.add("example.com");

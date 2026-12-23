@@ -158,7 +158,7 @@ function openSocket(url, timeoutMs) {
 
 // Firefox writes the id -> UUID map into the profile as a JSON string inside a
 // pref line. Polled because the pref is flushed a moment after install.
-async function extensionUuid(profile, geckoId, timeoutMs = 15000) {
+async function extensionUuid(profile, geckoId, timeoutMs = 60000) {
   const prefsFile = path.join(profile, "prefs.js");
   const deadline = Date.now() + timeoutMs;
 
@@ -426,6 +426,15 @@ async function launchFirefox({
     });
     geckoId = installed.extension;
     uuid = await extensionUuid(profile, geckoId);
+
+    // Firefox persists the UUID map to prefs.js lazily; on a loaded machine that
+    // can take longer than a fixed wait. A null here used to flow on silently,
+    // every page URL became moz-extension://null/..., and the test failed on a
+    // layout assertion nobody could act on. Fail at the step that went wrong, with
+    // a message the callers recognise as a launch (infrastructure) failure.
+    if (!uuid) {
+      throw new Error(`Firefox never assigned extension ${geckoId} a UUID in prefs.js within 60s (step: extension uuid)`);
+    }
   }
 
   return {
