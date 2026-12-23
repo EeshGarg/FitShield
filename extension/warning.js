@@ -296,6 +296,42 @@ function renderTimer() {
 }
 
 let timerInterval = null;
+let timerDeadline = 0;
+
+// A monotonic clock: moving the system clock forward must not end the pause,
+// and moving it back must not stretch it.
+function monotonicNow() {
+  return typeof performance !== "undefined" && performance && typeof performance.now === "function"
+    ? performance.now()
+    : Date.now();
+}
+
+// The countdown is measured against a deadline, not counted in ticks. Counting
+// ticks assumed the browser runs a one-second interval once a second, and it
+// does not in a tab the user has switched away from: Chrome slows such timers,
+// and after five minutes hidden runs them about once a minute. A 15-minute
+// pause the user waited out in another tab then took hours. Every tick (and the
+// moment the tab is shown again) now reads the time that is really left.
+function tickTimer() {
+  if (state.unlocked) {
+    return;
+  }
+
+  const left = Math.max(0, Math.ceil((timerDeadline - monotonicNow()) / 1000));
+
+  if (left === state.secondsLeft && left > 0) {
+    return;
+  }
+
+  state.secondsLeft = left;
+
+  if (left <= 0) {
+    window.clearInterval(timerInterval);
+    unlock();
+  }
+
+  renderTimer();
+}
 
 function startTimer() {
   if (state.secondsLeft <= 0) {
@@ -303,17 +339,16 @@ function startTimer() {
     return;
   }
 
-  timerInterval = window.setInterval(() => {
-    state.secondsLeft -= 1;
+  timerDeadline = monotonicNow() + state.secondsLeft * 1000;
+  timerInterval = window.setInterval(tickTimer, 1000);
 
-    if (state.secondsLeft <= 0) {
-      state.secondsLeft = 0;
-      window.clearInterval(timerInterval);
-      unlock();
-    }
-
-    renderTimer();
-  }, 1000);
+  if (typeof document.addEventListener === "function") {
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        tickTimer();
+      }
+    });
+  }
 }
 
 function unlock() {
