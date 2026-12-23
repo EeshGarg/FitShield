@@ -11,7 +11,34 @@
  * a leading `www.`. Accepts bare hostnames or full URLs.
  */
 function normalizeHostname(hostname) {
-  let host = String(hostname || "").trim().toLowerCase();
+  // One pass can expose new work for the next ("www.www.a.com", "a.com\t."), so
+  // run to a fixed point. Every pass only removes characters or re-encodes, so
+  // this settles within a couple of rounds; the cap is a guard, not a limit.
+  let host = normalizeHostnameOnce(hostname);
+
+  for (let round = 0; round < 16; round += 1) {
+    const next = normalizeHostnameOnce(host);
+
+    if (next === host) {
+      break;
+    }
+
+    host = next;
+  }
+
+  return host;
+}
+
+function normalizeHostnameOnce(hostname) {
+  let text;
+
+  try {
+    text = String(hostname || "");
+  } catch (error) {
+    return ""; // uncoercible (own non-function toString): not a hostname
+  }
+
+  let host = text.trim().toLowerCase();
 
   if (!host) {
     return "";
@@ -27,8 +54,8 @@ function normalizeHostname(hostname) {
 
   // Drop any path, query, fragment or port that slipped through.
   host = host.split("/")[0].split("?")[0].split("#")[0].split(":")[0];
-  host = host.replace(/\.+$/, ""); // trailing dot(s)
-  host = host.replace(/^www\./, "");
+  host = host.replace(/[\s.]+$/, ""); // trailing dot(s) and whitespace
+  host = host.replace(/^(?:www\.)+/, "");
 
   // Compare in ASCII (punycode) form so "bücher.de" and "xn--bcher-kva.de" are
   // one host. Browsers hand extensions punycode; curated data may hold unicode.
@@ -37,7 +64,7 @@ function normalizeHostname(hostname) {
     try {
       const ascii = new URL(`http://${host}`).hostname;
       if (ascii) {
-        host = ascii.replace(/\.+$/, "").replace(/^www\./, "");
+        host = ascii.replace(/[\s.]+$/, "").replace(/^(?:www\.)+/, "");
       }
     } catch (error) {
       // Keep the unicode form; it simply will not match an ASCII host.

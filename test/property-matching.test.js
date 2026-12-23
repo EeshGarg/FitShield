@@ -90,12 +90,8 @@ forAll("normalizeHostname is idempotent on valid domains", N, (g, s) => {
   assert.equal(engine.normalizeHostname(once), once);
 });
 
-// DEFECT: normalize strips trailing dots and a leading "www." in a single pass, in an order that
-// exposes new matches. "www.www.a.com" -> "www.a.com" -> "a.com"; "a.com\t." -> "a.com\t" -> "a.com".
-// Cause: FS Engine/hostnames.js (lines 27-29, `replace(/^www\./, "")` is not applied to a fixpoint and
-// whitespace is trimmed before, not after, trailing-dot removal); same code in extension/blocklist.js.
-const IDEMPOTENT_DEFECT = { todo: "DEFECT: normalizeHostname is not idempotent (www.www.a.com, 'a.com<TAB>.') - FS Engine/hostnames.js:27-29" };
-test("normalizeHostname is idempotent: repeated www. prefix (minimal repro)", IDEMPOTENT_DEFECT, () => {
+// normalizeHostname reaches a fixed point in one call (FS Engine/hostnames.js).
+test("normalizeHostname is idempotent: repeated www. prefix (minimal repro)", () => {
   for (const x of ["www.www.a.com", "http://www.www.a.com/", "a.com\t."]) {
     const once = engine.normalizeHostname(x);
     assert.equal(engine.normalizeHostname(once), once, JSON.stringify(x));
@@ -105,7 +101,7 @@ forAll("normalizeHostname is idempotent on arbitrary input", N, (g, s) => {
   s.input = g.junk();
   const once = engine.normalizeHostname(s.input);
   assert.equal(engine.normalizeHostname(once), once);
-}, IDEMPOTENT_DEFECT);
+});
 
 forAll("normalizeHostname is invariant under case, whitespace, trailing dots, port, path, scheme and www", N, (g, s) => {
   const d = g.domain();

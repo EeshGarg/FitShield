@@ -449,7 +449,6 @@ test("property: customAlternatives imports always carry distinct ids and survive
 // TypeError, so a hostile or corrupt backup escapes as an UNDEFINED error
 // instead of a backupError (or being normalized to a default).
 test("property: objects carrying own toString/valueOf keys are normalized, not thrown on",
-  { todo: "DEFECT: String()/Number() coercion of {\"toString\":1} in fitshield-core.js normalizers throws TypeError on import" },
   () => {
     const g = gen("coercion", 14);
     const fields = ["timerSeconds", "passDurationMinutes", "dietPreference", "pantry", "scheduleStart",
@@ -468,7 +467,6 @@ test("property: objects carrying own toString/valueOf keys are normalized, not t
   });
 
 test("property: count maps keep or drop an entry identically on every pass (no 0-count survivors)",
-  { todo: "DEFECT: normalizeCountMap (fitshield-core.js ~1035) tests count > 0 BEFORE Math.floor, so 0.4 is stored as 0 and dropped on the next read" },
   () => {
     const g = gen("countmap", 15);
     for (let i = 0; i < CASES; i += 1) {

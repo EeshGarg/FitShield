@@ -52,6 +52,26 @@
     return !!value && typeof value === "object" && !Array.isArray(value);
   }
 
+  // Safe coercion. Imported JSON can carry objects with own non-function
+  // "toString"/"valueOf" keys (or arrays holding them); the native String()
+  // and Number() throw a TypeError on those. These never throw: an uncoercible
+  // value becomes "" / NaN, which every caller already treats as invalid.
+  function str(value) {
+    try {
+      return String(value);
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function num(value) {
+    try {
+      return Number(value);
+    } catch (error) {
+      return NaN;
+    }
+  }
+
   // A prototype-less copy of `value`'s own, safe, enumerable keys.
   function safeObject(value) {
     const out = {};
@@ -70,7 +90,7 @@
   }
 
   function clampInt(value, min, max, fallback) {
-    const parsed = Number.parseInt(value, 10);
+    const parsed = Number.parseInt(str(value), 10);
 
     if (!Number.isFinite(parsed)) {
       return fallback;
@@ -88,7 +108,7 @@
     const out = [];
 
     value.forEach((item) => {
-      const text = String(item == null ? "" : item).trim();
+      const text = str(item == null ? "" : item).trim();
 
       if (text && !seen.has(text) && (!limit || out.length < limit)) {
         seen.add(text);
@@ -271,14 +291,14 @@
   const TIME_PATTERN = /^([01]?\d|2[0-3]):([0-5]\d)$/;
 
   function normalizeTime(value, fallback) {
-    const text = String(value == null ? "" : value).trim();
+    const text = str(value == null ? "" : value).trim();
     const match = TIME_PATTERN.exec(text);
 
     if (!match) {
       return fallback;
     }
 
-    return `${String(Number(match[1])).padStart(2, "0")}:${match[2]}`;
+    return `${str(num(match[1])).padStart(2, "0")}:${match[2]}`;
   }
 
   function timeToMinutes(value) {
@@ -300,7 +320,7 @@
     const days = [
       ...new Set(
         value
-          .map((day) => Number.parseInt(day, 10))
+          .map((day) => Number.parseInt(str(day), 10))
           .filter((day) => Number.isInteger(day) && day >= 0 && day <= 6)
       )
     ].sort((a, b) => a - b);
@@ -333,7 +353,7 @@
       .slice(0, MAX_WINDOWS);
 
     const mode = source.mode === "windows" && windows.length > 0 ? "windows" : "always";
-    const until = Number.isFinite(Number(source.until)) && Number(source.until) > 0 ? Number(source.until) : null;
+    const until = Number.isFinite(num(source.until)) && num(source.until) > 0 ? num(source.until) : null;
 
     return { mode, windows, until };
   }
@@ -465,7 +485,7 @@
    * switch is still an escape hatch, and the override expires on its own.
    */
   function scheduleOverrideActive(schedule, now) {
-    const at = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+    const at = Number.isFinite(num(now)) ? num(now) : Date.now();
     const normalized = normalizeSchedule(schedule);
 
     return normalized.until !== null && normalized.until > at;
@@ -700,7 +720,7 @@
    */
   function createPass(options) {
     const opts = safeObject(options);
-    const now = Number.isFinite(Number(opts.now)) ? Number(opts.now) : Date.now();
+    const now = Number.isFinite(num(opts.now)) ? num(opts.now) : Date.now();
     const preset = PASS_PRESETS[opts.presetId] || null;
     const scope = PASS_SCOPES.includes(opts.scope)
       ? opts.scope
@@ -708,8 +728,8 @@
         ? preset.scope
         : "site";
 
-    const minutes = Number.isFinite(Number(opts.minutes))
-      ? Math.min(1440, Math.max(1, Number(opts.minutes)))
+    const minutes = Number.isFinite(num(opts.minutes))
+      ? Math.min(1440, Math.max(1, num(opts.minutes)))
       : preset && preset.minutes
         ? preset.minutes
         : DEFAULT_PASS_DURATION_MINUTES;
@@ -721,7 +741,7 @@
       id: makePassId(now),
       preset: preset ? preset.id : "custom",
       scope,
-      target: scope === "all" ? "" : String(opts.target || "").trim().toLowerCase(),
+      target: scope === "all" ? "" : str(opts.target || "").trim().toLowerCase(),
       createdAt: now,
       expiresAt,
       // Guards against a backwards clock change stretching the pass.
@@ -741,8 +761,8 @@
       return null;
     }
 
-    const expiresAt = Number(value.expiresAt);
-    const createdAt = Number(value.createdAt);
+    const expiresAt = num(value.expiresAt);
+    const createdAt = num(value.createdAt);
 
     if (!Number.isFinite(expiresAt) || !Number.isFinite(createdAt)) {
       return null;
@@ -754,14 +774,14 @@
     // still degrades to "custom" below with its scope, target and expiry intact,
     // which is what kept such a pass running in the first place.
     return {
-      id: String(value.id || "").slice(0, 64) || `p${createdAt}`,
+      id: str(value.id || "").slice(0, 64) || `p${createdAt}`,
       preset: PASS_PRESET_IDS.includes(value.preset) ? value.preset : "custom",
       scope: PASS_SCOPES.includes(value.scope) ? value.scope : "site",
-      target: String(value.target || "").trim().toLowerCase().slice(0, 253),
+      target: str(value.target || "").trim().toLowerCase().slice(0, 253),
       createdAt,
       expiresAt,
-      maxDurationMs: Number.isFinite(Number(value.maxDurationMs))
-        ? Number(value.maxDurationMs)
+      maxDurationMs: Number.isFinite(num(value.maxDurationMs))
+        ? num(value.maxDurationMs)
         : Math.max(60 * 1000, expiresAt - createdAt),
       // A pass stored by an earlier build may carry `reason`; dropping it here
       // means the next write of the passes array erases it from disk.
@@ -777,7 +797,7 @@
    * @param {object} [options] { openTabIds: Set|Array }
    */
   function activePasses(passes, now, options) {
-    const at = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+    const at = Number.isFinite(num(now)) ? num(now) : Date.now();
     const opts = safeObject(options);
     const openTabs = opts.openTabIds
       ? new Set(Array.isArray(opts.openTabIds) ? opts.openTabIds : [...opts.openTabIds])
@@ -822,8 +842,8 @@
    */
   function findCoveringPass(passes, target, now, options) {
     const info = safeObject(target);
-    const domain = String(info.domain || "").trim().toLowerCase();
-    const category = String(info.category || "").trim().toLowerCase();
+    const domain = str(info.domain || "").trim().toLowerCase();
+    const category = str(info.category || "").trim().toLowerCase();
 
     return (
       activePasses(passes, now, options).find((pass) => {
@@ -892,7 +912,7 @@
   function normalizeRepeatHistory(value, options) {
     const opts = safeObject(options);
     const source = safeObject(value);
-    const at = Number.isFinite(Number(opts.now)) ? Number(opts.now) : null;
+    const at = Number.isFinite(num(opts.now)) ? num(opts.now) : null;
     const oldest = at === null ? null : at - repeatHistoryRetentionMs(opts.windowMinutes);
     // A timestamp far in the FUTURE (a tampered record, or one written while the
     // clock was wrong) would otherwise outlive every cutoff forever.
@@ -903,7 +923,7 @@
       .slice(-MAX_REPEAT_DOMAINS)
       .forEach((domain) => {
         const times = (Array.isArray(source[domain]) ? source[domain] : [])
-          .map((time) => Number(time))
+          .map((time) => num(time))
           .filter((time) => Number.isFinite(time) && time > 0)
           .filter((time) => oldest === null || (time >= oldest && time <= newest))
           .sort((a, b) => a - b)
@@ -921,8 +941,8 @@
   // the stored map can never hold more than the retention window.
   function recordContinue(history, domain, now, options) {
     const opts = safeObject(options);
-    const at = Number.isFinite(Number(now)) ? Number(now) : Date.now();
-    const key = String(domain || "").trim().toLowerCase();
+    const at = Number.isFinite(num(now)) ? num(now) : Date.now();
+    const key = str(domain || "").trim().toLowerCase();
     const next = normalizeRepeatHistory(history, { now: at, windowMinutes: opts.windowMinutes });
 
     if (!key) {
@@ -939,7 +959,7 @@
    */
   function repeatFrictionFor(history, domain, settings, now) {
     const config = safeObject(settings);
-    const at = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+    const at = Number.isFinite(num(now)) ? num(now) : Date.now();
     const windowMinutes = repeatWindowMinutesFor(config.repeatWindowMinutes);
     const none = { repeat: false, recentCount: 0, extraSeconds: 0, windowMinutes };
 
@@ -947,7 +967,7 @@
       return none;
     }
 
-    const key = String(domain || "").trim().toLowerCase();
+    const key = str(domain || "").trim().toLowerCase();
     const times = normalizeRepeatHistory(history, { now: at, windowMinutes })[key] || [];
     const cutoff = at - windowMinutes * 60 * 1000;
     const recentCount = times.filter((time) => time >= cutoff && time <= at).length;
@@ -998,8 +1018,8 @@
   const MAX_HISTORY_DAYS = 70;
 
   function localDayKey(now) {
-    const at = now instanceof Date ? now : new Date(Number.isFinite(Number(now)) ? Number(now) : Date.now());
-    return `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, "0")}-${String(at.getDate()).padStart(2, "0")}`;
+    const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
+    return `${at.getFullYear()}-${str(at.getMonth() + 1).padStart(2, "0")}-${str(at.getDate()).padStart(2, "0")}`;
   }
 
   function emptyStatTotals() {
@@ -1015,7 +1035,7 @@
     const totals = emptyStatTotals();
 
     STAT_EVENTS.forEach((event) => {
-      const count = Number(source[event]);
+      const count = num(source[event]);
       totals[event] = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
     });
 
@@ -1031,10 +1051,12 @@
     Object.keys(source)
       .slice(0, 2000)
       .forEach((key) => {
-        const count = Number(source[key]);
+        // Floor first, then keep only counts >= 1: 0.4 floors to 0 and is
+        // dropped now, so re-reading stored data is a fixed point.
+        const count = Math.floor(num(source[key]));
 
-        if (key.trim() && Number.isFinite(count) && count > 0) {
-          out[key] = Math.floor(count);
+        if (key.trim() && Number.isFinite(count) && count >= 1) {
+          out[key] = count;
         }
       });
 
@@ -1068,7 +1090,7 @@
       return { totals, history };
     }
 
-    const by = Number.isFinite(Number(amount)) ? Math.max(1, Math.floor(Number(amount))) : 1;
+    const by = Number.isFinite(num(amount)) ? Math.max(1, Math.floor(num(amount))) : 1;
     const day = localDayKey(now);
 
     totals[event] += by;
@@ -1103,7 +1125,7 @@
   function weeklyRecap(stats, now) {
     const source = safeObject(stats);
     const history = normalizeStatHistory(source.history);
-    const at = now instanceof Date ? now : new Date(Number.isFinite(Number(now)) ? Number(now) : Date.now());
+    const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
 
     const days = [];
     for (let offset = 6; offset >= 0; offset -= 1) {
@@ -1145,7 +1167,7 @@
   // success. Anything readSettings does not know about, a backup loses.
 
   function normalizeCustomDomainValue(value) {
-    const text = String(value == null ? "" : value).trim().toLowerCase();
+    const text = str(value == null ? "" : value).trim().toLowerCase();
 
     if (!text) {
       return "";
@@ -1256,7 +1278,7 @@
   const DIETS = ["omnivore", "vegetarian", "vegan", "pescatarian"];
 
   function normalizeDietPreference(value) {
-    const text = String(value || "").trim().toLowerCase();
+    const text = str(value || "").trim().toLowerCase();
     return DIETS.includes(text) ? text : "omnivore";
   }
 
@@ -1281,7 +1303,7 @@
   };
 
   function cleanText(value, max) {
-    return String(value == null ? "" : value)
+    return str(value == null ? "" : value)
       // Control characters have no place in a recipe name and can break logs.
       .replace(/[\u0000-\u001f\u007f]/g, " ")
       .replace(/\s+/g, " ")
@@ -1326,7 +1348,7 @@
       return { ok: false, errors, value: null };
     }
 
-    const id = String(source.id || "").trim().slice(0, 64) || `custom-${Date.now().toString(36)}-${Math.floor((opts.seq || 0))}`;
+    const id = str(source.id || "").trim().slice(0, 64) || `custom-${Date.now().toString(36)}-${Math.floor((opts.seq || 0))}`;
 
     return {
       ok: true,
@@ -1345,7 +1367,7 @@
         categories: toStringList(source.categories, CUSTOM_LIMITS.tags).map((tag) => tag.toLowerCase().slice(0, 40)),
         cravings: toStringList(source.cravings, CUSTOM_LIMITS.tags).map((tag) => tag.toLowerCase().slice(0, 40)),
         favorite: source.favorite === true,
-        createdAt: Number.isFinite(Number(source.createdAt)) ? Number(source.createdAt) : Date.now()
+        createdAt: Number.isFinite(num(source.createdAt)) ? num(source.createdAt) : Date.now()
       }
     };
   }
@@ -1439,7 +1461,7 @@
       const raw = source[key];
 
       if (key === "popupWidth") {
-        const number = Number(raw);
+        const number = num(raw);
 
         if (Number.isFinite(number)) {
           out[key] = Math.min(MAX_POPUP_WIDTH, Math.max(MIN_LAYOUT_WIDTH, Math.round(number)));
@@ -1449,7 +1471,7 @@
       }
 
       if (key === "radius") {
-        const number = Number(raw);
+        const number = num(raw);
 
         if (Number.isFinite(number)) {
           out[key] = Math.min(1000, Math.max(0, Math.round(number)));
@@ -1494,7 +1516,7 @@
   }
 
   function hexToRgba(hex, alpha) {
-    const normalized = String(hex || "").replace("#", "");
+    const normalized = str(hex || "").replace("#", "");
     const expanded = normalized.length === 3
       ? normalized.split("").map((char) => char + char).join("")
       : normalized;
@@ -1515,7 +1537,7 @@
   // parts that can carry an order id, a search term, or a session token.
 
   function redactReportSubject(value) {
-    const text = String(value == null ? "" : value).trim();
+    const text = str(value == null ? "" : value).trim();
 
     if (!text) {
       return "";
@@ -1573,7 +1595,7 @@
   }
 
   function pushRecent(list, id, limit) {
-    const clean = String(id || "").trim().slice(0, 64);
+    const clean = str(id || "").trim().slice(0, 64);
     const max = limit || MAX_RECENT_SHOWN;
 
     if (!clean) {
@@ -1660,7 +1682,7 @@
   // and let the caller confirm one against the real blocklist.
 
   function legacyBypassDomainCandidates(siteKey) {
-    const withoutBucket = String(siteKey || "").replace(/^(delivery|fast-food|fast_food|custom|site)-/, "");
+    const withoutBucket = str(siteKey || "").replace(/^(delivery|fast-food|fast_food|custom|site)-/, "");
     const parts = withoutBucket.split("-");
 
     // A key with no separator carries no TLD, and an empty part means the key
@@ -1776,7 +1798,7 @@
       const bypasses = safeObject(next.siteBypasses);
       next.passes = Object.keys(bypasses)
         .map((siteKey) => {
-          const expiresAt = Number(bypasses[siteKey]);
+          const expiresAt = num(bypasses[siteKey]);
 
           if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
             return null;
@@ -1821,8 +1843,8 @@
     // number, but it is their data.
     if (!isPlainObject(next.stats)) {
       const totals = emptyStatTotals();
-      const blockedVisits = Number(next.blockedVisits);
-      const recipesChosen = Number(next.recipesChosen);
+      const blockedVisits = num(next.blockedVisits);
+      const recipesChosen = num(next.recipesChosen);
 
       totals.interruptions = Number.isFinite(blockedVisits) && blockedVisits > 0 ? Math.floor(blockedVisits) : 0;
       totals.alternativesSelected = Number.isFinite(recipesChosen) && recipesChosen > 0 ? Math.floor(recipesChosen) : 0;
@@ -1830,8 +1852,8 @@
       next.stats = { totals, history: [] };
     }
 
-    if (Number.isFinite(Number(next.caloriesAvoided)) && Number(next.caloriesAvoided) > 0) {
-      legacy.caloriesAvoided = Number(next.caloriesAvoided);
+    if (Number.isFinite(num(next.caloriesAvoided)) && num(next.caloriesAvoided) > 0) {
+      legacy.caloriesAvoided = num(next.caloriesAvoided);
       // The estimate panel stays available, but it is opt-in from now on and is
       // labelled as an estimate rather than an outcome.
       if (typeof next.showEstimates !== "boolean") {
@@ -1856,7 +1878,7 @@
   const MIGRATIONS = [[1, migrateV1toV2]];
 
   function storedVersion(state) {
-    const version = Number(safeObject(state)[SCHEMA_KEY]);
+    const version = num(safeObject(state)[SCHEMA_KEY]);
     return Number.isInteger(version) && version >= 1 ? version : 1;
   }
 
@@ -1899,7 +1921,7 @@
         to: from,
         changed: false,
         notes,
-        error: String((error && error.message) || error)
+        error: str((error && error.message) || error)
       };
     }
 
@@ -1982,7 +2004,7 @@
 
     // Expiry is decided on READ, for passes and for repeat history alike, so a
     // profile that is simply left alone cannot keep either past its lifetime.
-    const now = Number.isFinite(Number(opts.now)) ? Number(opts.now) : Date.now();
+    const now = Number.isFinite(num(opts.now)) ? num(opts.now) : Date.now();
     // NOT read from storage. `repeatWindowMinutes` was read in six places and
     // written by nothing: no control offers it, no friction preset sets it, and
     // `onInstalled` does not seed it — so the only value it could ever hold was

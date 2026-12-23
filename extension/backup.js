@@ -206,6 +206,25 @@
     return value;
   }
 
+  // Imported JSON may carry objects with own non-function toString/valueOf keys;
+  // the native Number()/String() throw a bare TypeError on those. Uncoercible
+  // values read as NaN / "" so they fall through to the normal validation.
+  function safeNumber(value) {
+    try {
+      return Number(value);
+    } catch (error) {
+      return NaN;
+    }
+  }
+
+  function safeString(value) {
+    try {
+      return String(value);
+    } catch (error) {
+      return "";
+    }
+  }
+
   /**
    * Pull the durable settings into a wrapped, self-describing backup object.
    * The wrapper carries a format version, a creation timestamp, the application
@@ -256,7 +275,7 @@
     }
 
     // A schema newer than this build understands would be written blind.
-    if (wrapped && Number.isFinite(Number(parsed.schema)) && Number(parsed.schema) > SCHEMA_VERSION) {
+    if (wrapped && Number.isFinite(safeNumber(parsed.schema)) && safeNumber(parsed.schema) > SCHEMA_VERSION) {
       throw backupError(
         "backupErrorNewerFormat",
         `That backup was written by a newer version of FitShield (format ${parsed.schema}). Update FitShield, then import it.`,
@@ -269,7 +288,7 @@
     // build does not understand. Reject it like a newer wrapper `schema`.
     const coreForSchema = getCore();
     const schemaKey = (coreForSchema && coreForSchema.SCHEMA_KEY) || "schemaVersion";
-    const profileSchema = Number(settings[schemaKey]);
+    const profileSchema = safeNumber(settings[schemaKey]);
     if (Number.isFinite(profileSchema) && profileSchema > SCHEMA_VERSION) {
       throw backupError(
         "backupErrorNewerFormat",
@@ -299,7 +318,7 @@
    * malformed input with a message a person can act on.
    */
   function parseBackup(text) {
-    const source = String(text == null ? "" : text);
+    const source = safeString(text == null ? "" : text);
 
     if (source.length === 0) {
       throw backupError("backupErrorEmptyFile", "That file is empty.");
