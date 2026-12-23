@@ -7,4 +7,6 @@
 <resources>
     <color name="fitshield_green">#FF22B14C</color>
     <color name="ic_launcher_background">#FFFFFFFF</color>
+    <color name="fitshield_bg_dark">#FF0D1117</color>
+    <color name="fitshield_bg_light">#FFF5F7FA</color>
 </resources>
