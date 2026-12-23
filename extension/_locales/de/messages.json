@@ -246,7 +246,7 @@
     "message": "Sperrung nach Land & Kategorie"
   },
   "metadataIntro": {
-    "message": "Sperre ganze Gruppen von Seiten nach dem Land, in dem eine Marke tätig ist, oder der Art von Essen, das sie anbietet. Diese Sperren ergänzen deine bestehenden Seiten- und eigenen URL-Sperren."
+    "message": "Sperre ganze Gruppen von Seiten nach dem Land, in dem eine Marke tätig ist, oder der Art von Essen, das sie anbietet. Diese Sperren ergänzen deine bestehenden Sperren für Seiten und eigene Seiten."
   },
   "blockByCountryLabel": {
     "message": "Nach Land sperren"

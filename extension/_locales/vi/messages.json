@@ -216,7 +216,7 @@
     "message": "Chặn quốc gia và danh mục"
   },
   "metadataIntro": {
-    "message": "Chặn toàn bộ nhóm trang web theo quốc gia mà thương hiệu hoạt động hoặc loại thực phẩm mà thương hiệu đó phục vụ. Các khối này thêm vào trang web hiện tại của bạn và các khối URL tùy chỉnh."
+    "message": "Chặn toàn bộ nhóm trang web theo quốc gia mà thương hiệu hoạt động hoặc loại thực phẩm mà thương hiệu đó phục vụ. Các khối này thêm vào trang web hiện tại của bạn và các khối trang web tùy chỉnh."
   },
   "blockByCountryLabel": {
     "message": "Chặn theo quốc gia"

@@ -216,7 +216,7 @@
     "message": "Bloqueio de país e categoria"
   },
   "metadataIntro": {
-    "message": "Bloqueie grupos inteiros de sites de acordo com o país em que a marca opera ou o tipo de comida que ela serve. Esses blocos são adicionados ao seu site existente e aos blocos URL personalizados."
+    "message": "Bloqueie grupos inteiros de sites de acordo com o país em que a marca opera ou o tipo de comida que ela serve. Esses blocos são adicionados ao seu site existente e aos blocos de sites personalizados."
   },
   "quickAccessCountries": {
     "message": "Acesso rápido — países"

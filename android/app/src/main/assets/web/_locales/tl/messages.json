@@ -216,7 +216,7 @@
     "message": "Pag-block ng Bansa at Kategorya"
   },
   "metadataIntro": {
-    "message": "I-block ang buong grupo ng mga site ayon sa bansa kung saan pinapatakbo ang isang brand o ang uri ng pagkain na inihahain nito. Ang mga bloke na ito ay nagdaragdag sa iyong umiiral na mga bloke ng site at custom-URL."
+    "message": "I-block ang buong grupo ng mga site ayon sa bansa kung saan pinapatakbo ang isang brand o ang uri ng pagkain na inihahain nito. Ang mga bloke na ito ay nagdaragdag sa iyong umiiral na mga bloke ng site at custom na site."
   },
   "blockByCountryLabel": {
     "message": "I-block ayon sa bansa"

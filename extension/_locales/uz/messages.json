@@ -216,7 +216,7 @@
     "message": "Mamlakat va toifalarni bloklash"
   },
   "metadataIntro": {
-    "message": "Brend ishlayotgan mamlakat yoki u xizmat ko'rsatadigan taom turi bo'yicha butun saytlar guruhlarini bloklang. Ushbu bloklar mavjud saytingizga va maxsus URL bloklariga qo'shiladi."
+    "message": "Brend ishlayotgan mamlakat yoki u xizmat ko'rsatadigan taom turi bo'yicha butun saytlar guruhlarini bloklang. Ushbu bloklar mavjud saytingizga va maxsus sayt bloklariga qo'shiladi."
   },
   "blockByCountryLabel": {
     "message": "Mamlakat bo'yicha bloklash"

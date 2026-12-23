@@ -216,7 +216,7 @@
     "message": "Pemblokiran Negara & Kategori"
   },
   "metadataIntro": {
-    "message": "Blokir seluruh grup situs berdasarkan negara tempat merek beroperasi atau jenis makanan yang disajikan. Pemblokiran ini menambah pemblokiran situs dan URL khusus Anda yang sudah ada."
+    "message": "Blokir seluruh grup situs berdasarkan negara tempat merek beroperasi atau jenis makanan yang disajikan. Pemblokiran ini menambah pemblokiran situs dan situs khusus Anda yang sudah ada."
   },
   "blockByCountryLabel": {
     "message": "Blokir menurut negara"

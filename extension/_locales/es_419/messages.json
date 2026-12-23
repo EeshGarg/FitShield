@@ -216,7 +216,7 @@
     "message": "Bloqueo por país y categoría"
   },
   "metadataIntro": {
-    "message": "Bloquea grupos enteros de sitios según el país en el que opera una marca o el tipo de comida que ofrece. Estos bloqueos se suman a tus bloqueos de sitios y de URL personalizadas existentes."
+    "message": "Bloquea grupos enteros de sitios según el país en el que opera una marca o el tipo de comida que ofrece. Estos bloqueos se suman a tus bloqueos de sitios y de sitios personalizados existentes."
   },
   "blockByCountryLabel": {
     "message": "Bloquear por país"
