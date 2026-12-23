@@ -277,6 +277,7 @@ function loadPage(opts) {
     cancelAnimationFrame: (id) => { clock.timers = clock.timers.filter((t) => t.id !== id); },
     performance: { now: () => clock.now },
     document: doc,
+    ...(opts.android ? { Android: opts.android } : {}),
     addEventListener: (t, fn) => { (sb.__wl[t] = sb.__wl[t] || []).push(fn); },
     __wl: {},
     __fire(detail) { (sb.__wl["fitshield:native-result"] || []).forEach((fn) => fn({ detail })); },
@@ -608,13 +609,13 @@ test("app: malformed native-result details are ignored", async () => {
   assert.equal(p.$(TOAST).textContent, "");
 });
 
-test("app: success events for export/import are announced as success", async () => {
+test("app: success events for export/import show nothing in-page (native toasts own them)", async () => {
   const p = await loadApp({ a11y: true, stored: { androidWelcomed: true } });
   p.sb.__fire({ action: "exportSettings", ok: true });
-  assert.equal(p.$(TOAST).textContent, "Backup saved.");
-  assert.equal(p.$(TOAST).dataset.kind, "info");
-  p.sb.__fire({ action: "importSettings", ok: true, count: 1 });
-  assert.equal(p.$(TOAST).textContent, "Imported 1 setting.");
+  assert.equal(p.$(TOAST).textContent, "");
+  p.sb.__fire({ action: "importSettings", ok: true, count: 3 });
+  assert.equal(p.$(TOAST).textContent, "");
+  assert.equal(p.doc.querySelector(".dialog-toast"), null);
 });
 
 test("app: the toast clears itself after the timeout", async () => {
@@ -722,4 +723,63 @@ test("app: a rejected theme reset keeps the user's colours and says so; success 
   const good = await mk(false);
   assert.equal(good.bg.value, good.preset, "preset restored when the reset stuck");
   assert.equal(good.p.$(TOAST).textContent, "");
+});
+
+// ---------------------------------------------------------------------------
+// Part 4: listener-ready handshake and dialog-scoped failures
+// ---------------------------------------------------------------------------
+
+async function loadAppWithAndroid(android, stored) {
+  const bridge = appBridge({ a11y: true, stored });
+  const page = loadPage({ html: "index.html", scripts: ["languages.js", "theme.js", "app.js"], fitshield: bridge.fitshield, android });
+  await page.settle();
+  return Object.assign(page, bridge);
+}
+
+test("app: Android.resultListenerReady is called exactly once per page load", async () => {
+  let n = 0;
+  const p = await loadAppWithAndroid({ resultListenerReady() { n++; } }, { androidWelcomed: true });
+  await p.advance(5000);
+  assert.equal(n, 1);
+  assert.equal((p.sb.__wl["fitshield:native-result"] || []).length, 1, "listener registered");
+  let m = 0;
+  await loadAppWithAndroid({ resultListenerReady() { m++; } }, { androidWelcomed: true });
+  assert.equal(m, 1, "a fresh load signals again");
+});
+
+test("app: a bridge without resultListenerReady, or one that throws, does not break the page", async () => {
+  const bare = await loadAppWithAndroid({}, { androidWelcomed: true });
+  bare.sb.__fire({ action: "x", ok: false, reason: "cannot_open" });
+  assert.match(bare.$(TOAST).textContent, /open that/);
+  const thrower = await loadAppWithAndroid({ resultListenerReady() { throw new Error("boom"); } }, { androidWelcomed: true });
+  thrower.sb.__fire({ action: "x", ok: false, reason: "cannot_open" });
+  assert.match(thrower.$(TOAST).textContent, /open that/);
+  const none = await loadApp({ a11y: true, stored: { androidWelcomed: true } });
+  assert.equal(none.sb.__wl["fitshield:native-result"].length, 1);
+});
+
+test("app: while a dialog is open failures go to its .dialog-toast, not #nativeToast; closing clears it", async () => {
+  const p = await loadApp({ a11y: true });   // not welcomed: the welcome dialog opens
+  const dlg = p.$("welcome");
+  assert.ok(!dlg.hidden, "welcome dialog open");
+  assert.equal(p.doc.querySelector(".dialog-toast"), null, "created lazily");
+  p.sb.__fire({ action: "x", ok: false, reason: "cannot_open" });
+  const dt = dlg.querySelector(".dialog-toast");
+  assert.ok(dt, "dialog toast created inside the dialog");
+  assert.equal(dt.getAttribute("role"), "status");
+  assert.equal(dt.getAttribute("aria-live"), "polite");
+  assert.equal(dt.getAttribute("aria-atomic"), "true");
+  assert.equal(dt.parentNode, dlg);
+  assert.equal(dt.textContent, "Couldn\u2019t open that on this device.");
+  assert.equal(p.$(TOAST).textContent, "", "page toast not used (announced once)");
+  p.sb.__fire({ action: "y", ok: false, reason: "blocked_url" });
+  assert.equal(dlg.querySelectorAll(".dialog-toast").length, 1, "one live region reused");
+  assert.equal(p.$(TOAST).textContent, "");
+  p.$("welcomeGo").click();
+  await p.settle();
+  assert.ok(dlg.hidden, "dialog closed");
+  assert.equal(dt.textContent, "", "closeDialog clears the dialog toast");
+  p.sb.__fire({ action: "z", ok: false, reason: "no_activity" });
+  assert.match(p.$(TOAST).textContent, /isn.t ready/);
+  assert.equal(dt.textContent, "", "dialog toast stays empty after close");
 });
