@@ -58,6 +58,7 @@ Commands are in `package.json`; tests are under `test/`. "CI" is
 | Criterion | Threshold | Evidence |
 | --- | --- | --- |
 | Computed accessibility tree | 0 audit errors in a real browser | `npm run validate:a11y`; CI `real-browsers`; `test/accessibility.test.js` |
+| Contrast of accent-derived text | 4.5:1 on any user-picked accent, extension and Android | `test/accent-contrast.test.js` |
 | Announcements | Announcements present and ready | `npm run validate:announce`, `test/announcement-readiness.test.js` |
 | Useful to a screen-reader user | Announcements judged useful, not merely present | Human step: a person listening with a screen reader (CLAUDE.md section 3) |
 | Android flow | Accessibility app-block flow works with TalkBack | Human/device step: a physical Android device |
@@ -83,9 +84,9 @@ Commands are in `package.json`; tests are under `test/`. "CI" is
 
 | Criterion | Threshold | Evidence |
 | --- | --- | --- |
-| Backup | Export then import restores state; malformed input never corrupts or silently resets | `test/backup.test.js`, `test/property-backup.test.js` |
+| Backup | Export then import restores state; malformed input never corrupts or silently resets | `test/backup.test.js`, `test/property-backup.test.js`; Android: `test/android-bridge-results.test.js`, `test/android-release-hardening.test.js` (canonical import table, export via document picker, failures reported) |
 | Config | Missing or malformed configuration falls back safely | `test/config-reliability.test.js`, `test/preferences.test.js` |
-| Migrations | Idempotent, versioned, safe on missing or malformed input | `test/install-upgrade.test.js`, `test/core-schema.test.js`; [`STORAGE.md`](STORAGE.md) |
+| Migrations | Idempotent, versioned, safe on missing or malformed input | `test/install-upgrade.test.js`, `test/core-schema.test.js`; [`STORAGE.md`](STORAGE.md); Android `PrefsMigration.kt` (schema version, never deletes; on-device upgrade remains a human/device step) |
 
 ### Installation and updates
 
@@ -107,7 +108,7 @@ exact build before the preview label is removed.
 | --- | --- | --- |
 | On-device accessibility flow | Opt-in accessibility service detects a blocked app, shows the block screen, and Not now, unlock and re-block are loop-safe on a physical device | Human/device step: physical Android device (CLAUDE.md section 3); `test/android-block.test.js` covers the logic |
 | Crash/ANR-free | No crash or ANR on launch, rotation, backgrounding and the block flow on every supported API level | Human/device step per API level; `npm run build:android` and CI `android` for the build |
-| Localized UI incl. the disclosure | The accessibility disclosure and every control string exist in all 83 locales | `npm run validate:locales`, `validate:hybrids`, `validate:android` (copied locales do not drift) |
+| Localized UI incl. the disclosure | The accessibility disclosure and every control string exist in all 83 locales. Not met: the Android WebView UI now reads the shared catalog, but the new `android*` keys exist in English only and the system-settings service description is English only | `npm run validate:locales`, `validate:hybrids`, `validate:android` (copied locales do not drift) |
 | TalkBack-usable controls | Every control has a name, role and focus order; announcements useful | Human step: a person with TalkBack; `npm run validate:a11y` covers the shared markup |
 | Battery budget | Idle drain and poll cost within a stated, measured budget | `test/android-performance.test.js` (deterministic); measured device drain is a human/device step, not recorded today |
 | Upgrade from 0.56 data | Stored 0.56 data survives upgrade to the current build | `test/install-upgrade.test.js`, `test/android-release-hardening.test.js`; on-device upgrade is a human/device step |
