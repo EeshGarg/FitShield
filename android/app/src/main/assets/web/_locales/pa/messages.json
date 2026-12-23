@@ -673,5 +673,14 @@
   },
   "catLabelRestaurantSoftware": {
     "message": "ਰੈਸਟੋਰੈਂਟ ਸਾਫਟਵੇਅਰ"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 ਜੋੜਿਆ ਗਿਆ ਅਤੇ ਇਸਨੂੰ ਬਲਾਕ ਕਰਨ ਲਈ ਕਸਟਮ URL ਚਾਲੂ ਕੀਤੇ ਗਏ।"
+  },
+  "customSiteSaveFailed": {
+    "message": "ਉਹ ਸਾਈਟ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਤੁਹਾਡੀ ਬਲਾਕਲਿਸਟ ਨਹੀਂ ਬਦਲੀ।"
+  },
+  "customSitesLimitReached": {
+    "message": "ਤੁਸੀਂ $1 ਕਸਟਮ ਸਾਈਟਾਂ ਦੀ ਸੀਮਾ ਤੱਕ ਪਹੁੰਚ ਗਏ ਹੋ। ਹੋਰ ਜੋੜਨ ਲਈ ਇੱਕ ਹਟਾਓ।"
   }
 }

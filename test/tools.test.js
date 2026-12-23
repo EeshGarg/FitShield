@@ -5,10 +5,29 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const { validateAll } = require("../tools/validate-all");
+const { AUDITS, BROWSER_AUDITS, validateAll } = require("../tools/validate-all");
 
-test("validate-all passes with no errors", async () => {
-  const result = await validateAll({ quiet: true });
+// ONE in-process run of every audit that needs no browser, shared by the tests
+// below. This file used to run the suite three times over (here, in
+// "each individual audit is runnable", and in test/validator-contract.test.js),
+// and CI runs it again in the Validators step and in build.js's gate.
+//
+// What this still proves: every non-browser audit returns a well-formed reporter
+// and the combined result has 0 errors. The three browser audits are excluded
+// because they need dist/ and a real browser; they run in `npm run validate`,
+// which the CI Validators step executes through .github/ci/run-validate.js.
+// test/ci-workflow.test.js fails if that step is removed or made conditional.
+const NON_BROWSER = AUDITS.filter((audit) => !BROWSER_AUDITS.includes(audit.name));
+let shared;
+const sharedRun = () => (shared = shared || validateAll({ quiet: true, audits: NON_BROWSER }));
+
+test("the browser audits are exactly the three that drive a real browser", () => {
+  assert.equal(AUDITS.length - NON_BROWSER.length, BROWSER_AUDITS.length, "every named browser audit must exist in AUDITS");
+  assert.ok(NON_BROWSER.length >= 12, `expected the full non-browser audit set, got ${NON_BROWSER.length}`);
+});
+
+test("validate-all passes with no errors (every audit that needs no browser)", async () => {
+  const result = await sharedRun();
   const failing = result.reporters
     .filter((r) => !r.ok)
     .map((r) => `${r.name}: ${r.errors.join("; ")}`)
@@ -16,26 +35,18 @@ test("validate-all passes with no errors", async () => {
   assert.equal(result.errors, 0, `validators reported errors:\n${failing}`);
 });
 
-test("each individual audit is runnable and returns a reporter", async () => {
-  const audits = [
-    "../tools/validate-datasets",
-    "../tools/alias-audit",
-    "../tools/country-audit",
-    "../tools/category-audit",
-    "../tools/android-audit",
-    "../tools/locale-parity",
-    "../tools/changelog-validator",
-    "../tools/assets-check",
-    "../tools/extension-audit",
-    "../tools/service-worker-audit"
-  ];
-  for (const mod of audits) {
-    const audit = require(mod);
-    assert.equal(typeof audit, "function", `${mod} should export a function`);
-    const reporter = await audit(); // sync audits return a Reporter; async ones a Promise
-    assert.ok(Array.isArray(reporter.errors), `${mod} should return a Reporter`);
-    assert.equal(typeof reporter.ok, "boolean");
-  }
+test("every audit in validate-all is callable and returns a well-formed reporter", async () => {
+  const result = await sharedRun();
+  assert.equal(result.reporters.length, NON_BROWSER.length);
+
+  NON_BROWSER.forEach((audit, i) => {
+    assert.equal(typeof audit, "function", "every entry must be callable");
+    const reporter = result.reporters[i];
+    assert.ok(Array.isArray(reporter.errors), `${audit.name} must report errors as an array`);
+    assert.ok(Array.isArray(reporter.warnings), `${audit.name} must report warnings as an array`);
+    assert.equal(typeof reporter.ok, "boolean", `${audit.name} must report ok`);
+    assert.equal(typeof reporter.name, "string", `${audit.name} must name itself`);
+  });
 });
 
 // Both docs stated the Firefox event page loads `["blocklist.js",

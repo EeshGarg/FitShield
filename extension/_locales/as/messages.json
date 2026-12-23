@@ -832,5 +832,14 @@
   },
   "catLabelRestaurantGroup": {
     "message": "ৰেষ্টুৰেণ্ট গোট"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 যোগ কৰা হ'ল, আৰু ব্লক কৰিবলৈ স্বনিৰ্বাচিত URL চালু কৰা হ'ল।"
+  },
+  "customSiteSaveFailed": {
+    "message": "সেই ছাইট সংৰক্ষণ কৰিব নোৱাৰিলোঁ। আপোনাৰ ব্লকলিষ্ট সলনি কৰা হোৱা নাই।"
+  },
+  "customSitesLimitReached": {
+    "message": "আপুনি $1 টা স্বনিৰ্বাচিত ছাইটৰ সীমাত পাইছে। আন এটা যোগ কৰিবলৈ এটা আঁতৰাওক।"
   }
 }

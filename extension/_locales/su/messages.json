@@ -817,5 +817,14 @@
   },
   "catLabelMealDelivery": {
     "message": "Pangiriman dahareun"
+  },
+  "quickAddEnabledCategory": {
+    "message": "$1 ditambahkeun, sarta URL Custom diaktipkeun supaya diblokir."
+  },
+  "customSiteSaveFailed": {
+    "message": "Situs éta teu bisa disimpen. Daptar blokir anjeun teu robih."
+  },
+  "customSitesLimitReached": {
+    "message": "Anjeun geus ngahontal wates $1 situs custom. Pupus hiji pikeun nambahan nu séjén."
   }
 }
