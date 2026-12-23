@@ -325,6 +325,17 @@
       margin-top: 8px;
     }
 
+    .quick-add { margin-top: 10px; }
+    .quick-add-label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
+    .quick-add-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .quick-add-row .text-input,
+    .quick-add-row .button { min-height: 44px; }
+    .quick-add-result { margin-top: 6px; font-size: 0.85rem; line-height: 1.35; color: var(--muted); }
+    .quick-add-result:empty { display: none; }
+    .quick-add-result.error { color: var(--text); font-weight: 600; }
+    .quick-add-result.error::before { content: "\26A0\FE0E "; }
+    .quick-add-result.ok::before { content: "\2713 "; color: var(--accent-text); }
+
     .category-actions {
       display: flex;
       align-items: center;
@@ -551,6 +562,17 @@
                 <span class="slider"></span>
               </label>
             </div>
+          </div>
+          <!-- Quick add: same normalizer, storage key and merge rule as Settings.
+               The popup has no tabs permission, so this is a domain entry, not
+               "block the current tab". -->
+          <div class="quick-add">
+            <label for="quickAddInput" class="quick-add-label" data-i18n="addCustomUrlLabel">Add a custom blocked URL</label>
+            <div class="quick-add-row">
+              <input id="quickAddInput" class="text-input" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr" placeholder="example.com or https://example.com" data-i18n-placeholder="customSitePlaceholder" aria-describedby="quickAddResult">
+              <button id="quickAddButton" class="button" type="button" data-i18n="addButton">Add</button>
+            </div>
+            <div id="quickAddResult" class="quick-add-result" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
