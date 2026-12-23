@@ -973,10 +973,9 @@ addCustomSiteButton.addEventListener("click", async () => {
   const existingSite = updatedSites.find((site) => site.domain === domain);
 
   if (!existingSite) {
-    // The engine drops custom sites past its cap on every read; measure it from
-    // the engine rather than keeping a second copy of the number.
-    const probe = Array.from({ length: 5000 }, (_, i) => ({ domain: `cap-probe-${i}.example`, enabled: true }));
-    const cap = core.normalizeCustomSites(probe).length;
+    // The engine drops custom sites past its cap on every read; it exports the
+    // cap as MAX_CUSTOM_SITES so this page never keeps a second copy of it.
+    const cap = core.MAX_CUSTOM_SITES;
 
     if (updatedSites.length >= cap) {
       setNotice(tOr(

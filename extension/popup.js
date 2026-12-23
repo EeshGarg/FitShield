@@ -999,13 +999,8 @@ function tOr(key, fallback, subs) {
   return value === key ? fallback : value;
 }
 
-// The engine silently drops custom sites beyond its cap on every read. Measure
-// the cap from the engine itself (no second copy of the number to drift).
-function customSitesCap() {
-  const probe = Array.from({ length: 5000 }, (_, i) => ({ domain: `cap-probe-${i}.example`, enabled: true }));
-  return FitShieldCore.normalizeCustomSites(probe).length;
-}
-
+// The engine silently drops custom sites beyond its cap on every read; the cap
+// is exported by the engine as FitShieldCore.MAX_CUSTOM_SITES.
 let quickAddBusy = false;
 
 async function quickAddSite() {
@@ -1033,7 +1028,7 @@ async function quickAddSite() {
     const wasEnabled = stored.customSitesEnabled !== false;
 
     if (!existing) {
-      const cap = customSitesCap();
+      const cap = FitShieldCore.MAX_CUSTOM_SITES;
       if (sites.length >= cap) {
         showQuickAddResult(
           tOr("customSitesLimitReached", `You've reached the limit of ${cap} custom sites. Remove one to add another.`, [String(cap)]),
