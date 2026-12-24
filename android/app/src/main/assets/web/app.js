@@ -492,7 +492,7 @@
   // ---- theme (mode + full color customization; glass-preserving) ----------
   // Color math + application live in the shared theme.js (FitShieldTheme), used
   // by both this dashboard and the block screen.
-  const { presetFor, applyThemeColors } = self.FitShieldTheme;
+  const { presetFor, colorsFor, hasCustomColors, followSystem, applyThemeColors } = self.FitShieldTheme;
   function populateThemeInputs(c) {
     $("bgColor").value = c.bg; $("panelColor").value = c.panel; $("textColor").value = c.text; $("accentColor").value = c.accent;
     $("radiusRange").value = c.radius; $("radiusValue").textContent = String(c.radius);
@@ -505,9 +505,19 @@
     const stored = (await fs.storage.get(["themeColors"])).themeColors;
     document.documentElement.setAttribute("data-theme", mode || "system");
     $("themeMode").value = mode;
-    const colors = (stored && stored.bg) ? { ...presetFor(mode), ...stored } : presetFor(mode);
+    const colors = colorsFor(mode, stored);
     populateThemeInputs(colors);
     applyThemeColors(colors);
+
+    // While "System" is chosen and no color was edited, follow the phone.
+    followSystem(async () => {
+      if ($("themeMode").value !== "system") return;
+      const now = (await fs.storage.get(["themeColors"])).themeColors;
+      if (hasCustomColors(now)) return;
+      const next = colorsFor("system", now);
+      populateThemeInputs(next);
+      applyThemeColors(next);
+    });
 
     $("themeMode").addEventListener("change", async () => {
       const m = $("themeMode").value;
@@ -517,7 +527,9 @@
       document.documentElement.setAttribute("data-theme", m);
       populateThemeInputs(preset);
       applyThemeColors(preset);
-      await saved(fs.storage.set({ themeColors: preset }));
+      // Store only the radius. Storing the whole preset made it read as custom
+      // colors, so "System" stayed on the light or dark of this moment.
+      await saved(fs.storage.set({ themeColors: { radius: preset.radius } }));
     });
     const onColor = async () => { const c = readThemeInputs(); $("radiusValue").textContent = String(c.radius); applyThemeColors(c); await saved(fs.storage.set({ themeColors: c })); };
     ["bgColor", "panelColor", "textColor", "accentColor"].forEach((id) => $(id).addEventListener("input", onColor));

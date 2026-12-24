@@ -105,14 +105,44 @@
     s.setProperty("--glass-bloom", light ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.06)");
   }
 
+  // The colors a stored theme resolves to. Custom colors are the ones the user
+  // edited (they carry a `bg`); without them the mode's preset applies, keeping
+  // only the radius the user chose. Picking "System" used to store the preset
+  // of the moment, which then read as custom colors and pinned the app and the
+  // block screen to whatever light or dark the phone was in at the time.
+  function hasCustomColors(stored) { return !!(stored && stored.bg); }
+  function colorsFor(mode, stored) {
+    if (hasCustomColors(stored)) return { ...presetFor(mode), ...stored };
+    const preset = presetFor(mode);
+    if (stored && stored.radius !== undefined && stored.radius !== null && Number.isFinite(Number(stored.radius))) {
+      preset.radius = Number(stored.radius);
+    }
+    return preset;
+  }
+
+  // "System" follows the phone while the screen is open too: the activities
+  // handle uiMode changes themselves, so the page is not reloaded when the
+  // phone switches between light and dark.
+  let followingSystem = false;
+  function followSystem(onChange) {
+    if (followingSystem || !global.matchMedia) return;
+    const query = global.matchMedia("(prefers-color-scheme: light)");
+    if (!query) return;
+    followingSystem = true;
+    const handler = () => { try { onChange(); } catch (e) { /* a theme refresh must never break the page */ } };
+    if (typeof query.addEventListener === "function") query.addEventListener("change", handler);
+    else if (typeof query.addListener === "function") query.addListener(handler);
+  }
+
   // Read stored theme (mode + optional custom colors) and apply it to <html>.
   async function applyStored(storage) {
     const s = await storage.get(["themeMode", "themeColors"]);
     document.documentElement.setAttribute("data-theme", s.themeMode || "system");
-    const colors = (s.themeColors && s.themeColors.bg) ? { ...presetFor(s.themeMode), ...s.themeColors } : presetFor(s.themeMode);
+    const colors = colorsFor(s.themeMode, s.themeColors);
     applyThemeColors(colors);
+    followSystem(() => applyStored(storage));
     return colors;
   }
 
-  global.FitShieldTheme = { PRESETS, hexToRgb, hexToRgba, isLightColor, resolveMode, presetFor, applyThemeColors, applyStored, accentTextColors, contrast, surfaces };
+  global.FitShieldTheme = { PRESETS, hexToRgb, hexToRgba, isLightColor, resolveMode, presetFor, colorsFor, hasCustomColors, followSystem, applyThemeColors, applyStored, accentTextColors, contrast, surfaces };
 })(typeof self !== "undefined" ? self : globalThis);
