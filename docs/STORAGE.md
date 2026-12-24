@@ -51,7 +51,7 @@ before 0.55.
 | `enabled` | bool | Master switch. |
 | `timerSeconds` | int, 10–900 | Length of the pause. |
 | `passDurationMinutes` | int, 1–240 | Default pass length. |
-| `passDailyLimit` | int, 0–20, default 0 (off) | Opt-in cap on temporary passes granted per local day. In backups. See [Pass limit and cooldown](#pass-limit-and-cooldown). |
+| `passDailyLimit` | int, 0–20, default 0 (off) | Opt-in cap on temporary passes granted per local day. In backups; a loosening is held until local midnight. See [Pass limit and cooldown](#pass-limit-and-cooldown). |
 | `passCooldownMinutes` | int, 0–240, default 0 (off) | Opt-in least time between two passes. In backups. |
 | `frictionProfile` | `"light" \| "standard" \| "strict" \| "custom"` | Which preset the current values match. |
 | `askIntent` | bool | Show the optional "what brought you here?" prompt. |
@@ -194,13 +194,20 @@ Passes are **not** included in backups; see [Backups](#backups).
 
 ### Pass limit and cooldown
 
-Both are **off by default** and are friction, not a lock: anyone can set them
-back to 0 in settings. They exist so that a decision made on a calm day holds a
-little longer on a bad one.
+Both are **off by default**. They are friction, not a lock, but they cannot be
+undone on the spot: tightening a limit (a lower limit, a limit where there was
+none, a longer cooldown) applies immediately, while loosening one (a higher
+limit, the limit off, a shorter cooldown) is held until the **next local
+midnight**. A cooldown running at midnight keeps running across it. This holds
+on every path: the settings page (the `setPassLimits` message), a direct storage
+write, a backup import and the Android bridge. They exist so that a decision made
+on a calm day holds a little longer on a bad one.
 
 | Key | Where | Meaning |
 | --- | --- | --- |
-| `passLedger` | extension, `chrome.storage.local` | Grant timestamps (ms). Capped at 64 entries and pruned to yesterday and today. Written only while a limit or cooldown is set, so a profile that never opted in stores no record of when it took passes. **Not in backups**, and it **survives an import and the factory reset**, so neither can be used to refill the count. Ending a pass early does not refund it. |
+| `passLedger` | extension, `chrome.storage.local` | Grant timestamps (ms). Capped at 64 entries and pruned to yesterday and today. Written when a limit or cooldown is set or a pending loosening exists, so a profile that never opted in stores no record of when it took passes. **Not in backups**, and it **survives an import and the factory reset**, so neither can be used to refill the count. Ending a pass early does not refund it. |
+| `passLimitPending` | extension, `chrome.storage.local`; Android, app preferences | A loosening not yet in force: `{passDailyLimit, passCooldownMinutes, effectiveAt}`, where `effectiveAt` is the next local midnight (ms). Applied at the first read at or after `effectiveAt`; a stricter value for a field replaces that field's pending value. Device-local, **page-protected on Android** (the web UI cannot write it) and **not in backups**: a file can never carry it, and an import's limit values go through the same tighten-now, loosen-at-midnight rule. |
+| `passLimitEnforced` | extension, `chrome.storage.local` | The limit and cooldown last in force, `{passDailyLimit, passCooldownMinutes}`. The worker compares the stored settings against it, so a direct storage write that loosens is held as pending instead of taking effect. Device-local, not in backups. Android needs no such record: its stored `passDailyLimit` and `passCooldownMinutes` are always the values in force. |
 | `clockHighWater` | extension, `chrome.storage.local` | Number: the last wall-clock reading the worker observed. Written only while a pass exists (a grant seeds it). Used to detect a backward clock step; see [Clock changes](#clock-changes-and-passes). |
 | `appUnlockLedger` | Android, app preferences | Same idea for app unlocks: one device-local count across every app. Page-protected (the web UI cannot write it) and kept by the app's factory reset. Not exported. |
 | `appUnlockAnchors` | Android, app preferences | Monotonic-clock anchors for active unlocks. Device-local, page-protected, never exported or imported. |
@@ -214,8 +221,11 @@ little longer on a bad one.
   so a smaller backward step cannot stretch it.
 
 Limits that remain, because an offline, permission-free tool cannot tell them
-from real time passing: stepping the clock **forward** past local midnight starts
-a new day for the counter; a backward step of more than 72 hours refunds the
+from real time passing: the master on/off switch stays an immediate escape hatch,
+by design; the factory reset (separately confirmed) turns the limit and cooldown
+off but keeps the day's ledger, and removes every other key rather than clearing
+storage, so the ledger is never absent mid-reset; stepping the clock **forward** past local midnight starts
+a new day for the counter, and applies a pending loosening early; a backward step of more than 72 hours refunds the
 count (so a mis-set clock cannot lock the limit for years); and after a reboot
 Android falls back to the wall clock with a 240-minute cap on an unlock.
 
@@ -407,8 +417,8 @@ to reach a blocked site — restoring one on another machine, or days later, wou
 silently unblock something the user did not ask for *now*), `repeatHistory` (it
 expires in hours; carrying it between installs would be the one browsing-adjacent
 map outliving the device it was recorded on), `recentAlternatives`,
-`dismissedAlternatives`, `pendingAlternatives`, `lastSeenVersion`. `passLedger` is
-in neither list: a file cannot carry it, and an import does not clear it. The exclusion
+`dismissedAlternatives`, `pendingAlternatives`, `lastSeenVersion`. `passLedger`, `passLimitPending` and `passLimitEnforced` are
+in neither list: a file cannot carry them, and an import does not clear the ledger. The exclusion
 list also still names the retired `recapDismissedFor`, which is harmless — an
 excluded key that no longer exists is simply never seen.
 
