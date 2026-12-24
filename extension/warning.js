@@ -99,6 +99,10 @@ const state = {
   secondsLeft: 60,
   totalSeconds: 60,
   unlocked: false,
+  // left: this interruption's departure was counted. leaving: a navigation
+  // away is under way, so further presses do nothing.
+  left: false,
+  leaving: false,
   rotation: 0,
   filter: "all",
   intent: null,
@@ -988,7 +992,19 @@ async function grantPass(presetId, button, labelEl) {
 // ---------------------------------------------------------------------------
 
 ui.back.addEventListener("click", () => {
-  send("recordLeft", {});
+  // Leaving is one event per interruption. history.back() and the about:blank
+  // fallback are asynchronous, so the page keeps taking clicks until it
+  // unloads: a double-click, or Enter held on this focused button, sent one
+  // recordLeft per click and "Times you left" ran ahead of the interruptions.
+  if (state.leaving) {
+    return;
+  }
+  state.leaving = true;
+  ui.back.disabled = true;
+  if (!state.left) {
+    state.left = true;
+    send("recordLeft", {});
+  }
 
   // history.back() does nothing when the blocked page was the first navigation
   // in the tab, which would leave the user stuck on the block screen.
@@ -1005,6 +1021,19 @@ ui.back.addEventListener("click", () => {
     window.location.href = "about:blank";
   }
 });
+
+// Coming back to this page from the back/forward cache restores it exactly as
+// it was left, with Go back disabled mid-navigation. Make the button work
+// again; the departure was already counted for this interruption, so it is not
+// counted a second time.
+if (typeof window.addEventListener === "function") {
+  window.addEventListener("pageshow", (event) => {
+    if (event && event.persisted) {
+      state.leaving = false;
+      ui.back.disabled = false;
+    }
+  });
+}
 
 ui.continue.addEventListener("click", () => {
   if (!state.unlocked) {
