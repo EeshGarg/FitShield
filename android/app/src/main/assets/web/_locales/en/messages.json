@@ -2416,5 +2416,221 @@
   "customSitesLimitReached": {
     "message": "You've reached the limit of $1 custom sites. Remove one to add another.",
     "description": "Shown when adding a custom site would exceed the maximum number of custom sites. $1 is the number (500)."
+  },
+  "pantry_eggs": {
+    "message": "eggs",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_bread": {
+    "message": "bread",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_tortillas": {
+    "message": "tortillas",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_rice": {
+    "message": "rice",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_pasta": {
+    "message": "pasta",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_canned_beans": {
+    "message": "canned beans",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_canned_soup": {
+    "message": "canned soup",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_canned_tomatoes": {
+    "message": "canned tomatoes",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_canned_tuna": {
+    "message": "canned tuna",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_frozen_vegetables": {
+    "message": "frozen vegetables",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_frozen_meals": {
+    "message": "frozen meals",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_frozen_dumplings": {
+    "message": "frozen dumplings",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_cheese": {
+    "message": "cheese",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_yogurt": {
+    "message": "yogurt",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_milk": {
+    "message": "milk",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_chicken": {
+    "message": "chicken",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_ground_meat": {
+    "message": "ground meat",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_potatoes": {
+    "message": "potatoes",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_oats": {
+    "message": "oats",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_fruit": {
+    "message": "fruit",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_peanut_butter": {
+    "message": "peanut butter",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_protein_powder": {
+    "message": "protein powder",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_tomato_sauce": {
+    "message": "tomato sauce",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_onion": {
+    "message": "onion",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_garlic": {
+    "message": "garlic",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_seasonings": {
+    "message": "seasonings",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_olive_oil": {
+    "message": "olive oil",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_soy_sauce": {
+    "message": "soy sauce",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_chickpeas": {
+    "message": "chickpeas",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_lentils": {
+    "message": "lentils",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_tofu": {
+    "message": "tofu",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "pantry_noodles": {
+    "message": "noodles",
+    "description": "Settings chip: a pantry staple, lowercase."
+  },
+  "equipment_microwave": {
+    "message": "microwave",
+    "description": "Settings chip: kitchen equipment, lowercase."
+  },
+  "equipment_stove": {
+    "message": "stove",
+    "description": "Settings chip: kitchen equipment, lowercase."
+  },
+  "equipment_oven": {
+    "message": "oven",
+    "description": "Settings chip: kitchen equipment, lowercase."
+  },
+  "equipment_air_fryer": {
+    "message": "air fryer",
+    "description": "Settings chip: kitchen equipment, lowercase."
+  },
+  "equipment_toaster": {
+    "message": "toaster",
+    "description": "Settings chip: kitchen equipment, lowercase."
+  },
+  "equipment_blender": {
+    "message": "blender",
+    "description": "Settings chip: kitchen equipment, lowercase."
+  },
+  "equipment_rice_cooker": {
+    "message": "rice cooker",
+    "description": "Settings chip: kitchen equipment, lowercase."
+  },
+  "equipment_kettle": {
+    "message": "kettle",
+    "description": "Settings chip: kitchen equipment, lowercase."
+  },
+  "craving_pizza": {
+    "message": "pizza",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_burger": {
+    "message": "burger",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_fried_chicken": {
+    "message": "fried chicken",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_taco": {
+    "message": "taco",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_burrito": {
+    "message": "burrito",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_rice_bowl": {
+    "message": "rice bowl",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_noodles": {
+    "message": "noodles",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_pasta": {
+    "message": "pasta",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_sandwich": {
+    "message": "sandwich",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_breakfast": {
+    "message": "breakfast",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_dessert": {
+    "message": "dessert",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_late_night": {
+    "message": "late night",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_comfort": {
+    "message": "comfort",
+    "description": "Settings chip: a craving, lowercase."
+  },
+  "craving_high_protein": {
+    "message": "high protein",
+    "description": "Settings chip: a craving, lowercase."
   }
 }
