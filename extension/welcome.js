@@ -44,11 +44,39 @@ function applyTheme(mode) {
   Object.entries(preset).forEach(([key, value]) => root.style.setProperty(`--${key}`, value));
 }
 
+// A rejected write must not leave the wizard showing a choice that storage does
+// not hold: the caller reverts, and this says so in the status line.
+const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
+let saveNoticeFlip = false;
+
+function announceSaveFailure() {
+  const note = document.getElementById("saveNotice");
+
+  if (!note) {
+    return;
+  }
+
+  const translated = t("saveFailedNotice");
+  const message = translated && translated !== "saveFailedNotice" ? translated : SAVE_FAILED_NOTICE;
+  // Alternate a trailing no-break space so a repeated failure is announced again.
+  saveNoticeFlip = !saveNoticeFlip;
+  note.textContent = saveNoticeFlip ? message : message + "\u00a0";
+}
+
 async function setTheme(mode) {
   const preset = THEME_PRESETS[resolveMode(mode)];
   const theme = { ...preset, radius: 16, popupWidth: 516 };
-  await chrome.storage.local.set({ theme, themeMode: mode });
+
+  try {
+    await chrome.storage.local.set({ theme, themeMode: mode });
+  } catch (error) {
+    console.error("Failed to save the theme:", error);
+    announceSaveFailure();
+    return false;
+  }
+
   applyTheme(mode);
+  return true;
 }
 
 // --- Language step ---
@@ -97,8 +125,13 @@ async function loadThemeMode() {
 
 themeButtons.forEach((button) => {
   button.addEventListener("click", async () => {
+    const previous = document.querySelector("[data-theme-mode].active");
+    const previousMode = previous ? previous.dataset.themeMode : "dark";
     setActiveThemeButton(button.dataset.themeMode);
-    await setTheme(button.dataset.themeMode);
+
+    if (!(await setTheme(button.dataset.themeMode))) {
+      setActiveThemeButton(previousMode);
+    }
   });
 });
 
@@ -157,8 +190,23 @@ function describeOption(option) {
 }
 
 async function applyOption(question, option) {
-  answers[question.key] = option.value;
+  const previousAnswer = answers[question.key];
 
+  try {
+    await writeOption(option);
+  } catch (error) {
+    console.error("Failed to save the answer:", error);
+    answers[question.key] = previousAnswer;
+    announceSaveFailure();
+    renderQuestions();
+    return;
+  }
+
+  answers[question.key] = option.value;
+  renderQuestions();
+}
+
+async function writeOption(option) {
   if (option.settings) {
     await chrome.storage.local.set(option.settings);
   }
@@ -179,8 +227,6 @@ async function applyOption(question, option) {
   if (option.friction && core) {
     await chrome.storage.local.set(core.frictionProfileValues(option.friction));
   }
-
-  renderQuestions();
 }
 
 function renderQuestions() {
