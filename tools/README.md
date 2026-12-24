@@ -63,6 +63,7 @@ fails `npm run validate` and `npm test` rather than shipping silently.
 | --- | --- | --- |
 | `npm run build` | `../build.js` | validation-gated `dist/chrome/`, `dist/firefox/`, and the store zips |
 | `npm run build:android` | `build-android.js` | stages `dist/android/` and builds a debug APK when the SDK + Gradle are present; `--bundle --versionCode=N` builds the signed release AAB (needs the local, gitignored `android/keystore.properties`) and refuses a bundle whose manifest carries a forbidden permission or service |
+| (CI and `build-android.js`) | `gradle-retry.js` | `node tools/gradle-retry.js <dir> -- <command...>` runs a Gradle command with a bounded retry (3 attempts, 15 s then 45 s backoff) that fires only when the output shows a dependency-resolution or network failure and no compile, test or build-script failure; the decision is the pure `classifyFailure`/`decide` in `lib/gradle-retry.js`. `build-android.js` uses it for the Gradle build. |
 | `npm test` | `run-tests.js` | runs `node --test` with two reporters: spec to the console, TAP to `.test-results/last.tap` on every run. A failing run (non-zero exit or any `not ok`) is also copied to `.test-results/failed-<UTC stamp>.tap`, keeping the newest 10 (`lib/failure-history.js`). Extra arguments go to `node --test`, e.g. `npm test -- test/schedule.test.js`. `FS_TEST_RESULTS_DIR` moves the directory. File concurrency is chosen from CPUs and free RAM (`lib/test-concurrency.js`, printed at start); `FS_TEST_CONCURRENCY=<n>` overrides it and `--dry-run` prints the choice without running. See `docs/PARALLELISM.md`. |
 | `npm run test:affected` | `affected-tests.js` | picks the test files a change could affect, so a machine that cannot run the whole suite does not hand-select them. `node tools/affected-tests.js [--base <ref>] [--list|--run] [--explain]` reads `git diff --name-only <base>...HEAD` (default `origin/main`) plus uncommitted and untracked files, then selects by static analysis of the test sources: tests naming a changed file or its directory, tests that scan a tree containing it (`readdirSync`, `walk`, `build.FILES`), tests that load a changed helper or module transitively, changed tests, and the always-run core (`docs-claims`, `governance`, `test-isolation`, `tools`). It deliberately over-selects. `--run` hands the list to `run-tests.js` (adaptive concurrency); `--explain` prints why each file was chosen. |
 | `npm run bench:hotpaths` | `bench-hotpaths.js` | millisecond micro-benchmarks of the product's hot paths (rule generation, blocklist parse, custom-list normalisation, locale parse, Android package match). Evidence for `docs/PARALLELISM.md`; asserts nothing. |
@@ -105,6 +106,7 @@ tools/
   generate-android-packages.js
   port-android-apps.js
   build-android.js      verify-unpacked.js
+  gradle-retry.js
   locale-status.js      locale-prune.js
   update-doc-counts.js
 ```
