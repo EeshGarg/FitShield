@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Atpakaļ"
   },
+  "warningErrorHint": {
+    "message": "Atverot vietni, radās kļūda. Lūdzu, mēģiniet vēlreiz."
+  },
   "settingsTitle": {
     "message": "FitShield Iestatījumi"
   },

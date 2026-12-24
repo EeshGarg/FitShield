@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Vissza"
   },
+  "warningErrorHint": {
+    "message": "Hiba történt a webhely megnyitásakor. Kérjük, próbálja újra."
+  },
   "settingsTitle": {
     "message": "FitShield Beállítások"
   },

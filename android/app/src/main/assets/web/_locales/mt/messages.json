@@ -110,6 +110,9 @@
   "warningBackButton": {
     "message": "Mur lura"
   },
+  "warningErrorHint": {
+    "message": "Xi ħaġa marret ħażin meta nfetaħ is-sit. Jekk jogħġbok erġa' pprova."
+  },
   "settingsTitle": {
     "message": "Issettjar ta' FitShield"
   },

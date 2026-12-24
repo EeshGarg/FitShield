@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Tagasi"
   },
+  "warningErrorHint": {
+    "message": "Saidi avamisel läks midagi valesti. Proovige uuesti."
+  },
   "settingsTitle": {
     "message": "FitShield Seaded"
   },

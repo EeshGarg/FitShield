@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Grįžti"
   },
+  "warningErrorHint": {
+    "message": "Atidarant svetainę kažkas nepavyko. Bandykite dar kartą."
+  },
   "settingsTitle": {
     "message": "FitShield Nustatymai"
   },

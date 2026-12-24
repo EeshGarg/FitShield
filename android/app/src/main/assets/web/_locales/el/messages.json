@@ -77,6 +77,9 @@
   "warningBackButton": {
     "message": "Πίσω"
   },
+  "warningErrorHint": {
+    "message": "Κάτι πήγε στραβά κατά το άνοιγμα του ιστότοπου. Δοκιμάστε ξανά."
+  },
   "settingsTitle": {
     "message": "FitShield Ρυθμίσεις"
   },

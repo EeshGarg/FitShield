@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Natrag"
   },
+  "warningErrorHint": {
+    "message": "Nešto je pošlo po zlu pri otvaranju stranice. Pokušajte ponovno."
+  },
   "settingsTitle": {
     "message": "FitShield Postavke"
   },

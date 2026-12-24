@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Mynd yn ôl"
   },
+  "warningErrorHint": {
+    "message": "Aeth rhywbeth o'i le wrth agor y wefan. Rhowch gynnig arall arni."
+  },
   "settingsTitle": {
     "message": "FitShield Gosodiadau"
   },

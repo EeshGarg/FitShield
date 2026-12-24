@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Itzuli"
   },
+  "warningErrorHint": {
+    "message": "Zerbait gaizki atera da gunea irekitzean. Saiatu berriro."
+  },
   "settingsTitle": {
     "message": "FitShield Ezarpenak"
   },

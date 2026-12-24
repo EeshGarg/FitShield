@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Torna"
   },
+  "warningErrorHint": {
+    "message": "Alguna cosa ha anat malament en obrir el lloc. Torna-ho a provar."
+  },
   "settingsTitle": {
     "message": "FitShield Configuració"
   },

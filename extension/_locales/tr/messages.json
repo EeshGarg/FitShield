@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Geri dön"
   },
+  "warningErrorHint": {
+    "message": "Siteyi açarken bir sorun oluştu. Lütfen tekrar deneyin."
+  },
   "settingsTitle": {
     "message": "FitShield Ayarlar"
   },

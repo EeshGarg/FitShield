@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Fara til baka"
   },
+  "warningErrorHint": {
+    "message": "Eitthvað fór úrskeiðis þegar vefurinn var opnaður. Reyndu aftur."
+  },
   "settingsTitle": {
     "message": "FitShield Stillingar"
   },

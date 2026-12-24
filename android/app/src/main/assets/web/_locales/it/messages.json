@@ -110,6 +110,9 @@
   "warningBackButton": {
     "message": "Indietro"
   },
+  "warningErrorHint": {
+    "message": "Si è verificato un problema durante l'apertura del sito. Riprova."
+  },
   "settingsTitle": {
     "message": "FitShield Impostazioni"
   },

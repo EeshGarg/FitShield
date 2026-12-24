@@ -104,6 +104,9 @@
   "warningBackButton": {
     "message": "Voltar"
   },
+  "warningErrorHint": {
+    "message": "Ocorreu um erro ao abrir o site. Tente novamente."
+  },
   "settingsTitle": {
     "message": "FitShield Definições"
   },

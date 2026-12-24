@@ -104,6 +104,9 @@
   "warningBackButton": {
     "message": "Terug"
   },
+  "warningErrorHint": {
+    "message": "Er is iets misgegaan bij het openen van de site. Probeer het opnieuw."
+  },
   "settingsTitle": {
     "message": "FitShield Instellingen"
   },

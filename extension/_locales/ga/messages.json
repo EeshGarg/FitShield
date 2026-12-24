@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Téigh siar"
   },
+  "warningErrorHint": {
+    "message": "Chuaigh rud éigin cearr agus an suíomh á oscailt. Bain triail eile as le do thoil."
+  },
   "settingsTitle": {
     "message": "FitShield Socruithe"
   },

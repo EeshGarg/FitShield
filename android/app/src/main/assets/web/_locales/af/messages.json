@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Gaan terug"
   },
+  "warningErrorHint": {
+    "message": "Iets het verkeerd gegaan terwyl die werf oopgemaak is. Probeer asseblief weer."
+  },
   "settingsTitle": {
     "message": "FitShield Instellings"
   },

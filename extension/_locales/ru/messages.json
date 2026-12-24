@@ -77,6 +77,9 @@
   "warningBackButton": {
     "message": "Назад"
   },
+  "warningErrorHint": {
+    "message": "Что-то пошло не так при открытии сайта. Попробуйте ещё раз."
+  },
   "settingsTitle": {
     "message": "FitShield Настройки"
   },

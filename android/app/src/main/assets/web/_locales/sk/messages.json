@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Späť"
   },
+  "warningErrorHint": {
+    "message": "Pri otváraní webu sa niečo pokazilo. Skúste to prosím znova."
+  },
   "settingsTitle": {
     "message": "FitShield Nastavenia"
   },

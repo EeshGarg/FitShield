@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Nazaj"
   },
+  "warningErrorHint": {
+    "message": "Pri odpiranju spletnega mesta je prišlo do napake. Poskusite znova."
+  },
   "settingsTitle": {
     "message": "FitShield Nastavitve"
   },

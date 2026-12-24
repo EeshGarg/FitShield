@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Înapoi"
   },
+  "warningErrorHint": {
+    "message": "A apărut o problemă la deschiderea site-ului. Încercați din nou."
+  },
   "settingsTitle": {
     "message": "FitShield Setări"
   },

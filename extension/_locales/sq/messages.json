@@ -107,6 +107,9 @@
   "warningBackButton": {
     "message": "Kthehu"
   },
+  "warningErrorHint": {
+    "message": "Diçka shkoi keq gjatë hapjes së sajtit. Provoni përsëri."
+  },
   "settingsTitle": {
     "message": "FitShield Cilësimet"
   },
