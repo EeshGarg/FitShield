@@ -310,7 +310,7 @@
   // instead. All three layers (the input's min/max, this clamp, the Kotlin
   // coerceIn) now carry the same two numbers, and test/android-controls.test.js
   // reads core's exported constants and holds every layer to them.
-  const LIMITS = { timerSeconds: [10, 900], appUnlockMinutes: [1, 240] };
+  const LIMITS = { timerSeconds: [10, 900], appUnlockMinutes: [1, 240], passDailyLimit: [0, 20], passCooldownMinutes: [0, 240] };
   // `clampInt` from extension/fitshield-core.js, to the letter: parse as an
   // integer, fall back only when that is not a number at all, and otherwise clamp.
   //
@@ -613,7 +613,7 @@
     // blocklist row was ever `convenience`, so it could never match an app), but
     // a phone that ran an earlier build may still hold the value. It stays on the
     // removal list so "Reset settings" sweeps it instead of orphaning it.
-    const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
+    const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "passDailyLimit", "passCooldownMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
     const note = (m) => { $("resetNote").textContent = m; };
     armConfirm($("resetStats"), async () => { if (!(await saved(fs.storage.remove(STATS)))) { note(tr("androidStatsNotReset", "Stats were not reset.")); return; } note(tr("androidStatsReset", "Stats reset.")); refresh(); },
       () => tr("androidResetRemovesStats", "your counts of interrupted apps and the most-blocked-apps list; settings stay"));
@@ -921,6 +921,43 @@
         }
         if (next) appCategoryOff.delete(pill.dataset.cat); else appCategoryOff.add(pill.dataset.cat);
         appListDraw();
+      });
+    });
+
+    // Opt-in pass limits; 0 = off. Same range and same clamp as core / PassLimit.kt.
+    // A looser value is held by the app until local midnight, so after every write
+    // the two keys and `passLimitPending` are read back and the inputs show the
+    // limits in force, with a note saying when a looser one starts.
+    const LIMIT_KEYS = ["passDailyLimit", "passCooldownMinutes"];
+    const pendingOf = (raw) => {
+      let p = raw;
+      if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = null; } }
+      return p && typeof p === "object" && Number(p.effectiveAt) > 0 ? p : null;
+    };
+    const timeOf = (ms) => {
+      const o = { hour: "numeric", minute: "2-digit" };
+      const lang = self.FitShieldI18n && self.FitShieldI18n.getLanguage ? self.FitShieldI18n.getLanguage() : "";
+      try { return new Date(Number(ms) || 0).toLocaleTimeString(lang || [], o); } catch (e) { return new Date(Number(ms) || 0).toLocaleTimeString([], o); }
+    };
+    async function showLimits() {
+      const pl = await fs.storage.get(LIMIT_KEYS.concat("passLimitPending"));
+      LIMIT_KEYS.forEach((key) => {
+        if (document.activeElement !== $(key)) $(key).value = clampLimit(key, pl[key], 0);
+      });
+      const note = $("passLimitPendingNote");
+      if (note) {
+        const pending = pendingOf(pl.passLimitPending);
+        note.hidden = !pending;
+        setText(note, pending ? tr("passLimitPending", "Your looser limit takes effect at $1.", [timeOf(pending.effectiveAt)]) : "");
+      }
+    }
+    await showLimits();
+    LIMIT_KEYS.forEach((key) => {
+      $(key).addEventListener("change", async () => {
+        const value = clampLimit(key, $(key).value, 0);
+        $(key).value = value;
+        await saved(fs.storage.set({ [key]: value }));
+        await showLimits();
       });
     });
 

@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Přidejte vlastní weby a vypínejte je jednotlivě."
   },
-  "popupScheduleLabel": {
-    "message": "Blokovat only during plánd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Užitečné pro rozpočty na jídlo, noční objednávky nebo pracovní dobu."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokování resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 doručovací weby enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokovat podle země"
-  },
-  "blockByCountryHint": {
-    "message": "Hledat by země name or code, e.g. \"United\" or \"US\". Enabling a země blokovats every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Hledat země…"
@@ -619,5 +610,38 @@
   },
   "customSitesLimitReached": {
     "message": "Dosáhli jste limitu $1 vlastních webů. Chcete-li přidat další, jeden odeberte."
+  },
+  "passLimitHeading": {
+    "message": "Limity propustek"
+  },
+  "passDailyLimitLabel": {
+    "message": "Propustek za den"
+  },
+  "passDailyLimitHelp": {
+    "message": "Kolik dočasných propustek můžete každý den použít. 0 znamená bez omezení."
+  },
+  "passCooldownLabel": {
+    "message": "Čekání mezi propustkami (minuty)"
+  },
+  "passCooldownHelp": {
+    "message": "Minimální doba mezi dvěma propustkami. 0 znamená bez čekání."
+  },
+  "passesLeftToday": {
+    "message": "Zbývá propustek dnes: $1 z $2"
+  },
+  "passLimitReached": {
+    "message": "Dnešní propustky jste vyčerpali. Další budou k dispozici v $1."
+  },
+  "passCooldownActive": {
+    "message": "Další propustka bude k dispozici v $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield je zapnutý, ale je mimo vaše naplánované hodiny. Znovu začne blokovat v příštím naplánovaném okně."
+  },
+  "passLimitLoosenNote": {
+    "message": "Zvýšení nebo vypnutí limitu se projeví o půlnoci. Přísnější limity platí okamžitě."
+  },
+  "passLimitPending": {
+    "message": "Vaše uvolněné omezení začne platit od $1."
   }
 }

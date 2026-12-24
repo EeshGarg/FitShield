@@ -125,7 +125,12 @@ const WORKER_UNUSED_SETTINGS = new Set([
   "themeMode"
 ]);
 
-const SETTINGS_KEYS = FitShieldCore.SETTINGS_KEYS.filter((key) => !WORKER_UNUSED_SETTINGS.has(key));
+// With fitshield-core.js missing there is no key list. The worker cannot block
+// anything then (see the message listener's boot-error branch), but it must still
+// finish loading so the diagnostics page can read FS_DIAG.bootError.
+const SETTINGS_KEYS = FS_DIAG.coreLoaded
+  ? FitShieldCore.SETTINGS_KEYS.filter((key) => !WORKER_UNUSED_SETTINGS.has(key))
+  : [];
 
 // The legacy delivery/fast-food site lists are sourced from the JSON blocklists.
 // They are populated on demand by ensureBlocklistsLoaded() and keep the
@@ -291,19 +296,31 @@ function getCustomSiteKey(domain) {
 }
 
 async function getSettings() {
+  return (await getSettingsAndRaw()).settings;
+}
+
+async function getSettingsAndRaw() {
   await ensureMigrated();
   await ensureBlocklistsLoaded();
 
   const raw = await chrome.storage.local.get(SETTINGS_KEYS);
+  // Tighten-now / loosen-at-midnight (see resolvePassLimits). readSettings
+  // already reports the limits in force; this makes storage agree, so a direct
+  // write of a looser value is held instead of silently honoured, and a pending
+  // change that has come due is applied, on every read and on the safety alarm.
+  await persistPassLimits(raw);
   const settings = FitShieldCore.readSettings(raw);
 
   // readSettings has already normalized customSites through core. This used to
   // re-derive them with a local, more permissive normalizer and overwrite core's
   // answer, which is what let the two disagree.
   return {
-    ...settings,
-    deliverySites: mergeSitesWithEnabledState(DELIVERY_SITES, settings.disabledDeliverySiteKeys),
-    fastFoodSites: mergeSitesWithEnabledState(FAST_FOOD_SITES, settings.disabledFastFoodSiteKeys)
+    raw,
+    settings: {
+      ...settings,
+      deliverySites: mergeSitesWithEnabledState(DELIVERY_SITES, settings.disabledDeliverySiteKeys),
+      fastFoodSites: mergeSitesWithEnabledState(FAST_FOOD_SITES, settings.disabledFastFoodSiteKeys)
+    }
   };
 }
 
@@ -665,7 +682,7 @@ async function pruneStoredRepeatHistory(settings) {
 }
 
 async function refreshBlockingState() {
-  const settings = await getSettings();
+  const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
   const activePasses = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
@@ -920,6 +937,10 @@ async function getBlockContext(siteKey, options) {
     baseTimerSeconds: baseSeconds,
     repeat,
     passDurationMinutes: settings.passDurationMinutes,
+    passDailyLimit: settings.passDailyLimit,
+    passCooldownMinutes: settings.passCooldownMinutes,
+    passLimitPending: settings.passLimitPending || null,
+    ...(await readPassLimitState(settings)),
     frictionProfile: settings.frictionProfile,
     askIntent: settings.askIntent,
     preferences: {
@@ -1009,6 +1030,77 @@ function queuePassUpdate(task) {
 // (NTP correction, manual change) left the stamp in the future and every later
 // grant was dropped until the clock caught up, while still answering granted.
 let revokeGeneration = 0;
+
+// Highest wall-clock time this worker has observed, persisted so a worker
+// restart cannot forget it. A reading well BELOW it means the clock was stepped
+// backwards (manual change; an NTP correction is far smaller than the tolerance),
+// which would otherwise stretch a time-limited pass past the length it was
+// granted for. Passes are revoked then, through the same generation counter
+// "End all passes" uses. Missing or malformed stored values are ignored.
+// When temporary passes were granted (local epoch ms), for the opt-in daily
+// limit and cooldown. See evaluatePassLimit in fitshield-core.js for the clock
+// rule. Deliberately NOT cleared by observeClock's backward-step revoke: the
+// step removes live passes, never the record that they were granted.
+const PASS_LEDGER_KEY = "passLedger";
+const PASS_LIMIT_ENFORCED_KEY = "passLimitEnforced";
+const PASS_LIMIT_PENDING_KEY = "passLimitPending";
+const CLOCK_HIGH_WATER_KEY = "clockHighWater";
+const CLOCK_STEP_TOLERANCE_MS = 60 * 1000;
+const CLOCK_HIGH_WATER_WRITE_MS = 30 * 1000;
+
+function observeClock() {
+  return queuePassUpdate(async () => {
+    const now = Date.now();
+
+    if (!Number.isFinite(now)) {
+      return { stepped: false };
+    }
+
+    const stored = await chrome.storage.local.get([CLOCK_HIGH_WATER_KEY, "passes"]);
+    const raw = stored[CLOCK_HIGH_WATER_KEY];
+    const highWater = typeof raw === "number" && Number.isFinite(raw) && raw > 0 ? raw : null;
+
+    if (highWater !== null && now < highWater - CLOCK_STEP_TOLERANCE_MS) {
+      const hadPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
+
+      if (hadPasses) {
+        revokeGeneration += 1;
+      }
+
+      await chrome.storage.local.set(
+        hadPasses ? { passes: [], [CLOCK_HIGH_WATER_KEY]: now } : { [CLOCK_HIGH_WATER_KEY]: now }
+      );
+      return { stepped: true };
+    }
+
+    // Only a live pass needs the mark, so a profile with no passes (the cold
+    // start) costs no write. grantPass seeds it in the same write that stores
+    // the pass, so protection starts with the first pass.
+    const hasPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
+
+    if (hasPasses && (highWater === null || now > highWater + CLOCK_HIGH_WATER_WRITE_MS)) {
+      await chrome.storage.local.set({ [CLOCK_HIGH_WATER_KEY]: now });
+    }
+
+    return { stepped: false };
+  });
+}
+
+// Settings, with the clock check applied. The check only matters while a pass
+// exists, so a profile without passes (every cold start) pays no extra storage
+// read; after a revoke the settings are read again so callers never see the
+// revoked passes.
+async function getSettingsObservingClock() {
+  const { settings, raw } = await getSettingsAndRaw();
+
+  // Decide from the RAW stored passes: readSettings drops a pass whose createdAt
+  // is in the future, which is exactly what a backward clock step produces.
+  if (Array.isArray(raw && raw.passes) && raw.passes.length > 0 && (await observeClock()).stepped) {
+    return getSettings();
+  }
+
+  return settings;
+}
 
 function prunePassesOnChain() {
   return queuePassUpdate(async () => {
@@ -1335,7 +1427,7 @@ async function grantPass(request) {
     return { ok: true, granted: false, preview: true, destination: "" };
   }
 
-  const settings = await getSettings();
+  const settings = await getSettingsObservingClock();
   const site = findSite(settings, input.site);
 
   // A site key that does not resolve must NOT fall back to some other brand —
@@ -1388,6 +1480,7 @@ async function grantPass(request) {
   // snapshot above: that snapshot was read before any awaiting this call did,
   // so appending to it is what lost a concurrent grant in the first place.
   let supersededByRevoke = false;
+  let limitRefusal = null;
 
   await queuePassUpdate(async () => {
     // A revoke issued after this grant started outranks it, however the two
@@ -1397,7 +1490,17 @@ async function grantPass(request) {
       return;
     }
 
-    const stored = await chrome.storage.local.get(["passes", "repeatHistory"]);
+    const stored = await chrome.storage.local.get(["passes", "repeatHistory", PASS_LEDGER_KEY]);
+
+    // The opt-in daily limit and cooldown. Decided HERE, on the same chain that
+    // appends to the ledger, so two block pages granting at once cannot both
+    // pass the check. Both settings default to off, which evaluates to ok.
+    const verdict = FitShieldCore.evaluatePassLimit(stored[PASS_LEDGER_KEY], settings, Date.now());
+
+    if (!verdict.ok) {
+      limitRefusal = verdict;
+      return;
+    }
     const tabs = await openTabIds();
     const live = FitShieldCore.activePasses(stored.passes, Date.now(), { openTabIds: tabs });
 
@@ -1413,8 +1516,43 @@ async function grantPass(request) {
           })
         : stored.repeatHistory || {};
 
-    await chrome.storage.local.set({ passes: [...live, pass], repeatHistory });
+    // The ledger is written only when a limit or cooldown is in force: for a
+    // user who never opted in this adds no storage and no record of when they
+    // ordered. Ending a pass early does not touch it, so it never refunds.
+    // The clock high-water mark is seeded in this same write so a later
+    // backward clock step can be detected while the pass lives.
+    // A pending loosening counts too: the limit is still in force until it lands.
+    const limited =
+      settings.passDailyLimit > 0 || settings.passCooldownMinutes > 0 || !!settings.passLimitPending;
+    const grantedAt = Date.now();
+
+    await chrome.storage.local.set(
+      limited
+        ? {
+            passes: [...live, pass],
+            repeatHistory,
+            [CLOCK_HIGH_WATER_KEY]: grantedAt,
+            [PASS_LEDGER_KEY]: FitShieldCore.appendPassLedger(stored[PASS_LEDGER_KEY], grantedAt)
+          }
+        : { passes: [...live, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: grantedAt }
+    );
   });
+
+  if (limitRefusal) {
+    return {
+      ok: false,
+      error:
+        limitRefusal.reason === "daily-limit"
+          ? "The daily pass limit has been reached."
+          : "A pass was granted too recently.",
+      reason: limitRefusal.reason,
+      ...(limitRefusal.reason === "daily-limit"
+        ? { resetsAt: limitRefusal.resetsAt }
+        : { availableAt: limitRefusal.availableAt }),
+      passesLeftToday: limitRefusal.passesLeftToday,
+      nextPassAt: limitRefusal.nextPassAt
+    };
+  }
 
   // Truthful: a dropped grant is neither reported as granted nor counted.
   if (supersededByRevoke) {
@@ -1456,17 +1594,153 @@ async function revokeAllPasses(options) {
 // State + diagnostics
 // ---------------------------------------------------------------------------
 
+// What a surface needs to show the pass limit: passesLeftToday (null = no limit
+// set), nextPassAt (epoch ms, 0 = a pass is available now) and passLimitReason
+// ("" | "daily-limit" | "cooldown").
+async function readPassLimitState(settings) {
+  const stored = await chrome.storage.local.get([PASS_LEDGER_KEY]);
+  const verdict = FitShieldCore.evaluatePassLimit(stored[PASS_LEDGER_KEY], settings, Date.now());
+
+  return {
+    passesLeftToday: verdict.passesLeftToday,
+    passesUsedToday: verdict.passesUsedToday,
+    nextPassAt: verdict.nextPassAt,
+    passLimitReason: verdict.ok ? "" : verdict.reason
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Pass limit changes: tighten now, loosen at the next local midnight
+// ---------------------------------------------------------------------------
+// One chain for every write to the limit keys, so a read-time reconcile, a
+// setPassLimits message and an import cannot interleave their read-modify-write.
+let limitChain = Promise.resolve();
+
+function queueLimitUpdate(task) {
+  const next = limitChain.catch(() => {}).then(task);
+  limitChain = next.catch(() => {});
+  return next;
+}
+
+const PASS_LIMIT_KEYS = ["passDailyLimit", "passCooldownMinutes", PASS_LIMIT_ENFORCED_KEY, PASS_LIMIT_PENDING_KEY];
+
+async function writePassLimits(result) {
+  const effective = result.effective;
+  const set = {
+    passDailyLimit: effective.passDailyLimit,
+    passCooldownMinutes: effective.passCooldownMinutes,
+    [PASS_LIMIT_ENFORCED_KEY]: {
+      passDailyLimit: effective.passDailyLimit,
+      passCooldownMinutes: effective.passCooldownMinutes
+    }
+  };
+
+  if (result.pending) {
+    set[PASS_LIMIT_PENDING_KEY] = result.pending;
+    await chrome.storage.local.set(set);
+  } else {
+    await chrome.storage.local.set(set);
+    await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
+  }
+}
+
+// Make storage agree with the limits in force. `raw` is what the caller just
+// read; the work is redone from storage inside the chain. Idempotent.
+async function persistPassLimits(raw) {
+  const first = FitShieldCore.resolvePassLimits({
+    stored: raw,
+    enforced: raw[PASS_LIMIT_ENFORCED_KEY],
+    pending: raw[PASS_LIMIT_PENDING_KEY],
+    now: Date.now()
+  });
+
+  if (!first.changed) {
+    return;
+  }
+
+  await queueLimitUpdate(async () => {
+    const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
+    const result = FitShieldCore.resolvePassLimits({
+      stored: current,
+      enforced: current[PASS_LIMIT_ENFORCED_KEY],
+      pending: current[PASS_LIMIT_PENDING_KEY],
+      now: Date.now()
+    });
+
+    if (result.changed) {
+      await writePassLimits(result);
+    }
+
+    // Keep the caller's snapshot in step with what was just written.
+    raw.passDailyLimit = result.effective.passDailyLimit;
+    raw.passCooldownMinutes = result.effective.passCooldownMinutes;
+    raw[PASS_LIMIT_ENFORCED_KEY] = { ...result.effective };
+
+    if (result.pending) {
+      raw[PASS_LIMIT_PENDING_KEY] = result.pending;
+    } else {
+      delete raw[PASS_LIMIT_PENDING_KEY];
+    }
+  });
+}
+
+/**
+ * setPassLimits {passDailyLimit, passCooldownMinutes}. Values are clamped; a
+ * field that is missing or not a number keeps the value in force. Stricter
+ * values apply at once (and cancel a stale pending change for that field),
+ * looser ones are held in `passLimitPending` until the next local midnight.
+ */
+async function setPassLimits(request) {
+  const input = request && typeof request === "object" ? request : {};
+
+  if (input.preview === true) {
+    return { ok: true, preview: true };
+  }
+
+  await ensureMigrated();
+
+  return queueLimitUpdate(async () => {
+    const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
+    const now = Date.now();
+    const settled = FitShieldCore.resolvePassLimits({
+      stored: current,
+      enforced: current[PASS_LIMIT_ENFORCED_KEY],
+      pending: current[PASS_LIMIT_PENDING_KEY],
+      now
+    });
+    const given = (value) => typeof value === "number" && Number.isFinite(value);
+    const result = FitShieldCore.resolvePassLimits({
+      stored: {
+        passDailyLimit: given(input.passDailyLimit) ? input.passDailyLimit : settled.effective.passDailyLimit,
+        passCooldownMinutes: given(input.passCooldownMinutes)
+          ? input.passCooldownMinutes
+          : settled.effective.passCooldownMinutes
+      },
+      enforced: settled.effective,
+      pending: settled.pending,
+      now,
+      explicit: true
+    });
+
+    await writePassLimits(result);
+
+    return { ok: true, effective: result.effective, pending: result.pending };
+  });
+}
+
 async function getBlockState() {
-  const settings = await getSettings();
+  const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
   const passes = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
+  const passLimit = await readPassLimitState(settings);
 
   await expirePendingAlternatives();
 
   return {
     ok: true,
     ...settings,
+    ...passLimit,
     passes,
     scheduleActive: schedule.active,
     scheduleReason: schedule.reason,
@@ -1774,6 +2048,7 @@ const HANDLERS = {
   // the one surface reachable without the redirect token, so a handler that
   // ignores it is the one place a page could write.
   revokeAllPasses: (message) => revokeAllPasses(message),
+  setPassLimits: (message) => setPassLimits(message),
   recordInterruption: (message) => recordEvent("interruptions", message),
   recordLeft: (message) => recordEvent("left", message),
   recordBlockedBrand: (message) => recordBlockedBrand(message.meta, message),
@@ -1871,7 +2146,8 @@ const WEB_FORGEABLE = new Set([
   "recordAlternativeDismissed",
   "markAlternativeMade",
   "grantPass",
-  "revokeAllPasses"
+  "revokeAllPasses",
+  "setPassLimits"
 ]);
 
 /**
@@ -1899,6 +2175,19 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   const handler = message && HANDLERS[message.type];
 
   if (!handler) {
+    return false;
+  }
+
+  // Boot failed because the shared decision layer did not load. Nothing can be
+  // blocked, granted or counted without it, so every request gets the plain
+  // reason; diagnostics additionally gets the boot error, which is what the
+  // diagnostics page shows the user ("run npm run sync / reinstall").
+  if (!FS_DIAG.coreLoaded) {
+    sendResponse(
+      message.type === "getDiagnostics"
+        ? { ok: false, coreLoaded: false, engineLoaded: FS_DIAG.engineLoaded, bootError: FS_DIAG.bootError, error: FS_DIAG.bootError }
+        : { ok: false, error: FS_DIAG.bootError || "FitShield failed to start." }
+    );
     return false;
   }
 

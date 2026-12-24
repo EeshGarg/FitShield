@@ -862,5 +862,38 @@
   },
   "customSitesLimitReached": {
     "message": "Naabot mo na ang limitasyong $1 custom na site. Mag-alis ng isa para makapagdagdag ng iba."
+  },
+  "passLimitHeading": {
+    "message": "Mga limitasyon ng pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Mga pass bawat araw"
+  },
+  "passDailyLimitHelp": {
+    "message": "Ilang pansamantalang pass ang maaari mong kunin bawat araw. Ang 0 ay nangangahulugang walang limitasyon."
+  },
+  "passCooldownLabel": {
+    "message": "Paghihintay sa pagitan ng mga pass (minuto)"
+  },
+  "passCooldownHelp": {
+    "message": "Pinakamaikling oras sa pagitan ng dalawang pass. Ang 0 ay nangangahulugang walang paghihintay."
+  },
+  "passesLeftToday": {
+    "message": "Natitirang mga pass ngayon: $1 sa $2"
+  },
+  "passLimitReached": {
+    "message": "Nagamit mo na ang mga pass ngayong araw. May dagdag pa sa $1."
+  },
+  "passCooldownActive": {
+    "message": "Magiging available ang susunod na pass sa $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "Naka-on ang FitShield, ngunit nasa labas ito ng iyong mga naka-iskedyul na oras. Magba-block itong muli sa susunod mong naka-iskedyul na window."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ang pagtaas o pag-off ng limitasyon ay magkakabisa sa hatinggabi. Agad na nalalapat ang mas mahigpit na limitasyon."
+  },
+  "passLimitPending": {
+    "message": "Magkakabisa ang niluwagan mong limitasyon sa $1."
   }
 }

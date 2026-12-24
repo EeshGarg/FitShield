@@ -115,7 +115,10 @@ shipped forms:
 Other manifest facts the audit (below) enforces: MV3, `default_locale: en`
 with every `__MSG_*__` key present, exactly the three permissions the runtime
 uses (`storage`, `declarativeNetRequest`, `alarms`), `<all_urls>` host
-permissions for the redirect rules, `warning.html` in
+permissions for the redirect rules, `alarms` used for exactly three alarms
+(`temporaryPassExpired`, `scheduleBoundaryReached` and the 15-minute
+`fitshieldSafetyRefresh`, about 96 cheap wakes a day, which skips the rule write
+when nothing changed), `warning.html` in
 `web_accessible_resources` (it is the DNR redirect target), `options_ui`
 pointing at `settings.html`, all four icon sizes present, no inline scripts
 anywhere, and version agreement between `manifest.json`, `package.json`, and

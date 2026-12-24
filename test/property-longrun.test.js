@@ -217,6 +217,7 @@ const ALLOWED_STORAGE_KEYS = new Set([
   core.SCHEMA_KEY,
   "stats",
   "passes",
+  "clockHighWater", // one number: the last clock reading, bounded by construction
   "repeatHistory",
   "scheduleEnabled",
   "scheduleStart",

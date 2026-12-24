@@ -123,7 +123,12 @@ backwards clock change. Presets: `siteDefault` (uses your own "Site open time"),
 (`PASS_PRESETS`, `createPass`, `activePasses` in
 `extension/fitshield-core.js`). The reason you give on the block page is
 deliberately never stored on a pass. Expiry is driven by a `chrome.alarms`
-alarm named `temporaryPassExpired`.
+alarm named `temporaryPassExpired`. A repeating `fitshieldSafetyRefresh` alarm
+(every 15 minutes) recomputes rules and re-arms the one-shot alarms, so a clock
+or timezone change cannot leave a pass or schedule boundary armed against the
+old clock for long. If "end passes" lands while a grant is still being written,
+the grant is dropped and reported as `ok: false` with reason `revoked`; it is
+not counted as a pass used.
 
 **Schedule.** The days and time windows in which blocking is active, evaluated
 in local wall-clock time (`evaluateSchedule`, `nextScheduleBoundary` in
