@@ -826,5 +826,38 @@
   },
   "customSitesLimitReached": {
     "message": "Anjeun geus ngahontal wates $1 loka khusus. Pupus hiji pikeun nambahan nu séjén."
+  },
+  "passLimitHeading": {
+    "message": "Wates pas"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pas per poé"
+  },
+  "passDailyLimitHelp": {
+    "message": "Sabaraha pas samentara anu bisa dicokot unggal poé. 0 hartina taya wates."
+  },
+  "passCooldownLabel": {
+    "message": "Ngadagoan antara pas (menit)"
+  },
+  "passCooldownHelp": {
+    "message": "Waktu minimum antara dua pas. 0 hartina teu kudu ngadagoan."
+  },
+  "passesLeftToday": {
+    "message": "Sésa pas poé ieu: $1 ti $2"
+  },
+  "passLimitReached": {
+    "message": "Anjeun geus ngagunakeun pas poé ieu. Sésana sadia jam $1."
+  },
+  "passCooldownActive": {
+    "message": "Pas salajengna sadia jam $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield hurung, tapi ayeuna di luar jam anu dijadwalkeun. Éta bakal meungpeuk deui dina jadwal salajengna."
+  },
+  "passLimitLoosenNote": {
+    "message": "Naékkeun atawa mareuman wates mimiti berlaku tengah peuting. Wates nu leuwih ketat berlaku langsung."
+  },
+  "passLimitPending": {
+    "message": "Wates anjeun nu leuwih lemes mimiti berlaku jam $1."
   }
 }

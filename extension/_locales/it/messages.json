@@ -95,9 +95,6 @@
   "popupCustomSubtitle": {
     "message": "Aggiungi i tuoi siti e disattivali singolarmente."
   },
-  "popupScheduleLabel": {
-    "message": "Blocca only during programmad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Utile per budget dei pasti, ordini a tarda notte o orari di lavoro."
   },
@@ -619,5 +616,38 @@
   },
   "customSitesLimitReached": {
     "message": "Hai raggiunto il limite di $1 siti personalizzati. Rimuovine uno per aggiungerne un altro."
+  },
+  "passLimitHeading": {
+    "message": "Limiti dei pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass al giorno"
+  },
+  "passDailyLimitHelp": {
+    "message": "Quanti pass temporanei puoi usare ogni giorno. 0 significa nessun limite."
+  },
+  "passCooldownLabel": {
+    "message": "Attesa tra i pass (minuti)"
+  },
+  "passCooldownHelp": {
+    "message": "Tempo minimo tra due pass. 0 significa nessuna attesa."
+  },
+  "passesLeftToday": {
+    "message": "Pass rimasti oggi: $1 su $2"
+  },
+  "passLimitReached": {
+    "message": "Hai usato i pass di oggi. Altri saranno disponibili alle $1."
+  },
+  "passCooldownActive": {
+    "message": "Il prossimo pass sarà disponibile alle $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield è attivo, ma questo è fuori dai tuoi orari programmati. Bloccherà di nuovo nella tua prossima fascia programmata."
+  },
+  "passLimitLoosenNote": {
+    "message": "Alzare o disattivare un limite ha effetto a mezzanotte. I limiti più severi si applicano subito."
+  },
+  "passLimitPending": {
+    "message": "Il tuo limite più permissivo avrà effetto alle $1."
   }
 }

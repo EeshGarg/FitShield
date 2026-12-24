@@ -877,5 +877,38 @@
   },
   "customSitesLimitReached": {
     "message": "Bạn đã đạt giới hạn $1 trang tùy chỉnh. Hãy xóa một trang để thêm trang khác."
+  },
+  "passLimitHeading": {
+    "message": "Giới hạn thẻ"
+  },
+  "passDailyLimitLabel": {
+    "message": "Số thẻ mỗi ngày"
+  },
+  "passDailyLimitHelp": {
+    "message": "Số thẻ tạm thời bạn có thể dùng mỗi ngày. 0 nghĩa là không giới hạn."
+  },
+  "passCooldownLabel": {
+    "message": "Thời gian chờ giữa các thẻ (phút)"
+  },
+  "passCooldownHelp": {
+    "message": "Thời gian tối thiểu giữa hai thẻ. 0 nghĩa là không phải chờ."
+  },
+  "passesLeftToday": {
+    "message": "Số thẻ còn lại hôm nay: $1/$2"
+  },
+  "passLimitReached": {
+    "message": "Bạn đã dùng hết thẻ của hôm nay. Sẽ có thêm lúc $1."
+  },
+  "passCooldownActive": {
+    "message": "Thẻ tiếp theo sẽ dùng được lúc $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield đang bật, nhưng hiện ngoài giờ đã lên lịch của bạn. Nó sẽ chặn lại trong khung giờ đã lên lịch tiếp theo."
+  },
+  "passLimitLoosenNote": {
+    "message": "Việc nâng hoặc tắt giới hạn có hiệu lực vào nửa đêm. Giới hạn chặt hơn áp dụng ngay."
+  },
+  "passLimitPending": {
+    "message": "Giới hạn nới lỏng của bạn sẽ có hiệu lực lúc $1."
   }
 }

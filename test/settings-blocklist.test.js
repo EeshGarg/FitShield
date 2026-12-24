@@ -26,79 +26,7 @@ const vm = require("node:vm");
 const ROOT = path.join(__dirname, "..");
 const build = require("../build.js");
 
-function srcPath(rel) {
-  const candidates = [path.join(ROOT, "extension", rel), path.join(ROOT, "data", rel), path.join(ROOT, rel)];
-  return candidates.find((c) => fs.existsSync(c)) || candidates[2];
-}
-
-// Render settings.html + its scripts against a seeded storage, with a worker
-// that returns `workerResponse` for getBlockState (undefined => fallback path).
-function renderSettings(store, workerResponse) {
-  const doc = buildDocument(srcPath("settings.html"));
-
-  const chrome = {
-    runtime: {
-      getURL: (p) => "chrome-extension://test/" + p,
-      getManifest: () => ({ version: "0.54" }),
-      sendMessage: async () => workerResponse
-    },
-    storage: {
-      local: {
-        get: async (keys) => {
-          // `get(null)` means "the whole profile" in the real API, and that is
-          // how preferences.js loads settings. A mock that treated null as a key
-          // name returned {} for it, so preferences.js would have rendered the
-          // schedule section from defaults instead of from `store`.
-          if (keys === null || keys === undefined) { return { ...store }; }
-          const out = {};
-          (Array.isArray(keys) ? keys : [keys]).forEach((k) => { if (k in store) out[k] = store[k]; });
-          return out;
-        },
-        set: async (obj) => { Object.assign(store, obj); },
-        remove: async () => {},
-        clear: async () => {}
-      },
-      onChanged: { addListener: () => {} }
-    },
-    i18n: { getMessage: () => "", getUILanguage: () => "en" }
-  };
-  const fetchImpl = async (url) => ({
-    ok: true, status: 200,
-    json: async () => JSON.parse(fs.readFileSync(srcPath(url.replace("chrome-extension://test/", "")), "utf8"))
-  });
-  const raf = () => 0;
-  const win = {
-    location: { search: "", href: "", reload() {} },
-    matchMedia: () => ({ matches: false, addEventListener() {}, addListener() {} }),
-    setInterval: () => 0, clearInterval() {}, history: { back() {} },
-    requestAnimationFrame: raf, addEventListener() {}, removeEventListener() {}
-  };
-  const sandbox = {
-    chrome, document: doc.document, window: win, fetch: fetchImpl, console,
-    URL, URLSearchParams, Math, Date, Number, String, Array, Object, JSON, Promise, Intl,
-    setTimeout, clearTimeout, setInterval: () => 0, clearInterval: () => {},
-    requestAnimationFrame: raf, cancelAnimationFrame: () => {},
-    navigator: { language: "en-US" }, location: win.location, matchMedia: win.matchMedia
-  };
-  sandbox.self = sandbox; sandbox.globalThis = sandbox;
-  const ctx = vm.createContext(sandbox);
-
-  // The engine ships as the generated bundle; load it first (settings.html loads
-  // blocklist.js), then the rest of the page scripts in order.
-  vm.runInContext(build.bundleEngine(), ctx, { filename: "blocklist.js" });
-  // Mirrors the <script> order in settings.html; fitshield-core.js must load
-  // before the files that use it. preferences.js is last, exactly as the page
-  // loads it — it owns the friction, schedule, kitchen, alternatives and recap
-  // surfaces, and the schedule section is now the ONLY editor for that setting,
-  // so leaving it out would render a settings page with no schedule controls.
-  for (const f of ["blocklist-records.js", "languages.js", "currency.js", "fitshield-core.js", "backup.js", "browser-shim.js", "i18n.js", "settings.js", "preferences.js"]) {
-    vm.runInContext(fs.readFileSync(srcPath(f), "utf8"), ctx, { filename: f });
-  }
-  // Top-level function declarations in these scripts land on the context's
-  // global object, so tests can call the page's own helpers directly.
-  doc.globals = sandbox;
-  return doc;
-}
+const { srcPath, renderSettings } = require("./helpers/settings-dom.js");
 
 async function waitFor(predicate, timeoutMs = 20000) {
   const start = Date.now();
@@ -771,7 +699,6 @@ test("setting a value back to a preset's own number restores that preset's name"
   assert.equal(store.frictionProfile, "standard", "moving back onto a preset must not strand the profile on Custom");
 });
 
-// ===========================================================================
 // Compact DOM + HTML parser — enough for the settings page scripts. Superset of
 // the block-page test's DOM (adds querySelector, input .value, and document
 // fragments, which settings.js uses).
@@ -932,6 +859,7 @@ function parseHTML(html) {
   return root;
 }
 
+=======
 test("resetting blocking settings clears everything that governs blocking", () => {
   const source = fs.readFileSync(srcPath("settings.js"), "utf8");
   const declared = /const BLOCKING_KEYS = \[([\s\S]*?)\];/.exec(source);

@@ -9,31 +9,19 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
 
-const HARNESS = path.join(__dirname, "helpers", "background-harness.js");
-
-function rewriteHarness(replacement) {
-  const src = fs.readFileSync(HARNESS, "utf8");
-  const marker = /sandbox\.importScripts = \(file\) =>\s*\n\s*vm\.runInContext\(fs\.readFileSync\(srcPath\(file\), "utf8"\), context, \{ filename: file \}\);/;
-  assert.ok(marker.test(src), "background-harness.js changed shape; update the rewrite");
-  const mod = { exports: {} };
-  const helperRequire = require("node:module").createRequire(HARNESS);
-  new Function("module", "exports", "require", "__dirname", src.replace(marker, replacement))(mod, mod.exports, helperRequire, path.dirname(HARNESS));
-  return mod.exports.loadBackground;
-}
-
-const RUN = (f) => `vm.runInContext(fs.readFileSync(srcPath(${f}), "utf8"), context, { filename: ${f} });`;
+const { loadBackground } = require("./helpers/background-harness.js");
 
 const VARIANTS = {
   "Firefox event page (core not in background.scripts)": () =>
-    rewriteHarness(`${RUN('"blocklist.js"')} ${RUN('"blocklist-records.js"')}`),
+    (store) => loadBackground(store, { engineScripts: ["blocklist.js", "blocklist-records.js"] }),
   "Chrome importScripts (loading core throws)": () =>
-    rewriteHarness(`sandbox.importScripts = (file) => {
-      if (file === "fitshield-core.js") throw new Error("Failed to load fitshield-core.js");
-      return vm.runInContext(fs.readFileSync(srcPath(file), "utf8"), context, { filename: file });
-    };`)
+    (store) => loadBackground(store, {
+      importScripts: (file, run) => {
+        if (file === "fitshield-core.js") throw new Error("Failed to load fitshield-core.js");
+        return run(file);
+      }
+    })
 };
 
 Object.entries(VARIANTS).forEach(([name, makeLoader]) => {
