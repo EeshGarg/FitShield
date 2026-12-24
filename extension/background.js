@@ -378,7 +378,32 @@ function getRuleCatalog(settings) {
   settings.deliverySites.forEach(considerBranded);
   settings.fastFoodSites.forEach(considerBranded);
 
-  return [...byDomain.values()];
+  // A custom site on a host a curated rule already covers (order.doordash.com
+  // with DoorDash on) added a second redirect for the same pages. Only one
+  // block page shows, and a pass from the custom one lifts only the custom
+  // rule (a pass never covers a parent domain), so Continue landed on a second
+  // block page and a second countdown. The curated rule already blocks those
+  // pages and its pass covers them, so the custom duplicate is left out while
+  // the curated rule is in force; it comes back the moment that brand is off.
+  const curatedHosts = new Set();
+  byDomain.forEach((site) => {
+    if (site.category !== "custom") {
+      [site.domain, site.match, ...(Array.isArray(site.aliases) ? site.aliases : [])]
+        .filter(Boolean)
+        .forEach((host) => curatedHosts.add(String(host).toLowerCase()));
+    }
+  });
+  const underCurated = (domain) => {
+    const labels = String(domain || "").toLowerCase().split(".");
+    for (let i = 0; i < labels.length - 1; i += 1) {
+      if (curatedHosts.has(labels.slice(i).join("."))) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  return [...byDomain.values()].filter((site) => site.category !== "custom" || !underCurated(site.domain));
 }
 
 // declarativeNetRequest requestDomains values must be ASCII. Convert IDN / unicode
