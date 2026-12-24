@@ -296,6 +296,10 @@ function getCustomSiteKey(domain) {
 }
 
 async function getSettings() {
+  return (await getSettingsAndRaw()).settings;
+}
+
+async function getSettingsAndRaw() {
   await ensureMigrated();
   await ensureBlocklistsLoaded();
 
@@ -306,9 +310,12 @@ async function getSettings() {
   // re-derive them with a local, more permissive normalizer and overwrite core's
   // answer, which is what let the two disagree.
   return {
-    ...settings,
-    deliverySites: mergeSitesWithEnabledState(DELIVERY_SITES, settings.disabledDeliverySiteKeys),
-    fastFoodSites: mergeSitesWithEnabledState(FAST_FOOD_SITES, settings.disabledFastFoodSiteKeys)
+    raw,
+    settings: {
+      ...settings,
+      deliverySites: mergeSitesWithEnabledState(DELIVERY_SITES, settings.disabledDeliverySiteKeys),
+      fastFoodSites: mergeSitesWithEnabledState(FAST_FOOD_SITES, settings.disabledFastFoodSiteKeys)
+    }
   };
 }
 
@@ -1076,9 +1083,11 @@ function observeClock() {
 // read; after a revoke the settings are read again so callers never see the
 // revoked passes.
 async function getSettingsObservingClock() {
-  const settings = await getSettings();
+  const { settings, raw } = await getSettingsAndRaw();
 
-  if (Array.isArray(settings.passes) && settings.passes.length > 0 && (await observeClock()).stepped) {
+  // Decide from the RAW stored passes: readSettings drops a pass whose createdAt
+  // is in the future, which is exactly what a backward clock step produces.
+  if (Array.isArray(raw && raw.passes) && raw.passes.length > 0 && (await observeClock()).stepped) {
     return getSettings();
   }
 
