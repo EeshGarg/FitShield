@@ -51,11 +51,18 @@ object PassLimitChange {
         val at = (effectiveAt as? Number)?.toLong() ?: 0L
         val next = PassLimit.localMidnight(now, 1)
         return Pending(
-            PassLimit.clamp(l.toInt(), PassLimit.MAX_DAILY_LIMIT),
-            PassLimit.clamp(c.toInt(), PassLimit.MAX_COOLDOWN_MINUTES),
+            clampNumber(l, PassLimit.MAX_DAILY_LIMIT),
+            clampNumber(c, PassLimit.MAX_COOLDOWN_MINUTES),
             if (at > 0L && at <= now + MAX_AHEAD_MS) at else next
         )
     }
+
+    /**
+     * [n] clamped to 0..[max] in the Double domain, as core's resolvePassLimits does.
+     * Number.toInt() on a Long wraps (4294967296 -> 0, which would switch the limit
+     * off); NaN reads as 0.
+     */
+    fun clampNumber(n: Number, max: Int): Int = n.toDouble().coerceIn(0.0, max.toDouble()).toInt()
 
     /** A stored value (JSON text, maybe quoted) as a clamped int; anything unusable is 0 (off). */
     fun storedInt(raw: String?, max: Int): Int {

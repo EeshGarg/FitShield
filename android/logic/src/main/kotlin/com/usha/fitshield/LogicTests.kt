@@ -480,6 +480,39 @@ private fun scheduleTests() {
     }
 }
 
+private fun breakerFixTests() {
+    check("CountRules: counts above Int.MAX do not wrap") {
+        eq(CountRules.nextCount(3000000000L), 3000000001L, "long")
+        eq(CountRules.nextCount("\"3000000000\""), 3000000001L, "quoted text")
+        eq(CountRules.nextCount(2147483647), 2147483648L, "Int.MAX + 1")
+    }
+    check("CountRules: unusable or extreme values read as 0 and cap at 1e12") {
+        eq(CountRules.nextCount(null), 1L, "null")
+        eq(CountRules.nextCount("abc"), 1L, "text")
+        eq(CountRules.nextCount(-5), 1L, "negative")
+        eq(CountRules.nextCount(Double.NaN), 1L, "NaN")
+        eq(CountRules.nextCount(Double.POSITIVE_INFINITY), 1L, "infinity")
+        eq(CountRules.nextCount(1.0e12), CountRules.MAX_COUNT, "cap")
+        eq(CountRules.nextCount(1.0e30), CountRules.MAX_COUNT, "huge")
+    }
+    check("PassLimitChange: a pending Long above Int.MAX clamps, never wraps to 0 (off)") {
+        val p = PassLimitChange.pendingFrom(4294967296L, 4294967326L, 1L, 1_000L)!!
+        eq(p.limit, PassLimit.MAX_DAILY_LIMIT, "limit")
+        eq(p.cooldown, PassLimit.MAX_COOLDOWN_MINUTES, "cooldown")
+        eq(PassLimitChange.clampNumber(-3L, 20), 0, "negative")
+        eq(PassLimitChange.clampNumber(Double.NaN, 20), 0, "NaN")
+    }
+    check("Schedule: parseMinutes accepts only core's TIME_PATTERN shapes") {
+        eq(Schedule.parseMinutes("7:05"), 425, "7:05")
+        eq(Schedule.parseMinutes("07:05"), 425, "07:05")
+        eq(Schedule.parseMinutes("23:59"), 1439, "23:59")
+        listOf("7:5", "+7:+5", "-0:-0", "07:005", "7:+5", "24:00", "7:60", "007:05", "7:05\n", "").forEach {
+            yes(Schedule.parseMinutes(it) == null, "rejects '$it'")
+        }
+        yes(Schedule.withinWindow(true, "7:5", "23:00", 180), "malformed keeps blocking")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -487,6 +520,7 @@ fun main() {
     unlockTests()
     settingsTests()
     scheduleTests()
+    breakerFixTests()
     println("1..$total")
     println("# tests $total")
     println("# pass ${total - failures}")
