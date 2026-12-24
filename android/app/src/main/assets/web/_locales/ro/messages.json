@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Nu s-a putut salva modificarea. Se afișează ce este salvat."
+  },
+  "importNotCarriedTheme": {
+    "message": "Culorile temei tale nu au putut fi transferate."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Programul tău are mai multe intervale sau doar anumite zile, ceea ce această aplicație nu poate urma, așa că blocarea este activă toată ziua. Poți seta un interval zilnic în Program."
   }
 }

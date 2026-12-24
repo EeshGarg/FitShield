@@ -2464,5 +2464,13 @@
   "saveFailedNotice": {
     "message": "Could not save that change. Showing what is stored.",
     "description": "Shown in the live region when saving a setting or quick-add change fails and the page re-renders from stored state. No placeholders."
+  },
+  "importNotCarriedTheme": {
+    "message": "Your theme colors couldn’t be carried over.",
+    "description": "Appended to the import-success notice (Settings, welcome wizard, Android) when a backup from the other platform held theme colors this one cannot represent."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Your schedule has more than one window or only some days, which this app can’t follow, so blocking is on all day. You can set a daily window in Schedule.",
+    "description": "Android: shown after importing a backup whose schedule (several windows, or only some days) the Android app cannot follow; blocking is set to all day instead. \"Schedule\" is the name of the Android schedule section."
   }
 }

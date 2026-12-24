@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Muutosta ei voitu tallentaa. Näytetään tallennettu tila."
+  },
+  "importNotCarriedTheme": {
+    "message": "Teemasi värejä ei voitu siirtää."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Aikataulussasi on useampi kuin yksi aikaväli tai vain tiettyjä päiviä, mitä tämä sovellus ei osaa noudattaa, joten esto on päällä koko päivän. Voit asettaa päivittäisen aikavälin kohdassa Aikataulu."
   }
 }

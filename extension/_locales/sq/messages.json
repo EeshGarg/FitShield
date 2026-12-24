@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Ky ndryshim nuk u ruajt dot. Po shfaqet ajo që është e ruajtur."
+  },
+  "importNotCarriedTheme": {
+    "message": "Ngjyrat e temës suaj nuk mund të barteshin."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Orari juaj ka më shumë se një dritare ose vetëm disa ditë, gjë që kjo aplikacion nuk mund ta ndjekë, ndaj bllokimi është i aktivizuar gjithë ditën. Mund të caktoni një dritare ditore te Orari."
   }
 }

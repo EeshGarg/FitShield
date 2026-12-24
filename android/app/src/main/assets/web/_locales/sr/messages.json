@@ -580,5 +580,11 @@
   },
   "saveFailedNotice": {
     "message": "Ta promena nije mogla da se sačuva. Prikazuje se ono što je sačuvano."
+  },
+  "importNotCarriedTheme": {
+    "message": "Боје ваше теме нису могле да се пренесу."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Ваш распоред има више од једног прозора или само неке дане, што ова апликација не може да прати, па је блокирање укључено цео дан. Дневни прозор можете подесити у Распореду."
   }
 }

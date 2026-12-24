@@ -652,5 +652,11 @@
   },
   "saveFailedNotice": {
     "message": "Kunne ikke lagre endringen. Viser det som er lagret."
+  },
+  "importNotCarriedTheme": {
+    "message": "Temafargene dine kunne ikke overføres."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Timeplanen din har mer enn ett tidsvindu eller bare noen dager, noe denne appen ikke kan følge, så blokkering er på hele dagen. Du kan angi et daglig tidsvindu under Timeplan."
   }
 }

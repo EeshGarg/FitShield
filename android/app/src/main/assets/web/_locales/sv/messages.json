@@ -652,5 +652,11 @@
   },
   "saveFailedNotice": {
     "message": "Ändringen kunde inte sparas. Visar det som är sparat."
+  },
+  "importNotCarriedTheme": {
+    "message": "Dina temafärger kunde inte överföras."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Ditt schema har fler än ett tidsfönster eller bara vissa dagar, vilket den här appen inte kan följa, så blockeringen är på hela dagen. Du kan ställa in ett dagligt tidsfönster under Schema."
   }
 }

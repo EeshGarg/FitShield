@@ -907,5 +907,11 @@
   },
   "saveFailedNotice": {
     "message": "Perubahan itu tidak dapat disimpan. Menampilkan data yang tersimpan."
+  },
+  "importNotCarriedTheme": {
+    "message": "Warna tema Anda tidak dapat dibawa."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadwal Anda memiliki lebih dari satu jendela atau hanya hari tertentu, yang tidak dapat diikuti aplikasi ini, jadi pemblokiran aktif sepanjang hari. Anda dapat mengatur jendela harian di Jadwal."
   }
 }

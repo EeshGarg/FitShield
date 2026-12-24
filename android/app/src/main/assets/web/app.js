@@ -70,7 +70,7 @@
     }
     return node;
   }
-  function toast(message, kind) {
+  function toast(message, kind, holdMs) {
     const dialog = openDialogNode();
     const node = dialog ? dialogToastNode(dialog) : $("nativeToast");
     if (!node) return;
@@ -79,7 +79,7 @@
     clearTimeout(toastTimer);
     // Cleared after a while so a stale message is not announced again on re-focus;
     // long enough to read, and the text is also in the live region's history.
-    toastTimer = setTimeout(() => { node.textContent = ""; }, 9000);
+    toastTimer = setTimeout(() => { node.textContent = ""; }, holdMs || 9000);
   }
   function nativeFailureText(reason, action) {
     if (reason === "no_handler" && action === "exportSettings") return tr("androidFailureNoHandlerExport", "No app on this phone can save or share the backup.");
@@ -95,7 +95,41 @@
       toast(nativeFailureText(detail.reason, detail.action), "error");
     }
     // Successes (export saved, import done) are shown natively; the page does not
-    // repeat them. Import also reloads the page.
+    // repeat them, except what an import could not carry over from the other
+    // platform (the import then reloads the page; see announceNotCarried).
+    else if (detail.ok === true && detail.action === "importSettings") announceNotCarried(detail);
+  }
+  // Settings an import could not carry, one honest line each. Same live region as every
+  // other native result. The import reloads the page right after the event, so the
+  // result is also read back from the bridge on load; a marker in sessionStorage makes
+  // the event and the read-back announce once.
+  const NOT_CARRIED_TEXT = {
+    schedule: ["importNotCarriedSchedule", "Your schedule has more than one window or only some days, which this app can\u2019t follow, so blocking is on all day. You can set a daily window in Schedule."],
+    theme: ["importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over."]
+  };
+  function notCarriedText(list) {
+    if (!Array.isArray(list)) return "";
+    const seen = [];
+    list.forEach((item) => { if (NOT_CARRIED_TEXT[item] && !seen.includes(item)) seen.push(item); });
+    return seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1])).join(" ");
+  }
+  function announceNotCarried(detail) {
+    const text = notCarriedText(detail && detail.notCarried);
+    if (!text) return;
+    try {
+      if (typeof sessionStorage !== "undefined") {
+        if (sessionStorage.getItem("fsNotCarriedShown") === text) return;
+        sessionStorage.setItem("fsNotCarriedShown", text);
+      }
+    } catch (e) { /* no sessionStorage: worst case the line is announced twice */ }
+    toast(text, "info", 20000);
+  }
+  function announceLastImportResult() {
+    try {
+      if (typeof Android === "undefined" || !Android || typeof Android.lastResult !== "function") return;
+      const last = JSON.parse(Android.lastResult() || "null");
+      if (last && last.ok === true && last.action === "importSettings") announceNotCarried(last);
+    } catch (e) { /* no bridge, or an unreadable result: nothing to announce */ }
   }
   // The result of STARTING an export/import: ok:true only means the picker opened
   // (the outcome comes later as the event), so only a failure is reported here.
@@ -106,6 +140,8 @@
   try {
     if (typeof Android !== "undefined" && Android && typeof Android.resultListenerReady === "function") Android.resultListenerReady();
   } catch (e) { /* no bridge (tests, preview): nothing to tell */ }
+  // After the catalog is ready, so the line is in the user's language.
+  Promise.resolve(self.FitShieldI18n && self.FitShieldI18n.ready).catch(() => {}).then(announceLastImportResult);
 
   // Await a save. Resolves true when it stuck; on failure says so and resolves
   // false, so the caller can put the screen back instead of showing a lie.

@@ -652,5 +652,11 @@
   },
   "saveFailedNotice": {
     "message": "Ma setgħetx tinħafad din il-bidla. Qed jintwera dak li hu maħfud."
+  },
+  "importNotCarriedTheme": {
+    "message": "Il-kuluri tat-tema tiegħek ma setgħux jinġarru."
+  },
+  "importNotCarriedSchedule": {
+    "message": "L-iskeda tiegħek għandha aktar minn tieqa waħda jew ċerti jiem biss, li din l-app ma tistax issegwi, għalhekk il-imblukkar huwa mixgħul il-jum kollu. Tista' tissettja tieqa ta' kuljum f'Skeda."
   }
 }

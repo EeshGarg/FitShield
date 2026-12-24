@@ -721,5 +721,11 @@
   },
   "saveFailedNotice": {
     "message": "無法儲存該變更。正在顯示已儲存的內容。"
+  },
+  "importNotCarriedTheme": {
+    "message": "未能帶入您的主題顏色。"
+  },
+  "importNotCarriedSchedule": {
+    "message": "您的排程包含多個時段或僅部分日期，此應用程式無法遵循，因此封鎖會全天開啟。您可以在「排程」中設定每日時段。"
   }
 }

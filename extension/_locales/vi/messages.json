@@ -913,5 +913,11 @@
   },
   "saveFailedNotice": {
     "message": "Không thể lưu thay đổi đó. Đang hiển thị nội dung đã lưu."
+  },
+  "importNotCarriedTheme": {
+    "message": "Không thể chuyển màu chủ đề của bạn."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Lịch của bạn có nhiều hơn một khung giờ hoặc chỉ một số ngày, mà ứng dụng này không thể làm theo, nên tính năng chặn được bật cả ngày. Bạn có thể đặt khung giờ hằng ngày trong Lịch."
   }
 }

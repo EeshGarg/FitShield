@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Te spremembe ni bilo mogoče shraniti. Prikazano je shranjeno stanje."
+  },
+  "importNotCarriedTheme": {
+    "message": "Barv vaše teme ni bilo mogoče prenesti."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Vaš urnik ima več kot eno okno ali samo nekatere dneve, česar ta aplikacija ne zmore upoštevati, zato je blokiranje vklopljeno ves dan. Dnevno okno lahko nastavite v Urniku."
   }
 }

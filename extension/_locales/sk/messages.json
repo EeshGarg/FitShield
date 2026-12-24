@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Túto zmenu sa nepodarilo uložiť. Zobrazuje sa to, čo je uložené."
+  },
+  "importNotCarriedTheme": {
+    "message": "Farby vašej témy sa nepodarilo preniesť."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Váš plán má viac než jedno okno alebo len niektoré dni, čo táto aplikácia nevie dodržať, takže blokovanie je zapnuté celý deň. Denné okno môžete nastaviť v časti Plán."
   }
 }

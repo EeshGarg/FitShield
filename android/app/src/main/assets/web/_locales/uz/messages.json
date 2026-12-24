@@ -910,5 +910,11 @@
   },
   "saveFailedNotice": {
     "message": "Bu o‘zgarishni saqlab bo‘lmadi. Saqlangan holat ko‘rsatilmoqda."
+  },
+  "importNotCarriedTheme": {
+    "message": "Mavzu ranglaringiz o‘tkazilmadi."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadvalingizda bitta oynadan ko‘p yoki faqat ayrim kunlar bor, bu ilova buni bajara olmaydi, shuning uchun bloklash kun bo‘yi yoqilgan. Kundalik oynani Jadval bo‘limida o‘rnatishingiz mumkin."
   }
 }

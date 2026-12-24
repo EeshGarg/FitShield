@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Níorbh fhéidir an t-athrú sin a shábháil. Á thaispeáint an méid atá sábháilte."
+  },
+  "importNotCarriedTheme": {
+    "message": "Níorbh fhéidir dathanna do théama a aistriú."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Tá níos mó ná fuinneog amháin nó laethanta áirithe amháin i d’sceideal, rud nach féidir leis an aip seo a leanúint, mar sin tá blocáil ar siúl an lá ar fad. Is féidir leat fuinneog laethúil a shocrú in Sceideal."
   }
 }

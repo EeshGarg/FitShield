@@ -643,5 +643,11 @@
   },
   "saveFailedNotice": {
     "message": "No s'ha pogut desar aquest canvi. Es mostra el que hi ha desat."
+  },
+  "importNotCarriedTheme": {
+    "message": "No s’han pogut transferir els colors del tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "El vostre horari té més d’una finestra o només alguns dies, cosa que aquesta aplicació no pot seguir, de manera que el bloqueig està activat tot el dia. Podeu definir una finestra diària a Horari."
   }
 }

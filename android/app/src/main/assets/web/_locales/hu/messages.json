@@ -643,5 +643,11 @@
   },
   "saveFailedNotice": {
     "message": "A módosítást nem sikerült menteni. A mentett állapot látható."
+  },
+  "importNotCarriedTheme": {
+    "message": "A téma színeit nem sikerült átvenni."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Az ütemezésed egynél több idősávot vagy csak bizonyos napokat tartalmaz, amit ez az alkalmazás nem tud követni, ezért a blokkolás egész nap be van kapcsolva. Napi idősávot az Ütemezésben állíthatsz be."
   }
 }

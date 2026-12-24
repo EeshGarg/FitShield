@@ -862,5 +862,11 @@
   },
   "saveFailedNotice": {
     "message": "Parobahan éta teu tiasa disimpen. Nuduhkeun anu geus disimpen."
+  },
+  "importNotCarriedTheme": {
+    "message": "Warna téma anjeun teu bisa dibawa."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadwal anjeun boga leuwih ti hiji jandela atawa ukur sababaraha poé, anu teu bisa diturutan ku aplikasi ieu, jadi pamblokiran hurung sapoé pinuh. Anjeun bisa nyetél jandela poéan dina Jadwal."
   }
 }

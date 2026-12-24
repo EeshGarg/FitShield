@@ -721,5 +721,11 @@
   },
   "saveFailedNotice": {
     "message": "儲存唔到嗰個更改。而家顯示緊已儲存嘅內容。"
+  },
+  "importNotCarriedTheme": {
+    "message": "你嘅主題顏色未能帶過嚟。"
+  },
+  "importNotCarriedSchedule": {
+    "message": "你嘅時間表有多過一個時段或者淨係得部分日子，呢個App跟唔到，所以封鎖會成日開住。你可以喺「時間表」設定每日時段。"
   }
 }

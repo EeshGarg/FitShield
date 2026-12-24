@@ -733,5 +733,11 @@
   },
   "saveFailedNotice": {
     "message": "无法保存该更改。正在显示已保存的内容。"
+  },
+  "importNotCarriedTheme": {
+    "message": "未能带过来您的主题颜色。"
+  },
+  "importNotCarriedSchedule": {
+    "message": "您的日程包含多个时段或仅部分日期，此应用无法遵循，因此屏蔽将全天开启。您可以在“日程”中设置每日时段。"
   }
 }

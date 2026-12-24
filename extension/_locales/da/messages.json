@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Ændringen kunne ikke gemmes. Viser det, der er gemt."
+  },
+  "importNotCarriedTheme": {
+    "message": "Dine temafarver kunne ikke overføres."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Din tidsplan har mere end ét vindue eller kun nogle dage, hvilket denne app ikke kan følge, så blokering er slået til hele dagen. Du kan indstille et dagligt vindue under Tidsplan."
   }
 }

@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Ekki tókst að vista þessa breytingu. Sýni það sem er vistað."
+  },
+  "importNotCarriedTheme": {
+    "message": "Ekki tókst að flytja liti þemans þíns."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Tímaáætlunin þín hefur fleiri en einn glugga eða aðeins suma daga, sem þetta forrit getur ekki fylgt, þannig að lokun er í gangi allan daginn. Þú getur stillt daglegan glugga í Tímaáætlun."
   }
 }

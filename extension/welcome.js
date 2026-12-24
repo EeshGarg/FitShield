@@ -303,8 +303,13 @@ importInput.addEventListener("change", async () => {
 
   try {
     const text = await file.text();
-    const count = await FitShieldBackup.importFromText(text);
-    importNotice.textContent = t("importSuccessNotice", [String(count)]);
+    const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(text);
+    // English fallback, so a catalog that predates the key never shows the identifier.
+    const themeNote = t("importNotCarriedTheme");
+    const carriedNote = notCarried.length
+      ? (themeNote === "importNotCarriedTheme" ? "Your theme colors couldn\u2019t be carried over." : themeNote)
+      : "";
+    importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
     // Reflect restored values in the wizard controls.
     populateLanguages();
     await loadThemeMode();

@@ -919,5 +919,11 @@
   },
   "saveFailedNotice": {
     "message": "Não foi possível salvar essa alteração. Mostrando o que está salvo."
+  },
+  "importNotCarriedTheme": {
+    "message": "Não foi possível transferir as cores do seu tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Sua programação tem mais de uma janela ou apenas alguns dias, o que este app não consegue seguir, então o bloqueio fica ativo o dia todo. Você pode definir uma janela diária em Programação."
   }
 }
