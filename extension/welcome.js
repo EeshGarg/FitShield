@@ -104,7 +104,13 @@ function populateLanguages() {
 
 languageSelect.addEventListener("change", async () => {
   if (typeof FitShieldI18n !== "undefined" && FitShieldI18n.setLanguage) {
-    await FitShieldI18n.setLanguage(languageSelect.value, { persist: true });
+    try {
+      await FitShieldI18n.setLanguage(languageSelect.value, { persist: true });
+    } catch (error) {
+      // Not saved: i18n.js has restored the previous language; match the select to it.
+      announceSaveFailure();
+      populateLanguages();
+    }
   }
 });
 
@@ -351,6 +357,20 @@ importInput.addEventListener("change", async () => {
     return;
   }
 
+  // Refuse an oversized file before reading it into memory.
+  const maxBytes = typeof FitShieldBackup !== "undefined" ? FitShieldBackup.MAX_BYTES : 0;
+
+  if (maxBytes && typeof file.size === "number" && file.size > maxBytes) {
+    const limitKb = maxBytes / 1024;
+    const actualKb = Math.round(file.size / 1024);
+    const tooLarge = t("backupErrorTooLarge", [String(actualKb), String(limitKb)]);
+    importNotice.textContent = tooLarge && tooLarge !== "backupErrorTooLarge"
+      ? tooLarge
+      : `That file is too large to be a FitShield backup (${actualKb} KB; the limit is ${limitKb} KB).`;
+    importInput.value = "";
+    return;
+  }
+
   try {
     const text = await file.text();
     const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(text);
@@ -360,16 +380,39 @@ importInput.addEventListener("change", async () => {
       ? (themeNote === "importNotCarriedTheme" ? "Your theme colors couldn\u2019t be carried over." : themeNote)
       : "";
     importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
-    // Reflect restored values in the wizard controls.
-    populateLanguages();
-    await loadThemeMode();
-    await loadAnswers();
   } catch (error) {
     console.error("Failed to import settings:", error);
     importNotice.textContent = backupErrorMessage(error);
-  } finally {
     importInput.value = "";
+    return;
   }
+
+  importInput.value = "";
+
+  // The import is done. A failure refreshing the controls must not undo that.
+  try {
+    await refreshWizardControls();
+  } catch (error) {
+    console.error("Imported, but the wizard could not refresh:", error);
+  }
+});
+
+// Reflect stored values in the wizard controls.
+async function refreshWizardControls() {
+  populateLanguages();
+  await loadThemeMode();
+  await loadAnswers();
+}
+
+// A wizard restored from the back/forward cache keeps the DOM it was frozen
+// with. Re-read storage and drop a stale import notice.
+if (typeof window.addEventListener === "function") window.addEventListener("pageshow", (event) => {
+  if (!event || !event.persisted) {
+    return;
+  }
+
+  importNotice.textContent = "";
+  refreshWizardControls().catch((error) => console.error("Failed to refresh the wizard:", error));
 });
 
 // --- Wizard navigation ---

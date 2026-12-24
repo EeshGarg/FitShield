@@ -550,6 +550,7 @@
     const normalized = normalizeLocale(locale);
     const effective = normalized || defaultLocale();
     const token = ++languageToken;
+    const previousLocale = overrideLocale;
     overrideLocale = effective;
 
     if (effective) {
@@ -570,6 +571,16 @@
         await FS.storage.set({ [STORAGE_KEY]: normalized });
       } catch (error) {
         console.error("Failed to persist language:", error);
+
+        // The choice is not saved: do not keep showing it. Put the previous
+        // language back (unless a newer call already took over) and tell the caller.
+        if (token === languageToken) {
+          overrideLocale = previousLocale;
+          localizeDocument();
+          notify();
+        }
+
+        throw error;
       }
 
       if (token !== languageToken) {

@@ -1609,7 +1609,12 @@ function getActiveLanguage() {
 
 async function selectLanguage(value) {
   if (typeof FitShieldI18n !== "undefined" && FitShieldI18n.setLanguage) {
-    await FitShieldI18n.setLanguage(value, { persist: true });
+    try {
+      await FitShieldI18n.setLanguage(value, { persist: true });
+    } catch (error) {
+      // Not saved: i18n.js restored the previous language and re-rendered.
+      setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    }
   }
   // i18n.js fires its change listeners after applying, which re-renders the
   // localized views (including this list), so no extra render is needed here.
@@ -2370,6 +2375,20 @@ if (chrome.storage && chrome.storage.onChanged) {
 }
 
 i18nReady.then(initProtectionStatus);
+
+// A page restored from the back/forward cache shows what it was frozen with.
+// Re-run the same storage-backed loaders the first load uses.
+if (typeof window.addEventListener === "function") {
+  window.addEventListener("pageshow", (event) => {
+    if (!event || !event.persisted) {
+      return;
+    }
+
+    [loadTheme, loadBlocklist, initMetadataBlocking, initProtectionStatus].forEach((load) => {
+      Promise.resolve().then(load).catch((error) => console.error("Failed to refresh after restore:", error));
+    });
+  });
+}
 
 // ===========================================================================
 // Confirmation dialog + Reset & Data.
