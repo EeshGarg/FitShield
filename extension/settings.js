@@ -769,9 +769,34 @@ async function loadBlocklist() {
   }
 }
 
+// English until localization adds a "saveFailedNotice" message (no locale key yet).
+const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
+
+// A rejected write (quota, a closing profile) must not leave the control showing
+// a state storage does not hold: re-render from what is really stored and say so.
 async function saveSettings(partialState) {
-  await chrome.storage.local.set(partialState);
+  try {
+    await chrome.storage.local.set(partialState);
+  } catch (error) {
+    console.error("Failed to save settings:", error);
+    await loadBlocklist();
+    setNotice(SAVE_FAILED_NOTICE);
+    return false;
+  }
+
   await loadBlocklist();
+  return true;
+}
+
+// Single-key live writes from the sliders: on failure show the stored values.
+function saveLiveValue(partialState) {
+  Promise.resolve()
+    .then(() => chrome.storage.local.set(partialState))
+    .catch(async (error) => {
+      console.error("Failed to save settings:", error);
+      await loadBlocklist();
+      setNotice(SAVE_FAILED_NOTICE);
+    });
 }
 
 function applyBlocklistSearch(value) {
@@ -851,7 +876,7 @@ timerSlider.addEventListener("input", () => {
   const timerSeconds = normalizeTimerSeconds(timerSlider.value);
   timerSecondsInput.value = timerSeconds;
   setTimerDisplay(timerSeconds);
-  chrome.storage.local.set({ timerSeconds });
+  saveLiveValue({ timerSeconds });
 });
 
 // Dragging fires `input` per pixel and `change` once, on release — so the live
@@ -872,7 +897,7 @@ passDurationSlider.addEventListener("input", () => {
   const passDurationMinutes = normalizePassDurationMinutes(passDurationSlider.value);
   passDurationMinutesInput.value = passDurationMinutes;
   setPassDisplay(passDurationMinutes);
-  chrome.storage.local.set({ passDurationMinutes });
+  saveLiveValue({ passDurationMinutes });
 });
 
 passDurationSlider.addEventListener("change", async () => {
