@@ -2449,6 +2449,14 @@
     "message": "Next pass available at $1.",
     "description": "Shown while the wait between passes is running. $1 is a clock time when the next pass can be taken."
   },
+  "passLimitReachedNoTime": {
+    "message": "You've used today's passes.",
+    "description": "Time-less fallback shown when the daily pass limit is reached and no reset time is known. No placeholders."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "The next pass is not available yet.",
+    "description": "Time-less fallback shown while the wait between passes is running and no time is known. No placeholders."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield is on, but this is outside your scheduled hours. It will block again in your next scheduled window.",
     "description": "Hour-free variant of statusOutsideSchedule, used when the schedule can't be shown as a single start/end pair. No placeholders. The subject is always \"FitShield\"."

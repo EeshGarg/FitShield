@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "مجوز بعدی در $1 در دسترس است."
   },
+  "passLimitReachedNoTime": {
+    "message": "مجوزهای امروز را مصرف کرده‌اید."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "مجوز بعدی هنوز در دسترس نیست."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield روشن است، اما این خارج از ساعت‌های برنامه‌ریزی‌شده شماست. در بازه برنامه‌ریزی‌شده بعدی دوباره مسدود می‌کند."
   },

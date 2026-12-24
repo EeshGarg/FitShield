@@ -866,6 +866,12 @@
   "passCooldownActive": {
     "message": "পৰৱৰ্তী পাছ $1 ত উপলব্ধ।"
   },
+  "passLimitReachedNoTime": {
+    "message": "আপুনি আজিৰ পাছবোৰ ব্যৱহাৰ কৰি শেষ কৰিছে।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "পৰৱৰ্তী পাছ এতিয়াও উপলব্ধ নহয়।"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield চলি আছে, কিন্তু এয়া আপোনাৰ নিৰ্ধাৰিত সময়ৰ বাহিৰত। পৰৱৰ্তী নিৰ্ধাৰিত সময়ত ই আকৌ ব্লক কৰিব।"
   },

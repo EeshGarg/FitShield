@@ -872,6 +872,12 @@
   "passCooldownActive": {
     "message": "Indiki geçiş sagat $1-de elýeterli bolar."
   },
+  "passLimitReachedNoTime": {
+    "message": "Şu günki geçişleri ulandyňyz."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Indiki geçiş entek elýeterli däl."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield açyk, ýöne bu meýilleşdirilen sagatlaryňyzdan daşarda. Indiki meýilleşdirilen wagtda ýene bloklar."
   },

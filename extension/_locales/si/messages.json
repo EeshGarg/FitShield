@@ -893,6 +893,12 @@
   "passCooldownActive": {
     "message": "ඊළඟ අවසර පත්‍රය $1 ට ලබා ගත හැක."
   },
+  "passLimitReachedNoTime": {
+    "message": "ඔබ අද අවසර පත්‍ර භාවිතා කර අවසන්."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ඊළඟ අවසර පත්‍රය තවම ලබා ගත නොහැක."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ක්‍රියාත්මකයි, නමුත් මෙය ඔබේ කාලසටහන් කළ පැයවලින් පිටත ය. ඊළඟ කාලසටහන් කළ කාලයේදී එය නැවත අවහිර කරයි."
   },

@@ -887,6 +887,12 @@
   "passCooldownActive": {
     "message": "Magiging available ang susunod na pass sa $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Nagamit mo na ang mga pass ngayong araw."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Hindi pa available ang susunod na pass."
+  },
   "statusOutsideScheduleWindows": {
     "message": "Naka-on ang FitShield, ngunit nasa labas ito ng iyong mga naka-iskedyul na oras. Magba-block itong muli sa susunod mong naka-iskedyul na window."
   },

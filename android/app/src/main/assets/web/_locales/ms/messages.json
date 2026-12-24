@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "Pas seterusnya tersedia pada $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Anda telah menggunakan pas hari ini."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pas seterusnya belum tersedia."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield dihidupkan, tetapi ini di luar waktu berjadual anda. Ia akan menyekat semula dalam tempoh berjadual anda yang seterusnya."
   },

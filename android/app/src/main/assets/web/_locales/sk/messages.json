@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Ďalšia priepustka bude k dispozícii o $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Dnešné priepustky ste vyčerpali."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Ďalšia priepustka ešte nie je k dispozícii."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield je zapnutý, ale je mimo vašich naplánovaných hodín. Znova začne blokovať v nasledujúcom naplánovanom okne."
   },

@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "Հաջորդ անցաթուղթը հասանելի կլինի $1-ին։"
   },
+  "passLimitReachedNoTime": {
+    "message": "Դուք օգտագործել եք այսօրվա անցաթղթերը։"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Հաջորդ անցաթուղթը դեռ հասանելի չէ։"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield-ը միացված է, բայց սա ձեր պլանավորված ժամերից դուրս է։ Այն նորից կարգելափակի հաջորդ պլանավորված ժամանակահատվածում։"
   },

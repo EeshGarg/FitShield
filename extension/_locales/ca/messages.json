@@ -629,6 +629,12 @@
   "passCooldownActive": {
     "message": "El pròxim permís estarà disponible a les $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Has fet servir els permisos d'avui."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "El pròxim permís encara no està disponible."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield està activat, però això és fora del teu horari programat. Tornarà a bloquejar en la propera franja programada."
   },

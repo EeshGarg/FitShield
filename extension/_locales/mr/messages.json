@@ -899,6 +899,12 @@
   "passCooldownActive": {
     "message": "पुढील पास $1 वाजता उपलब्ध होईल."
   },
+  "passLimitReachedNoTime": {
+    "message": "तुम्ही आजचे पास वापरले आहेत."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "पुढील पास अजून उपलब्ध नाही."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield चालू आहे, पण हे तुमच्या ठरवलेल्या वेळेच्या बाहेर आहे. पुढील ठरवलेल्या वेळेत ते पुन्हा ब्लॉक करेल."
   },

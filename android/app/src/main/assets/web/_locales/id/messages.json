@@ -893,6 +893,12 @@
   "passCooldownActive": {
     "message": "Pass berikutnya tersedia pukul $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Anda sudah memakai pass hari ini."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pass berikutnya belum tersedia."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield aktif, tetapi saat ini di luar jam terjadwal Anda. FitShield akan memblokir lagi pada jadwal Anda berikutnya."
   },

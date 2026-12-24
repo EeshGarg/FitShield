@@ -851,6 +851,12 @@
   "passCooldownActive": {
     "message": "بل پاس به په $1 کې شتون ولري."
   },
+  "passLimitReachedNoTime": {
+    "message": "تاسو د نن پاسونه کارولي دي."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "بل پاس لا نه دی شتون لري."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield فعال دی، خو دا ستاسو د ټاکل شویو ساعتونو بهر دی. په راتلونکې ټاکل شوې موده کې به بیا بلاک کړي."
   },

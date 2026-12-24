@@ -902,6 +902,12 @@
   "passCooldownActive": {
     "message": "المرور التالي متاح عند $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "لقد استخدمت مرات المرور لهذا اليوم."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "المرور التالي غير متاح بعد."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield قيد التشغيل، لكن هذا خارج ساعاتك المجدولة. سيحظر مرة أخرى في نافذتك المجدولة التالية."
   },

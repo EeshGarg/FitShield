@@ -707,6 +707,12 @@
   "passCooldownActive": {
     "message": "அடுத்த பாஸ் $1 மணிக்கு கிடைக்கும்."
   },
+  "passLimitReachedNoTime": {
+    "message": "இன்றைய பாஸ்களை பயன்படுத்திவிட்டீர்கள்."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "அடுத்த பாஸ் இன்னும் கிடைக்கவில்லை."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield இயங்குகிறது, ஆனால் இது நீங்கள் திட்டமிட்ட நேரத்திற்கு வெளியே உள்ளது. அடுத்த திட்டமிட்ட நேரத்தில் இது மீண்டும் தடுக்கும்."
   },

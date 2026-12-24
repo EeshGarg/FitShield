@@ -851,6 +851,12 @@
   "passCooldownActive": {
     "message": "ບັດໃບຕໍ່ໄປຈະມີເວລາ $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "ທ່ານໃຊ້ບັດຂອງມື້ນີ້ໝົດແລ້ວ."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ບັດໃບຕໍ່ໄປຍັງບໍ່ທັນມີ."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ເປີດຢູ່ ແຕ່ຕອນນີ້ຢູ່ນອກຊົ່ວໂມງທີ່ກຳນົດໄວ້ຂອງທ່ານ. ມັນຈະຂັດຂວາງອີກໃນຊ່ວງທີ່ກຳນົດໄວ້ຖັດໄປ."
   },

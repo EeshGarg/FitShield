@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Leja tjetër do të jetë e disponueshme në $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "I keni përdorur lejet e sotme."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Leja tjetër nuk është ende e disponueshme."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield është i ndezur, por kjo është jashtë orëve të tua të planifikuara. Do të bllokojë përsëri në dritaren e radhës të planifikuar."
   },

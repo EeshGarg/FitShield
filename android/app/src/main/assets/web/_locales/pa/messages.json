@@ -707,6 +707,12 @@
   "passCooldownActive": {
     "message": "ਅਗਲਾ ਪਾਸ $1 ਵਜੇ ਉਪਲਬਧ ਹੋਵੇਗਾ।"
   },
+  "passLimitReachedNoTime": {
+    "message": "ਤੁਸੀਂ ਅੱਜ ਦੇ ਪਾਸ ਵਰਤ ਲਏ ਹਨ।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ਅਗਲਾ ਪਾਸ ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ਚਾਲੂ ਹੈ, ਪਰ ਇਹ ਤੁਹਾਡੇ ਨਿਰਧਾਰਤ ਸਮੇਂ ਤੋਂ ਬਾਹਰ ਹੈ। ਅਗਲੇ ਨਿਰਧਾਰਤ ਸਮੇਂ ਵਿੱਚ ਇਹ ਦੁਬਾਰਾ ਬਲਾਕ ਕਰੇਗਾ।"
   },

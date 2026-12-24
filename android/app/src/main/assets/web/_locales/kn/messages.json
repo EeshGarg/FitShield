@@ -899,6 +899,12 @@
   "passCooldownActive": {
     "message": "ಮುಂದಿನ ಪಾಸ್ $1 ಕ್ಕೆ ಲಭ್ಯವಿರುತ್ತದೆ."
   },
+  "passLimitReachedNoTime": {
+    "message": "ನೀವು ಇಂದಿನ ಪಾಸ್‌ಗಳನ್ನು ಬಳಸಿದ್ದೀರಿ."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ಮುಂದಿನ ಪಾಸ್ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ಆನ್ ಆಗಿದೆ, ಆದರೆ ಇದು ನಿಮ್ಮ ನಿಗದಿತ ಸಮಯದ ಹೊರಗಿದೆ. ಮುಂದಿನ ನಿಗದಿತ ಅವಧಿಯಲ್ಲಿ ಇದು ಮತ್ತೆ ನಿರ್ಬಂಧಿಸುತ್ತದೆ."
   },

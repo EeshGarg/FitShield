@@ -629,6 +629,12 @@
   "passCooldownActive": {
     "message": "Järgmine pääse on saadaval kell $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Oled tänased pääsmed ära kasutanud."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Järgmine pääse pole veel saadaval."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield on sees, kuid see on väljaspool sinu ajastatud tunde. See blokeerib uuesti sinu järgmisel ajastatud ajavahemikul."
   },

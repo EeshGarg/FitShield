@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Bydd y tocyn nesaf ar gael am $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Rydych wedi defnyddio tocynnau heddiw."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Nid yw'r tocyn nesaf ar gael eto."
+  },
   "statusOutsideScheduleWindows": {
     "message": "Mae FitShield ymlaen, ond mae hyn y tu allan i'ch oriau a drefnwyd. Bydd yn rhwystro eto yn eich ffenestr drefnedig nesaf."
   },
