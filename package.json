@@ -29,6 +29,7 @@
     "validate:firefox": "node tools/firefox-audit.js",
     "sync": "node tools/sync-extension.js && node tools/update-doc-counts.js",
     "docs:counts": "node tools/update-doc-counts.js",
+    "gen:parity": "node tools/gen-logic-parity.js",
     "generate:alternatives": "node tools/build-alternatives.js",
     "verify:unpacked": "node tools/verify-unpacked.js",
     "validate:android": "node tools/android-audit.js",

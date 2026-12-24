@@ -67,7 +67,8 @@ object PassLimitChange {
     /** A stored value (JSON text, maybe quoted) as a clamped int; anything unusable is 0 (off). */
     fun storedInt(raw: String?, max: Int): Int {
         val t = raw?.trim('"') ?: return 0
-        return PassLimit.clamp(t.toDoubleOrNull()?.toInt() ?: 0, max)
+        // NaN and the infinities read as 0 (off), as core's parseInt-then-fallback does.
+        return PassLimit.clamp(t.toDoubleOrNull()?.takeIf { it.isFinite() }?.toInt() ?: 0, max)
     }
 
     /** A requested value as an int, or null when it is not a finite number. */
