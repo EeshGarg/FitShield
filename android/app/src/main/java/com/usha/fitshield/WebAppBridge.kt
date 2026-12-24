@@ -453,7 +453,7 @@ class WebAppBridge(host: AppCompatActivity) {
          */
         internal fun isPageProtected(key: String, value: String): Boolean =
             key.isEmpty() || key.length > MAX_PAGE_KEY || value.length > MAX_PAGE_VALUE ||
-                key == ACCESSIBILITY_CONSENT_KEY || key == "appUnlocks" || key == "keepAliveEnabled" ||
+                key == ACCESSIBILITY_CONSENT_KEY || key == "appUnlocks" || key == AppBlockPolicy.KEY_UNLOCK_ANCHORS || key == "keepAliveEnabled" ||
                 StatsStore.isCounterKey(key)
 
         @Volatile

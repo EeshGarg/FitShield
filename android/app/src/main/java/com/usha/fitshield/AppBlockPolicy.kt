@@ -2,6 +2,8 @@ package com.usha.fitshield
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.SystemClock
+import android.provider.Settings
 import org.json.JSONObject
 import java.util.Calendar
 
@@ -18,6 +20,13 @@ object AppBlockPolicy {
     private const val PREFS = "fitshield"
     private const val MAX_UNLOCK_MS = 240 * 60_000L
     private const val KEY_UNLOCKS = "appUnlocks"          // { brandId: expiryEpochMs }
+    /**
+     * Monotonic companion to [KEY_UNLOCKS]: { brandId: { e: expiryEpochMs,
+     * a: elapsedRealtime at grant, b: boot id, d: granted duration ms } }.
+     * Device-local like KEY_UNLOCKS (never exported or imported, never page-writable):
+     * the anchor means nothing on another device or after a reboot.
+     */
+    internal const val KEY_UNLOCK_ANCHORS = "appUnlockAnchors"
     /** Brands the user switched to "Allowed". */
     private const val KEY_ALLOW_BRANDS = "appAllowBrands"          // [ brandId, … ]
 
@@ -101,13 +110,41 @@ object AppBlockPolicy {
         JSONObject(p.getString(KEY_UNLOCKS, "{}") ?: "{}")
     } catch (e: Exception) { JSONObject() }
 
+    /**
+     * Identifies the current boot. BOOT_COUNT (API 24+, minSdk is 26) when
+     * readable; otherwise the wall time at boot rounded to the minute, which a
+     * wall-clock step also changes, so the fallback fails toward the wall check.
+     */
+    private fun bootId(context: Context): String {
+        val count = try {
+            Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1)
+        } catch (e: Exception) { -1 }
+        if (count >= 0) return "c" + count
+        return "w" + ((System.currentTimeMillis() - SystemClock.elapsedRealtime()) / 60_000L)
+    }
+
+    private fun anchors(p: SharedPreferences): JSONObject = try {
+        JSONObject(p.getString(KEY_UNLOCK_ANCHORS, "{}") ?: "{}")
+    } catch (e: Exception) { JSONObject() }
+
     fun isUnlocked(context: Context, brandId: String): Boolean {
         val expiry = unlockExpiry(context, brandId) ?: return false
         val now = System.currentTimeMillis()
         // An unlock is never longer than unlock() grants (240 min). An expiry
         // further out than that is a tampered record or a clock stepped far
         // backwards; neither may keep a brand open, so it counts as expired.
-        return expiry > now && expiry - now <= MAX_UNLOCK_MS
+        if (!(expiry > now && expiry - now <= MAX_UNLOCK_MS)) return false
+        // Within the same boot the monotonic clock is authoritative too, so a
+        // smaller backward wall-clock step cannot stretch the unlock. A legacy
+        // record (no anchor), a record whose anchor does not belong to this
+        // expiry, or a different boot falls back to the wall-clock rule above.
+        val a = anchors(prefs(context)).optJSONObject(brandId) ?: return true
+        if (a.optLong("e", -1L) != expiry) return true
+        if (a.optString("b", "") != bootId(context)) return true
+        val duration = a.optLong("d", 0L)
+        val delta = SystemClock.elapsedRealtime() - a.optLong("a", -1L)
+        if (duration <= 0L || duration > MAX_UNLOCK_MS || a.optLong("a", -1L) < 0L || delta < 0L) return true
+        return delta < duration
     }
 
     /** When [brandId]'s temporary unlock expires, or null when it has none. */
@@ -133,8 +170,24 @@ object AppBlockPolicy {
             val now = System.currentTimeMillis()
             val pruned = JSONObject()
             obj.keys().forEach { k -> if (obj.optLong(k, 0L) > now) pruned.put(k, obj.optLong(k, 0L)) }
-            pruned.put(brandId, now + minutes.coerceIn(1, 240) * 60_000L)
-            p.edit().putString(KEY_UNLOCKS, pruned.toString()).apply()
+            val duration = minutes.coerceIn(1, 240) * 60_000L
+            val expiry = now + duration
+            pruned.put(brandId, expiry)
+            // Keep an anchor only for entries that survived pruning.
+            val oldAnchors = anchors(p)
+            val newAnchors = JSONObject()
+            pruned.keys().forEach { k ->
+                if (k != brandId) oldAnchors.optJSONObject(k)?.let { newAnchors.put(k, it) }
+            }
+            newAnchors.put(brandId, JSONObject()
+                .put("e", expiry)
+                .put("a", SystemClock.elapsedRealtime())
+                .put("b", bootId(context))
+                .put("d", duration))
+            p.edit()
+                .putString(KEY_UNLOCKS, pruned.toString())
+                .putString(KEY_UNLOCK_ANCHORS, newAnchors.toString())
+                .apply()
         }
     }
 
