@@ -29,8 +29,16 @@ messages.
 - **Opt-in daily pass limit and cooldown.** Settings has "Passes per day"
   (0–20) and "Wait between passes" (0–240 minutes), both off by default, in the
   extension and the Android app. The count lives in a device-local ledger that
-  is not in backups and survives import and factory reset. It is friction, not a
-  lock: switching the setting back to 0 turns it off.
+  is not in backups and survives import and factory reset. Tightening a limit
+  applies at once; loosening it (a higher limit, off, or a shorter cooldown) is
+  held until the next local midnight, on every path (settings, direct storage
+  write, backup import, Android bridge), and a cooldown carries across midnight.
+  The held change is stored as device-local `passLimitPending` (not in backups;
+  page-protected on Android) beside `passLimitEnforced`. The factory reset turns
+  limits off but keeps the day's ledger, and now removes every other key instead
+  of clearing storage. Not covered: the master on/off switch stays an immediate
+  escape hatch, and stepping the clock forward past midnight applies a pending
+  loosening early. It is friction, not a lock.
 - **Clock hardening.** A backward clock step revokes active extension passes, a
   stored pass is capped at 24 hours, an invalid date keeps schedules blocking,
   and Android unlocks are anchored to the monotonic clock within a boot. Stepping
