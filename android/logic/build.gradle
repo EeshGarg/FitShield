@@ -1,0 +1,42 @@
+// :logic runs the Android-free decision logic on a plain JVM. It compiles the
+// pure sources straight out of :app (no copy, so they cannot drift) together with
+// a stdlib-only test runner, and :logic:logicTest executes it. No library beyond
+// the Kotlin stdlib the build already resolves; no JUnit, kotlin-test or Robolectric.
+// Never packaged into the APK: :app does not depend on this module.
+plugins {
+    id 'org.jetbrains.kotlin.jvm'
+}
+
+kotlin {
+    sourceSets.main.kotlin.srcDir('../app/src/main/java')
+    // Only files that import nothing from Android. PassLimitStore.kt (SharedPreferences,
+    // org.json) is deliberately absent; adding an Android import to a listed file
+    // breaks this compile, which is the guard.
+    sourceSets.main.kotlin.include(
+        'com/usha/fitshield/PassLimit.kt',
+        'com/usha/fitshield/PassLimitChange.kt',
+        'com/usha/fitshield/UnlockRules.kt',
+        'com/usha/fitshield/SettingsRules.kt',
+        'com/usha/fitshield/Schedule.kt',
+        'com/usha/fitshield/ForegroundRecheck.kt',
+        'com/usha/fitshield/CountRules.kt',
+        'com/usha/fitshield/LogicTests.kt'
+    )
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions.jvmTarget = '17'
+}
+tasks.withType(JavaCompile).configureEach {
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+
+tasks.register('logicTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs the Android-free decision logic tests (TAP output, non-zero exit on failure).'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.usha.fitshield.LogicTestsKt'
+    // A different default time zone must not change a verdict; the tests set their own.
+    systemProperty 'user.timezone', 'UTC'
+}

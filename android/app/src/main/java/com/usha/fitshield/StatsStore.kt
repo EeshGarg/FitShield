@@ -57,9 +57,9 @@ internal object StatsStore {
     fun recordInterruption(prefs: SharedPreferences, label: String, observedGeneration: Long = generation): Boolean =
         synchronized(LOCK) {
             if (observedGeneration != generation) return false
-            val visits = (prefs.getString("blockedVisits", "0")?.trim('"')?.toIntOrNull() ?: 0) + 1
+            val visits = CountRules.nextCount(prefs.getString("blockedVisits", "0"))
             val byApp = try { JSONObject(prefs.getString("blockedByApp", "{}") ?: "{}") } catch (e: Exception) { JSONObject() }
-            byApp.put(label, byApp.optInt(label, 0) + 1)
+            byApp.put(label, CountRules.nextCount(byApp.opt(label)))
             prefs.edit()
                 .putString("blockedVisits", visits.toString())
                 .putString("blockedByApp", byApp.toString())

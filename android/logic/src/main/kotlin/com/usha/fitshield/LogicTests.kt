@@ -1,0 +1,560 @@
+package com.usha.fitshield
+
+import java.util.Calendar
+import java.util.TimeZone
+import kotlin.system.exitProcess
+
+/*
+ * Behaviour tests for the Android-free decision logic, run by :logic:logicTest on a
+ * plain JVM with nothing but the Kotlin stdlib. TAP-like output, non-zero exit when
+ * any check fails. Time, boot ids and clocks are always passed in; nothing here
+ * reads the real clock. Cases mirror test/breaker-3-passlimit.test.js,
+ * test/pass-limit-pending.test.js and test/schedule.test.js where the JS engine
+ * shares the semantics.
+ */
+
+private var total = 0
+private var failures = 0
+
+private fun check(name: String, body: () -> Unit) {
+    total++
+    try {
+        body()
+        println("ok $total - $name")
+    } catch (t: Throwable) {
+        failures++
+        println("not ok $total - $name")
+        println("  # ${t.javaClass.simpleName}: ${t.message}")
+    }
+}
+
+private fun <T> eq(actual: T, expected: T, what: String = "value") {
+    if (actual != expected) throw AssertionError("$what: expected <$expected> but was <$actual>")
+}
+
+private fun yes(cond: Boolean, what: String) {
+    if (!cond) throw AssertionError(what)
+}
+
+private const val MIN = 60_000L
+private const val HOUR = 60 * MIN
+
+/** Wall-clock time in the default zone (the tests choose it). */
+private fun local(y: Int, mo: Int, d: Int, h: Int = 0, mi: Int = 0, s: Int = 0): Long {
+    val c = Calendar.getInstance()
+    c.clear()
+    c.set(y, mo - 1, d, h, mi, s)
+    return c.timeInMillis
+}
+
+private fun withZone(id: String, body: () -> Unit) {
+    val saved = TimeZone.getDefault()
+    TimeZone.setDefault(TimeZone.getTimeZone(id))
+    try { body() } finally { TimeZone.setDefault(saved) }
+}
+
+private fun passLimitTests() {
+    withZone("America/New_York") {
+        val noon = local(2026, 6, 10, 12)
+
+        check("PassLimit: no limit and no cooldown always allows, left is -1") {
+            val v = PassLimit.evaluate(listOf(noon - MIN), 0, 0, noon)
+            yes(v.ok, "ok")
+            eq(v.left, -1, "left")
+            eq(v.nextAt, 0L, "nextAt")
+        }
+        check("PassLimit: limit reached refuses with daily-limit and resets at the next local midnight") {
+            val ledger = listOf(local(2026, 6, 10, 9), local(2026, 6, 10, 10))
+            val v = PassLimit.evaluate(ledger, 2, 0, noon)
+            yes(!v.ok, "refused")
+            eq(v.reason, "daily-limit", "reason")
+            eq(v.used, 2, "used")
+            eq(v.left, 0, "left")
+            eq(v.resetsAt, local(2026, 6, 11), "resetsAt")
+            eq(v.nextAt, local(2026, 6, 11), "nextAt")
+        }
+        check("PassLimit: one under the limit allows and reports what is left") {
+            val v = PassLimit.evaluate(listOf(local(2026, 6, 10, 9)), 2, 0, noon)
+            yes(v.ok, "ok")
+            eq(v.used, 1, "used")
+            eq(v.left, 1, "left")
+        }
+        check("PassLimit: yesterday's grants do not count toward today's limit") {
+            val v = PassLimit.evaluate(listOf(local(2026, 6, 9, 23, 59)), 1, 0, noon)
+            yes(v.ok, "ok")
+            eq(v.used, 0, "used")
+        }
+        check("PassLimit: the limit lifts at local midnight exactly (23:59:59 refused, 00:00:00 allowed)") {
+            val ledger = listOf(local(2026, 6, 10, 10))
+            yes(!PassLimit.evaluate(ledger, 1, 0, local(2026, 6, 10, 23, 59, 59)).ok, "before midnight")
+            yes(PassLimit.evaluate(ledger, 1, 0, local(2026, 6, 11)).ok, "at midnight")
+        }
+        check("PassLimit: a cooldown spans midnight (a 23:50 grant still holds at 00:05, ends at 00:20)") {
+            val ledger = listOf(local(2026, 6, 10, 23, 50))
+            val v = PassLimit.evaluate(ledger, 0, 30, local(2026, 6, 11, 0, 5))
+            yes(!v.ok, "refused")
+            eq(v.reason, "cooldown", "reason")
+            eq(v.availableAt, local(2026, 6, 11, 0, 20), "availableAt")
+            eq(v.nextAt, local(2026, 6, 11, 0, 20), "nextAt")
+            yes(PassLimit.evaluate(ledger, 0, 30, local(2026, 6, 11, 0, 20)).ok, "allowed at the end instant")
+        }
+        check("PassLimit: the daily limit outranks the cooldown when both apply") {
+            val ledger = listOf(noon - MIN)
+            eq(PassLimit.evaluate(ledger, 1, 30, noon).reason, "daily-limit", "reason")
+        }
+        check("PassLimit: DST spring-forward day (23 hours) is one day: a 01:30 grant blocks 03:30 and resets at the next midnight") {
+            val ledger = listOf(local(2026, 3, 8, 1, 30))
+            val v = PassLimit.evaluate(ledger, 1, 0, local(2026, 3, 8, 3, 30))
+            yes(!v.ok, "refused")
+            eq(v.resetsAt, local(2026, 3, 9), "resetsAt")
+            eq(local(2026, 3, 9) - local(2026, 3, 8), 23 * HOUR, "the day is 23 hours")
+            yes(PassLimit.evaluate(ledger, 1, 0, local(2026, 3, 9)).ok, "next day allowed")
+        }
+        check("PassLimit: DST fall-back day (25 hours) is one day: a 00:30 grant still blocks at 23:59") {
+            val ledger = listOf(local(2026, 11, 1, 0, 30))
+            val v = PassLimit.evaluate(ledger, 1, 0, local(2026, 11, 1, 23, 59))
+            yes(!v.ok, "refused")
+            eq(v.resetsAt, local(2026, 11, 2), "resetsAt")
+            eq(local(2026, 11, 2) - local(2026, 11, 1), 25 * HOUR, "the day is 25 hours")
+        }
+        check("PassLimit: localMidnight over leap day and year end") {
+            eq(PassLimit.localMidnight(local(2028, 2, 28, 12), 1), local(2028, 2, 29), "2028-02-29")
+            eq(PassLimit.localMidnight(local(2028, 2, 29, 12), 1), local(2028, 3, 1), "2028-03-01")
+            eq(PassLimit.localMidnight(local(2027, 2, 28, 12), 1), local(2027, 3, 1), "2027-03-01")
+            eq(PassLimit.localMidnight(local(2026, 12, 31, 23, 30), 1), local(2027, 1, 1), "new year")
+        }
+        check("PassLimit: stepping the clock back never refunds (entries ahead of now still count)") {
+            val grantedAt = local(2026, 6, 10, 12)
+            val stepped = grantedAt - 2 * HOUR
+            val v = PassLimit.evaluate(listOf(grantedAt), 1, 0, stepped)
+            yes(!v.ok, "still refused after a 2 hour step back")
+            eq(v.used, 1, "used")
+        }
+        check("PassLimit: stepping back across midnight does not refund either, and the reset follows the newest grant") {
+            val grantedAt = local(2026, 6, 11, 0, 10)
+            val stepped = local(2026, 6, 10, 23, 50)
+            val v = PassLimit.evaluate(listOf(grantedAt), 1, 0, stepped)
+            yes(!v.ok, "refused")
+            eq(v.resetsAt, local(2026, 6, 12), "resets after the day of the newest grant")
+        }
+        check("PassLimit: a cooldown also survives a backward step (availableAt stays latest + cooldown)") {
+            val grantedAt = local(2026, 6, 10, 12)
+            val v = PassLimit.evaluate(listOf(grantedAt), 0, 30, grantedAt - HOUR)
+            eq(v.reason, "cooldown", "reason")
+            eq(v.availableAt, grantedAt + 30 * MIN, "availableAt")
+        }
+        check("PassLimit: an entry 71h ahead counts, 73h ahead is ignored (72h bound)") {
+            yes(!PassLimit.evaluate(listOf(noon + 71 * HOUR), 1, 0, noon).ok, "71h counts")
+            yes(PassLimit.evaluate(listOf(noon + 73 * HOUR), 1, 0, noon).ok, "73h ignored")
+            yes(!PassLimit.evaluate(listOf(noon + 72 * HOUR), 1, 0, noon).ok, "exactly 72h counts")
+        }
+        check("PassLimit: a clock once set to 2031 cannot lock the limit for years") {
+            yes(PassLimit.evaluate(listOf(local(2031, 1, 1)), 1, 30, noon).ok, "ok")
+        }
+        check("PassLimit: two grants at the same instant count twice") {
+            eq(PassLimit.evaluate(listOf(noon - 1, noon - 1), 5, 0, noon).used, 2, "used")
+        }
+        check("PassLimit: out-of-range settings clamp (limit 0-20, cooldown 0-240, negatives off)") {
+            eq(PassLimit.clamp(99, PassLimit.MAX_DAILY_LIMIT), 20, "limit")
+            eq(PassLimit.clamp(-3, PassLimit.MAX_DAILY_LIMIT), 0, "negative limit")
+            eq(PassLimit.clamp(1_000_000, PassLimit.MAX_COOLDOWN_MINUTES), 240, "cooldown")
+            val ledger = listOf(noon - HOUR)
+            eq(PassLimit.evaluate(ledger, 0, 1_000_000, noon + MIN).availableAt, noon - HOUR + 240 * MIN, "cooldown clamped to 240 min")
+            yes(PassLimit.evaluate(ledger, -5, -5, noon).ok, "negatives mean off")
+        }
+        check("PassLimit.parseValues: NaN, infinities, non-positive, non-numbers and out-of-range are dropped") {
+            val raw: List<Any?> = listOf(1.5e12, Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, 0, -5L, "123", null, true, 8.64e15, 8.64e15 + 1, 7L, 2.5e12)
+            eq(PassLimit.parseValues(raw), listOf(1_500_000_000_000L, 7L, 2_500_000_000_000L), "kept")
+        }
+        check("PassLimit.parseValues: keeps only the newest 64 entries") {
+            val parsed = PassLimit.parseValues((1L..100L).toList())
+            eq(parsed.size, 64, "size")
+            eq(parsed.first(), 37L, "first")
+            eq(parsed.last(), 100L, "last")
+        }
+        check("PassLimit.parseValues: a NaN or far-future ledger entry cannot refund or lock") {
+            val ledger = PassLimit.parseValues(listOf(Double.NaN, noon + 100 * HOUR))
+            yes(PassLimit.evaluate(ledger, 1, 30, noon).ok, "ok")
+        }
+        check("PassLimit.append: keeps yesterday and today, drops older, adds now last") {
+            val old = local(2026, 6, 8, 12)
+            val yesterday = local(2026, 6, 9, 8)
+            val today = local(2026, 6, 10, 8)
+            eq(PassLimit.append(listOf(old, yesterday, today), noon), listOf(yesterday, today, noon), "ledger")
+        }
+        check("PassLimit.append: caps the ledger at 64") {
+            val many = (1..80).map { noon - it * MIN }.sorted()
+            val out = PassLimit.append(many, noon)
+            eq(out.size, 64, "size")
+            eq(out.last(), noon, "newest last")
+        }
+        check("PassLimit: a grant loop honours the limit exactly (mirrors the JS per-day loop)") {
+            var ledger = emptyList<Long>()
+            var granted = 0
+            for (i in 0 until 40) {
+                val now = noon + i * 10 * MIN
+                if (PassLimit.evaluate(ledger, 5, 1, now).ok) { ledger = PassLimit.append(ledger, now); granted++ }
+            }
+            eq(granted, 5, "granted")
+        }
+    }
+    check("PassLimit: the day boundary follows the default zone (UTC)") {
+        withZone("UTC") {
+            val ledger = listOf(local(2026, 6, 10, 23, 30))
+            yes(!PassLimit.evaluate(ledger, 1, 0, local(2026, 6, 10, 23, 59)).ok, "same UTC day")
+            yes(PassLimit.evaluate(ledger, 1, 0, local(2026, 6, 11)).ok, "next UTC day")
+        }
+    }
+}
+
+private fun passLimitChangeTests() {
+    withZone("America/New_York") {
+        val now = local(2026, 6, 10, 12)
+        val midnight = local(2026, 6, 11)
+        fun st(limit: Int, cooldown: Int, pending: PassLimitChange.Pending? = null) = PassLimitChange.State(limit, cooldown, pending)
+
+        check("PassLimitChange: a lower non-zero limit tightens immediately") {
+            eq(PassLimitChange.request(st(5, 0), 3, null, now), st(3, 0), "state")
+        }
+        check("PassLimitChange: setting a limit where there was none tightens immediately") {
+            eq(PassLimitChange.request(st(0, 0), 4, null, now), st(4, 0), "state")
+        }
+        check("PassLimitChange: a higher cooldown tightens immediately") {
+            eq(PassLimitChange.request(st(0, 10), null, 30, now), st(0, 30), "state")
+        }
+        check("PassLimitChange: removing the limit is held until local midnight, the limit in force is unchanged") {
+            eq(PassLimitChange.request(st(3, 0), 0, null, now), st(3, 0, PassLimitChange.Pending(0, 0, midnight)), "state")
+        }
+        check("PassLimitChange: raising the limit is held until local midnight") {
+            eq(PassLimitChange.request(st(3, 15), 10, null, now), st(3, 15, PassLimitChange.Pending(10, 15, midnight)), "state")
+        }
+        check("PassLimitChange: a lower cooldown is held until local midnight") {
+            eq(PassLimitChange.request(st(2, 30), null, 5, now), st(2, 30, PassLimitChange.Pending(2, 5, midnight)), "state")
+        }
+        check("PassLimitChange: a tighten cancels the pending loosening of that field") {
+            val pending = PassLimitChange.Pending(0, 0, midnight)
+            eq(PassLimitChange.request(st(3, 0, pending), 3, null, now), st(3, 0), "same value as in force cancels")
+            eq(PassLimitChange.request(st(3, 0, pending), 2, null, now), st(2, 0), "stricter replaces the pending value and applies")
+        }
+        check("PassLimitChange: tightening one field leaves the other field's pending loosening alone") {
+            val pending = PassLimitChange.Pending(3, 5, midnight)
+            val next = PassLimitChange.request(st(3, 30, pending), 2, null, now)
+            eq(next.limit, 2, "limit tightened")
+            eq(next.pending, PassLimitChange.Pending(2, 5, midnight), "cooldown still pending")
+        }
+        check("PassLimitChange: a later request keeps the original effectiveAt (cannot be pushed out)") {
+            val pending = PassLimitChange.Pending(0, 0, midnight)
+            val next = PassLimitChange.request(st(3, 0, pending), null, null, now + 3 * HOUR)
+            eq(next.pending?.effectiveAt, midnight, "effectiveAt")
+        }
+        check("PassLimitChange: a request with no fields changes nothing") {
+            eq(PassLimitChange.request(st(3, 10), null, null, now), st(3, 10), "state")
+        }
+        check("PassLimitChange: requested values clamp (limit 99 -> 20, cooldown 999 -> 240)") {
+            eq(PassLimitChange.request(st(0, 0), 99, 999, now), st(20, 240), "state")
+        }
+        check("PassLimitChange: settle applies a due pending change at exactly effectiveAt and clears it") {
+            val s = st(3, 0, PassLimitChange.Pending(0, 0, midnight))
+            eq(PassLimitChange.settle(s, midnight), st(0, 0), "applied")
+        }
+        check("PassLimitChange: settle before effectiveAt returns the same state, and settling twice is idempotent") {
+            val s = st(3, 0, PassLimitChange.Pending(0, 0, midnight))
+            yes(PassLimitChange.settle(s, midnight - 1) === s, "unchanged instance before it is due")
+            val once = PassLimitChange.settle(s, midnight + HOUR)
+            val twice = PassLimitChange.settle(once, midnight + 2 * HOUR)
+            eq(once, twice, "idempotent")
+            yes(twice === once, "second settle returns the same instance (nothing to write)")
+        }
+        check("PassLimitChange.pendingFrom: a non-number limit or cooldown is no pending change") {
+            eq(PassLimitChange.pendingFrom("3", 0, midnight, now), null, "string limit")
+            eq(PassLimitChange.pendingFrom(3, null, midnight, now), null, "missing cooldown")
+            eq(PassLimitChange.pendingFrom(null, null, null, now), null, "empty")
+            eq(PassLimitChange.pendingFrom(true, false, midnight, now), null, "booleans")
+        }
+        check("PassLimitChange.pendingFrom: a missing, past or implausible effectiveAt becomes the next local midnight") {
+            eq(PassLimitChange.pendingFrom(0, 0, null, now)?.effectiveAt, midnight, "missing")
+            eq(PassLimitChange.pendingFrom(0, 0, 0, now)?.effectiveAt, midnight, "zero")
+            eq(PassLimitChange.pendingFrom(0, 0, -5L, now)?.effectiveAt, midnight, "negative")
+            eq(PassLimitChange.pendingFrom(0, 0, now + 50 * HOUR, now)?.effectiveAt, midnight, "more than 49h ahead")
+            eq(PassLimitChange.pendingFrom(0, 0, "soon", now)?.effectiveAt, midnight, "not a number")
+            eq(PassLimitChange.pendingFrom(0, 0, now + 48 * HOUR, now)?.effectiveAt, now + 48 * HOUR, "within 49h is kept")
+        }
+        check("PassLimitChange.pendingFrom: values clamp and NaN reads as off") {
+            eq(PassLimitChange.pendingFrom(99, 999, midnight, now), PassLimitChange.Pending(20, 240, midnight), "clamped")
+            eq(PassLimitChange.pendingFrom(Double.NaN, -4, midnight, now), PassLimitChange.Pending(0, 0, midnight), "NaN and negative")
+        }
+        check("PassLimitChange.storedInt: JSON-quoted, fractional, junk and out-of-range stored values") {
+            eq(PassLimitChange.storedInt(null, 20), 0, "absent")
+            eq(PassLimitChange.storedInt("\"7\"", 20), 7, "quoted")
+            eq(PassLimitChange.storedInt("3.9", 20), 3, "fractional truncates")
+            eq(PassLimitChange.storedInt("abc", 20), 0, "junk")
+            eq(PassLimitChange.storedInt("NaN", 20), 0, "NaN")
+            eq(PassLimitChange.storedInt("1e9", 20), 20, "huge")
+            eq(PassLimitChange.storedInt("-3", 20), 0, "negative")
+        }
+        check("PassLimitChange.requestedInt: only finite numbers are accepted") {
+            eq(PassLimitChange.requestedInt("3"), 3, "plain")
+            eq(PassLimitChange.requestedInt(" \"4\" "), 4, "quoted with spaces")
+            eq(PassLimitChange.requestedInt("NaN"), null, "NaN")
+            eq(PassLimitChange.requestedInt("Infinity"), null, "Infinity")
+            eq(PassLimitChange.requestedInt("abc"), null, "junk")
+            eq(PassLimitChange.requestedInt(null), null, "absent")
+        }
+        check("PassLimitChange.applyRaw: a malformed value refuses the whole write") {
+            eq(PassLimitChange.applyRaw(st(3, 0), "abc", null, now), null, "bad limit")
+            eq(PassLimitChange.applyRaw(st(3, 0), "2", "NaN", now), null, "bad cooldown")
+        }
+        check("PassLimitChange.applyRaw: settles a due pending change first, then applies the request") {
+            val s = st(3, 0, PassLimitChange.Pending(0, 0, now - HOUR))
+            eq(PassLimitChange.applyRaw(s, "\"2\"", null, now), st(2, 0), "state")
+        }
+        check("PassLimitChange.applyRaw: applying the same write twice is idempotent") {
+            val first = PassLimitChange.applyRaw(st(3, 0), "0", "0", now)!!
+            eq(PassLimitChange.applyRaw(first, "0", "0", now), first, "loosening twice keeps one pending")
+            val tight = PassLimitChange.applyRaw(st(3, 0), "2", "10", now)!!
+            eq(PassLimitChange.applyRaw(tight, "2", "10", now), tight, "tightening twice")
+        }
+        check("PassLimitChange: limit 0 then back to 3 before midnight cannot buy unlimited unlocks") {
+            val a = PassLimitChange.applyRaw(st(3, 0), "0", null, now)!!
+            eq(a.limit, 3, "the limit in force is still 3")
+            eq(PassLimitChange.applyRaw(a, "3", null, now + MIN)!!, st(3, 0), "back to 3 cancels the pending change")
+        }
+        check("PassLimitChange.limitLooser: 0 is the loosest and a first limit is never looser") {
+            yes(PassLimitChange.limitLooser(3, 0), "3 -> 0")
+            yes(PassLimitChange.limitLooser(3, 4), "3 -> 4")
+            yes(!PassLimitChange.limitLooser(3, 2), "3 -> 2")
+            yes(!PassLimitChange.limitLooser(0, 5), "0 -> 5 tightens")
+            yes(!PassLimitChange.limitLooser(0, 0), "0 -> 0")
+        }
+    }
+}
+
+private fun unlockTests() {
+    val now = 1_800_000_000_000L
+    val boot = "c7"
+    fun anchor(expiry: Long, elapsed: Long, bootId: String = boot, duration: Long = 5 * MIN) = UnlockRules.Anchor(expiry, elapsed, bootId, duration)
+
+    check("Unlock: no stored unlock, or one that has expired, is locked") {
+        yes(!UnlockRules.isUnlocked(null, now, null, boot, 0), "none")
+        yes(!UnlockRules.isUnlocked(now - 1, now, null, boot, 0), "expired")
+        yes(!UnlockRules.isUnlocked(now, now, null, boot, 0), "expiring this instant")
+    }
+    check("Unlock: same boot, within the granted duration, is unlocked") {
+        val expiry = now + 5 * MIN
+        yes(UnlockRules.isUnlocked(expiry, now, anchor(expiry, 1_000), boot, 1_000 + 4 * MIN), "4 of 5 minutes")
+    }
+    check("Unlock: same boot, the monotonic clock ends it even when a backward wall-clock step says it is still open") {
+        val expiry = now + 5 * MIN
+        val steppedBack = now - 2 * MIN
+        yes(UnlockRules.isUnlocked(expiry, steppedBack, null, boot, 0), "wall rule alone would still hold it open")
+        yes(!UnlockRules.isUnlocked(expiry, steppedBack, anchor(expiry, 1_000), boot, 1_000 + 5 * MIN), "5 monotonic minutes passed")
+        yes(!UnlockRules.isUnlocked(expiry, steppedBack, anchor(expiry, 1_000), boot, 1_000 + 9 * MIN), "well past")
+    }
+    check("Unlock: the duration boundary is exclusive (delta == duration is locked, one ms less is open)") {
+        val expiry = now + 5 * MIN
+        yes(!UnlockRules.isUnlocked(expiry, now, anchor(expiry, 0), boot, 5 * MIN), "equal")
+        yes(UnlockRules.isUnlocked(expiry, now, anchor(expiry, 0), boot, 5 * MIN - 1), "one ms less")
+    }
+    check("Unlock: after a reboot (different boot id) the wall-clock rule alone decides") {
+        val expiry = now + 5 * MIN
+        yes(UnlockRules.isUnlocked(expiry, now, anchor(expiry, 1_000, "c6"), boot, 1_000 + 99 * MIN), "still valid by wall clock")
+        yes(!UnlockRules.isUnlocked(now - 1, now, anchor(now - 1, 1_000, "c6"), boot, 0), "expired by wall clock")
+    }
+    check("Unlock: a legacy record with no anchor is governed by the wall clock") {
+        yes(UnlockRules.isUnlocked(now + MIN, now, null, boot, 5 * HOUR), "valid")
+        yes(!UnlockRules.isUnlocked(now - MIN, now, null, boot, 0), "expired")
+    }
+    check("Unlock: an anchor that belongs to a different expiry is ignored") {
+        val expiry = now + 5 * MIN
+        yes(UnlockRules.isUnlocked(expiry, now, anchor(expiry - MIN, 0), boot, 99 * MIN), "falls back to the wall rule")
+    }
+    check("Unlock: the 240-minute cap (an expiry further out than a grant could make is treated as expired)") {
+        yes(UnlockRules.isUnlocked(now + 240 * MIN, now, null, boot, 0), "exactly 240 minutes")
+        yes(!UnlockRules.isUnlocked(now + 240 * MIN + 1, now, null, boot, 0), "one ms over")
+        yes(!UnlockRules.isUnlocked(Long.MAX_VALUE, now, null, boot, 0), "tampered far-future expiry")
+        yes(!UnlockRules.isUnlocked(now + 4 * HOUR + MIN, now - 3 * HOUR, null, boot, 0), "clock stepped far back")
+    }
+    check("Unlock: a self-inconsistent anchor falls back to the wall rule (bad duration, no grant clock, elapsed before the grant)") {
+        val expiry = now + 5 * MIN
+        yes(UnlockRules.isUnlocked(expiry, now, anchor(expiry, 0, duration = 0), boot, 99 * MIN), "zero duration")
+        yes(UnlockRules.isUnlocked(expiry, now, anchor(expiry, 0, duration = 241 * MIN), boot, 99 * MIN), "duration over the cap")
+        yes(UnlockRules.isUnlocked(expiry, now, anchor(expiry, -1), boot, 99 * MIN), "no grant clock")
+        yes(UnlockRules.isUnlocked(expiry, now, anchor(expiry, 10 * MIN), boot, 5 * MIN), "elapsed before the grant")
+    }
+    check("Unlock.bootIdOf: boot count when readable, else wall time at boot to the minute") {
+        eq(UnlockRules.bootIdOf(12, now, 5_000), "c12", "count")
+        eq(UnlockRules.bootIdOf(0, now, 5_000), "c0", "zero is a real count")
+        eq(UnlockRules.bootIdOf(-1, 10 * MIN + 30_000, 30_000), "w10", "fallback")
+        yes(UnlockRules.bootIdOf(-1, now + 5 * MIN, 0) != UnlockRules.bootIdOf(-1, now, 0), "a wall step changes the fallback id")
+    }
+    check("Unlock.clampMinutes: held to 1..240") {
+        eq(UnlockRules.clampMinutes(0), 1, "zero")
+        eq(UnlockRules.clampMinutes(-9), 1, "negative")
+        eq(UnlockRules.clampMinutes(5), 5, "plain")
+        eq(UnlockRules.clampMinutes(10_000), 240, "huge")
+    }
+}
+
+private fun settingsTests() {
+    check("SettingsRules.clampInt: clamps to the range, rounds, rejects non-finite and non-numbers") {
+        eq(SettingsRules.clampInt(99, 0.0, 20.0), 20L, "over")
+        eq(SettingsRules.clampInt(-4, 0.0, 20.0), 0L, "under")
+        eq(SettingsRules.clampInt(2.5, 0.0, 20.0), 3L, "rounds half up")
+        eq(SettingsRules.clampInt(7L, 1.0, 240.0), 7L, "in range")
+        eq(SettingsRules.clampInt(Double.NaN, 0.0, 20.0), null, "NaN")
+        eq(SettingsRules.clampInt(Double.POSITIVE_INFINITY, 0.0, 20.0), null, "infinity")
+        eq(SettingsRules.clampInt("5", 0.0, 20.0), null, "string")
+        eq(SettingsRules.clampInt(true, 0.0, 20.0), null, "boolean")
+        eq(SettingsRules.clampInt(null, 0.0, 20.0), null, "null")
+    }
+    check("SettingsRules.clampInt: the engine's ranges (timer 10..900, pass 1..240, cooldown 0..240)") {
+        eq(SettingsRules.clampInt(1, 10.0, 900.0), 10L, "timer low")
+        eq(SettingsRules.clampInt(5000, 10.0, 900.0), 900L, "timer high")
+        eq(SettingsRules.clampInt(0, 1.0, 240.0), 1L, "pass low")
+        eq(SettingsRules.clampInt(1e18, 0.0, 240.0), 240L, "cooldown high")
+    }
+    check("SettingsRules.clampNumber: bounds and non-finite") {
+        eq(SettingsRules.clampNumber(3.25, 0.0, 100.0), 3.25, "in range keeps fraction")
+        eq(SettingsRules.clampNumber(-1.0, 0.0, 100.0), 0.0, "under")
+        eq(SettingsRules.clampNumber(1e9, 0.0, 100_000.0), 100_000.0, "over")
+        eq(SettingsRules.clampNumber(Double.NaN, 0.0, 1.0), null, "NaN")
+    }
+    check("SettingsRules.isTime: 24-hour HH:MM only") {
+        for (ok in listOf("00:00", "09:05", "18:30", "23:59")) yes(SettingsRules.isTime(ok), "$ok valid")
+        for (bad in listOf("24:00", "7:30", "12:60", "12:5", "1230", "12:30:00", "", " 12:30", "ab:cd")) yes(!SettingsRules.isTime(bad), "'$bad' invalid")
+    }
+    check("SettingsRules.isClean: control characters and bidi marks are hostile, ordinary text is not") {
+        yes(SettingsRules.isClean("Pizza Place \u00e9 \uD83C\uDF55"), "ordinary text and emoji")
+        yes(!SettingsRules.isClean("a\u0000b"), "NUL")
+        yes(!SettingsRules.isClean("a\nb"), "newline is a control char")
+        yes(!SettingsRules.isClean("evil\u202Egnp.exe"), "RLO override")
+        yes(!SettingsRules.isClean("x\u2066y"), "isolate")
+        yes(!SettingsRules.isClean("x\u200Fy"), "RLM")
+        yes(!SettingsRules.isClean("\uFEFFx"), "BOM")
+    }
+}
+
+private fun scheduleTests() {
+    fun at(h: Int, m: Int) = h * 60 + m
+
+    check("Schedule.parseMinutes: valid, invalid and boundary times") {
+        eq(Schedule.parseMinutes("18:30"), 1110, "18:30")
+        eq(Schedule.parseMinutes("00:00"), 0, "midnight")
+        eq(Schedule.parseMinutes("23:59"), 1439, "last minute")
+        eq(Schedule.parseMinutes("24:00"), null, "24:00")
+        eq(Schedule.parseMinutes("12:60"), null, "minute 60")
+        eq(Schedule.parseMinutes("12"), null, "no colon")
+        eq(Schedule.parseMinutes("1:2:3"), null, "three parts")
+        eq(Schedule.parseMinutes("ab:cd"), null, "letters")
+        eq(Schedule.parseMinutes(""), null, "empty")
+    }
+    check("Schedule: scheduling off is always active") {
+        yes(Schedule.withinWindow(false, "18:00", "23:00", at(3, 0)), "off")
+    }
+    check("Schedule: a same-day window is inclusive at the start and exclusive at the end") {
+        yes(!Schedule.withinWindow(true, "18:00", "23:00", at(17, 59)), "before")
+        yes(Schedule.withinWindow(true, "18:00", "23:00", at(18, 0)), "start")
+        yes(Schedule.withinWindow(true, "18:00", "23:00", at(22, 59)), "last minute")
+        yes(!Schedule.withinWindow(true, "18:00", "23:00", at(23, 0)), "end")
+    }
+    check("Schedule: an overnight window (22:00-02:00) wraps past midnight") {
+        yes(!Schedule.withinWindow(true, "22:00", "02:00", at(21, 59)), "21:59")
+        yes(Schedule.withinWindow(true, "22:00", "02:00", at(22, 0)), "22:00")
+        yes(Schedule.withinWindow(true, "22:00", "02:00", at(23, 59)), "23:59")
+        yes(Schedule.withinWindow(true, "22:00", "02:00", at(0, 0)), "00:00")
+        yes(Schedule.withinWindow(true, "22:00", "02:00", at(1, 59)), "01:59")
+        yes(!Schedule.withinWindow(true, "22:00", "02:00", at(2, 0)), "02:00 exclusive")
+        yes(!Schedule.withinWindow(true, "22:00", "02:00", at(12, 0)), "midday")
+    }
+    check("Schedule: a window ending at midnight (20:00-00:00) covers the evening") {
+        yes(Schedule.withinWindow(true, "20:00", "00:00", at(23, 59)), "23:59")
+        yes(!Schedule.withinWindow(true, "20:00", "00:00", at(0, 0)), "00:00")
+    }
+    check("Schedule: start == end is the whole day, as the engine's windowActive reads it") {
+        for (m in listOf(0, 359, 360, 1080, 1439)) yes(Schedule.withinWindow(true, "06:00", "06:00", m), "minute $m")
+    }
+    check("Schedule: a malformed window fails toward blocking, never toward off") {
+        yes(Schedule.withinWindow(true, "bogus", "23:00", at(3, 0)), "bad start")
+        yes(Schedule.withinWindow(true, "18:00", "24:00", at(3, 0)), "bad end")
+        yes(Schedule.withinWindow(true, "", "", at(3, 0)), "empty")
+    }
+}
+
+private fun breakerFixTests() {
+    check("CountRules: counts above Int.MAX do not wrap") {
+        eq(CountRules.nextCount(3000000000L), 3000000001L, "long")
+        eq(CountRules.nextCount("\"3000000000\""), 3000000001L, "quoted text")
+        eq(CountRules.nextCount(2147483647), 2147483648L, "Int.MAX + 1")
+    }
+    check("CountRules: unusable or extreme values read as 0 and cap at 1e12") {
+        eq(CountRules.nextCount(null), 1L, "null")
+        eq(CountRules.nextCount("abc"), 1L, "text")
+        eq(CountRules.nextCount(-5), 1L, "negative")
+        eq(CountRules.nextCount(Double.NaN), 1L, "NaN")
+        eq(CountRules.nextCount(Double.POSITIVE_INFINITY), 1L, "infinity")
+        eq(CountRules.nextCount(1.0e12), CountRules.MAX_COUNT, "cap")
+        eq(CountRules.nextCount(1.0e30), CountRules.MAX_COUNT, "huge")
+    }
+    check("PassLimitChange: a pending Long above Int.MAX clamps, never wraps to 0 (off)") {
+        val p = PassLimitChange.pendingFrom(4294967296L, 4294967326L, 1L, 1_000L)!!
+        eq(p.limit, PassLimit.MAX_DAILY_LIMIT, "limit")
+        eq(p.cooldown, PassLimit.MAX_COOLDOWN_MINUTES, "cooldown")
+        eq(PassLimitChange.clampNumber(-3L, 20), 0, "negative")
+        eq(PassLimitChange.clampNumber(Double.NaN, 20), 0, "NaN")
+    }
+    check("Schedule: parseMinutes accepts only core's TIME_PATTERN shapes") {
+        eq(Schedule.parseMinutes("7:05"), 425, "7:05")
+        eq(Schedule.parseMinutes("07:05"), 425, "07:05")
+        eq(Schedule.parseMinutes("23:59"), 1439, "23:59")
+        listOf("7:5", "+7:+5", "-0:-0", "07:005", "7:+5", "24:00", "7:60", "007:05", "7:05\n", "").forEach {
+            yes(Schedule.parseMinutes(it) == null, "rejects '$it'")
+        }
+        yes(Schedule.withinWindow(true, "7:5", "23:00", 180), "malformed keeps blocking")
+    }
+}
+
+private fun foregroundRecheckTests() {
+    val off = "18:00"; val end = "23:00"
+    fun d(exp: Long?, sched: Boolean = false, nowMin: Int = 600, into: Long = 0L) =
+        ForegroundRecheck.nextDelayMs(exp, 1_000_000L, sched, off, end, nowMin, into)
+    check("ForegroundRecheck: no unlock and no schedule has nothing to wait for") { eq(d(null), null, "none") }
+    check("ForegroundRecheck: a live unlock re-checks just after its expiry") { eq(d(1_000_000L + 120_000L), 120_250L, "delay") }
+    check("ForegroundRecheck: an expired unlock needs no timer") { eq(d(999_999L), null, "expired") }
+    check("ForegroundRecheck: an implausibly far expiry is ignored (tampered record)") {
+        eq(d(1_000_000L + UnlockRules.MAX_UNLOCK_MS + 1), null, "far")
+    }
+    check("ForegroundRecheck: a long unlock is capped so a stepped clock is noticed") {
+        eq(d(1_000_000L + 3_600_000L), ForegroundRecheck.MAX_DELAY_MS, "cap")
+    }
+    check("ForegroundRecheck: the delay never drops below the floor") { eq(d(1_000_000L + 10L), ForegroundRecheck.MIN_DELAY_MS, "floor") }
+    check("ForegroundRecheck: schedule opening in 5 minutes is sooner than a long unlock") {
+        eq(d(1_000_000L + 3_600_000L, true, 17 * 60 + 55, 30_000L), 270_250L, "boundary")
+    }
+    check("ForegroundRecheck: an unlock ending sooner than the schedule wins") {
+        eq(d(1_000_000L + 60_000L, true, 600), 60_250L, "unlock")
+    }
+    check("ForegroundRecheck: inside the window with no unlock needs no timer") { eq(d(null, true, 19 * 60), null, "inside") }
+    check("ForegroundRecheck: an overnight window opening after midnight wraps") {
+        eq(ForegroundRecheck.nextDelayMs(null, 0L, true, "22:00", "02:00", 21 * 60 + 59, 59_000L), 1_250L, "wrap")
+    }
+    check("ForegroundRecheck: a malformed or all-day schedule schedules nothing") {
+        eq(ForegroundRecheck.nextDelayMs(null, 0L, true, "7:5", "23:00", 100, 0L), null, "malformed")
+        eq(ForegroundRecheck.nextDelayMs(null, 0L, true, "10:00", "10:00", 100, 0L), null, "all day")
+    }
+}
+
+fun main() {
+    println("TAP version 13")
+    passLimitTests()
+    passLimitChangeTests()
+    unlockTests()
+    settingsTests()
+    scheduleTests()
+    foregroundRecheckTests()
+    breakerFixTests()
+    println("1..$total")
+    println("# tests $total")
+    println("# pass ${total - failures}")
+    println("# fail $failures")
+    if (failures > 0) exitProcess(1)
+}
