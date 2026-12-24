@@ -736,11 +736,43 @@ private fun crossPlatformTests() {
     }
 }
 
+private fun unlockLatchTests() {
+    val ok = { r: String -> r.startsWith("ok") }
+    check("UnlockLatch: a second call returns the first grant without granting again") {
+        val l = UnlockLatch(); var spent = 0
+        val a = l.once(ok) { spent++; "ok1" }
+        val b = l.once(ok) { spent++; "ok2" }
+        eq(a, "ok1"); eq(b, "ok1"); eq(spent, 1, "passes spent")
+    }
+    check("UnlockLatch: a refusal is not latched and spends nothing") {
+        val l = UnlockLatch(); var calls = 0
+        eq(l.once(ok) { calls++; "no" }, "no")
+        yes(!l.isGranted(), "refusal must not latch")
+        eq(l.once(ok) { calls++; "ok" }, "ok")
+        eq(l.once(ok) { calls++; "ok-again" }, "ok")
+        eq(calls, 2, "grant attempts")
+    }
+    check("UnlockLatch: reset opens the latch for a new block event") {
+        val l = UnlockLatch()
+        l.once(ok) { "ok1" }; l.reset()
+        eq(l.once(ok) { "ok2" }, "ok2")
+    }
+    check("UnlockLatch: snapshot/restore survives recreation") {
+        val a = UnlockLatch(); a.once(ok) { "ok1" }
+        val b = UnlockLatch(); b.restore(a.snapshot())
+        var spent = 0
+        eq(b.once(ok) { spent++; "ok2" }, "ok1"); eq(spent, 0, "passes spent")
+        val c = UnlockLatch(); c.restore(null)
+        yes(!c.isGranted(), "null snapshot restores nothing")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
     passLimitChangeTests()
     unlockTests()
+    unlockLatchTests()
     settingsTests()
     scheduleTests()
     crossPlatformTests()
