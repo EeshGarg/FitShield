@@ -513,6 +513,36 @@ private fun breakerFixTests() {
     }
 }
 
+private fun foregroundRecheckTests() {
+    val off = "18:00"; val end = "23:00"
+    fun d(exp: Long?, sched: Boolean = false, nowMin: Int = 600, into: Long = 0L) =
+        ForegroundRecheck.nextDelayMs(exp, 1_000_000L, sched, off, end, nowMin, into)
+    check("ForegroundRecheck: no unlock and no schedule has nothing to wait for") { eq(d(null), null, "none") }
+    check("ForegroundRecheck: a live unlock re-checks just after its expiry") { eq(d(1_000_000L + 120_000L), 120_250L, "delay") }
+    check("ForegroundRecheck: an expired unlock needs no timer") { eq(d(999_999L), null, "expired") }
+    check("ForegroundRecheck: an implausibly far expiry is ignored (tampered record)") {
+        eq(d(1_000_000L + UnlockRules.MAX_UNLOCK_MS + 1), null, "far")
+    }
+    check("ForegroundRecheck: a long unlock is capped so a stepped clock is noticed") {
+        eq(d(1_000_000L + 3_600_000L), ForegroundRecheck.MAX_DELAY_MS, "cap")
+    }
+    check("ForegroundRecheck: the delay never drops below the floor") { eq(d(1_000_000L + 10L), ForegroundRecheck.MIN_DELAY_MS, "floor") }
+    check("ForegroundRecheck: schedule opening in 5 minutes is sooner than a long unlock") {
+        eq(d(1_000_000L + 3_600_000L, true, 17 * 60 + 55, 30_000L), 270_250L, "boundary")
+    }
+    check("ForegroundRecheck: an unlock ending sooner than the schedule wins") {
+        eq(d(1_000_000L + 60_000L, true, 600), 60_250L, "unlock")
+    }
+    check("ForegroundRecheck: inside the window with no unlock needs no timer") { eq(d(null, true, 19 * 60), null, "inside") }
+    check("ForegroundRecheck: an overnight window opening after midnight wraps") {
+        eq(ForegroundRecheck.nextDelayMs(null, 0L, true, "22:00", "02:00", 21 * 60 + 59, 59_000L), 1_250L, "wrap")
+    }
+    check("ForegroundRecheck: a malformed or all-day schedule schedules nothing") {
+        eq(ForegroundRecheck.nextDelayMs(null, 0L, true, "7:5", "23:00", 100, 0L), null, "malformed")
+        eq(ForegroundRecheck.nextDelayMs(null, 0L, true, "10:00", "10:00", 100, 0L), null, "all day")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -520,6 +550,7 @@ fun main() {
     unlockTests()
     settingsTests()
     scheduleTests()
+    foregroundRecheckTests()
     breakerFixTests()
     println("1..$total")
     println("# tests $total")

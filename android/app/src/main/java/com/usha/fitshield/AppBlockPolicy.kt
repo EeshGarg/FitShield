@@ -162,6 +162,22 @@ object AppBlockPolicy {
         return UnlockRules.isUnlocked(expiry, System.currentTimeMillis(), anchor, bootId(context), SystemClock.elapsedRealtime())
     }
 
+    /**
+     * Milliseconds until the foreground [brand] should be evaluated again (its unlock
+     * ending, or the schedule window opening), or null when nothing is pending.
+     * The arithmetic is [ForegroundRecheck].
+     */
+    fun recheckDelayMs(context: Context, brand: PackageBlocklist.Brand): Long? {
+        val p = prefs(context)
+        val now = System.currentTimeMillis()
+        val cal = Calendar.getInstance().apply { timeInMillis = now }
+        return ForegroundRecheck.nextDelayMs(
+            unlockExpiry(context, brand.brandId), now,
+            bool(p, "scheduleEnabled", false), str(p, "scheduleStart", "18:00"), str(p, "scheduleEnd", "23:00"),
+            cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE),
+            (cal.get(Calendar.SECOND) * 1000 + cal.get(Calendar.MILLISECOND)).toLong())
+    }
+
     /** When [brandId]'s temporary unlock expires, or null when it has none. */
     private fun unlockExpiry(context: Context, brandId: String): Long? {
         val expiry = unlocks(prefs(context)).optLong(brandId, 0L)
