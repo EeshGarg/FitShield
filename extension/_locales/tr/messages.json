@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Kendi sitelerinizi ekleyin ve tek tek devre dışı bırakın."
   },
-  "popupScheduleLabel": {
-    "message": "Engelle only during programd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Yemek bütçeleri, gece geç saat siparişleri veya çalışma saatleri için kullanışlıdır."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Engelleme resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 teslimat siteleri enabled."
@@ -196,9 +190,6 @@
   },
   "blockByCountryLabel": {
     "message": "Ülkeye göre engelle"
-  },
-  "blockByCountryHint": {
-    "message": "Ara by ülke name or code, e.g. \"United\" or \"US\". Enabling a ülke engelles every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Ara ülkeler…"
@@ -613,5 +604,38 @@
   },
   "customSitesLimitReached": {
     "message": "$1 özel site sınırına ulaştınız. Başka bir site eklemek için birini kaldırın."
+  },
+  "passLimitHeading": {
+    "message": "Geçiş sınırları"
+  },
+  "passDailyLimitLabel": {
+    "message": "Günlük geçiş sayısı"
+  },
+  "passDailyLimitHelp": {
+    "message": "Her gün kaç geçici geçiş alabileceğiniz. 0 sınır yok demektir."
+  },
+  "passCooldownLabel": {
+    "message": "Geçişler arası bekleme (dakika)"
+  },
+  "passCooldownHelp": {
+    "message": "İki geçiş arasındaki en kısa süre. 0 bekleme yok demektir."
+  },
+  "passesLeftToday": {
+    "message": "Bugün kalan geçiş: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Bugünkü geçişlerinizi kullandınız. Daha fazlası saat $1'de kullanılabilir."
+  },
+  "passCooldownActive": {
+    "message": "Sonraki geçiş saat $1'de kullanılabilir."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield açık, ancak şu an zamanlanmış saatlerinizin dışında. Bir sonraki zamanlanmış aralıkta yeniden engelleyecek."
+  },
+  "passLimitLoosenNote": {
+    "message": "Sınırı artırmak veya kapatmak gece yarısı yürürlüğe girer. Daha sıkı sınırlar hemen uygulanır."
+  },
+  "passLimitPending": {
+    "message": "Gevşettiğiniz sınır saat $1'de yürürlüğe girecek."
   }
 }

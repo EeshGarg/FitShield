@@ -781,5 +781,38 @@
   },
   "customSitesLimitReached": {
     "message": "ଆପଣ $1 କଷ୍ଟମ୍ ସାଇଟ୍ ସୀମାରେ ପହଞ୍ଚିଛନ୍ତି। ଅନ୍ୟଟିଏ ଯୋଡିବାକୁ ଗୋଟିଏ ହଟାନ୍ତୁ।"
+  },
+  "passLimitHeading": {
+    "message": "ପାସ୍ ସୀମା"
+  },
+  "passDailyLimitLabel": {
+    "message": "ଦିନକୁ ପାସ୍"
+  },
+  "passDailyLimitHelp": {
+    "message": "ଆପଣ ପ୍ରତିଦିନ କେତୋଟି ଅସ୍ଥାୟୀ ପାସ୍ ନେଇପାରିବେ। 0 ମାନେ ସୀମା ନାହିଁ।"
+  },
+  "passCooldownLabel": {
+    "message": "ପାସ୍ ମଧ୍ୟରେ ଅପେକ୍ଷା (ମିନିଟ୍)"
+  },
+  "passCooldownHelp": {
+    "message": "ଦୁଇଟି ପାସ୍ ମଧ୍ୟରେ ସର୍ବନିମ୍ନ ସମୟ। 0 ମାନେ ଅପେକ୍ଷା ନାହିଁ।"
+  },
+  "passesLeftToday": {
+    "message": "ଆଜି ବାକି ପାସ୍: $2 ମଧ୍ୟରୁ $1"
+  },
+  "passLimitReached": {
+    "message": "ଆପଣ ଆଜିର ପାସ୍ ବ୍ୟବହାର କରିସାରିଛନ୍ତି। ଅଧିକ $1 ରେ ଉପଲବ୍ଧ ହେବ।"
+  },
+  "passCooldownActive": {
+    "message": "ପରବର୍ତ୍ତୀ ପାସ୍ $1 ରେ ଉପଲବ୍ଧ ହେବ।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ଚାଲୁ ଅଛି, କିନ୍ତୁ ଏହା ଆପଣଙ୍କ ନିର୍ଦ୍ଧାରିତ ସମୟ ବାହାରେ। ପରବର୍ତ୍ତୀ ନିର୍ଦ୍ଧାରିତ ସମୟରେ ଏହା ପୁଣି ଅବରୋଧ କରିବ।"
+  },
+  "passLimitLoosenNote": {
+    "message": "ସୀମା ବଢ଼ାଇବା କିମ୍ବା ବନ୍ଦ କରିବା ମଧ୍ୟରାତ୍ରିରେ ଲାଗୁ ହୁଏ। କଡ଼ା ସୀମା ତୁରନ୍ତ ଲାଗୁ ହୁଏ।"
+  },
+  "passLimitPending": {
+    "message": "ଆପଣଙ୍କ ଶିଥିଳ ସୀମା $1 ରେ ଲାଗୁ ହେବ।"
   }
 }

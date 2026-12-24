@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Pievienojiet savas vietnes un atspējojiet tās atsevišķi."
   },
-  "popupScheduleLabel": {
-    "message": "Bloķēt only during grafiksd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Noderīgi ēdienu budžetiem, vēlām pasūtījumiem vai darba laikam."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Bloķēšana resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 piegādes vietnes enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Bloķēt pēc valsts"
-  },
-  "blockByCountryHint": {
-    "message": "Meklēt by valsts name or code, e.g. \"United\" or \"US\". Enabling a valsts bloķēts every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Meklēt valstis…"
@@ -616,5 +607,38 @@
   },
   "customSitesLimitReached": {
     "message": "Jūs esat sasniedzis $1 pielāgoto vietņu ierobežojumu. Noņemiet vienu, lai pievienotu citu."
+  },
+  "passLimitHeading": {
+    "message": "Caurlaižu ierobežojumi"
+  },
+  "passDailyLimitLabel": {
+    "message": "Caurlaides dienā"
+  },
+  "passDailyLimitHelp": {
+    "message": "Cik pagaidu caurlaižu varat izmantot katru dienu. 0 nozīmē bez ierobežojuma."
+  },
+  "passCooldownLabel": {
+    "message": "Gaidīšana starp caurlaidēm (minūtes)"
+  },
+  "passCooldownHelp": {
+    "message": "Mazākais laiks starp divām caurlaidēm. 0 nozīmē bez gaidīšanas."
+  },
+  "passesLeftToday": {
+    "message": "Šodien atlikušās caurlaides: $1 no $2"
+  },
+  "passLimitReached": {
+    "message": "Esat izmantojis šodienas caurlaides. Vairāk būs pieejamas plkst. $1."
+  },
+  "passCooldownActive": {
+    "message": "Nākamā caurlaide būs pieejama plkst. $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ir ieslēgts, bet šobrīd ir ārpus jūsu ieplānotajām stundām. Tas atkal bloķēs nākamajā ieplānotajā laikā."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ierobežojuma palielināšana vai izslēgšana stājas spēkā pusnaktī. Stingrāki ierobežojumi stājas spēkā uzreiz."
+  },
+  "passLimitPending": {
+    "message": "Jūsu atvieglotais ierobežojums stāsies spēkā plkst. $1."
   }
 }
