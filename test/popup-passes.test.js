@@ -539,6 +539,33 @@ test("nothing pending means no prompt at all", async () => {
   assert.equal(page.find("madePrompt").hidden, true, "FitShield never chases an answer it has not earned");
 });
 
+test("'not this time' asks the worker to clear the prompt instead of writing storage itself", async () => {
+  const store = {
+    uiLanguage: "en",
+    pendingAlternatives: [{ id: "naan-pizza", at: Date.now() - HOUR }]
+  };
+  const page = renderPopup(store, blockStateWith({}));
+  assert.ok(await waitFor(() => page.find("madePrompt").dataset.alternativeId === "naan-pizza"), "the prompt shows");
+
+  const writes = [];
+  const set = page.sandbox.chrome.storage.local.set;
+  page.sandbox.chrome.storage.local.set = async (obj) => { writes.push(Object.keys(obj)); return set(obj); };
+
+  page.find("dismissMade").click();
+  assert.ok(
+    await waitFor(() => page.sent.some((m) => m.type === "dismissAlternativeMade")),
+    "the popup must hand the clear to the worker, which serialises it with the block page's writes"
+  );
+
+  const message = page.sent.find((m) => m.type === "dismissAlternativeMade");
+  assert.equal(message.id, "naan-pizza");
+  assert.equal(page.find("madePrompt").hidden, true);
+  assert.ok(
+    !writes.some((keys) => keys.includes("pendingAlternatives")),
+    "a write from the popup races the worker's own writes to the same list"
+  );
+});
+
 // ===========================================================================
 // Compact DOM
 // ===========================================================================

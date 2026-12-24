@@ -102,3 +102,57 @@ test("two alternatives dismissed at the same moment both stay dismissed", async 
 
   assert.deepEqual(plain(bg.store.dismissedAlternatives).sort(), ["egg-fried-rice", "naan-pizza"]);
 });
+
+// "Not this time" on the popup's "did you make it?" prompt used to be the popup's
+// own read-modify-write of pendingAlternatives, outside the worker's queue. A
+// choice made on a block page while the popup was clearing another vanished.
+// It is now a worker message on the same queue.
+
+test("saying 'not this time' while another alternative is chosen keeps the new one", async () => {
+  const now = Date.now();
+  const bg = await gatedWorker("pendingAlternatives", {
+    pendingAlternatives: [{ id: "naan-pizza", at: now - 60 * 1000 }]
+  });
+
+  const both = Promise.all([
+    bg.message({ type: "dismissAlternativeMade", id: "naan-pizza" }),
+    bg.message({ type: "recordAlternativeSelected", id: "egg-fried-rice" })
+  ]);
+  await releaseAll(bg);
+  await both;
+
+  assert.deepEqual(plain(bg.store.pendingAlternatives).map((item) => item.id), ["egg-fried-rice"]);
+});
+
+test("'not this time' clears the prompt and counts nothing", async () => {
+  const now = Date.now();
+  const bg = loadBackground({
+    pendingAlternatives: [{ id: "naan-pizza", at: now - 60 * 1000 }, { id: "egg-fried-rice", at: now - 30 * 1000 }]
+  });
+  await bg.context.queueRefreshBlockingState();
+  const statsBefore = JSON.stringify(bg.store.stats || {});
+
+  const response = await bg.message({ type: "dismissAlternativeMade", id: "egg-fried-rice" });
+
+  assert.equal(response.ok, true);
+  assert.deepEqual(plain(bg.store.pendingAlternatives).map((item) => item.id), ["naan-pizza"]);
+  assert.equal(JSON.stringify(bg.store.stats || {}), statsBefore, "dismissing is not an event");
+});
+
+test("a web page cannot clear the 'did you make it?' prompt", async () => {
+  const now = Date.now();
+  const bg = loadBackground({ pendingAlternatives: [{ id: "naan-pizza", at: now - 60 * 1000 }] });
+  await bg.context.queueRefreshBlockingState();
+
+  const response = await new Promise((resolve) => {
+    const handled = bg.listeners.message(
+      { type: "dismissAlternativeMade", id: "naan-pizza" },
+      { id: "evil", url: "https://evil.example/page" },
+      resolve
+    );
+    if (!handled) resolve({ ok: false });
+  });
+
+  assert.equal(response.ok, false);
+  assert.deepEqual(plain(bg.store.pendingAlternatives).map((item) => item.id), ["naan-pizza"]);
+});

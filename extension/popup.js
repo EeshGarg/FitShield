@@ -824,12 +824,6 @@ async function renderMadePrompt() {
   madePrompt.hidden = false;
 }
 
-async function clearPending(id) {
-  const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
-  const pending = Array.isArray(pendingAlternatives) ? pendingAlternatives : [];
-  await chrome.storage.local.set({ pendingAlternatives: pending.filter((item) => item && item.id !== id) });
-}
-
 if (markMadeButton) {
   markMadeButton.addEventListener("click", async () => {
     const id = madePrompt.dataset.alternativeId;
@@ -851,7 +845,14 @@ if (dismissMadeButton) {
     // not something FitShield keeps a number for.
     const id = madePrompt.dataset.alternativeId;
     madePrompt.hidden = true;
-    await clearPending(id);
+
+    // The worker clears it, on the same queue as the block page's writes to the
+    // same list, so a choice made at this moment is not lost.
+    try {
+      await chrome.runtime.sendMessage({ type: "dismissAlternativeMade", id });
+    } catch (error) {
+      console.error("Failed to clear the pending alternative:", error);
+    }
   });
 }
 
