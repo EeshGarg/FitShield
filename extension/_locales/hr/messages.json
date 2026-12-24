@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Sljedeća propusnica dostupna je u $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Iskoristili ste današnje propusnice."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Sljedeća propusnica još nije dostupna."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield je uključen, ali ovo je izvan vaših zakazanih sati. Ponovno će blokirati u vašem sljedećem zakazanom razdoblju."
   },

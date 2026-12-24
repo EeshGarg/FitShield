@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "შემდეგი საშვი ხელმისაწვდომი იქნება $1-ზე."
   },
+  "passLimitReachedNoTime": {
+    "message": "დღევანდელი საშვები გამოიყენეთ."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "შემდეგი საშვი ჯერ არ არის ხელმისაწვდომი."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ჩართულია, მაგრამ ეს თქვენი დაგეგმილი საათების გარეთაა. ის კვლავ დაბლოკავს შემდეგ დაგეგმილ პერიოდში."
   },

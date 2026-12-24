@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Næste pas er tilgængeligt kl. $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Du har brugt dagens pas."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Næste pas er ikke tilgængeligt endnu."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield er slået til, men det er uden for dine planlagte timer. Det blokerer igen i dit næste planlagte vindue."
   },

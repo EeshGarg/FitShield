@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Il-pass li jmiss ikun disponibbli fil-$1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Użajt il-passi ta' llum."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Il-pass li jmiss għadu mhux disponibbli."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield huwa mixgħul, imma dan huwa barra mis-sigħat skedati tiegħek. Se jibblokka mill-ġdid fit-tieqa skedata li jmiss."
   },

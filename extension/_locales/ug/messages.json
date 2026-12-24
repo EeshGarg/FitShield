@@ -785,6 +785,12 @@
   "passCooldownActive": {
     "message": "كېيىنكى پاس $1 دە ئىشلىتىشكە بولىدۇ."
   },
+  "passLimitReachedNoTime": {
+    "message": "بۈگۈنكى پاسلارنى ئىشلىتىپ بولدىڭىز."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "كېيىنكى پاسنى ھازىرچە ئىشلىتىشكە بولمايدۇ."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ئوچۇق، لېكىن بۇ سىز بەلگىلىگەن ۋاقىتتىن سىرتىدا. كېيىنكى بەلگىلەنگەن ۋاقىتتا قايتا توسىدۇ."
   },

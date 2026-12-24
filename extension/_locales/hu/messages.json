@@ -629,6 +629,12 @@
   "passCooldownActive": {
     "message": "A következő belépő ekkor lesz elérhető: $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Felhasználta a mai belépőket."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "A következő belépő még nem érhető el."
+  },
   "statusOutsideScheduleWindows": {
     "message": "A FitShield be van kapcsolva, de ez a beütemezett óráidon kívül van. A következő beütemezett időszakban újra blokkolni fog."
   },

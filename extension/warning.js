@@ -355,10 +355,9 @@ function passLimitMessage() {
   const at = formatClock(state.context.nextPassAt);
   if (!at) {
     // Still refused (so Continue stays locked), just without a time to name.
-    // English until localization adds passLimitReachedNoTime / passCooldownActiveNoTime.
     return reason === "daily-limit"
-      ? "You've used today's passes."
-      : "The next pass is not available yet.";
+      ? tOr("passLimitReachedNoTime", "You've used today's passes.", [])
+      : tOr("passCooldownActiveNoTime", "The next pass is not available yet.", []);
   }
   return reason === "daily-limit"
     ? tOr("passLimitReached", "You've used today's passes. More are available at $1.", [at])

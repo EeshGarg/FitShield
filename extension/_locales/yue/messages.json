@@ -710,6 +710,12 @@
   "passCooldownActive": {
     "message": "下一個通行證會喺 $1 提供。"
   },
+  "passLimitReachedNoTime": {
+    "message": "你已經用晒今日嘅通行證。"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "下一個通行證暫時未有。"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield 已開啟,不過依家喺你設定嘅時段以外。下一個設定時段嘅時候會再封鎖。"
   },

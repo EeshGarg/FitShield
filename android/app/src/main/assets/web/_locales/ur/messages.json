@@ -899,6 +899,12 @@
   "passCooldownActive": {
     "message": "اگلا پاس $1 پر دستیاب ہوگا۔"
   },
+  "passLimitReachedNoTime": {
+    "message": "آپ آج کے پاسز استعمال کر چکے ہیں۔"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "اگلا پاس ابھی دستیاب نہیں ہے۔"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield آن ہے، لیکن یہ آپ کے مقررہ اوقات سے باہر ہے۔ یہ اگلی مقررہ مدت میں دوبارہ بلاک کرے گا۔"
   },

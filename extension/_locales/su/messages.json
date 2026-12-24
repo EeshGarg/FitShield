@@ -848,6 +848,12 @@
   "passCooldownActive": {
     "message": "Pas salajengna sadia jam $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Anjeun geus ngagunakeun pas poé ieu."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pas salajengna acan sadia."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield hurung, tapi ayeuna di luar jam anu dijadwalkeun. Éta bakal meungpeuk deui dina jadwal salajengna."
   },

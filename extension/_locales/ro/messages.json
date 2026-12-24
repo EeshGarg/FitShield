@@ -635,6 +635,12 @@
   "passCooldownActive": {
     "message": "Următorul permis va fi disponibil la $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Ai folosit permisele de azi."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Următorul permis nu este încă disponibil."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield este pornit, dar acesta este în afara orelor tale programate. Va bloca din nou în următoarea fereastră programată."
   },

@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Seuraava kulkulupa on saatavilla klo $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Olet käyttänyt tämän päivän kulkuluvat."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Seuraava kulkulupa ei ole vielä saatavilla."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield on päällä, mutta nyt ollaan ajastettujen tuntiesi ulkopuolella. Se alkaa estää uudelleen seuraavassa ajastetussa jaksossa."
   },

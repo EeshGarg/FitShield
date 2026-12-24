@@ -629,6 +629,12 @@
   "passCooldownActive": {
     "message": "Kitas leidimas bus galimas $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Šiandienos leidimus panaudojote."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Kitas leidimas dar nėra galimas."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield įjungtas, bet dabar ne jūsų suplanuotos valandos. Jis vėl blokuos kitu suplanuotu laikotarpiu."
   },

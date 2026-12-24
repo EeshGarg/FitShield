@@ -884,6 +884,12 @@
   "passCooldownActive": {
     "message": "ቀጣዩ ማለፊያ በ$1 ይገኛል።"
   },
+  "passLimitReachedNoTime": {
+    "message": "የዛሬውን ማለፊያዎች ተጠቅመዋል።"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ቀጣዩ ማለፊያ እስካሁን አይገኝም።"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield በርቷል፣ ነገር ግን ይህ ከተያዘለት ሰዓትዎ ውጭ ነው። በሚቀጥለው የተያዘለት ጊዜ እንደገና ያግዳል።"
   },

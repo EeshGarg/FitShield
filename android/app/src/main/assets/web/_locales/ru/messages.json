@@ -572,6 +572,12 @@
   "passCooldownActive": {
     "message": "Следующий пропуск будет доступен в $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Вы использовали пропуски на сегодня."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Следующий пропуск пока недоступен."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield включён, но сейчас вне ваших запланированных часов. Он снова начнёт блокировать в следующем запланированном окне."
   },

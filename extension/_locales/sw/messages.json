@@ -908,6 +908,12 @@
   "passCooldownActive": {
     "message": "Pasi inayofuata itapatikana saa $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Umetumia pasi za leo."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pasi inayofuata bado haipatikani."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield imewashwa, lakini hii ni nje ya saa ulizopanga. Itazuia tena katika kipindi chako kijacho kilichopangwa."
   },

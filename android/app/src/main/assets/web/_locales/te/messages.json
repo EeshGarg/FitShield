@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "తదుపరి పాస్ $1కి అందుబాటులో ఉంటుంది."
   },
+  "passLimitReachedNoTime": {
+    "message": "మీరు ఈ రోజు పాస్‌లను ఉపయోగించారు."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "తదుపరి పాస్ ఇంకా అందుబాటులో లేదు."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ఆన్‌లో ఉంది, కానీ ఇది మీరు షెడ్యూల్ చేసిన సమయం వెలుపల ఉంది. తదుపరి షెడ్యూల్ చేసిన సమయంలో ఇది మళ్లీ బ్లాక్ చేస్తుంది."
   },

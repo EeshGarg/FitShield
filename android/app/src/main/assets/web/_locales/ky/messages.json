@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "Кийинки өтмөк $1 убагында жеткиликтүү болот."
   },
+  "passLimitReachedNoTime": {
+    "message": "Бүгүнкү өтмөктөрдү колдонуп бүттүңүз."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Кийинки өтмөк азырынча жеткиликтүү эмес."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield күйүк, бирок бул пландаштырылган саатыңыздан тышкары. Кийинки пландаштырылган убакытта кайра бөгөттөйт."
   },

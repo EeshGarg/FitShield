@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "Келесі билет $1 уақытында қолжетімді болады."
   },
+  "passLimitReachedNoTime": {
+    "message": "Бүгінгі билеттерді пайдаланып болдыңыз."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Келесі билет әлі қолжетімді емес."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield қосулы, бірақ қазір жоспарланған сағаттарыңыздан тыс. Келесі жоспарланған уақытта ол қайта бұғаттайды."
   },

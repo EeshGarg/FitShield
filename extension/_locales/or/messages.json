@@ -806,6 +806,12 @@
   "passCooldownActive": {
     "message": "ପରବର୍ତ୍ତୀ ପାସ୍ $1 ରେ ଉପଲବ୍ଧ ହେବ।"
   },
+  "passLimitReachedNoTime": {
+    "message": "ଆପଣ ଆଜିର ପାସ୍ ବ୍ୟବହାର କରିସାରିଛନ୍ତି।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ପରବର୍ତ୍ତୀ ପାସ୍ ଏପର୍ଯ୍ୟନ୍ତ ଉପଲବ୍ଧ ନାହିଁ।"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ଚାଲୁ ଅଛି, କିନ୍ତୁ ଏହା ଆପଣଙ୍କ ନିର୍ଦ୍ଧାରିତ ସମୟ ବାହାରେ। ପରବର୍ତ୍ତୀ ନିର୍ଦ୍ଧାରିତ ସମୟରେ ଏହା ପୁଣି ଅବରୋଧ କରିବ।"
   },

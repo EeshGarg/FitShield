@@ -629,6 +629,12 @@
   "passCooldownActive": {
     "message": "Sonraki geçiş saat $1'de kullanılabilir."
   },
+  "passLimitReachedNoTime": {
+    "message": "Bugünkü geçişlerinizi kullandınız."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Sonraki geçiş henüz kullanılabilir değil."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield açık, ancak şu an zamanlanmış saatlerinizin dışında. Bir sonraki zamanlanmış aralıkta yeniden engelleyecek."
   },

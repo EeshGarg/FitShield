@@ -899,6 +899,12 @@
   "passCooldownActive": {
     "message": "הכרטיס הבא יהיה זמין ב-$1."
   },
+  "passLimitReachedNoTime": {
+    "message": "השתמשת בכרטיסים של היום."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "הכרטיס הבא עדיין אינו זמין."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield פועל, אך זה מחוץ לשעות המתוזמנות שלך. הוא יחסום שוב בחלון המתוזמן הבא."
   },

@@ -911,6 +911,12 @@
   "passCooldownActive": {
     "message": "Der nächste Pass ist um $1 verfügbar."
   },
+  "passLimitReachedNoTime": {
+    "message": "Du hast die Pässe für heute aufgebraucht."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Der nächste Pass ist noch nicht verfügbar."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ist an, aber es ist außerhalb deiner geplanten Zeiten. Es blockiert wieder in deinem nächsten geplanten Zeitfenster."
   },

@@ -719,6 +719,12 @@
   "passCooldownActive": {
     "message": "次のパスは$1に利用できます。"
   },
+  "passLimitReachedNoTime": {
+    "message": "今日のパスを使い切りました。"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "次のパスはまだ利用できません。"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShieldはオンですが、現在は設定した時間帯の外です。次に設定した時間帯になると、再びブロックします。"
   },

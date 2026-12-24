@@ -629,6 +629,12 @@
   "passCooldownActive": {
     "message": "Hurrengo pasea eskuragarri egongo da: $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Gaurko paseak erabili dituzu."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Hurrengo pasea ez dago oraindik eskuragarri."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield aktibo dago, baina hau programatutako orduetatik kanpo dago. Hurrengo programatutako tartean berriro blokeatuko du."
   },
