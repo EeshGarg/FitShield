@@ -190,6 +190,8 @@ async function ensureBlocklistsLoaded() {
 let migrationPromise = null;
 // Migrated keys not yet written (ensureMigrated); overlaid on reads.
 let migratedFallback = null;
+// True while migrateState itself failed: storage is still the unmigrated profile.
+let migrationFailed = false;
 
 // Bring storage up to the current schema exactly once per worker generation.
 // An MV3 worker can be torn down at any moment, so this must be safe to run
@@ -235,10 +237,13 @@ async function ensureMigrated() {
       if (result.error) {
         // A failed migration leaves storage untouched. Blocking still works off
         // the legacy keys, so this degrades rather than breaks.
+        migrationFailed = true;
         FS_DIAG.migration = `failed: ${result.error}`;
         fsError("Storage migration failed — the profile was left untouched", result.error);
         return;
       }
+
+      migrationFailed = false;
 
       if (result.changed) {
         // Only changed keys: a newer user write must not be overwritten.
@@ -1213,9 +1218,19 @@ async function recordEvent(event, options) {
   await ensureMigrated();
 
   return queueStatsUpdate(async () => {
-    const { stats } = await chrome.storage.local.get(["stats"]);
+    // Until the migration has persisted, counting on the unmigrated profile would
+    // replace the legacy counters with a fresh stats object. Build on the
+    // migrated copy when we hold one, and skip the write if there is none.
+    if (migrationFailed) {
+      return { ok: true, recorded: false };
+    }
+    const stored = (await chrome.storage.local.get(["stats"])).stats;
+    const stats = migratedFallback && migratedFallback.stats ? migratedFallback.stats : stored;
     const next = FitShieldCore.applyStatEvent(stats, event, Date.now());
     await chrome.storage.local.set({ stats: next });
+    if (migratedFallback && migratedFallback.stats) {
+      migratedFallback.stats = next;
+    }
 
     return { ok: true, recorded: true, totals: next.totals };
   });
@@ -1905,6 +1920,16 @@ async function showOnboardingOrWhatsNew(reason) {
 chrome.runtime.onInstalled.addListener(async (details) => {
   try {
     await ensureMigrated();
+
+    // While the migration has not persisted, stamping the schema or writing
+    // defaulted stats/passes would orphan the legacy counters for good (the v1
+    // step never reruns on a v2 stamp). Leave storage alone; the next start retries.
+    if (migratedFallback || migrationFailed) {
+      fsError("onInstalled seed skipped: the storage migration has not persisted");
+      await queueRefreshBlockingState();
+      await showOnboardingOrWhatsNew(details && details.reason);
+      return;
+    }
 
     // Seed anything a brand-new profile needs, without overwriting an existing
     // one: every value is read first and only defaulted when absent.
