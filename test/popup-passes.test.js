@@ -57,6 +57,9 @@ function srcPath(rel) {
  * against `store`, with the worker answering getBlockState with `blockState`.
  * ambient.js is excluded: it is the decorative background and needs a canvas.
  */
+// Which element has keyboard focus in the popup stub.
+const focusState = { active: null };
+
 function renderPopup(store, blockState) {
   const dom = buildDocument(path.join(EXT, "popup.html"));
   const sent = [];
@@ -503,6 +506,25 @@ test("the did-you-make-it prompt names the alternative and roughly when it was c
   assert.equal(page.find("madePrompt").dataset.alternativeId, "naan-pizza");
 });
 
+test("answering the did-you-make-it prompt leaves focus somewhere useful, not on the popup body", async () => {
+  for (const answer of ["markMade", "dismissMade"]) {
+    const store = { uiLanguage: "en", pendingAlternatives: [{ id: "naan-pizza", at: Date.now() - HOUR }] };
+    const page = renderPopup(store, blockStateWith({}));
+    assert.ok(await waitFor(() => page.find("madePrompt").hidden === false), "the prompt is shown");
+
+    const button = page.find(answer);
+    button.focus();
+    button.click();
+    // Both answers hide the prompt synchronously; the stub worker does not
+    // clear the pending entry, so look before the popup reloads its state.
+    assert.equal(page.find("madePrompt").hidden, true, `${answer}: the prompt closes`);
+    const focused = focusState.active;
+    assert.notEqual(focused, button, `${answer}: focus must leave the hidden button`);
+    assert.ok(focused === page.find("popupRecap") || focused === page.find("popupTitle"),
+      `${answer}: focus goes to the recap or the popup's title, got ${focused && focused.id}`);
+  }
+});
+
 test("the prompt names an alternative the user wrote themselves", async () => {
   const store = {
     uiLanguage: "en",
@@ -592,7 +614,7 @@ function makeElement(tag) {
     querySelector() { return null; },
     querySelectorAll() { return []; },
     closest() { return null; },
-    focus() {},
+    focus() { focusState.active = element; },
     remove() {},
     click() { (element._listeners.click || []).forEach((fn) => fn({})); },
     get childElementCount() { return element.children.length; },
@@ -679,3 +701,4 @@ function buildDocument(popupHtmlPath) {
 
   return { document, find, byId };
 }
+
