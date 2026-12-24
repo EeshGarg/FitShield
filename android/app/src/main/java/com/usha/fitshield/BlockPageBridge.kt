@@ -54,7 +54,8 @@ class BlockPageBridge(activity: Activity) {
     fun storageSet(key: String, value: String): String {
         // Returns {"ok":true} or {"ok":false,"reason":"protected_key"|"save_failed"}
         // (the old void signature is call-compatible; callers may ignore it).
-        if (key in SettingsJson.DEVICE_LOCAL_KEYS || WebAppBridge.isPageProtected(key, value) || key in PassLimitChange.LIMIT_KEYS) return """{"ok":false,"reason":"protected_key"}"""
+        // The block page writes only its language choice (i18n.js); nothing else.
+        if (key != "uiLanguage" || key in SettingsJson.DEVICE_LOCAL_KEYS || WebAppBridge.isPageProtected(key, value) || key in PassLimitChange.LIMIT_KEYS) return """{"ok":false,"reason":"protected_key"}"""
         val written = runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).commit() } }.getOrDefault(false)
         return if (written) """{"ok":true}""" else """{"ok":false,"reason":"save_failed"}"""
     }

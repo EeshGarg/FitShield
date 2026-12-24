@@ -19,7 +19,6 @@ import java.util.Calendar
 object AppBlockPolicy {
 
     private const val PREFS = "fitshield"
-    private const val MAX_UNLOCK_MS = 240 * 60_000L
     private const val KEY_UNLOCKS = "appUnlocks"          // { brandId: expiryEpochMs }
     /**
      * Monotonic companion to [KEY_UNLOCKS]: { brandId: { e: expiryEpochMs,
@@ -145,8 +144,7 @@ object AppBlockPolicy {
         val count = try {
             Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1)
         } catch (e: Exception) { -1 }
-        if (count >= 0) return "c" + count
-        return "w" + ((System.currentTimeMillis() - SystemClock.elapsedRealtime()) / 60_000L)
+        return UnlockRules.bootIdOf(count, System.currentTimeMillis(), SystemClock.elapsedRealtime())
     }
 
     private fun anchors(p: SharedPreferences): JSONObject = try {
@@ -154,23 +152,30 @@ object AppBlockPolicy {
     } catch (e: Exception) { JSONObject() }
 
     fun isUnlocked(context: Context, brandId: String): Boolean {
-        val expiry = unlockExpiry(context, brandId) ?: return false
+        val expiry = unlockExpiry(context, brandId)
+        // The rule (240-minute cap, same-boot monotonic check, legacy fallback) is
+        // UnlockRules.isUnlocked; this only reads the stored record and the clocks.
+        val a = anchors(prefs(context)).optJSONObject(brandId)
+        val anchor = a?.let {
+            UnlockRules.Anchor(it.optLong("e", -1L), it.optLong("a", -1L), it.optString("b", ""), it.optLong("d", 0L))
+        }
+        return UnlockRules.isUnlocked(expiry, System.currentTimeMillis(), anchor, bootId(context), SystemClock.elapsedRealtime())
+    }
+
+    /**
+     * Milliseconds until the foreground [brand] should be evaluated again (its unlock
+     * ending, or the schedule window opening), or null when nothing is pending.
+     * The arithmetic is [ForegroundRecheck].
+     */
+    fun recheckDelayMs(context: Context, brand: PackageBlocklist.Brand): Long? {
+        val p = prefs(context)
         val now = System.currentTimeMillis()
-        // An unlock is never longer than unlock() grants (240 min). An expiry
-        // further out than that is a tampered record or a clock stepped far
-        // backwards; neither may keep a brand open, so it counts as expired.
-        if (!(expiry > now && expiry - now <= MAX_UNLOCK_MS)) return false
-        // Within the same boot the monotonic clock is authoritative too, so a
-        // smaller backward wall-clock step cannot stretch the unlock. A legacy
-        // record (no anchor), a record whose anchor does not belong to this
-        // expiry, or a different boot falls back to the wall-clock rule above.
-        val a = anchors(prefs(context)).optJSONObject(brandId) ?: return true
-        if (a.optLong("e", -1L) != expiry) return true
-        if (a.optString("b", "") != bootId(context)) return true
-        val duration = a.optLong("d", 0L)
-        val delta = SystemClock.elapsedRealtime() - a.optLong("a", -1L)
-        if (duration <= 0L || duration > MAX_UNLOCK_MS || a.optLong("a", -1L) < 0L || delta < 0L) return true
-        return delta < duration
+        val cal = Calendar.getInstance().apply { timeInMillis = now }
+        return ForegroundRecheck.nextDelayMs(
+            unlockExpiry(context, brand.brandId), now,
+            bool(p, "scheduleEnabled", false), str(p, "scheduleStart", "18:00"), str(p, "scheduleEnd", "23:00"),
+            cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE),
+            (cal.get(Calendar.SECOND) * 1000 + cal.get(Calendar.MILLISECOND)).toLong())
     }
 
     /** When [brandId]'s temporary unlock expires, or null when it has none. */
@@ -207,7 +212,7 @@ object AppBlockPolicy {
             // prune expired entries so the map does not grow unbounded
             val pruned = JSONObject()
             obj.keys().forEach { k -> if (obj.optLong(k, 0L) > now) pruned.put(k, obj.optLong(k, 0L)) }
-            val duration = minutes.coerceIn(1, 240) * 60_000L
+            val duration = UnlockRules.clampMinutes(minutes) * 60_000L
             val expiry = now + duration
             pruned.put(brandId, expiry)
             // Keep an anchor only for entries that survived pruning.

@@ -30,6 +30,40 @@ class FitShieldAccessibilityService : AccessibilityService() {
     private var lastPkg: String? = null
     private var lastAt = 0L
 
+    // The blocked app currently in the foreground that was let through (unlock or
+    // outside the schedule). At most ONE pending re-check, for that app only.
+    private var watched: PackageBlocklist.Brand? = null
+    private val recheck = Runnable { recheckForeground() }
+
+    private fun cancelRecheck() {
+        handler.removeCallbacks(recheck)
+        watched = null
+    }
+
+    private fun scheduleRecheck(brand: PackageBlocklist.Brand) {
+        handler.removeCallbacks(recheck)
+        val delay = runCatching { AppBlockPolicy.recheckDelayMs(this, brand) }.getOrNull()
+        if (delay == null) { watched = null; return }
+        watched = brand
+        handler.postDelayed(recheck, delay)
+    }
+
+    private fun recheckForeground() {
+        val brand = watched ?: return
+        watched = null
+        if (!AppBlockPolicy.isEnabled(this)) return
+        // Screen off: nothing is on screen to block. Returning to the app fires a new event.
+        val pm = getSystemService(POWER_SERVICE) as? android.os.PowerManager
+        if (pm != null && !pm.isInteractive) return
+        if (AppBlockPolicy.shouldBlock(this, brand)) {
+            lastPkg = brand.packageId
+            lastAt = SystemClock.uptimeMillis()
+            intervene(brand)
+        } else {
+            scheduleRecheck(brand)   // not yet (clock step, cap): keep watching
+        }
+    }
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         matcher = PackageBlocklist.shared(this)
@@ -47,11 +81,13 @@ class FitShieldAccessibilityService : AccessibilityService() {
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
+        cancelRecheck()
         handler.removeCallbacksAndMessages(null)   // a pending block screen must not outlive the service
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
+        cancelRecheck()
         handler.removeCallbacksAndMessages(null)
         super.onDestroy()
     }
@@ -67,14 +103,18 @@ class FitShieldAccessibilityService : AccessibilityService() {
         val now = SystemClock.uptimeMillis()
         when (ForegroundEventFilter.decide(pkg, self, imePackage(now), brand != null, lastPkg, lastAt, now, COOLDOWN_MS)) {
             ForegroundEventFilter.Action.IGNORE, ForegroundEventFilter.Action.DEBOUNCED -> return
-            ForegroundEventFilter.Action.RESET -> { lastPkg = null; return }
+            ForegroundEventFilter.Action.RESET -> { lastPkg = null; cancelRecheck(); return }
             ForegroundEventFilter.Action.INTERVENE -> {}
         }
         if (brand == null || pkg == null) return
 
-        if (!AppBlockPolicy.isEnabled(this)) return               // master switch off
+        if (!AppBlockPolicy.isEnabled(this)) { cancelRecheck(); return }   // master switch off
 
-        if (!AppBlockPolicy.shouldBlock(this, brand)) return      // disabled category / schedule / temp unlock
+        if (!AppBlockPolicy.shouldBlock(this, brand)) {           // disabled category / schedule / temp unlock
+            scheduleRecheck(brand)    // an unlock ending or a schedule opening must apply to this running app
+            return
+        }
+        cancelRecheck()
 
         lastPkg = pkg
         lastAt = now
@@ -125,7 +165,7 @@ class FitShieldAccessibilityService : AccessibilityService() {
         return imePkg
     }
 
-    override fun onInterrupt() {}
+    override fun onInterrupt() { cancelRecheck() }
 
     companion object {
         private const val TAG = "FitShieldA11y"

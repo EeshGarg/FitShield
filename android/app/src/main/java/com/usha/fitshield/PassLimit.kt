@@ -1,6 +1,5 @@
 package com.usha.fitshield
 
-import org.json.JSONArray
 import java.util.Calendar
 
 /**
@@ -26,7 +25,7 @@ object PassLimit {
 
     const val MAX_DAILY_LIMIT = 20
     const val MAX_COOLDOWN_MINUTES = 240
-    private const val LEDGER_MAX = 64
+    internal const val LEDGER_MAX = 64
     private const val FUTURE_MS = 72L * 60L * 60_000L
 
     /**
@@ -59,21 +58,21 @@ object PassLimit {
     /** Settings values arrive as JSON text of any shape; anything unusable is 0 (off). */
     fun clamp(raw: Int, max: Int): Int = raw.coerceIn(0, max)
 
-    /** The stored ledger, tolerant of anything: non-numbers and non-positive values are dropped. */
-    fun parse(raw: String?): List<Long> {
-        if (raw == null) return emptyList()
-        return try {
-            val arr = JSONArray(raw)
-            val out = ArrayList<Long>()
-            for (i in 0 until arr.length()) {
-                val v = arr.opt(i)
-                if (v is Number) {
-                    val ms = v.toDouble()
-                    if (!ms.isNaN() && ms > 0.0 && ms < 8.64e15) out.add(ms.toLong())
-                }
+    /**
+     * The ledger from already-decoded JSON values, tolerant of anything: non-numbers,
+     * NaN, infinities and non-positive values are dropped. The text form is
+     * `PassLimit.parse(raw)` in PassLimitStore.kt, which needs org.json and so cannot
+     * live in this Android-free file.
+     */
+    fun parseValues(values: List<Any?>): List<Long> {
+        val out = ArrayList<Long>()
+        for (v in values) {
+            if (v is Number) {
+                val ms = v.toDouble()
+                if (!ms.isNaN() && ms > 0.0 && ms < 8.64e15) out.add(ms.toLong())
             }
-            out.takeLast(LEDGER_MAX)
-        } catch (e: Exception) { emptyList() }
+        }
+        return out.takeLast(LEDGER_MAX)
     }
 
     fun evaluate(ledger: List<Long>, limit: Int, cooldownMinutes: Int, now: Long): Verdict {
