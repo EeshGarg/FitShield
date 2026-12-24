@@ -545,6 +545,11 @@ async function simulate(rng, options) {
         bg = boot({ ...bg.store }, { rules, alarms: {} }, tabsArray());
         bg.listeners.startup();
         await settle(bg);
+        // A tab id names a tab only within one browser session. The simulation
+        // keeps the same tab ids across the restart, which a real browser does
+        // not, so a tab-bound pass is over once the browser restarts: the
+        // worker drops it on startup, and so does the oracle.
+        passes = passes.filter((pass) => pass.tabId === null);
         dirty = false;
         break;
       }
