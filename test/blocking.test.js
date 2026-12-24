@@ -35,7 +35,7 @@ const { loadBackground } = require("./helpers/background-harness.js");
 
 const plain = (value) => JSON.parse(JSON.stringify(value === undefined ? null : value));
 
-const { hasDomain, requestDomains, bareDomains, signature } = require("./helpers/dnr.js");
+const { blockedInTab, hasDomain, requestDomains, bareDomains, signature } = require("./helpers/dnr.js");
 
 // ---------------------------------------------------------------------------
 // Rule building
@@ -281,13 +281,51 @@ test("a tab-scoped pass dies when its tab closes", async () => {
 
   await bg.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "tab", tabId: 1 });
   await bg.context.queueRefreshBlockingState();
-  assert.ok(!hasDomain(bg.rules(), "doordash.com"));
+  assert.equal(blockedInTab(bg.rules(), bg.sessionRules(), "www.doordash.com", 1), false, "the pass opens its own tab");
 
   bg.setOpenTabs([{ id: 2 }]);
   await bg.listeners.tabRemoved(1);
   await bg.context.queueRefreshBlockingState();
 
   assert.ok(hasDomain(bg.rules(), "doordash.com"), "closing the tab ends the pass");
+  assert.equal(blockedInTab(bg.rules(), bg.sessionRules(), "www.doordash.com", 1), true);
+  assert.equal(bg.sessionRules().length, 0, "and its allow rule is gone");
+});
+
+test("an 'Until I close this tab' pass unblocks that tab only, not every tab", async () => {
+  // The pass used to drop the site's one global redirect rule, so the site
+  // opened without a block in every other tab and window for up to 12 hours.
+  const bg = loadBackground();
+  bg.setOpenTabs([{ id: 1 }, { id: 2 }]);
+  await bg.context.queueRefreshBlockingState();
+
+  const res = await bg.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "tab", tabId: 1 });
+  assert.equal(res.granted, true);
+  await bg.context.queueRefreshBlockingState();
+
+  assert.equal(blockedInTab(bg.rules(), bg.sessionRules(), "www.doordash.com", 1), false, "the tab the pass was granted in gets through");
+  assert.equal(blockedInTab(bg.rules(), bg.sessionRules(), "order.doordash.com", 1), false, "subdomains too, as for any pass");
+  assert.equal(blockedInTab(bg.rules(), bg.sessionRules(), "www.doordash.com", 2), true, "every other tab is still blocked");
+  assert.equal(blockedInTab(bg.rules(), bg.sessionRules(), "www.ubereats.com", 1), true, "and other sites stay blocked in the pass's tab");
+});
+
+test("a timed pass still unblocks the site everywhere", async () => {
+  const bg = loadBackground();
+  await bg.context.queueRefreshBlockingState();
+  await bg.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "site10", tabId: 1 });
+  await bg.context.queueRefreshBlockingState();
+  assert.ok(!hasDomain(bg.rules(), "doordash.com"), "a timed site pass is not tab-bound");
+  assert.equal(bg.sessionRules().length, 0);
+});
+
+test("without session rules, a tab pass falls back to unblocking the site rather than not working", async () => {
+  for (const opts of [{ noSessionRules: true }, { rejectSessionUpdate: () => "session rules unavailable" }]) {
+    const bg = loadBackground({}, opts);
+    await bg.context.queueRefreshBlockingState();
+    await bg.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "tab", tabId: 1 });
+    await bg.context.queueRefreshBlockingState();
+    assert.equal(blockedInTab(bg.rules(), bg.sessionRules(), "www.doordash.com", 1), false, JSON.stringify(Object.keys(opts)));
+  }
 });
 
 // ---------------------------------------------------------------------------

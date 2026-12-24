@@ -125,7 +125,11 @@ Key points (details in the sections below and in
 
 - **Rules are derived, not stored.** The worker turns blocklist entries plus the
   user's settings into dynamic redirect rules (`updateDynamicRules`). Passes
-  and schedule boundaries change the rules; the two one-shot alarms re-arm the
+  and schedule boundaries change the rules. A pass bound to one tab ("Until I
+  close this tab") keeps the redirect rule and adds a session allow rule
+  scoped to that tab (`updateSessionRules`, `tabIds`), because a dynamic rule
+  cannot name a tab; a browser without session rules falls back to dropping
+  the redirect rule; the two one-shot alarms re-arm the
   worker because an MV3 worker can be torn down at any moment. A third, repeating
   alarm (`fitshieldSafetyRefresh`, every 15 minutes) makes the worker recompute
   and re-arm everything, so a timezone change or clock jump, which no storage

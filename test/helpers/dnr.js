@@ -45,4 +45,21 @@ const hostSet = blockedDomains;
 /** Stable text for comparing two rule sets by what they block. */
 const signature = (rules) => Array.from(rules).map((rule) => requestDomains(rule).join(",")).sort();
 
-module.exports = { ruleMatchesHost, hostSet, requestDomains, bareDomains, blocksDomain, hasDomain, blockedDomains, signature, isDotted };
+/**
+ * Does a main-frame load of `host` in tab `tabId` reach the block page? A
+ * redirect rule (dynamic) must match, and no allow rule (session, possibly
+ * scoped to tabIds) of higher priority may match the same host in that tab.
+ */
+const blockedInTab = (dynamicRules, sessionRules, host, tabId) => {
+  const redirect = Array.from(dynamicRules || []).filter((rule) => rule.action && rule.action.type === "redirect" && ruleMatchesHost(rule, host));
+  if (redirect.length === 0) return false;
+  const best = Math.max(...redirect.map((rule) => rule.priority || 1));
+  const allowed = Array.from(sessionRules || []).some((rule) =>
+    rule.action && rule.action.type === "allow" &&
+    (rule.priority || 1) >= best &&
+    (!rule.condition.tabIds || rule.condition.tabIds.includes(tabId)) &&
+    ruleMatchesHost(rule, host));
+  return !allowed;
+};
+
+module.exports = { blockedInTab, ruleMatchesHost, hostSet, requestDomains, bareDomains, blocksDomain, hasDomain, blockedDomains, signature, isDotted };
