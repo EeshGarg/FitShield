@@ -544,5 +544,32 @@
   },
   "customSitesLimitReached": {
     "message": "Достигли сте ограничење од $1 сопствених сајтова. Уклоните један да бисте додали други."
+  },
+  "passLimitHeading": {
+    "message": "Ограничења пропусница"
+  },
+  "passDailyLimitLabel": {
+    "message": "Пропусница дневно"
+  },
+  "passDailyLimitHelp": {
+    "message": "Колико привремених пропусница можете узети сваког дана. 0 значи без ограничења."
+  },
+  "passCooldownLabel": {
+    "message": "Чекање између пропусница (минути)"
+  },
+  "passCooldownHelp": {
+    "message": "Минимално време између две пропуснице. 0 значи без чекања."
+  },
+  "passesLeftToday": {
+    "message": "Преостало пропусница данас: $1 од $2"
+  },
+  "passLimitReached": {
+    "message": "Искористили сте данашње пропуснице. Више их је доступно у $1."
+  },
+  "passCooldownActive": {
+    "message": "Следећа пропусница биће доступна у $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield је укључен, али ово је ван ваших заказаних сати. Поново ће блокирати у следећем заказаном периоду."
   }
 }

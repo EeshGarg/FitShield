@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Lisa oma saidid ja keela need eraldi."
   },
-  "popupScheduleLabel": {
-    "message": "Blokeeri only during ajakavad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Kasulik toidueelarvete, öiste tellimuste või tööaja jaoks."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokeerimine resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 kohaletoimetamise saidid enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokeeri riigi järgi"
-  },
-  "blockByCountryHint": {
-    "message": "Otsi by riik name or code, e.g. \"United\" or \"US\". Enabling a riik blokeeris every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Otsi riigid…"
@@ -616,5 +607,32 @@
   },
   "customSitesLimitReached": {
     "message": "Olete jõudnud kohandatud saitide piirmäärani ($1). Eemaldage üks, et lisada uus."
+  },
+  "passLimitHeading": {
+    "message": "Pääsmete piirangud"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pääsmeid päevas"
+  },
+  "passDailyLimitHelp": {
+    "message": "Mitu ajutist pääset saad päevas võtta. 0 tähendab piiranguta."
+  },
+  "passCooldownLabel": {
+    "message": "Ooteaeg pääsmete vahel (minutit)"
+  },
+  "passCooldownHelp": {
+    "message": "Lühim aeg kahe pääsme vahel. 0 tähendab, et ooteaega pole."
+  },
+  "passesLeftToday": {
+    "message": "Pääsmeid täna alles: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Oled tänased pääsmed ära kasutanud. Rohkem on saadaval kell $1."
+  },
+  "passCooldownActive": {
+    "message": "Järgmine pääse on saadaval kell $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield on sees, kuid see on väljaspool sinu ajastatud tunde. See blokeerib uuesti sinu järgmisel ajastatud ajavahemikul."
   }
 }

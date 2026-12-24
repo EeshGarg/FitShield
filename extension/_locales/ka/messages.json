@@ -871,5 +871,32 @@
   },
   "customSitesLimitReached": {
     "message": "მიაღწიეთ მორგებული საიტების $1-ის ლიმიტს. წაშალეთ ერთი, რომ სხვა დაამატოთ."
+  },
+  "passLimitHeading": {
+    "message": "საშვების ლიმიტი"
+  },
+  "passDailyLimitLabel": {
+    "message": "საშვები დღეში"
+  },
+  "passDailyLimitHelp": {
+    "message": "რამდენი დროებითი საშვის აღება შეგიძლიათ ყოველდღე. 0 ნიშნავს ლიმიტის გარეშე."
+  },
+  "passCooldownLabel": {
+    "message": "ლოდინი საშვებს შორის (წუთი)"
+  },
+  "passCooldownHelp": {
+    "message": "მინიმალური დრო ორ საშვს შორის. 0 ნიშნავს ლოდინის გარეშე."
+  },
+  "passesLeftToday": {
+    "message": "დღეს დარჩენილი საშვები: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "დღევანდელი საშვები გამოიყენეთ. მეტი ხელმისაწვდომი იქნება $1-ზე."
+  },
+  "passCooldownActive": {
+    "message": "შემდეგი საშვი ხელმისაწვდომი იქნება $1-ზე."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ჩართულია, მაგრამ ეს თქვენი დაგეგმილი საათების გარეთაა. ის კვლავ დაბლოკავს შემდეგ დაგეგმილ პერიოდში."
   }
 }

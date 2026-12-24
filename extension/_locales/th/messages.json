@@ -685,5 +685,32 @@
   },
   "customSitesLimitReached": {
     "message": "คุณถึงขีดจำกัด $1 เว็บไซต์ที่กำหนดเองแล้ว ลบหนึ่งรายการเพื่อเพิ่มรายการอื่น"
+  },
+  "passLimitHeading": {
+    "message": "ขีดจำกัดบัตรผ่าน"
+  },
+  "passDailyLimitLabel": {
+    "message": "บัตรผ่านต่อวัน"
+  },
+  "passDailyLimitHelp": {
+    "message": "จำนวนบัตรผ่านชั่วคราวที่คุณใช้ได้ในแต่ละวัน 0 หมายถึงไม่จำกัด"
+  },
+  "passCooldownLabel": {
+    "message": "เวลารอระหว่างบัตรผ่าน (นาที)"
+  },
+  "passCooldownHelp": {
+    "message": "เวลาขั้นต่ำระหว่างบัตรผ่านสองใบ 0 หมายถึงไม่ต้องรอ"
+  },
+  "passesLeftToday": {
+    "message": "บัตรผ่านที่เหลือวันนี้: $1 จาก $2"
+  },
+  "passLimitReached": {
+    "message": "คุณใช้บัตรผ่านของวันนี้หมดแล้ว จะมีเพิ่มเมื่อเวลา $1"
+  },
+  "passCooldownActive": {
+    "message": "บัตรผ่านใบถัดไปจะใช้ได้เมื่อเวลา $1"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield เปิดอยู่ แต่ตอนนี้อยู่นอกช่วงเวลาที่คุณกำหนดไว้ จะบล็อกอีกครั้งในช่วงเวลาที่กำหนดครั้งถัดไป"
   }
 }

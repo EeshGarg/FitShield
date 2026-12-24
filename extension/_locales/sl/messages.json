@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Dodajte svoja spletna mesta in jih posamično onemogočite."
   },
-  "popupScheduleLabel": {
-    "message": "Blokiraj only during urnikd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Uporabno za proračune za obroke, pozna naročila ali delovni čas."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokiranje resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 spletna mesta za dostavo enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokiraj po državi"
-  },
-  "blockByCountryHint": {
-    "message": "Išči by država name or code, e.g. \"United\" or \"US\". Enabling a država blokirajs every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Išči države…"
@@ -619,5 +610,32 @@
   },
   "customSitesLimitReached": {
     "message": "Dosegli ste omejitev $1 spletnih mest po meri. Odstranite eno, če želite dodati drugo."
+  },
+  "passLimitHeading": {
+    "message": "Omejitve prepustnic"
+  },
+  "passDailyLimitLabel": {
+    "message": "Prepustnic na dan"
+  },
+  "passDailyLimitHelp": {
+    "message": "Koliko začasnih prepustnic lahko vzamete vsak dan. 0 pomeni brez omejitve."
+  },
+  "passCooldownLabel": {
+    "message": "Čakanje med prepustnicami (minute)"
+  },
+  "passCooldownHelp": {
+    "message": "Najkrajši čas med dvema prepustnicama. 0 pomeni brez čakanja."
+  },
+  "passesLeftToday": {
+    "message": "Danes preostane prepustnic: $1 od $2"
+  },
+  "passLimitReached": {
+    "message": "Porabili ste današnje prepustnice. Več jih bo na voljo ob $1."
+  },
+  "passCooldownActive": {
+    "message": "Naslednja prepustnica bo na voljo ob $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield je vklopljen, vendar je zdaj zunaj vaših načrtovanih ur. Znova bo blokiral v naslednjem načrtovanem časovnem oknu."
   }
 }

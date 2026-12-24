@@ -871,5 +871,32 @@
   },
   "customSitesLimitReached": {
     "message": "మీరు $1 అనుకూల సైట్‌ల పరిమితిని చేరుకున్నారు. మరొకదాన్ని జోడించడానికి ఒకదాన్ని తొలగించండి."
+  },
+  "passLimitHeading": {
+    "message": "పాస్ పరిమితులు"
+  },
+  "passDailyLimitLabel": {
+    "message": "రోజుకు పాస్‌లు"
+  },
+  "passDailyLimitHelp": {
+    "message": "మీరు ప్రతి రోజు ఎన్ని తాత్కాలిక పాస్‌లు తీసుకోవచ్చు. 0 అంటే పరిమితి లేదు."
+  },
+  "passCooldownLabel": {
+    "message": "పాస్‌ల మధ్య వేచి ఉండటం (నిమిషాలు)"
+  },
+  "passCooldownHelp": {
+    "message": "రెండు పాస్‌ల మధ్య కనీస సమయం. 0 అంటే వేచి ఉండక్కర్లేదు."
+  },
+  "passesLeftToday": {
+    "message": "ఈ రోజు మిగిలిన పాస్‌లు: $2 లో $1"
+  },
+  "passLimitReached": {
+    "message": "మీరు ఈ రోజు పాస్‌లను ఉపయోగించారు. మరిన్ని $1కి అందుబాటులో ఉంటాయి."
+  },
+  "passCooldownActive": {
+    "message": "తదుపరి పాస్ $1కి అందుబాటులో ఉంటుంది."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ఆన్‌లో ఉంది, కానీ ఇది మీరు షెడ్యూల్ చేసిన సమయం వెలుపల ఉంది. తదుపరి షెడ్యూల్ చేసిన సమయంలో ఇది మళ్లీ బ్లాక్ చేస్తుంది."
   }
 }

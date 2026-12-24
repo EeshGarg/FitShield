@@ -874,5 +874,32 @@
   },
   "customSitesLimitReached": {
     "message": "તમે $1 કસ્ટમ સાઇટની મર્યાદા પર પહોંચી ગયા છો. બીજી ઉમેરવા માટે એક દૂર કરો."
+  },
+  "passLimitHeading": {
+    "message": "પાસ મર્યાદા"
+  },
+  "passDailyLimitLabel": {
+    "message": "દિવસ દીઠ પાસ"
+  },
+  "passDailyLimitHelp": {
+    "message": "તમે દરરોજ કેટલા હંગામી પાસ લઈ શકો છો. 0 એટલે કોઈ મર્યાદા નથી."
+  },
+  "passCooldownLabel": {
+    "message": "પાસ વચ્ચે રાહ (મિનિટ)"
+  },
+  "passCooldownHelp": {
+    "message": "બે પાસ વચ્ચેનો ઓછામાં ઓછો સમય. 0 એટલે કોઈ રાહ નહીં."
+  },
+  "passesLeftToday": {
+    "message": "આજે બાકી પાસ: $2 માંથી $1"
+  },
+  "passLimitReached": {
+    "message": "તમે આજના પાસ વાપરી લીધા છે. વધુ $1 વાગ્યે ઉપલબ્ધ થશે."
+  },
+  "passCooldownActive": {
+    "message": "આગલો પાસ $1 વાગ્યે ઉપલબ્ધ થશે."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ચાલુ છે, પરંતુ આ તમારા નિર્ધારિત કલાકોની બહાર છે. તે આગામી નિર્ધારિત સમયમાં ફરી અવરોધશે."
   }
 }

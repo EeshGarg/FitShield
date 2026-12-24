@@ -694,5 +694,32 @@
   },
   "customSitesLimitReached": {
     "message": "カスタムサイトの上限($1 件)に達しました。別のサイトを追加するには、1 件削除してください。"
+  },
+  "passLimitHeading": {
+    "message": "パスの上限"
+  },
+  "passDailyLimitLabel": {
+    "message": "1日あたりのパス数"
+  },
+  "passDailyLimitHelp": {
+    "message": "1日に取得できる一時パスの数です。0は無制限を意味します。"
+  },
+  "passCooldownLabel": {
+    "message": "パスの間隔(分)"
+  },
+  "passCooldownHelp": {
+    "message": "2回のパスの間に必要な最短時間です。0は待ち時間なしを意味します。"
+  },
+  "passesLeftToday": {
+    "message": "今日の残りパス: $1/$2"
+  },
+  "passLimitReached": {
+    "message": "今日のパスを使い切りました。$1にさらに利用できます。"
+  },
+  "passCooldownActive": {
+    "message": "次のパスは$1に利用できます。"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShieldはオンですが、現在は設定した時間帯の外です。次に設定した時間帯になると、再びブロックします。"
   }
 }

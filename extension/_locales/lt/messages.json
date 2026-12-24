@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Pridėkite savo svetaines ir išjunkite jas po vieną."
   },
-  "popupScheduleLabel": {
-    "message": "Blokuoti only during tvarkaraštisd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Naudinga maisto biudžetams, vėlyviems užsakymams ar darbo valandoms."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokavimas resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 pristatymo svetainės enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokuoti pagal šalį"
-  },
-  "blockByCountryHint": {
-    "message": "Ieškoti by šalis name or code, e.g. \"United\" or \"US\". Enabling a šalis blokuotis every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Ieškoti šalys…"
@@ -616,5 +607,32 @@
   },
   "customSitesLimitReached": {
     "message": "Pasiekėte $1 pasirinktinių svetainių ribą. Pašalinkite vieną, kad pridėtumėte kitą."
+  },
+  "passLimitHeading": {
+    "message": "Leidimų apribojimai"
+  },
+  "passDailyLimitLabel": {
+    "message": "Leidimų per dieną"
+  },
+  "passDailyLimitHelp": {
+    "message": "Kiek laikinų leidimų galite gauti kiekvieną dieną. 0 reiškia be apribojimo."
+  },
+  "passCooldownLabel": {
+    "message": "Laukimas tarp leidimų (minutės)"
+  },
+  "passCooldownHelp": {
+    "message": "Mažiausias laikas tarp dviejų leidimų. 0 reiškia be laukimo."
+  },
+  "passesLeftToday": {
+    "message": "Šiandien liko leidimų: $1 iš $2"
+  },
+  "passLimitReached": {
+    "message": "Šiandienos leidimus panaudojote. Daugiau bus galima $1."
+  },
+  "passCooldownActive": {
+    "message": "Kitas leidimas bus galimas $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield įjungtas, bet dabar ne jūsų suplanuotos valandos. Jis vėl blokuos kitu suplanuotu laikotarpiu."
   }
 }
