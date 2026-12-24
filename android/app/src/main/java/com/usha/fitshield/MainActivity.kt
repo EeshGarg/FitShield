@@ -261,11 +261,13 @@ class MainActivity : AppCompatActivity() {
 
             val backup = JSONObject(text)
             require(backup.optString("_type") == "fitshield-settings-backup") { "not a FitShield backup" }
-            require(backup.optInt("schema", 1) <= IMPORT_MAX_SCHEMA) { "newer backup format" }
+            // Double, not optInt: a huge schema would wrap to 1 and pass.
+            val schema = backup.optDouble("schema", 1.0)
+            require(schema <= IMPORT_MAX_SCHEMA) { "newer backup format" }
             val settings = backup.optJSONObject("settings") ?: throw IllegalStateException("no settings")
 
             val legacy = backup.optString("valueFormat") != "typed" &&
-                backup.optInt("schema", 1) == 1 && !backup.has("keyCount")
+                schema == 1.0 && !backup.has("keyCount")
 
             // Only known user-setting keys are accepted; everything else is skipped.
             val accepted = LinkedHashMap<String, String>()
