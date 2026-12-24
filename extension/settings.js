@@ -1921,7 +1921,8 @@ function statsLocale() {
   const ui = (typeof FitShieldI18n !== "undefined" && FitShieldI18n.getLanguage)
     ? FitShieldI18n.getLanguage()
     : "";
-  return ui || (typeof navigator !== "undefined" && navigator.language) || "en";
+  // The i18n id is the extension's underscore form (pt_BR); Intl wants pt-BR.
+  return String(ui || (typeof navigator !== "undefined" && navigator.language) || "en").replace(/_/g, "-");
 }
 
 function resolvedCurrency() {
