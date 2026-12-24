@@ -275,15 +275,15 @@ async function ensureMigrated() {
   return migrationPromise;
 }
 
-// Tabs that currently exist, for tab-scoped passes. chrome.tabs.query and the
-// onRemoved event both work without the "tabs" permission (that permission only
-// gates reading a tab's URL), so this adds no new permission.
+// Open tab ids for tab-scoped passes (tabs.query needs no "tabs" permission). If the
+// query fails the list is empty, so tab-bound passes end: fail closed, never an
+// unscoped browser-wide pass.
 async function openTabIds() {
   try {
     const tabs = await chrome.tabs.query({});
     return tabs.map((tab) => tab.id).filter((id) => Number.isInteger(id));
   } catch (error) {
-    return null;
+    return [];
   }
 }
 
@@ -407,8 +407,9 @@ function getRuleCatalog(settings) {
   const blockedByCountry = FitShieldBlocklist.countryFilter(settings.enabledCountries);
   const blockedByCategory = FitShieldBlocklist.categoryFilter(settings.enabledCategories);
 
+  // A per-brand exception (disabled key) beats any country/category selection.
   const considerBranded = (site) => {
-    if (blockedByCountry(site) || blockedByCategory(site)) {
+    if (site.enabled && (blockedByCountry(site) || blockedByCategory(site))) {
       addSite(site, site.type === "delivery" ? "delivery" : "fastfood");
     }
   };
@@ -444,7 +445,10 @@ function toUrlFilterHost(domain) {
   }
 }
 
-function createRules(settings, blockToken) {
+const siteHosts = (site) =>
+  [site.match, ...(Array.isArray(site.aliases) ? site.aliases : [])].map(toUrlFilterHost).filter(Boolean);
+
+function createRules(settings, blockToken, coveredDomains) {
   const rules = [];
 
   // Built once, not per site. A `URL` + two `searchParams.set` + `toString()` per
@@ -458,12 +462,14 @@ function createRules(settings, blockToken) {
   const urlBase = `${chrome.runtime.getURL("warning.html")}?site=`;
   const urlToken = blockToken ? `&${BLOCK_TOKEN_PARAM}=${blockToken}` : "";
 
-  getRuleCatalog(settings).forEach((site) => {
+  const hostsOf = siteHosts;
+  const catalog = getRuleCatalog(settings);
+  const allDomains = new Set(catalog.flatMap(hostsOf));
+
+  catalog.forEach((site) => {
     const redirectUrl = urlBase + site.key + urlToken;
 
-    const matchDomains = [site.match, ...(Array.isArray(site.aliases) ? site.aliases : [])]
-      .map(toUrlFilterHost)
-      .filter(Boolean);
+    const matchDomains = hostsOf(site);
 
     // ONE rule per site, matching by host (requestDomains) rather than by URL
     // text. requestDomains matches the domain and its subdomains on a label
@@ -481,11 +487,19 @@ function createRules(settings, blockToken) {
       return;
     }
 
+    // A passed subdomain of this brand (custom m.kfc.com under kfc.com) is carved
+    // out of this rule, so the pass really opens it.
+    const excluded = (coveredDomains || []).filter((d) => matchDomains.some((m) => d.endsWith(`.${m}`)));
+    // A more specific site (m.kfc.com under kfc.com) outranks its parent, so
+    // overlapping rules resolve deterministically.
+    const nested = matchDomains.some((m) => m.split(".").some((_, i, labels) => i > 0 && allDomains.has(labels.slice(i).join("."))));
+
     rules.push({
-      priority: 1,
+      priority: nested ? 2 : 1,
       action: { type: "redirect", redirect: { url: redirectUrl } },
       condition: {
         requestDomains,
+        ...(excluded.length ? { excludedRequestDomains: excluded.flatMap((d) => [d, `${d}.`]) } : {}),
         resourceTypes: ["main_frame"]
       }
     });
@@ -494,9 +508,14 @@ function createRules(settings, blockToken) {
   return rules.map((rule, index) => ({ id: index + 1, ...rule }));
 }
 
+// Always resolves an array. An unreadable list (lastError, non-array) is [] and sets
+// getDynamicRules.unreadable, so callers can clear by id instead of by listing.
 function getDynamicRules() {
   return new Promise((resolve) => {
-    chrome.declarativeNetRequest.getDynamicRules(resolve);
+    chrome.declarativeNetRequest.getDynamicRules((list) => {
+      getDynamicRules.unreadable = !!chrome.runtime.lastError || !Array.isArray(list);
+      resolve(getDynamicRules.unreadable ? [] : list);
+    });
   });
 }
 
@@ -504,31 +523,12 @@ function getDynamicRules() {
 // Block-page provenance
 // ---------------------------------------------------------------------------
 //
-// warning.html HAS to be web_accessible_resources with `<all_urls>` — it is the
-// declarativeNetRequest redirect target, and Chrome refuses to redirect to a
-// resource that is not exposed. That leaves it reachable at a fixed, public URL
-// from every site on the internet, and the `frameId !== 0` rule below only
-// closes the SILENT half of that hole. A hostile page can also simply send the
-// tab itself to
-//
-//   chrome-extension://<id>/warning.html?site=delivery-doordash-com
-//
-// which is a top-level document on our own origin: same id, frameId 0, our
-// origin. Every provenance check that existed passed it.
-//
-// Measured, not reasoned about — Chrome 149 against the built dist/chrome
-// package: four such navigations moved `stats.totals.interruptions` from 2 to 6
-// and wrote the brand into `blockedByDomain`. The statistics panel is the
-// product's only feedback loop, and "most interrupted sites" is presented as a
-// fact about the user's own behaviour, so a blocked delivery brand could author
-// the numbers that describe the user.
-//
-// The fix is provenance the page cannot fabricate: the redirect URL the worker
-// mints carries a random token, and a block page may only record anything when
-// the URL it is actually running at carries the CURRENT one. A website can
-// construct every other part of that URL — the site key is not a secret — but it
-// cannot read the token. The token exists only inside the dynamic rules and
-// chrome.storage.session, and a web page can read neither.
+// warning.html must be web_accessible to <all_urls> (it is the redirect target), so a
+// hostile page can send the tab straight to chrome-extension://<id>/warning.html?site=
+// <brand>: same origin, frameId 0, and it would inflate the stats (measured in Chrome).
+// Provenance a page cannot fabricate: the redirect URL carries a random token that
+// exists only in the dynamic rules and chrome.storage.session; a block page records
+// anything only when its URL carries the CURRENT token.
 const BLOCK_TOKEN_PARAM = "k";
 const BLOCK_TOKEN_KEY = "blockPageToken";
 
@@ -632,6 +632,7 @@ async function ensureBlockPageToken() {
 // not. Without it, every refresh tore down and rewrote ~2500 identical rules —
 // each of which Chrome persists to disk and re-indexes in the matcher.
 let installedRuleSignature = null;
+let installedRuleCount = null;
 
 async function updateDynamicRules(addRules) {
   const signature = JSON.stringify(addRules);
@@ -641,7 +642,14 @@ async function updateDynamicRules(addRules) {
   }
 
   const currentRules = await getDynamicRules();
-  const removeRuleIds = currentRules.map((rule) => rule.id);
+  let removeRuleIds = currentRules.map((rule) => rule.id);
+
+  if (getDynamicRules.unreadable) {
+    // Unknown contents: remove every id the old or new set could use (missing ids are ignored).
+    const dnr = chrome.declarativeNetRequest;
+    const top = Math.max(installedRuleCount ?? dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? 5000, addRules.length);
+    removeRuleIds = Array.from({ length: top }, (_, i) => i + 1);
+  }
 
   return new Promise((resolve, reject) => {
     chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules }, () => {
@@ -649,13 +657,52 @@ async function updateDynamicRules(addRules) {
         // Nothing is known about what is installed after a failure — the next
         // call must do the real work rather than trust this cache.
         installedRuleSignature = null;
+        installedRuleCount = null;
         reject(new Error(chrome.runtime.lastError.message));
         return;
       }
 
       installedRuleSignature = signature;
+      installedRuleCount = addRules.length;
       resolve();
     });
+  });
+}
+
+// "Until I close this tab" passes: a session ALLOW rule limited to that tab
+// (condition.tabIds, session rules only; no extra permission) outranks the
+// brand's dynamic redirect. Resolves false when the browser lacks or rejects
+// session rules; the caller then falls back to a browser-wide pass.
+let sessionRuleSignature = null;
+
+function setTabPassRules(passes) {
+  const dnr = chrome.declarativeNetRequest;
+
+  if (typeof dnr.updateSessionRules !== "function") {
+    return Promise.resolve(false);
+  }
+
+  const addRules = passes.map((pass, index) => ({
+    id: index + 1,
+    priority: 10,
+    action: { type: "allow" },
+    condition: { requestDomains: [pass.target, `${pass.target}.`], tabIds: [pass.tabId], resourceTypes: ["main_frame"] }
+  }));
+  const signature = JSON.stringify(addRules);
+
+  if (signature === sessionRuleSignature) {
+    return Promise.resolve(true);
+  }
+
+  return new Promise((resolve) => {
+    try {
+      dnr.updateSessionRules({ removeRuleIds: Array.from({ length: 200 }, (_, i) => i + 1), addRules }, () => {
+        sessionRuleSignature = chrome.runtime.lastError ? null : signature;
+        resolve(!chrome.runtime.lastError);
+      });
+    } catch (error) {
+      resolve(false);
+    }
   });
 }
 
@@ -709,12 +756,21 @@ async function pruneStoredRepeatHistory(settings) {
   }
 }
 
-async function refreshBlockingState() {
+async function refreshBlockingState(attempt = 0) {
   const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
-  const activePasses = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
-  const hasActiveSites = getRuleCatalog(settings).length > 0;
+  // One instant for every pass decision in this refresh (rules, alarm, expiry check).
+  const now = Date.now();
+  const activePasses = FitShieldCore.activePasses(settings.passes, now, { openTabIds: tabs });
+  const catalog = getRuleCatalog(settings);
+  const hasActiveSites = catalog.length > 0;
+
+  // Tab-bound site passes become tab-scoped allow rules when the browser supports
+  // them; otherwise they stay browser-wide (the old behaviour).
+  const tabBound = activePasses.filter((pass) => pass.tabId !== null && pass.scope === "site");
+  const tabScoped = (await setTabPassRules(tabBound)) ? tabBound : [];
+  const coverPasses = activePasses.filter((pass) => !tabScoped.includes(pass));
 
   // A domain can appear in more than one bucket (doordash.com is listed as both
   // delivery and fast-food). A pass is granted for a domain, so exclude by
@@ -722,11 +778,12 @@ async function refreshBlockingState() {
   // instant they continue.
   const passCovers = (site) =>
     !!FitShieldCore.findCoveringPass(
-      activePasses,
+      coverPasses,
       { domain: site.domain || site.match, category: site.category },
-      Date.now(),
+      now,
       { openTabIds: tabs }
     );
+  const coveredDomains = catalog.filter(passCovers).flatMap(siteHosts);
 
   const rules = createRules(
     {
@@ -735,7 +792,8 @@ async function refreshBlockingState() {
       fastFoodSites: settings.fastFoodSites.filter((site) => !passCovers(site)),
       customSites: settings.customSites.filter((site) => !passCovers({ domain: site.domain, category: "custom" }))
     },
-    await ensureBlockPageToken()
+    await ensureBlockPageToken(),
+    coveredDomains
   );
 
   const hasBlockingRules = rules.length > 0;
@@ -768,33 +826,48 @@ async function refreshBlockingState() {
     return;
   }
 
-  // An over-cap batch is rejected whole by the browser, which would otherwise
-  // leave blocking silently stale or off. Record it in diagnostics and keep the
-  // previously installed rules in place; never truncate the user's list.
+  // An over-cap batch is rejected whole by the browser. With rules already
+  // installed they are kept (never truncated). On a fresh install nothing would
+  // protect the user, so the highest-priority rules up to the cap are installed.
   const dnr = chrome.declarativeNetRequest;
   const ruleCap =
     dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? dnr.MAX_NUMBER_OF_DYNAMIC_RULES ?? 5000;
+  let capNote = "";
 
   if (rules.length > ruleCap) {
-    FS_DIAG.lastDecision = `rules NOT updated — ${rules.length} rules exceeds the browser limit of ${ruleCap}`;
-    fsError(
-      "Too many blocking rules for this browser; the previous rules were kept",
-      `${rules.length} > ${ruleCap}`
-    );
-    await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
-    return;
+    const fresh = (await getDynamicRules()).length === 0 && !getDynamicRules.unreadable;
+
+    if (!fresh) {
+      FS_DIAG.lastDecision = `rules NOT updated — ${rules.length} rules exceeds the browser limit of ${ruleCap}`;
+      fsError(
+        "Too many blocking rules for this browser; the previous rules were kept",
+        `${rules.length} > ${ruleCap}`
+      );
+      await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
+      return;
+    }
+
+    // Stable sort: ties keep catalog order (the user's own toggles and sites first).
+    rules.sort((x, y) => y.priority - x.priority);
+    rules.length = ruleCap;
+    capNote = ` (browser limit ${ruleCap}: lower-priority rules left out)`;
   }
 
   FS_DIAG.lastRuleCount = rules.length;
-  FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s)`;
-  fsLog(`blocking active — ${rules.length} redirect rule(s)`);
+  FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s)${capNote}`;
+  fsLog(`blocking active — ${rules.length} redirect rule(s)${capNote}`);
 
   try {
     await updateDynamicRules(rules);
   } catch (error) {
-    // An older supported browser may reject a dotted requestDomains entry, which
-    // fails the whole batch. Retry once without the trailing-dot copies so
-    // blocking still works (only the trailing-dot FQDN form goes uncovered).
+    // Only a rejected dotted requestDomains entry (older browsers) is retried
+    // without the trailing-dot copies; any other error (quota, busy) is reported as is.
+    if (!/requestDomains|trailing|dotted/i.test(String(error && error.message))) {
+      FS_DIAG.lastDecision = "rules NOT updated — the browser rejected the rule update";
+      fsError("Failed to install blocking rules; the previous rules were kept", error);
+      throw error;
+    }
+
     const undotted = rules.map((rule) => ({
       ...rule,
       condition: {
@@ -811,11 +884,17 @@ async function refreshBlockingState() {
       throw error;
     }
 
-    FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s) (trailing-dot coverage unavailable in this browser)`;
+    FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s) (trailing-dot coverage unavailable in this browser)${capNote}`;
     fsError("This browser rejected trailing-dot rule entries; blocking is active without them", error);
   }
 
   await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
+
+  // A pass that ran out while the rules were installing was left out of them but
+  // is gone from the list the alarm is armed from: redo once, now it has expired.
+  if (attempt < 2 && activePasses.some((pass) => pass.expiresAt <= Date.now())) {
+    return refreshBlockingState(attempt + 1);
+  }
 }
 
 // Coalesce refreshes that have not started yet. One user action commonly asks
@@ -867,38 +946,12 @@ function customRecordsFor(settings) {
   }));
 }
 
-// WHO was interrupted — which is a different question from WHICH RULE fired, and
-// has to be answered from a different record.
-//
-// getRuleCatalog deliberately overwrites every entry's `category` with its rule
-// BUCKET ("delivery" / "fastfood" / "custom"), because that is what the
-// declarativeNetRequest bookkeeping above needs. This lookup used to search that
-// catalog FIRST, so both readers below — and therefore the block page, and
-// therefore the statistics the block page reports — saw the bucket where the
-// brand's curated category should have been. Jollibee is `fast_casual` in the
-// dataset and reached the screen as "fastfood"; every delivery brand reached it
-// as "delivery". Two consequences, one visible and one durable:
-//
-//   1. the block page's Category row could only restate the Rule row above it;
-//   2. `recordBlockedBrand` counts THIS field, so "Most blocked categories" in
-//      Settings accumulated rule buckets, while the category PICKER beside it
-//      lists the curated vocabulary (`fast_casual`, `logistics`, `tea`, …). One
-//      page, two vocabularies.
-//
-// (There were two readers. `getBlockedSiteInfo` returned the same brand fields
-// one at a time and was sent by nothing that ships — the block page has always
-// used getBlockContext, which answers the same question plus the pause, the
-// pass options and the user's preferences in ONE round trip, which matters on
-// a page that must render before a countdown. It was removed; getBlockContext
-// is the reader.)
-//
-// The catalog keeps its bucket. This lookup reads the branded records instead:
-// they carry the curated `category`, plus the `type`, `countries` and
-// `specialties` the panel and the recipe picker read. Every key the catalog can
-// hold is one of these records' keys — the catalog is BUILT from them — so
-// nothing that resolved before stops resolving, and a custom site now resolves
-// to its full record (`type: "custom"`) rather than the catalog's stub, which
-// carried no type at all and left the block page's Rule row blank.
+// WHO was interrupted is answered from the branded records, not the rule catalog.
+// getRuleCatalog overwrites each entry's `category` with its rule BUCKET (delivery /
+// fastfood / custom); reading it here made the block page and the "Most blocked
+// categories" stats count buckets instead of curated categories. These records carry
+// the curated `category`, `type`, `countries` and `specialties`, and a custom site
+// resolves to its full record. getBlockContext is the single reader.
 function findSite(settings, siteKey) {
   const matches = (entry) => entry.key === siteKey;
 
@@ -1180,54 +1233,19 @@ function incrementCount(map, key, by) {
   return next;
 }
 
-// Strings that can arrive in a `category` field without being a curated
-// category. Both are RULE BUCKETS, and neither is vocabulary any dataset uses:
-//
-//   "fastfood" — what getRuleCatalog labels a fast-food brand with. The
-//     datasets spell the curated category "fast_food", so this spelling can
-//     only ever have come from the bucket.
-//   "custom"   — the user's own list. A ranked list of food categories that
-//     included it would be describing the user's settings, not their cravings.
-//
-// "delivery" and "fast_food" are deliberately absent: both are genuine curated
-// categories (328 and 16 shipped entries), both are offered by Settings'
-// category picker, and both ship display names (catLabelDelivery,
-// catLabelFastFood). The guard here used to drop them, so the single largest
-// curated delivery category could never appear in "Most blocked categories"
-// while the picker one panel away offered it.
-//
-// This is a deny-list of two known bucket spellings rather than a check against
-// the curated vocabulary, on purpose: the Android build counts its own app
-// categories into this same map ("convenience" among them), and a
-// vocabulary-only check would silently delete those on import.
+// `category` strings that are RULE BUCKETS, not curated vocabulary: "fastfood" (the
+// datasets spell it "fast_food") and "custom" (the user's own list). "delivery" and
+// "fast_food" are genuine curated categories and stay allowed. A deny-list, not a
+// vocabulary check, because Android counts its own app categories into this map.
 const RULE_BUCKET_CATEGORIES = new Set(["fastfood", "custom"]);
 
-// Remove the rule-bucket keys the old reader left behind in `blockedByCategory`.
-//
-// Until this change the block page was handed the rule bucket as its category
-// (see findSite), so every fast-food interruption was counted under "fastfood" —
-// a word Settings' category picker does not offer and no dataset carries, which
-// "Most blocked categories" renders as "Fastfood" beside real categories. That
-// map is lifetime-cumulative and never decays, so without this it would outrank
-// every real category for the life of the profile.
-//
-// What this does NOT do matters as much: it removes only those two keys, only
-// from this one map, only when they are present, and it re-derives nothing. The
-// interruptions behind them are still counted — in `stats.interruptions`, in
-// `blockedByDomain` and in `blockedByCountry`, which recorded the same events
-// per brand and per market and were never mislabeled. So no interruption is
-// forgotten; one wrong label is dropped.
-//
-// It is idempotent by construction (after one pass there is nothing to remove,
-// and the corrected reader never writes such a key again), it writes only when
-// it actually removes something, it is safe on missing or malformed input, and
-// it says what it did in the worker log. It runs on the stats chain so it cannot
-// race a concurrent recordBlockedBrand read-modify-write.
-// A one-time repair that every refresh re-checked forever. Once a clean pass has
-// been seen, nothing in this worker generation can reintroduce such a key (the
-// corrected reader never writes one), so the storage read is skipped from then
-// on. A new worker checks once more, which is cheap and keeps this safe against
-// a profile edited by an older build.
+// Remove the rule-bucket keys ("fastfood", "custom") the old reader left in
+// `blockedByCategory`. Only those two keys, only from that map, nothing re-derived:
+// the interruptions stay counted in `stats.interruptions`, `blockedByDomain` and
+// `blockedByCountry`. Idempotent, writes only when it removes something, safe on
+// malformed input, and runs on the stats chain so it cannot race recordBlockedBrand.
+// Once a clean pass is seen nothing in this worker generation can reintroduce such a
+// key, so the read is skipped; a new worker checks once more (older-build profiles).
 let ruleBucketStatsClean = false;
 
 async function pruneRuleBucketCategoryStats() {
