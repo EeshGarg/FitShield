@@ -859,5 +859,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield aktif, nanging saiki ana ing njaba jam sing dijadwalake. FitShield bakal mblokir maneh ing jadwal sabanjure."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ngunggahake utawa mateni wates bakal ditrapake nalika tengah wengi. Wates sing luwih ketat ditrapake saiki uga."
+  },
+  "passLimitPending": {
+    "message": "Wates sing luwih longgar bakal ditrapake jam $1."
   }
 }

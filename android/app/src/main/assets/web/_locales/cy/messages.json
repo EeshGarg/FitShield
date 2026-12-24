@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "Mae FitShield ymlaen, ond mae hyn y tu allan i'ch oriau a drefnwyd. Bydd yn rhwystro eto yn eich ffenestr drefnedig nesaf."
+  },
+  "passLimitLoosenNote": {
+    "message": "Mae codi neu ddiffodd terfyn yn dod i rym am hanner nos. Mae terfynau llymach yn berthnasol ar unwaith."
+  },
+  "passLimitPending": {
+    "message": "Bydd eich terfyn llacach yn dod i rym am $1."
   }
 }

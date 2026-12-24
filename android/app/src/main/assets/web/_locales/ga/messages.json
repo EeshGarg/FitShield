@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "Tá FitShield ar siúl, ach tá sé seo lasmuigh de do chuid uaireanta sceidealta. Blocálfaidh sé arís i do chéad fhuinneog sceidealta eile."
+  },
+  "passLimitLoosenNote": {
+    "message": "Tagann méadú teorann nó múchadh teorann i bhfeidhm ag meán oíche. Baineann teorainneacha níos déine i bhfeidhm láithreach."
+  },
+  "passLimitPending": {
+    "message": "Tiocfaidh do theorainn níos scaoilte i bhfeidhm ag $1."
   }
 }

@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield este pornit, dar acesta este în afara orelor tale programate. Va bloca din nou în următoarea fereastră programată."
+  },
+  "passLimitLoosenNote": {
+    "message": "Creșterea sau dezactivarea unei limite se aplică de la miezul nopții. Limitele mai stricte se aplică imediat."
+  },
+  "passLimitPending": {
+    "message": "Limita ta mai relaxată se va aplica la $1."
   }
 }

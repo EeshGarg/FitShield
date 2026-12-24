@@ -877,5 +877,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield açyk, ýöne bu meýilleşdirilen sagatlaryňyzdan daşarda. Indiki meýilleşdirilen wagtda ýene bloklar."
+  },
+  "passLimitLoosenNote": {
+    "message": "Çäklendirmäni ýokarlandyrmak ýa-da öçürmek ýarym gijede güýje girýär. Has berk çäklendirmeler derrew ulanylýar."
+  },
+  "passLimitPending": {
+    "message": "Gowşadylan çäklendirmäňiz sagat $1-de güýje girer."
   }
 }

@@ -853,5 +853,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield hurung, tapi ayeuna di luar jam anu dijadwalkeun. Éta bakal meungpeuk deui dina jadwal salajengna."
+  },
+  "passLimitLoosenNote": {
+    "message": "Naékkeun atawa mareuman wates mimiti berlaku tengah peuting. Wates nu leuwih ketat berlaku langsung."
+  },
+  "passLimitPending": {
+    "message": "Wates anjeun nu leuwih lemes mimiti berlaku jam $1."
   }
 }

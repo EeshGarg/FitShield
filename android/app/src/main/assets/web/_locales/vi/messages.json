@@ -904,5 +904,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield đang bật, nhưng hiện ngoài giờ đã lên lịch của bạn. Nó sẽ chặn lại trong khung giờ đã lên lịch tiếp theo."
+  },
+  "passLimitLoosenNote": {
+    "message": "Việc nâng hoặc tắt giới hạn có hiệu lực vào nửa đêm. Giới hạn chặt hơn áp dụng ngay."
+  },
+  "passLimitPending": {
+    "message": "Giới hạn nới lỏng của bạn sẽ có hiệu lực lúc $1."
   }
 }

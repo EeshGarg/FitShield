@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield je zapnutý, ale je mimo vašich naplánovaných hodín. Znova začne blokovať v nasledujúcom naplánovanom okne."
+  },
+  "passLimitLoosenNote": {
+    "message": "Zvýšenie alebo vypnutie limitu sa prejaví o polnoci. Prísnejšie limity platia okamžite."
+  },
+  "passLimitPending": {
+    "message": "Váš voľnejší limit začne platiť o $1."
   }
 }

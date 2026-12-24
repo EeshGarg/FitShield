@@ -634,5 +634,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield on sees, kuid see on väljaspool sinu ajastatud tunde. See blokeerib uuesti sinu järgmisel ajastatud ajavahemikul."
+  },
+  "passLimitLoosenNote": {
+    "message": "Piirangu tõstmine või väljalülitamine jõustub keskööl. Rangemad piirangud kehtivad kohe."
+  },
+  "passLimitPending": {
+    "message": "Sinu leebem piirang jõustub kell $1."
   }
 }

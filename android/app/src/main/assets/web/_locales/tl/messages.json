@@ -889,5 +889,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "Naka-on ang FitShield, ngunit nasa labas ito ng iyong mga naka-iskedyul na oras. Magba-block itong muli sa susunod mong naka-iskedyul na window."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ang pagtaas o pag-off ng limitasyon ay magkakabisa sa hatinggabi. Agad na nalalapat ang mas mahigpit na limitasyon."
+  },
+  "passLimitPending": {
+    "message": "Magkakabisa ang niluwagan mong limitasyon sa $1."
   }
 }

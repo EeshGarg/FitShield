@@ -2452,5 +2452,13 @@
   "statusOutsideScheduleWindows": {
     "message": "FitShield is on, but this is outside your scheduled hours. It will block again in your next scheduled window.",
     "description": "Hour-free variant of statusOutsideSchedule, used when the schedule can't be shown as a single start/end pair. No placeholders. The subject is always \"FitShield\"."
+  },
+  "passLimitLoosenNote": {
+    "message": "Raising or turning off a limit takes effect at midnight. Stricter limits apply right away.",
+    "description": "Note under the pass limit fields. Explains that loosening a limit is delayed until midnight while tightening is immediate. No placeholders."
+  },
+  "passLimitPending": {
+    "message": "Your looser limit takes effect at $1.",
+    "description": "Shown when a loosened pass limit is waiting for midnight. $1 is a clock time when the looser limit takes effect."
   }
 }

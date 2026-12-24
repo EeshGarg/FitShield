@@ -718,5 +718,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield는 켜져 있지만 지금은 예약한 시간대 밖입니다. 다음 예약 시간대에 다시 차단합니다."
+  },
+  "passLimitLoosenNote": {
+    "message": "한도를 높이거나 끄면 자정에 적용됩니다. 더 엄격한 한도는 즉시 적용됩니다."
+  },
+  "passLimitPending": {
+    "message": "완화한 한도는 $1에 적용됩니다."
   }
 }

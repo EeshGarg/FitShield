@@ -628,5 +628,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield staat aan, maar dit valt buiten je geplande uren. Het blokkeert weer in je volgende geplande tijdvenster."
+  },
+  "passLimitLoosenNote": {
+    "message": "Een limiet verhogen of uitzetten gaat om middernacht in. Strengere limieten gelden meteen."
+  },
+  "passLimitPending": {
+    "message": "Je ruimere limiet gaat in om $1."
   }
 }

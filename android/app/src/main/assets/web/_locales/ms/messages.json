@@ -901,5 +901,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield dihidupkan, tetapi ini di luar waktu berjadual anda. Ia akan menyekat semula dalam tempoh berjadual anda yang seterusnya."
+  },
+  "passLimitLoosenNote": {
+    "message": "Menaikkan atau mematikan had berkuat kuasa pada tengah malam. Had yang lebih ketat terpakai serta-merta."
+  },
+  "passLimitPending": {
+    "message": "Had anda yang lebih longgar berkuat kuasa pada $1."
   }
 }
