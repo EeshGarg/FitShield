@@ -40,6 +40,12 @@ internal object SettingsSchema {
     private val LANG_RE = Regex("^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,2}$")
     private val FORBIDDEN = setOf("__proto__", "constructor", "prototype")
 
+    /** Control characters (NUL included) and bidi override/isolate marks, which can disguise displayed text. */
+    private fun isHostileChar(c: Char): Boolean =
+        c.isISOControl() || c in '\u202A'..'\u202E' || c in '\u2066'..'\u2069' || c == '\u200E' || c == '\u200F' || c == '\uFEFF'
+
+    private fun isClean(s: String): Boolean = s.none { isHostileChar(it) }
+
     private fun bool() = Spec(Kind.BOOL)
     private fun int(min: Int, max: Int) = Spec(Kind.INT, min.toDouble(), max.toDouble())
     private fun number(min: Double, max: Double) = Spec(Kind.NUMBER, min, max)
@@ -69,7 +75,7 @@ internal object SettingsSchema {
         "customSitesEnabled" to bool(),
         "disabledDeliverySiteKeys" to list(5_000, 200),
         "disabledFastFoodSiteKeys" to list(5_000, 200),
-        "customSites" to Spec(Kind.TREE_LIST, maxItems = 5_000),
+        "customSites" to Spec(Kind.TREE_LIST, maxItems = 500),  // fitshield-core MAX_CUSTOM_SITES
         "enabledCountries" to list(300, 64),
         "enabledCategories" to list(100, 64),
         "quickAccessCountries" to list(300, 64),
@@ -142,14 +148,14 @@ internal object SettingsSchema {
             Kind.INT -> finite(v)?.coerceIn(spec.min, spec.max)?.let { Math.round(it) }
             Kind.NUMBER -> finite(v)?.coerceIn(spec.min, spec.max)
             Kind.ENUM -> (v as? String)?.takeIf { it in spec.values }
-            Kind.TEXT -> (v as? String)?.takeIf { it.length <= spec.maxLen && it.none { c -> c.isISOControl() } }
+            Kind.TEXT -> (v as? String)?.takeIf { it.length <= spec.maxLen && isClean(it) }
             Kind.TIME -> (v as? String)?.takeIf { TIME_RE.matches(it) }
             Kind.TEXT_LIST -> {
                 val arr = v as? JSONArray ?: return null
                 val out = JSONArray()
                 for (i in 0 until minOf(arr.length(), spec.maxItems)) {
                     val s = arr.opt(i) as? String ?: continue
-                    if (s.isEmpty() || s.length > spec.maxLen) continue
+                    if (s.isEmpty() || s.length > spec.maxLen || !isClean(s)) continue
                     out.put(s)
                 }
                 out
@@ -161,7 +167,7 @@ internal object SettingsSchema {
                 var n = 0
                 while (keys.hasNext() && n < spec.maxItems) {
                     val k = keys.next()
-                    if (k.isEmpty() || k.length > spec.maxLen || k in FORBIDDEN) continue
+                    if (k.isEmpty() || k.length > spec.maxLen || k in FORBIDDEN || !isClean(k)) continue
                     val c = finite(obj.opt(k)) ?: continue
                     out.put(k, Math.round(c.coerceIn(0.0, MAX_COUNT)))
                     n++
@@ -171,8 +177,10 @@ internal object SettingsSchema {
             Kind.TREE_OBJECT -> (v as? JSONObject)?.let { tree(it, 0, intArrayOf(0)) as? JSONObject }
             Kind.TREE_LIST -> {
                 val arr = v as? JSONArray ?: return null
-                if (arr.length() > spec.maxItems) return null
-                tree(arr, 0, intArrayOf(0)) as? JSONArray
+                // Over-long lists are truncated (the engine itself slices to its cap), not rejected.
+                val capped = JSONArray()
+                for (i in 0 until minOf(arr.length(), spec.maxItems)) capped.put(arr.opt(i))
+                tree(capped, 0, intArrayOf(0)) as? JSONArray
             }
             Kind.COLORS -> {
                 val obj = v as? JSONObject ?: return null
@@ -199,7 +207,7 @@ internal object SettingsSchema {
             null, JSONObject.NULL -> JSONObject.NULL
             is Boolean -> v
             is Number -> if (v.toDouble().isFinite()) v else null
-            is String -> if (v.length <= MAX_STRING) v else null
+            is String -> if (v.length <= MAX_STRING) v.filter { !isHostileChar(it) } else null
             is JSONArray -> {
                 val out = JSONArray()
                 for (i in 0 until v.length()) out.put(tree(v.opt(i), depth + 1, budget) ?: return null)
@@ -212,6 +220,7 @@ internal object SettingsSchema {
                     val k = names.next()
                     if (k in FORBIDDEN) continue
                     if (k.length > 200) return null
+                    if (!isClean(k)) continue
                     out.put(k, tree(v.opt(k), depth + 1, budget) ?: return null)
                 }
                 out
