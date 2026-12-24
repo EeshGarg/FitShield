@@ -89,6 +89,14 @@
     return out;
   }
 
+  // Decided as described at blocking.isEnabled below; a throwing bridge
+  // propagates to the caller, which turns it into a rejection.
+  function readEnabled() {
+    const raw = A.storageGet("appBlockingEnabled");
+    if (raw === null || raw === undefined) return Promise.resolve(true);
+    return Promise.resolve(String(raw).replace(/^"+|"+$/g, "").toLowerCase() === "true");
+  }
+
   function allKeys() {
     try {
       const keys = JSON.parse(A.storageKeys() || "[]");
@@ -298,10 +306,7 @@
       // Kotlin reads it as OFF — the dashboard would claim blocking that is not
       // happening.
       isEnabled: () => {
-        let raw;
-        try { raw = A.storageGet("appBlockingEnabled"); } catch (e) { return Promise.reject(e); }
-        if (raw === null || raw === undefined) return Promise.resolve(true);
-        return Promise.resolve(String(raw).replace(/^"+|"+$/g, "").toLowerCase() === "true");
+        try { return readEnabled(); } catch (e) { return Promise.reject(e); }
       },
       enable: () => storageSet({ appBlockingEnabled: true }),
       disable: () => storageSet({ appBlockingEnabled: false }),
