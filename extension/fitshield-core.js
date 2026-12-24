@@ -309,16 +309,16 @@
    *             the user just asked for): { passDailyLimit, passCooldownMinutes }
    *   enforced  the values last put in force (absent = adopt `stored`)
    *   pending   the stored passLimitPending (any shape; malformed reads as none)
-   *   explicit  true when `stored` is an explicit request (setPassLimits, an
-   *             import): a field equal to the one in force then also cancels a
-   *             pending change for that field.
+   *   explicit  true or { limit, cooldown } booleans: `stored` is a request
+   *             (setPassLimits, import); a requested field equal to the one in
+   *             force cancels its pending change, an unrequested one is left.
    * Returns { effective: {passDailyLimit, passCooldownMinutes}, pending, changed }
    * where `changed` says storage should be rewritten.
    */
   function resolvePassLimits(input) {
     const o = safeObject(input);
     const at = Number.isFinite(num(o.now)) ? num(o.now) : Date.now();
-    const explicit = o.explicit === true;
+    const ex = o.explicit === true ? { limit: true, cooldown: true } : safeObject(o.explicit);
     let stored = passLimitPair(o.stored);
     let eff = isPassLimitPairShape(o.enforced) ? passLimitPair(o.enforced) : { ...stored };
     let pending = normalizePassLimitPending(o.pending, at);
@@ -345,7 +345,7 @@
         eff.limit = stored.limit;
         if (held) held.limit = eff.limit;
       }
-    } else if (explicit && held) {
+    } else if (ex.limit === true && held) {
       held.limit = eff.limit;
     }
 
@@ -357,7 +357,7 @@
         eff.cooldown = stored.cooldown;
         if (held) held.cooldown = eff.cooldown;
       }
-    } else if (explicit && held) {
+    } else if (ex.cooldown === true && held) {
       held.cooldown = eff.cooldown;
     }
 

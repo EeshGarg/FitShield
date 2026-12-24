@@ -60,9 +60,9 @@
  *  PASS_REQUEST  PassLimitChange.applyRaw(State(limit, cooldown,
  *                pendingFrom(l, c, at, now)), text(reqLimit), text(reqCooldown),
  *                now) <-> core.resolvePassLimits, composed as background.js setPassLimits does
- *                (settle what is due, then the explicit request). Both fields are always
- *                requested (Kotlin's "null = not requested" has no JS analogue
- *                under explicit:true). Requested values are finite (Kotlin
+ *                (settle what is due, then the explicit request). About a third of the
+ *                cases request ONE field: "-" = Kotlin's null = not requested, JS
+ *                explicit {limit, cooldown} per field. Requested values are finite (Kotlin
  *                rejects NaN/Infinity requests outright; JS reads them as 0).
  *
  * EXPONENT TEXT (formerly a known divergence, now pinned): core used to read an integer
@@ -302,8 +302,13 @@ function zoneLines(core, zone) {
         numText(mid(now, 1)), numText(now), numText(now + 0.5), "!str", "Infinity", "NaN", "1e19"];
       pend = [pl, pc, ats[Math.floor(rand() * ats.length)]];
     }
-    const reqL = reqNum[Math.floor(rand() * reqNum.length)];
-    const reqC = reqNum[Math.floor(rand() * reqNum.length)];
+    let reqL = reqNum[Math.floor(rand() * reqNum.length)];
+    let reqC = reqNum[Math.floor(rand() * reqNum.length)];
+    // One case in three requests a single field (the other stays undefined here and
+    // "-" in the fixture, Kotlin's null = not requested).
+    const only = rand();
+    if (only < 0.17) reqC = undefined;
+    else if (only < 0.33) reqL = undefined;
     const field = (t) => (t === "-" ? undefined : t === "!str" ? "x" : Number(t));
     const pendingObj = pend[0] === "-" && pend[1] === "-"
       ? undefined
@@ -315,16 +320,19 @@ function zoneLines(core, zone) {
     const inForce = { passDailyLimit: curL, passCooldownMinutes: curC };
     const settled = core.resolvePassLimits({ stored: inForce, enforced: inForce, pending: pendingObj, now });
     const r = core.resolvePassLimits({
-      stored: { passDailyLimit: reqL, passCooldownMinutes: reqC },
+      stored: {
+        passDailyLimit: reqL === undefined ? settled.effective.passDailyLimit : reqL,
+        passCooldownMinutes: reqC === undefined ? settled.effective.passCooldownMinutes : reqC
+      },
       enforced: settled.effective,
       pending: settled.pending,
-      explicit: true,
+      explicit: { limit: reqL !== undefined, cooldown: reqC !== undefined },
       now
     });
     const p = r.pending;
     lines.push([
       "PASS_REQUEST", zone, String(now), String(curL), String(curC), pend[0], pend[1], pend[2],
-      numText(reqL), numText(reqC), String(r.effective.passDailyLimit), String(r.effective.passCooldownMinutes),
+      reqL === undefined ? "-" : numText(reqL), reqC === undefined ? "-" : numText(reqC), String(r.effective.passDailyLimit), String(r.effective.passCooldownMinutes),
       p ? [p.passDailyLimit, p.passCooldownMinutes, p.effectiveAt].join(",") : "-"
     ]);
   }

@@ -1748,7 +1748,7 @@ async function setPassLimits(request) {
       enforced: settled.effective,
       pending: settled.pending,
       now,
-      explicit: true
+      explicit: { limit: given(input.passDailyLimit), cooldown: given(input.passCooldownMinutes) }
     });
 
     await writePassLimits(result);

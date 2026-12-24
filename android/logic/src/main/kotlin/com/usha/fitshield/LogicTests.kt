@@ -667,7 +667,7 @@ private fun parityTests() {
             val now = f[2].toLong()
             fun pv(t: String): Any? = when (t) { "-" -> null; "!str" -> "x"; else -> t.toDouble() }
             val state = PassLimitChange.State(f[3].toInt(), f[4].toInt(), PassLimitChange.pendingFrom(pv(f[5]), pv(f[6]), pv(f[7]), now))
-            val out = PassLimitChange.applyRaw(state, f[8], f[9], now)
+            val out = PassLimitChange.applyRaw(state, f[8].takeIf { it != "-" }, f[9].takeIf { it != "-" }, now)
             val got = if (out == null) "rejected" else listOf(
                 out.limit, out.cooldown,
                 out.pending?.let { "${it.limit},${it.cooldown},${it.effectiveAt}" } ?: "-"

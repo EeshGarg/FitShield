@@ -584,7 +584,7 @@
         enforced: settled.effective,
         pending: settled.pending,
         now,
-        explicit: true
+        explicit: { limit: given(toWrite.passDailyLimit), cooldown: given(toWrite.passCooldownMinutes) }
       });
 
       toWrite.passDailyLimit = result.effective.passDailyLimit;
