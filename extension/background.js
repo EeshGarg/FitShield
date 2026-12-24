@@ -1487,6 +1487,12 @@ async function grantPass(request) {
     return { ok: true, granted: false, preview: true, destination: "" };
   }
 
+  // A clock that is not a finite, plausible instant cannot date a pass or a
+  // ledger entry. Refuse (more friction, never a grant that stores nothing).
+  if (!FitShieldCore.isSaneClock(Date.now())) {
+    return { ok: false, granted: false, error: "The device clock is not readable.", reason: "clockError" };
+  }
+
   const settings = await getSettingsObservingClock();
   const site = findSite(settings, input.site);
 
@@ -1541,12 +1547,18 @@ async function grantPass(request) {
   // so appending to it is what lost a concurrent grant in the first place.
   let supersededByRevoke = false;
   let limitRefusal = null;
+  let clockRefusal = false;
 
   await queuePassUpdate(async () => {
     // A revoke issued after this grant started outranks it, however the two
     // ended up ordered on the chain.
     if (revokeGeneration !== generationAtStart) {
       supersededByRevoke = true;
+      return;
+    }
+
+    if (!FitShieldCore.isSaneClock(Date.now())) {
+      clockRefusal = true;
       return;
     }
 
@@ -1597,6 +1609,10 @@ async function grantPass(request) {
         : { passes: [...live, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: grantedAt }
     );
   });
+
+  if (clockRefusal) {
+    return { ok: false, granted: false, error: "The device clock is not readable.", reason: "clockError" };
+  }
 
   if (limitRefusal) {
     return {
