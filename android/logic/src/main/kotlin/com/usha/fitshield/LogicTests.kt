@@ -506,9 +506,13 @@ private fun breakerFixTests() {
         eq(Schedule.parseMinutes("7:05"), 425, "7:05")
         eq(Schedule.parseMinutes("07:05"), 425, "07:05")
         eq(Schedule.parseMinutes("23:59"), 1439, "23:59")
-        listOf("7:5", "+7:+5", "-0:-0", "07:005", "7:+5", "24:00", "7:60", "007:05", "7:05\n", "").forEach {
+        listOf("7:5", "+7:+5", "-0:-0", "07:005", "7:+5", "24:00", "7:60", "007:05", "7:05:", "").forEach {
             yes(Schedule.parseMinutes(it) == null, "rejects '$it'")
         }
+        // core trims before matching (String.trim), so surrounding whitespace is accepted.
+        eq(Schedule.parseMinutes("7:05\n"), 425, "trailing newline")
+        eq(Schedule.parseMinutes("\u00a07:05\u3000"), 425, "no-break space and ideographic space")
+        yes(Schedule.parseMinutes("\u180e7:05") == null, "U+180E is not whitespace to ES2016+")
         yes(Schedule.withinWindow(true, "7:5", "23:00", 180), "malformed keeps blocking")
     }
 }
@@ -543,6 +547,138 @@ private fun foregroundRecheckTests() {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Cross-engine parity: replays tools/gen-logic-parity.js's fixture (the JS engine's
+// answers) against the Kotlin functions. Format and input mappings are documented
+// there. A case that fails is named by fixture line number and its input.
+// ---------------------------------------------------------------------------
+
+private fun unescapeField(s: String): String {
+    if (s.indexOf('\\') < 0) return s
+    val sb = StringBuilder()
+    var i = 0
+    while (i < s.length) {
+        val c = s[i]
+        if (c != '\\') { sb.append(c); i++; continue }
+        when (val n = s[i + 1]) {
+            '\\' -> { sb.append('\\'); i += 2 }
+            't' -> { sb.append('\t'); i += 2 }
+            'n' -> { sb.append('\n'); i += 2 }
+            'r' -> { sb.append('\r'); i += 2 }
+            'u' -> { sb.append(s.substring(i + 2, i + 6).toInt(16).toChar()); i += 6 }
+            else -> throw AssertionError("bad escape \\$n in fixture")
+        }
+    }
+    return sb.toString()
+}
+
+private fun ledgerFrom(field: String): List<Any?> =
+    if (field == "-") emptyList() else field.split(",").map {
+        when (it) {
+            "!str" -> "123"
+            "!null" -> null
+            "!bool" -> true
+            "!obj" -> emptyMap<String, Any>()
+            else -> it.toDouble()
+        }
+    }
+
+private fun withZone(zone: String, body: () -> Unit) {
+    val saved = TimeZone.getDefault()
+    TimeZone.setDefault(TimeZone.getTimeZone(zone))
+    try { body() } finally { TimeZone.setDefault(saved) }
+}
+
+private fun parityTests() {
+    val stream = Schedule::class.java.classLoader.getResourceAsStream("parity-cases.txt")
+        ?: run { check("parity: parity-cases.txt is on the :logic classpath") { yes(false, "resource missing; run npm run gen:parity") }; return }
+    val raw = stream.bufferedReader(Charsets.UTF_8).use { it.readLines() }
+    val expectedCounts = HashMap<String, Int>()
+    val cases = HashMap<String, MutableList<Pair<Int, List<String>>>>()
+    raw.forEachIndexed { idx, line ->
+        if (line.startsWith("# count ")) {
+            val p = line.split(" ")
+            expectedCounts[p[2]] = p[3].toInt()
+        } else if (line.isNotEmpty() && !line.startsWith("#")) {
+            val f = line.split("\t")
+            cases.getOrPut(f[0]) { ArrayList() }.add((idx + 1) to f)
+        }
+    }
+
+    // Replays every case of one kind; collects every failure so one run names them all.
+    fun replay(kind: String, body: (List<String>) -> String?) {
+        check("parity $kind: Kotlin matches the JS engine on every fixture case") {
+            val list = cases[kind] ?: emptyList()
+            eq(list.size, expectedCounts[kind] ?: -1, "fixture case count for $kind")
+            yes(list.isNotEmpty(), "no $kind cases")
+            val bad = ArrayList<String>()
+            for ((lineNo, f) in list) {
+                val msg = try { body(f) } catch (t: Throwable) { "threw ${t.javaClass.simpleName}: ${t.message}" }
+                if (msg != null) bad.add("line $lineNo [${f.drop(1).take(8).joinToString(" | ")}]: $msg")
+            }
+            if (bad.isNotEmpty()) {
+                throw AssertionError("${bad.size} of ${list.size} disagree; first ones:\n    " + bad.take(8).joinToString("\n    "))
+            }
+        }
+    }
+
+    replay("SCHED_PARSE") { f ->
+        val got = Schedule.parseMinutes(unescapeField(f[1]))?.toString() ?: "null"
+        if (got == f[2]) null else "Kotlin $got, JS ${f[2]}"
+    }
+    replay("SCHED_WINDOW") { f ->
+        val got = if (Schedule.withinWindow(f[1] == "1", unescapeField(f[2]), unescapeField(f[3]), f[4].toInt())) "1" else "0"
+        if (got == f[5]) null else "Kotlin $got, JS ${f[5]}"
+    }
+    replay("SETTINGS_TIME") { f ->
+        val got = if (SettingsRules.isTime(unescapeField(f[1]))) "1" else "0"
+        if (got == f[2]) null else "Kotlin $got, JS ${f[2]}"
+    }
+    replay("CLAMP_INT") { f ->
+        val got = SettingsRules.clampInt(f[3].toDouble(), f[1].toDouble(), f[2].toDouble())?.toString() ?: "null"
+        if (got == f[4]) null else "Kotlin $got, JS ${f[4]}"
+    }
+    replay("PASS_EVAL") { f ->
+        var msg: String? = null
+        withZone(f[1]) {
+            val now = f[4].toLong()
+            val v = PassLimit.evaluate(
+                PassLimit.parseValues(ledgerFrom(f[5])),
+                PassLimitChange.storedInt(f[2], PassLimit.MAX_DAILY_LIMIT),
+                PassLimitChange.storedInt(f[3], PassLimit.MAX_COOLDOWN_MINUTES), now
+            )
+            val got = listOf(if (v.ok) "1" else "0", v.reason.ifEmpty { "-" }, v.resetsAt, v.availableAt, v.used, v.left, v.nextAt).joinToString("\t")
+            val want = f.subList(6, 13).joinToString("\t")
+            if (got != want) msg = "Kotlin [$got], JS [$want] (ok, reason, resetsAt, availableAt, used, left, nextAt)"
+        }
+        msg
+    }
+    replay("PASS_APPEND") { f ->
+        var msg: String? = null
+        withZone(f[1]) {
+            val got = PassLimit.append(PassLimit.parseValues(ledgerFrom(f[3])), f[2].toLong()).joinToString(",").ifEmpty { "-" }
+            if (got != f[4]) msg = "Kotlin [$got], JS [${f[4]}]"
+        }
+        msg
+    }
+    replay("PASS_REQUEST") { f ->
+        var msg: String? = null
+        withZone(f[1]) {
+            val now = f[2].toLong()
+            fun pv(t: String): Any? = when (t) { "-" -> null; "!str" -> "x"; else -> t.toDouble() }
+            val state = PassLimitChange.State(f[3].toInt(), f[4].toInt(), PassLimitChange.pendingFrom(pv(f[5]), pv(f[6]), pv(f[7]), now))
+            val out = PassLimitChange.applyRaw(state, f[8], f[9], now)
+            val got = if (out == null) "rejected" else listOf(
+                out.limit, out.cooldown,
+                out.pending?.let { "${it.limit},${it.cooldown},${it.effectiveAt}" } ?: "-"
+            ).joinToString("\t")
+            val want = f.subList(10, 13).joinToString("\t")
+            if (got != want) msg = "Kotlin [$got], JS [$want] (limit, cooldown, pending)"
+        }
+        msg
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -552,6 +688,7 @@ fun main() {
     scheduleTests()
     foregroundRecheckTests()
     breakerFixTests()
+    parityTests()
     println("1..$total")
     println("# tests $total")
     println("# pass ${total - failures}")
