@@ -715,5 +715,8 @@
   },
   "diagTestNoAnswer": {
     "message": "A FitShield háttérszolgáltatása nem válaszolt: $1"
+  },
+  "backupHeading": {
+    "message": "Biztonsági mentés és visszaállítás"
   }
 }

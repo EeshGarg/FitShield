@@ -715,5 +715,8 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShieldi taustateenus ei vastanud: $1"
+  },
+  "backupHeading": {
+    "message": "Varundamine ja taastamine"
   }
 }

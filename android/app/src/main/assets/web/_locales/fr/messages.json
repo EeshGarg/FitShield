@@ -787,5 +787,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Le service en arrière-plan de FitShield n'a pas répondu : $1"
+  },
+  "backupHeading": {
+    "message": "Sauvegarde et restauration"
   }
 }

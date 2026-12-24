@@ -718,5 +718,8 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShields baggrundstjeneste svarede ikke: $1"
+  },
+  "backupHeading": {
+    "message": "Sikkerhedskopiering og gendannelse"
   }
 }

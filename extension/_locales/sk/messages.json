@@ -718,5 +718,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Služba FitShield na pozadí neodpovedala: $1"
+  },
+  "backupHeading": {
+    "message": "Zálohovanie a obnovenie"
   }
 }

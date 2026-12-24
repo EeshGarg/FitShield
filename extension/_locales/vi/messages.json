@@ -985,5 +985,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Dịch vụ nền của FitShield không phản hồi: $1"
+  },
+  "backupHeading": {
+    "message": "Sao lưu và khôi phục"
   }
 }

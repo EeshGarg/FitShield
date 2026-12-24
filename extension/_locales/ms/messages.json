@@ -982,5 +982,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Perkhidmatan latar belakang FitShield tidak bertindak balas: $1"
+  },
+  "backupHeading": {
+    "message": "Sandaran & pemulihan"
   }
 }

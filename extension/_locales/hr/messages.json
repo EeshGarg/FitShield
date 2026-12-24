@@ -718,5 +718,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Pozadinska usluga FitShielda nije odgovorila: $1"
+  },
+  "backupHeading": {
+    "message": "Sigurnosna kopija i vraćanje"
   }
 }

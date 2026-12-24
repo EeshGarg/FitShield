@@ -934,5 +934,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Layanan latar tukang FitShield teu ngawaler: $1"
+  },
+  "backupHeading": {
+    "message": "Cadangan & pamulihan"
   }
 }

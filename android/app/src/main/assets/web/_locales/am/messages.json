@@ -970,5 +970,8 @@
   },
   "diagTestNoAnswer": {
     "message": "የFitShield ዳራ አገልግሎት ምላሽ አልሰጠም፦ $1"
+  },
+  "backupHeading": {
+    "message": "ምትኬ እና እነበረበት መልስ"
   }
 }

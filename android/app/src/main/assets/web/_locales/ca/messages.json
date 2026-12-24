@@ -715,5 +715,8 @@
   },
   "diagTestNoAnswer": {
     "message": "El servei en segon pla de FitShield no ha respost: $1"
+  },
+  "backupHeading": {
+    "message": "Còpia de seguretat i restauració"
   }
 }

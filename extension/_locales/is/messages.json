@@ -718,5 +718,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Bakgrunnsþjónusta FitShield svaraði ekki: $1"
+  },
+  "backupHeading": {
+    "message": "Afritun og endurheimt"
   }
 }

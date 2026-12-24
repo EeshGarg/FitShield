@@ -718,5 +718,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Storitev FitShield v ozadju se ni odzvala: $1"
+  },
+  "backupHeading": {
+    "message": "Varnostno kopiranje in obnovitev"
   }
 }

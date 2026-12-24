@@ -937,5 +937,8 @@
   },
   "diagTestNoAnswer": {
     "message": "ບໍລິການພື້ນຫຼັງຂອງ FitShield ບໍ່ໄດ້ຕອບສະໜອງ: $1"
+  },
+  "backupHeading": {
+    "message": "ສຳຮອງຂໍ້ມູນ ແລະ ກູ້ຄືນ"
   }
 }

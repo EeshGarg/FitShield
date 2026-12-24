@@ -715,5 +715,8 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShield'ın arka plan hizmeti yanıt vermedi: $1"
+  },
+  "backupHeading": {
+    "message": "Yedekleme ve geri yükleme"
   }
 }

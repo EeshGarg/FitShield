@@ -718,5 +718,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Ni ymatebodd gwasanaeth cefndir FitShield: $1"
+  },
+  "backupHeading": {
+    "message": "Copi wrth gefn ac adfer"
   }
 }

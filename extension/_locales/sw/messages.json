@@ -994,5 +994,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Huduma ya mandharinyuma ya FitShield haikujibu: $1"
+  },
+  "backupHeading": {
+    "message": "Hifadhi nakala na urejeshaji"
   }
 }

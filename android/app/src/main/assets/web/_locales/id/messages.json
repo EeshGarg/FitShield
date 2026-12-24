@@ -979,5 +979,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Layanan latar belakang FitShield tidak merespons: $1"
+  },
+  "backupHeading": {
+    "message": "Pencadangan & pemulihan"
   }
 }

@@ -982,5 +982,8 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShield orqa fon xizmati javob bermadi: $1"
+  },
+  "backupHeading": {
+    "message": "Zaxira va tiklash"
   }
 }

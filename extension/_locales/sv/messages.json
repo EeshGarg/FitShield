@@ -718,5 +718,14 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShields bakgrundstjänst svarade inte: $1"
+  },
+  "statusBypassActive": {
+    "message": "Det tillfälliga passet är aktivt. Blockeringen återupptas om $1."
+  },
+  "blockByCountryHint": {
+    "message": "Sök efter landets namn eller kod, t.ex. \"United\" eller \"US\". Om du aktiverar ett land blockeras alla varumärken som är aktiva där."
+  },
+  "backupHeading": {
+    "message": "Säkerhetskopiering och återställning"
   }
 }

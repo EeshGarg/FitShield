@@ -937,5 +937,8 @@
   },
   "diagTestNoAnswer": {
     "message": "សេវាកម្មផ្ទៃខាងក្រោយរបស់ FitShield មិនបានឆ្លើយតបទេ៖ $1"
+  },
+  "backupHeading": {
+    "message": "បម្រុងទុក និងស្ដារ"
   }
 }

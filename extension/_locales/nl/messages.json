@@ -712,5 +712,8 @@
   },
   "diagTestNoAnswer": {
     "message": "De achtergrondservice van FitShield reageerde niet: $1"
+  },
+  "backupHeading": {
+    "message": "Back-up en herstel"
   }
 }

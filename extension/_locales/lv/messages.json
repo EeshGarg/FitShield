@@ -715,5 +715,8 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShield fona pakalpojums neatbildēja: $1"
+  },
+  "backupHeading": {
+    "message": "Dublēšana un atjaunošana"
   }
 }

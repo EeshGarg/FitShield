@@ -940,5 +940,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Layanan latar mburi FitShield ora mangsuli: $1"
+  },
+  "backupHeading": {
+    "message": "Serep lan pemulihan"
   }
 }

@@ -958,5 +958,8 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShield-iň arka fon hyzmaty jogap bermedi: $1"
+  },
+  "backupHeading": {
+    "message": "Ätiýaçlyk nusga we dikeltmek"
   }
 }

@@ -718,5 +718,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Usługa działająca w tle FitShield nie odpowiedziała: $1"
+  },
+  "backupHeading": {
+    "message": "Kopia zapasowa i przywracanie"
   }
 }

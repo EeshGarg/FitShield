@@ -718,5 +718,14 @@
   },
   "diagTestNoAnswer": {
     "message": "Il servizio in background di FitShield non ha risposto: $1"
+  },
+  "statusBypassActive": {
+    "message": "Il pass temporaneo è attivo. Il blocco riprenderà tra $1."
+  },
+  "blockByCountryHint": {
+    "message": "Cerca per nome o codice del paese, ad es. \"United\" o \"US\". Attivando un paese si bloccano tutti i brand attivi lì."
+  },
+  "backupHeading": {
+    "message": "Backup e ripristino"
   }
 }

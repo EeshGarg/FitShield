@@ -718,5 +718,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Shërbimi i FitShield në prapavijë nuk u përgjigj: $1"
+  },
+  "backupHeading": {
+    "message": "Kopje rezervë dhe rikthim"
   }
 }

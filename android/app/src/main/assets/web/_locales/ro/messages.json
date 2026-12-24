@@ -721,5 +721,8 @@
   },
   "diagTestNoAnswer": {
     "message": "Serviciul de fundal al FitShield nu a răspuns: $1"
+  },
+  "backupHeading": {
+    "message": "Copiere de rezervă și restaurare"
   }
 }
