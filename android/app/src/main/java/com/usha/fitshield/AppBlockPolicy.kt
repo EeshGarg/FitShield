@@ -16,6 +16,7 @@ import java.util.Calendar
 object AppBlockPolicy {
 
     private const val PREFS = "fitshield"
+    private const val MAX_UNLOCK_MS = 240 * 60_000L
     private const val KEY_UNLOCKS = "appUnlocks"          // { brandId: expiryEpochMs }
     /** Brands the user switched to "Allowed". */
     private const val KEY_ALLOW_BRANDS = "appAllowBrands"          // [ brandId, … ]
@@ -102,7 +103,11 @@ object AppBlockPolicy {
 
     fun isUnlocked(context: Context, brandId: String): Boolean {
         val expiry = unlockExpiry(context, brandId) ?: return false
-        return expiry > System.currentTimeMillis()
+        val now = System.currentTimeMillis()
+        // An unlock is never longer than unlock() grants (240 min). An expiry
+        // further out than that is a tampered record or a clock stepped far
+        // backwards; neither may keep a brand open, so it counts as expired.
+        return expiry > now && expiry - now <= MAX_UNLOCK_MS
     }
 
     /** When [brandId]'s temporary unlock expires, or null when it has none. */
