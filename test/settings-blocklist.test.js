@@ -1162,3 +1162,60 @@ test("a quick-access chip and a search result use the same two words", async () 
     );
   });
 });
+
+// ---------------------------------------------------------------------------
+// A custom site may never be a suffix many unrelated sites share.
+//
+// "www.co.uk" normalized to "co.uk" (the www. strip), and Settings added it:
+// one custom site that interrupted every .co.uk site.
+// ---------------------------------------------------------------------------
+
+// Storage values written from the page's realm are not this realm's arrays.
+const asPlain = (value) => JSON.parse(JSON.stringify(value));
+
+async function settingsWithBlocklist(store) {
+  const doc = renderSettings(store, undefined);
+  // The local rebuild fetches both datasets; give it time to land.
+  await waitFor(() => doc.getById("deliveryCount") && doc.getById("deliveryCount").textContent);
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  return doc;
+}
+
+test("www. is not stripped when what is left is a shared suffix", () => {
+  const core = require("../extension/fitshield-core.js");
+  const domains = core.normalizeCustomSites(["www.co.uk", "www.kfc.co.uk", "www.example.com", "www.github.io"]).map((site) => site.domain);
+
+  assert.deepEqual(domains, ["www.co.uk", "kfc.co.uk", "example.com", "www.github.io"]);
+  assert.equal(core.isSharedSuffix("co.uk"), true);
+  assert.equal(core.isSharedSuffix("kfc.co.uk"), false);
+});
+
+test("a custom site already stored as a shared suffix is read back as it was, never silently dropped", () => {
+  const core = require("../extension/fitshield-core.js");
+  assert.deepEqual(core.normalizeCustomSites([{ domain: "co.uk", enabled: true }]).map((site) => site.domain), ["co.uk"]);
+});
+
+test("Settings refuses to add a shared suffix as a custom site, and says why", async () => {
+  const store = { uiLanguage: "en", customSites: [{ domain: "kept.example", enabled: true }] };
+  const doc = await settingsWithBlocklist(store);
+  const input = doc.getById("customSiteInput");
+  const add = doc.getById("addCustomSite");
+
+  for (const typed of ["co.uk", "https://github.io/", "COM.AU"]) {
+    input.value = typed;
+    await Promise.all((add._listeners.click || []).map((fn) => fn({})));
+  }
+
+  assert.deepEqual(asPlain(store.customSites).map((site) => site.domain), ["kept.example"]);
+  assert.match(doc.getById("blocklistNotice").textContent, /shared by many unrelated sites/);
+});
+
+test("Settings still adds a real site under a shared suffix", async () => {
+  const store = { uiLanguage: "en", customSites: [] };
+  const doc = await settingsWithBlocklist(store);
+  const input = doc.getById("customSiteInput");
+  input.value = "www.chippy.co.uk";
+  await Promise.all((doc.getById("addCustomSite")._listeners.click || []).map((fn) => fn({})));
+
+  assert.deepEqual(asPlain(store.customSites).map((site) => site.domain), ["chippy.co.uk"]);
+});

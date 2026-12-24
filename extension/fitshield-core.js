@@ -1188,6 +1188,30 @@
   // IMPORT silently replaced every custom blocked domain with [] and reported
   // success. Anything readSettings does not know about, a backup loses.
 
+  // Suffixes shared by unrelated sites. A custom site equal to one of these
+  // would interrupt every site under it: "www.co.uk" used to normalize to
+  // "co.uk" (the "www." strip), which blocked the whole of .co.uk. Not the full
+  // Public Suffix List (no dependencies, no network): the multi-label suffixes
+  // and hosting platforms a real site plausibly sits under.
+  const SHARED_SUFFIXES = new Set([
+    "co.uk", "org.uk", "ac.uk", "gov.uk", "me.uk", "ltd.uk", "plc.uk",
+    "com.au", "net.au", "org.au", "co.nz", "net.nz", "org.nz",
+    "co.jp", "ne.jp", "or.jp", "co.kr", "or.kr", "com.cn", "net.cn", "org.cn",
+    "com.hk", "com.tw", "com.sg", "com.my", "co.id", "co.th", "in.th", "com.ph", "com.vn",
+    "co.in", "net.in", "org.in", "com.pk", "com.bd", "com.np", "com.lk",
+    "com.br", "com.ar", "com.mx", "com.co", "com.pe", "com.cl", "com.uy", "com.ve", "com.ec",
+    "co.za", "com.ng", "co.ke", "com.eg", "co.il", "com.tr", "com.sa", "com.qa",
+    "com.ua", "com.ru", "com.pl", "com.es", "com.pt", "co.at", "com.gr",
+    "github.io", "herokuapp.com", "blogspot.com", "wixsite.com", "myshopify.com",
+    "cloudfront.net", "amazonaws.com", "azurewebsites.net", "web.app",
+    "firebaseapp.com", "vercel.app", "netlify.app", "pages.dev", "workers.dev"
+  ]);
+
+  // True when `host` (already normalized) is a suffix many unrelated sites share.
+  function isSharedSuffix(host) {
+    return SHARED_SUFFIXES.has(str(host).trim().toLowerCase());
+  }
+
   function normalizeCustomDomainValue(value) {
     const text = str(value == null ? "" : value).trim().toLowerCase();
 
@@ -1202,11 +1226,18 @@
     // Same fixed-point rule as the canonical normalizeHostname (FS Engine/
     // hostnames.js): "www.www.a.com" must settle in one call, so strip repeated
     // "www." prefixes and trailing dots until nothing changes.
+    // "www.example.com" is example.com, but "www.co.uk" is not co.uk: stripping
+    // there turned one host into every .co.uk site. Only strip a "www." when what
+    // is left is a site of its own. A stored "co.uk" is still read back as it
+    // was; Settings refuses to ADD one (isSharedSuffix).
     const stripHost = (h) => {
       let prev;
       do {
         prev = h;
-        h = h.replace(/^(?:www\.)+/, "").replace(/\.+$/, "");
+        h = h.replace(/\.+$/, "");
+        if (h.startsWith("www.") && !isSharedSuffix(h.slice(4))) {
+          h = h.slice(4);
+        }
       } while (h !== prev);
       return h;
     };
@@ -2197,6 +2228,7 @@
     scheduleToLegacy,
     scheduleIsFlatExpressible,
     normalizeCustomSites,
+    isSharedSuffix,
     evaluateSchedule,
     scheduleOverrideActive,
     nextScheduleBoundary,

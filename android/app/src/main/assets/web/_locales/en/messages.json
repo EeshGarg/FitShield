@@ -321,6 +321,10 @@
   "invalidUrlNotice": {
     "message": "That URL does not look valid yet. Try a domain like example.com."
   },
+  "customSiteSharedSuffix": {
+    "message": "“$1” is shared by many unrelated sites, so blocking it would block all of them. Add the site’s own address instead, like example.$1.",
+    "description": "Settings: refused custom site. $1 is the suffix the user typed, such as co.uk."
+  },
   "alreadyOnBlocklist": {
     "message": "$1 is already in your custom sites, so it has been re-enabled.",
     "description": "$1 is a domain."
