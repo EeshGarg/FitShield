@@ -1305,6 +1305,14 @@ async function recordBlockedBrand(meta, options) {
 
 // Remember what was shown so "show another" can move on, and what was dismissed
 // so it stops coming back for a while. Local ids only.
+//
+// These lists, and pendingAlternatives below, are read-modify-writes like the
+// counters, and used to run outside any queue: two block pages choosing an
+// alternative at the same moment both read the old pending list and the second
+// write dropped the first choice, so its "did you make it?" question was never
+// asked. They now run on the stats chain. The counter each one also records
+// is queued AFTER its list write has finished, never from inside it: queuing
+// onto the chain from a task already on the chain would wait on itself.
 async function recordAlternativeShown(id, options) {
   const opts = options && typeof options === "object" ? options : {};
 
@@ -1313,8 +1321,10 @@ async function recordAlternativeShown(id, options) {
   }
 
   await ensureMigrated();
-  const { recentAlternatives } = await chrome.storage.local.get(["recentAlternatives"]);
-  await chrome.storage.local.set({ recentAlternatives: FitShieldCore.pushRecent(recentAlternatives, id) });
+  await queueStatsUpdate(async () => {
+    const { recentAlternatives } = await chrome.storage.local.get(["recentAlternatives"]);
+    await chrome.storage.local.set({ recentAlternatives: FitShieldCore.pushRecent(recentAlternatives, id) });
+  });
   return recordEvent("alternativesViewed", opts);
 }
 
@@ -1326,9 +1336,11 @@ async function recordAlternativeDismissed(id, options) {
   }
 
   await ensureMigrated();
-  const { dismissedAlternatives } = await chrome.storage.local.get(["dismissedAlternatives"]);
-  await chrome.storage.local.set({
-    dismissedAlternatives: FitShieldCore.pushRecent(dismissedAlternatives, id)
+  await queueStatsUpdate(async () => {
+    const { dismissedAlternatives } = await chrome.storage.local.get(["dismissedAlternatives"]);
+    await chrome.storage.local.set({
+      dismissedAlternatives: FitShieldCore.pushRecent(dismissedAlternatives, id)
+    });
   });
   return { ok: true, recorded: true };
 }
@@ -1374,16 +1386,18 @@ async function recordAlternativeSelected(id, options) {
   }
 
   await ensureMigrated();
-  const now = Date.now();
-  const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
-  const pending = freshPendingAlternatives(pendingAlternatives, now);
   const cleanId = String(id || "").slice(0, 64);
 
   if (cleanId) {
-    await chrome.storage.local.set({
-      pendingAlternatives: [...pending.filter((item) => item.id !== cleanId), { id: cleanId, at: now }].slice(
-        -MAX_PENDING_ALTERNATIVES
-      )
+    await queueStatsUpdate(async () => {
+      const now = Date.now();
+      const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+      const pending = freshPendingAlternatives(pendingAlternatives, now);
+      await chrome.storage.local.set({
+        pendingAlternatives: [...pending.filter((item) => item.id !== cleanId), { id: cleanId, at: now }].slice(
+          -MAX_PENDING_ALTERNATIVES
+        )
+      });
     });
   }
 
@@ -1398,12 +1412,14 @@ async function markAlternativeMade(id, options) {
   }
 
   await ensureMigrated();
-  const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
-  const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
   const cleanId = String(id || "").slice(0, 64);
 
-  await chrome.storage.local.set({
-    pendingAlternatives: pending.filter((item) => item.id !== cleanId)
+  await queueStatsUpdate(async () => {
+    const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+    const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
+    await chrome.storage.local.set({
+      pendingAlternatives: pending.filter((item) => item.id !== cleanId)
+    });
   });
 
   return recordEvent("alternativesMade");
@@ -1759,17 +1775,19 @@ async function getBlockState() {
 // getBlockState first, which makes this the one place that reliably runs.
 async function expirePendingAlternatives() {
   try {
-    const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+    await queueStatsUpdate(async () => {
+      const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
 
-    if (!Array.isArray(pendingAlternatives) || pendingAlternatives.length === 0) {
-      return;
-    }
+      if (!Array.isArray(pendingAlternatives) || pendingAlternatives.length === 0) {
+        return;
+      }
 
-    const fresh = freshPendingAlternatives(pendingAlternatives, Date.now());
+      const fresh = freshPendingAlternatives(pendingAlternatives, Date.now());
 
-    if (fresh.length !== pendingAlternatives.length) {
-      await chrome.storage.local.set({ pendingAlternatives: fresh });
-    }
+      if (fresh.length !== pendingAlternatives.length) {
+        await chrome.storage.local.set({ pendingAlternatives: fresh });
+      }
+    });
   } catch (error) {
     fsError("Failed to expire pending alternatives", error);
   }
