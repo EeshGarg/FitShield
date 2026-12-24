@@ -27,7 +27,9 @@ function getEntryDomains(entry) {
     entry.aliases.forEach((alias) => domains.push(normalizeHostname(alias)));
   }
 
-  return [...new Set(domains.filter(Boolean))];
+  // A single-label host ("com") is a whole TLD: a bad data row must never be
+  // able to block every site under it, so such values are not domains at all.
+  return [...new Set(domains.filter((domain) => domain && domain.includes(".")))];
 }
 
 /**
