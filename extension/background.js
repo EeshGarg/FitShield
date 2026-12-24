@@ -524,6 +524,22 @@ function getDynamicRules() {
   });
 }
 
+// Rejects with "timed out" if `promise` has not settled within `ms`. The timer is
+// always cleared on settle so nothing leaks. Used where a hung platform call
+// would otherwise outlast the diagnostics page's own 4 s deadline.
+const DIAGNOSTICS_DEADLINE_MS = 2500;
+function withTimeout(promise, ms, label) {
+  let timer = null;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms} ms`)), ms);
+  });
+  return Promise.race([Promise.resolve(promise), deadline]).finally(() => {
+    if (typeof clearTimeout === "function") {
+      clearTimeout(timer);
+    }
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Block-page provenance
 // ---------------------------------------------------------------------------
@@ -588,7 +604,8 @@ async function ensureBlockPageToken() {
       let token = "";
 
       try {
-        const rules = await getDynamicRules();
+        // Bounded: a hung DNR read must not stall every message that needs the token.
+        const rules = await withTimeout(getDynamicRules(), 500, "Adopting the block-page token");
 
         for (const rule of Array.isArray(rules) ? rules : []) {
           const found = tokenFromUrl(rule && rule.action && rule.action.redirect && rule.action.redirect.url);
@@ -1858,7 +1875,13 @@ async function getDiagnostics(testDomain) {
   let dynamicRuleCount = null;
   let dynamicRuleError = null;
   try {
-    dynamicRuleCount = (await getDynamicRules()).length;
+    const rules = await withTimeout(getDynamicRules(), DIAGNOSTICS_DEADLINE_MS, "Reading DNR rules");
+    if (getDynamicRules.unreadable) {
+      dynamicRuleError = "Dynamic rules could not be read" +
+        (chrome.runtime.lastError && chrome.runtime.lastError.message ? `: ${chrome.runtime.lastError.message}` : "");
+    } else {
+      dynamicRuleCount = rules.length;
+    }
   } catch (error) {
     dynamicRuleError = String(error && error.message ? error.message : error);
   }
@@ -1889,7 +1912,7 @@ async function getDiagnostics(testDomain) {
       result.test = { input: domain, error: "engine not loaded" };
     } else {
       try {
-        await ensureBlocklistsLoaded();
+        await withTimeout(ensureBlocklistsLoaded(), DIAGNOSTICS_DEADLINE_MS, "Loading blocklists");
         const host = FitShieldBlocklist.normalizeHostname(domain);
         result.test = { input: domain, host, blocked: FitShieldBlocklist.isBlockedHost(host) };
       } catch (error) {
@@ -1917,7 +1940,12 @@ async function showOnboardingOrWhatsNew(reason) {
   const currentVersion = chrome.runtime.getManifest().version;
 
   if (reason === "install") {
-    await chrome.storage.local.set({ lastSeenVersion: currentVersion });
+    // Guarded: a storage failure must never keep the welcome page from opening.
+    try {
+      await chrome.storage.local.set({ lastSeenVersion: currentVersion });
+    } catch (error) {
+      fsError("Failed to stamp lastSeenVersion on install", error);
+    }
     openExtensionPage("welcome.html");
     return;
   }
@@ -1933,6 +1961,11 @@ async function showOnboardingOrWhatsNew(reason) {
 }
 
 chrome.runtime.onInstalled.addListener(async (details) => {
+  let onboardingRan = false;
+  const onboard = async () => {
+    onboardingRan = true;
+    await showOnboardingOrWhatsNew(details && details.reason);
+  };
   try {
     await ensureMigrated();
 
@@ -1942,7 +1975,6 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     if (migratedFallback || migrationFailed) {
       fsError("onInstalled seed skipped: the storage migration has not persisted");
       await queueRefreshBlockingState();
-      await showOnboardingOrWhatsNew(details && details.reason);
       return;
     }
 
@@ -1986,9 +2018,18 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     });
 
     await queueRefreshBlockingState();
-    await showOnboardingOrWhatsNew(details && details.reason);
   } catch (error) {
     fsError("onInstalled setup failed", error);
+  } finally {
+    // Onboarding always runs, whatever failed above. It never writes the schema
+    // or stats, so the "no stamp after a failed migration" rule still holds.
+    if (!onboardingRan) {
+      try {
+        await onboard();
+      } catch (error) {
+        fsError("onInstalled onboarding failed", error);
+      }
+    }
   }
 });
 
