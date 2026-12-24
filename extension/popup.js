@@ -1042,7 +1042,7 @@ async function quickAddSite() {
     }
 
     // A site the user just added must actually block: make sure the custom
-    // bucket is on, as the Custom URLs switch beside it would show.
+    // bucket is on, as the Custom sites switch beside it would show.
     await saveSettings({ customSites: sites, customSitesEnabled: true });
     customSitesEnabledInput.checked = true;
     quickAddInput.value = "";
@@ -1051,7 +1051,7 @@ async function quickAddSite() {
     if (!wasEnabled) {
       message = tOr(
         "quickAddEnabledCategory",
-        `${record.domain} was added, and Custom URLs was turned on so it is blocked.`,
+        `${record.domain} was added, and Custom sites was turned on so it is blocked.`,
         [record.domain]
       );
     } else {

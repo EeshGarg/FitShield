@@ -56,17 +56,9 @@ internal object BackupExport {
                 it.write(bytes)
                 it.flush()
             }
-            val back = resolver.openInputStream(uri)?.use { input ->
-                var n = 0L
-                val buf = ByteArray(8192)
-                while (true) {
-                    val r = input.read(buf)
-                    if (r < 0) break
-                    n += r
-                }
-                n
-            }
-            back == bytes.size.toLong()
+            // Read back and compare every byte, not just the length.
+            val back = resolver.openInputStream(uri)?.use { it.readBytes() }
+            back != null && back.contentEquals(bytes)
         }.getOrDefault(false)
         if (!ok) runCatching { DocumentsContract.deleteDocument(resolver, uri) }
         return ok

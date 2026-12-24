@@ -27,25 +27,25 @@
     "message": "View Blokkerenlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Timerduur"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Doorgaan appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Eigen seconden"
   },
   "customMinutesLabel": {
-    "message": "Custom minuutn"
+    "message": "Eigen minuten"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Starttijd"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Eindtijd"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokkeren will follow your daily schema when this is enabled."
+    "message": "Blokkeren volgt je dagelijkse schema wanneer dit is ingeschakeld."
   },
   "currentScheduleSummary": {
     "message": "Huidig schema: $1."
@@ -69,34 +69,34 @@
     "message": "FitShield blokkeerder"
   },
   "popupMetadataLabel": {
-    "message": "Country & categorie blokkerening"
+    "message": "Blokkeren op land en categorie"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokkeren whole groups of sites by land or food categorie."
+    "message": "Blokkeer hele groepen sites op land of eetcategorie."
   },
   "popupDeliveryLabel": {
     "message": "Bezorgsites"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Besteldomeinen voor bezorging."
   },
   "popupFastFoodLabel": {
     "message": "Fastfoodsites"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Besteldomeinen van grote ketens."
   },
   "popupCustomLabel": {
-    "message": "Aangepaste URL's"
+    "message": "Eigen sites"
   },
   "popupCustomSubtitle": {
-    "message": "Toevoegen your own sites and disable them individually."
+    "message": "Voeg je eigen sites toe en schakel ze afzonderlijk uit."
   },
   "popupScheduleLabel": {
     "message": "Blokkeren only during schemad hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Gebruikenful for meal budgets, late-night ordering, or work hours."
+    "message": "Handig voor eetbudgetten, bestellingen laat op de avond of werktijden."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blokkeren resumes in $1."
@@ -126,67 +126,67 @@
     "message": "Fastfoodsites"
   },
   "customUrlsHeading": {
-    "message": "Aangepaste URL's"
+    "message": "Eigen sites"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Toevoegen your own domains and disable them individually."
+    "message": "Voeg je eigen domeinen toe en schakel ze afzonderlijk uit."
   },
   "showSitesButton": {
-    "message": "Tonen Sites"
+    "message": "Sites tonen"
   },
   "hideSitesButton": {
-    "message": "Verbergen Sites"
+    "message": "Sites verbergen"
   },
   "showUrlsButton": {
-    "message": "Tonen URLs"
+    "message": "Sites tonen"
   },
   "hideUrlsButton": {
-    "message": "Verbergen URLs"
+    "message": "Sites verbergen"
   },
   "deliveryToggleTitle": {
-    "message": "Inschakelen delivery site blokkerening"
+    "message": "Blokkeren van bezorgsites inschakelen"
   },
   "fastFoodToggleTitle": {
-    "message": "Inschakelen fast food site blokkerening"
+    "message": "Blokkeren van fastfoodsites inschakelen"
   },
   "customToggleTitle": {
-    "message": "Inschakelen custom URL blokkerening"
+    "message": "Blokkeren van eigen sites inschakelen"
   },
   "addCustomUrlLabel": {
-    "message": "Toevoegen a custom blokkerened URL"
+    "message": "Een eigen site toevoegen om te blokkeren"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokkerened across all pages."
+    "message": "Items worden genormaliseerd naar domeinen en op alle pagina's geblokkeerd."
   },
   "customEmptyDefault": {
     "message": "Nog geen eigen geblokkeerde sites. Voeg hierboven een domein toe zoals example.com om het te blokkeren."
   },
   "customNoMatch": {
-    "message": "No aangepaste URL's match this search."
+    "message": "Geen eigen sites komen overeen met deze zoekopdracht."
   },
   "emptyDeliverySearch": {
-    "message": "No bezorgsites match this search."
+    "message": "Geen bezorgsites komen overeen met deze zoekopdracht."
   },
   "emptyFastFoodSearch": {
-    "message": "No fastfoodsites match this search."
+    "message": "Geen fastfoodsites komen overeen met deze zoekopdracht."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 kwamen overeen met \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokkerenlist, so it has been re-enabled."
+    "message": "$1 staat al in je eigen sites en is daarom opnieuw ingeschakeld."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokkerenlist."
+    "message": "$1 is toegevoegd aan je eigen sites."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokkerenlist."
+    "message": "$1 is verwijderd uit je eigen sites."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokkeren"
+    "message": "Blokkeren op land en categorie"
   },
   "metadataIntro": {
-    "message": "Blokkeren whole groups of sites by the land a brand operates in or the kind of food it serves. These blokkerens add to your existing site and custom-URL blokkerens."
+    "message": "Blokkeer hele groepen sites op het land waarin een merk actief is of het soort eten dat het serveert. Deze blokkades komen bovenop je bestaande site- en eigen-siteblokkades."
   },
   "blockByCountryLabel": {
     "message": "Blokkeren op land"
@@ -201,7 +201,7 @@
     "message": "Snelle toegang — landen"
   },
   "countryQuickEmpty": {
-    "message": "Inschakelen a land from search to pin it here."
+    "message": "Schakel een land in via zoeken om het hier vast te zetten."
   },
   "blockByCategoryLabel": {
     "message": "Blokkeren op categorie"
@@ -216,28 +216,28 @@
     "message": "Snelle toegang — categorieën"
   },
   "categoryQuickEmpty": {
-    "message": "Inschakelen a categorie from search to pin it here."
+    "message": "Schakel een categorie in via zoeken om die hier vast te zetten."
   },
   "noCountriesMatch": {
-    "message": "No landen match that search."
+    "message": "Geen landen komen overeen met die zoekopdracht."
   },
   "noCategoriesMatch": {
-    "message": "No categorieën match that search."
+    "message": "Geen categorieën komen overeen met die zoekopdracht."
   },
   "languageHeading": {
     "message": "Taal"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Weergavetaal"
   },
   "languageHint": {
-    "message": "Zoeken for a language and select it. Choose Systeem default to follow your browser."
+    "message": "Zoek een taal en selecteer die. Kies Systeemstandaard om je browser te volgen."
   },
   "languageSearchPlaceholder": {
     "message": "Talen zoeken…"
   },
   "currentLanguageHead": {
-    "message": "Huidig language"
+    "message": "Huidige taal"
   },
   "languageUseButton": {
     "message": "Gebruiken"
@@ -246,7 +246,7 @@
     "message": "Actief"
   },
   "languageSystem": {
-    "message": "Systeem default"
+    "message": "Systeemstandaard"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -261,7 +261,7 @@
     "message": "Blokkeren"
   },
   "mbChipRemoveAria": {
-    "message": "Verwijderen $1 from quick access"
+    "message": "$1 verwijderen uit snelle toegang"
   },
   "themeHeading": {
     "message": "Thema"
@@ -270,7 +270,7 @@
     "message": "Resetten Thema"
   },
   "systemThemeLabel": {
-    "message": "Systeem theme"
+    "message": "Systeemthema"
   },
   "themeSystem": {
     "message": "Systeem"
@@ -306,7 +306,7 @@
     "message": "Pop-upbreedte"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokkerenlists and docs moving."
+    "message": "Als FitShield je heeft geholpen een onnodige bezorgbestelling te vermijden, helpt optionele steun om blokkeerlijsten en documentatie draaiende te houden."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -327,7 +327,7 @@
     "message": "Gegevens en instellingen importeren"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Instellingen geëxporteerd."
   },
   "blockReasonDomain": {
     "message": "Site"
@@ -372,7 +372,7 @@
     "message": "Blokkering resetten"
   },
   "resetBlockingHint": {
-    "message": "Timers, schema, sites, eigen URL's en land-/categorieblokkades."
+    "message": "Timers, schema, sites, eigen sites en land-/categorieblokkades."
   },
   "resetAppearanceButton": {
     "message": "Weergave resetten"
@@ -402,7 +402,7 @@
     "message": "FitShield fabrieksreset uitvoeren? Dit wist alle instellingen, eigen sites en stats op dit apparaat. Dit kan niet ongedaan worden gemaakt."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 uit je eigen blokkeerlijst verwijderen?"
+    "message": "$1 verwijderen uit je eigen sites?"
   },
   "resetDoneNotice": {
     "message": "Klaar. Opnieuw laden…"
@@ -420,7 +420,7 @@
     "message": "Kies je taal"
   },
   "welcomeLangBody": {
-    "message": "Dit stelt de taal in voor de popup, instellingen en het blokkeerscherm van FitShield."
+    "message": "Dit stelt de taal in voor de popup, instellingen en de blokkeerpagina van FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Kies een thema"
@@ -603,7 +603,7 @@
     "message": "Je opende"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 is toegevoegd en Eigen URL's is ingeschakeld zodat het wordt geblokkeerd."
+    "message": "$1 is toegevoegd en Eigen sites is ingeschakeld zodat het wordt geblokkeerd."
   },
   "customSiteSaveFailed": {
     "message": "Die site kon niet worden opgeslagen. Je blokkeerlijst is niet gewijzigd."

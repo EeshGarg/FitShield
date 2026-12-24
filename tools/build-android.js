@@ -129,6 +129,12 @@ async function main() {
       { cwd: ANDROID_DIR, stdio: "inherit", shell: true, env: toolchainEnv() }
     );
     gradleStatus = result.status;
+    // Opt-in: free the ~0.9 GB daemon at once instead of after the idle timeout
+    // (android/gradle.properties). Off by default - a cold daemon costs ~20 s on
+    // the next build.
+    if (process.env.FS_GRADLE_STOP_AFTER === "1") {
+      spawnSync(`${gradle.bin} --stop`, { cwd: ANDROID_DIR, stdio: "ignore", shell: true, env: toolchainEnv() });
+    }
     if (result.status === 0) {
       const artifact = newestArtifact(
         path.join(ANDROID_DIR, "app", "build", "outputs", ...target.outDir), target.ext
