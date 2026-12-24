@@ -15,6 +15,10 @@
  * Extra arguments are appended to `node --test`, so a single file can be run
  * through the same recording path: npm test -- test/schedule.test.js
  *
+ * File concurrency is chosen from CPUs and free RAM (tools/lib/test-concurrency.js)
+ * and printed at start. FS_TEST_CONCURRENCY=<n> overrides it, as does an explicit
+ * --test-concurrency in the arguments. `--dry-run` prints the choice and exits.
+ *
  * FS_TEST_RESULTS_DIR overrides the results directory (used by the tests).
  */
 const fs = require("fs");
@@ -22,6 +26,8 @@ const path = require("path");
 const { spawnSync } = require("child_process");
 const history = require("./lib/failure-history");
 const treeGuard = require("./lib/tree-guard");
+const os = require("os");
+const concurrency = require("./lib/test-concurrency");
 
 const ROOT = path.join(__dirname, "..");
 const RESULTS_DIR = process.env.FS_TEST_RESULTS_DIR
@@ -41,7 +47,24 @@ function consoleReporter() {
   return major >= 23 || process.stdout.isTTY ? "spec" : "tap";
 }
 
+function plan(extraArgs) {
+  const explicit = concurrency.explicitFromArgs(extraArgs);
+  if (explicit) return { args: [], line: "test-run: file concurrency set by --test-concurrency argument" };
+  const choice = concurrency.chooseConcurrency({
+    cpus: typeof os.availableParallelism === "function" ? os.availableParallelism() : os.cpus().length,
+    freeBytes: os.freemem(),
+    env: process.env
+  });
+  const freeMb = Math.round(os.freemem() / 1048576);
+  return {
+    args: [`--test-concurrency=${choice.value}`],
+    line: `test-run: file concurrency ${choice.value} (${choice.reason}; ${freeMb} MiB free)`
+  };
+}
+
 function run(extraArgs) {
+  const chosen = plan(extraArgs);
+  console.error(chosen.line);
   // Node creates neither the destination file's directory nor its parents
   // (ENOENT, exit 7), so the directory is made here.
   fs.mkdirSync(RESULTS_DIR, { recursive: true });
@@ -55,6 +78,7 @@ function run(extraArgs) {
     "--test-reporter-destination=stdout",
     "--test-reporter=tap",
     `--test-reporter-destination=${TAP_PATH}`,
+    ...chosen.args,
     ...extraArgs
   ];
   // NODE_TEST_CONTEXT is set by an enclosing node --test. A child started under
@@ -89,7 +113,9 @@ function run(extraArgs) {
 }
 
 if (require.main === module) {
-  process.exitCode = run(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  if (argv.includes("--dry-run")) console.log(plan(argv.filter((a) => a !== "--dry-run")).line);
+  else process.exitCode = run(argv);
 }
 
-module.exports = { run, consoleReporter, RESULTS_DIR, TAP_PATH };
+module.exports = { run, plan, consoleReporter, RESULTS_DIR, TAP_PATH };
