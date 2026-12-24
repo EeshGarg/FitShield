@@ -273,6 +273,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          # Caches ~/.gradle/caches and ~/.gradle/wrapper, keyed on a hash of
+          # every *.gradle(.kts), gradle-wrapper.properties and
+          # gradle.properties, so a transient download failure on one run does
+          # not repeat on the next and resolved dependencies are not refetched.
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle*
+            android/gradle/wrapper/gradle-wrapper.properties
+            android/gradle.properties
 
       - name: Provision the Android toolchain if the image lacks one
         # A no-op on an image that already has a JDK and an Android SDK: the
@@ -330,7 +339,9 @@ jobs:
             export ANDROID_HOME="$HOME/.fitshield-toolchain/android-sdk"
             export ANDROID_SDK_ROOT="$ANDROID_HOME"
           fi
-          cd android && ./gradlew :logic:logicTest --console=plain
+          # Same bounded retry as the APK build: only resolution/network
+          # failures are retried; a failing check is never retried.
+          node tools/gradle-retry.js android -- ./gradlew :logic:logicTest --console=plain
 
       - name: Prove an APK was actually produced
         # tools/build-android.js exits 0 when it finds no Android tooling at all

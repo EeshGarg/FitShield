@@ -29,6 +29,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
+const { runWithRetry } = require("./lib/gradle-retry");
 
 const load = require("./lib/load");
 const genPackages = require("./generate-android-packages");
@@ -124,9 +125,11 @@ async function main() {
     console.log(`\nBuilding ${target.label} with ${gradle.label}…`);
     const properties = [`-PfitshieldVersionName=${version}`]
       .concat(args.bundle ? [`-PfitshieldVersionCode=${args.versionCode}`] : []);
-    const result = spawnSync(
+    // Retried (bounded, with backoff) only when the output shows a dependency
+    // resolution or network failure; compile and test failures are never retried.
+    const result = runWithRetry(
       `${gradle.bin} ${target.task} ${properties.join(" ")}`,
-      { cwd: ANDROID_DIR, stdio: "inherit", shell: true, env: toolchainEnv() }
+      { cwd: ANDROID_DIR, env: toolchainEnv() }
     );
     gradleStatus = result.status;
     // Opt-in: free the ~0.9 GB daemon at once instead of after the idle timeout
