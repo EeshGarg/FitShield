@@ -31,8 +31,28 @@
   const has = (id) => !!el(id);
 
   let settings = null;
-  // The POSITION of the entry being edited, not its id — see the delete handler.
-  let editingIndex = null;
+  // The entry being edited: its POSITION (ids are not guaranteed unique — see
+  // the delete handler) and its id, so a position that no longer holds that
+  // entry is caught before Save writes over something else. null when adding.
+  let editing = null;
+
+  // Where `id` sits now, given that it sat at `index` when the list was drawn:
+  // that position if it still holds the id, else the id's one position if it is
+  // unique, else -1 (gone, or ambiguous — never guess which recipe to touch).
+  function locateCustomAlternative(list, index, id) {
+    if (Number.isInteger(index) && list[index] && list[index].id === id) {
+      return index;
+    }
+
+    const matches = [];
+    list.forEach((item, position) => {
+      if (item && item.id === id) {
+        matches.push(position);
+      }
+    });
+
+    return matches.length === 1 ? matches[0] : -1;
+  }
 
   async function load() {
     // Fetch exactly the keys readSettings reads, not the whole profile. `get(null)`
@@ -505,9 +525,37 @@
         // backup.js now re-issues collisions on import, but deleting the wrong
         // recipe is unrecoverable, so this removes exactly the row that was
         // clicked regardless of what the ids say.
+        //
+        // The position is re-checked against a FRESH read first: another
+        // Settings tab may have added or removed entries since this list was
+        // drawn, and a stale position deletes a different recipe.
+        await load();
+        const position = locateCustomAlternative(settings.customAlternatives, index, entry.id);
+
+        if (position < 0) {
+          renderCustomAlternatives();
+          return;
+        }
+
         await save({
-          customAlternatives: settings.customAlternatives.filter((_, position) => position !== index)
+          customAlternatives: settings.customAlternatives.filter((_, at) => at !== position)
         });
+
+        // The edit form holds a POSITION too. Removing the entry being edited
+        // ends the edit; removing one above it shifts it up by one. Leaving
+        // `editingIndex` alone made Save overwrite whatever now sat at the old
+        // position (a different recipe, lost for good) or, past the end of the
+        // list, add a duplicate.
+        if (editing && editing.index === position) {
+          el("customAltNotice").textContent = "";
+          resetForm();
+          return;
+        }
+
+        if (editing && editing.index > position) {
+          editing.index -= 1;
+        }
+
         renderCustomAlternatives();
       });
 
@@ -552,14 +600,14 @@
       }
     );
 
-    el("customAltCancel").hidden = editingIndex === null;
-    el("customAltSave").textContent = editingIndex === null ? t("customAltSave") : t("customAltUpdate");
+    el("customAltCancel").hidden = editing === null;
+    el("customAltSave").textContent = editing === null ? t("customAltSave") : t("customAltUpdate");
   }
 
   const formDraft = { equipment: ["stove"], cravings: [] };
 
   function resetForm() {
-    editingIndex = null;
+    editing = null;
     formDraft.equipment = ["stove"];
     formDraft.cravings = [];
     el("customAltForm").reset();
@@ -568,7 +616,7 @@
   }
 
   function startEditing(entry, index) {
-    editingIndex = index;
+    editing = { index, id: entry.id };
     formDraft.equipment = entry.equipment.slice();
     formDraft.cravings = entry.cravings.slice();
 
@@ -597,10 +645,20 @@
     el("customAltForm").addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      const editing = editingIndex === null ? null : settings.customAlternatives[editingIndex] || null;
+      // Re-read before writing: the list this form was opened against may be
+      // stale (another Settings tab, or a backup restored meanwhile), and the
+      // write below replaces the whole list.
+      await load();
+
+      // If the entry being edited is gone (removed in another tab), Save adds
+      // the edited text as a new entry rather than overwriting whatever now
+      // sits at its old position.
+      const position = editing === null
+        ? -1
+        : locateCustomAlternative(settings.customAlternatives, editing.index, editing.id);
 
       const result = core.sanitizeCustomAlternative({
-        id: editing ? editing.id : undefined,
+        id: position >= 0 ? editing.id : undefined,
         name: el("customAltName").value,
         description: el("customAltDescription").value,
         ingredients: splitLines(el("customAltIngredients").value),
@@ -629,8 +687,8 @@
       // the user's own list for no reason.
       const next = settings.customAlternatives.slice();
 
-      if (editing) {
-        next[editingIndex] = result.value;
+      if (position >= 0) {
+        next[position] = result.value;
       } else {
         next.push(result.value);
       }
