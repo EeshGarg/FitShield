@@ -15,6 +15,7 @@ internal object SettingsJson {
         WebAppBridge.ACCESSIBILITY_CONSENT_KEY,
         "appUnlocks",
         AppBlockPolicy.KEY_UNLOCK_ANCHORS,
+        AppBlockPolicy.KEY_UNLOCK_LEDGER,
         "keepAliveEnabled",
         "passes", "siteBypasses", "repeatHistory", "recentAlternatives",
         "dismissedAlternatives", "pendingAlternatives", "lastSeenVersion", "recapDismissedFor"
