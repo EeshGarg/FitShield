@@ -1698,13 +1698,36 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   }
 });
 
+// A tab id names a tab only within one browser session: after a restart the
+// browser numbers tabs from the start again, and closing the browser does not
+// reliably deliver tabs.onRemoved to the worker. A stored "until I close this
+// tab" pass then matched whichever new tab now had its id, and the site stayed
+// open for up to 12 hours in every tab. Every tab such a pass was for closed
+// with the browser, so the pass ends with it.
+function dropTabPassesOnChain() {
+  return queuePassUpdate(async () => {
+    const { passes } = await chrome.storage.local.get(["passes"]);
+    const list = Array.isArray(passes) ? passes : [];
+    const kept = list.filter((pass) => !(pass && pass.tabId !== null && pass.tabId !== undefined));
+
+    if (kept.length !== list.length) {
+      await chrome.storage.local.set({ passes: kept });
+    }
+  });
+}
+
 chrome.runtime.onStartup.addListener(() => {
   // A browser restart is exactly when stale passes must disappear:
   // refreshBlockingState re-reads them through activePasses, which drops
-  // anything already expired.
-  queueRefreshBlockingState().catch((error) => {
-    fsError("Failed to refresh blocking state on startup", error);
-  });
+  // anything already expired, and tab-bound passes go first (above).
+  dropTabPassesOnChain()
+    .catch((error) => {
+      fsError("Failed to clear tab passes on startup", error);
+    })
+    .then(() => queueRefreshBlockingState())
+    .catch((error) => {
+      fsError("Failed to refresh blocking state on startup", error);
+    });
 });
 
 // Tab-scoped passes end when their tab does.
