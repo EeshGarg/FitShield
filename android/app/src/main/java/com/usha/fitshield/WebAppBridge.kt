@@ -191,7 +191,13 @@ class WebAppBridge(host: AppCompatActivity) {
         // ...and today's unlock record is erased only by uninstalling, so no reset
         // is a way past the daily unlock limit.
         if (key == AppBlockPolicy.KEY_UNLOCK_LEDGER) return report("storageRemove", false, "protected_key")
-        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().remove(key).apply() } }
+        // A held pending limit change must not outlive a reset of the limit it would change.
+        val dropPending = key in PassLimitChange.LIMIT_KEYS
+        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) {
+            val e = prefs.edit().remove(key)
+            if (dropPending) e.remove(PassLimitChange.KEY_PENDING)
+            e.apply()
+        } }
             .fold({ ok("storageRemove") }, { report("storageRemove", false, "save_failed") })
     }
 
