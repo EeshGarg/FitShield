@@ -2416,5 +2416,49 @@
   "customSitesLimitReached": {
     "message": "You've reached the limit of $1 custom sites. Remove one to add another.",
     "description": "Shown when adding a custom site would exceed the maximum number of custom sites. $1 is the number (500)."
+  },
+  "passLimitHeading": {
+    "message": "Pass limits",
+    "description": "Heading of the settings group that limits how often temporary passes can be taken."
+  },
+  "passDailyLimitLabel": {
+    "message": "Passes per day",
+    "description": "Label of the number field for the daily temporary-pass limit."
+  },
+  "passDailyLimitHelp": {
+    "message": "How many temporary passes you can take each day. 0 means no limit.",
+    "description": "Help text under the daily pass limit field. 0 disables the limit."
+  },
+  "passCooldownLabel": {
+    "message": "Wait between passes (minutes)",
+    "description": "Label of the number field for the minimum wait between two temporary passes, in minutes."
+  },
+  "passCooldownHelp": {
+    "message": "Minimum time between two passes. 0 means no wait.",
+    "description": "Help text under the pass wait field. 0 disables the wait."
+  },
+  "passesLeftToday": {
+    "message": "$1 of $2 passes left today",
+    "description": "Shows how many temporary passes remain today. $1 is the number left, $2 is the daily total."
+  },
+  "passLimitReached": {
+    "message": "You've used today's passes. More are available at $1.",
+    "description": "Shown when the daily pass limit is reached. $1 is a clock time when passes become available again."
+  },
+  "passCooldownActive": {
+    "message": "Next pass available at $1.",
+    "description": "Shown while the wait between passes is running. $1 is a clock time when the next pass can be taken."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield is on, but this is outside your scheduled hours. It will block again in your next scheduled window.",
+    "description": "Hour-free variant of statusOutsideSchedule, used when the schedule can't be shown as a single start/end pair. No placeholders. The subject is always \"FitShield\"."
+  },
+  "passLimitLoosenNote": {
+    "message": "Raising or turning off a limit takes effect at midnight. Stricter limits apply right away.",
+    "description": "Note under the pass limit fields. Explains that loosening a limit is delayed until midnight while tightening is immediate. No placeholders."
+  },
+  "passLimitPending": {
+    "message": "Your looser limit takes effect at $1.",
+    "description": "Shown when a loosened pass limit is waiting for midnight. $1 is a clock time when the looser limit takes effect."
   }
 }

@@ -871,5 +871,38 @@
   },
   "customSitesLimitReached": {
     "message": "Anda telah mencapai batas $1 situs khusus. Hapus satu untuk menambahkan yang lain."
+  },
+  "passLimitHeading": {
+    "message": "Batas pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass per hari"
+  },
+  "passDailyLimitHelp": {
+    "message": "Berapa banyak pass sementara yang dapat Anda ambil setiap hari. 0 berarti tanpa batas."
+  },
+  "passCooldownLabel": {
+    "message": "Jeda antar pass (menit)"
+  },
+  "passCooldownHelp": {
+    "message": "Waktu minimum antara dua pass. 0 berarti tanpa jeda."
+  },
+  "passesLeftToday": {
+    "message": "Sisa pass hari ini: $1 dari $2"
+  },
+  "passLimitReached": {
+    "message": "Anda sudah memakai pass hari ini. Pass lainnya tersedia pukul $1."
+  },
+  "passCooldownActive": {
+    "message": "Pass berikutnya tersedia pukul $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield aktif, tetapi saat ini di luar jam terjadwal Anda. FitShield akan memblokir lagi pada jadwal Anda berikutnya."
+  },
+  "passLimitLoosenNote": {
+    "message": "Menaikkan atau mematikan batas berlaku mulai tengah malam. Batas yang lebih ketat berlaku segera."
+  },
+  "passLimitPending": {
+    "message": "Batas Anda yang lebih longgar berlaku mulai pukul $1."
   }
 }

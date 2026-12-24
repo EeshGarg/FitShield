@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Ychwanegwch eich safleoedd eich hun a'u hanalluogi fesul un."
   },
-  "popupScheduleLabel": {
-    "message": "Rhwystro only during amserlend hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Defnyddiol ar gyfer cyllidebau prydau, archebu hwyr y nos, neu oriau gwaith."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Rhwystro resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 gwefannau danfon enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Rhwystro yn ôl gwlad"
-  },
-  "blockByCountryHint": {
-    "message": "Chwilio by gwlad name or code, e.g. \"United\" or \"US\". Enabling a gwlad rhwystros every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Chwilio gwledydd…"
@@ -619,5 +610,38 @@
   },
   "customSitesLimitReached": {
     "message": "Rydych wedi cyrraedd y terfyn o $1 gwefan bersonol. Tynnwch un i ychwanegu un arall."
+  },
+  "passLimitHeading": {
+    "message": "Terfynau tocynnau"
+  },
+  "passDailyLimitLabel": {
+    "message": "Tocynnau y dydd"
+  },
+  "passDailyLimitHelp": {
+    "message": "Faint o docynnau dros dro y gallwch eu cymryd bob dydd. Mae 0 yn golygu dim terfyn."
+  },
+  "passCooldownLabel": {
+    "message": "Aros rhwng tocynnau (munudau)"
+  },
+  "passCooldownHelp": {
+    "message": "Isafswm yr amser rhwng dau docyn. Mae 0 yn golygu dim aros."
+  },
+  "passesLeftToday": {
+    "message": "Tocynnau ar ôl heddiw: $1 o $2"
+  },
+  "passLimitReached": {
+    "message": "Rydych wedi defnyddio tocynnau heddiw. Bydd rhagor ar gael am $1."
+  },
+  "passCooldownActive": {
+    "message": "Bydd y tocyn nesaf ar gael am $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "Mae FitShield ymlaen, ond mae hyn y tu allan i'ch oriau a drefnwyd. Bydd yn rhwystro eto yn eich ffenestr drefnedig nesaf."
+  },
+  "passLimitLoosenNote": {
+    "message": "Mae codi neu ddiffodd terfyn yn dod i rym am hanner nos. Mae terfynau llymach yn berthnasol ar unwaith."
+  },
+  "passLimitPending": {
+    "message": "Bydd eich terfyn llacach yn dod i rym am $1."
   }
 }

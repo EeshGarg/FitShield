@@ -306,3 +306,31 @@ test("clock high-water mark: a malformed stored value is ignored and rewritten",
     assert.ok(Number.isFinite(bg.store.clockHighWater) && bg.store.clockHighWater <= at(20, 0) + 1, String(bad));
   }
 });
+
+test("backward step clears the stored pass and lowers the high-water mark, even though readSettings already hides it", async () => {
+  const bg = loadBackground();
+  const clock = installClock(bg, at(12, 0));
+  await bg.context.queueRefreshBlockingState();
+  assert.equal((await bg.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "site30" })).granted, true);
+  assert.equal(bg.store.passes.length, 1);
+
+  clock.set(at(6, 0));
+  await bg.context.queueRefreshBlockingState();
+  assert.equal(bg.store.passes.length, 0, "the revoke must remove the stored pass");
+  assert.equal(bg.store.clockHighWater, at(6, 0), "the high-water mark follows the clock back");
+  assert.ok(hasDomain(bg.rules(), "doordash.com"));
+});
+
+test("after a backward revoke, correcting the clock forward into the old pass window does not resurrect it", async () => {
+  const bg = loadBackground();
+  const clock = installClock(bg, at(12, 0));
+  await bg.context.queueRefreshBlockingState();
+  await bg.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "site30" });
+
+  clock.set(at(6, 0));
+  await bg.context.queueRefreshBlockingState();
+  clock.set(at(12, 5));
+  await bg.context.queueRefreshBlockingState();
+  assert.equal(bg.store.passes.length, 0);
+  assert.ok(hasDomain(bg.rules(), "doordash.com"), "a revoked pass must stay revoked");
+});

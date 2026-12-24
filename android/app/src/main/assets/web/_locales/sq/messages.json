@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Shtoni sajtet tuaja dhe çaktivizojini një nga një."
   },
-  "popupScheduleLabel": {
-    "message": "Blloko only during orarid hours"
-  },
   "popupScheduleSubtitle": {
     "message": "E dobishme për buxhete vaktesh, porosi natën vonë ose orë pune."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Bllokimi resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 faqe dërgese enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blloko sipas shtetit"
-  },
-  "blockByCountryHint": {
-    "message": "Kërko by shtet name or code, e.g. \"United\" or \"US\". Enabling a shtet bllokos every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Kërko shtete…"
@@ -619,5 +610,38 @@
   },
   "customSitesLimitReached": {
     "message": "Keni arritur kufirin prej $1 faqesh të personalizuara. Hiqni një për të shtuar një tjetër."
+  },
+  "passLimitHeading": {
+    "message": "Kufijtë e lejeve"
+  },
+  "passDailyLimitLabel": {
+    "message": "Leje në ditë"
+  },
+  "passDailyLimitHelp": {
+    "message": "Sa leje të përkohshme mund të merrni çdo ditë. 0 do të thotë pa kufi."
+  },
+  "passCooldownLabel": {
+    "message": "Pritja midis lejeve (minuta)"
+  },
+  "passCooldownHelp": {
+    "message": "Koha minimale midis dy lejeve. 0 do të thotë pa pritje."
+  },
+  "passesLeftToday": {
+    "message": "Leje të mbetura sot: $1 nga $2"
+  },
+  "passLimitReached": {
+    "message": "I keni përdorur lejet e sotme. Më shumë do të ketë në $1."
+  },
+  "passCooldownActive": {
+    "message": "Leja tjetër do të jetë e disponueshme në $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield është i ndezur, por kjo është jashtë orëve të tua të planifikuara. Do të bllokojë përsëri në dritaren e radhës të planifikuar."
+  },
+  "passLimitLoosenNote": {
+    "message": "Rritja ose çaktivizimi i një kufiri hyn në fuqi në mesnatë. Kufijtë më të rreptë zbatohen menjëherë."
+  },
+  "passLimitPending": {
+    "message": "Kufiri juaj më i lehtë do të hyjë në fuqi në $1."
   }
 }

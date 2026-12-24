@@ -128,6 +128,261 @@
   }
 
   // ===========================================================================
+  // Pass limits (opt-in decision friction)
+  // ===========================================================================
+  //
+  // `passDailyLimit`: how many temporary passes may be granted per local
+  // calendar day (0 = off, the default; 1-20). `passCooldownMinutes`: the least
+  // time between two grants (0 = off, the default; up to 240). Both are OFF
+  // unless the user chose them, so an existing profile behaves exactly as before.
+  //
+  // The count is a ledger of grant timestamps (`passLedger`, device-local, not
+  // backed up). Stats only hold aggregates and passes are pruned when they
+  // expire, so neither can answer "how many today?". The ledger is capped
+  // (PASS_LEDGER_MAX) and pruned to the previous local day on every write.
+  //
+  // Clock rule. A grant is counted for "today" when its timestamp is on or after
+  // the start of the local day of `now`, with NO upper bound short of
+  // PASS_LEDGER_FUTURE_MS. So stepping the clock backwards does not forget
+  // anything: grants made at the real time T are still ahead of `now` and still
+  // count (and are never pruned just because they look "in the future"). The
+  // cooldown works the same way, from the latest grant. Only entries more than
+  // 72 hours ahead are ignored, so a clock once set to 2031 cannot wedge the
+  // limit for years (a step back of more than three days is the one thing that
+  // does refund; the alternative is a limit a mis-set clock can lock forever). Stepping the clock FORWARD past local midnight does start a
+  // new day; no offline, permission-free design can tell that from time passing.
+  const MAX_PASS_DAILY_LIMIT = 20;
+  const MAX_PASS_COOLDOWN_MINUTES = 240;
+  const PASS_LEDGER_MAX = 64;
+  const PASS_LEDGER_FUTURE_MS = 72 * 60 * 60 * 1000;
+
+  function normalizePassDailyLimit(value) {
+    return clampInt(value, 0, MAX_PASS_DAILY_LIMIT, 0);
+  }
+
+  function normalizePassCooldownMinutes(value) {
+    return clampInt(value, 0, MAX_PASS_COOLDOWN_MINUTES, 0);
+  }
+
+  // Local midnight at the start of the day containing `at`, plus `dayOffset`
+  // days. Built from calendar fields, so a 23- or 25-hour DST day is still one day.
+  function localMidnight(at, dayOffset) {
+    const d = new Date(at);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (dayOffset || 0)).getTime();
+  }
+
+  function normalizePassLedger(value) {
+    const list = Array.isArray(value) ? value : [];
+    const out = [];
+
+    list.forEach((item) => {
+      const at = typeof item === "number" ? item : NaN;
+
+      if (Number.isFinite(at) && at > 0 && at < 8.64e15) {
+        out.push(Math.floor(at));
+      }
+    });
+
+    return out.slice(-PASS_LEDGER_MAX);
+  }
+
+  /**
+   * Is a grant allowed at `now`, and what should a surface show?
+   * Pure. `ledger` is the raw stored value; `settings` needs passDailyLimit and
+   * passCooldownMinutes (anything else reads as off).
+   * Returns { ok, reason?, resetsAt?, availableAt?, limit, cooldownMinutes,
+   *           passesUsedToday, passesLeftToday, nextPassAt }.
+   * passesLeftToday is null when no limit is set; nextPassAt is 0 when a pass is
+   * available now.
+   */
+  function evaluatePassLimit(ledger, settings, now) {
+    const at = Number.isFinite(num(now)) ? num(now) : Date.now();
+    const config = safeObject(settings);
+    const limit = normalizePassDailyLimit(config.passDailyLimit);
+    const cooldownMinutes = normalizePassCooldownMinutes(config.passCooldownMinutes);
+    const dayStart = localMidnight(at, 0);
+    // Every in-bound entry (the ledger keeps yesterday and today) decides the
+    // cooldown, so a 23:50 grant still holds at 00:05; only today's entries
+    // count toward the daily limit.
+    const inBounds = normalizePassLedger(ledger).filter((stamp) => stamp <= at + PASS_LEDGER_FUTURE_MS);
+    const counted = inBounds.filter((stamp) => stamp >= dayStart);
+    const latest = inBounds.length ? Math.max(...inBounds) : 0;
+    const used = counted.length;
+    const resetsAt = localMidnight(Math.max(at, latest), 1);
+    const cooldownEnd = cooldownMinutes > 0 && latest ? latest + cooldownMinutes * 60 * 1000 : 0;
+    const availableAt = cooldownEnd > at ? cooldownEnd : 0;
+    const left = limit > 0 ? Math.max(0, limit - used) : null;
+    const base = {
+      limit,
+      cooldownMinutes,
+      passesUsedToday: used,
+      passesLeftToday: left
+    };
+
+    if (limit > 0 && used >= limit) {
+      return { ...base, ok: false, reason: "daily-limit", resetsAt, nextPassAt: resetsAt };
+    }
+
+    if (availableAt) {
+      return { ...base, ok: false, reason: "cooldown", availableAt, nextPassAt: availableAt };
+    }
+
+    return { ...base, ok: true, nextPassAt: 0 };
+  }
+
+  // The ledger after one more grant at `now`: today's and yesterday's entries
+  // (future ones are kept, see the clock rule), newest PASS_LEDGER_MAX.
+  function appendPassLedger(ledger, now) {
+    const at = Number.isFinite(num(now)) ? num(now) : Date.now();
+    const keepFrom = localMidnight(at, -1);
+
+    return normalizePassLedger(ledger)
+      .filter((stamp) => stamp >= keepFrom)
+      .concat([Math.floor(at)])
+      .slice(-PASS_LEDGER_MAX);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Tighten now, loosen at the next local midnight
+  // ---------------------------------------------------------------------------
+  //
+  // A limit that can be switched off and back on, or a cooldown zeroed, is not a
+  // limit. So a change that makes either setting STRICTER (a higher cooldown, a
+  // lower non-zero daily limit, or a limit where there was none) applies at
+  // once, and one that LOOSENS it (a lower cooldown, a higher limit, no limit)
+  // is held as `passLimitPending` and applies at the next local midnight. The
+  // values in force are remembered in `passLimitEnforced`, which is what lets a
+  // direct storage write (an old settings page, an import, a profile edited by
+  // hand) be recognised as a loosening and held the same way.
+  //
+  // Residual limit, stated plainly: stepping the clock FORWARD past local
+  // midnight applies a pending change early, exactly as it starts a new day for
+  // the ledger above. No offline, permission-free design can tell that from
+  // time passing. An `effectiveAt` more than 49 hours away (a time zone hop, a
+  // hand-edited value) is pulled back to the next local midnight.
+  const PASS_LIMIT_PENDING_MAX_MS = 49 * 60 * 60 * 1000;
+
+  function passLimitPair(source) {
+    const o = safeObject(source);
+    return {
+      limit: normalizePassDailyLimit(o.passDailyLimit),
+      cooldown: normalizePassCooldownMinutes(o.passCooldownMinutes)
+    };
+  }
+
+  function isPassLimitPairShape(value) {
+    const o = value && typeof value === "object" && !Array.isArray(value) ? value : null;
+    return !!o && typeof o.passDailyLimit === "number" && Number.isFinite(o.passDailyLimit) &&
+      typeof o.passCooldownMinutes === "number" && Number.isFinite(o.passCooldownMinutes);
+  }
+
+  // null, or { passDailyLimit, passCooldownMinutes, effectiveAt }. Malformed
+  // values read as no pending change: the safe direction, the stricter values
+  // already in force simply stay.
+  function normalizePassLimitPending(value, now) {
+    if (!isPassLimitPairShape(value)) {
+      return null;
+    }
+
+    const at = Number.isFinite(num(now)) ? num(now) : Date.now();
+    const nextMidnight = localMidnight(at, 1);
+    const raw = value.effectiveAt;
+    const effectiveAt =
+      typeof raw === "number" && Number.isFinite(raw) && raw > 0 && raw <= at + PASS_LIMIT_PENDING_MAX_MS
+        ? Math.floor(raw)
+        : nextMidnight;
+
+    return {
+      passDailyLimit: normalizePassDailyLimit(value.passDailyLimit),
+      passCooldownMinutes: normalizePassCooldownMinutes(value.passCooldownMinutes),
+      effectiveAt
+    };
+  }
+
+  /**
+   * Pure. Decide the limits in force.
+   *   stored    the values currently in storage (or, with `explicit`, the ones
+   *             the user just asked for): { passDailyLimit, passCooldownMinutes }
+   *   enforced  the values last put in force (absent = adopt `stored`)
+   *   pending   the stored passLimitPending (any shape; malformed reads as none)
+   *   explicit  true when `stored` is an explicit request (setPassLimits, an
+   *             import): a field equal to the one in force then also cancels a
+   *             pending change for that field.
+   * Returns { effective: {passDailyLimit, passCooldownMinutes}, pending, changed }
+   * where `changed` says storage should be rewritten.
+   */
+  function resolvePassLimits(input) {
+    const o = safeObject(input);
+    const at = Number.isFinite(num(o.now)) ? num(o.now) : Date.now();
+    const explicit = o.explicit === true;
+    let stored = passLimitPair(o.stored);
+    let eff = isPassLimitPairShape(o.enforced) ? passLimitPair(o.enforced) : { ...stored };
+    let pending = normalizePassLimitPending(o.pending, at);
+
+    // Due: the pending values become the values in force. Nothing else is
+    // compared this round, so a stale stored value cannot undo the release.
+    if (pending && pending.effectiveAt <= at) {
+      eff = { limit: pending.passDailyLimit, cooldown: pending.passCooldownMinutes };
+      stored = { ...eff };
+      pending = null;
+    }
+
+    let held = pending ? { limit: pending.passDailyLimit, cooldown: pending.passCooldownMinutes } : null;
+    let effectiveAt = pending ? pending.effectiveAt : localMidnight(at, 1);
+
+    const limitLooser = eff.limit > 0 && (stored.limit === 0 || stored.limit > eff.limit);
+    const cooldownLooser = stored.cooldown < eff.cooldown;
+
+    if (stored.limit !== eff.limit) {
+      if (limitLooser) {
+        held = held || { limit: eff.limit, cooldown: eff.cooldown };
+        held.limit = stored.limit;
+      } else {
+        eff.limit = stored.limit;
+        if (held) held.limit = eff.limit;
+      }
+    } else if (explicit && held) {
+      held.limit = eff.limit;
+    }
+
+    if (stored.cooldown !== eff.cooldown) {
+      if (cooldownLooser) {
+        held = held || { limit: eff.limit, cooldown: eff.cooldown };
+        held.cooldown = stored.cooldown;
+      } else {
+        eff.cooldown = stored.cooldown;
+        if (held) held.cooldown = eff.cooldown;
+      }
+    } else if (explicit && held) {
+      held.cooldown = eff.cooldown;
+    }
+
+    if (held && held.limit === eff.limit && held.cooldown === eff.cooldown) {
+      held = null;
+    }
+
+    const nextPending = held
+      ? { passDailyLimit: held.limit, passCooldownMinutes: held.cooldown, effectiveAt }
+      : null;
+    const before = o.pending === undefined || o.pending === null ? null : o.pending;
+    const storedNow = passLimitPair(o.stored);
+    const enforcedNow = isPassLimitPairShape(o.enforced) ? passLimitPair(o.enforced) : null;
+    const changed =
+      JSON.stringify(nextPending) !== JSON.stringify(before) ||
+      eff.limit !== storedNow.limit ||
+      eff.cooldown !== storedNow.cooldown ||
+      (enforcedNow
+        ? eff.limit !== enforcedNow.limit || eff.cooldown !== enforcedNow.cooldown
+        : eff.limit > 0 || eff.cooldown > 0);
+
+    return {
+      effective: { passDailyLimit: eff.limit, passCooldownMinutes: eff.cooldown },
+      pending: nextPending,
+      changed
+    };
+  }
+
+  // ===========================================================================
   // Friction profiles
   // ===========================================================================
   //
@@ -1661,6 +1916,8 @@
       enabled: true,
       timerSeconds: DEFAULT_TIMER_SECONDS,
       passDurationMinutes: DEFAULT_PASS_DURATION_MINUTES,
+      passDailyLimit: 0,
+      passCooldownMinutes: 0,
 
       frictionProfile: "standard",
       askIntent: true,
@@ -1997,6 +2254,10 @@
     "enabled",
     "timerSeconds",
     "passDurationMinutes",
+    "passDailyLimit",
+    "passCooldownMinutes",
+    "passLimitEnforced",
+    "passLimitPending",
     "frictionProfile",
     "askIntent",
     "repeatFrictionEnabled",
@@ -2061,6 +2322,14 @@
     // reading the key back here, together.
     const repeatWindowMinutes = DEFAULT_REPEAT_WINDOW_MINUTES;
 
+    // The limits in force: tightening applied, loosening held until midnight.
+    const passLimits = resolvePassLimits({
+      stored: { passDailyLimit: get("passDailyLimit"), passCooldownMinutes: get("passCooldownMinutes") },
+      enforced: get("passLimitEnforced"),
+      pending: get("passLimitPending"),
+      now: Date.now()
+    });
+
     const schedule = isPlainObject(get("schedule"))
       ? normalizeSchedule(get("schedule"))
       : normalizeSchedule(scheduleFromLegacy(source));
@@ -2070,6 +2339,9 @@
       enabled: get("enabled") !== false,
       timerSeconds: normalizeTimerSeconds(get("timerSeconds")),
       passDurationMinutes: normalizePassDurationMinutes(get("passDurationMinutes")),
+      passDailyLimit: passLimits.effective.passDailyLimit,
+      passCooldownMinutes: passLimits.effective.passCooldownMinutes,
+      passLimitPending: passLimits.pending,
 
       frictionProfile: FRICTION_PROFILE_IDS.includes(get("frictionProfile"))
         ? get("frictionProfile")
@@ -2172,6 +2444,15 @@
     DEFAULT_PASS_DURATION_MINUTES,
     normalizeTimerSeconds,
     normalizePassDurationMinutes,
+    MAX_PASS_DAILY_LIMIT,
+    MAX_PASS_COOLDOWN_MINUTES,
+    normalizePassDailyLimit,
+    normalizePassCooldownMinutes,
+    normalizePassLedger,
+    evaluatePassLimit,
+    resolvePassLimits,
+    normalizePassLimitPending,
+    appendPassLedger,
 
     // friction
     FRICTION_PROFILES,

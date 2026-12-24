@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Afegeix els teus propis llocs i desactiva'ls individualment."
   },
-  "popupScheduleLabel": {
-    "message": "Bloqueja only during programaciód hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Útil per a pressupostos de menjars, comandes de matinada o hores de feina."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Bloqueig resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 llocs de lliurament enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Bloqueja per país"
-  },
-  "blockByCountryHint": {
-    "message": "Cerca by país name or code, e.g. \"United\" or \"US\". Enabling a país bloquejas every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Cerca països…"
@@ -616,5 +607,38 @@
   },
   "customSitesLimitReached": {
     "message": "Has arribat al límit de $1 llocs personalitzats. Elimina'n un per afegir-ne un altre."
+  },
+  "passLimitHeading": {
+    "message": "Límits dels permisos"
+  },
+  "passDailyLimitLabel": {
+    "message": "Permisos per dia"
+  },
+  "passDailyLimitHelp": {
+    "message": "Quants permisos temporals pots fer servir cada dia. 0 vol dir sense límit."
+  },
+  "passCooldownLabel": {
+    "message": "Espera entre permisos (minuts)"
+  },
+  "passCooldownHelp": {
+    "message": "Temps mínim entre dos permisos. 0 vol dir sense espera."
+  },
+  "passesLeftToday": {
+    "message": "Permisos que queden avui: $1 de $2"
+  },
+  "passLimitReached": {
+    "message": "Has fet servir els permisos d'avui. N'hi haurà més a les $1."
+  },
+  "passCooldownActive": {
+    "message": "El pròxim permís estarà disponible a les $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield està activat, però això és fora del teu horari programat. Tornarà a bloquejar en la propera franja programada."
+  },
+  "passLimitLoosenNote": {
+    "message": "Augmentar o desactivar un límit tindrà efecte a mitjanit. Els límits més estrictes s'apliquen a l'instant."
+  },
+  "passLimitPending": {
+    "message": "El teu límit més flexible tindrà efecte a les $1."
   }
 }

@@ -234,6 +234,19 @@
     <label for="appUnlockMinutes" style="margin-top:12px" data-i18n="androidUnlockMinutesLabel">Temporary unlock (minutes)</label>
     <input id="appUnlockMinutes" type="number" min="1" max="240" step="1" inputmode="numeric">
     <p class="note" data-i18n="androidUnlockNote">Opening a blocked app shows a FitShield block screen. “Open anyway” unlocks that app for this many minutes. The schedule in Blocking options applies here too.</p>
+    <!-- Opt-in pass limits (0 = off). Ranges match fitshield-core.js and
+         PassLimit.kt: 1-20 passes a day, 0-240 minutes between passes. -->
+    <div role="group" aria-labelledby="passLimitHeading" style="margin-top:12px">
+      <div id="passLimitHeading" class="muted" style="font-weight:600" data-i18n="passLimitHeading">Pass limits</div>
+      <label for="passDailyLimit" data-i18n="passDailyLimitLabel">Passes per day</label>
+      <input id="passDailyLimit" type="number" min="0" max="20" step="1" inputmode="numeric" aria-describedby="passDailyLimitHelp passLimitLoosenNote passLimitPendingNote">
+      <p class="note" id="passDailyLimitHelp" data-i18n="passDailyLimitHelp">How many temporary passes you can take each day. 0 means no limit.</p>
+      <label for="passCooldownMinutes" data-i18n="passCooldownLabel">Wait between passes (minutes)</label>
+      <input id="passCooldownMinutes" type="number" min="0" max="240" step="1" inputmode="numeric" aria-describedby="passCooldownHelp passLimitLoosenNote passLimitPendingNote">
+      <p class="note" id="passCooldownHelp" data-i18n="passCooldownHelp">Minimum time between two passes. 0 means no wait.</p>
+      <p class="note" id="passLimitLoosenNote" data-i18n="passLimitLoosenNote">Raising or turning off a limit takes effect at midnight. Stricter limits apply right away.</p>
+      <p class="note" id="passLimitPendingNote" role="status" aria-live="polite" hidden></p>
+    </div>
     <details style="margin-top:8px"><summary class="muted" style="font-size:.9rem" data-i18n="androidChooseAppsHeading">Choose specific apps</summary><div class="body">
       <p class="note" data-i18n="androidChooseAppsNote">Turn individual apps off even if their category is on.</p>
       <input id="appSearch" type="text" placeholder="Search apps…" data-i18n-placeholder="androidSearchApps">
