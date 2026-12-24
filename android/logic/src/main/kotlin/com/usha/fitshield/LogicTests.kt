@@ -473,6 +473,29 @@ private fun scheduleTests() {
     check("Schedule: start == end is the whole day, as the engine's windowActive reads it") {
         for (m in listOf(0, 359, 360, 1080, 1439)) yes(Schedule.withinWindow(true, "06:00", "06:00", m), "minute $m")
     }
+    // DST cases decided on the instant; expected values computed by the JS engine
+    // (evaluateSchedule) in a child process with TZ set to each zone.
+    check("Schedule.withinWindowAt: DST transitions match the engine on the instant") {
+        val cases = listOf(
+            Triple("America/New_York", "01:30-06:00", listOf(1793510400000L to false, 1793511600000L to true, 1793513400000L to true, 1793515200000L to true, 1793530740000L to true, 1793530800000L to false)),
+            Triple("America/New_York", "02:30-04:00", listOf(1772951400000L to false, 1772953140000L to false, 1772953200000L to true)),
+            Triple("America/New_York", "22:00-02:00", listOf(1793511000000L to true, 1793514600000L to true, 1793516400000L to false)),
+            Triple("Europe/London", "01:30-03:00", listOf(1792888800000L to true, 1792890600000L to true, 1792892400000L to true, 1792897200000L to false)),
+            Triple("Australia/Lord_Howe", "01:45-03:00", listOf(1775313600000L to false, 1775314200000L to true, 1775316000000L to true, 1775320200000L to false))
+        )
+        for ((zone, window, points) in cases) {
+            val (start, end) = window.split("-")
+            for ((ms, expected) in points) {
+                eq(Schedule.withinWindowAt(true, start, end, ms, java.time.ZoneId.of(zone)), expected, "$zone $window at $ms")
+            }
+        }
+    }
+    check("Schedule.momentAt: a repeated wall time resolves to its first or last occurrence") {
+        val ny = java.time.ZoneId.of("America/New_York")
+        val day = java.time.LocalDate.of(2026, 11, 1)
+        eq(Schedule.momentAt(ny, day, 90, false), 1793511000000L, "01:30 first (EDT)")
+        eq(Schedule.momentAt(ny, day, 90, true), 1793514600000L, "01:30 last (EST)")
+    }
     check("Schedule: a malformed window fails toward blocking, never toward off") {
         yes(Schedule.withinWindow(true, "bogus", "23:00", at(3, 0)), "bad start")
         yes(Schedule.withinWindow(true, "18:00", "24:00", at(3, 0)), "bad end")
