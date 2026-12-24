@@ -305,12 +305,41 @@
       throw backupError("backupErrorNoSettings", "That backup contains no FitShield settings.");
     }
 
+    // Android 1.0 wrote every stored value as its JSON text: "false",
+    // "[\"pizza.example.com\"]", "\"light\"". Its files are wrapped, carry
+    // schema 1, and have neither keyCount nor valueFormat; every extension
+    // export and every later Android export has keyCount. Read naively, each of
+    // those strings has the wrong type, normalizeImported replaces it with the
+    // default, and the restore wipes custom sites, stats, theme and the
+    // schedule while reporting success. Decode them the way the Android
+    // importer does: a string that is JSON text is the value it encodes. The
+    // marker is required, so a bare or hand-wrapped map is never decoded.
+    const legacyAndroid =
+      wrapped &&
+      parsed._type === BACKUP_TYPE &&
+      parsed.valueFormat !== "typed" &&
+      !Object.prototype.hasOwnProperty.call(parsed, "keyCount") &&
+      (parsed.schema === undefined || safeNumber(parsed.schema) === 1);
+
     const cleaned = {};
     known.forEach((key) => {
-      cleaned[key] = scrub(settings[key]);
+      cleaned[key] = scrub(legacyAndroid ? decodeLegacyValue(settings[key]) : settings[key]);
     });
 
     return cleaned;
+  }
+
+  function decodeLegacyValue(value) {
+    if (typeof value !== "string") {
+      return value;
+    }
+
+    try {
+      return JSON.parse(value);
+    } catch (_error) {
+      // Not JSON text: a plain string the old exporter wrote as is.
+      return value;
+    }
   }
 
   /**
