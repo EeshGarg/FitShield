@@ -13,6 +13,7 @@
 
 const { Reporter, runCli } = require("./lib/report");
 const load = require("./lib/load");
+const records = require("../extension/blocklist-records.js");
 
 const REQUIRED_TOP = ["_version", "_lastUpdated", "entries"];
 const REQUIRED_FIELDS = ["domain", "name", "type", "category"];
@@ -45,6 +46,29 @@ const DOMAIN_IS_THE_BRAND = new Set([
 // not produce a plurality that large, and every one of those fields is printed
 // to the user on the block page.
 const MAX_TEMPLATE_SHARE = 0.12;
+
+// Two different domains in one bucket that collapse to the same base site key
+// (domainToKey turns every non-alphanumeric run into "-", so "x.y-z.com" and
+// "x-y.z.com" collide). The runtime re-keys the second one so the toggles stay
+// separate, but the author should see it rather than have it happen silently.
+// Returns [{ key, domains }] for every base key shared by more than one domain.
+function findKeyCollisions(entries) {
+  const byKey = new Map();
+  (Array.isArray(entries) ? entries : []).forEach((entry) => {
+    if (!entry || typeof entry !== "object" || !entry.domain) {
+      return;
+    }
+    const domain = String(entry.domain).toLowerCase();
+    const key = records.domainToKey(domain, entry.type);
+    if (!byKey.has(key)) {
+      byKey.set(key, new Set());
+    }
+    byKey.get(key).add(domain);
+  });
+  return [...byKey.entries()]
+    .filter(([, domains]) => domains.size > 1)
+    .map(([key, domains]) => ({ key, domains: [...domains] }));
+}
 
 function validateDatasets() {
   const reporter = new Reporter("Datasets — structure & metadata");
@@ -197,6 +221,16 @@ function validateDatasets() {
     }
   });
 
+  const everyEntry = [];
+  for (const ds of load.loadDatasets()) {
+    if (!ds.error && ds.data && Array.isArray(ds.data.entries)) {
+      everyEntry.push(...ds.data.entries);
+    }
+  }
+  findKeyCollisions(everyEntry).forEach(({ key, domains }) => {
+    reporter.fail(`site key "${key}" is shared by ${domains.join(" and ")} — rename or drop one so the keys stay distinct`);
+  });
+
   reporter.note(`total entries: ${totalEntries}`);
   return reporter;
 }
@@ -206,3 +240,4 @@ if (require.main === module) {
 }
 
 module.exports = validateDatasets;
+module.exports.findKeyCollisions = findKeyCollisions;

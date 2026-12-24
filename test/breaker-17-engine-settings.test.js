@@ -180,28 +180,42 @@ test("trailing-dot rejection falls back to dotless rules and says so", async () 
   assert.match(bg.diag().lastDecision, /trailing-dot coverage unavailable/);
 });
 
-test("a corrupt data file is reported, not swallowed, and leaves whatever was installed alone", async () => {
+test("a corrupt data file is reported, not swallowed: the healthy file still blocks and the decision and diagnostics say the catalog is incomplete", async () => {
+  // The old assertion (one corrupt file => refresh errors and 0 rules) encoded the
+  // behaviour the engine fix removed and contradicted the next test: a partial
+  // catalog is installed and the gap is reported instead.
   const bg = loadBackground({ ...ENABLED }, { onFetch: serve("{not json", undefined) });
-  const error = await refresh(bg);
-  assert.ok(error, "the refresh reports the failure");
-  assert.equal(bg.rules().length, 0);
+  assert.equal(await refresh(bg), null, "a partial catalog is not a refresh failure");
+  assert.ok(bg.rules().some((r) => requestDomains(r).length > 0), "the healthy delivery file is installed");
+  assert.match(bg.diag().lastDecision, /catalog incomplete/);
+  assert.ok(bg.diag().blocklistFailures.length > 0, "FS_DIAG.blocklistFailures records the unreadable file");
 });
 
-test("one corrupt data file must not switch off blocking for the healthy one", { todo: "breaker-17: FS Engine/loader.js:89 (extension/blocklist.js bundle) Promise.all rejects the whole load when ONE of the two files is unreadable, so delivery.json's 500+ brands are never installed on a fresh install (rules stay 0) until the file is repaired" }, async () => {
+test("with BOTH data files corrupt the refresh reports an error and leaves previously installed rules alone", async () => {
+  const bg = loadBackground({ ...ENABLED, [core.SCHEMA_KEY]: core.SCHEMA_VERSION }, { onFetch: () => "{not json" });
+  // Rules a previous worker installed (the browser keeps dynamic rules across restarts).
+  const seeded = { id: 1, priority: 1, action: { type: "redirect", redirect: { extensionPath: "/warning.html" } }, condition: { requestDomains: ["seeded.example"], resourceTypes: ["main_frame"] } };
+  bg.rules().push(seeded);
+  const before = JSON.stringify(bg.rules());
+  assert.ok(await refresh(bg), "the refresh reports the failure");
+  assert.equal(JSON.stringify(bg.rules()), before, "installed rules are untouched");
+});
+
+test("one corrupt data file must not switch off blocking for the healthy one", async () => {
   const bg = loadBackground({ ...ENABLED }, { onFetch: serve("{not json", undefined) });
   await refresh(bg);
   assert.ok(bg.rules().length > 0, "delivery brands should still be blocked");
 });
 
-test("an entry whose domain is a single label (a whole TLD) is never turned into a rule", { todo: "breaker-17: FS Engine/entries.js:19 getEntryDomains + extension/background.js:434 toUrlFilterHost accept 'com' / 'co' as a host, so one bad data row blocks every navigation to that TLD (requestDomains ['com'])" }, async () => {
+test("an entry whose domain is a single label (a whole TLD) is never turned into a rule", async () => {
   const bg = loadBackground({ ...ENABLED }, { onFetch: serve(file([{ name: "x", domain: "com", type: "fast_food" }, { name: "ok", domain: "ok.example", type: "fast_food" }]), file([])) });
   assert.equal(await refresh(bg), null);
   assert.ok(bg.rules().some((r) => requestDomains(r).includes("ok.example")));
   const single = bg.rules().flatMap(requestDomains).filter((d) => !d.replace(/\.$/, "").includes("."));
-  assert.deepEqual(single, []);
+  assert.equal(single.length, 0, `single-label hosts: ${[...single].join(", ")}`);
 });
 
-test("malformed hostnames from data (empty label, leading dot or hyphen, label over 63, host over 253) never reach the rule list", { todo: "breaker-17: extension/background.js:434 toUrlFilterHost only checks the character set, so 'a..com', '.lead.com', '-x.com', a 70-char label and a 273-char host become requestDomains; the comment above it says one invalid rule makes the browser reject the ENTIRE batch (all blocking off)" }, async () => {
+test("malformed hostnames from data (empty label, leading dot or hyphen, label over 63, host over 253) never reach the rule list", async () => {
   const bad = ["a..com", ".lead.com", "-x.com", `${"x".repeat(70)}.example`, `very.${"d.".repeat(130)}example`];
   const bg = loadBackground({ ...ENABLED }, { onFetch: serve(file([...bad.map((d) => ({ name: d, domain: d, type: "fast_food" })), { name: "ok", domain: "ok.example", type: "fast_food" }]), file([])) });
   assert.equal(await refresh(bg), null);
@@ -210,10 +224,10 @@ test("malformed hostnames from data (empty label, leading dot or hyphen, label o
     return h.length <= 253 && h.split(".").every((l) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(l));
   };
   const offenders = bg.rules().flatMap(requestDomains).filter((d) => !wellFormed(d));
-  assert.deepEqual(offenders, []);
+  assert.equal(offenders.length, 0, `malformed hosts: ${[...offenders].join(", ")}`);
 });
 
-test("two different domains never share a site key (a shared key makes one toggle switch both)", { todo: "breaker-17: extension/blocklist-records.js:28 domainToKey collapses every non-alphanumeric run to '-', so 'x.y-z.com' and 'x-y.z.com' both become 'fast-food-x-y-z-com'; disabling one brand also disables the other (and the warning page ?site= resolves to whichever is first)" }, () => {
+test("two different domains never share a site key (a shared key makes one toggle switch both)", () => {
   const out = records.buildSiteRecords([
     { name: "A", domain: "x.y-z.com", type: "fast_food" },
     { name: "B", domain: "x-y.z.com", type: "fast_food" }
@@ -334,7 +348,7 @@ test("schedule editor: a rejected save re-renders from storage and says it faile
   assert.match(doc.getById("blocklistNotice").textContent, /Could not save/);
 });
 
-test("schedule editor: two day-chip clicks while the first save is in flight keep BOTH removals", { todo: "breaker-17: extension/preferences.js:254-265 each chip handler closes over the render-time `window` object and builds the next day list from it, so a second click before the re-render writes the stale list back: removing Mon then Tue within one save round trip stores [1,3] (Mon is back on)" }, async () => {
+test("schedule editor: two day-chip clicks while the first save is in flight keep BOTH removals", async () => {
   const { store, doc, rows } = await schedulePage(TWO);
   const realSet = doc.globals.chrome.storage.local.set;
   doc.globals.chrome.storage.local.set = async (o) => { await sleep(30); return realSet(o); };
@@ -344,7 +358,7 @@ test("schedule editor: two day-chip clicks while the first save is in flight kee
   assert.equal(JSON.stringify(store.schedule.windows[0].days), "[3]");
 });
 
-test("schedule editor: editing start then end inside one save round trip keeps BOTH times", { todo: "breaker-17: extension/preferences.js:284 the time handlers spread the render-time `window` ({ ...window, [key]: ... }), so the end edit rewrites the old start: start 17:00 then end 21:00 stores 18:00-21:00 and the start change is silently lost" }, async () => {
+test("schedule editor: editing start then end inside one save round trip keeps BOTH times", async () => {
   const { store, doc } = await schedulePage(TWO);
   const realSet = doc.globals.chrome.storage.local.set;
   doc.globals.chrome.storage.local.set = async (o) => { await sleep(30); return realSet(o); };
@@ -514,4 +528,18 @@ test("recipes: NaN/Infinity/undefined minutes never satisfy a time filter, and a
     assert.doesNotThrow(() => recipes.rankAlternatives(INFO, {}, {}));
   }
   await recipes.loadRecipes();
+});
+
+test("the datasets validator reports two catalog domains that share a base site key, and the shipped catalog has none", () => {
+  const validateDatasets = require("../tools/validate-datasets.js");
+  const collisions = validateDatasets.findKeyCollisions([
+    { name: "A", domain: "x.y-z.com", type: "fast_food" },
+    { name: "B", domain: "x-y.z.com", type: "fast_food" },
+    { name: "C", domain: "x-y.z.com", type: "delivery" },
+    { name: "D", domain: "other.example", type: "fast_food" }
+  ]);
+  assert.equal(collisions.length, 1);
+  assert.deepEqual([...collisions[0].domains].sort(), ["x-y.z.com", "x.y-z.com"]);
+  const reporter = validateDatasets();
+  assert.ok(!JSON.stringify(reporter).includes("is shared by"), "the shipped catalog has no key collision");
 });
