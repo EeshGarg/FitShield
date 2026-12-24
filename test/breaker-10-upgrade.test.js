@@ -2,8 +2,8 @@
 /**
  * Breaker round 10: install, upgrade and storage-migration attacks.
  *
- * Tests marked `todo` reproduce a defect that is open in the owning lane; node
- * reports them as TODO and does not fail the run. Remove the marker when fixed.
+ * The defect repros (failed migration write, fractional future version, dropped
+ * custom-site entries) are regression guards for their fixes.
  */
 
 const test = require("node:test");
@@ -177,7 +177,7 @@ test("alarms are not duplicated by a second update event", async () => {
 // Defects
 // ---------------------------------------------------------------------------
 
-test("onInstalled after a failed (quota) migration write must not stamp v2 and zero the lifetime counters", { todo: "breaker-10: quota failure on migration write + onInstalled loses stats/passes" }, async () => {
+test("onInstalled after a failed (quota) migration write must not stamp v2 and zero the lifetime counters", async () => {
   const bg = loadBackground(legacyProfile());
   const realSet = bg.context.chrome.storage.local.set;
   let calls = 0;
@@ -200,20 +200,20 @@ test("onInstalled after a failed (quota) migration write must not stamp v2 and z
   assert.ok(!stamped || carried, `stamp=${bg.store.schemaVersion} interruptions=${bg.store.stats && bg.store.stats.totals.interruptions}`);
 });
 
-test("a fractional future schema version (3.5) is not rewritten down to 2 by migration", { todo: "breaker-10: storedVersion maps non-integer versions to 1" }, () => {
+test("a fractional future schema version (3.5) is not rewritten down to 2 by migration", () => {
   const profile = { ...legacyProfile(), schemaVersion: 3.5 };
   const r = core.migrateState(profile);
   assert.equal(r.changed, false);
   assert.equal(r.state.schemaVersion, 3.5);
 });
 
-test("a fractional future schema version (3.5) is not rewritten down by onInstalled", { todo: "breaker-10: storedVersion maps non-integer versions to 1" }, async () => {
+test("a fractional future schema version (3.5) is not rewritten down by onInstalled", async () => {
   const bg = loadBackground({ schemaVersion: 3.5, enabled: true, customSites: [{ domain: "a.com", enabled: true }] });
   await quiet(() => bg.listeners.installed({ reason: "update" }));
   assert.ok(bg.store.schemaVersion >= 3.5, `stamp is ${bg.store.schemaVersion}`);
 });
 
-test("v1 custom-site entries the migration cannot interpret are kept under legacy.customSites", { todo: "breaker-10: migrateV1toV2 drops uninterpretable customSites entries without a legacy copy" }, () => {
+test("v1 custom-site entries the migration cannot interpret are kept under legacy.customSites", () => {
   const r = core.migrateState({ customSites: ["ok.com", { url: "https://lost.example" }, 12] });
   const kept = JSON.stringify(r.state.legacy || {});
   assert.ok(kept.includes("lost.example"), "entry { url: 'https://lost.example' } vanished with no legacy copy");

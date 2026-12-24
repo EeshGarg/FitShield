@@ -94,11 +94,14 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 
 // Per-file budgets for the files whose growth is the most likely regression.
 // Measured 349,989 / 108,797 / 85,206 / 80,542 / 96,342 bytes -> +15% each.
+// Raised 2026-12-24: fitshield-core.js 99,010 and background.js 93,677 after the
+// breaker rounds 6-10 resilience fixes (DNR retries, host parsing, migration
+// failure guards) -> +10%. Grow these for real fixes, never by minifying source.
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
-  "fitshield-core.js": 98000,
-  "background.js": 92500,
+  "fitshield-core.js": 109000,
+  "background.js": 103000,
   "settings.js": 110000
 };
 
