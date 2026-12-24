@@ -49,7 +49,7 @@ test("DEFECT: a pass for a custom subdomain of a blocked brand actually opens th
   assert.equal(granted.ok, true);
   assert.equal(granted.destination, "https://m.kfc.com/");
 
-  const stillMatching = bg.rules().filter((rule) => ruleMatchesHost(rule, "m.kfc.com")).map(siteKeyOf);
+  const stillMatching = Array.from(bg.rules()).filter((rule) => ruleMatchesHost(rule, "m.kfc.com")).map(siteKeyOf);
   assert.deepEqual(stillMatching, [], `m.kfc.com is still redirected by: ${stillMatching.join(", ")}`);
 });
 
@@ -96,7 +96,7 @@ test("DEFECT: an unreadable dynamic-rule list does not abort the whole rule inst
   let failure = null;
   await bg.context.queueRefreshBlockingState().catch((error) => { failure = error; });
 
-  assert.equal(failure && failure.message, undefined, `refresh threw: ${failure && failure.message}`);
+  assert.ok(failure == null, `refresh threw: ${failure && failure.message}`);
   assert.ok(bg.rules().length > 0, "blocking rules must still be installed");
 });
 
