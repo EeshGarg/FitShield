@@ -97,9 +97,19 @@ object PassLimit {
         return Verdict(true, "", 0L, 0L, used, left, 0L)
     }
 
-    /** The ledger after one more grant at [now]: yesterday's and today's entries, newest [LEDGER_MAX]. */
+    /**
+     * The ledger after one more grant at [now]: yesterday's and today's entries,
+     * newest [LEDGER_MAX]. Pruning starts from the older of "yesterday by this
+     * clock" and "yesterday by the ledger's own newest entry", so a clock stepped
+     * forward cannot erase the real day's grants and defeat the daily limit. A
+     * clock outside 1..year 9999 cannot date a grant: nothing is added or pruned.
+     */
     fun append(ledger: List<Long>, now: Long): List<Long> {
-        val keepFrom = localMidnight(now, -1)
+        if (now <= 0L || now > MAX_SANE_CLOCK_MS) return ledger.takeLast(LEDGER_MAX)
+        val newest = ledger.maxOrNull() ?: now
+        val keepFrom = minOf(localMidnight(now, -1), localMidnight(newest, -1))
         return (ledger.filter { it >= keepFrom } + now).takeLast(LEDGER_MAX)
     }
+
+    private const val MAX_SANE_CLOCK_MS = 253402300799999L
 }

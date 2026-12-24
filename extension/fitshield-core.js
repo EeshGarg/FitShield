@@ -175,6 +175,14 @@
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (dayOffset || 0)).getTime();
   }
 
+  // A clock that can date a grant: finite, after the epoch, and no later than
+  // the year 9999 (so a pass or day arithmetic can never leave Date's range).
+  const MAX_SANE_CLOCK_MS = 253402300799999;
+
+  function isSaneClock(value) {
+    return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= MAX_SANE_CLOCK_MS;
+  }
+
   function normalizePassLedger(value) {
     const list = Array.isArray(value) ? value : [];
     const out = [];
@@ -238,9 +246,22 @@
   // (future ones are kept, see the clock rule), newest PASS_LEDGER_MAX.
   function appendPassLedger(ledger, now) {
     const at = Number.isFinite(num(now)) ? num(now) : Date.now();
-    const keepFrom = localMidnight(at, -1);
+    const kept = normalizePassLedger(ledger);
 
-    return normalizePassLedger(ledger)
+    // A grant that cannot be dated is not counted and nothing is pruned for it.
+    if (!isSaneClock(at)) {
+      return kept;
+    }
+
+    // Prune from the older of "yesterday by this clock" and "yesterday by the
+    // ledger's own newest entry": a clock stepped forward must not erase the
+    // grants the real day already holds, which would defeat the daily limit.
+    const newest = kept.length ? Math.max(...kept) : at;
+    const fromClock = localMidnight(at, -1);
+    const fromLedger = localMidnight(newest, -1);
+    const keepFrom = Math.min(Number.isFinite(fromClock) ? fromClock : 0, Number.isFinite(fromLedger) ? fromLedger : 0);
+
+    return kept
       .filter((stamp) => stamp >= keepFrom)
       .concat([Math.floor(at)])
       .slice(-PASS_LEDGER_MAX);
@@ -684,24 +705,32 @@
     }
 
     const day = now.getDay();
-    const minutes = now.getHours() * 60 + now.getMinutes();
-    const yesterday = (day + 6) % 7;
 
     if (startMinutes === endMinutes) {
       return window.days.includes(day);
     }
 
-    if (startMinutes < endMinutes) {
-      return window.days.includes(day) && minutes >= startMinutes && minutes < endMinutes;
+    // Decided on the INSTANT, not on wall minutes: an occurrence that started on
+    // a listed day runs from its first start moment to its last end moment, so a
+    // window that has begun stays active through a repeated (fall-back) hour.
+    // Today's occurrence, and yesterday's for an overnight window.
+    const t = now.getTime();
+    const overnight = endMinutes < startMinutes;
+
+    for (let back = 0; back <= (overnight ? 1 : 0); back += 1) {
+      if (!window.days.includes((day + 7 - back) % 7)) {
+        continue;
+      }
+
+      const begins = localMomentAt(now, -back, startMinutes);
+      const ends = lastLocalMomentAt(now, overnight ? 1 - back : -back, endMinutes);
+
+      if (begins <= t && t < ends) {
+        return true;
+      }
     }
 
-    // Overnight: the tail belongs to YESTERDAY's window, so a Friday-night
-    // window keeps blocking at 01:00 on Saturday without also blocking Saturday
-    // night.
-    return (
-      (window.days.includes(day) && minutes >= startMinutes) ||
-      (window.days.includes(yesterday) && minutes < endMinutes)
-    );
+    return false;
   }
 
   /**
@@ -794,7 +823,14 @@
     let low = dayStart.getTime();
     let high = moment.getTime();
 
-    if (reached(low) || low >= high) {
+    // The whole prefix of the day was skipped (a zone whose clock jumps at
+    // midnight): the first real instant of the day is already past the
+    // requested time, and it is the instant the clock jumped.
+    if (reached(low)) {
+      return low;
+    }
+
+    if (low >= high) {
       return moment.getTime();
     }
 
@@ -814,6 +850,40 @@
     }
 
     return high;
+  }
+
+  /**
+   * The LAST instant on that local day whose wall clock reads `minutes`. Equal
+   * to localMomentAt except in a repeated (fall-back) hour, where the wall time
+   * occurs twice: a window that has started ends at the later occurrence, so
+   * blocking never lifts for the repeated stretch (more friction, not less).
+   */
+  function lastLocalMomentAt(at, offsetDays, minutes) {
+    const first = localMomentAt(at, offsetDays, minutes);
+
+    if (!Number.isFinite(first)) {
+      return first;
+    }
+
+    const probe = (ms) => new Date(ms).getTimezoneOffset();
+
+    // No offset change within the next 3 hours means no repeat.
+    if (probe(first) === probe(first + 3 * 60 * 60 * 1000)) {
+      return first;
+    }
+
+    const wall = (ms) => localWallMinutes(new Date(ms));
+    let last = first;
+
+    for (let step = 1; step <= 180; step += 1) {
+      const candidate = first + step * 60 * 1000;
+
+      if (wall(candidate) === minutes) {
+        last = candidate;
+      }
+    }
+
+    return last;
   }
 
   // The next moment the answer from evaluateSchedule could change, so the worker
@@ -849,7 +919,11 @@
               return;
             }
 
-            const moment = localMomentAt(at, offset, minutes);
+            // The start's first occurrence and the end's last one are the only
+            // instants evaluateSchedule can flip at (see windowCoversMoment).
+            const moment = time === window.end && time !== window.start
+              ? lastLocalMomentAt(at, offset, minutes)
+              : localMomentAt(at, offset, minutes);
 
             if (moment > at.getTime()) {
               candidates.push(moment);
@@ -1045,7 +1119,9 @@
 
     // No pass lasts longer than createPass allows (1440 minutes; "until
     // tomorrow" is at most ~25h on a DST day, so it is clamped, not dropped).
-    const maxLifetimeMs = 1440 * 60 * 1000;
+    // The until-tomorrow preset alone may run to the real next midnight, which
+    // is 25 hours away on a fall-back day.
+    const maxLifetimeMs = (value.preset === "allTomorrow" ? 1500 : 1440) * 60 * 1000;
     const storedMax = num(value.maxDurationMs);
     const lifetimeMs = Math.min(maxLifetimeMs, Math.max(60 * 1000, expiresAt - createdAt));
 
@@ -2457,6 +2533,7 @@
     resolvePassLimits,
     normalizePassLimitPending,
     appendPassLedger,
+    isSaneClock,
 
     // friction
     FRICTION_PROFILES,
