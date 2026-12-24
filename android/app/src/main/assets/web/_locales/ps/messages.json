@@ -874,5 +874,68 @@
   },
   "androidAppListShowing": {
     "message": "د $2 څخه $1 ښودل کېږي. د لیست د کمولو لپاره پلټنه وکړئ."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield د بیک اپ فایل ذخیره نه کړای شو. وګورئ چې په دې براوزر کې ډاونلوډونه اجازه لري، بیا بیا هڅه وکړئ."
+  },
+  "importCancelledNotice": {
+    "message": "واردول لغوه شو. هیڅ شی بدل نه شو."
+  },
+  "confirmImportBackup": {
+    "message": "له دې فایل څخه $1 تنظیمات بیرته راوړئ؟ دا به په دې پروفایل کې شته تنظیمات ځای په ځای کړي، او هر فعال لنډمهاله پاس او بې ځوابه «ایا تاسو دا جوړ کړ؟» پوښتنه به پاکه شي. دا نشي بیرته کیدی."
+  },
+  "diagValueResponding": {
+    "message": "ځواب ورکوي"
+  },
+  "diagValueNotResponding": {
+    "message": "ځواب نه ورکوي"
+  },
+  "diagValueLoaded": {
+    "message": "پورته شو"
+  },
+  "diagValueMissing": {
+    "message": "ورک دی"
+  },
+  "diagValueNone": {
+    "message": "هیڅ"
+  },
+  "diagValueError": {
+    "message": "تېروتنه: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "د بلاک پاڼه خلاصه کړئ"
+  },
+  "diagWorkerDown": {
+    "message": "د FitShield شاليد خدمت ځواب نه ورکوي، نو هیڅ شی نه بلاکیږي."
+  },
+  "diagAllGood": {
+    "message": "FitShield نصب شوی او چلیږي. لاندې کرښې ښيي چې دا اوس څه کوي."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield د خپل براوزر د پراخوالو له پاڼې بند کړئ او بیا یې چالان کړئ. که دا مرسته ونکړي، براوزر بیا پیل کړئ."
+  },
+  "diagEngineDown": {
+    "message": "د FitShield یوه برخه پورته نه شوه، نو هیڅ شی به نه بلاکیږي."
+  },
+  "diagDetails": {
+    "message": "جزئیات: $1"
+  },
+  "diagChecking": {
+    "message": "چک کیږي…"
+  },
+  "diagNoResult": {
+    "message": "پایله نشته."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» به مداخله شوی وای — FitShield به پر ځای یې د بلاک پاڼه ښوولې وای."
+  },
+  "diagTestOpen": {
+    "message": "«$1» د بلاک لیست کې نشته — دا به په نورمال ډول خلاص شوی وای."
+  },
+  "diagCheckFailed": {
+    "message": "«$1» چک نه شو: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "د FitShield شاليد خدمت ځواب نه ورکړ: $1"
   }
 }

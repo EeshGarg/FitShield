@@ -808,5 +808,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 نىڭ ئىچىدىن $1 كۆرسىتىلىۋاتىدۇ. تىزىمنى تارايتىش ئۈچۈن ئىزدەڭ."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield زاپاس ھۆججەتنى ساقلىيالمىدى. بۇ توركۆرگۈدە چۈشۈرۈشكە يول قويۇلغانلىقىنى تەكشۈرۈپ، قايتا سىناڭ."
+  },
+  "importCancelledNotice": {
+    "message": "ئەكىرىش ئەمەلدىن قالدۇرۇلدى. ھېچ نەرسە ئۆزگەرمىدى."
+  },
+  "confirmImportBackup": {
+    "message": "بۇ ھۆججەتتىن $1 تەڭشەكنى ئەسلىگە كەلتۈرەمسىز؟ ئۇلار بۇ تەڭشەكنىڭ ئورنىنى ئالىدۇ، ھەمدە ئاكتىپ ۋاقىتلىق ئۆتكەل ۋە جاۋابسىز قالغان «ئۇنى ئۆزىڭىز ياسىدىڭىزمۇ؟» سوئالى تازىلىنىدۇ. بۇنى ئەسلىگە قايتۇرغىلى بولمايدۇ."
+  },
+  "diagValueResponding": {
+    "message": "جاۋاب بېرىۋاتىدۇ"
+  },
+  "diagValueNotResponding": {
+    "message": "جاۋاب بەرمەيدۇ"
+  },
+  "diagValueLoaded": {
+    "message": "يۈكلەندى"
+  },
+  "diagValueMissing": {
+    "message": "كەم"
+  },
+  "diagValueNone": {
+    "message": "يوق"
+  },
+  "diagValueError": {
+    "message": "خاتالىق: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "توسۇش بېتىنى ئېچىش"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield نىڭ ئارقا كۆرۈنۈش مۇلازىمىتى جاۋاب بەرمەيدۇ، شۇڭا ھېچ نەرسە توسۇلمايدۇ."
+  },
+  "diagAllGood": {
+    "message": "FitShield ئورنىتىلغان ۋە ئىشلەۋاتىدۇ. تۆۋەندىكى قۇرلار ئۇنىڭ ھازىر نېمە قىلىۋاتقانلىقىنى كۆرسىتىدۇ."
+  },
+  "diagWorkerDownFix": {
+    "message": "توركۆرگۈڭىزنىڭ كېڭەيتمە بېتىدە FitShield نى ئۆچۈرۈپ قايتا ئاچىڭ. ئەگەر بۇ ياردەم قىلمىسا، توركۆرگۈنى قايتا قوزغىتىڭ."
+  },
+  "diagEngineDown": {
+    "message": "FitShield نىڭ بىر قىسمى يۈكلەنمىدى، شۇڭا ھېچ نەرسە توسۇلمايدۇ."
+  },
+  "diagDetails": {
+    "message": "تەپسىلاتى: $1"
+  },
+  "diagChecking": {
+    "message": "تەكشۈرۈلۈۋاتىدۇ…"
+  },
+  "diagNoResult": {
+    "message": "نەتىجە يوق."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» ئۈزۈلۈپ قالاتتى — FitShield ئۇنىڭ ئورنىغا توسۇش بېتىنى كۆرسىتەتتى."
+  },
+  "diagTestOpen": {
+    "message": "«$1» توسۇش تىزىمىدا يوق — ئۇ ئادەتتىكىدەك ئېچىلاتتى."
+  },
+  "diagCheckFailed": {
+    "message": "«$1» نى تەكشۈرگىلى بولمىدى: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield نىڭ ئارقا كۆرۈنۈش مۇلازىمىتى جاۋاب بەرمىدى: $1"
   }
 }

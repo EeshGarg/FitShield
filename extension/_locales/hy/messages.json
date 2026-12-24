@@ -919,5 +919,68 @@
   },
   "androidAppListShowing": {
     "message": "Ցուցադրվում է $1՝ $2-ից։ Ցուցակը նեղացնելու համար որոնեք։"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield-ը չկարողացավ պահել պահուստային ֆայլը։ Համոզվեք, որ այս բրաուզերում ներբեռնումները թույլատրված են, և կրկին փորձեք։"
+  },
+  "importCancelledNotice": {
+    "message": "Ներմուծումը չեղարկվեց։ Ոչինչ չփոխվեց։"
+  },
+  "confirmImportBackup": {
+    "message": "Վերականգնե՞լ $1 կարգավորում այս ֆայլից։ Դրանք կփոխարինեն այս պրոֆիլում եղածը, իսկ ցանկացած ակտիվ ժամանակավոր անցագիր և անպատասխան «պատրաստե՞լ եք» հարց կմաքրվեն։ Սա հնարավոր չէ չեղարկել։"
+  },
+  "diagValueResponding": {
+    "message": "Արձագանքում է"
+  },
+  "diagValueNotResponding": {
+    "message": "Չի արձագանքում"
+  },
+  "diagValueLoaded": {
+    "message": "Բեռնված է"
+  },
+  "diagValueMissing": {
+    "message": "Բացակայում է"
+  },
+  "diagValueNone": {
+    "message": "Ոչ մեկը"
+  },
+  "diagValueError": {
+    "message": "Սխալ՝ $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Բացել արգելափակման էջը"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-ի ֆոնային ծառայությունը չի արձագանքում, ուստի ոչինչ չի արգելափակվում։"
+  },
+  "diagAllGood": {
+    "message": "FitShield-ը տեղադրված է և աշխատում է։ Ստորև տողերը ցույց են տալիս՝ ինչ է այն անում հիմա։"
+  },
+  "diagWorkerDownFix": {
+    "message": "Անջատեք FitShield-ը և նորից միացրեք բրաուզերի ընդլայնումների էջից։ Եթե դա չօգնի, վերագործարկեք բրաուզերը։"
+  },
+  "diagEngineDown": {
+    "message": "FitShield-ի մի մասը չբեռնվեց, ուստի ոչինչ չի արգելափակվի։"
+  },
+  "diagDetails": {
+    "message": "Մանրամասներ՝ $1"
+  },
+  "diagChecking": {
+    "message": "Ստուգվում է…"
+  },
+  "diagNoResult": {
+    "message": "Արդյունք չկա։"
+  },
+  "diagTestBlocked": {
+    "message": "«$1»-ը կընդհատվեր. FitShield-ը դրա փոխարեն կցուցադրեր արգելափակման էջը։"
+  },
+  "diagTestOpen": {
+    "message": "«$1»-ը արգելափակման ցանկում չէ. այն կբացվեր սովորականի պես։"
+  },
+  "diagCheckFailed": {
+    "message": "Չհաջողվեց ստուգել «$1»-ը՝ $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-ի ֆոնային ծառայությունը չարձագանքեց՝ $1"
   }
 }

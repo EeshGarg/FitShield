@@ -919,5 +919,68 @@
   },
   "androidAppListShowing": {
     "message": "$2টির মধ্যে $1টি দেখানো হচ্ছে। তালিকা সংকুচিত করতে অনুসন্ধান করুন।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ব্যাকআপ ফাইলটি সংরক্ষণ করতে পারেনি। এই ব্রাউজারে ডাউনলোড অনুমোদিত আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।"
+  },
+  "importCancelledNotice": {
+    "message": "ইমপোর্ট বাতিল হয়েছে। কিছুই পরিবর্তন হয়নি।"
+  },
+  "confirmImportBackup": {
+    "message": "এই ফাইল থেকে $1টি সেটিং পুনরুদ্ধার করবেন? এগুলো এই প্রোফাইলে থাকা সেটিং প্রতিস্থাপন করবে, এবং যেকোনো সক্রিয় অস্থায়ী পাস ও উত্তর না দেওয়া «আপনি কি এটি বানিয়েছেন?» প্রশ্ন মুছে যাবে। এটি ফিরিয়ে আনা যাবে না।"
+  },
+  "diagValueResponding": {
+    "message": "সাড়া দিচ্ছে"
+  },
+  "diagValueNotResponding": {
+    "message": "সাড়া দিচ্ছে না"
+  },
+  "diagValueLoaded": {
+    "message": "লোড হয়েছে"
+  },
+  "diagValueMissing": {
+    "message": "অনুপস্থিত"
+  },
+  "diagValueNone": {
+    "message": "কিছু নেই"
+  },
+  "diagValueError": {
+    "message": "ত্রুটি: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ব্লক পেজ খুলুন"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-এর ব্যাকগ্রাউন্ড পরিষেবা সাড়া দিচ্ছে না, তাই কিছুই ব্লক করা হচ্ছে না।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ইনস্টল করা আছে এবং চলছে। নিচের সারিগুলো দেখায় এটি এখন কী করছে।"
+  },
+  "diagWorkerDownFix": {
+    "message": "আপনার ব্রাউজারের এক্সটেনশন পেজ থেকে FitShield বন্ধ করে আবার চালু করুন। তাতে কাজ না হলে ব্রাউজার রিস্টার্ট করুন।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield-এর একটি অংশ লোড হয়নি, তাই কিছুই ব্লক করা হবে না।"
+  },
+  "diagDetails": {
+    "message": "বিবরণ: $1"
+  },
+  "diagChecking": {
+    "message": "পরীক্ষা করা হচ্ছে…"
+  },
+  "diagNoResult": {
+    "message": "কোনো ফলাফল নেই।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” বাধাগ্রস্ত হতো — FitShield এর পরিবর্তে ব্লক পেজ দেখাত।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ব্লকলিস্টে নেই — এটি স্বাভাবিকভাবে খুলত।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” পরীক্ষা করা যায়নি: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-এর ব্যাকগ্রাউন্ড পরিষেবা সাড়া দেয়নি: $1"
   }
 }

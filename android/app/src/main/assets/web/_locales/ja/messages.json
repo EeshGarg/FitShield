@@ -742,5 +742,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 件中 $1 件を表示しています。検索して一覧を絞り込めます。"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield はバックアップファイルを保存できませんでした。このブラウザーでダウンロードが許可されているか確認して、もう一度お試しください。"
+  },
+  "importCancelledNotice": {
+    "message": "インポートをキャンセルしました。何も変更されていません。"
+  },
+  "confirmImportBackup": {
+    "message": "このファイルから $1 件の設定を復元しますか？ このプロファイルの現在の設定は置き換えられ、有効な一時パスと未回答の「作りましたか？」の確認はすべて消去されます。この操作は元に戻せません。"
+  },
+  "diagValueResponding": {
+    "message": "応答あり"
+  },
+  "diagValueNotResponding": {
+    "message": "応答なし"
+  },
+  "diagValueLoaded": {
+    "message": "読み込み済み"
+  },
+  "diagValueMissing": {
+    "message": "見つかりません"
+  },
+  "diagValueNone": {
+    "message": "なし"
+  },
+  "diagValueError": {
+    "message": "エラー: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ブロックページを開く"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield のバックグラウンドサービスが応答していないため、何もブロックされていません。"
+  },
+  "diagAllGood": {
+    "message": "FitShield はインストールされ、動作しています。以下の行は、現在の動作状況を示しています。"
+  },
+  "diagWorkerDownFix": {
+    "message": "ブラウザーの拡張機能ページで FitShield をオフにして、もう一度オンにしてください。改善しない場合は、ブラウザーを再起動してください。"
+  },
+  "diagEngineDown": {
+    "message": "FitShield の一部が読み込まれなかったため、何もブロックされません。"
+  },
+  "diagDetails": {
+    "message": "詳細: $1"
+  },
+  "diagChecking": {
+    "message": "確認中…"
+  },
+  "diagNoResult": {
+    "message": "結果がありません。"
+  },
+  "diagTestBlocked": {
+    "message": "「$1」は中断され、代わりに FitShield がブロックページを表示します。"
+  },
+  "diagTestOpen": {
+    "message": "「$1」はブロックリストに含まれていないため、通常どおり開きます。"
+  },
+  "diagCheckFailed": {
+    "message": "「$1」を確認できませんでした: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield のバックグラウンドサービスが応答しませんでした: $1"
   }
 }

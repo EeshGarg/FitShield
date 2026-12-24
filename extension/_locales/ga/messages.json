@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Easpórtáil sonraí agus socruithe"
   },
@@ -658,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Ag taispeáint $1 as $2. Cuardaigh chun an liosta a chúngú."
+  },
+  "exportErrorNotice": {
+    "message": "Níorbh fhéidir le FitShield an comhad cúltaca a shábháil. Seiceáil go bhfuil íoslódálacha ceadaithe sa bhrabhsálaí seo, ansin bain triail eile as."
+  },
+  "importCancelledNotice": {
+    "message": "Cealaíodh an t-allmhairiú. Níor athraíodh aon rud."
+  },
+  "confirmImportBackup": {
+    "message": "An bhfuil tú ag iarraidh $1 socruithe a athchóiriú ón gcomhad seo? Cuireann siad ionad an méid atá ar an bpróifíl seo, agus glanfar aon phas sealadach gníomhach agus aon cheist «ar chócaráil tú é?» gan freagra. Ní féidir é seo a chur ar ceal."
+  },
+  "diagValueResponding": {
+    "message": "Ag freagairt"
+  },
+  "diagValueNotResponding": {
+    "message": "Gan freagairt"
+  },
+  "diagValueLoaded": {
+    "message": "Luchtaithe"
+  },
+  "diagValueMissing": {
+    "message": "Ar iarraidh"
+  },
+  "diagValueNone": {
+    "message": "Aon cheann"
+  },
+  "diagValueError": {
+    "message": "Earráid: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Oscail an leathanach blocála"
+  },
+  "diagWorkerDown": {
+    "message": "Níl seirbhís chúlra FitShield ag freagairt, mar sin níl aon rud á bhlocáil."
+  },
+  "diagAllGood": {
+    "message": "Tá FitShield suiteáilte agus ag rith. Taispeánann na sraitheanna thíos cad atá á dhéanamh aige anois."
+  },
+  "diagWorkerDownFix": {
+    "message": "Casadh FitShield as agus ar ais air ó leathanach eisínteachtaí do bhrabhsálaí. Mura gcabhraíonn sin, atosaigh do bhrabhsálaí."
+  },
+  "diagEngineDown": {
+    "message": "Níor luchtaíodh cuid de FitShield, mar sin ní bhlocálfar aon rud."
+  },
+  "diagDetails": {
+    "message": "Mionsonraí: $1"
+  },
+  "diagChecking": {
+    "message": "Á sheiceáil…"
+  },
+  "diagNoResult": {
+    "message": "Gan toradh."
+  },
+  "diagTestBlocked": {
+    "message": "Bheadh “$1” idirbhriste — thaispeánfadh FitShield an leathanach blocála ina ionad."
+  },
+  "diagTestOpen": {
+    "message": "Níl “$1” ar an liosta blocála — d'osclódh sé go hiondúil."
+  },
+  "diagCheckFailed": {
+    "message": "Níorbh fhéidir “$1” a sheiceáil: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Níor fhreagair seirbhís chúlra FitShield: $1"
   }
 }

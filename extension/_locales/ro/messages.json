@@ -320,9 +320,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exportă datele și setările"
   },
@@ -661,5 +658,68 @@
   },
   "androidAppListShowing": {
     "message": "Se afișează $1 din $2. Caută pentru a restrânge lista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nu a putut salva fișierul de rezervă. Verifică dacă descărcările sunt permise în acest browser și încearcă din nou."
+  },
+  "importCancelledNotice": {
+    "message": "Importul a fost anulat. Nu s-a modificat nimic."
+  },
+  "confirmImportBackup": {
+    "message": "Restaurezi $1 setări din acest fișier? Ele înlocuiesc ce există în acest profil, iar orice permisiune temporară activă și orice întrebare „Ai făcut-o?” fără răspuns vor fi șterse. Acțiunea nu poate fi anulată."
+  },
+  "diagValueResponding": {
+    "message": "Răspunde"
+  },
+  "diagValueNotResponding": {
+    "message": "Nu răspunde"
+  },
+  "diagValueLoaded": {
+    "message": "Încărcat"
+  },
+  "diagValueMissing": {
+    "message": "Lipsă"
+  },
+  "diagValueNone": {
+    "message": "Niciuna"
+  },
+  "diagValueError": {
+    "message": "Eroare: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Deschide pagina de blocare"
+  },
+  "diagWorkerDown": {
+    "message": "Serviciul de fundal al FitShield nu răspunde, așa că nu se blochează nimic."
+  },
+  "diagAllGood": {
+    "message": "FitShield este instalat și rulează. Rândurile de mai jos arată ce face acum."
+  },
+  "diagWorkerDownFix": {
+    "message": "Dezactivează FitShield și activează-l din nou din pagina de extensii a browserului. Dacă nu ajută, repornește browserul."
+  },
+  "diagEngineDown": {
+    "message": "O parte din FitShield nu s-a încărcat, așa că nu se va bloca nimic."
+  },
+  "diagDetails": {
+    "message": "Detalii: $1"
+  },
+  "diagChecking": {
+    "message": "Se verifică…"
+  },
+  "diagNoResult": {
+    "message": "Niciun rezultat."
+  },
+  "diagTestBlocked": {
+    "message": "„$1” ar fi întrerupt — FitShield ar afișa în schimb pagina de blocare."
+  },
+  "diagTestOpen": {
+    "message": "„$1” nu este în lista de blocare — s-ar deschide normal."
+  },
+  "diagCheckFailed": {
+    "message": "Nu s-a putut verifica „$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Serviciul de fundal al FitShield nu a răspuns: $1"
   }
 }

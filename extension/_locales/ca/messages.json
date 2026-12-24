@@ -314,9 +314,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exporta dades i configuració"
   },
@@ -655,5 +652,68 @@
   },
   "androidAppListShowing": {
     "message": "Es mostren $1 de $2. Cerca per reduir la llista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield no ha pogut desar el fitxer de còpia de seguretat. Comprova que les baixades estiguin permeses en aquest navegador i torna-ho a provar."
+  },
+  "importCancelledNotice": {
+    "message": "Importació cancel·lada. No s'ha canviat res."
+  },
+  "confirmImportBackup": {
+    "message": "Vols restaurar $1 configuracions d'aquest fitxer? Substitueixen les d'aquest perfil, i qualsevol pas temporal actiu i qualsevol pregunta «l'has cuinat?» sense resposta s'esborraran. Aquesta acció no es pot desfer."
+  },
+  "diagValueResponding": {
+    "message": "Respon"
+  },
+  "diagValueNotResponding": {
+    "message": "No respon"
+  },
+  "diagValueLoaded": {
+    "message": "Carregat"
+  },
+  "diagValueMissing": {
+    "message": "Falta"
+  },
+  "diagValueNone": {
+    "message": "Cap"
+  },
+  "diagValueError": {
+    "message": "Error: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Obre la pàgina de bloqueig"
+  },
+  "diagWorkerDown": {
+    "message": "El servei en segon pla de FitShield no respon, de manera que no s'està bloquejant res."
+  },
+  "diagAllGood": {
+    "message": "FitShield està instal·lat i en execució. Les files següents mostren què fa ara mateix."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desactiva FitShield i torna'l a activar des de la pàgina d'extensions del navegador. Si no ho soluciona, reinicia el navegador."
+  },
+  "diagEngineDown": {
+    "message": "Una part de FitShield no s'ha carregat, de manera que no es bloquejarà res."
+  },
+  "diagDetails": {
+    "message": "Detalls: $1"
+  },
+  "diagChecking": {
+    "message": "Comprovant…"
+  },
+  "diagNoResult": {
+    "message": "Sense resultat."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» s'interrompria — FitShield mostraria la pàgina de bloqueig."
+  },
+  "diagTestOpen": {
+    "message": "«$1» no és a la llista de bloqueig — s'obriria amb normalitat."
+  },
+  "diagCheckFailed": {
+    "message": "No s'ha pogut comprovar «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "El servei en segon pla de FitShield no ha respost: $1"
   }
 }

@@ -922,5 +922,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 میں سے $1 دکھائے جا رہے ہیں۔ فہرست کو محدود کرنے کے لیے تلاش کریں۔"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield بیک اپ فائل محفوظ نہیں کر سکا۔ دیکھیں کہ اس براؤزر میں ڈاؤن لوڈز کی اجازت ہے، پھر دوبارہ کوشش کریں۔"
+  },
+  "importCancelledNotice": {
+    "message": "درآمد منسوخ کر دی گئی۔ کچھ بھی تبدیل نہیں ہوا۔"
+  },
+  "confirmImportBackup": {
+    "message": "اس فائل سے $1 ترتیبات بحال کریں؟ یہ اس پروفائل میں موجود ترتیبات کی جگہ لے لیں گی، اور کوئی بھی فعال عارضی پاس اور بغیر جواب کے «کیا آپ نے یہ بنایا؟» سوال صاف ہو جائے گا۔ اسے واپس نہیں کیا جا سکتا۔"
+  },
+  "diagValueResponding": {
+    "message": "جواب دے رہا ہے"
+  },
+  "diagValueNotResponding": {
+    "message": "جواب نہیں دے رہا"
+  },
+  "diagValueLoaded": {
+    "message": "لوڈ ہو گیا"
+  },
+  "diagValueMissing": {
+    "message": "غائب ہے"
+  },
+  "diagValueNone": {
+    "message": "کوئی نہیں"
+  },
+  "diagValueError": {
+    "message": "خرابی: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "بلاک صفحہ کھولیں"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield کی پس منظر سروس جواب نہیں دے رہی، اس لیے کچھ بھی بلاک نہیں ہو رہا۔"
+  },
+  "diagAllGood": {
+    "message": "FitShield انسٹال ہے اور چل رہا ہے۔ نیچے کی قطاریں دکھاتی ہیں کہ یہ ابھی کیا کر رہا ہے۔"
+  },
+  "diagWorkerDownFix": {
+    "message": "اپنے براؤزر کے ایکسٹینشنز صفحے سے FitShield کو بند کر کے دوبارہ آن کریں۔ اگر اس سے مدد نہ ملے تو براؤزر دوبارہ شروع کریں۔"
+  },
+  "diagEngineDown": {
+    "message": "FitShield کا ایک حصہ لوڈ نہیں ہوا، اس لیے کچھ بھی بلاک نہیں ہوگا۔"
+  },
+  "diagDetails": {
+    "message": "تفصیلات: $1"
+  },
+  "diagChecking": {
+    "message": "جانچ ہو رہی ہے…"
+  },
+  "diagNoResult": {
+    "message": "کوئی نتیجہ نہیں۔"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” میں رکاوٹ آتی — FitShield اس کی جگہ بلاک صفحہ دکھاتا۔"
+  },
+  "diagTestOpen": {
+    "message": "“$1” بلاک لسٹ میں نہیں ہے — یہ معمول کے مطابق کھلتا۔"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” کی جانچ نہیں ہو سکی: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield کی پس منظر سروس نے جواب نہیں دیا: $1"
   }
 }

@@ -922,5 +922,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 માંથી $1 બતાવી રહ્યા છીએ. યાદી સંકુચિત કરવા શોધો."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield બેકઅપ ફાઇલ સાચવી શક્યું નહીં. આ બ્રાઉઝરમાં ડાઉનલોડની મંજૂરી છે કે નહીં તે તપાસો, પછી ફરી પ્રયાસ કરો."
+  },
+  "importCancelledNotice": {
+    "message": "આયાત રદ કરી. કંઈ બદલાયું નથી."
+  },
+  "confirmImportBackup": {
+    "message": "આ ફાઇલમાંથી $1 સેટિંગ પુનઃસ્થાપિત કરવા છે? તે આ પ્રોફાઇલ પરની સેટિંગ્સને બદલી નાખશે, અને કોઈપણ સક્રિય અસ્થાયી પાસ તથા જવાબ ન અપાયેલ «શું તમે તે બનાવ્યું?» પ્રશ્ન સાફ થઈ જશે. આ પાછું લઈ શકાશે નહીં."
+  },
+  "diagValueResponding": {
+    "message": "પ્રતિસાદ આપે છે"
+  },
+  "diagValueNotResponding": {
+    "message": "પ્રતિસાદ આપતું નથી"
+  },
+  "diagValueLoaded": {
+    "message": "લોડ થયું"
+  },
+  "diagValueMissing": {
+    "message": "ગુમ છે"
+  },
+  "diagValueNone": {
+    "message": "કંઈ નહીં"
+  },
+  "diagValueError": {
+    "message": "ભૂલ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "બ્લોક પેજ ખોલો"
+  },
+  "diagWorkerDown": {
+    "message": "FitShieldની બેકગ્રાઉન્ડ સેવા પ્રતિસાદ આપી રહી નથી, તેથી કંઈ બ્લોક થઈ રહ્યું નથી."
+  },
+  "diagAllGood": {
+    "message": "FitShield ઇન્સ્ટોલ થયેલું છે અને ચાલી રહ્યું છે. નીચેની હરોળો બતાવે છે કે તે અત્યારે શું કરી રહ્યું છે."
+  },
+  "diagWorkerDownFix": {
+    "message": "તમારા બ્રાઉઝરના એક્સ્ટેંશન પેજ પરથી FitShield બંધ કરીને ફરી ચાલુ કરો. તેનાથી મદદ ન મળે તો બ્રાઉઝર ફરી શરૂ કરો."
+  },
+  "diagEngineDown": {
+    "message": "FitShieldનો એક ભાગ લોડ થયો નથી, તેથી કંઈ બ્લોક થશે નહીં."
+  },
+  "diagDetails": {
+    "message": "વિગતો: $1"
+  },
+  "diagChecking": {
+    "message": "તપાસી રહ્યું છે…"
+  },
+  "diagNoResult": {
+    "message": "કોઈ પરિણામ નથી."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” માં વિક્ષેપ પડત — FitShield તેના બદલે બ્લોક પેજ બતાવત."
+  },
+  "diagTestOpen": {
+    "message": "“$1” બ્લોકલિસ્ટમાં નથી — તે સામાન્ય રીતે ખૂલત."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” તપાસી શકાયું નહીં: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShieldની બેકગ્રાઉન્ડ સેવાએ પ્રતિસાદ આપ્યો નહીં: $1"
   }
 }

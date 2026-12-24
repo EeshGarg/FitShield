@@ -584,9 +584,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksport data dan tetapan"
   },
@@ -922,5 +919,68 @@
   },
   "androidAppListShowing": {
     "message": "Menunjukkan $1 daripada $2. Cari untuk mengecilkan senarai."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield tidak dapat menyimpan fail sandaran. Semak bahawa muat turun dibenarkan dalam pelayar ini, kemudian cuba lagi."
+  },
+  "importCancelledNotice": {
+    "message": "Import dibatalkan. Tiada apa-apa yang diubah."
+  },
+  "confirmImportBackup": {
+    "message": "Pulihkan $1 tetapan daripada fail ini? Tetapan ini menggantikan yang ada pada profil ini, dan sebarang pas sementara yang aktif serta soalan «adakah anda memasaknya?» yang belum dijawab akan dikosongkan. Tindakan ini tidak boleh dibuat asal."
+  },
+  "diagValueResponding": {
+    "message": "Bertindak balas"
+  },
+  "diagValueNotResponding": {
+    "message": "Tidak bertindak balas"
+  },
+  "diagValueLoaded": {
+    "message": "Dimuatkan"
+  },
+  "diagValueMissing": {
+    "message": "Tiada"
+  },
+  "diagValueNone": {
+    "message": "Tiada"
+  },
+  "diagValueError": {
+    "message": "Ralat: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Buka halaman sekatan"
+  },
+  "diagWorkerDown": {
+    "message": "Perkhidmatan latar belakang FitShield tidak bertindak balas, jadi tiada apa-apa yang disekat."
+  },
+  "diagAllGood": {
+    "message": "FitShield telah dipasang dan sedang berjalan. Baris di bawah menunjukkan apa yang sedang dilakukannya sekarang."
+  },
+  "diagWorkerDownFix": {
+    "message": "Matikan FitShield dan hidupkan semula dari halaman sambungan pelayar anda. Jika itu tidak membantu, mulakan semula pelayar anda."
+  },
+  "diagEngineDown": {
+    "message": "Sebahagian daripada FitShield tidak dimuatkan, jadi tiada apa-apa akan disekat."
+  },
+  "diagDetails": {
+    "message": "Butiran: $1"
+  },
+  "diagChecking": {
+    "message": "Menyemak…"
+  },
+  "diagNoResult": {
+    "message": "Tiada keputusan."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” akan diganggu — FitShield akan memaparkan halaman sekatan sebagai gantinya."
+  },
+  "diagTestOpen": {
+    "message": "“$1” tiada dalam senarai sekatan — ia akan dibuka seperti biasa."
+  },
+  "diagCheckFailed": {
+    "message": "Tidak dapat menyemak “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Perkhidmatan latar belakang FitShield tidak bertindak balas: $1"
   }
 }

@@ -98,9 +98,6 @@
   "popupScheduleSubtitle": {
     "message": "Utile per budget dei pasti, ordini a tarda notte o orari di lavoro."
   },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blocco resumes in $1."
-  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 siti di consegna enabled."
   },
@@ -196,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blocca per paese"
-  },
-  "blockByCountryHint": {
-    "message": "Cerca by paese name or code, e.g. \"United\" or \"US\". Enabling a paese bloccas every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Cerca paesi…"
@@ -322,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Esporta dati e impostazioni"
@@ -664,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Visualizzati $1 di $2. Usa la ricerca per restringere l'elenco."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield non è riuscito a salvare il file di backup. Verifica che i download siano consentiti in questo browser e riprova."
+  },
+  "importCancelledNotice": {
+    "message": "Importazione annullata. Non è stato modificato nulla."
+  },
+  "confirmImportBackup": {
+    "message": "Ripristinare $1 impostazioni da questo file? Sostituiscono quelle di questo profilo, e qualsiasi pass temporaneo attivo e qualsiasi domanda «l'hai preparato?» senza risposta verranno cancellati. Questa azione non può essere annullata."
+  },
+  "diagValueResponding": {
+    "message": "Risponde"
+  },
+  "diagValueNotResponding": {
+    "message": "Non risponde"
+  },
+  "diagValueLoaded": {
+    "message": "Caricato"
+  },
+  "diagValueMissing": {
+    "message": "Mancante"
+  },
+  "diagValueNone": {
+    "message": "Nessuno"
+  },
+  "diagValueError": {
+    "message": "Errore: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Apri la pagina di blocco"
+  },
+  "diagWorkerDown": {
+    "message": "Il servizio in background di FitShield non risponde, quindi non viene bloccato nulla."
+  },
+  "diagAllGood": {
+    "message": "FitShield è installato e in esecuzione. Le righe qui sotto mostrano cosa sta facendo in questo momento."
+  },
+  "diagWorkerDownFix": {
+    "message": "Disattiva FitShield e riattivalo dalla pagina delle estensioni del browser. Se non basta, riavvia il browser."
+  },
+  "diagEngineDown": {
+    "message": "Una parte di FitShield non si è caricata, quindi non verrà bloccato nulla."
+  },
+  "diagDetails": {
+    "message": "Dettagli: $1"
+  },
+  "diagChecking": {
+    "message": "Controllo in corso…"
+  },
+  "diagNoResult": {
+    "message": "Nessun risultato."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» verrebbe interrotto: FitShield mostrerebbe invece la pagina di blocco."
+  },
+  "diagTestOpen": {
+    "message": "«$1» non è nell’elenco di blocco: si aprirebbe normalmente."
+  },
+  "diagCheckFailed": {
+    "message": "Impossibile controllare «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Il servizio in background di FitShield non ha risposto: $1"
   }
 }

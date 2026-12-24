@@ -595,5 +595,68 @@
   },
   "androidAppListShowing": {
     "message": "Показано $1 з $2. Скористайтеся пошуком, щоб звузити список."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield не зміг зберегти файл резервної копії. Перевірте, чи дозволено завантаження в цьому браузері, і спробуйте ще раз."
+  },
+  "importCancelledNotice": {
+    "message": "Імпорт скасовано. Нічого не змінено."
+  },
+  "confirmImportBackup": {
+    "message": "Відновити налаштування ($1) із цього файлу? Вони замінять те, що є в цьому профілі, а будь-який активний тимчасовий пропуск і запитання «Ви це приготували?», що залишилося без відповіді, буде очищено. Цю дію неможливо скасувати."
+  },
+  "diagValueResponding": {
+    "message": "Відповідає"
+  },
+  "diagValueNotResponding": {
+    "message": "Не відповідає"
+  },
+  "diagValueLoaded": {
+    "message": "Завантажено"
+  },
+  "diagValueMissing": {
+    "message": "Відсутній"
+  },
+  "diagValueNone": {
+    "message": "Немає"
+  },
+  "diagValueError": {
+    "message": "Помилка: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Відкрити сторінку блокування"
+  },
+  "diagWorkerDown": {
+    "message": "Фонова служба FitShield не відповідає, тому нічого не блокується."
+  },
+  "diagAllGood": {
+    "message": "FitShield установлено й запущено. Рядки нижче показують, що він робить зараз."
+  },
+  "diagWorkerDownFix": {
+    "message": "Вимкніть FitShield і знову ввімкніть його на сторінці розширень браузера. Якщо це не допоможе, перезапустіть браузер."
+  },
+  "diagEngineDown": {
+    "message": "Частина FitShield не завантажилась, тому нічого не буде блокуватися."
+  },
+  "diagDetails": {
+    "message": "Докладніше: $1"
+  },
+  "diagChecking": {
+    "message": "Перевірка…"
+  },
+  "diagNoResult": {
+    "message": "Немає результату."
+  },
+  "diagTestBlocked": {
+    "message": "Сайт «$1» було б перервано — натомість FitShield показав би сторінку блокування."
+  },
+  "diagTestOpen": {
+    "message": "Сайту «$1» немає у списку блокування — він відкрився б як звичайно."
+  },
+  "diagCheckFailed": {
+    "message": "Не вдалося перевірити «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Фонова служба FitShield не відповіла: $1"
   }
 }

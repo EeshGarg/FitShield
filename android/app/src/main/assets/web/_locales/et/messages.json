@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ekspordi andmed ja sätted"
   },
@@ -655,5 +652,68 @@
   },
   "androidAppListShowing": {
     "message": "Kuvatakse $1 / $2. Loendi kitsendamiseks kasutage otsingut."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ei saanud varukoopia faili salvestada. Veendu, et allalaadimised on selles brauseris lubatud, ja proovi uuesti."
+  },
+  "importCancelledNotice": {
+    "message": "Importimine tühistati. Midagi ei muudetud."
+  },
+  "confirmImportBackup": {
+    "message": "Kas taastada sellest failist $1 sätet? Need asendavad selle profiili praeguse sisu ning kõik aktiivsed ajutised pääsmed ja vastamata küsimused „Kas valmistasid selle?“ tühistatakse. Seda ei saa tagasi võtta."
+  },
+  "diagValueResponding": {
+    "message": "Vastab"
+  },
+  "diagValueNotResponding": {
+    "message": "Ei vasta"
+  },
+  "diagValueLoaded": {
+    "message": "Laaditud"
+  },
+  "diagValueMissing": {
+    "message": "Puudub"
+  },
+  "diagValueNone": {
+    "message": "Puudub"
+  },
+  "diagValueError": {
+    "message": "Viga: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Ava blokeerimisleht"
+  },
+  "diagWorkerDown": {
+    "message": "FitShieldi taustateenus ei vasta, seega ei blokeerita midagi."
+  },
+  "diagAllGood": {
+    "message": "FitShield on installitud ja töötab. Allolevad read näitavad, mida see praegu teeb."
+  },
+  "diagWorkerDownFix": {
+    "message": "Lülita FitShield oma brauseri laienduste lehel välja ja uuesti sisse. Kui see ei aita, taaskäivita brauser."
+  },
+  "diagEngineDown": {
+    "message": "Osa FitShieldist ei laadinud, seega ei blokeerita midagi."
+  },
+  "diagDetails": {
+    "message": "Üksikasjad: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrollimine…"
+  },
+  "diagNoResult": {
+    "message": "Tulemust pole."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ katkestataks — FitShield näitaks selle asemel blokeerimislehte."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ pole blokeerimisloendis — see avaneks tavapäraselt."
+  },
+  "diagCheckFailed": {
+    "message": "„$1“ kontrollimine ebaõnnestus: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShieldi taustateenus ei vastanud: $1"
   }
 }

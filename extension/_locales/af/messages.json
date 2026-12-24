@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Voer data en instellings uit"
   },
@@ -655,5 +652,68 @@
   },
   "androidAppListShowing": {
     "message": "Wys $1 van $2. Soek om die lys te verklein."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kon nie die rugsteunlêer stoor nie. Kontroleer dat aflaaie in hierdie blaaier toegelaat word en probeer weer."
+  },
+  "importCancelledNotice": {
+    "message": "Invoer gekanselleer. Niks is verander nie."
+  },
+  "confirmImportBackup": {
+    "message": "Herstel $1 instellings uit hierdie lêer? Hulle vervang wat op hierdie profiel is, en enige aktiewe tydelike deurgang en onbeantwoorde «het jy dit gemaak?»-vraag word uitgevee. Dit kan nie ongedaan gemaak word nie."
+  },
+  "diagValueResponding": {
+    "message": "Reageer"
+  },
+  "diagValueNotResponding": {
+    "message": "Reageer nie"
+  },
+  "diagValueLoaded": {
+    "message": "Gelaai"
+  },
+  "diagValueMissing": {
+    "message": "Ontbreek"
+  },
+  "diagValueNone": {
+    "message": "Geen"
+  },
+  "diagValueError": {
+    "message": "Fout: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Maak die blokkeerbladsy oop"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield se agtergronddiens reageer nie, so niks word geblokkeer nie."
+  },
+  "diagAllGood": {
+    "message": "FitShield is geïnstalleer en loop. Die rye hieronder wys wat dit nou doen."
+  },
+  "diagWorkerDownFix": {
+    "message": "Skakel FitShield af en weer aan op jou blaaier se uitbreidingsbladsy. As dit nie help nie, herbegin jou blaaier."
+  },
+  "diagEngineDown": {
+    "message": "Deel van FitShield het nie gelaai nie, so niks sal geblokkeer word nie."
+  },
+  "diagDetails": {
+    "message": "Besonderhede: $1"
+  },
+  "diagChecking": {
+    "message": "Kyk tans…"
+  },
+  "diagNoResult": {
+    "message": "Geen resultaat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” sou onderbreek word — FitShield sou eerder die blokkeerbladsy wys."
+  },
+  "diagTestOpen": {
+    "message": "“$1” is nie op die blokkeerlys nie — dit sou normaal oopmaak."
+  },
+  "diagCheckFailed": {
+    "message": "Kon nie “$1” nagaan nie: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield se agtergronddiens het nie gereageer nie: $1"
   }
 }

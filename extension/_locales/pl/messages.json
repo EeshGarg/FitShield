@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksportuj dane i ustawienia"
   },
@@ -658,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Wyświetlono $1 z $2. Użyj wyszukiwania, aby zawęzić listę."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nie mógł zapisać pliku kopii zapasowej. Sprawdź, czy pobieranie jest dozwolone w tej przeglądarce, i spróbuj ponownie."
+  },
+  "importCancelledNotice": {
+    "message": "Importowanie anulowane. Nic nie zostało zmienione."
+  },
+  "confirmImportBackup": {
+    "message": "Przywrócić ustawienia ($1) z tego pliku? Zastąpią one to, co jest w tym profilu, a każda aktywna tymczasowa przepustka i każde nieodpowiedziane pytanie „Czy to przygotowałeś?” zostaną wyczyszczone. Tej operacji nie można cofnąć."
+  },
+  "diagValueResponding": {
+    "message": "Odpowiada"
+  },
+  "diagValueNotResponding": {
+    "message": "Nie odpowiada"
+  },
+  "diagValueLoaded": {
+    "message": "Załadowano"
+  },
+  "diagValueMissing": {
+    "message": "Brak"
+  },
+  "diagValueNone": {
+    "message": "Brak"
+  },
+  "diagValueError": {
+    "message": "Błąd: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Otwórz stronę blokady"
+  },
+  "diagWorkerDown": {
+    "message": "Usługa działająca w tle FitShield nie odpowiada, więc nic nie jest blokowane."
+  },
+  "diagAllGood": {
+    "message": "FitShield jest zainstalowany i działa. Poniższe wiersze pokazują, co robi w tej chwili."
+  },
+  "diagWorkerDownFix": {
+    "message": "Wyłącz FitShield i włącz go ponownie na stronie rozszerzeń przeglądarki. Jeśli to nie pomoże, uruchom przeglądarkę ponownie."
+  },
+  "diagEngineDown": {
+    "message": "Część FitShield nie została załadowana, więc nic nie będzie blokowane."
+  },
+  "diagDetails": {
+    "message": "Szczegóły: $1"
+  },
+  "diagChecking": {
+    "message": "Sprawdzanie…"
+  },
+  "diagNoResult": {
+    "message": "Brak wyniku."
+  },
+  "diagTestBlocked": {
+    "message": "Strona „$1” zostałaby przerwana — FitShield pokazałby zamiast niej stronę blokady."
+  },
+  "diagTestOpen": {
+    "message": "Strony „$1” nie ma na liście blokowania — otworzyłaby się normalnie."
+  },
+  "diagCheckFailed": {
+    "message": "Nie można sprawdzić „$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Usługa działająca w tle FitShield nie odpowiedziała: $1"
   }
 }

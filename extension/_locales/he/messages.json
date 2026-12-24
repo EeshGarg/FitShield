@@ -922,5 +922,68 @@
   },
   "androidAppListShowing": {
     "message": "מוצגים $1 מתוך $2. חפשו כדי לצמצם את הרשימה."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield לא הצליח לשמור את קובץ הגיבוי. ודאו שההורדות מותרות בדפדפן הזה ונסו שוב."
+  },
+  "importCancelledNotice": {
+    "message": "הייבוא בוטל. דבר לא השתנה."
+  },
+  "confirmImportBackup": {
+    "message": "לשחזר $1 הגדרות מהקובץ הזה? הן יחליפו את מה שקיים בפרופיל הזה, וכל מעבר זמני פעיל וכל שאלה «הכנתם את זה?» שלא נענתה יימחקו. אי אפשר לבטל פעולה זו."
+  },
+  "diagValueResponding": {
+    "message": "מגיב"
+  },
+  "diagValueNotResponding": {
+    "message": "לא מגיב"
+  },
+  "diagValueLoaded": {
+    "message": "נטען"
+  },
+  "diagValueMissing": {
+    "message": "חסר"
+  },
+  "diagValueNone": {
+    "message": "אין"
+  },
+  "diagValueError": {
+    "message": "שגיאה: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "פתיחת דף החסימה"
+  },
+  "diagWorkerDown": {
+    "message": "שירות הרקע של FitShield אינו מגיב, ולכן שום דבר אינו נחסם."
+  },
+  "diagAllGood": {
+    "message": "FitShield מותקן ופועל. השורות שלהלן מראות מה הוא עושה כרגע."
+  },
+  "diagWorkerDownFix": {
+    "message": "כבו את FitShield והפעילו אותו מחדש מדף ההרחבות של הדפדפן. אם זה לא עוזר, הפעילו מחדש את הדפדפן."
+  },
+  "diagEngineDown": {
+    "message": "חלק מ-FitShield לא נטען, ולכן שום דבר לא ייחסם."
+  },
+  "diagDetails": {
+    "message": "פרטים: $1"
+  },
+  "diagChecking": {
+    "message": "בודק…"
+  },
+  "diagNoResult": {
+    "message": "אין תוצאה."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» היה מופרע — FitShield היה מציג במקומו את דף החסימה."
+  },
+  "diagTestOpen": {
+    "message": "«$1» אינו ברשימת החסימה — הוא היה נפתח כרגיל."
+  },
+  "diagCheckFailed": {
+    "message": "לא ניתן היה לבדוק את «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "שירות הרקע של FitShield לא הגיב: $1"
   }
 }

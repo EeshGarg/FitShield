@@ -587,9 +587,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ma'lumotlar va sozlamalarni eksport qilish"
   },
@@ -922,5 +919,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 tadan $1 tasi ko‘rsatilmoqda. Ro‘yxatni toraytirish uchun qidiring."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield zaxira faylni saqlay olmadi. Ushbu brauzerda yuklab olishga ruxsat berilganini tekshiring va qayta urinib ko‘ring."
+  },
+  "importCancelledNotice": {
+    "message": "Import bekor qilindi. Hech narsa o‘zgarmadi."
+  },
+  "confirmImportBackup": {
+    "message": "Ushbu fayldan $1 ta sozlamani tiklaysizmi? Ular ushbu profildagi sozlamalarni almashtiradi, faol vaqtinchalik ruxsat va javobsiz qolgan «Buni tayyorladingizmi?» savoli tozalanadi. Buni bekor qilib bo‘lmaydi."
+  },
+  "diagValueResponding": {
+    "message": "Javob beryapti"
+  },
+  "diagValueNotResponding": {
+    "message": "Javob bermayapti"
+  },
+  "diagValueLoaded": {
+    "message": "Yuklandi"
+  },
+  "diagValueMissing": {
+    "message": "Yo‘q"
+  },
+  "diagValueNone": {
+    "message": "Yo‘q"
+  },
+  "diagValueError": {
+    "message": "Xato: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Bloklash sahifasini ochish"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield orqa fon xizmati javob bermayapti, shuning uchun hech narsa bloklanmayapti."
+  },
+  "diagAllGood": {
+    "message": "FitShield o‘rnatilgan va ishlayapti. Quyidagi qatorlar u hozir nima qilayotganini ko‘rsatadi."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield ni brauzeringizning kengaytmalar sahifasida o‘chirib, qayta yoqing. Bu yordam bermasa, brauzerni qayta ishga tushiring."
+  },
+  "diagEngineDown": {
+    "message": "FitShield ning bir qismi yuklanmadi, shuning uchun hech narsa bloklanmaydi."
+  },
+  "diagDetails": {
+    "message": "Tafsilotlar: $1"
+  },
+  "diagChecking": {
+    "message": "Tekshirilmoqda…"
+  },
+  "diagNoResult": {
+    "message": "Natija yo‘q."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” uzilgan bo‘lardi — uning o‘rniga FitShield bloklash sahifasini ko‘rsatardi."
+  },
+  "diagTestOpen": {
+    "message": "“$1” bloklash ro‘yxatida yo‘q — u odatdagidek ochilardi."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” ni tekshirib bo‘lmadi: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield orqa fon xizmati javob bermadi: $1"
   }
 }

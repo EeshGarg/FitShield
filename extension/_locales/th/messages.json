@@ -733,5 +733,68 @@
   },
   "androidAppListShowing": {
     "message": "แสดง $1 จาก $2 ค้นหาเพื่อจำกัดรายการให้แคบลง"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield บันทึกไฟล์สำรองข้อมูลไม่ได้ โปรดตรวจสอบว่าเบราว์เซอร์นี้อนุญาตให้ดาวน์โหลดแล้วลองอีกครั้ง"
+  },
+  "importCancelledNotice": {
+    "message": "ยกเลิกการนำเข้าแล้ว ไม่มีอะไรเปลี่ยนแปลง"
+  },
+  "confirmImportBackup": {
+    "message": "กู้คืนการตั้งค่า $1 รายการจากไฟล์นี้หรือไม่ การตั้งค่าเหล่านี้จะแทนที่ข้อมูลในโปรไฟล์นี้ และบัตรผ่านชั่วคราวที่ใช้งานอยู่ รวมถึงคำถาม “คุณทำหรือยัง” ที่ยังไม่ได้ตอบจะถูกล้าง การดำเนินการนี้ย้อนกลับไม่ได้"
+  },
+  "diagValueResponding": {
+    "message": "ตอบสนอง"
+  },
+  "diagValueNotResponding": {
+    "message": "ไม่ตอบสนอง"
+  },
+  "diagValueLoaded": {
+    "message": "โหลดแล้ว"
+  },
+  "diagValueMissing": {
+    "message": "ไม่พบ"
+  },
+  "diagValueNone": {
+    "message": "ไม่มี"
+  },
+  "diagValueError": {
+    "message": "ข้อผิดพลาด: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "เปิดหน้าบล็อก"
+  },
+  "diagWorkerDown": {
+    "message": "บริการเบื้องหลังของ FitShield ไม่ตอบสนอง จึงไม่มีสิ่งใดถูกบล็อก"
+  },
+  "diagAllGood": {
+    "message": "FitShield ติดตั้งแล้วและกำลังทำงาน แถวด้านล่างแสดงสิ่งที่กำลังทำอยู่ตอนนี้"
+  },
+  "diagWorkerDownFix": {
+    "message": "ปิด FitShield แล้วเปิดใหม่จากหน้าส่วนขยายของเบราว์เซอร์ หากไม่ได้ผล ให้รีสตาร์ตเบราว์เซอร์"
+  },
+  "diagEngineDown": {
+    "message": "ส่วนหนึ่งของ FitShield โหลดไม่สำเร็จ จึงจะไม่มีสิ่งใดถูกบล็อก"
+  },
+  "diagDetails": {
+    "message": "รายละเอียด: $1"
+  },
+  "diagChecking": {
+    "message": "กำลังตรวจสอบ…"
+  },
+  "diagNoResult": {
+    "message": "ไม่มีผลลัพธ์"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” จะถูกขัดจังหวะ — FitShield จะแสดงหน้าบล็อกแทน"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ไม่อยู่ในรายการบล็อก — จะเปิดตามปกติ"
+  },
+  "diagCheckFailed": {
+    "message": "ตรวจสอบ “$1” ไม่ได้: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "บริการเบื้องหลังของ FitShield ไม่ตอบสนอง: $1"
   }
 }

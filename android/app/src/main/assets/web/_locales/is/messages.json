@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Flytja út gögn og stillingar"
   },
@@ -658,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Sýni $1 af $2. Leitaðu til að þrengja listann."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield gat ekki vistað afritunarskrána. Athugaðu að niðurhal sé leyft í þessum vafra og reyndu aftur."
+  },
+  "importCancelledNotice": {
+    "message": "Hætt var við innflutning. Engu var breytt."
+  },
+  "confirmImportBackup": {
+    "message": "Endurheimta $1 stillingar úr þessari skrá? Þær koma í stað þess sem er á þessum prófíl, og öll virk tímabundin undanþága og ósvöruð spurning „Bjóstu þetta til?“ verða hreinsaðar. Ekki er hægt að afturkalla þetta."
+  },
+  "diagValueResponding": {
+    "message": "Svarar"
+  },
+  "diagValueNotResponding": {
+    "message": "Svarar ekki"
+  },
+  "diagValueLoaded": {
+    "message": "Hlaðið"
+  },
+  "diagValueMissing": {
+    "message": "Vantar"
+  },
+  "diagValueNone": {
+    "message": "Ekkert"
+  },
+  "diagValueError": {
+    "message": "Villa: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Opna lokunarsíðuna"
+  },
+  "diagWorkerDown": {
+    "message": "Bakgrunnsþjónusta FitShield svarar ekki og því er ekkert lokað."
+  },
+  "diagAllGood": {
+    "message": "FitShield er uppsett og í gangi. Línurnar hér að neðan sýna hvað það er að gera núna."
+  },
+  "diagWorkerDownFix": {
+    "message": "Slökktu á FitShield og kveiktu aftur á því á viðbótasíðu vafrans. Ef það hjálpar ekki skaltu endurræsa vafrann."
+  },
+  "diagEngineDown": {
+    "message": "Hluti af FitShield hlóðst ekki og því verður ekkert lokað."
+  },
+  "diagDetails": {
+    "message": "Nánar: $1"
+  },
+  "diagChecking": {
+    "message": "Athuga…"
+  },
+  "diagNoResult": {
+    "message": "Engin niðurstaða."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ yrði rofið — FitShield myndi sýna lokunarsíðuna í staðinn."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ er ekki á lokunarlistanum — það myndi opnast venjulega."
+  },
+  "diagCheckFailed": {
+    "message": "Ekki tókst að athuga „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Bakgrunnsþjónusta FitShield svaraði ekki: $1"
   }
 }

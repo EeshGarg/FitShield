@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Izvezi podatke i postavke"
   },
@@ -658,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Prikazano $1 od $2. Pretražite kako biste suzili popis."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nije mogao spremiti datoteku sigurnosne kopije. Provjerite jesu li preuzimanja dopuštena u ovom pregledniku i pokušajte ponovno."
+  },
+  "importCancelledNotice": {
+    "message": "Uvoz je otkazan. Ništa nije promijenjeno."
+  },
+  "confirmImportBackup": {
+    "message": "Vratiti $1 postavki iz ove datoteke? Zamijenit će ono što je u ovom profilu, a svaka aktivna privremena propusnica i neodgovoreno pitanje „Jeste li to napravili?“ bit će izbrisani. Ovo se ne može poništiti."
+  },
+  "diagValueResponding": {
+    "message": "Odgovara"
+  },
+  "diagValueNotResponding": {
+    "message": "Ne odgovara"
+  },
+  "diagValueLoaded": {
+    "message": "Učitano"
+  },
+  "diagValueMissing": {
+    "message": "Nedostaje"
+  },
+  "diagValueNone": {
+    "message": "Nema"
+  },
+  "diagValueError": {
+    "message": "Pogreška: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Otvori stranicu blokiranja"
+  },
+  "diagWorkerDown": {
+    "message": "Pozadinska usluga FitShielda ne odgovara pa se ništa ne blokira."
+  },
+  "diagAllGood": {
+    "message": "FitShield je instaliran i radi. Retci u nastavku prikazuju što trenutačno radi."
+  },
+  "diagWorkerDownFix": {
+    "message": "Isključite FitShield i ponovno ga uključite na stranici proširenja u pregledniku. Ako to ne pomogne, ponovno pokrenite preglednik."
+  },
+  "diagEngineDown": {
+    "message": "Dio FitShielda nije se učitao pa se ništa neće blokirati."
+  },
+  "diagDetails": {
+    "message": "Pojedinosti: $1"
+  },
+  "diagChecking": {
+    "message": "Provjera…"
+  },
+  "diagNoResult": {
+    "message": "Nema rezultata."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ bi bio prekinut — FitShield bi umjesto njega prikazao stranicu blokiranja."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ nije na popisu blokiranja — otvorio bi se normalno."
+  },
+  "diagCheckFailed": {
+    "message": "Nije moguće provjeriti „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Pozadinska usluga FitShielda nije odgovorila: $1"
   }
 }

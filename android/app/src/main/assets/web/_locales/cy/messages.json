@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Allforio data a gosodiadau"
   },
@@ -658,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Yn dangos $1 o $2. Chwiliwch i gyfyngu'r rhestr."
+  },
+  "exportErrorNotice": {
+    "message": "Methodd FitShield gadw'r ffeil gopi wrth gefn. Gwiriwch fod lawrlwythiadau wedi'u caniatáu yn y porwr hwn, yna rhowch gynnig arall arni."
+  },
+  "importCancelledNotice": {
+    "message": "Mewnforio wedi'i ganslo. Ni newidiwyd dim."
+  },
+  "confirmImportBackup": {
+    "message": "Adfer $1 gosodiad o'r ffeil hon? Maent yn disodli'r hyn sydd ar y proffil hwn, a bydd unrhyw docyn dros dro gweithredol ac unrhyw gwestiwn «wnaethoch chi hi?» heb ei ateb yn cael eu clirio. Ni ellir dadwneud hyn."
+  },
+  "diagValueResponding": {
+    "message": "Yn ymateb"
+  },
+  "diagValueNotResponding": {
+    "message": "Ddim yn ymateb"
+  },
+  "diagValueLoaded": {
+    "message": "Wedi'i lwytho"
+  },
+  "diagValueMissing": {
+    "message": "Ar goll"
+  },
+  "diagValueNone": {
+    "message": "Dim"
+  },
+  "diagValueError": {
+    "message": "Gwall: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Agor y dudalen flocio"
+  },
+  "diagWorkerDown": {
+    "message": "Nid yw gwasanaeth cefndir FitShield yn ymateb, felly nid oes dim yn cael ei flocio."
+  },
+  "diagAllGood": {
+    "message": "Mae FitShield wedi'i osod ac yn rhedeg. Mae'r rhesi isod yn dangos beth mae'n ei wneud ar hyn o bryd."
+  },
+  "diagWorkerDownFix": {
+    "message": "Diffoddwch FitShield a'i droi ymlaen eto o dudalen estyniadau eich porwr. Os nad yw hynny'n helpu, ailgychwynnwch eich porwr."
+  },
+  "diagEngineDown": {
+    "message": "Ni lwythodd rhan o FitShield, felly ni fydd dim yn cael ei flocio."
+  },
+  "diagDetails": {
+    "message": "Manylion: $1"
+  },
+  "diagChecking": {
+    "message": "Wrthi'n gwirio…"
+  },
+  "diagNoResult": {
+    "message": "Dim canlyniad."
+  },
+  "diagTestBlocked": {
+    "message": "Byddai “$1” yn cael ei dorri ar draws — byddai FitShield yn dangos y dudalen flocio yn lle hynny."
+  },
+  "diagTestOpen": {
+    "message": "Nid yw “$1” ar y rhestr flocio — byddai'n agor yn arferol."
+  },
+  "diagCheckFailed": {
+    "message": "Methu gwirio “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Ni ymatebodd gwasanaeth cefndir FitShield: $1"
   }
 }

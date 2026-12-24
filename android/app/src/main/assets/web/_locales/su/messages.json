@@ -584,9 +584,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ékspor data sareng setélan"
   },
@@ -874,5 +871,68 @@
   },
   "androidAppListShowing": {
     "message": "Nembongkeun $1 ti $2. Panggihan pikeun nyempitkeun daptar."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield teu bisa nyimpen koropak cadangan. Pariksa yén undeuran diidinan dina pangotéh ieu, teras cobian deui."
+  },
+  "importCancelledNotice": {
+    "message": "Impor dibatalkeun. Teu aya nu robah."
+  },
+  "confirmImportBackup": {
+    "message": "Pulihkeun $1 setélan tina koropak ieu? Éta bakal ngagentos naon nu aya dina profil ieu, sarta pas samentara nu aktip jeung patarosan «naha anjeun nyieun éta?» nu can dijawab bakal dibersihkeun. Ieu teu bisa dibolaykeun."
+  },
+  "diagValueResponding": {
+    "message": "Ngawaler"
+  },
+  "diagValueNotResponding": {
+    "message": "Teu ngawaler"
+  },
+  "diagValueLoaded": {
+    "message": "Dimuat"
+  },
+  "diagValueMissing": {
+    "message": "Euweuh"
+  },
+  "diagValueNone": {
+    "message": "Euweuh"
+  },
+  "diagValueError": {
+    "message": "Kasalahan: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Buka kaca blokir"
+  },
+  "diagWorkerDown": {
+    "message": "Layanan latar tukang FitShield teu ngawaler, jadi euweuh nu diblokir."
+  },
+  "diagAllGood": {
+    "message": "FitShield geus dipasang jeung jalan. Baris di handap nuduhkeun naon nu keur dilakukeun ayeuna."
+  },
+  "diagWorkerDownFix": {
+    "message": "Pareuman FitShield tuluy hurungkeun deui ti kaca éksténsi pangotéh anjeun. Lamun teu mantuan, jalankeun deui pangotéh."
+  },
+  "diagEngineDown": {
+    "message": "Sabagian FitShield teu kamuat, jadi euweuh nu bakal diblokir."
+  },
+  "diagDetails": {
+    "message": "Rincian: $1"
+  },
+  "diagChecking": {
+    "message": "Keur mariksa…"
+  },
+  "diagNoResult": {
+    "message": "Euweuh hasil."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” bakal disela — FitShield bakal nunjukkeun kaca blokir gentina."
+  },
+  "diagTestOpen": {
+    "message": "“$1” euweuh dina daptar blokir — bakal muka normal."
+  },
+  "diagCheckFailed": {
+    "message": "Teu bisa mariksa “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Layanan latar tukang FitShield teu ngawaler: $1"
   }
 }

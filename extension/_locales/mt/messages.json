@@ -98,9 +98,6 @@
   "popupScheduleSubtitle": {
     "message": "Utli għal baġits tal-ikliet, ordnijiet ta' tard bil-lejl, jew sigħat tax-xogħol."
   },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Imblukkar resumes in $1."
-  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 siti tal-kunsinna enabled."
   },
@@ -196,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Imblokka skont il-pajjiż"
-  },
-  "blockByCountryHint": {
-    "message": "Fittex by pajjiż name or code, e.g. \"United\" or \"US\". Enabling a pajjiż imblokkas every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Fittex pajjiżi…"
@@ -322,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Esporta d-data u l-issettjar"
@@ -664,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Qed juru $1 minn $2. Fittex biex tnaqqas il-lista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ma setax isalva l-fajl tal-backup. Iċċekkja li t-tniżżil huwa permess f'dan il-brawżer, imbagħad erġa' pprova."
+  },
+  "importCancelledNotice": {
+    "message": "L-importazzjoni ġiet ikkanċellata. Ma nbidel xejn."
+  },
+  "confirmImportBackup": {
+    "message": "Tirrestawra $1 issettings minn dan il-fajl? Jieħdu post dak li hemm f'dan il-profil, u kull pass temporanju attiv u kull mistoqsija «għamiltha?» bla tweġiba se jitneħħew. Dan ma jistax jitreġġa' lura."
+  },
+  "diagValueResponding": {
+    "message": "Qed iwieġeb"
+  },
+  "diagValueNotResponding": {
+    "message": "Ma jwieġebx"
+  },
+  "diagValueLoaded": {
+    "message": "Mgħobbi"
+  },
+  "diagValueMissing": {
+    "message": "Nieqes"
+  },
+  "diagValueNone": {
+    "message": "L-ebda wieħed"
+  },
+  "diagValueError": {
+    "message": "Żball: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Iftaħ il-paġna tal-blokk"
+  },
+  "diagWorkerDown": {
+    "message": "Is-servizz fl-isfond ta' FitShield ma jwieġebx, għalhekk ma qed jiġi bblokkat xejn."
+  },
+  "diagAllGood": {
+    "message": "FitShield huwa installat u jaħdem. Ir-ringieli hawn taħt juru x'qed jagħmel bħalissa."
+  },
+  "diagWorkerDownFix": {
+    "message": "Itfi FitShield u erġa' ixgħelu mill-paġna tal-estensjonijiet tal-brawżer tiegħek. Jekk dan ma jgħinx, erġa' ibda l-brawżer."
+  },
+  "diagEngineDown": {
+    "message": "Parti minn FitShield ma tgħabbietx, għalhekk ma jiġi bblokkat xejn."
+  },
+  "diagDetails": {
+    "message": "Dettalji: $1"
+  },
+  "diagChecking": {
+    "message": "Qed jiġi ċċekkjat…"
+  },
+  "diagNoResult": {
+    "message": "L-ebda riżultat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” kien jiġi interrott — FitShield kien juri l-paġna tal-blokk minflok."
+  },
+  "diagTestOpen": {
+    "message": "“$1” mhuwiex fil-lista tal-blokk — kien jinfetaħ normalment."
+  },
+  "diagCheckFailed": {
+    "message": "Ma setax jiġi ċċekkjat “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Is-servizz fl-isfond ta' FitShield ma weġibx: $1"
   }
 }

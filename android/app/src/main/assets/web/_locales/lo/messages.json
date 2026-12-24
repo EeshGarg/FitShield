@@ -587,9 +587,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "ສົ່ງອອກຂໍ້ມູນ ແລະ ການຕັ້ງຄ່າ"
   },
@@ -877,5 +874,68 @@
   },
   "androidAppListShowing": {
     "message": "ກຳລັງສະແດງ $1 ຈາກ $2. ຄົ້ນຫາເພື່ອຫຍໍ້ລາຍການ."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ບໍ່ສາມາດບັນທຶກໄຟລ໌ສຳຮອງໄດ້. ກວດເບິ່ງວ່າອະນຸຍາດການດາວໂຫຼດໃນໂປຣແກຣມທ່ອງເວັບນີ້ແລ້ວ ແລ້ວລອງໃໝ່ອີກຄັ້ງ."
+  },
+  "importCancelledNotice": {
+    "message": "ຍົກເລີກການນຳເຂົ້າແລ້ວ. ບໍ່ມີຫຍັງປ່ຽນແປງ."
+  },
+  "confirmImportBackup": {
+    "message": "ກູ້ຄືນ $1 ການຕັ້ງຄ່າຈາກໄຟລ໌ນີ້ບໍ? ມັນຈະແທນທີ່ສິ່ງທີ່ຢູ່ໃນໂປຣໄຟລ໌ນີ້, ແລະ ບັດຜ່ານຊົ່ວຄາວທີ່ໃຊ້ງານຢູ່ ພ້ອມຄຳຖາມ «ເຈົ້າໄດ້ເຮັດມັນບໍ?» ທີ່ຍັງບໍ່ໄດ້ຕອບ ຈະຖືກລຶບ. ບໍ່ສາມາດຍົກເລີກໄດ້."
+  },
+  "diagValueResponding": {
+    "message": "ກຳລັງຕອບສະໜອງ"
+  },
+  "diagValueNotResponding": {
+    "message": "ບໍ່ຕອບສະໜອງ"
+  },
+  "diagValueLoaded": {
+    "message": "ໂຫຼດແລ້ວ"
+  },
+  "diagValueMissing": {
+    "message": "ຫາຍໄປ"
+  },
+  "diagValueNone": {
+    "message": "ບໍ່ມີ"
+  },
+  "diagValueError": {
+    "message": "ຂໍ້ຜິດພາດ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ເປີດໜ້າບລັອກ"
+  },
+  "diagWorkerDown": {
+    "message": "ບໍລິການພື້ນຫຼັງຂອງ FitShield ບໍ່ຕອບສະໜອງ, ດັ່ງນັ້ນຈຶ່ງບໍ່ມີຫຍັງຖືກບລັອກ."
+  },
+  "diagAllGood": {
+    "message": "FitShield ຖືກຕິດຕັ້ງ ແລະ ກຳລັງເຮັດວຽກ. ແຖວຂ້າງລຸ່ມສະແດງສິ່ງທີ່ມັນກຳລັງເຮັດຢູ່ດຽວນີ້."
+  },
+  "diagWorkerDownFix": {
+    "message": "ປິດ FitShield ແລ້ວເປີດຄືນຈາກໜ້າສ່ວນຂະຫຍາຍຂອງໂປຣແກຣມທ່ອງເວັບ. ຖ້າບໍ່ໄດ້ຜົນ, ໃຫ້ເລີ່ມໂປຣແກຣມທ່ອງເວັບໃໝ່."
+  },
+  "diagEngineDown": {
+    "message": "ສ່ວນໜຶ່ງຂອງ FitShield ບໍ່ໄດ້ໂຫຼດ, ດັ່ງນັ້ນຈະບໍ່ມີຫຍັງຖືກບລັອກ."
+  },
+  "diagDetails": {
+    "message": "ລາຍລະອຽດ: $1"
+  },
+  "diagChecking": {
+    "message": "ກຳລັງກວດສອບ…"
+  },
+  "diagNoResult": {
+    "message": "ບໍ່ມີຜົນລັບ."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ຈະຖືກລົບກວນ — FitShield ຈະສະແດງໜ້າບລັອກແທນ."
+  },
+  "diagTestOpen": {
+    "message": "“$1” ບໍ່ຢູ່ໃນລາຍການບລັອກ — ມັນຈະເປີດຕາມປົກກະຕິ."
+  },
+  "diagCheckFailed": {
+    "message": "ບໍ່ສາມາດກວດສອບ “$1” ໄດ້: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "ບໍລິການພື້ນຫຼັງຂອງ FitShield ບໍ່ໄດ້ຕອບສະໜອງ: $1"
   }
 }

@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Vie tiedot ja asetukset"
   },
@@ -658,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Näytetään $1 / $2. Rajaa luetteloa hakemalla."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ei voinut tallentaa varmuuskopiotiedostoa. Tarkista, että lataukset on sallittu tässä selaimessa, ja yritä uudelleen."
+  },
+  "importCancelledNotice": {
+    "message": "Tuonti peruttiin. Mitään ei muutettu."
+  },
+  "confirmImportBackup": {
+    "message": "Palautetaanko $1 asetusta tästä tiedostosta? Ne korvaavat tämän profiilin asetukset, ja kaikki aktiiviset väliaikaiset läpipääsyt ja vastaamattomat «teitkö sen?» -kysymykset tyhjennetään. Tätä ei voi perua."
+  },
+  "diagValueResponding": {
+    "message": "Vastaa"
+  },
+  "diagValueNotResponding": {
+    "message": "Ei vastaa"
+  },
+  "diagValueLoaded": {
+    "message": "Ladattu"
+  },
+  "diagValueMissing": {
+    "message": "Puuttuu"
+  },
+  "diagValueNone": {
+    "message": "Ei mitään"
+  },
+  "diagValueError": {
+    "message": "Virhe: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Avaa estosivu"
+  },
+  "diagWorkerDown": {
+    "message": "FitShieldin taustapalvelu ei vastaa, joten mitään ei estetä."
+  },
+  "diagAllGood": {
+    "message": "FitShield on asennettu ja käynnissä. Alla olevat rivit näyttävät, mitä se tekee juuri nyt."
+  },
+  "diagWorkerDownFix": {
+    "message": "Poista FitShield käytöstä ja ota se uudelleen käyttöön selaimesi laajennussivulla. Jos se ei auta, käynnistä selain uudelleen."
+  },
+  "diagEngineDown": {
+    "message": "Osa FitShieldistä ei latautunut, joten mitään ei estetä."
+  },
+  "diagDetails": {
+    "message": "Tiedot: $1"
+  },
+  "diagChecking": {
+    "message": "Tarkistetaan…"
+  },
+  "diagNoResult": {
+    "message": "Ei tulosta."
+  },
+  "diagTestBlocked": {
+    "message": "”$1” keskeytettäisiin — FitShield näyttäisi sen sijaan estosivun."
+  },
+  "diagTestOpen": {
+    "message": "”$1” ei ole estolistalla — se avautuisi normaalisti."
+  },
+  "diagCheckFailed": {
+    "message": "Kohdetta ”$1” ei voitu tarkistaa: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShieldin taustapalvelu ei vastannut: $1"
   }
 }

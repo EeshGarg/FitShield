@@ -596,9 +596,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "ውሂብ እና ቅንብሮችን ላክ"
   },
@@ -910,5 +907,68 @@
   },
   "androidAppListShowing": {
     "message": "ከ$2 ውስጥ $1 ይታያሉ። ዝርዝሩን ለማጥበብ ይፈልጉ።"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield የመጠባበቂያ ፋይሉን ማስቀመጥ አልቻለም። በዚህ አሳሽ ውስጥ ውርዶች እንደተፈቀዱ ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።"
+  },
+  "importCancelledNotice": {
+    "message": "ማስመጣት ተሰርዟል። ምንም አልተለወጠም።"
+  },
+  "confirmImportBackup": {
+    "message": "ከዚህ ፋይል $1 ቅንብሮችን ወደነበሩበት ይመልሱ? በዚህ መገለጫ ላይ ያሉትን ይተካሉ፣ እና ማንኛውም ንቁ ጊዜያዊ ማለፊያ እና ያልተመለሰ «አዘጋጀኸው?» ጥያቄ ይጸዳል። ይህ ወደ ኋላ ሊመለስ አይችልም።"
+  },
+  "diagValueResponding": {
+    "message": "ምላሽ እየሰጠ ነው"
+  },
+  "diagValueNotResponding": {
+    "message": "ምላሽ አይሰጥም"
+  },
+  "diagValueLoaded": {
+    "message": "ተጭኗል"
+  },
+  "diagValueMissing": {
+    "message": "ጠፍቷል"
+  },
+  "diagValueNone": {
+    "message": "ምንም"
+  },
+  "diagValueError": {
+    "message": "ስህተት፦ $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "የእገዳውን ገጽ ክፈት"
+  },
+  "diagWorkerDown": {
+    "message": "የFitShield ዳራ አገልግሎት ምላሽ አይሰጥም፣ ስለዚህ ምንም እየታገደ አይደለም።"
+  },
+  "diagAllGood": {
+    "message": "FitShield ተጭኖ እየሰራ ነው። ከታች ያሉት ረድፎች አሁን ምን እያደረገ እንደሆነ ያሳያሉ።"
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShieldን ከአሳሽዎ የቅጥያዎች ገጽ ያጥፉና እንደገና ያብሩት። ይህ ካልረዳ አሳሽዎን እንደገና ያስጀምሩ።"
+  },
+  "diagEngineDown": {
+    "message": "የFitShield አንድ ክፍል አልተጫነም፣ ስለዚህ ምንም አይታገድም።"
+  },
+  "diagDetails": {
+    "message": "ዝርዝሮች፦ $1"
+  },
+  "diagChecking": {
+    "message": "በመፈተሽ ላይ…"
+  },
+  "diagNoResult": {
+    "message": "ምንም ውጤት የለም።"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ይቋረጣል — FitShield በምትኩ የእገዳውን ገጽ ያሳያል።"
+  },
+  "diagTestOpen": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ የለም — በመደበኛነት ይከፈታል።"
+  },
+  "diagCheckFailed": {
+    "message": "“$1”ን መፈተሽ አልተቻለም፦ $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "የFitShield ዳራ አገልግሎት ምላሽ አልሰጠም፦ $1"
   }
 }

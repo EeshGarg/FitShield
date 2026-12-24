@@ -730,5 +730,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 ਵਿੱਚੋਂ $1 ਦਿਖਾਏ ਜਾ ਰਹੇ ਹਨ। ਸੂਚੀ ਨੂੰ ਸੀਮਤ ਕਰਨ ਲਈ ਖੋਜੋ।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਸੰਭਾਲ ਨਹੀਂ ਸਕਿਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "importCancelledNotice": {
+    "message": "ਆਯਾਤ ਰੱਦ ਕੀਤਾ ਗਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।"
+  },
+  "confirmImportBackup": {
+    "message": "ਇਸ ਫ਼ਾਈਲ ਤੋਂ $1 ਸੈਟਿੰਗਾਂ ਬਹਾਲ ਕਰਨੀਆਂ ਹਨ? ਇਹ ਇਸ ਪ੍ਰੋਫ਼ਾਈਲ ਵਿੱਚ ਮੌਜੂਦ ਸੈਟਿੰਗਾਂ ਦੀ ਥਾਂ ਲੈ ਲੈਣਗੀਆਂ, ਅਤੇ ਕੋਈ ਵੀ ਸਰਗਰਮ ਆਰਜ਼ੀ ਪਾਸ ਤੇ ਜਵਾਬ ਨਾ ਦਿੱਤਾ ਗਿਆ «ਕੀ ਤੁਸੀਂ ਇਹ ਬਣਾਇਆ?» ਸਵਾਲ ਸਾਫ਼ ਹੋ ਜਾਵੇਗਾ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
+  },
+  "diagValueResponding": {
+    "message": "ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ"
+  },
+  "diagValueNotResponding": {
+    "message": "ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ"
+  },
+  "diagValueLoaded": {
+    "message": "ਲੋਡ ਹੋ ਗਿਆ"
+  },
+  "diagValueMissing": {
+    "message": "ਗੁੰਮ ਹੈ"
+  },
+  "diagValueNone": {
+    "message": "ਕੋਈ ਨਹੀਂ"
+  },
+  "diagValueError": {
+    "message": "ਗਲਤੀ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ਬਲਾਕ ਪੰਨਾ ਖੋਲ੍ਹੋ"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield ਦੀ ਬੈਕਗ੍ਰਾਊਂਡ ਸੇਵਾ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਹੀ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਬਲਾਕ ਨਹੀਂ ਹੋ ਰਿਹਾ।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ਇੰਸਟਾਲ ਹੈ ਅਤੇ ਚੱਲ ਰਿਹਾ ਹੈ। ਹੇਠਲੀਆਂ ਕਤਾਰਾਂ ਦਿਖਾਉਂਦੀਆਂ ਹਨ ਕਿ ਇਹ ਹੁਣ ਕੀ ਕਰ ਰਿਹਾ ਹੈ।"
+  },
+  "diagWorkerDownFix": {
+    "message": "ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਐਕਸਟੈਂਸ਼ਨ ਪੰਨੇ ਤੋਂ FitShield ਨੂੰ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ। ਜੇ ਇਸ ਨਾਲ ਮਦਦ ਨਾ ਮਿਲੇ, ਤਾਂ ਬ੍ਰਾਊਜ਼ਰ ਮੁੜ ਚਾਲੂ ਕਰੋ।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield ਦਾ ਇੱਕ ਹਿੱਸਾ ਲੋਡ ਨਹੀਂ ਹੋਇਆ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਬਲਾਕ ਨਹੀਂ ਹੋਵੇਗਾ।"
+  },
+  "diagDetails": {
+    "message": "ਵੇਰਵੇ: $1"
+  },
+  "diagChecking": {
+    "message": "ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…"
+  },
+  "diagNoResult": {
+    "message": "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ਵਿੱਚ ਰੁਕਾਵਟ ਪੈਂਦੀ — FitShield ਇਸਦੀ ਥਾਂ ਬਲਾਕ ਪੰਨਾ ਦਿਖਾਉਂਦਾ।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ਬਲਾਕਲਿਸਟ ਵਿੱਚ ਨਹੀਂ ਹੈ — ਇਹ ਆਮ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield ਦੀ ਬੈਕਗ੍ਰਾਊਂਡ ਸੇਵਾ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ: $1"
   }
 }
