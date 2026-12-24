@@ -27,28 +27,28 @@
     "message": "View Blokeatulist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Tenporizadorearen iraupena"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Jarraitu appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Segundo pertsonalizatuak"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long guneak stay open after the timer ends."
+    "message": "Aukeratu zenbat denboran geratzen diren guneak irekita tenporizadorea amaitu ondoren."
   },
   "customMinutesLabel": {
-    "message": "Custom minutu"
+    "message": "Minutu pertsonalizatuak"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Hasierako ordua"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Amaierako ordua"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokeoa will follow your daily ordutegia when this is enabled."
+    "message": "Blokeoak zure eguneroko ordutegia jarraituko du hau gaituta dagoenean."
   },
   "currentScheduleSummary": {
     "message": "Unekoa ordutegia: $1."
@@ -72,34 +72,34 @@
     "message": "FitShield blokeatzailea"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategoria blokeatuing"
+    "message": "Herrialde eta kategoria bidezko blokeoa"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokeatu whole groups of guneak by herrialdea or food kategoria."
+    "message": "Blokeatu gune-talde osoak herrialdearen edo janari-kategoriaren arabera."
   },
   "popupDeliveryLabel": {
     "message": "Banaketa guneak"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Banaketa-eskaerako domeinuak."
   },
   "popupFastFoodLabel": {
     "message": "Janari azkarreko guneak"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Kate handien eskaera-domeinuak."
   },
   "popupCustomLabel": {
-    "message": "URL pertsonalizatuak"
+    "message": "Gune pertsonalizatuak"
   },
   "popupCustomSubtitle": {
-    "message": "Gehitu your own guneak and disable them individually."
+    "message": "Gehitu zure gune propioak eta desgaitu banan-banan."
   },
   "popupScheduleLabel": {
     "message": "Blokeatu only during ordutegiad hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Erabiliful for meal budgets, late-night ordering, or work hours."
+    "message": "Janari-aurrekontuetarako, gaueko eskaeretarako edo lan-ordutarako erabilgarria."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blokeoa resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Blokeatulist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual guneak on or off, and add your own domains."
+    "message": "Aukeratu zein talde integratu dauden aktibo, aktibatu edo desaktibatu gune zehatzak eta gehitu zure domeinuak."
   },
   "deliverySitesHeading": {
     "message": "Banaketa guneak"
@@ -135,67 +135,67 @@
     "message": "Janari azkarreko guneak"
   },
   "customUrlsHeading": {
-    "message": "URL pertsonalizatuak"
+    "message": "Gune pertsonalizatuak"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Gehitu your own domains and disable them individually."
+    "message": "Gehitu zure domeinuak eta desgaitu banan-banan."
   },
   "showSitesButton": {
-    "message": "Erakutsi Sites"
+    "message": "Erakutsi guneak"
   },
   "hideSitesButton": {
-    "message": "Ezkutatu Sites"
+    "message": "Ezkutatu guneak"
   },
   "showUrlsButton": {
-    "message": "Erakutsi URLs"
+    "message": "Erakutsi guneak"
   },
   "hideUrlsButton": {
-    "message": "Ezkutatu URLs"
+    "message": "Ezkutatu guneak"
   },
   "deliveryToggleTitle": {
-    "message": "Gaitu delivery gune blokeatuing"
+    "message": "Gaitu banaketa guneen blokeoa"
   },
   "fastFoodToggleTitle": {
-    "message": "Gaitu fast food gune blokeatuing"
+    "message": "Gaitu janari azkarreko guneen blokeoa"
   },
   "customToggleTitle": {
-    "message": "Gaitu custom URL blokeatuing"
+    "message": "Gaitu gune pertsonalizatuen blokeoa"
   },
   "addCustomUrlLabel": {
-    "message": "Gehitu a custom blokeatued URL"
+    "message": "Gehitu blokeatzeko gune pertsonalizatu bat"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokeatued across all pages."
+    "message": "Sarrerak domeinu bihurtzen dira eta orri guztietan blokeatzen dira."
   },
   "customEmptyDefault": {
     "message": "Oraindik ez dago gune blokeatu pertsonalizaturik. Gehitu goian example.com bezalako domeinu bat blokeatzen hasteko."
   },
   "customNoMatch": {
-    "message": "No URL pertsonalizatuak match this search."
+    "message": "Ez dago bilaketa honekin bat datorren gune pertsonalizaturik."
   },
   "emptyDeliverySearch": {
-    "message": "No banaketa guneak match this search."
+    "message": "Ez dago bilaketa honekin bat datorren banaketa gunerik."
   },
   "emptyFastFoodSearch": {
-    "message": "No janari azkarreko guneak match this search."
+    "message": "Ez dago bilaketa honekin bat datorren janari azkarreko gunerik."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 bat etorri dira \"$3\" terminoarekin."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokeatulist, so it has been re-enabled."
+    "message": "$1 dagoeneko zure gune pertsonalizatuetan dago, beraz berriro gaitu da."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokeatulist."
+    "message": "$1 zure gune pertsonalizatuetan gehitu da."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokeatulist."
+    "message": "$1 zure gune pertsonalizatuetatik kendu da."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokeoa"
+    "message": "Herrialde eta kategoria bidezko blokeoa"
   },
   "metadataIntro": {
-    "message": "Blokeatu whole groups of guneak by the herrialdea a brand operates in or the kind of food it serves. These blokeatus add to your existing gune and custom-URL blokeatus."
+    "message": "Blokeatu gune-talde osoak marka batek jarduten duen herrialdearen edo zerbitzatzen duen janari motaren arabera. Blokeo hauek zure gune eta gune pertsonalizatuen blokeoei gehitzen zaizkie."
   },
   "blockByCountryLabel": {
     "message": "Blokeatu herrialdearen arabera"
@@ -210,7 +210,7 @@
     "message": "Sarbide azkarra — herrialdeak"
   },
   "countryQuickEmpty": {
-    "message": "Gaitu a herrialdea from search to pin it here."
+    "message": "Gaitu herrialde bat bilaketatik hemen finkatzeko."
   },
   "blockByCategoryLabel": {
     "message": "Blokeatu kategoriaren arabera"
@@ -225,28 +225,28 @@
     "message": "Sarbide azkarra — kategoriak"
   },
   "categoryQuickEmpty": {
-    "message": "Gaitu a kategoria from search to pin it here."
+    "message": "Gaitu kategoria bat bilaketatik hemen finkatzeko."
   },
   "noCountriesMatch": {
-    "message": "No herrialdeak match that search."
+    "message": "Ez dago bilaketa horrekin bat datorren herrialderik."
   },
   "noCategoriesMatch": {
-    "message": "No kategoriak match that search."
+    "message": "Ez dago bilaketa horrekin bat datorren kategoriarik."
   },
   "languageHeading": {
     "message": "Hizkuntza"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Bistaratze-hizkuntza"
   },
   "languageHint": {
-    "message": "Bilatu for a language and select it. Choose Sistema default to follow your browser."
+    "message": "Bilatu hizkuntza bat eta hautatu. Hautatu Sistemaren lehenespena zure nabigatzailea jarraitzeko."
   },
   "languageSearchPlaceholder": {
     "message": "Bilatu hizkuntzak…"
   },
   "currentLanguageHead": {
-    "message": "Unekoa language"
+    "message": "Uneko hizkuntza"
   },
   "languageUseButton": {
     "message": "Erabili"
@@ -255,7 +255,7 @@
     "message": "Aktibo"
   },
   "languageSystem": {
-    "message": "Sistema default"
+    "message": "Sistemaren lehenespena"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Blokeoa"
   },
   "mbChipRemoveAria": {
-    "message": "Kendu $1 from quick access"
+    "message": "Kendu $1 sarbide azkarretik"
   },
   "themeHeading": {
     "message": "Gaia"
@@ -279,7 +279,7 @@
     "message": "Berrezarri Gaia"
   },
   "systemThemeLabel": {
-    "message": "Sistema theme"
+    "message": "Sistemaren gaia"
   },
   "themeSystem": {
     "message": "Sistema"
@@ -315,7 +315,7 @@
     "message": "Popup zabalera"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokeatulists and docs moving."
+    "message": "FitShieldek beharrezkoa ez den banaketa-eskaera bat saihesten lagundu bazaitu, aukerako laguntzak blokeo-zerrendak eta dokumentazioa martxan mantentzen laguntzen du."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -336,7 +336,7 @@
     "message": "Inportatu datuak eta ezarpenak"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Ezarpenak esportatu dira."
   },
   "blockReasonDomain": {
     "message": "Gunea"
@@ -381,7 +381,7 @@
     "message": "Berrezarri blokeoa"
   },
   "resetBlockingHint": {
-    "message": "Tenporizadoreak, ordutegia, guneen aldagailuak, URL pertsonalizatuak eta herrialde/kategoria blokeoak."
+    "message": "Tenporizadoreak, ordutegia, guneen aldagailuak, gune pertsonalizatuak eta herrialde/kategoria blokeoak."
   },
   "resetAppearanceButton": {
     "message": "Berrezarri itxura"
@@ -411,7 +411,7 @@
     "message": "FitShield fabrikako balioetara berrezarri? Honek gailu honetako ezarpen, gune pertsonalizatu eta estatistika guztiak ezabatzen ditu. Ezin da desegin."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 zure blokeo-zerrenda pertsonalizatutik kendu?"
+    "message": "$1 zure gune pertsonalizatuetatik kendu nahi duzu?"
   },
   "resetDoneNotice": {
     "message": "Eginda. Birkargatzen…"
@@ -429,7 +429,7 @@
     "message": "Aukeratu zure hizkuntza"
   },
   "welcomeLangBody": {
-    "message": "FitShield-en laster-leihoaren, ezarpenen eta blokeo-pantailaren hizkuntza ezartzen du."
+    "message": "FitShield-en laster-leihoaren, ezarpenen eta blokeo-orriaren hizkuntza ezartzen du."
   },
   "welcomeThemeTitle": {
     "message": "Aukeratu gai bat"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korear Janaria"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -609,7 +609,7 @@
     "message": "Errezetak"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 gehitu da, eta URL pertsonalizatuak aktibatu dira blokeatuta egon dadin."
+    "message": "$1 gehitu da, eta gune pertsonalizatuak aktibatu dira blokeatuta egon dadin."
   },
   "customSiteSaveFailed": {
     "message": "Ezin izan da gune hori gorde. Zure blokeo-zerrenda ez da aldatu."

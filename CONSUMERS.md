@@ -111,7 +111,7 @@ Open the popup and choose Settings, or use your browser's extension options.
 | **When FitShield is on** | Schedule presets (always, evenings, late night, workday lunch, evenings and weekends) or your own windows. Times follow your device clock. "Block until tomorrow" overrides the schedule; "Cancel that" undoes it. |
 | **Your kitchen** | Diet, allergens, equipment and pantry, used only to rank the alternatives shown to you. |
 | **Your own alternatives** | Add your own recipes or fixes to the pause page. |
-| **Customize blocklist** | Search every site; switch delivery sites, fast-food sites or custom URLs on or off as groups; add your own sites. |
+| **Customize blocklist** | Search every site; switch delivery sites, fast-food sites or your custom sites on or off as groups; add your own sites. |
 | **Country and category blocking** | Block whole groups of brands by where they operate or what they serve (21 categories). |
 | **Language** | 83 display languages with a search box. |
 | **Theme** | System, light or dark, plus your own colors, corner radius and popup width. |
@@ -158,7 +158,7 @@ at all.
 
 ## FAQ and troubleshooting
 
-**A site I expected isn't blocked.** Open Settings, then Customize blocklist, and search for it. If it is listed, check that its group is on, FitShield is switched on in the popup, and your schedule covers the current time. If it isn't listed, add it as a custom URL, and consider reporting it (below).
+**A site I expected isn't blocked.** Open Settings, then Customize blocklist, and search for it. If it is listed, check that its group is on, FitShield is switched on in the popup, and your schedule covers the current time. If it isn't listed, add it as a custom site, and consider reporting it (below).
 
 **Chrome on Android isn't covered.** Chrome for Android cannot run extensions, and the FitShield Android app no longer blocks websites. Use Firefox for Android with the FitShield extension.
 
