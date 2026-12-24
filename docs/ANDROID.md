@@ -149,8 +149,8 @@ data/generated/android-packages.json ── bundled ──▶ assets/android-pac
   with empty `packageIds` (**never guessed**). Terminal statuses: `active`
   (confirmed packages), `no_app` (verified no official Android app) and
   `shared_app` (the brand's official app is another blocked brand's package).
-- **Coverage:** 2,505 curated brands; 1,512 unique package IDs across 1,446
-  brands; 757 `no_app`; 266 `shared_app`; 36 `needs_review`. These are re-derived
+- **Coverage:** 2,500 curated brands; 1,508 unique package IDs across 1,442
+  brands; 760 `no_app`; 262 `shared_app`; 36 `needs_review`. These are re-derived
   from the data by `test/play-release.test.js`; the full table is in
   [PLAY_STORE_RELEASE_CHECKLIST.md §9](PLAY_STORE_RELEASE_CHECKLIST.md#9-app-blocking-coverage-numbers-re-derived).
   `shared_app` and `needs_review` brands carry no package, so on Android they are

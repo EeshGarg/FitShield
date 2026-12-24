@@ -12,7 +12,7 @@ Welcome to FitShield 1.0 — a browser extension that helps you stay mindful of 
 
 # Features
 
-1. URL blocking for delivery sites and fast-food sites (2,505 curated brands across 111 markets).
+1. URL blocking for delivery sites and fast-food sites (2,500 curated brands across 111 markets).
 2. Custom site blocking.
 3. Country & category blocking (block whole groups of brands by where they operate or the food they serve) — 21 curated categories.
 4. Adjustable timer block duration.

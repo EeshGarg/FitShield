@@ -529,18 +529,18 @@ and [Foreground service requirements](https://support.google.com/googleplay/andr
 
 ## 9. App-blocking coverage (numbers, re-derived)
 
-Stated as of **2026-11-25**, from `data/generated/android-packages.json`. These
+Stated as of **2026-12-24**, from `data/generated/android-packages.json`. These
 are asserted against the data, never against another document — the previous
 version of this file quoted a catalog that had moved on twice.
 
 | Figure | Count |
 | --- | --- |
-| Curated brands in the blocklists | 2,505 |
-| Brands with an Android port record | 2,505 |
-| Brands that carry at least one app package | 1,446 |
-| Unique Android package IDs bundled | 1,512 |
-| Brands verified as having no app (`no_app`) | 757 |
-| Brands whose only app is a shared platform storefront (`shared_app`) | 266 |
+| Curated brands in the blocklists | 2,500 |
+| Brands with an Android port record | 2,500 |
+| Brands that carry at least one app package | 1,442 |
+| Unique Android package IDs bundled | 1,508 |
+| Brands verified as having no app (`no_app`) | 760 |
+| Brands whose only app is a shared platform storefront (`shared_app`) | 262 |
 | Brands still `needs_review` | 36 |
 
 - [x] Those seven numbers are the data's own.

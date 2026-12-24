@@ -12,6 +12,20 @@ messages.
 
 ## Both platforms
 
+- **Multi-purpose ride-hailing and super-app apexes removed from the catalog
+  (2026-12-24).** `bolt.eu`, `careem.com`, `gojek.com`, `meituan.com` and
+  `meituan.net` are no longer in `data/blocklists/delivery.json`. A rule matches
+  an apex and all its subdomains, so these blocked ride-hailing, travel and
+  payment services that are not food ordering. This follows the earlier removal
+  of `uber.com` and `grab.com`. The Android rider apps `ee.mtakso.client`,
+  `com.careem.acma`, `com.gojek.app` and `com.yatechnologies.yassir_rider`
+  were removed for the same reason. The food surfaces stay: `boltfood.*`,
+  `careemfood.com`, `gofood.co.id`, `meituanwaimai.com` (now also carrying
+  `com.sankuai.meituan`), `meituan.hk` and `com.bolt.deliveryclient`. The
+  catalog on `main` is **2,500 brands (509 delivery, 1,991 fast food)** across
+  111 markets and 21 categories; 1.0 shipped 2,505 (514 delivery). The release
+  figures are recorded in `changelog/released-catalog.json`.
+
 - **"Custom sites" is the name everywhere.** The category, the add, remove and
   already-listed messages and the settings text now say "custom sites" instead
   of "custom URLs", in English and in every locale catalog.
