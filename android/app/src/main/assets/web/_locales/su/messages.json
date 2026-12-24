@@ -36,7 +36,7 @@
     "message": "Saluyukeun undur mundur sateuacan Teraskeun nembongan."
   },
   "customSecondsLabel": {
-    "message": "detik custom"
+    "message": "detik khusus"
   },
   "siteOpenTimeLabel": {
     "message": "Waktu muka situs"
@@ -45,7 +45,7 @@
     "message": "Pilih sabaraha lila situs tetep kabuka saatos waktosna réngsé."
   },
   "customMinutesLabel": {
-    "message": "menit custom"
+    "message": "menit khusus"
   },
   "startTimeLabel": {
     "message": "waktos ngamimitian"
@@ -102,7 +102,7 @@
     "message": "domain urutan ranté utama."
   },
   "popupCustomLabel": {
-    "message": "URL custom"
+    "message": "Loka khusus"
   },
   "popupCustomSubtitle": {
     "message": "Tambahkeun situs anjeun nyalira sareng mareuman masing-masing."
@@ -114,7 +114,7 @@
     "message": "Mangpaat pikeun anggaran tuangeun, pesenan telat wengi, atanapi jam damel."
   },
   "statusBypassActive": {
-    "message": "Pass samentara aktip. Blocking neruskeun di $1."
+    "message": "Pas samentara aktip. Pameungpeuk neruskeun dina $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 tina situs pangiriman $2 diaktipkeun."
@@ -135,7 +135,7 @@
     "message": "FitShield Setélan"
   },
   "blockingOptionsHeading": {
-    "message": "Pilihan blocking"
+    "message": "Pilihan pameungpeuk"
   },
   "customizeBlocklistHeading": {
     "message": "Sesuaikeun Daptar Blok"
@@ -150,22 +150,22 @@
     "message": "Loka dahareun gancang"
   },
   "customUrlsHeading": {
-    "message": "URL custom"
+    "message": "Loka khusus"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Tambahkeun domain anjeun nyalira sareng mareuman masing-masing."
   },
   "showSitesButton": {
-    "message": "Témbongkeun Loka"
+    "message": "Témbongkeun loka"
   },
   "hideSitesButton": {
-    "message": "Sumputkeun Loka"
+    "message": "Sumputkeun loka"
   },
   "showUrlsButton": {
-    "message": "Témbongkeun URL"
+    "message": "Témbongkeun loka"
   },
   "hideUrlsButton": {
-    "message": "Sumputkeun URL"
+    "message": "Sumputkeun loka"
   },
   "deliveryToggleTitle": {
     "message": "Aktipkeun meungpeuk situs pangiriman"
@@ -174,10 +174,10 @@
     "message": "Aktipkeun meungpeuk situs dahareun gancang"
   },
   "customToggleTitle": {
-    "message": "Aktipkeun pameungpeuk URL khusus"
+    "message": "Aktipkeun pameungpeuk loka khusus"
   },
   "addCustomUrlLabel": {
-    "message": "Tambahkeun URL custom diblokir"
+    "message": "Tambahkeun loka khusus pikeun diblokir"
   },
   "customSitePlaceholder": {
     "message": "example.com atanapi https://example.com"
@@ -189,7 +189,7 @@
     "message": "Can aya situs khusus nu diblokir. Tambihkeun domain siga example.com di luhur pikeun ngamimitian ngablokir."
   },
   "customNoMatch": {
-    "message": "Henteu aya URL khusus anu cocog sareng milarian ieu."
+    "message": "Henteu aya loka khusus anu cocog sareng milarian ieu."
   },
   "emptyDeliverySearch": {
     "message": "Taya situs pangiriman cocog pilarian ieu."
@@ -204,19 +204,19 @@
     "message": "URL nu teu kasampak valid acan. Coba domain kawas example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 parantos aya dina daptar blokir, janten parantos diaktipkeun deui."
+    "message": "$1 geus aya dina loka khusus anjeun, jadi diaktipkeun deui."
   },
   "addedToBlocklist": {
-    "message": "$1 ieu ditambahkeun kana blocklist custom."
+    "message": "$1 ditambahkeun kana loka khusus anjeun."
   },
   "removedFromBlocklist": {
-    "message": "$1 dikaluarkeun tina daptar blokir khusus."
+    "message": "$1 dipiceun tina loka khusus anjeun."
   },
   "metadataHeading": {
-    "message": "Nagara & Kategori blocking"
+    "message": "Pameungpeuk nurutkeun nagara & kategori"
   },
   "metadataIntro": {
-    "message": "Meungpeuk sakabeh grup loka dumasar nagara hiji merek beroperasi dina atawa jenis kadaharan eta dilayanan. Blok ieu nambihan kana situs anjeun sareng blok URL khusus."
+    "message": "Meungpeuk sakabeh grup loka dumasar nagara hiji merek beroperasi dina atawa jenis kadaharan eta dilayanan. Blok ieu nambihan kana situs anjeun sareng blok loka khusus."
   },
   "blockByCountryLabel": {
     "message": "Blok dumasar nagara"
@@ -264,7 +264,7 @@
     "message": "Basa tampilan"
   },
   "languageHint": {
-    "message": "Pilarian basa sareng pilih. Pilih System standar pikeun nuturkeun browser anjeun."
+    "message": "Teangan basa terus pilih. Pilih Sistem standar pikeun nuturkeun browser anjeun."
   },
   "languageSearchPlaceholder": {
     "message": "Pilarian basa…"
@@ -594,7 +594,7 @@
     "message": "Impor data sareng setélan"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Setélan diékspor."
   },
   "blockReasonDomain": {
     "message": "Situs"
@@ -639,7 +639,7 @@
     "message": "Reset pameungpeuk"
   },
   "resetBlockingHint": {
-    "message": "Timer, jadwal, toggle situs, URL khusus, jeung pameungpeuk nagara/kategori."
+    "message": "Timer, jadwal, toggle loka, loka khusus, jeung pameungpeuk nagara/kategori."
   },
   "resetAppearanceButton": {
     "message": "Reset tampilan"
@@ -669,7 +669,7 @@
     "message": "Reset pabrik FitShield? Ieu mupus sadaya setélan, situs khusus, jeung statistik dina alat ieu. Teu bisa dibatalkeun."
   },
   "confirmRemoveCustomSite": {
-    "message": "Pupus $1 tina daptar pameungpeuk khusus anjeun?"
+    "message": "Piceun $1 tina loka khusus anjeun?"
   },
   "resetDoneNotice": {
     "message": "Réngsé. Ngamuat deui…"
@@ -687,7 +687,7 @@
     "message": "Pilih basa anjeun"
   },
   "welcomeLangBody": {
-    "message": "Ieu nyetél basa pikeun popup, setélan, jeung layar blokir FitShield."
+    "message": "Ieu nyetél basa pikeun popup, setélan, jeung kaca blokir FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Pilih téma"
@@ -786,7 +786,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Kadaharan Korea"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -819,12 +819,45 @@
     "message": "Pangiriman dahareun"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ditambahkeun, sarta URL Custom diaktipkeun supaya diblokir."
+    "message": "$1 ditambahkeun, sarta Loka Khusus diaktipkeun supaya diblokir."
   },
   "customSiteSaveFailed": {
     "message": "Situs éta teu bisa disimpen. Daptar blokir anjeun teu robih."
   },
   "customSitesLimitReached": {
-    "message": "Anjeun geus ngahontal wates $1 situs custom. Pupus hiji pikeun nambahan nu séjén."
+    "message": "Anjeun geus ngahontal wates $1 loka khusus. Pupus hiji pikeun nambahan nu séjén."
+  },
+  "passLimitHeading": {
+    "message": "Wates pas"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pas per poé"
+  },
+  "passDailyLimitHelp": {
+    "message": "Sabaraha pas samentara anu bisa dicokot unggal poé. 0 hartina taya wates."
+  },
+  "passCooldownLabel": {
+    "message": "Ngadagoan antara pas (menit)"
+  },
+  "passCooldownHelp": {
+    "message": "Waktu minimum antara dua pas. 0 hartina teu kudu ngadagoan."
+  },
+  "passesLeftToday": {
+    "message": "Sésa pas poé ieu: $1 ti $2"
+  },
+  "passLimitReached": {
+    "message": "Anjeun geus ngagunakeun pas poé ieu. Sésana sadia jam $1."
+  },
+  "passCooldownActive": {
+    "message": "Pas salajengna sadia jam $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield hurung, tapi ayeuna di luar jam anu dijadwalkeun. Éta bakal meungpeuk deui dina jadwal salajengna."
+  },
+  "passLimitLoosenNote": {
+    "message": "Naékkeun atawa mareuman wates mimiti berlaku tengah peuting. Wates nu leuwih ketat berlaku langsung."
+  },
+  "passLimitPending": {
+    "message": "Wates anjeun nu leuwih lemes mimiti berlaku jam $1."
   }
 }

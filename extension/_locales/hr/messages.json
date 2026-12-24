@@ -27,28 +27,28 @@
     "message": "View Blokirajlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Trajanje mjerača vremena"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Nastavi appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Prilagođene sekunde"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long stranice stay open after the timer ends."
+    "message": "Odaberite koliko dugo stranice ostaju otvorene nakon isteka mjerača vremena."
   },
   "customMinutesLabel": {
-    "message": "Custom minuta"
+    "message": "Prilagođene minute"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Vrijeme početka"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Vrijeme završetka"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokiranje will follow your daily raspored when this is enabled."
+    "message": "Blokiranje će slijediti vaš dnevni raspored kada je ovo uključeno."
   },
   "currentScheduleSummary": {
     "message": "Trenutni raspored: $1."
@@ -72,37 +72,31 @@
     "message": "FitShield blokator"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategorija blokirajing"
+    "message": "Blokiranje po državi i kategoriji"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokiraj whole groups of stranice by država or food kategorija."
+    "message": "Blokirajte cijele skupine stranica prema državi ili kategoriji hrane."
   },
   "popupDeliveryLabel": {
     "message": "Stranice dostave"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Domene za naručivanje dostave."
   },
   "popupFastFoodLabel": {
     "message": "Stranice brze hrane"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Domene za naručivanje velikih lanaca."
   },
   "popupCustomLabel": {
-    "message": "Prilagođeni URL-ovi"
+    "message": "Prilagođene stranice"
   },
   "popupCustomSubtitle": {
-    "message": "Dodaj your own stranice and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Blokiraj only during rasporedd hours"
+    "message": "Dodajte vlastite stranice i onemogućite ih pojedinačno."
   },
   "popupScheduleSubtitle": {
-    "message": "Koristiful for meal budgets, late-night ordering, or work hours."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokiranje resumes in $1."
+    "message": "Korisno za proračune za obroke, noćne narudžbe ili radno vrijeme."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 stranice dostave enabled."
@@ -126,7 +120,7 @@
     "message": "Customize Blokirajlist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual stranice on or off, and add your own domains."
+    "message": "Odaberite koje su ugrađene skupine aktivne, uključite ili isključite pojedinačne stranice i dodajte vlastite domene."
   },
   "deliverySitesHeading": {
     "message": "Stranice dostave"
@@ -135,73 +129,70 @@
     "message": "Stranice brze hrane"
   },
   "customUrlsHeading": {
-    "message": "Prilagođeni URL-ovi"
+    "message": "Prilagođene stranice"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Dodaj your own domains and disable them individually."
+    "message": "Dodajte vlastite domene i onemogućite ih pojedinačno."
   },
   "showSitesButton": {
-    "message": "Prikaži Sites"
+    "message": "Prikaži stranice"
   },
   "hideSitesButton": {
-    "message": "Sakrij Sites"
+    "message": "Sakrij stranice"
   },
   "showUrlsButton": {
-    "message": "Prikaži URLs"
+    "message": "Prikaži stranice"
   },
   "hideUrlsButton": {
-    "message": "Sakrij URLs"
+    "message": "Sakrij stranice"
   },
   "deliveryToggleTitle": {
-    "message": "Omogući delivery stranica blokirajing"
+    "message": "Omogući blokiranje stranica dostave"
   },
   "fastFoodToggleTitle": {
-    "message": "Omogući fast food stranica blokirajing"
+    "message": "Omogući blokiranje stranica brze hrane"
   },
   "customToggleTitle": {
-    "message": "Omogući custom URL blokirajing"
+    "message": "Omogući blokiranje prilagođenih stranica"
   },
   "addCustomUrlLabel": {
-    "message": "Dodaj a custom blokirajed URL"
+    "message": "Dodaj prilagođenu stranicu za blokiranje"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokirajed across all pages."
+    "message": "Unosi se normaliziraju u domene i blokiraju na svim stranicama."
   },
   "customEmptyDefault": {
     "message": "Još nema prilagođenih blokiranih stranica. Gore dodajte domenu poput example.com da je počnete blokirati."
   },
   "customNoMatch": {
-    "message": "No prilagođeni URL-ovi match this search."
+    "message": "Nijedna prilagođena stranica ne odgovara ovom pretraživanju."
   },
   "emptyDeliverySearch": {
-    "message": "No stranice dostave match this search."
+    "message": "Nijedna stranica dostave ne odgovara ovom pretraživanju."
   },
   "emptyFastFoodSearch": {
-    "message": "No stranice brze hrane match this search."
+    "message": "Nijedna stranica brze hrane ne odgovara ovom pretraživanju."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 odgovara pojmu \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokirajlist, so it has been re-enabled."
+    "message": "$1 već je u vašim prilagođenim stranicama, pa je ponovno uključen."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokirajlist."
+    "message": "$1 je dodan u vaše prilagođene stranice."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokirajlist."
+    "message": "$1 je uklonjen iz vaših prilagođenih stranica."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokiranje"
+    "message": "Blokiranje po državi i kategoriji"
   },
   "metadataIntro": {
-    "message": "Blokiraj whole groups of stranice by the država a brand operates in or the kind of food it serves. These blokirajs add to your existing stranica and custom-URL blokirajs."
+    "message": "Blokirajte cijele skupine stranica prema državi u kojoj marka posluje ili vrsti hrane koju poslužuje. Ove blokade dodaju se vašim postojećim blokadama stranica i prilagođenih stranica."
   },
   "blockByCountryLabel": {
     "message": "Blokiraj po državi"
-  },
-  "blockByCountryHint": {
-    "message": "Pretraži by država name or code, e.g. \"United\" or \"US\". Enabling a država blokirajs every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Pretraži države…"
@@ -210,7 +201,7 @@
     "message": "Brzi pristup — države"
   },
   "countryQuickEmpty": {
-    "message": "Omogući a država from search to pin it here."
+    "message": "Omogućite državu iz pretrage da je prikvačite ovdje."
   },
   "blockByCategoryLabel": {
     "message": "Blokiraj po kategoriji"
@@ -225,28 +216,28 @@
     "message": "Brzi pristup — kategorije"
   },
   "categoryQuickEmpty": {
-    "message": "Omogući a kategorija from search to pin it here."
+    "message": "Omogućite kategoriju iz pretrage da je prikvačite ovdje."
   },
   "noCountriesMatch": {
-    "message": "No države match that search."
+    "message": "Nijedna država ne odgovara tom pretraživanju."
   },
   "noCategoriesMatch": {
-    "message": "No kategorije match that search."
+    "message": "Nijedna kategorija ne odgovara tom pretraživanju."
   },
   "languageHeading": {
     "message": "Jezik"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Jezik prikaza"
   },
   "languageHint": {
-    "message": "Pretraži for a language and select it. Choose Sustav default to follow your browser."
+    "message": "Potražite jezik i odaberite ga. Odaberite Zadano za sustav da biste slijedili preglednik."
   },
   "languageSearchPlaceholder": {
     "message": "Pretraži jezike…"
   },
   "currentLanguageHead": {
-    "message": "Trenutni language"
+    "message": "Trenutni jezik"
   },
   "languageUseButton": {
     "message": "Koristi"
@@ -255,7 +246,7 @@
     "message": "Aktivno"
   },
   "languageSystem": {
-    "message": "Sustav default"
+    "message": "Zadano za sustav"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +261,7 @@
     "message": "Blokiranje"
   },
   "mbChipRemoveAria": {
-    "message": "Ukloni $1 from quick access"
+    "message": "Ukloni $1 iz brzog pristupa"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +270,7 @@
     "message": "Poništi Tema"
   },
   "systemThemeLabel": {
-    "message": "Sustav theme"
+    "message": "Tema sustava"
   },
   "themeSystem": {
     "message": "Sustav"
@@ -315,7 +306,7 @@
     "message": "Širina skočnog prozora"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokirajlists and docs moving."
+    "message": "Ako vam je FitShield pomogao izbjeći nepotrebnu narudžbu dostave, neobavezna podrška pomaže održavati popise blokiranih i dokumentaciju."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -336,7 +327,7 @@
     "message": "Uvezi podatke i postavke"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Postavke su izvezene."
   },
   "blockReasonDomain": {
     "message": "Stranica"
@@ -381,7 +372,7 @@
     "message": "Resetiraj blokiranje"
   },
   "resetBlockingHint": {
-    "message": "Mjerači vremena, raspored, prekidači stranica, prilagođeni URL-ovi te blokade po državi/kategoriji."
+    "message": "Mjerači vremena, raspored, prekidači stranica, prilagođene stranice te blokade po državi/kategoriji."
   },
   "resetAppearanceButton": {
     "message": "Resetiraj izgled"
@@ -411,7 +402,7 @@
     "message": "Vratiti FitShield na tvorničke postavke? Ovo briše sve postavke, prilagođene stranice i statistiku na ovom uređaju. Ne može se poništiti."
   },
   "confirmRemoveCustomSite": {
-    "message": "Ukloniti $1 s vašeg prilagođenog popisa blokiranja?"
+    "message": "Ukloniti $1 iz vaših prilagođenih stranica?"
   },
   "resetDoneNotice": {
     "message": "Gotovo. Ponovno učitavanje…"
@@ -429,7 +420,7 @@
     "message": "Odaberite jezik"
   },
   "welcomeLangBody": {
-    "message": "Postavlja jezik skočnog prozora, postavki i zaslona blokiranja FitShielda."
+    "message": "Postavlja jezik skočnog prozora, postavki i stranice blokiranja FitShielda."
   },
   "welcomeThemeTitle": {
     "message": "Odaberite temu"
@@ -528,7 +519,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korejska Hrana"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -612,12 +603,45 @@
     "message": "Narudžba na licu mjesta"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 je dodan i prilagođeni URL-ovi su uključeni kako bi bio blokiran."
+    "message": "$1 je dodan i prilagođene stranice su uključene kako bi bio blokiran."
   },
   "customSiteSaveFailed": {
     "message": "Nije moguće spremiti to web-mjesto. Vaš popis blokiranja nije promijenjen."
   },
   "customSitesLimitReached": {
     "message": "Dosegnuli ste ograničenje od $1 prilagođenih web-mjesta. Uklonite jedno da biste dodali drugo."
+  },
+  "passLimitHeading": {
+    "message": "Ograničenja propusnica"
+  },
+  "passDailyLimitLabel": {
+    "message": "Propusnica dnevno"
+  },
+  "passDailyLimitHelp": {
+    "message": "Koliko privremenih propusnica možete uzeti svaki dan. 0 znači bez ograničenja."
+  },
+  "passCooldownLabel": {
+    "message": "Čekanje između propusnica (minute)"
+  },
+  "passCooldownHelp": {
+    "message": "Najkraće vrijeme između dvije propusnice. 0 znači bez čekanja."
+  },
+  "passesLeftToday": {
+    "message": "Preostalo propusnica danas: $1 od $2"
+  },
+  "passLimitReached": {
+    "message": "Iskoristili ste današnje propusnice. Više ih je dostupno u $1."
+  },
+  "passCooldownActive": {
+    "message": "Sljedeća propusnica dostupna je u $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield je uključen, ali ovo je izvan vaših zakazanih sati. Ponovno će blokirati u vašem sljedećem zakazanom razdoblju."
+  },
+  "passLimitLoosenNote": {
+    "message": "Podizanje ili isključivanje ograničenja stupa na snagu u ponoć. Stroža ograničenja primjenjuju se odmah."
+  },
+  "passLimitPending": {
+    "message": "Vaše blaže ograničenje stupa na snagu u $1."
   }
 }

@@ -670,9 +670,11 @@ test("every audit named in validate-all is a distinct function", () => {
 const MANIFEST_FILE = path.join(ROOT, "extension", "manifest.json");
 const extensionAudit = require("../tools/extension-audit.js");
 
+// The manifest is mutated IN MEMORY and handed to the audit. It used to be
+// rewritten on disk, which let a concurrently running suite (validate-all in
+// test/tools.test.js) read the hostile copy.
 function withManifestCsp(policy, fn) {
-  const original = fs.readFileSync(MANIFEST_FILE, "utf8");
-  const manifest = JSON.parse(original);
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST_FILE, "utf8"));
 
   if (policy === null) {
     delete manifest.content_security_policy;
@@ -680,14 +682,7 @@ function withManifestCsp(policy, fn) {
     manifest.content_security_policy = { extension_pages: policy };
   }
 
-  fs.writeFileSync(MANIFEST_FILE, JSON.stringify(manifest, null, 2));
-
-  try {
-    fn();
-  } finally {
-    fs.writeFileSync(MANIFEST_FILE, original);
-    assert.equal(fs.readFileSync(MANIFEST_FILE, "utf8"), original, "the manifest must be restored exactly");
-  }
+  fn(manifest);
 }
 
 test("the shipped CSP is accepted and reported as a hardening", () => {
@@ -706,8 +701,8 @@ test("a CSP that re-opens egress is an error, directive by directive", () => {
     ["script-src", "script-src 'self' 'unsafe-eval'; object-src 'self'; connect-src 'self'; img-src 'self'"],
     ["script-src", "script-src 'self' 'unsafe-inline'; object-src 'self'; connect-src 'self'; img-src 'self'"]
   ].forEach(([directive, policy]) => {
-    withManifestCsp(policy, () => {
-      const errors = extensionAudit().errors;
+    withManifestCsp(policy, (manifest) => {
+      const errors = extensionAudit({ manifest }).errors;
       assert.ok(
         errors.some((e) => new RegExp(`${directive} allows a remote or unsafe source`).test(e)),
         `${directive} was allowed to open up; errors:\n${errors.join("\n")}`
@@ -717,8 +712,8 @@ test("a CSP that re-opens egress is an error, directive by directive", () => {
 });
 
 test("dropping a directive is reported, because it falls back to the permissive default", () => {
-  withManifestCsp("script-src 'self'; object-src 'self'", () => {
-    const reporter = extensionAudit();
+  withManifestCsp("script-src 'self'; object-src 'self'", (manifest) => {
+    const reporter = extensionAudit({ manifest });
     assert.ok(
       reporter.warnings.some((w) => /does not constrain connect-src/.test(w)),
       `expected the missing-directive warning, got:\n${reporter.warnings.join("\n")}`
@@ -727,8 +722,8 @@ test("dropping a directive is reported, because it falls back to the permissive 
 });
 
 test("declaring no CSP at all is reported as leaving img-src and connect-src open", () => {
-  withManifestCsp(null, () => {
-    const reporter = extensionAudit();
+  withManifestCsp(null, (manifest) => {
+    const reporter = extensionAudit({ manifest });
     assert.ok(
       reporter.warnings.some((w) => /leaves img-src and connect-src open/.test(w)),
       `expected the absent-policy warning, got:\n${reporter.warnings.join("\n")}`

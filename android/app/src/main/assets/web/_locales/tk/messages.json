@@ -102,7 +102,7 @@
     "message": "Esasy zynjyr sargytlary."
   },
   "popupCustomLabel": {
-    "message": "Hususy URL-ler"
+    "message": "Ýörite sahypalar"
   },
   "popupCustomSubtitle": {
     "message": "Öz sahypalaryňyzy goşuň we aýratynlykda öçüriň."
@@ -150,7 +150,7 @@
     "message": "Çalt iýmit saýtlary"
   },
   "customUrlsHeading": {
-    "message": "Hususy URL-ler"
+    "message": "Ýörite sahypalar"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Öz domenleriňizi goşuň we aýratynlykda öçüriň."
@@ -162,10 +162,10 @@
     "message": "Sahypalary gizläň"
   },
   "showUrlsButton": {
-    "message": "URL-ler görkez"
+    "message": "Sahypalary görkez"
   },
   "hideUrlsButton": {
-    "message": "URL-leri gizläň"
+    "message": "Sahypalary gizläň"
   },
   "deliveryToggleTitle": {
     "message": "Gowşuryş sahypasynyň blokirlemesini işjeňleşdiriň"
@@ -174,10 +174,10 @@
     "message": "Çalt nahar sahypasynyň petiklenmegini üpjün ediň"
   },
   "customToggleTitle": {
-    "message": "Hususy URL blokirlemesini işjeňleşdiriň"
+    "message": "Ýörite sahypalary petiklemegi işjeňleşdiriň"
   },
   "addCustomUrlLabel": {
-    "message": "Blockörite bloklanan URL goşuň"
+    "message": "Petiklemek üçin ýörite sahypa goşuň"
   },
   "customSitePlaceholder": {
     "message": "example.com ýa-da https://example.com"
@@ -189,7 +189,7 @@
     "message": "Heniz ýörite petiklenen sahypa ýok. Petiklemäge başlamak üçin ýokarda example.com ýaly domen goşuň."
   },
   "customNoMatch": {
-    "message": "Bu gözlegde hiç hili ýörite URL ýok."
+    "message": "Bu gözlege hiç hili ýörite sahypa gabat gelenok."
   },
   "emptyDeliverySearch": {
     "message": "Bu gözleg bilen hiç hili gowşuryş sahypasy gabat gelenok."
@@ -204,19 +204,19 @@
     "message": "Şol URL entek dogry görünmeýär. example.com ýaly domeni synap görüň."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 eýýäm blok sanawynda, şonuň üçin gaýtadan işledildi."
+    "message": "$1 eýýäm ýörite sahypalaryňyzda bar, şonuň üçin ýene açyldy."
   },
   "addedToBlocklist": {
-    "message": "$1 ýörite blokirleme sanawyna goşuldy."
+    "message": "$1 siziň ýörite sahypalaryňyza goşuldy."
   },
   "removedFromBlocklist": {
-    "message": "$1 adaty blok sanawyndan aýryldy."
+    "message": "$1 siziň ýörite sahypalaryňyzdan aýryldy."
   },
   "metadataHeading": {
     "message": "& Urt we kategoriýa blokirlemesi"
   },
   "metadataIntro": {
-    "message": "Bir markanyň işleýän ýa-da iýmitlenýän görnüşi boýunça ýurtlaryň ähli toparlaryny bloklaň. Bu bloklar bar bolan sahypaňyza we adaty URL bloklaryna goşýar."
+    "message": "Bir markanyň işleýän ýa-da iýmitlenýän görnüşi boýunça ýurtlaryň ähli toparlaryny bloklaň. Bu bloklar bar bolan sahypaňyza we ýörite sahypa bloklaryna goşýar."
   },
   "blockByCountryLabel": {
     "message": "Byurt boýunça blokirläň"
@@ -597,7 +597,7 @@
     "message": "Maglumatlary we sazlamalary import et"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Sazlamalar eksport edildi."
   },
   "blockReasonDomain": {
     "message": "Sahypa"
@@ -642,7 +642,7 @@
     "message": "Petiklemäni täzeden düz"
   },
   "resetBlockingHint": {
-    "message": "Taýmerler, tertip, sahypa açarlary, ýörite URL-ler we ýurt/kategoriýa petikleri."
+    "message": "Taýmerler, tertip, sahypa açarlary, ýörite sahypalar we ýurt/kategoriýa petikleri."
   },
   "resetAppearanceButton": {
     "message": "Daşky görnüşi täzeden düz"
@@ -672,7 +672,7 @@
     "message": "FitShield zawod ýagdaýyna dikeldilsinmi? Bu bu enjamdaky ähli sazlamalary, ýörite sahypalary we statistikany öçürýär. Yzyna gaýtaryp bolmaýar."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 ýörite petik sanawyňyzdan aýrylsynmy?"
+    "message": "$1 ýörite sahypalaryňyzdan aýrylsynmy?"
   },
   "resetDoneNotice": {
     "message": "Taýýar. Täzeden ýüklenýär…"
@@ -690,7 +690,7 @@
     "message": "Diliňizi saýlaň"
   },
   "welcomeLangBody": {
-    "message": "Bu FitShield-iň açylýan penjiresiniň, sazlamalarynyň we petik ekranynyň dilini kesgitleýär."
+    "message": "Bu FitShield-iň açylýan penjiresiniň, sazlamalarynyň we petik sahypasynyň dilini kesgitleýär."
   },
   "welcomeThemeTitle": {
     "message": "Tema saýlaň"
@@ -789,7 +789,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Koreý Nahary"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -843,12 +843,45 @@
     "message": "Restoranlar topary"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 goşuldy we ol bloklanar ýaly Ýörite URL-ler açyldy."
+    "message": "$1 goşuldy we ol petiklener ýaly Ýörite sahypalar açyldy."
   },
   "customSiteSaveFailed": {
     "message": "Ol sahypany ýatda saklap bolmady. Blokirleme sanawyňyz üýtgemedi."
   },
   "customSitesLimitReached": {
     "message": "Siz $1 ýörite sahypa çäklendirmesine ýetdiňiz. Başga birini goşmak üçin birini aýyryň."
+  },
+  "passLimitHeading": {
+    "message": "Geçiş çäklendirmeleri"
+  },
+  "passDailyLimitLabel": {
+    "message": "Günde geçişler"
+  },
+  "passDailyLimitHelp": {
+    "message": "Her gün näçe wagtlaýyn geçiş alyp bolýar. 0 çäksiz diýmekdir."
+  },
+  "passCooldownLabel": {
+    "message": "Geçişleriň arasyndaky garaşma (minut)"
+  },
+  "passCooldownHelp": {
+    "message": "Iki geçişiň arasyndaky iň az wagt. 0 garaşmasyz diýmekdir."
+  },
+  "passesLeftToday": {
+    "message": "Şu gün galan geçişler: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Şu günki geçişleri ulandyňyz. Has köpüsi sagat $1-de elýeterli bolar."
+  },
+  "passCooldownActive": {
+    "message": "Indiki geçiş sagat $1-de elýeterli bolar."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield açyk, ýöne bu meýilleşdirilen sagatlaryňyzdan daşarda. Indiki meýilleşdirilen wagtda ýene bloklar."
+  },
+  "passLimitLoosenNote": {
+    "message": "Çäklendirmäni ýokarlandyrmak ýa-da öçürmek ýarym gijede güýje girýär. Has berk çäklendirmeler derrew ulanylýar."
+  },
+  "passLimitPending": {
+    "message": "Gowşadylan çäklendirmäňiz sagat $1-de güýje girer."
   }
 }

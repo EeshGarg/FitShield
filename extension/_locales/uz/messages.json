@@ -102,7 +102,7 @@
     "message": "Asosiy zanjirli buyurtma domenlari."
   },
   "popupCustomLabel": {
-    "message": "Maxsus URL manzillar"
+    "message": "Maxsus saytlar"
   },
   "popupCustomSubtitle": {
     "message": "O'z saytlaringizni qo'shing va ularni alohida o'chirib qo'ying."
@@ -150,7 +150,7 @@
     "message": "Tez ovqatlanish saytlari"
   },
   "customUrlsHeading": {
-    "message": "Maxsus URL manzillar"
+    "message": "Maxsus saytlar"
   },
   "customUrlsSettingsSubtitle": {
     "message": "O'z domenlaringizni qo'shing va ularni alohida o'chirib qo'ying."
@@ -162,10 +162,10 @@
     "message": "Saytlarni yashirish"
   },
   "showUrlsButton": {
-    "message": "URL manzillarini ko'rsatish"
+    "message": "Saytlarni ko'rsatish"
   },
   "hideUrlsButton": {
-    "message": "URL manzillarini yashirish"
+    "message": "Saytlarni yashirish"
   },
   "deliveryToggleTitle": {
     "message": "Yetkazib berish saytini bloklashni yoqing"
@@ -174,10 +174,10 @@
     "message": "Tez ovqatlanish saytlarini bloklashni yoqing"
   },
   "customToggleTitle": {
-    "message": "Maxsus URL blokirovkasini yoqing"
+    "message": "Maxsus saytlarni bloklashni yoqing"
   },
   "addCustomUrlLabel": {
-    "message": "Maxsus bloklangan URL qo'shing"
+    "message": "Bloklash uchun maxsus sayt qo'shing"
   },
   "customSitePlaceholder": {
     "message": "example.com yoki https://example.com"
@@ -189,7 +189,7 @@
     "message": "Hali maxsus bloklangan saytlar yo'q. Bloklashni boshlash uchun yuqorida example.com kabi domen qo'shing."
   },
   "customNoMatch": {
-    "message": "Hech qanday maxsus URL bu qidiruvga mos kelmaydi."
+    "message": "Hech qanday maxsus sayt bu qidiruvga mos kelmaydi."
   },
   "emptyDeliverySearch": {
     "message": "Hech qanday yetkazib berish saytlari bu qidiruvga mos kelmaydi."
@@ -204,19 +204,19 @@
     "message": "Bu URL hali haqiqiy emas. example.com kabi domenni sinab ko'ring."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 allaqachon bloklangan roʻyxatda, shuning uchun u qayta yoqildi."
+    "message": "$1 maxsus saytlaringizda allaqachon bor, shuning uchun qayta yoqildi."
   },
   "addedToBlocklist": {
-    "message": "$1 maxsus bloklash ro‘yxatiga qo‘shildi."
+    "message": "$1 maxsus saytlaringizga qo‘shildi."
   },
   "removedFromBlocklist": {
-    "message": "$1 maxsus bloklash roʻyxatidan olib tashlandi."
+    "message": "$1 maxsus saytlaringizdan olib tashlandi."
   },
   "metadataHeading": {
     "message": "Mamlakat va toifalarni bloklash"
   },
   "metadataIntro": {
-    "message": "Brend ishlayotgan mamlakat yoki u xizmat ko'rsatadigan taom turi bo'yicha butun saytlar guruhlarini bloklang. Ushbu bloklar mavjud saytingizga va maxsus URL bloklariga qo'shiladi."
+    "message": "Brend ishlayotgan mamlakat yoki u xizmat ko'rsatadigan taom turi bo'yicha butun saytlar guruhlarini bloklang. Ushbu bloklar mavjud saytingizga va maxsus sayt bloklariga qo'shiladi."
   },
   "blockByCountryLabel": {
     "message": "Mamlakat bo'yicha bloklash"
@@ -597,7 +597,7 @@
     "message": "Ma'lumotlar va sozlamalarni import qilish"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Sozlamalar eksport qilindi."
   },
   "blockReasonDomain": {
     "message": "Sayt"
@@ -642,7 +642,7 @@
     "message": "Bloklashni tiklash"
   },
   "resetBlockingHint": {
-    "message": "Taymerlar, jadval, sayt almashtirgichlari, maxsus URL va davlat/toifa bloklari."
+    "message": "Taymerlar, jadval, sayt almashtirgichlari, maxsus saytlar va davlat/toifa bloklari."
   },
   "resetAppearanceButton": {
     "message": "Ko'rinishni tiklash"
@@ -672,7 +672,7 @@
     "message": "FitShield'ni zavod sozlamalariga tiklaymizmi? Bu qurilmadagi barcha sozlamalar, maxsus saytlar va statistikani o'chiradi. Buni qaytarib bo'lmaydi."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1'ni maxsus bloklash ro'yxatingizdan olib tashlaymizmi?"
+    "message": "$1 maxsus saytlaringizdan olib tashlansinmi?"
   },
   "resetDoneNotice": {
     "message": "Tayyor. Qayta yuklanmoqda…"
@@ -690,7 +690,7 @@
     "message": "Tilingizni tanlang"
   },
   "welcomeLangBody": {
-    "message": "Bu FitShield'ning qalqib chiquvchi oynasi, sozlamalari va bloklash ekrani tilini belgilaydi."
+    "message": "Bu FitShield'ning qalqib chiquvchi oynasi, sozlamalari va bloklash sahifasi tilini belgilaydi."
   },
   "welcomeThemeTitle": {
     "message": "Mavzu tanlang"
@@ -789,7 +789,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Koreys Taomlari"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -867,12 +867,45 @@
     "message": "Joyida buyurtma"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 qo‘shildi va u bloklanishi uchun Maxsus URL’lar yoqildi."
+    "message": "$1 qo‘shildi va u bloklanishi uchun Maxsus saytlar yoqildi."
   },
   "customSiteSaveFailed": {
     "message": "Bu saytni saqlab bo‘lmadi. Bloklash ro‘yxatingiz o‘zgarmadi."
   },
   "customSitesLimitReached": {
     "message": "Maxsus saytlar chegarasi — $1 taga yetdingiz. Boshqasini qo‘shish uchun bittasini olib tashlang."
+  },
+  "passLimitHeading": {
+    "message": "Ruxsatnoma cheklovlari"
+  },
+  "passDailyLimitLabel": {
+    "message": "Kuniga ruxsatnomalar"
+  },
+  "passDailyLimitHelp": {
+    "message": "Har kuni nechta vaqtinchalik ruxsatnoma olishingiz mumkin. 0 cheklov yo‘q degani."
+  },
+  "passCooldownLabel": {
+    "message": "Ruxsatnomalar orasidagi kutish (daqiqa)"
+  },
+  "passCooldownHelp": {
+    "message": "Ikki ruxsatnoma orasidagi eng kam vaqt. 0 kutish yo‘q degani."
+  },
+  "passesLeftToday": {
+    "message": "Bugun qolgan ruxsatnomalar: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Bugungi ruxsatnomalarni ishlatib bo‘ldingiz. Yana $1 da mavjud bo‘ladi."
+  },
+  "passCooldownActive": {
+    "message": "Keyingi ruxsatnoma $1 da mavjud bo‘ladi."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield yoqilgan, lekin hozir siz belgilagan soatlardan tashqarida. Keyingi belgilangan oraliqda yana bloklaydi."
+  },
+  "passLimitLoosenNote": {
+    "message": "Cheklovni oshirish yoki o‘chirish yarim tunda kuchga kiradi. Qattiqroq cheklovlar darhol qo‘llanadi."
+  },
+  "passLimitPending": {
+    "message": "Yumshatilgan cheklovingiz $1 da kuchga kiradi."
   }
 }

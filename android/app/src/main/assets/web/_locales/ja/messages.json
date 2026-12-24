@@ -102,7 +102,7 @@
     "message": "主要チェーンの注文ドメイン。"
   },
   "popupCustomLabel": {
-    "message": "カスタム URL"
+    "message": "カスタムサイト"
   },
   "popupCustomSubtitle": {
     "message": "独自のサイトを追加し、個別に無効化できます。"
@@ -150,7 +150,7 @@
     "message": "ファストフードサイト"
   },
   "customUrlsHeading": {
-    "message": "カスタム URL"
+    "message": "カスタムサイト"
   },
   "customUrlsSettingsSubtitle": {
     "message": "独自のドメインを追加し、個別に無効化できます。"
@@ -162,10 +162,10 @@
     "message": "サイトを隠す"
   },
   "showUrlsButton": {
-    "message": "URL を表示"
+    "message": "サイトを表示"
   },
   "hideUrlsButton": {
-    "message": "URL を隠す"
+    "message": "サイトを隠す"
   },
   "deliveryToggleTitle": {
     "message": "デリバリーサイトのブロックを有効化"
@@ -174,10 +174,10 @@
     "message": "ファストフードサイトのブロックを有効化"
   },
   "customToggleTitle": {
-    "message": "カスタム URL のブロックを有効化"
+    "message": "カスタムサイトのブロックを有効化"
   },
   "addCustomUrlLabel": {
-    "message": "ブロックするカスタム URL を追加"
+    "message": "ブロックするカスタムサイトを追加"
   },
   "customSitePlaceholder": {
     "message": "example.com または https://example.com"
@@ -189,7 +189,7 @@
     "message": "カスタムでブロックしたサイトはまだありません。上に example.com のようなドメインを追加してブロックを始めましょう。"
   },
   "customNoMatch": {
-    "message": "この検索に一致するカスタム URL はありません。"
+    "message": "この検索に一致するカスタムサイトはありません。"
   },
   "emptyDeliverySearch": {
     "message": "この検索に一致するデリバリーサイトはありません。"
@@ -204,19 +204,19 @@
     "message": "その URL はまだ有効ではないようです。example.com のようなドメインを試してください。"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 はすでにブロックリストにあるため、再度有効化されました。"
+    "message": "$1 はすでにカスタムサイトにあるため、再び有効にしました。"
   },
   "addedToBlocklist": {
-    "message": "$1 をカスタムブロックリストに追加しました。"
+    "message": "$1 をカスタムサイトに追加しました。"
   },
   "removedFromBlocklist": {
-    "message": "$1 をカスタムブロックリストから削除しました。"
+    "message": "$1 をカスタムサイトから削除しました。"
   },
   "metadataHeading": {
     "message": "国・カテゴリ別ブロック"
   },
   "metadataIntro": {
-    "message": "ブランドが展開する国や提供する料理の種類で、サイトをまとめてブロックします。これらのブロックは、既存のサイトおよびカスタム URL のブロックに追加されます。"
+    "message": "ブランドが展開する国や提供する料理の種類で、サイトをまとめてブロックします。これらのブロックは、既存のサイトおよびカスタムサイトのブロックに追加されます。"
   },
   "blockByCountryLabel": {
     "message": "国でブロック"
@@ -459,7 +459,7 @@
     "message": "ブロック設定をリセット"
   },
   "resetBlockingHint": {
-    "message": "タイマー、スケジュール、サイトの切り替え、カスタム URL、国・カテゴリのブロック。"
+    "message": "タイマー、スケジュール、サイトの切り替え、カスタムサイト、国・カテゴリのブロック。"
   },
   "resetAppearanceButton": {
     "message": "外観をリセット"
@@ -489,7 +489,7 @@
     "message": "FitShield を初期化しますか？この端末上のすべての設定、カスタムサイト、統計が消去されます。元に戻せません。"
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 をカスタムブロックリストから削除しますか？"
+    "message": "$1 をカスタムサイトから削除しますか？"
   },
   "resetDoneNotice": {
     "message": "完了しました。再読み込みしています…"
@@ -507,7 +507,7 @@
     "message": "言語を選択"
   },
   "welcomeLangBody": {
-    "message": "FitShield のポップアップ、設定、ブロック画面の言語を設定します。"
+    "message": "FitShield のポップアップ、設定、ブロックページの言語を設定します。"
   },
   "welcomeThemeTitle": {
     "message": "テーマを選択"
@@ -687,12 +687,45 @@
     "message": "。"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 を追加し、ブロックされるようにカスタム URL をオンにしました。"
+    "message": "$1 を追加し、ブロックされるようにカスタムサイトをオンにしました。"
   },
   "customSiteSaveFailed": {
     "message": "そのサイトを保存できませんでした。ブロックリストは変更されていません。"
   },
   "customSitesLimitReached": {
     "message": "カスタムサイトの上限($1 件)に達しました。別のサイトを追加するには、1 件削除してください。"
+  },
+  "passLimitHeading": {
+    "message": "パスの上限"
+  },
+  "passDailyLimitLabel": {
+    "message": "1日あたりのパス数"
+  },
+  "passDailyLimitHelp": {
+    "message": "1日に取得できる一時パスの数です。0は無制限を意味します。"
+  },
+  "passCooldownLabel": {
+    "message": "パスの間隔(分)"
+  },
+  "passCooldownHelp": {
+    "message": "2回のパスの間に必要な最短時間です。0は待ち時間なしを意味します。"
+  },
+  "passesLeftToday": {
+    "message": "今日の残りパス: $1/$2"
+  },
+  "passLimitReached": {
+    "message": "今日のパスを使い切りました。$1にさらに利用できます。"
+  },
+  "passCooldownActive": {
+    "message": "次のパスは$1に利用できます。"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShieldはオンですが、現在は設定した時間帯の外です。次に設定した時間帯になると、再びブロックします。"
+  },
+  "passLimitLoosenNote": {
+    "message": "上限を引き上げたりオフにしたりした場合は、午前0時に反映されます。より厳しい上限はすぐに適用されます。"
+  },
+  "passLimitPending": {
+    "message": "緩和した上限は$1に反映されます。"
   }
 }

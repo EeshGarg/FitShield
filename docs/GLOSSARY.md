@@ -48,8 +48,32 @@ market first; `regions` are continent tags (`NA`, `EU`, `AS`, `SA`, `AF`, `OC`,
 this hostname be blocked?" and ships no data of its own. The extension receives
 it as a generated single-file bundle, `extension/blocklist.js`.
 
-**Custom site.** A domain the user adds themselves. Stored in `customSites`
-and normalised by `normalizeCustomSites` in `extension/fitshield-core.js`.
+**Custom site.** A domain the user adds themselves. "Custom sites" is the UI
+name (popup and Settings heading, the on/off category). Stored in `customSites`
+and normalised by `normalizeCustomSites` in `extension/fitshield-core.js`; at most
+500 are kept (`MAX_CUSTOM_SITES`), and the UI says so when the limit is reached
+(`customSitesLimitReached`).
+
+**"Your custom sites" (canonical phrase in UI copy).** "Blocklist" above means
+the curated brand datasets, which the user cannot edit, so user-facing text
+about the user's own additions says "your custom sites" (or "custom sites"),
+never "the custom blocklist" or "the blocklist". The message keys
+`addedToBlocklist`, `removedFromBlocklist`, `alreadyOnBlocklist` and
+`confirmRemoveCustomSite` keep their historical key names; the key name is not
+UI copy.
+
+**Block screen (Android).** The full-screen interstitial shown when a blocked
+app comes to the foreground: `BlockActivity.kt`, rendered by
+`android/app/src/main/assets/web/block.html`. It is the Android counterpart of
+the **block page** and shows the same countdown. Three names are in use for
+one idea: **block page** is the extension's page (`warning.html`); **block
+screen** is the Android app's page and the name for general Android UI copy;
+**pause screen** is the same Android screen as named in the Google Play
+accessibility declaration and its mirrors, so only the four disclosure keys
+(`androidDisclosureIntro`, `androidDisclosureUsedBody`, `androidOverlayNote`,
+`androidPrivacyScope`) and the Play docs use it (see `docs/LOCALIZATION.md`).
+`docs/ANDROID.md` uses "pause screen" for engineering description. Do not
+use "block screen" on the extension or "block page" in Android UI.
 
 **Site key.** The stable id the UI and storage use for a blocklist entry
 (derived from the hostname plus its bucket). Built identically in
@@ -99,7 +123,12 @@ backwards clock change. Presets: `siteDefault` (uses your own "Site open time"),
 (`PASS_PRESETS`, `createPass`, `activePasses` in
 `extension/fitshield-core.js`). The reason you give on the block page is
 deliberately never stored on a pass. Expiry is driven by a `chrome.alarms`
-alarm named `temporaryPassExpired`.
+alarm named `temporaryPassExpired`. A repeating `fitshieldSafetyRefresh` alarm
+(every 15 minutes) recomputes rules and re-arms the one-shot alarms, so a clock
+or timezone change cannot leave a pass or schedule boundary armed against the
+old clock for long. If "end passes" lands while a grant is still being written,
+the grant is dropped and reported as `ok: false` with reason `revoked`; it is
+not counted as a pass used.
 
 **Schedule.** The days and time windows in which blocking is active, evaluated
 in local wall-clock time (`evaluateSchedule`, `nextScheduleBoundary` in

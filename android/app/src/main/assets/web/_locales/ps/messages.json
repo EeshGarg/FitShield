@@ -102,7 +102,7 @@
     "message": "د عمده سلسلې ترتیب کولو ډومینونه."
   },
   "popupCustomLabel": {
-    "message": "دودیز URLs"
+    "message": "دودیز سایټونه"
   },
   "popupCustomSubtitle": {
     "message": "خپل سایټونه اضافه کړئ او په انفرادي ډول یې غیر فعال کړئ."
@@ -150,7 +150,7 @@
     "message": "د فاسټ فوډ سایټونه"
   },
   "customUrlsHeading": {
-    "message": "دودیز URLs"
+    "message": "دودیز سایټونه"
   },
   "customUrlsSettingsSubtitle": {
     "message": "خپل ډومینونه اضافه کړئ او په انفرادي ډول یې غیر فعال کړئ."
@@ -162,10 +162,10 @@
     "message": "سایټونه پټ کړئ"
   },
   "showUrlsButton": {
-    "message": "URLs ښکاره کړئ"
+    "message": "سایټونه ښکاره کړئ"
   },
   "hideUrlsButton": {
-    "message": "URLs پټ کړئ"
+    "message": "سایټونه پټ کړئ"
   },
   "deliveryToggleTitle": {
     "message": "د تحویلي سایټ بلاک کول فعال کړئ"
@@ -174,10 +174,10 @@
     "message": "د فاسټ فوډ سایټ بلاک کول فعال کړئ"
   },
   "customToggleTitle": {
-    "message": "د دودیز URL بلاک کول فعال کړئ"
+    "message": "د دودیز سایټونو بلاک کول فعال کړئ"
   },
   "addCustomUrlLabel": {
-    "message": "یو دودیز بلاک شوی URL اضافه کړئ"
+    "message": "د بلاک کولو لپاره یو دودیز سایټ اضافه کړئ"
   },
   "customSitePlaceholder": {
     "message": "example.com یا https://example.com"
@@ -189,7 +189,7 @@
     "message": "تر اوسه هیڅ دودیز بند شوي سایټونه نشته. د بندولو پیل لپاره پورته example.com په څیر ډومین اضافه کړئ."
   },
   "customNoMatch": {
-    "message": "هیڅ دودیز URLs د دې لټون سره سمون نه خوري."
+    "message": "هیڅ دودیز سایټ د دې لټون سره سمون نه خوري."
   },
   "emptyDeliverySearch": {
     "message": "د تحویلۍ هیڅ سایټ د دې لټون سره سمون نلري."
@@ -204,19 +204,19 @@
     "message": "دا URL لا تر اوسه معتبر نه ښکاري. د example.com په څیر یو ډومین هڅه وکړئ."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 لا دمخه په بلاک لیست کې دی، نو دا بیا فعال شوی."
+    "message": "$1 دمخه ستاسو په دودیز سایټونو کې دی، نو بیا فعال شو."
   },
   "addedToBlocklist": {
-    "message": "$1 د دودیز بلاک لیست کې اضافه شوی."
+    "message": "$1 ستاسو دودیز سایټونو ته اضافه شو."
   },
   "removedFromBlocklist": {
-    "message": "$1 د دودیز بلاک لیست څخه لیرې شوی."
+    "message": "$1 ستاسو له دودیز سایټونو لرې شو."
   },
   "metadataHeading": {
     "message": "هیواد او کټګورۍ بندول"
   },
   "metadataIntro": {
-    "message": "د هغه هیواد لخوا د سایټونو ټول ګروپونه بند کړئ چې یو برانډ په کې فعالیت کوي یا هغه ډول خواړه چې ورته خدمت کوي. دا بلاکونه ستاسو موجوده سایټ او دودیز URL بلاکونو ته اضافه کوي."
+    "message": "د هغه هیواد لخوا د سایټونو ټول ګروپونه بند کړئ چې یو برانډ په کې فعالیت کوي یا هغه ډول خواړه چې ورته خدمت کوي. دا بلاکونه ستاسو موجوده سایټ او دودیز سایټ بلاکونو ته اضافه کوي."
   },
   "blockByCountryLabel": {
     "message": "د هیواد لخوا بلاک کول"
@@ -639,7 +639,7 @@
     "message": "بندول بیا تنظیم کړئ"
   },
   "resetBlockingHint": {
-    "message": "ټایمرونه، مهالویش، د سایټ بدلونونه، دودیز URL، او د هیواد/کټګورۍ بندونه."
+    "message": "ټایمرونه، مهالویش، د سایټ بدلونونه، دودیز سایټونه، او د هیواد/کټګورۍ بندونه."
   },
   "resetAppearanceButton": {
     "message": "بڼه بیا تنظیم کړئ"
@@ -669,7 +669,7 @@
     "message": "FitShield د فابریکې بیا تنظیم شي؟ دا په دې وسیله کې ټول ترتیبات، دودیز سایټونه او احصایه پاکوي. بیرته نشي راګرځیدلی."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 ستاسو د دودیز بندولو لیست څخه لرې شي؟"
+    "message": "ایا $1 ستاسو له دودیز سایټونو لرې کړو؟"
   },
   "resetDoneNotice": {
     "message": "بشپړ شو. بیا لوډ کیږي…"
@@ -687,7 +687,7 @@
     "message": "خپله ژبه وټاکئ"
   },
   "welcomeLangBody": {
-    "message": "دا د FitShield پاپ اپ، ترتیبات او د بندولو سکرین ژبه ټاکي."
+    "message": "دا د FitShield پاپ اپ، ترتیبات او د بندولو پاڼې ژبه ټاکي."
   },
   "welcomeThemeTitle": {
     "message": "یو تیم وټاکئ"
@@ -819,12 +819,45 @@
     "message": "د رستورانتونو ډله"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 اضافه شو او دودیز URLs فعال شول څو بلاک شي."
+    "message": "$1 اضافه شو او دودیز سایټونه فعال شول څو بلاک شي."
   },
   "customSiteSaveFailed": {
     "message": "دا سایټ خوندي نه شو. ستاسو د بلاک لیست نه دی بدل شوی."
   },
   "customSitesLimitReached": {
     "message": "تاسو د $1 دودیزو سایټونو حد ته رسېدلي یاست. بل اضافه کولو لپاره یو لرې کړئ."
+  },
+  "passLimitHeading": {
+    "message": "د پاس محدودیتونه"
+  },
+  "passDailyLimitLabel": {
+    "message": "په ورځ کې پاسونه"
+  },
+  "passDailyLimitHelp": {
+    "message": "هره ورځ څو لنډمهاله پاسونه اخیستلی شئ. 0 یعنې بې حده."
+  },
+  "passCooldownLabel": {
+    "message": "د پاسونو ترمنځ انتظار (دقیقې)"
+  },
+  "passCooldownHelp": {
+    "message": "د دوو پاسونو ترمنځ لږ تر لږه وخت. 0 یعنې انتظار نشته."
+  },
+  "passesLeftToday": {
+    "message": "نن پاتې پاسونه: $1 له $2 څخه"
+  },
+  "passLimitReached": {
+    "message": "تاسو د نن پاسونه کارولي دي. نور به په $1 کې شتون ولري."
+  },
+  "passCooldownActive": {
+    "message": "بل پاس به په $1 کې شتون ولري."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield فعال دی، خو دا ستاسو د ټاکل شویو ساعتونو بهر دی. په راتلونکې ټاکل شوې موده کې به بیا بلاک کړي."
+  },
+  "passLimitLoosenNote": {
+    "message": "د محدودیت لوړول یا بندول په نیمه شپه کې اغیزمن کېږي. سخت محدودیتونه سمدستي پلی کېږي."
+  },
+  "passLimitPending": {
+    "message": "ستاسو نرم شوی محدودیت به په $1 کې اغیزمن شي."
   }
 }

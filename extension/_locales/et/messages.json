@@ -27,28 +27,28 @@
     "message": "View Blokeerilist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Taimeri kestus"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Jätka appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Kohandatud sekundid"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long saidid stay open after the timer ends."
+    "message": "Vali, kui kaua saidid pärast taimeri lõppu avatuks jäävad."
   },
   "customMinutesLabel": {
-    "message": "Custom minutit"
+    "message": "Kohandatud minutid"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Algusaeg"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Lõppaeg"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokeerimine will follow your daily ajakava when this is enabled."
+    "message": "Blokeerimine järgib sisselülitatuna sinu päevast ajakava."
   },
   "currentScheduleSummary": {
     "message": "Praegune ajakava: $1."
@@ -72,37 +72,31 @@
     "message": "FitShield blokeerija"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategooria blokeeriing"
+    "message": "Riigi ja kategooria blokeerimine"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokeeri whole groups of saidid by riik or food kategooria."
+    "message": "Blokeeri tervete saitide rühmi riigi või toidukategooria järgi."
   },
   "popupDeliveryLabel": {
     "message": "Kohaletoimetamise saidid"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Kohaletoimetamise tellimisdomeenid."
   },
   "popupFastFoodLabel": {
     "message": "Kiirtoidu saidid"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Suurte kettide tellimisdomeenid."
   },
   "popupCustomLabel": {
-    "message": "Kohandatud URL-id"
+    "message": "Kohandatud saidid"
   },
   "popupCustomSubtitle": {
-    "message": "Lisa your own saidid and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Blokeeri only during ajakavad hours"
+    "message": "Lisa oma saidid ja keela need eraldi."
   },
   "popupScheduleSubtitle": {
-    "message": "Kasutaful for meal budgets, late-night ordering, or work hours."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokeerimine resumes in $1."
+    "message": "Kasulik toidueelarvete, öiste tellimuste või tööaja jaoks."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 kohaletoimetamise saidid enabled."
@@ -126,7 +120,7 @@
     "message": "Customize Blokeerilist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual saidid on or off, and add your own domains."
+    "message": "Vali, millised sisseehitatud rühmad on aktiivsed, lülita üksikuid saite sisse või välja ja lisa oma domeene."
   },
   "deliverySitesHeading": {
     "message": "Kohaletoimetamise saidid"
@@ -135,73 +129,70 @@
     "message": "Kiirtoidu saidid"
   },
   "customUrlsHeading": {
-    "message": "Kohandatud URL-id"
+    "message": "Kohandatud saidid"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Lisa your own domains and disable them individually."
+    "message": "Lisa oma domeenid ja keela need eraldi."
   },
   "showSitesButton": {
-    "message": "Näita Sites"
+    "message": "Näita saite"
   },
   "hideSitesButton": {
-    "message": "Peida Sites"
+    "message": "Peida saite"
   },
   "showUrlsButton": {
-    "message": "Näita URLs"
+    "message": "Näita saite"
   },
   "hideUrlsButton": {
-    "message": "Peida URLs"
+    "message": "Peida saite"
   },
   "deliveryToggleTitle": {
-    "message": "Luba delivery sait blokeeriing"
+    "message": "Luba kohaletoimetamise saitide blokeerimine"
   },
   "fastFoodToggleTitle": {
-    "message": "Luba fast food sait blokeeriing"
+    "message": "Luba kiirtoidusaitide blokeerimine"
   },
   "customToggleTitle": {
-    "message": "Luba custom URL blokeeriing"
+    "message": "Luba kohandatud saitide blokeerimine"
   },
   "addCustomUrlLabel": {
-    "message": "Lisa a custom blokeeried URL"
+    "message": "Lisa blokeeritav kohandatud sait"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokeeried across all pages."
+    "message": "Kirjed normaliseeritakse domeenideks ja blokeeritakse kõigil lehtedel."
   },
   "customEmptyDefault": {
     "message": "Kohandatud blokeeritud saite veel pole. Lisa ülal domeen nagu example.com, et selle blokeerimist alustada."
   },
   "customNoMatch": {
-    "message": "No kohandatud URL-id match this search."
+    "message": "Ükski kohandatud sait ei vasta sellele otsingule."
   },
   "emptyDeliverySearch": {
-    "message": "No kohaletoimetamise saidid match this search."
+    "message": "Ükski kohaletoimetamise sait ei vasta sellele otsingule."
   },
   "emptyFastFoodSearch": {
-    "message": "No kiirtoidu saidid match this search."
+    "message": "Ükski kiirtoidusait ei vasta sellele otsingule."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 vastas otsingule \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokeerilist, so it has been re-enabled."
+    "message": "$1 on juba sinu kohandatud saitides, seega lülitati see uuesti sisse."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokeerilist."
+    "message": "$1 lisati sinu kohandatud saitidele."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokeerilist."
+    "message": "$1 eemaldati sinu kohandatud saitidelt."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokeerimine"
+    "message": "Riigi ja kategooria blokeerimine"
   },
   "metadataIntro": {
-    "message": "Blokeeri whole groups of saidid by the riik a brand operates in or the kind of food it serves. These blokeeris add to your existing sait and custom-URL blokeeris."
+    "message": "Blokeeri tervete saitide rühmi riigi järgi, kus bränd tegutseb, või pakutava toidu liigi järgi. Need blokeeringud lisanduvad sinu olemasolevatele saidi- ja kohandatud saidi blokeeringutele."
   },
   "blockByCountryLabel": {
     "message": "Blokeeri riigi järgi"
-  },
-  "blockByCountryHint": {
-    "message": "Otsi by riik name or code, e.g. \"United\" or \"US\". Enabling a riik blokeeris every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Otsi riigid…"
@@ -210,7 +201,7 @@
     "message": "Kiirjuurdepääs — riigid"
   },
   "countryQuickEmpty": {
-    "message": "Luba a riik from search to pin it here."
+    "message": "Luba otsingust riik, et see siia kinnitada."
   },
   "blockByCategoryLabel": {
     "message": "Blokeeri kategooria järgi"
@@ -225,28 +216,28 @@
     "message": "Kiirjuurdepääs — kategooriad"
   },
   "categoryQuickEmpty": {
-    "message": "Luba a kategooria from search to pin it here."
+    "message": "Luba otsingust kategooria, et see siia kinnitada."
   },
   "noCountriesMatch": {
-    "message": "No riigid match that search."
+    "message": "Ükski riik ei vasta sellele otsingule."
   },
   "noCategoriesMatch": {
-    "message": "No kategooriad match that search."
+    "message": "Ükski kategooria ei vasta sellele otsingule."
   },
   "languageHeading": {
     "message": "Keel"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Kuvakeel"
   },
   "languageHint": {
-    "message": "Otsi for a language and select it. Choose Süsteem default to follow your browser."
+    "message": "Otsi keelt ja vali see. Vali Süsteemi vaikeväärtus, et järgida brauserit."
   },
   "languageSearchPlaceholder": {
     "message": "Otsi keeli…"
   },
   "currentLanguageHead": {
-    "message": "Praegune language"
+    "message": "Praegune keel"
   },
   "languageUseButton": {
     "message": "Kasuta"
@@ -255,7 +246,7 @@
     "message": "Aktiivne"
   },
   "languageSystem": {
-    "message": "Süsteem default"
+    "message": "Süsteemi vaikeväärtus"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +261,7 @@
     "message": "Blokeerimine"
   },
   "mbChipRemoveAria": {
-    "message": "Eemalda $1 from quick access"
+    "message": "Eemalda $1 kiirpääsust"
   },
   "themeHeading": {
     "message": "Teema"
@@ -279,7 +270,7 @@
     "message": "Lähtesta Teema"
   },
   "systemThemeLabel": {
-    "message": "Süsteem theme"
+    "message": "Süsteemi teema"
   },
   "themeSystem": {
     "message": "Süsteem"
@@ -315,7 +306,7 @@
     "message": "Hüpikakna laius"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokeerilists and docs moving."
+    "message": "Kui FitShield aitas sul vältida tarbetut kohaletoimetamise tellimust, aitab valikuline toetus hoida blokeerimisloendeid ja dokumentatsiooni käigus."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -336,7 +327,7 @@
     "message": "Impordi andmed ja sätted"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Seaded eksporditud."
   },
   "blockReasonDomain": {
     "message": "Sait"
@@ -381,7 +372,7 @@
     "message": "Lähtesta blokeerimine"
   },
   "resetBlockingHint": {
-    "message": "Taimerid, ajakava, saidilülitid, kohandatud URL-id ning riigi/kategooria blokeeringud."
+    "message": "Taimerid, ajakava, saidilülitid, kohandatud saidid ning riigi/kategooria blokeeringud."
   },
   "resetAppearanceButton": {
     "message": "Lähtesta välimus"
@@ -411,7 +402,7 @@
     "message": "Kas taastada FitShieldi tehaseseaded? See kustutab kõik seaded, kohandatud saidid ja statistika selles seadmes. Seda ei saa tagasi võtta."
   },
   "confirmRemoveCustomSite": {
-    "message": "Kas eemaldada $1 sinu kohandatud blokeerimisloendist?"
+    "message": "Kas eemaldada $1 sinu kohandatud saitidelt?"
   },
   "resetDoneNotice": {
     "message": "Valmis. Laaditakse uuesti…"
@@ -429,7 +420,7 @@
     "message": "Vali keel"
   },
   "welcomeLangBody": {
-    "message": "See määrab FitShieldi hüpikakna, seadete ja blokeerimisekraani keele."
+    "message": "See määrab FitShieldi hüpikakna, seadete ja blokeerimislehe keele."
   },
   "welcomeThemeTitle": {
     "message": "Vali teema"
@@ -528,7 +519,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korea Toit"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -609,12 +600,45 @@
     "message": "Tellimine kohapeal"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 lisati ja Kohandatud URL-id lülitati sisse, et see blokeeritaks."
+    "message": "$1 lisati ja Kohandatud saidid lülitati sisse, et see blokeeritaks."
   },
   "customSiteSaveFailed": {
     "message": "Seda saiti ei õnnestunud salvestada. Teie blokeerimisloendit ei muudetud."
   },
   "customSitesLimitReached": {
     "message": "Olete jõudnud kohandatud saitide piirmäärani ($1). Eemaldage üks, et lisada uus."
+  },
+  "passLimitHeading": {
+    "message": "Pääsmete piirangud"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pääsmeid päevas"
+  },
+  "passDailyLimitHelp": {
+    "message": "Mitu ajutist pääset saad päevas võtta. 0 tähendab piiranguta."
+  },
+  "passCooldownLabel": {
+    "message": "Ooteaeg pääsmete vahel (minutit)"
+  },
+  "passCooldownHelp": {
+    "message": "Lühim aeg kahe pääsme vahel. 0 tähendab, et ooteaega pole."
+  },
+  "passesLeftToday": {
+    "message": "Pääsmeid täna alles: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Oled tänased pääsmed ära kasutanud. Rohkem on saadaval kell $1."
+  },
+  "passCooldownActive": {
+    "message": "Järgmine pääse on saadaval kell $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield on sees, kuid see on väljaspool sinu ajastatud tunde. See blokeerib uuesti sinu järgmisel ajastatud ajavahemikul."
+  },
+  "passLimitLoosenNote": {
+    "message": "Piirangu tõstmine või väljalülitamine jõustub keskööl. Rangemad piirangud kehtivad kohe."
+  },
+  "passLimitPending": {
+    "message": "Sinu leebem piirang jõustub kell $1."
   }
 }

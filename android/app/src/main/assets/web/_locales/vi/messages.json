@@ -102,7 +102,7 @@
     "message": "Tên miền đặt hàng chuỗi lớn."
   },
   "popupCustomLabel": {
-    "message": "URL tùy chỉnh"
+    "message": "Trang web tùy chỉnh"
   },
   "popupCustomSubtitle": {
     "message": "Thêm các trang web của riêng bạn và vô hiệu hóa chúng một cách riêng lẻ."
@@ -150,7 +150,7 @@
     "message": "Trang web thức ăn nhanh"
   },
   "customUrlsHeading": {
-    "message": "URL tùy chỉnh"
+    "message": "Trang web tùy chỉnh"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Thêm tên miền của riêng bạn và vô hiệu hóa chúng riêng lẻ."
@@ -162,10 +162,10 @@
     "message": "Ẩn trang web"
   },
   "showUrlsButton": {
-    "message": "Hiển thị URL"
+    "message": "Hiển thị trang web"
   },
   "hideUrlsButton": {
-    "message": "Ẩn URL"
+    "message": "Ẩn trang web"
   },
   "deliveryToggleTitle": {
     "message": "Bật tính năng chặn trang web giao hàng"
@@ -174,10 +174,10 @@
     "message": "Kích hoạt tính năng chặn trang web thức ăn nhanh"
   },
   "customToggleTitle": {
-    "message": "Bật tính năng chặn URL tùy chỉnh"
+    "message": "Bật tính năng chặn trang web tùy chỉnh"
   },
   "addCustomUrlLabel": {
-    "message": "Thêm URL bị chặn tùy chỉnh"
+    "message": "Thêm trang web tùy chỉnh để chặn"
   },
   "customSitePlaceholder": {
     "message": "example.com hoặc https://example.com"
@@ -189,7 +189,7 @@
     "message": "Chưa có trang tùy chỉnh nào bị chặn. Thêm một tên miền như example.com ở trên để bắt đầu chặn."
   },
   "customNoMatch": {
-    "message": "Không có URL tùy chỉnh nào phù hợp với tìm kiếm này."
+    "message": "Không có trang web tùy chỉnh nào phù hợp với tìm kiếm này."
   },
   "emptyDeliverySearch": {
     "message": "Không có trang web giao hàng phù hợp với tìm kiếm này."
@@ -204,19 +204,19 @@
     "message": "URL đó có vẻ chưa hợp lệ. Hãy thử một tên miền như example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 đã có trong danh sách chặn nên đã được kích hoạt lại."
+    "message": "$1 đã có trong các trang web tùy chỉnh của bạn nên đã được bật lại."
   },
   "addedToBlocklist": {
-    "message": "$1 đã được thêm vào danh sách chặn tùy chỉnh."
+    "message": "Đã thêm $1 vào các trang web tùy chỉnh của bạn."
   },
   "removedFromBlocklist": {
-    "message": "$1 đã bị xóa khỏi danh sách chặn tùy chỉnh."
+    "message": "Đã xóa $1 khỏi các trang web tùy chỉnh của bạn."
   },
   "metadataHeading": {
     "message": "Chặn quốc gia và danh mục"
   },
   "metadataIntro": {
-    "message": "Chặn toàn bộ nhóm trang web theo quốc gia mà thương hiệu hoạt động hoặc loại thực phẩm mà thương hiệu đó phục vụ. Các khối này thêm vào trang web hiện tại của bạn và các khối URL tùy chỉnh."
+    "message": "Chặn toàn bộ nhóm trang web theo quốc gia mà thương hiệu hoạt động hoặc loại thực phẩm mà thương hiệu đó phục vụ. Các khối này thêm vào trang web hiện tại của bạn và các khối trang web tùy chỉnh."
   },
   "blockByCountryLabel": {
     "message": "Chặn theo quốc gia"
@@ -597,7 +597,7 @@
     "message": "Nhập dữ liệu và cài đặt"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Đã xuất cài đặt."
   },
   "blockReasonDomain": {
     "message": "Trang"
@@ -642,7 +642,7 @@
     "message": "Đặt lại chặn"
   },
   "resetBlockingHint": {
-    "message": "Bộ hẹn giờ, lịch, trang, URL tùy chỉnh và chặn theo quốc gia/danh mục."
+    "message": "Bộ hẹn giờ, lịch, trang, trang web tùy chỉnh và chặn theo quốc gia/danh mục."
   },
   "resetAppearanceButton": {
     "message": "Đặt lại giao diện"
@@ -672,7 +672,7 @@
     "message": "Đặt lại FitShield về mặc định gốc? Thao tác này xóa mọi cài đặt, trang tùy chỉnh và thống kê trên thiết bị này. Không thể hoàn tác."
   },
   "confirmRemoveCustomSite": {
-    "message": "Xóa $1 khỏi danh sách chặn tùy chỉnh của bạn?"
+    "message": "Xóa $1 khỏi các trang web tùy chỉnh của bạn?"
   },
   "resetDoneNotice": {
     "message": "Xong. Đang tải lại…"
@@ -690,7 +690,7 @@
     "message": "Chọn ngôn ngữ của bạn"
   },
   "welcomeLangBody": {
-    "message": "Đặt ngôn ngữ cho popup, cài đặt và màn hình chặn của FitShield."
+    "message": "Đặt ngôn ngữ cho popup, cài đặt và trang chặn của FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Chọn chủ đề"
@@ -870,12 +870,45 @@
     "message": "Đặt món tại chỗ ngồi"
   },
   "quickAddEnabledCategory": {
-    "message": "Đã thêm $1 và bật URL tùy chỉnh để trang này bị chặn."
+    "message": "Đã thêm $1 và bật trang web tùy chỉnh để trang này bị chặn."
   },
   "customSiteSaveFailed": {
     "message": "Không thể lưu trang đó. Danh sách chặn của bạn không thay đổi."
   },
   "customSitesLimitReached": {
     "message": "Bạn đã đạt giới hạn $1 trang tùy chỉnh. Hãy xóa một trang để thêm trang khác."
+  },
+  "passLimitHeading": {
+    "message": "Giới hạn thẻ"
+  },
+  "passDailyLimitLabel": {
+    "message": "Số thẻ mỗi ngày"
+  },
+  "passDailyLimitHelp": {
+    "message": "Số thẻ tạm thời bạn có thể dùng mỗi ngày. 0 nghĩa là không giới hạn."
+  },
+  "passCooldownLabel": {
+    "message": "Thời gian chờ giữa các thẻ (phút)"
+  },
+  "passCooldownHelp": {
+    "message": "Thời gian tối thiểu giữa hai thẻ. 0 nghĩa là không phải chờ."
+  },
+  "passesLeftToday": {
+    "message": "Số thẻ còn lại hôm nay: $1/$2"
+  },
+  "passLimitReached": {
+    "message": "Bạn đã dùng hết thẻ của hôm nay. Sẽ có thêm lúc $1."
+  },
+  "passCooldownActive": {
+    "message": "Thẻ tiếp theo sẽ dùng được lúc $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield đang bật, nhưng hiện ngoài giờ đã lên lịch của bạn. Nó sẽ chặn lại trong khung giờ đã lên lịch tiếp theo."
+  },
+  "passLimitLoosenNote": {
+    "message": "Việc nâng hoặc tắt giới hạn có hiệu lực vào nửa đêm. Giới hạn chặt hơn áp dụng ngay."
+  },
+  "passLimitPending": {
+    "message": "Giới hạn nới lỏng của bạn sẽ có hiệu lực lúc $1."
   }
 }

@@ -102,7 +102,7 @@
     "message": "Bestelldomains großer Ketten."
   },
   "popupCustomLabel": {
-    "message": "Eigene URLs"
+    "message": "Eigene Seiten"
   },
   "popupCustomSubtitle": {
     "message": "Füge eigene Seiten hinzu und deaktiviere sie einzeln."
@@ -180,7 +180,7 @@
     "message": "Fastfood-Seiten"
   },
   "customUrlsHeading": {
-    "message": "Eigene URLs"
+    "message": "Eigene Seiten"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Füge eigene Domains hinzu und deaktiviere sie einzeln."
@@ -192,10 +192,10 @@
     "message": "Seiten ausblenden"
   },
   "showUrlsButton": {
-    "message": "URLs anzeigen"
+    "message": "Seiten anzeigen"
   },
   "hideUrlsButton": {
-    "message": "URLs ausblenden"
+    "message": "Seiten ausblenden"
   },
   "deliveryToggleTitle": {
     "message": "Sperrung von Lieferseiten aktivieren"
@@ -204,10 +204,10 @@
     "message": "Sperrung von Fastfood-Seiten aktivieren"
   },
   "customToggleTitle": {
-    "message": "Sperrung eigener URLs aktivieren"
+    "message": "Sperrung eigener Seiten aktivieren"
   },
   "addCustomUrlLabel": {
-    "message": "Eigene gesperrte URL hinzufügen"
+    "message": "Eigene Seite zum Sperren hinzufügen"
   },
   "customSitePlaceholder": {
     "message": "example.com oder https://example.com"
@@ -219,7 +219,7 @@
     "message": "Noch keine eigenen gesperrten Seiten. Füge oben eine Domain wie example.com hinzu, um sie zu sperren."
   },
   "customNoMatch": {
-    "message": "Keine eigenen URLs entsprechen dieser Suche."
+    "message": "Keine eigenen Seiten entsprechen dieser Suche."
   },
   "emptyDeliverySearch": {
     "message": "Keine Lieferseiten entsprechen dieser Suche."
@@ -234,19 +234,19 @@
     "message": "Diese URL sieht noch nicht gültig aus. Versuch eine Domain wie example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 steht bereits auf der Sperrliste und wurde wieder aktiviert."
+    "message": "$1 ist bereits in deinen eigenen Seiten, daher wurde es wieder aktiviert."
   },
   "addedToBlocklist": {
-    "message": "$1 wurde zur eigenen Sperrliste hinzugefügt."
+    "message": "$1 wurde zu deinen eigenen Seiten hinzugefügt."
   },
   "removedFromBlocklist": {
-    "message": "$1 wurde von der eigenen Sperrliste entfernt."
+    "message": "$1 wurde aus deinen eigenen Seiten entfernt."
   },
   "metadataHeading": {
     "message": "Sperrung nach Land & Kategorie"
   },
   "metadataIntro": {
-    "message": "Sperre ganze Gruppen von Seiten nach dem Land, in dem eine Marke tätig ist, oder der Art von Essen, das sie anbietet. Diese Sperren ergänzen deine bestehenden Seiten- und eigenen URL-Sperren."
+    "message": "Sperre ganze Gruppen von Seiten nach dem Land, in dem eine Marke tätig ist, oder der Art von Essen, das sie anbietet. Diese Sperren ergänzen deine bestehenden Sperren für Seiten und eigene Seiten."
   },
   "blockByCountryLabel": {
     "message": "Nach Land sperren"
@@ -651,7 +651,7 @@
     "message": "Sperreinstellungen zurücksetzen"
   },
   "resetBlockingHint": {
-    "message": "Timer, Zeitplan, Seitenschalter, eigene URLs sowie Land-/Kategoriesperren."
+    "message": "Timer, Zeitplan, Seitenschalter, eigene Seiten sowie Land-/Kategoriesperren."
   },
   "resetAppearanceButton": {
     "message": "Darstellung zurücksetzen"
@@ -681,7 +681,7 @@
     "message": "FitShield auf Werkseinstellungen zurücksetzen? Dies löscht alle Einstellungen, eigenen Seiten und Statistiken auf diesem Gerät. Das kann nicht rückgängig gemacht werden."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 aus deiner eigenen Sperrliste entfernen?"
+    "message": "$1 aus deinen eigenen Seiten entfernen?"
   },
   "resetDoneNotice": {
     "message": "Fertig. Wird neu geladen…"
@@ -696,7 +696,7 @@
     "message": "Wähle deine Sprache"
   },
   "welcomeLangBody": {
-    "message": "Dies legt die Sprache für FitShields Popup, Einstellungen und Sperrbildschirm fest."
+    "message": "Dies legt die Sprache für FitShields Popup, Einstellungen und Sperrseite fest."
   },
   "welcomeThemeTitle": {
     "message": "Wähle ein Design"
@@ -879,12 +879,45 @@
     "message": "Rezepte"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 wurde hinzugefügt und „Eigene URLs“ wurde eingeschaltet, damit es gesperrt wird."
+    "message": "$1 wurde hinzugefügt und „Eigene Seiten“ wurde eingeschaltet, damit es gesperrt wird."
   },
   "customSiteSaveFailed": {
     "message": "Diese Website konnte nicht gespeichert werden. Deine Sperrliste wurde nicht geändert."
   },
   "customSitesLimitReached": {
     "message": "Du hast das Limit von $1 eigenen Websites erreicht. Entferne eine, um eine weitere hinzuzufügen."
+  },
+  "passLimitHeading": {
+    "message": "Pass-Limits"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pässe pro Tag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Wie viele temporäre Pässe du pro Tag nehmen kannst. 0 bedeutet kein Limit."
+  },
+  "passCooldownLabel": {
+    "message": "Wartezeit zwischen Pässen (Minuten)"
+  },
+  "passCooldownHelp": {
+    "message": "Mindestzeit zwischen zwei Pässen. 0 bedeutet keine Wartezeit."
+  },
+  "passesLeftToday": {
+    "message": "Heute übrige Pässe: $1 von $2"
+  },
+  "passLimitReached": {
+    "message": "Du hast die Pässe für heute aufgebraucht. Weitere gibt es um $1."
+  },
+  "passCooldownActive": {
+    "message": "Der nächste Pass ist um $1 verfügbar."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ist an, aber es ist außerhalb deiner geplanten Zeiten. Es blockiert wieder in deinem nächsten geplanten Zeitfenster."
+  },
+  "passLimitLoosenNote": {
+    "message": "Das Erhöhen oder Ausschalten eines Limits gilt ab Mitternacht. Strengere Limits gelten sofort."
+  },
+  "passLimitPending": {
+    "message": "Dein gelockertes Limit gilt ab $1."
   }
 }
