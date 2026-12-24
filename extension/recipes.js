@@ -125,6 +125,11 @@
 
   const normalize = (value) => String(value == null ? "" : value).trim().toLowerCase();
 
+  // Own-property list lookup: a key named like an Object.prototype slot
+  // ("constructor", "__proto__") must not return an inherited non-list.
+  const ownList = (table, key) =>
+    table && Object.prototype.hasOwnProperty.call(table, key) && Array.isArray(table[key]) ? table[key] : [];
+
   /**
    * Derive what the user probably wanted from the blocked site's metadata.
    *
@@ -159,7 +164,7 @@
 
     const fromSpecialties = [];
     (Array.isArray(source.specialties) ? source.specialties : []).forEach((specialty) => {
-      (taxonomy.specialtyCravings[normalize(specialty)] || []).forEach((craving) => {
+      ownList(taxonomy.specialtyCravings, normalize(specialty)).forEach((craving) => {
         if (!fromSpecialties.includes(craving)) {
           fromSpecialties.push(craving);
         }
@@ -169,12 +174,12 @@
     const specific = fromSpecialties.filter((craving) => !generic.has(craving));
     fromSpecialties.forEach((craving) => push(specific.length > 0 && generic.has(craving) ? secondary : primary, craving));
 
-    (taxonomy.categoryCravings[normalize(source.category)] || []).forEach((craving) => push(secondary, craving));
+    ownList(taxonomy.categoryCravings, normalize(source.category)).forEach((craving) => push(secondary, craving));
 
     // The rule bucket only speaks when nothing more specific did.
     if (primary.length === 0 && secondary.length === 0) {
       const bucket = normalize(source.type) === "delivery" ? "delivery" : "fast_food";
-      (taxonomy.categoryCravings[bucket] || []).forEach((craving) => push(secondary, craving));
+      ownList(taxonomy.categoryCravings, bucket).forEach((craving) => push(secondary, craving));
     }
 
     return { primary, secondary };
@@ -252,7 +257,8 @@
   };
 
   function dietAllows(userDiet, entryDiet) {
-    const allowed = DIET_ALLOWS[normalize(userDiet)] || DIET_ALLOWS.omnivore;
+    const key = normalize(userDiet);
+    const allowed = Object.prototype.hasOwnProperty.call(DIET_ALLOWS, key) ? DIET_ALLOWS[key] : DIET_ALLOWS.omnivore;
     return allowed.includes(normalize(entryDiet));
   }
 
@@ -305,9 +311,19 @@
       return true;
     }
 
-    return !(Array.isArray(entry.allergens) ? entry.allergens : []).some((allergen) =>
-      avoidSet.has(normalize(allergen))
-    );
+    // Fail closed: allergen data that is not a list of names (or one name) is
+    // unknown, and unknown is not safe for someone avoiding allergens.
+    let listed = entry.allergens;
+    if (listed === undefined || listed === null) {
+      listed = [];
+    } else if (typeof listed === "string") {
+      listed = [listed];
+    }
+    if (!Array.isArray(listed) || listed.some((a) => typeof a !== "string")) {
+      return false;
+    }
+
+    return !listed.some((allergen) => avoidSet.has(normalize(allergen)));
   }
 
   // Named filters the block page exposes as buttons.
