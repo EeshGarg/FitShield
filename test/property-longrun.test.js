@@ -409,8 +409,11 @@ async function simulate(rng, options) {
     // 1. + 2. blocking equals the oracle.
     const sched = oracleScheduleActive(model.schedule, clockMs);
     const base = model.enabled && sched;
-    const allPass = passes.some((p) => p.scope === "all" && !deadSure(p, clockMs));
-    const allPassSure = passes.some((p) => p.scope === "all" && liveSure(p, clockMs));
+    // "Block everything until tomorrow" (a schedule override) outranks a
+    // "pause everything" pass: while it lasts, a pause is not honoured.
+    const overrideOn = model.schedule.until !== null && model.schedule.until > clockMs;
+    const allPass = !overrideOn && passes.some((p) => p.scope === "all" && !deadSure(p, clockMs));
+    const allPassSure = !overrideOn && passes.some((p) => p.scope === "all" && liveSure(p, clockMs));
 
     if (!base) {
       assert.equal(rules.length, 0, `rules installed while blocking should be off (enabled=${model.enabled} sched=${sched}) (${ctx})`);

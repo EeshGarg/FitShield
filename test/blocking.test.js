@@ -361,6 +361,26 @@ test("block-until-tomorrow wins over a pause-everything pass taken before it", a
   assert.ok(!plain(state.passes).some((pass) => pass.scope === "all"), "and the popup is not told a pause is running");
 });
 
+test("when block-until-tomorrow ends before an older pause, the worker wakes to honour the pause", async () => {
+  // The pause outranked by the override takes effect again the moment the
+  // override ends. With an always-on schedule nothing else changes then, so
+  // without an alarm at the override's end blocking stayed on until the next
+  // safety refresh.
+  const now = Date.now();
+  const until = now + 6 * 60 * 60 * 1000;
+  const pause = {
+    id: "p-all", scope: "all", target: "", preset: "allTomorrow", tabId: null,
+    createdAt: now - 60 * 1000, expiresAt: now + 8 * 60 * 60 * 1000, maxDurationMs: 24 * 60 * 60 * 1000
+  };
+  const bg = loadBackground({ passes: [pause], schedule: { mode: "always", windows: [], until } });
+  await bg.context.queueRefreshBlockingState();
+
+  assert.ok(hasDomain(bg.rules(), "doordash.com"), "precondition: the override keeps blocking on");
+  const alarm = bg.alarms()[bg.evalIn("SCHEDULE_ALARM")];
+  assert.ok(alarm, "a refresh must be scheduled for the override's end");
+  assert.equal(alarm.when, until);
+});
+
 test("the override never becomes a trap: site passes and the master switch still work", async () => {
   const until = Date.now() + 6 * 60 * 60 * 1000;
   const bg = loadBackground({ schedule: { mode: "always", windows: [], until } });
