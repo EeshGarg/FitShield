@@ -865,5 +865,8 @@
   },
   "passLimitPending": {
     "message": "Wates sing luwih longgar bakal ditrapake jam $1."
+  },
+  "saveFailedNotice": {
+    "message": "Owah-owahan kuwi ora bisa disimpen. Nampilake apa sing wis disimpen."
   }
 }

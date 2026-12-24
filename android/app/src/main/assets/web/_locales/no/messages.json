@@ -649,5 +649,8 @@
   },
   "passLimitPending": {
     "message": "Den lempeligere grensen din trer i kraft kl. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Kunne ikke lagre endringen. Viser det som er lagret."
   }
 }

@@ -640,5 +640,8 @@
   },
   "passLimitPending": {
     "message": "Zure muga malguagoa honako ordutik aurrera aplikatuko da: $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ezin izan da aldaketa hori gorde. Gordeta dagoena erakusten da."
   }
 }

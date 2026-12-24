@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Tiocfaidh do theorainn níos scaoilte i bhfeidhm ag $1."
+  },
+  "saveFailedNotice": {
+    "message": "Níorbh fhéidir an t-athrú sin a shábháil. Á thaispeáint an méid atá sábháilte."
   }
 }

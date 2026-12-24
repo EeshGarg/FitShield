@@ -919,5 +919,8 @@
   },
   "passLimitPending": {
     "message": "Kikomo chako kilicholegezwa kitaanza kutumika saa $1."
+  },
+  "saveFailedNotice": {
+    "message": "Imeshindwa kuhifadhi badiliko hilo. Inaonyesha kilichohifadhiwa."
   }
 }

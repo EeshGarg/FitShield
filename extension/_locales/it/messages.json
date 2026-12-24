@@ -649,5 +649,8 @@
   },
   "passLimitPending": {
     "message": "Il tuo limite più permissivo avrà effetto alle $1."
+  },
+  "saveFailedNotice": {
+    "message": "Impossibile salvare la modifica. Viene mostrato ciò che è salvato."
   }
 }

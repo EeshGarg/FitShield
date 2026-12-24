@@ -859,5 +859,8 @@
   },
   "passLimitPending": {
     "message": "Wates anjeun nu leuwih lemes mimiti berlaku jam $1."
+  },
+  "saveFailedNotice": {
+    "message": "Parobahan éta teu tiasa disimpen. Nuduhkeun anu geus disimpen."
   }
 }

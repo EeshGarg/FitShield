@@ -718,5 +718,8 @@
   },
   "passLimitPending": {
     "message": "你放寬咗嘅上限會喺 $1 生效。"
+  },
+  "saveFailedNotice": {
+    "message": "儲存唔到嗰個更改。而家顯示緊已儲存嘅內容。"
   }
 }

@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Löysempi rajasi tulee voimaan klo $1."
+  },
+  "saveFailedNotice": {
+    "message": "Muutosta ei voitu tallentaa. Näytetään tallennettu tila."
   }
 }

@@ -640,5 +640,8 @@
   },
   "passLimitPending": {
     "message": "Jūsu atvieglotais ierobežojums stāsies spēkā plkst. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Šīs izmaiņas neizdevās saglabāt. Tiek rādīts saglabātais."
   }
 }

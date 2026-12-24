@@ -649,5 +649,8 @@
   },
   "passLimitPending": {
     "message": "Il-limitu iktar laxk tiegħek jidħol fis-seħħ fil-$1."
+  },
+  "saveFailedNotice": {
+    "message": "Ma setgħetx tinħafad din il-bidla. Qed jintwera dak li hu maħfud."
   }
 }

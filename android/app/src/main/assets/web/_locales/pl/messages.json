@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Złagodzony limit zacznie obowiązywać o $1."
+  },
+  "saveFailedNotice": {
+    "message": "Nie udało się zapisać tej zmiany. Wyświetlane jest to, co jest zapisane."
   }
 }

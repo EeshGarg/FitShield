@@ -907,5 +907,8 @@
   },
   "passLimitPending": {
     "message": "Yumshatilgan cheklovingiz $1 da kuchga kiradi."
+  },
+  "saveFailedNotice": {
+    "message": "Bu o‘zgarishni saqlab bo‘lmadi. Saqlangan holat ko‘rsatilmoqda."
   }
 }

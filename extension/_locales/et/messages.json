@@ -640,5 +640,8 @@
   },
   "passLimitPending": {
     "message": "Sinu leebem piirang jõustub kell $1."
+  },
+  "saveFailedNotice": {
+    "message": "Seda muudatust ei õnnestunud salvestada. Kuvatakse salvestatud sisu."
   }
 }

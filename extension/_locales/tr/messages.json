@@ -637,5 +637,8 @@
   },
   "passLimitPending": {
     "message": "Gevşettiğiniz sınır saat $1'de yürürlüğe girecek."
+  },
+  "saveFailedNotice": {
+    "message": "Bu değişiklik kaydedilemedi. Kayıtlı olan gösteriliyor."
   }
 }

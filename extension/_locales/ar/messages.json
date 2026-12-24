@@ -910,5 +910,8 @@
   },
   "passLimitPending": {
     "message": "سيسري حدّك الأكثر تساهلًا عند $1."
+  },
+  "saveFailedNotice": {
+    "message": "تعذّر حفظ هذا التغيير. يتم عرض ما هو محفوظ."
   }
 }

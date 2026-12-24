@@ -916,5 +916,8 @@
   },
   "passLimitPending": {
     "message": "Seu limite mais flexível entrará em vigor às $1."
+  },
+  "saveFailedNotice": {
+    "message": "Não foi possível salvar essa alteração. Mostrando o que está salvo."
   }
 }

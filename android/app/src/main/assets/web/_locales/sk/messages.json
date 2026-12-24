@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Váš voľnejší limit začne platiť o $1."
+  },
+  "saveFailedNotice": {
+    "message": "Túto zmenu sa nepodarilo uložiť. Zobrazuje sa to, čo je uložené."
   }
 }

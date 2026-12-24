@@ -895,5 +895,8 @@
   },
   "passLimitPending": {
     "message": "Magkakabisa ang niluwagan mong limitasyon sa $1."
+  },
+  "saveFailedNotice": {
+    "message": "Hindi nai-save ang pagbabagong iyon. Ipinapakita ang naka-save."
   }
 }

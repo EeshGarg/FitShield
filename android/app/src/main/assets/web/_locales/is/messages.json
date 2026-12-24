@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Vægara takmarkið þitt tekur gildi kl. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ekki tókst að vista þessa breytingu. Sýni það sem er vistað."
   }
 }

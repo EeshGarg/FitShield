@@ -780,7 +780,7 @@ async function saveSettings(partialState) {
   } catch (error) {
     console.error("Failed to save settings:", error);
     await loadBlocklist();
-    setNotice(SAVE_FAILED_NOTICE);
+    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
     return false;
   }
 
@@ -795,7 +795,7 @@ function saveLiveValue(partialState) {
     .catch(async (error) => {
       console.error("Failed to save settings:", error);
       await loadBlocklist();
-      setNotice(SAVE_FAILED_NOTICE);
+      setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
     });
 }
 

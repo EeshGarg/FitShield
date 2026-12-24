@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Vaše uvolněné omezení začne platit od $1."
+  },
+  "saveFailedNotice": {
+    "message": "Tuto změnu se nepodařilo uložit. Zobrazuje se to, co je uloženo."
   }
 }
