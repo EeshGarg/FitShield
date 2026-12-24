@@ -93,6 +93,7 @@ const passDurationDisplay = document.getElementById("passDurationDisplay");
 const passDurationMinutesInput = document.getElementById("passDurationMinutes");
 const passDailyLimitInput = document.getElementById("passDailyLimit");
 const passCooldownMinutesInput = document.getElementById("passCooldownMinutes");
+const passLimitPendingNote = document.getElementById("passLimitPendingNote");
 const allBlocklistsEnabledInput = document.getElementById("allBlocklistsEnabled");
 const deliverySitesEnabledInput = document.getElementById("deliverySitesEnabled");
 const fastFoodSitesEnabledInput = document.getElementById("fastFoodSitesEnabled");
@@ -535,6 +536,33 @@ function updateBlockingControls(state) {
   if (document.activeElement !== passCooldownMinutesInput) {
     passCooldownMinutesInput.value = core.normalizePassCooldownMinutes(state.passCooldownMinutes);
   }
+  renderPassLimitPending(state.passLimitPending);
+}
+
+// A looser limit is stored by the worker and applied at the next local midnight;
+// until then the inputs show the limit that is really in force and this note
+// says when the new one starts.
+function formatPassLimitTime(ms) {
+  const options = { hour: "numeric", minute: "2-digit" };
+  const language = typeof getActiveLanguage === "function" ? getActiveLanguage() : "";
+
+  try {
+    return new Date(Number(ms) || 0).toLocaleTimeString(language || [], options);
+  } catch (error) {
+    return new Date(Number(ms) || 0).toLocaleTimeString([], options);
+  }
+}
+
+function renderPassLimitPending(pending) {
+  if (!passLimitPendingNote) {
+    return;
+  }
+
+  const live = pending && typeof pending === "object" && Number(pending.effectiveAt) > 0;
+  passLimitPendingNote.hidden = !live;
+  passLimitPendingNote.textContent = live
+    ? tOr("passLimitPending", "Your looser limit takes effect at $1.", [formatPassLimitTime(pending.effectiveAt)])
+    : "";
 }
 
 // Keep the "All Blocklists" master toggle in sync with the three group toggles:
@@ -660,6 +688,7 @@ async function buildLocalBlockState() {
     "passDurationMinutes",
     "passDailyLimit",
     "passCooldownMinutes",
+    "passLimitPending",
     "scheduleEnabled",
     "scheduleStart",
     "scheduleEnd",
@@ -704,6 +733,7 @@ async function buildLocalBlockState() {
     passDurationMinutes: normalizePassDurationMinutes(stored.passDurationMinutes),
     passDailyLimit: core.normalizePassDailyLimit(stored.passDailyLimit),
     passCooldownMinutes: core.normalizePassCooldownMinutes(stored.passCooldownMinutes),
+    passLimitPending: stored.passLimitPending || null,
     scheduleEnabled: stored.scheduleEnabled ?? false,
     scheduleStart: stored.scheduleStart ?? DEFAULT_SCHEDULE_START,
     scheduleEnd: stored.scheduleEnd ?? DEFAULT_SCHEDULE_END,
@@ -862,17 +892,44 @@ passDurationMinutesInput.addEventListener("change", async () => {
 // Pass limits: clamp with the engine's own normalizers (empty or junk reads as
 // 0 = off, anything above the maximum is held at it), show the clamped value
 // back so what is stored is what is displayed, then save.
-passDailyLimitInput.addEventListener("change", async () => {
+// Both limits go to the worker in one message. A stricter value applies at once;
+// a looser one (higher, off, shorter wait) is held until local midnight, so the
+// reply carries the limits in force and, when something is waiting, `pending`.
+// What the reply says is what the inputs show, so the page never displays a
+// limit that is not being enforced.
+// Only the field the user changed is sent: the worker treats a resent, unchanged
+// field as "cancel its pending change", so sending both would silently undo a
+// looser daily limit that is waiting for midnight whenever the cooldown is edited.
+async function savePassLimits(changed) {
   const passDailyLimit = core.normalizePassDailyLimit(passDailyLimitInput.value);
-  passDailyLimitInput.value = passDailyLimit;
-  await saveSettings({ passDailyLimit });
-});
-
-passCooldownMinutesInput.addEventListener("change", async () => {
   const passCooldownMinutes = core.normalizePassCooldownMinutes(passCooldownMinutesInput.value);
+  passDailyLimitInput.value = passDailyLimit;
   passCooldownMinutesInput.value = passCooldownMinutes;
-  await saveSettings({ passCooldownMinutes });
-});
+
+  let reply = null;
+
+  try {
+    const message = { type: "setPassLimits" };
+    if (changed !== "passCooldownMinutes") { message.passDailyLimit = passDailyLimit; }
+    if (changed !== "passDailyLimit") { message.passCooldownMinutes = passCooldownMinutes; }
+    reply = await chrome.runtime.sendMessage(message);
+  } catch (error) {
+    reply = null;
+  }
+
+  if (reply && reply.ok && reply.effective) {
+    passDailyLimitInput.value = core.normalizePassDailyLimit(reply.effective.passDailyLimit);
+    passCooldownMinutesInput.value = core.normalizePassCooldownMinutes(reply.effective.passCooldownMinutes);
+    renderPassLimitPending(reply.pending);
+    return;
+  }
+
+  // The worker did not take it: show what is really stored, not what was typed.
+  await loadBlocklist();
+}
+
+passDailyLimitInput.addEventListener("change", () => savePassLimits("passDailyLimit"));
+passCooldownMinutesInput.addEventListener("change", () => savePassLimits("passCooldownMinutes"));
 
 if (allBlocklistsEnabledInput) {
   allBlocklistsEnabledInput.addEventListener("change", async () => {

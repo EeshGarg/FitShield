@@ -914,13 +914,39 @@
     });
 
     // Opt-in pass limits; 0 = off. Same range and same clamp as core / PassLimit.kt.
-    const pl = await fs.storage.get(["passDailyLimit", "passCooldownMinutes"]);
-    ["passDailyLimit", "passCooldownMinutes"].forEach((key) => {
-      $(key).value = clampLimit(key, pl[key], 0);
+    // A looser value is held by the app until local midnight, so after every write
+    // the two keys and `passLimitPending` are read back and the inputs show the
+    // limits in force, with a note saying when a looser one starts.
+    const LIMIT_KEYS = ["passDailyLimit", "passCooldownMinutes"];
+    const pendingOf = (raw) => {
+      let p = raw;
+      if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = null; } }
+      return p && typeof p === "object" && Number(p.effectiveAt) > 0 ? p : null;
+    };
+    const timeOf = (ms) => {
+      const o = { hour: "numeric", minute: "2-digit" };
+      const lang = self.FitShieldI18n && self.FitShieldI18n.getLanguage ? self.FitShieldI18n.getLanguage() : "";
+      try { return new Date(Number(ms) || 0).toLocaleTimeString(lang || [], o); } catch (e) { return new Date(Number(ms) || 0).toLocaleTimeString([], o); }
+    };
+    async function showLimits() {
+      const pl = await fs.storage.get(LIMIT_KEYS.concat("passLimitPending"));
+      LIMIT_KEYS.forEach((key) => {
+        if (document.activeElement !== $(key)) $(key).value = clampLimit(key, pl[key], 0);
+      });
+      const note = $("passLimitPendingNote");
+      if (note) {
+        const pending = pendingOf(pl.passLimitPending);
+        note.hidden = !pending;
+        setText(note, pending ? tr("passLimitPending", "Your looser limit takes effect at $1.", [timeOf(pending.effectiveAt)]) : "");
+      }
+    }
+    await showLimits();
+    LIMIT_KEYS.forEach((key) => {
       $(key).addEventListener("change", async () => {
         const value = clampLimit(key, $(key).value, 0);
         $(key).value = value;
         await saved(fs.storage.set({ [key]: value }));
+        await showLimits();
       });
     });
 

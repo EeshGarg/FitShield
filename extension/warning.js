@@ -330,9 +330,16 @@ function tOr(key, fallback, subs) {
 const formatClock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
 // "" when a pass is available (or no limit is set), else "daily-limit" / "cooldown".
-function passLimitReason() {
+function rawPassLimitReason() {
   const reason = state.context && state.context.passLimitReason;
   return reason === "daily-limit" || reason === "cooldown" ? reason : "";
+}
+
+// A refusal only stands until the time it names: once nextPassAt is behind us the
+// reason is spent, whether or not the worker has been asked again yet.
+function passLimitReason() {
+  const reason = rawPassLimitReason();
+  return reason && Number(state.context.nextPassAt) > Date.now() ? reason : "";
 }
 
 function passLimitMessage() {
@@ -357,6 +364,68 @@ function renderPassLimit() {
   const blocked = !!passLimitReason();
   ui.continue.disabled = blocked || !state.unlocked;
   ui.continue.classList.toggle("ready", state.unlocked && !blocked);
+}
+
+// The worker's answer is a snapshot. When the limit is a cooldown or the day's
+// allowance, nextPassAt says when it stops being true, so wait for exactly that
+// moment, ask the worker again and render what it now allows. setTimeout caps
+// near 24.8 days, so long waits are slept in bounded steps.
+const MAX_PASS_WAIT_MS = 6 * 60 * 60 * 1000;
+let passLimitTimer = 0;
+
+function schedulePassLimitRefresh() {
+  clearTimeout(passLimitTimer);
+  passLimitTimer = 0;
+  const ctx = state.context;
+  const at = ctx && rawPassLimitReason() ? Number(ctx.nextPassAt) : 0;
+  const left = at - Date.now();
+
+  if (!(at > 0)) {
+    return;
+  }
+
+  passLimitTimer = setTimeout(refreshPassLimit, Math.max(0, Math.min(left, MAX_PASS_WAIT_MS)));
+}
+
+async function refreshPassLimit() {
+  passLimitTimer = 0;
+  const ctx = state.context;
+
+  if (!ctx || !rawPassLimitReason()) {
+    return;
+  }
+
+  if (Number(ctx.nextPassAt) > Date.now()) {
+    schedulePassLimitRefresh();
+    return;
+  }
+
+  const fresh = await send("getBlockContext", { site: siteKey });
+
+  if (fresh && fresh.ok) {
+    state.context = { ...ctx, ...fresh };
+  } else {
+    // Worker unreachable: the time has passed, so stop claiming a future time and
+    // let the next grant attempt get the authoritative answer.
+    state.context = { ...ctx, passLimitReason: "", nextPassAt: 0 };
+  }
+
+  renderStaticText();
+  renderPassLimit();
+
+  if (passLimitReason()) {
+    // Still refused (a pass was taken elsewhere meanwhile): keep everything
+    // locked, show the new time and wait for that.
+    if (!ui.passPanel.hidden) {
+      setPassNote(passLimitMessage());
+    }
+    schedulePassLimitRefresh();
+    return;
+  }
+
+  // #hint is a polite status region: it now reads the unlocked sentence.
+  ui.passOptions.querySelectorAll("button").forEach((b) => { b.disabled = false; });
+  setPassNote("");
 }
 
 function unlock() {
@@ -1035,6 +1104,7 @@ async function grantPass(presetId, button, labelEl) {
       renderStaticText();
       renderPassLimit();
       setPassNote(passLimitMessage());
+      schedulePassLimitRefresh();
       ui.passCancel.focus();
       return;
     }
@@ -1237,6 +1307,7 @@ async function initialize() {
   renderStaticText();
   renderRepeatNote();
   renderPassLimit();
+  schedulePassLimitRefresh();
   renderTimer();
   startTimer();
 

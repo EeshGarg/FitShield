@@ -328,7 +328,18 @@ test("android block.js: unlock() refusing in a race disables the button and anno
   assert.match(p.msg.textContent, /Next pass available|passCooldownActive/);
   assert.equal(p.msg.getAttribute("role"), "status");
   await p.btn.dispatch("click");
-  assert.equal(p.calls.length, 1, "a refused button stays dead-but-explained, never retried");
+  assert.equal(p.calls.length, 1, "while the refusal stands the button stays dead-but-explained");
+});
+
+test("android block.js: a refusal from unlock() clears itself when nextPassAt arrives", async () => {
+  const at = Date.now() + 300;
+  const p = await pause({}, () => JSON.stringify({ ok: false, reason: "cooldown", availableAt: at, passesLeftToday: 1, nextPassAt: at }));
+  await p.btn.dispatch("click");
+  assert.equal(p.btn.disabled, true);
+  await new Promise((r) => setTimeout(r, 700));
+  assert.equal(p.btn.disabled, false, "the cooldown ended; the button comes back");
+  assert.equal(p.msg.textContent, "");
+  assert.equal(p.msg.hidden, true);
 });
 
 test("android block.js: daily-limit refusal from unlock() and tolerant of old/odd returns", async () => {

@@ -636,6 +636,11 @@ function refreshStatusOnly(force) {
   // nothing to recompute. This used to filter all 2,505 curated site objects and
   // rebuild the whole sentence once a second for the entire time the popup was
   // open, only for the memo below to throw the identical string away.
+  // The pass-limit sentence names a time; once that time passes it must go.
+  if (passLimitLineExpiresAt && passLimitLineExpiresAt <= Date.now()) {
+    renderPassLimitLine(latestState);
+  }
+
   const counting = statusCanTick(latestState, Date.now());
 
   if (!force && !counting && !statusWasCountingDown) {
@@ -868,6 +873,8 @@ if (dismissMadeButton) {
 // "X of Y passes left today", shown only when the user set a daily limit; when
 // the limit or cooldown is refusing a pass right now it says when the next one
 // is available. The popup grants nothing itself, so this is information only.
+let passLimitLineExpiresAt = 0;
+
 function renderPassLimitLine(state) {
   const line = document.getElementById("passLimitLine");
   if (!line) {
@@ -875,8 +882,11 @@ function renderPassLimitLine(state) {
   }
   const limit = Number(state.passDailyLimit) || 0;
   const hasLimit = limit > 0 && state.passesLeftToday !== null && state.passesLeftToday !== undefined;
-  const reason = state.passLimitReason;
+  // A reason whose time is already behind us is no longer a refusal.
+  const reasonLive = (Number(state.nextPassAt) || 0) > Date.now();
+  const reason = reasonLive ? state.passLimitReason : "";
   const parts = [];
+  passLimitLineExpiresAt = reason === "daily-limit" || reason === "cooldown" ? Number(state.nextPassAt) : 0;
 
   if (hasLimit) {
     parts.push(tOrFallback("passesLeftToday", "$1 of $2 passes left today", [String(state.passesLeftToday), String(limit)]));

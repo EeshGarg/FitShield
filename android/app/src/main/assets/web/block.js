@@ -263,6 +263,24 @@
   // Opt-in pass limit. `refused` is true once the daily limit or cooldown says no;
   // the button then stays disabled whatever the timer does.
   let refused = false;
+  let counting = false; // the pause countdown is still running
+  let refusalTimer = 0;
+  const MAX_WAIT_MS = 6 * 60 * 60 * 1000; // setTimeout caps near 24.8 days; re-armed when it fires early
+  // Clears the refusal once nextPassAt has passed, so a user who waited out the
+  // cooldown on this screen is not stuck until they reopen it.
+  function armRefusalTimer(at) {
+    clearTimeout(refusalTimer);
+    const left = Number(at) - Date.now();
+    if (!(left > 0)) return;
+    refusalTimer = setTimeout(() => {
+      if (Number(at) > Date.now()) { armRefusalTimer(at); return; }
+      refused = false;
+      const msg = $("passLimitMsg");
+      if (msg) { msg.textContent = ""; msg.hidden = true; }
+      const btn = $("openAnyway");
+      if (!counting) btn.disabled = false;
+    }, Math.min(left, MAX_WAIT_MS));
+  }
   const clock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit" });
   function showRefusal(reason, at) {
     refused = true;
@@ -275,6 +293,7 @@
     const btn = $("openAnyway");
     btn.disabled = true;
     btn.setAttribute("aria-describedby", "passLimitMsg");
+    armRefusalTimer(at);
   }
   // From getInfo(): a pass is unavailable now when nextPassAt is in the future.
   // passesLeftToday === 0 means the daily limit; otherwise it is the cooldown.
@@ -294,11 +313,13 @@
   function startTimer(seconds, unlockMinutes, appName) {
     const btn = $("openAnyway");
     const enable = () => {
+      counting = false;
       btn.disabled = refused;
       btn.textContent = tr("androidOpenApp", "Open $1", [appName]);
     };
     if (!seconds || seconds <= 0) { enable(); return; }
     let left = seconds;
+    counting = true;
     btn.disabled = true;
     const tick = () => {
       if (ANNOUNCE_AT.has(left)) {

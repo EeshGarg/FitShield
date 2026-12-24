@@ -450,7 +450,7 @@ async function renderWarning(context, grantReply) {
 
 const LIMITED = { passDailyLimit: 3, passesLeftToday: 2, passesUsedToday: 1, nextPassAt: 0, passLimitReason: "", passCooldownMinutes: 10 };
 
-test("block page stays locked after the cooldown ends, until a reload", { todo: "DEFECT: warning.js:333-336 and :357 trust passLimitReason forever; nothing re-evaluates when nextPassAt passes, so a user who waits on the block page sees 'Next pass available at <past time>' and a dead Continue. Fix: schedule a timeout for nextPassAt - Date.now() that clears passLimitReason (or refetches getBlockContext), calls renderPassLimit and renderStaticText, and re-enables the pass options disabled at warning.js:1034. Owner: ui-ux-engineer." }, async () => {
+test("block page stays locked after the cooldown ends, until a reload", async () => {
   const p = await renderWarning({ ...LIMITED, nextPassAt: Date.now() + 250, passLimitReason: "cooldown" });
   await p.finishPause();
   assert.equal(p.$("continue").disabled, true);
@@ -477,7 +477,7 @@ test("block page: a refused grant locks every option, adopts the worker's number
 
 async function popupLine(state) {
   const document = makeLazyDocument(read("popup.html"));
-  const fn = /function renderPassLimitLine\(state\) \{[\s\S]*?\n\}\n\nfunction tOrFallback[\s\S]*?\n\}\n/.exec(read("popup.js"))[0];
+  const fn = /function renderPassLimitLine\(state\) \{[\s\S]*?\n\}\n\nfunction tOrFallback[\s\S]*?\n\}\n/.exec(read("popup.js").replace(/\r\n/g, "\n"))[0];
   const sandbox = { document, Date, Number, String, t: (k) => k };
   vm.createContext(sandbox);
   vm.runInContext(fn + "; this.run = renderPassLimitLine;", sandbox);
@@ -485,7 +485,7 @@ async function popupLine(state) {
   return document.getElementById("passLimitLine");
 }
 
-test("popup keeps saying 'Next pass available at <past time>' after that time has passed", { todo: "DEFECT: popup.js:884-889 prints the refusal for any nextPassAt, including one already in the past, and refreshStatusOnly (popup.js:629, 1 s tick) never re-renders the line, so it stays until the popup is reopened. Fix: treat the reason as cleared when nextPassAt <= Date.now() and re-render when the tick crosses nextPassAt. Owner: ui-ux-engineer." }, async () => {
+test("popup keeps saying 'Next pass available at <past time>' after that time has passed", async () => {
   const line = await popupLine({ passDailyLimit: 3, passesLeftToday: 2, passLimitReason: "cooldown", nextPassAt: Date.now() - 60 * 1000 });
   assert.doesNotMatch(line.textContent, /Next pass available/);
 });
@@ -500,10 +500,10 @@ async function androidPause(info) {
   return { page, calls, btn: page.document.getElementById("openAnyway"), msg: page.document.getElementById("passLimitMsg") };
 }
 
-test("Android 'Open anyway' stays disabled after the cooldown ends", { todo: "DEFECT: android/app/src/main/assets/web/block.js:265-277 sets a sticky `refused` flag that nothing clears, and startTimer's enable() (line 297) re-asserts it. A user who waits out the cooldown on the block screen is stuck until they leave and reopen. Fix: setTimeout at nextPassAt that sets refused=false, clears #passLimitMsg and enables the button (also in the unlock() refusal path, line 353). Owner: ui-ux-engineer (hand-written web file)." }, async () => {
-  const p = await androidPause({ passesLeftToday: 2, nextPassAt: Date.now() + 250 });
+test("Android 'Open anyway' stays disabled after the cooldown ends", async () => {
+  const p = await androidPause({ passesLeftToday: 2, nextPassAt: Date.now() + 1200 });
   assert.equal(p.btn.disabled, true);
-  await wait(700);
+  await wait(1500);
   assert.equal(p.btn.disabled, false, "cooldown over; the button must come back");
   await p.btn.dispatch("click");
   assert.deepEqual(p.calls, [5]);
