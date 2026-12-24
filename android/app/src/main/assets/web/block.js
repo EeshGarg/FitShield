@@ -38,7 +38,9 @@
   function pauseSeconds(meta) {
     if (!AB) return 0;
     const n = Number(meta.timerSeconds);
-    return meta.timerSeconds != null && Number.isFinite(n) && n >= 0 ? n : DEFAULT_TIMER_SECONDS;
+    const t = meta.timerSeconds;
+    const usable = (typeof t === "number" || (typeof t === "string" && t.trim() !== "")) && Number.isFinite(n) && n >= 0;
+    return usable ? n : DEFAULT_TIMER_SECONDS;
   }
 
   // What was blocked, in CURATED terms — the same vocabulary the extension's
@@ -310,7 +312,7 @@
   // passesLeftToday === 0 means the daily limit; otherwise it is the cooldown.
   function applyInfoLimit(meta) {
     const at = Number(meta.nextPassAt) || 0;
-    if (at > Date.now()) showRefusal(Number(meta.passesLeftToday) === 0 ? "daily-limit" : "cooldown", at);
+    if (at > Date.now()) showRefusal((typeof meta.passesLeftToday === "number" && meta.passesLeftToday === 0) ? "daily-limit" : "cooldown", at);
   }
   // unlock() answers a JSON string. Anything that is not a parsable refusal
   // (an older bridge returned nothing) is treated as granted, as before.

@@ -197,7 +197,15 @@
   let statusSig = null;
   let statusMetaDrawn = false;
   async function renderStatus() {
-    const enabled = await fs.blocking.isEnabled();
+    let enabled;
+    try {
+      enabled = await fs.blocking.isEnabled();
+    } catch (e) {
+      // The bridge could not say: state that rather than leave the placeholder.
+      $("statusText").textContent = tr("androidFailureBridgeError", "Couldn\u2019t reach the app. Try again.");
+      statusSig = null;
+      return;
+    }
     appBlockingOn = enabled;
     let a11y = false;
     try { a11y = !!(await fs.appBlocking.accessibilityEnabled()); } catch (e) {}
@@ -957,8 +965,9 @@
     // the behaviour disagreed, and only the switch was visible.
     // The master switch is the dashboard toggle (fs.blocking), not a second
     // control here. Defaults ON when absent, matching AppBlockPolicy.isEnabled.
-    const s = await fs.storage.get(["appUnlockMinutes", ...Object.values(CATS)]);
-    appBlockingOn = await fs.blocking.isEnabled();
+    let s = {};
+    try { s = await fs.storage.get(["appUnlockMinutes", ...Object.values(CATS)]); } catch (e) { /* defaults apply; the pills stay usable */ }
+    try { appBlockingOn = await fs.blocking.isEnabled(); } catch (e) { /* keep the last known state */ }
 
     document.querySelectorAll("#appBlockPanel .pill[data-cat]").forEach((pill) => {
       const key = CATS[pill.dataset.cat];
@@ -1036,8 +1045,10 @@
     let failed = false;
     try { apps = await fs.appBlocking.list(); } catch (e) { failed = true; }
     if (!Array.isArray(apps)) { apps = []; failed = true; }
+    apps = apps.filter((a) => a && typeof a === "object" && typeof a.displayName === "string" && a.displayName.trim() !== "");
     apps.sort((a, b) => String(a.displayName).localeCompare(String(b.displayName)));
-    const storedAllow = (await fs.storage.get(["appAllowBrands"])).appAllowBrands;
+    let storedAllow;
+    try { storedAllow = (await fs.storage.get(["appAllowBrands"])).appAllowBrands; } catch (e) { failed = true; }
     let allowed = new Set(Array.isArray(storedAllow) ? storedAllow : []);
     function draw() {
       const q = (search.value || "").trim().toLowerCase();
@@ -1118,16 +1129,19 @@
     renderTheme();
     renderLanguage();
     renderReset();
-    renderAppBlocking();
-    renderStatus();
-    renderStats();
+    // A bridge read that rejects must never become an unhandled rejection that
+    // stops the rest of start(); renderStatus writes its own error line.
+    const safe = (p) => Promise.resolve(p).catch(() => {});
+    safe(renderAppBlocking());
+    safe(renderStatus());
+    safe(renderStats());
     renderTiming();
     renderRecipes();
     initTilt();
 
     // Everything the poll refreshes, in one place, so the poll and the resume
     // path cannot drift apart.
-    const tick = () => { renderStatus(); renderStats(); refreshPermissionStatuses(); };
+    const tick = () => { safe(renderStatus()); safe(renderStats()); safe(refreshPermissionStatuses()); };
 
     // ONE resume refresh, and it covers all three.
     //
