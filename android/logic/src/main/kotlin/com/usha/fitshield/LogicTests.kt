@@ -583,12 +583,6 @@ private fun ledgerFrom(field: String): List<Any?> =
         }
     }
 
-private fun withZone(zone: String, body: () -> Unit) {
-    val saved = TimeZone.getDefault()
-    TimeZone.setDefault(TimeZone.getTimeZone(zone))
-    try { body() } finally { TimeZone.setDefault(saved) }
-}
-
 private fun parityTests() {
     val stream = Schedule::class.java.classLoader.getResourceAsStream("parity-cases.txt")
         ?: run { check("parity: parity-cases.txt is on the :logic classpath") { yes(false, "resource missing; run npm run gen:parity") }; return }
