@@ -105,7 +105,7 @@
     "message": "Zuia tu wakati wa saa zilizopangwa"
   },
   "popupCustomLabel": {
-    "message": "URL maalum"
+    "message": "Tovuti maalum"
   },
   "popupScheduleSubtitle": {
     "message": "Inatumika kwa bajeti ya chakula, kuagiza usiku wa manane, au saa za kazi."
@@ -135,13 +135,13 @@
     "message": "Hitilafu fulani imetokea wakati wa kufungua tovuti. Tafadhali jaribu tena."
   },
   "customizeBlocklistHeading": {
-    "message": "Customize Blocklist"
+    "message": "Binafsisha orodha ya kuzuia"
   },
   "blockingOptionsHeading": {
     "message": "Chaguzi za Kuzuia"
   },
   "customUrlsHeading": {
-    "message": "URL maalum"
+    "message": "Tovuti maalum"
   },
   "fastFoodSitesHeading": {
     "message": "Maeneo ya Chakula cha Haraka"
@@ -156,34 +156,34 @@
     "message": "Ongeza vikoa vyako na uzime kibinafsi."
   },
   "hideUrlsButton": {
-    "message": "Ficha za URL"
+    "message": "Ficha tovuti"
   },
   "showSitesButton": {
-    "message": "Onyesha Tovuti"
+    "message": "Onyesha tovuti"
   },
   "hideSitesButton": {
-    "message": "Ficha Maeneo"
+    "message": "Ficha tovuti"
   },
   "showUrlsButton": {
-    "message": "Onyesha URL"
+    "message": "Onyesha tovuti"
   },
   "fastFoodToggleTitle": {
     "message": "Washa uzuiaji wa tovuti ya chakula cha haraka"
   },
   "addCustomUrlLabel": {
-    "message": "Ongeza URL maalum iliyozuiwa"
+    "message": "Ongeza tovuti maalum ya kuzuia"
   },
   "deliveryToggleTitle": {
     "message": "Washa uzuiaji wa tovuti ya uwasilishaji"
   },
   "customToggleTitle": {
-    "message": "Washa kizuizi maalum cha URL"
+    "message": "Washa kuzuia tovuti maalum"
   },
   "customEmptyDefault": {
     "message": "Bado hakuna tovuti maalum zilizozuiwa. Ongeza kikoa kama example.com hapo juu ili kuanza kukizuia."
   },
   "customNoMatch": {
-    "message": "Hakuna URL maalum zinazolingana na utafutaji huu."
+    "message": "Hakuna tovuti maalum zinazolingana na utafutaji huu."
   },
   "customNormalizeHint": {
     "message": "Maingizo yanarekebishwa kwa vikoa na kuzuiwa kwenye kurasa zote."
@@ -204,16 +204,16 @@
     "message": "Hakuna tovuti za vyakula vya haraka zinazolingana na utafutaji huu."
   },
   "addedToBlocklist": {
-    "message": "$1 iliongezwa kwenye orodha maalum ya kuzuia."
+    "message": "$1 imeongezwa kwenye tovuti zako maalum."
   },
   "removedFromBlocklist": {
-    "message": "$1 iliondolewa kutoka kwa orodha maalum ya kuzuia."
+    "message": "$1 imeondolewa kwenye tovuti zako maalum."
   },
   "metadataHeading": {
     "message": "Kuzuia Nchi na Aina"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 tayari iko kwenye orodha ya waliozuiwa, kwa hivyo imewashwa tena."
+    "message": "$1 tayari iko kwenye tovuti zako maalum, kwa hivyo imewashwa tena."
   },
   "blockByCountryLabel": {
     "message": "Zuia kwa nchi"
@@ -222,7 +222,7 @@
     "message": "Tafuta nchi..."
   },
   "metadataIntro": {
-    "message": "Zuia vikundi vizima vya tovuti kulingana na nchi ambayo chapa inafanyia kazi au aina ya chakula inachotoa. Vitalu hivi vinaongeza kwenye tovuti yako iliyopo na vizuizi maalum-URL."
+    "message": "Zuia vikundi vizima vya tovuti kulingana na nchi ambayo chapa inafanyia kazi au aina ya chakula inachotoa. Vitalu hivi vinaongeza kwenye tovuti yako iliyopo na vizuizi vya tovuti maalum."
   },
   "blockByCountryHint": {
     "message": "Tafuta kwa jina la nchi au msimbo, k.m. \"United\" au \"US\". Kuwezesha nchi huzuia kila chapa inayotumika huko."
@@ -606,7 +606,7 @@
     "message": "Leta data na mipangilio"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Mipangilio imehamishwa."
   },
   "blockReasonDomain": {
     "message": "Tovuti"
@@ -651,7 +651,7 @@
     "message": "Weka upya kuzuia"
   },
   "resetBlockingHint": {
-    "message": "Vipima muda, ratiba, swichi za tovuti, URL maalum, na vizuizi vya nchi/kategoria."
+    "message": "Vipima muda, ratiba, swichi za tovuti, tovuti maalum, na vizuizi vya nchi/kategoria."
   },
   "resetAppearanceButton": {
     "message": "Weka upya muonekano"
@@ -681,7 +681,7 @@
     "message": "Uweke upya FitShield kiwandani? Hii hufuta mipangilio yote, tovuti maalum, na takwimu kwenye kifaa hiki. Haiwezi kutenduliwa."
   },
   "confirmRemoveCustomSite": {
-    "message": "Uondoe $1 kutoka kwenye orodha yako maalum ya kuzuia?"
+    "message": "Ondoa $1 kwenye tovuti zako maalum?"
   },
   "resetDoneNotice": {
     "message": "Imekamilika. Inapakia upya…"
@@ -699,7 +699,7 @@
     "message": "Chagua lugha yako"
   },
   "welcomeLangBody": {
-    "message": "Hii huweka lugha ya kibubujiko, mipangilio na skrini ya kuzuia ya FitShield."
+    "message": "Hii huweka lugha ya kibubujiko, mipangilio na ukurasa wa kuzuia wa FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Chagua mandhari"
@@ -798,7 +798,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Chakula cha Kikorea"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -879,7 +879,7 @@
     "message": "Kuagiza ukumbini"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 imeongezwa, na URL Maalum zimewashwa ili izuiwe."
+    "message": "$1 imeongezwa, na Tovuti Maalum zimewashwa ili izuiwe."
   },
   "customSiteSaveFailed": {
     "message": "Imeshindwa kuhifadhi tovuti hiyo. Orodha yako ya kuzuia haikubadilishwa."
