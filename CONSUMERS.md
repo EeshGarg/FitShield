@@ -14,7 +14,7 @@ connection to any FitShield server.
 
 **It does**
 
-- Pause you before you reach thousands of delivery and fast-food sites (2,505 brands in 111 markets).
+- Pause you before you reach thousands of delivery and fast-food sites (2,500 brands in 111 markets).
 - Offer an at-home alternative: 88 ideas, from full recipes to five-minute fixes.
 - Let you pick how firm it is: pause length, how long a site stays open after you continue, and the hours it is active.
 - Keep private, on-device counts of how often it stepped in.
@@ -123,7 +123,7 @@ being blocked, switch it off in Customize blocklist.
 
 ## The Android app
 
-The app pauses food-delivery and fast-food **apps** on your phone (1,512 app
+The app pauses food-delivery and fast-food **apps** on your phone (1,508 app
 packages are bundled). It does not block websites; use Firefox for Android with
 the extension for that.
 
