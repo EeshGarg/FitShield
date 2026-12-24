@@ -681,11 +681,26 @@ async function pruneStoredRepeatHistory(settings) {
   }
 }
 
+// The passes that are in force right now. "Block everything until tomorrow"
+// outranks a "pause everything" pass: grantPass already refuses a NEW one while
+// the override lasts, but a pause the user took before pressing the button kept
+// winning, so blocking stayed off until the pause ran out while Settings said
+// "Blocking everything until tomorrow". The pause is not deleted; it is simply
+// not honoured while the override lasts, and both expire on their own.
+// Site and category passes still work, as grantPass promises.
+function passesInForce(settings, tabs) {
+  const live = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
+
+  return FitShieldCore.scheduleOverrideActive(settings.schedule, Date.now())
+    ? live.filter((pass) => pass.scope !== "all")
+    : live;
+}
+
 async function refreshBlockingState() {
   const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
-  const activePasses = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
+  const activePasses = passesInForce(settings, tabs);
   const hasActiveSites = getRuleCatalog(settings).length > 0;
 
   // A domain can appear in more than one bucket (doordash.com is listed as both
@@ -1732,7 +1747,7 @@ async function getBlockState() {
   const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
-  const passes = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
+  const passes = passesInForce(settings, tabs);
   const passLimit = await readPassLimitState(settings);
 
   await expirePendingAlternatives();
