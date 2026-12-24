@@ -304,6 +304,11 @@ async function getSettingsAndRaw() {
   await ensureBlocklistsLoaded();
 
   const raw = await chrome.storage.local.get(SETTINGS_KEYS);
+  // Tighten-now / loosen-at-midnight (see resolvePassLimits). readSettings
+  // already reports the limits in force; this makes storage agree, so a direct
+  // write of a looser value is held instead of silently honoured, and a pending
+  // change that has come due is applied, on every read and on the safety alarm.
+  await persistPassLimits(raw);
   const settings = FitShieldCore.readSettings(raw);
 
   // readSettings has already normalized customSites through core. This used to
@@ -934,6 +939,7 @@ async function getBlockContext(siteKey, options) {
     passDurationMinutes: settings.passDurationMinutes,
     passDailyLimit: settings.passDailyLimit,
     passCooldownMinutes: settings.passCooldownMinutes,
+    passLimitPending: settings.passLimitPending || null,
     ...(await readPassLimitState(settings)),
     frictionProfile: settings.frictionProfile,
     askIntent: settings.askIntent,
@@ -1036,6 +1042,8 @@ let revokeGeneration = 0;
 // rule. Deliberately NOT cleared by observeClock's backward-step revoke: the
 // step removes live passes, never the record that they were granted.
 const PASS_LEDGER_KEY = "passLedger";
+const PASS_LIMIT_ENFORCED_KEY = "passLimitEnforced";
+const PASS_LIMIT_PENDING_KEY = "passLimitPending";
 const CLOCK_HIGH_WATER_KEY = "clockHighWater";
 const CLOCK_STEP_TOLERANCE_MS = 60 * 1000;
 const CLOCK_HIGH_WATER_WRITE_MS = 30 * 1000;
@@ -1513,7 +1521,9 @@ async function grantPass(request) {
     // ordered. Ending a pass early does not touch it, so it never refunds.
     // The clock high-water mark is seeded in this same write so a later
     // backward clock step can be detected while the pass lives.
-    const limited = settings.passDailyLimit > 0 || settings.passCooldownMinutes > 0;
+    // A pending loosening counts too: the limit is still in force until it lands.
+    const limited =
+      settings.passDailyLimit > 0 || settings.passCooldownMinutes > 0 || !!settings.passLimitPending;
     const grantedAt = Date.now();
 
     await chrome.storage.local.set(
@@ -1597,6 +1607,125 @@ async function readPassLimitState(settings) {
     nextPassAt: verdict.nextPassAt,
     passLimitReason: verdict.ok ? "" : verdict.reason
   };
+}
+
+// ---------------------------------------------------------------------------
+// Pass limit changes: tighten now, loosen at the next local midnight
+// ---------------------------------------------------------------------------
+// One chain for every write to the limit keys, so a read-time reconcile, a
+// setPassLimits message and an import cannot interleave their read-modify-write.
+let limitChain = Promise.resolve();
+
+function queueLimitUpdate(task) {
+  const next = limitChain.catch(() => {}).then(task);
+  limitChain = next.catch(() => {});
+  return next;
+}
+
+const PASS_LIMIT_KEYS = ["passDailyLimit", "passCooldownMinutes", PASS_LIMIT_ENFORCED_KEY, PASS_LIMIT_PENDING_KEY];
+
+async function writePassLimits(result) {
+  const effective = result.effective;
+  const set = {
+    passDailyLimit: effective.passDailyLimit,
+    passCooldownMinutes: effective.passCooldownMinutes,
+    [PASS_LIMIT_ENFORCED_KEY]: {
+      passDailyLimit: effective.passDailyLimit,
+      passCooldownMinutes: effective.passCooldownMinutes
+    }
+  };
+
+  if (result.pending) {
+    set[PASS_LIMIT_PENDING_KEY] = result.pending;
+    await chrome.storage.local.set(set);
+  } else {
+    await chrome.storage.local.set(set);
+    await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
+  }
+}
+
+// Make storage agree with the limits in force. `raw` is what the caller just
+// read; the work is redone from storage inside the chain. Idempotent.
+async function persistPassLimits(raw) {
+  const first = FitShieldCore.resolvePassLimits({
+    stored: raw,
+    enforced: raw[PASS_LIMIT_ENFORCED_KEY],
+    pending: raw[PASS_LIMIT_PENDING_KEY],
+    now: Date.now()
+  });
+
+  if (!first.changed) {
+    return;
+  }
+
+  await queueLimitUpdate(async () => {
+    const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
+    const result = FitShieldCore.resolvePassLimits({
+      stored: current,
+      enforced: current[PASS_LIMIT_ENFORCED_KEY],
+      pending: current[PASS_LIMIT_PENDING_KEY],
+      now: Date.now()
+    });
+
+    if (result.changed) {
+      await writePassLimits(result);
+    }
+
+    // Keep the caller's snapshot in step with what was just written.
+    raw.passDailyLimit = result.effective.passDailyLimit;
+    raw.passCooldownMinutes = result.effective.passCooldownMinutes;
+    raw[PASS_LIMIT_ENFORCED_KEY] = { ...result.effective };
+
+    if (result.pending) {
+      raw[PASS_LIMIT_PENDING_KEY] = result.pending;
+    } else {
+      delete raw[PASS_LIMIT_PENDING_KEY];
+    }
+  });
+}
+
+/**
+ * setPassLimits {passDailyLimit, passCooldownMinutes}. Values are clamped; a
+ * field that is missing or not a number keeps the value in force. Stricter
+ * values apply at once (and cancel a stale pending change for that field),
+ * looser ones are held in `passLimitPending` until the next local midnight.
+ */
+async function setPassLimits(request) {
+  const input = request && typeof request === "object" ? request : {};
+
+  if (input.preview === true) {
+    return { ok: true, preview: true };
+  }
+
+  await ensureMigrated();
+
+  return queueLimitUpdate(async () => {
+    const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
+    const now = Date.now();
+    const settled = FitShieldCore.resolvePassLimits({
+      stored: current,
+      enforced: current[PASS_LIMIT_ENFORCED_KEY],
+      pending: current[PASS_LIMIT_PENDING_KEY],
+      now
+    });
+    const given = (value) => typeof value === "number" && Number.isFinite(value);
+    const result = FitShieldCore.resolvePassLimits({
+      stored: {
+        passDailyLimit: given(input.passDailyLimit) ? input.passDailyLimit : settled.effective.passDailyLimit,
+        passCooldownMinutes: given(input.passCooldownMinutes)
+          ? input.passCooldownMinutes
+          : settled.effective.passCooldownMinutes
+      },
+      enforced: settled.effective,
+      pending: settled.pending,
+      now,
+      explicit: true
+    });
+
+    await writePassLimits(result);
+
+    return { ok: true, effective: result.effective, pending: result.pending };
+  });
 }
 
 async function getBlockState() {
@@ -1919,6 +2048,7 @@ const HANDLERS = {
   // the one surface reachable without the redirect token, so a handler that
   // ignores it is the one place a page could write.
   revokeAllPasses: (message) => revokeAllPasses(message),
+  setPassLimits: (message) => setPassLimits(message),
   recordInterruption: (message) => recordEvent("interruptions", message),
   recordLeft: (message) => recordEvent("left", message),
   recordBlockedBrand: (message) => recordBlockedBrand(message.meta, message),
@@ -2016,7 +2146,8 @@ const WEB_FORGEABLE = new Set([
   "recordAlternativeDismissed",
   "markAlternativeMade",
   "grantPass",
-  "revokeAllPasses"
+  "revokeAllPasses",
+  "setPassLimits"
 ]);
 
 /**

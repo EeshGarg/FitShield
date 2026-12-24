@@ -201,10 +201,12 @@
     const limit = normalizePassDailyLimit(config.passDailyLimit);
     const cooldownMinutes = normalizePassCooldownMinutes(config.passCooldownMinutes);
     const dayStart = localMidnight(at, 0);
-    const counted = normalizePassLedger(ledger).filter(
-      (stamp) => stamp >= dayStart && stamp <= at + PASS_LEDGER_FUTURE_MS
-    );
-    const latest = counted.length ? Math.max(...counted) : 0;
+    // Every in-bound entry (the ledger keeps yesterday and today) decides the
+    // cooldown, so a 23:50 grant still holds at 00:05; only today's entries
+    // count toward the daily limit.
+    const inBounds = normalizePassLedger(ledger).filter((stamp) => stamp <= at + PASS_LEDGER_FUTURE_MS);
+    const counted = inBounds.filter((stamp) => stamp >= dayStart);
+    const latest = inBounds.length ? Math.max(...inBounds) : 0;
     const used = counted.length;
     const resetsAt = localMidnight(Math.max(at, latest), 1);
     const cooldownEnd = cooldownMinutes > 0 && latest ? latest + cooldownMinutes * 60 * 1000 : 0;
@@ -238,6 +240,146 @@
       .filter((stamp) => stamp >= keepFrom)
       .concat([Math.floor(at)])
       .slice(-PASS_LEDGER_MAX);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Tighten now, loosen at the next local midnight
+  // ---------------------------------------------------------------------------
+  //
+  // A limit that can be switched off and back on, or a cooldown zeroed, is not a
+  // limit. So a change that makes either setting STRICTER (a higher cooldown, a
+  // lower non-zero daily limit, or a limit where there was none) applies at
+  // once, and one that LOOSENS it (a lower cooldown, a higher limit, no limit)
+  // is held as `passLimitPending` and applies at the next local midnight. The
+  // values in force are remembered in `passLimitEnforced`, which is what lets a
+  // direct storage write (an old settings page, an import, a profile edited by
+  // hand) be recognised as a loosening and held the same way.
+  //
+  // Residual limit, stated plainly: stepping the clock FORWARD past local
+  // midnight applies a pending change early, exactly as it starts a new day for
+  // the ledger above. No offline, permission-free design can tell that from
+  // time passing. An `effectiveAt` more than 49 hours away (a time zone hop, a
+  // hand-edited value) is pulled back to the next local midnight.
+  const PASS_LIMIT_PENDING_MAX_MS = 49 * 60 * 60 * 1000;
+
+  function passLimitPair(source) {
+    const o = safeObject(source);
+    return {
+      limit: normalizePassDailyLimit(o.passDailyLimit),
+      cooldown: normalizePassCooldownMinutes(o.passCooldownMinutes)
+    };
+  }
+
+  function isPassLimitPairShape(value) {
+    const o = value && typeof value === "object" && !Array.isArray(value) ? value : null;
+    return !!o && typeof o.passDailyLimit === "number" && Number.isFinite(o.passDailyLimit) &&
+      typeof o.passCooldownMinutes === "number" && Number.isFinite(o.passCooldownMinutes);
+  }
+
+  // null, or { passDailyLimit, passCooldownMinutes, effectiveAt }. Malformed
+  // values read as no pending change: the safe direction, the stricter values
+  // already in force simply stay.
+  function normalizePassLimitPending(value, now) {
+    if (!isPassLimitPairShape(value)) {
+      return null;
+    }
+
+    const at = Number.isFinite(num(now)) ? num(now) : Date.now();
+    const nextMidnight = localMidnight(at, 1);
+    const raw = value.effectiveAt;
+    const effectiveAt =
+      typeof raw === "number" && Number.isFinite(raw) && raw > 0 && raw <= at + PASS_LIMIT_PENDING_MAX_MS
+        ? Math.floor(raw)
+        : nextMidnight;
+
+    return {
+      passDailyLimit: normalizePassDailyLimit(value.passDailyLimit),
+      passCooldownMinutes: normalizePassCooldownMinutes(value.passCooldownMinutes),
+      effectiveAt
+    };
+  }
+
+  /**
+   * Pure. Decide the limits in force.
+   *   stored    the values currently in storage (or, with `explicit`, the ones
+   *             the user just asked for): { passDailyLimit, passCooldownMinutes }
+   *   enforced  the values last put in force (absent = adopt `stored`)
+   *   pending   the stored passLimitPending (any shape; malformed reads as none)
+   *   explicit  true when `stored` is an explicit request (setPassLimits, an
+   *             import): a field equal to the one in force then also cancels a
+   *             pending change for that field.
+   * Returns { effective: {passDailyLimit, passCooldownMinutes}, pending, changed }
+   * where `changed` says storage should be rewritten.
+   */
+  function resolvePassLimits(input) {
+    const o = safeObject(input);
+    const at = Number.isFinite(num(o.now)) ? num(o.now) : Date.now();
+    const explicit = o.explicit === true;
+    let stored = passLimitPair(o.stored);
+    let eff = isPassLimitPairShape(o.enforced) ? passLimitPair(o.enforced) : { ...stored };
+    let pending = normalizePassLimitPending(o.pending, at);
+
+    // Due: the pending values become the values in force. Nothing else is
+    // compared this round, so a stale stored value cannot undo the release.
+    if (pending && pending.effectiveAt <= at) {
+      eff = { limit: pending.passDailyLimit, cooldown: pending.passCooldownMinutes };
+      stored = { ...eff };
+      pending = null;
+    }
+
+    let held = pending ? { limit: pending.passDailyLimit, cooldown: pending.passCooldownMinutes } : null;
+    let effectiveAt = pending ? pending.effectiveAt : localMidnight(at, 1);
+
+    const limitLooser = eff.limit > 0 && (stored.limit === 0 || stored.limit > eff.limit);
+    const cooldownLooser = stored.cooldown < eff.cooldown;
+
+    if (stored.limit !== eff.limit) {
+      if (limitLooser) {
+        held = held || { limit: eff.limit, cooldown: eff.cooldown };
+        held.limit = stored.limit;
+      } else {
+        eff.limit = stored.limit;
+        if (held) held.limit = eff.limit;
+      }
+    } else if (explicit && held) {
+      held.limit = eff.limit;
+    }
+
+    if (stored.cooldown !== eff.cooldown) {
+      if (cooldownLooser) {
+        held = held || { limit: eff.limit, cooldown: eff.cooldown };
+        held.cooldown = stored.cooldown;
+      } else {
+        eff.cooldown = stored.cooldown;
+        if (held) held.cooldown = eff.cooldown;
+      }
+    } else if (explicit && held) {
+      held.cooldown = eff.cooldown;
+    }
+
+    if (held && held.limit === eff.limit && held.cooldown === eff.cooldown) {
+      held = null;
+    }
+
+    const nextPending = held
+      ? { passDailyLimit: held.limit, passCooldownMinutes: held.cooldown, effectiveAt }
+      : null;
+    const before = o.pending === undefined || o.pending === null ? null : o.pending;
+    const storedNow = passLimitPair(o.stored);
+    const enforcedNow = isPassLimitPairShape(o.enforced) ? passLimitPair(o.enforced) : null;
+    const changed =
+      JSON.stringify(nextPending) !== JSON.stringify(before) ||
+      eff.limit !== storedNow.limit ||
+      eff.cooldown !== storedNow.cooldown ||
+      (enforcedNow
+        ? eff.limit !== enforcedNow.limit || eff.cooldown !== enforcedNow.cooldown
+        : eff.limit > 0 || eff.cooldown > 0);
+
+    return {
+      effective: { passDailyLimit: eff.limit, passCooldownMinutes: eff.cooldown },
+      pending: nextPending,
+      changed
+    };
   }
 
   // ===========================================================================
@@ -2114,6 +2256,8 @@
     "passDurationMinutes",
     "passDailyLimit",
     "passCooldownMinutes",
+    "passLimitEnforced",
+    "passLimitPending",
     "frictionProfile",
     "askIntent",
     "repeatFrictionEnabled",
@@ -2178,6 +2322,14 @@
     // reading the key back here, together.
     const repeatWindowMinutes = DEFAULT_REPEAT_WINDOW_MINUTES;
 
+    // The limits in force: tightening applied, loosening held until midnight.
+    const passLimits = resolvePassLimits({
+      stored: { passDailyLimit: get("passDailyLimit"), passCooldownMinutes: get("passCooldownMinutes") },
+      enforced: get("passLimitEnforced"),
+      pending: get("passLimitPending"),
+      now: Date.now()
+    });
+
     const schedule = isPlainObject(get("schedule"))
       ? normalizeSchedule(get("schedule"))
       : normalizeSchedule(scheduleFromLegacy(source));
@@ -2187,8 +2339,9 @@
       enabled: get("enabled") !== false,
       timerSeconds: normalizeTimerSeconds(get("timerSeconds")),
       passDurationMinutes: normalizePassDurationMinutes(get("passDurationMinutes")),
-      passDailyLimit: normalizePassDailyLimit(get("passDailyLimit")),
-      passCooldownMinutes: normalizePassCooldownMinutes(get("passCooldownMinutes")),
+      passDailyLimit: passLimits.effective.passDailyLimit,
+      passCooldownMinutes: passLimits.effective.passCooldownMinutes,
+      passLimitPending: passLimits.pending,
 
       frictionProfile: FRICTION_PROFILE_IDS.includes(get("frictionProfile"))
         ? get("frictionProfile")
@@ -2297,6 +2450,8 @@
     normalizePassCooldownMinutes,
     normalizePassLedger,
     evaluatePassLimit,
+    resolvePassLimits,
+    normalizePassLimitPending,
     appendPassLedger,
 
     // friction
