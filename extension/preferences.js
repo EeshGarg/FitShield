@@ -785,8 +785,15 @@
     { value: "suggest-alternative", labelKey: "reportSuggestAlternative" }
   ];
 
-  // The settings page does not load the alternatives catalog (it has no need
-  // to), so this is best-effort and never a hard dependency.
+  // The version of the alternatives catalog: what ties a "broken alternative" or
+  // "bad instructions" report to the data it was about. Best-effort and never a
+  // hard dependency.
+  //
+  // Settings did not load recipes.js, and nothing here ever asked it to load the
+  // catalog, so every report copied from Settings said "Catalog version: not
+  // loaded". settings.html now loads recipes.js, and wireReport asks it for the
+  // packaged catalog once (a file inside the extension, the same read the block
+  // page makes) and re-renders the report when it arrives.
   function catalogVersion() {
     try {
       const catalog = typeof FitShieldRecipes !== "undefined" ? FitShieldRecipes.getCatalog() : null;
@@ -897,6 +904,10 @@
     // FitShield never transmits anything.
 
     renderReport();
+
+    if (typeof FitShieldRecipes !== "undefined" && typeof FitShieldRecipes.loadCatalog === "function") {
+      FitShieldRecipes.loadCatalog().then(renderReport, () => {});
+    }
   }
 
   // ---------------------------------------------------------------------------
