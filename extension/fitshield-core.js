@@ -1456,8 +1456,8 @@
 
     // Accept a pasted URL as well as a bare domain.
     const withoutScheme = text.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
-    // Drop path/query/fragment, then userinfo ("user:pw@") and a trailing ":port".
-    let host = withoutScheme.split(/[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
+    // Drop path/query/fragment (and "\\" after a scheme, per WHATWG), userinfo, ":port".
+    let host = withoutScheme.split(withoutScheme !== text ? /[/\\?#]/ : /[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
     // Same fixed-point rule as the canonical normalizeHostname (FS Engine/
     // hostnames.js): "www.www.a.com" must settle in one call, so strip repeated
     // "www." prefixes and trailing dots until nothing changes.

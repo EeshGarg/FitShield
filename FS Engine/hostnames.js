@@ -53,7 +53,12 @@ function normalizeHostnameOnce(hostname) {
   }
 
   // Drop any path, query, fragment or port that slipped through.
-  host = host.split("/")[0].split("?")[0].split("#")[0].split(":")[0];
+  // Order matters: cut the path first, then userinfo (everything up to the last
+  // "@"), then the port. Splitting on ":" first let "kfc.com:pw@evil.com" match
+  // kfc.com. A backslash is a path separator, as in WHATWG URL parsing.
+  host = host.replace(/^[a-z][a-z0-9+.-]*:\/\//, "").split(/[/\\?#]/)[0];
+  host = host.replace(/^.*@/, "");
+  host = host.startsWith("[") && host.includes("]") ? host.slice(0, host.indexOf("]") + 1) : host.split(":")[0];
   host = host.replace(/[\s.]+$/, ""); // trailing dot(s) and whitespace
   host = host.replace(/^(?:www\.)+/, "");
 

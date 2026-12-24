@@ -847,8 +847,9 @@ async function refreshBlockingState(attempt = 0) {
       return;
     }
 
-    // Stable sort: ties keep catalog order (the user's own toggles and sites first).
-    rules.sort((x, y) => y.priority - x.priority);
+    // Custom sites survive before catalog brands, then higher priority; stable sort.
+    const mine = (rule) => rule.action.redirect.url.includes("?site=custom-");
+    rules.sort((x, y) => mine(y) - mine(x) || y.priority - x.priority);
     rules.length = ruleCap;
     capNote = ` (browser limit ${ruleCap}: lower-priority rules left out)`;
   }
@@ -868,12 +869,10 @@ async function refreshBlockingState(attempt = 0) {
       throw error;
     }
 
-    const undotted = rules.map((rule) => ({
+    const undot = (list) => list.filter((domain) => !domain.endsWith("."));
+    const undotted = rules.map(({ condition: { excludedRequestDomains: ex = [], ...c }, ...rule }) => ({
       ...rule,
-      condition: {
-        ...rule.condition,
-        requestDomains: rule.condition.requestDomains.filter((domain) => !domain.endsWith("."))
-      }
+      condition: { ...c, requestDomains: undot(c.requestDomains), ...(undot(ex).length ? { excludedRequestDomains: undot(ex) } : {}) }
     }));
 
     try {
