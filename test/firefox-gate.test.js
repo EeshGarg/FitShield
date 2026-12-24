@@ -445,6 +445,6 @@ test("the launcher never pipes stdout (an undrained pipe blocks Firefox) and nev
   assert.notEqual(record.options.stdio[1], "pipe", "stdout nobody reads fills and stalls the child on Windows");
   const flag = record.args.find((arg) => arg.startsWith("--remote-debugging-port="));
   const port = Number(flag.split("=")[1]);
-  assert.ok(port > 0 && port !== 9500 + (process.pid % 400), "the port comes from the OS, so parallel runs cannot collide");
+  assert.equal(port, 0, "Firefox picks its own port (read back from its stderr); a port chosen then released is a check-then-use race");
   assert.ok(bidi.launchCount() >= 1);
 });

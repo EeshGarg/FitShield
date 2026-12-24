@@ -31,3 +31,33 @@ test("newPage works after the previous page was closed", { skip: binary ? false 
     await ff.close();
   }
 });
+
+test("six concurrent sessions never share a Firefox or each other's contexts", { skip: binary ? false : "Firefox not found", timeout: 280000 }, async () => {
+  const sessions = await Promise.all(Array.from({ length: 6 }, () => bidi.launchFirefox({ binary })));
+  try {
+    const pages = await Promise.all(sessions.map((ff) => ff.newPage()));
+    const own = pages.map((p) => p.context);
+    assert.equal(new Set(own).size, 6, "every session must get its own context ids");
+
+    for (let round = 0; round < 3; round += 1) {
+      // Every session opens, uses and closes pages at the same time.
+      await Promise.all(sessions.map(async (ff, i) => {
+        const p = await ff.newPage();
+        await p.goto("about:blank", 0);
+        assert.equal(await p.evaluate(String(i)), i);
+        await p.close();
+      }));
+    }
+
+    // Closing one session's page must not touch any other session's contexts.
+    await pages[0].close();
+    for (let i = 1; i < sessions.length; i += 1) {
+      const { contexts } = await sessions[i].send("browsingContext.getTree", {});
+      const ids = contexts.map((c) => c.context);
+      assert.ok(ids.includes(own[i]), "session " + i + " lost its page");
+      assert.ok(!ids.includes(own[0]), "session " + i + " can see another session's context: shared Firefox");
+    }
+  } finally {
+    await Promise.all(sessions.map((ff) => ff.close().catch(() => {})));
+  }
+});

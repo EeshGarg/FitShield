@@ -102,18 +102,6 @@ function liveCount() {
   return liveProcs.size;
 }
 
-/** Ask the OS for a free loopback port; parallel runs cannot share a pid-derived one. */
-function freePort() {
-  return new Promise((resolve, reject) => {
-    const server = require("net").createServer();
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => {
-      const { port } = server.address();
-      server.close(() => resolve(port));
-    });
-  });
-}
-
 // One WebSocket attempt, bounded: an upgrade that a loaded machine never
 // completes neither opens nor errors, and awaiting it unbounded hangs forever.
 function openSocket(url, timeoutMs) {
@@ -214,10 +202,14 @@ async function launchFirefox({
     throw error;
   }
 
-  // Ask the OS for a free port. A pid-derived one collided when several runs
-  // started at once, and a run that connected to ANOTHER run's Firefox then
-  // fought it for the BiDi session.
-  const chosen = port || (await freePort());
+  // Port 0: Firefox binds a free port itself and announces the one it got on
+  // stderr ("WebDriver BiDi listening on ws://127.0.0.1:PORT"). Picking a port
+  // here and releasing it before Firefox bound it was a check-then-use race:
+  // under parallel suites a second launch could be answered by ANOTHER
+  // harness's Firefox and the two sessions then discarded each other's
+  // contexts. Reading the port from our own child's stderr removes the race.
+  // An explicit `port` (tests with a stand-in server) is used as given.
+  let chosen = port || 0;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "fs-bidi-"));
   let proc = null;
   let ws = null;
@@ -290,6 +282,10 @@ async function launchFirefox({
   if (proc.stderr) {
     proc.stderr.on("data", (chunk) => {
       stderr = (stderr + chunk.toString()).slice(-4000);
+      if (!chosen) {
+        const m = /WebDriver BiDi listening on ws:\/\/[^\s:]+:(\d+)/.exec(stderr);
+        if (m) chosen = Number(m[1]);
+      }
     });
   }
 
@@ -299,6 +295,16 @@ async function launchFirefox({
   // The Remote Agent needs a moment; retry the socket rather than guessing one
   // sleep long enough for every machine. Each attempt and the whole phase are bounded.
   for (;;) {
+    if (!chosen) {
+      if (exited === null && Date.now() <= startupDeadline) {
+        await sleep(100);
+        continue;
+      }
+      if (exited === null) {
+        throw new Error(`Firefox never announced its BiDi port within ${startupTimeoutMs}ms (step: port announce).\n${stderr}`);
+      }
+    }
+
     if (exited !== null) {
       throw new Error(`Firefox exited (${exited}) before the Remote Agent answered on ${chosen}.\n${stderr}`);
     }
@@ -448,6 +454,17 @@ async function launchFirefox({
 
   let anchor = (await topLevel())[0] || null;
 
+  async function diagnostics() {
+    let tree = "unavailable";
+    try {
+      const { contexts } = await send("browsingContext.getTree", {}, 5000);
+      tree = JSON.stringify((contexts || []).map((c) => [String(c.context).slice(0, 8), c.url]));
+    } catch (e) {
+      tree = `getTree failed: ${e.message}`;
+    }
+    return `\n  [bidi diagnostics] anchor=${anchor} firefoxPid=${proc && proc.pid} port=${chosen} topLevel=${tree}`;
+  }
+
   async function reanchor(forceWindow) {
     const alive = forceWindow ? [] : await topLevel();
     if (alive.length) return alive[0];
@@ -487,7 +504,10 @@ async function launchFirefox({
           break;
         } catch (error) {
           const answered = /^browsingContext\.create: /.test(error.message);
-          if (!answered || Date.now() > createDeadline) throw error;
+          if (!answered || Date.now() > createDeadline) {
+            if (answered) error.message += await diagnostics();
+            throw error;
+          }
           if (/no such frame|Discarded|does no longer exist/i.test(error.message)) {
             // First re-anchor on a surviving context; if that is discarded too
             // (startup window swap), open a fresh window instead.
