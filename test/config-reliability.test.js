@@ -219,7 +219,10 @@ test("regression: Android import is key-filtered, excludes device-local state an
   assert.match(importBody, /require\(bytes\.size <= MAX_IMPORT_BYTES\)/);
   assert.match(importBody, /accepted\.size >= MAX_IMPORT_KEYS\) break/);
   assert.match(importBody, /optString\("_type"\) == "fitshield-settings-backup"/);
-  assert.match(importBody, /optInt\("schema", 1\) <= IMPORT_MAX_SCHEMA/);
+  // Read as a double: optInt would wrap a huge schema to 1 and let a newer format through.
+  assert.match(importBody, /val schema = backup\.optDouble\("schema", 1\.0\)/);
+  assert.match(importBody, /require\(schema <= IMPORT_MAX_SCHEMA\)/);
+  assert.doesNotMatch(importBody, /optInt\("schema"/);
   assert.match(mainActivity, /MAX_IMPORT_BYTES = 2 \* 1024 \* 1024/);
   for (const k of ["appUnlocks", "keepAliveEnabled", "passes", "siteBypasses"]) {
     assert.ok(settingsJson.includes(`"${k}"`), `${k} must be device-local`);
@@ -233,7 +236,7 @@ test("regression: Android import JSON-quotes bare strings (typed/extension) and 
   // encodeForStore(checked, false), so a typed String is JSON-quoted, never stored bare.
   assert.match(importBody, /if \(legacy && raw is String && SettingsJson\.isJsonText\(raw\)\) raw = SettingsJson\.parseStored\(raw\)/);
   assert.match(importBody, /accepted\[key\] = encodeForStore\(checked, false\)/);
-  assert.match(importBody, /val legacy = backup\.optString\("valueFormat"\) != "typed" &&\s*backup\.optInt\("schema", 1\) == 1 && !backup\.has\("keyCount"\)/);
+  assert.match(importBody, /val legacy = backup\.optString\("valueFormat"\) != "typed" &&\s*schema == 1\.0 && !backup\.has\("keyCount"\)/);
   assert.match(exportBody, /\.put\("valueFormat", "typed"\)/);
   assert.match(exportBody, /\.put\("keyCount", settings\.length\(\)\)/);
   assert.match(exportBody, /SettingsJson\.parseStored\(s\)/);
