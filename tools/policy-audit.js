@@ -183,6 +183,16 @@ function policyAudit(paths = {}) {
     reporter.fail(`CLAUDE.md must point at ${eng.parallelism_findings_doc}`);
   }
 
+  const tracker = policy.scope && policy.scope.workout_tracker_exploration;
+
+  if (!tracker || tracker.merge_to_main_requires_owner_decision !== true || tracker.branches_only !== "rapid-fire/") {
+    reporter.fail("policy scope.workout_tracker_exploration must be limited to rapid-fire/ branches and require an owner decision to merge");
+  }
+
+  if (!/workout-tracker exploration/i.test(governance) || !/rapid-fire\/\.\.\./.test(governance)) {
+    reporter.fail("CLAUDE.md section 6 no longer states the workout-tracker exploration limits");
+  }
+
   const gitignorePath = paths.gitignoreFile || path.join(ROOT, ".gitignore");
 
   if (fs.existsSync(gitignorePath)) {

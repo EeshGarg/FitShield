@@ -228,7 +228,14 @@ A green suite is necessary, not sufficient. Reason about behaviour.
 - **Never silently reset user data.** Migrations are idempotent, versioned, and
   safe on missing or malformed input.
 - **Scope discipline.** FitShield is a blocker and a decision-friction tool. It is
-  not a fitness app, calorie tracker, meal planner, or social product.
+  not a fitness app, calorie tracker, meal planner, or social product. The shipped
+  extension and Android app stay in that scope.
+- **Workout-tracker exploration.** As of 2026-12-24 the owner authorizes exploring
+  a free, open-source, local-first workout tracker (exercises, sets, reps, weight,
+  routines, history, personal records) on `rapid-fire/...` experiment branches
+  only. It obeys every invariant (no network, telemetry, accounts or dependencies,
+  no new extension permissions, no silent data loss) and merges to `main` only on
+  an owner decision about where it lives (inside FitShield or a sibling app).
 
 ---
 

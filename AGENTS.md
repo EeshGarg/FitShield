@@ -18,6 +18,7 @@ Pointer for coding agents other than Claude Code (Codex, Cursor, Copilot and so 
 ## Also standing
 
 - Adversarial testing, concurrency only with measurement (`docs/PARALLELISM.md`), native Linux verification, bounded resource use with no idle daemons, local-only automation surfaces and prioritised architectural debt are defined in `CLAUDE.md` section 7.
+- A local-first workout-tracker exploration is allowed on `rapid-fire/...` branches only; it never merges to `main` without an owner decision (`CLAUDE.md` section 6).
 - Scratch output stays inside the repo's ignored folders. `/reports/` and `/competitors/` are local, non-public working notes.
 
 ## Verify before finishing

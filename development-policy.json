@@ -92,6 +92,14 @@
     "telemetry_allowed": false,
     "may_reset_user_data_silently": false
   },
+  "scope": {
+    "shipped_products_scope": "blocker-and-decision-friction",
+    "workout_tracker_exploration": {
+      "authorized": "2026-12-24",
+      "branches_only": "rapid-fire/",
+      "merge_to_main_requires_owner_decision": true
+    }
+  },
   "engineering": {
     "_note": "CLAUDE.md sections 7 and 8. Active engineering inside the product scope and invariants; maturity labels follow evidenced criteria in docs/MATURITY.md.",
     "mode": "active",
