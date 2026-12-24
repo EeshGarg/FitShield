@@ -1915,19 +1915,23 @@ chrome.runtime.onStartup.addListener(() => {
 });
 
 // Tab-scoped passes end when their tab does.
+//
+// On the pass chain, like every other writer of `passes`. This read and wrote
+// the list on its own, so a tab closing while "End all passes" or a new grant
+// was in flight could write back a list read before that change: a revoked pass
+// came back, or a pass just granted in another tab was dropped and that tab was
+// blocked again on the page it had just been let through to.
 chrome.tabs.onRemoved.addListener((tabId) => {
-  chrome.storage.local
-    .get(["passes"])
-    .then(({ passes }) => {
-      const list = Array.isArray(passes) ? passes : [];
+  queuePassUpdate(async () => {
+    const { passes } = await chrome.storage.local.get(["passes"]);
+    const list = Array.isArray(passes) ? passes : [];
 
-      if (!list.some((pass) => pass && pass.tabId === tabId)) {
-        return null;
-      }
+    if (!list.some((pass) => pass && pass.tabId === tabId)) {
+      return;
+    }
 
-      return chrome.storage.local.set({ passes: list.filter((pass) => !pass || pass.tabId !== tabId) });
-    })
-    .catch((error) => fsError("Failed to clear tab-scoped passes", error));
+    await chrome.storage.local.set({ passes: list.filter((pass) => !pass || pass.tabId !== tabId) });
+  }).catch((error) => fsError("Failed to clear tab-scoped passes", error));
 });
 
 // Keys whose change requires the rule set to be rebuilt. Adding one that is not
