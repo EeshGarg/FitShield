@@ -110,6 +110,7 @@ test("allowlist does not grow silently", () => {
     Object.keys(LATIN_ALLOWED.keys).length +
     LATIN_ALLOWED.everywhere.length +
     Object.values(LATIN_ALLOWED.words).reduce((n, list) => n + list.length, 0);
-  assert.equal(size, 11,
+  // 13: + no "pass", sv "pass" (native words, reasons in tools/locale-hybrid-audit.js).
+  assert.equal(size, 13,
     "LATIN_ALLOWED changed size: an addition needs a written reason in tools/locale-hybrid-audit.js and a deliberate update of this pinned number");
 });
