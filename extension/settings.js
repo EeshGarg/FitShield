@@ -909,10 +909,12 @@ async function savePassLimits(changed) {
   let reply = null;
 
   try {
-    const message = { type: "setPassLimits" };
-    if (changed !== "passCooldownMinutes") { message.passDailyLimit = passDailyLimit; }
-    if (changed !== "passDailyLimit") { message.passCooldownMinutes = passCooldownMinutes; }
-    reply = await chrome.runtime.sendMessage(message);
+    // A literal call shape, so the shipped-sender audit can see this handler is used.
+    reply = await chrome.runtime.sendMessage({
+      type: "setPassLimits",
+      ...(changed !== "passCooldownMinutes" ? { passDailyLimit } : {}),
+      ...(changed !== "passDailyLimit" ? { passCooldownMinutes } : {})
+    });
   } catch (error) {
     reply = null;
   }
