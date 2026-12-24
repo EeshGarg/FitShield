@@ -102,7 +102,7 @@
     "message": "主要連鎖店落單網域。"
   },
   "popupCustomLabel": {
-    "message": "自訂網址"
+    "message": "自訂網站"
   },
   "popupCustomSubtitle": {
     "message": "加入你自己嘅網站，並逐個停用。"
@@ -150,7 +150,7 @@
     "message": "快餐網站"
   },
   "customUrlsHeading": {
-    "message": "自訂網址"
+    "message": "自訂網站"
   },
   "customUrlsSettingsSubtitle": {
     "message": "加入你自己嘅網域，並逐個停用。"
@@ -162,10 +162,10 @@
     "message": "隱藏網站"
   },
   "showUrlsButton": {
-    "message": "顯示網址"
+    "message": "顯示網站"
   },
   "hideUrlsButton": {
-    "message": "隱藏網址"
+    "message": "隱藏網站"
   },
   "deliveryToggleTitle": {
     "message": "啟用外賣網站封鎖"
@@ -174,10 +174,10 @@
     "message": "啟用快餐網站封鎖"
   },
   "customToggleTitle": {
-    "message": "啟用自訂網址封鎖"
+    "message": "啟用自訂網站封鎖"
   },
   "addCustomUrlLabel": {
-    "message": "加入要封鎖嘅自訂網址"
+    "message": "加入要封鎖嘅自訂網站"
   },
   "customSitePlaceholder": {
     "message": "example.com 或 https://example.com"
@@ -189,7 +189,7 @@
     "message": "仲未有自訂攔截嘅網站。喺上面加個好似 example.com 嘅網域就可以開始攔截。"
   },
   "customNoMatch": {
-    "message": "冇自訂網址符合呢次搜尋。"
+    "message": "冇自訂網站符合呢次搜尋。"
   },
   "emptyDeliverySearch": {
     "message": "冇外賣網站符合呢次搜尋。"
@@ -204,19 +204,19 @@
     "message": "呢個網址暫時睇落未有效。試下用 example.com 呢類網域。"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 已經喺封鎖清單入面，所以已重新啟用。"
+    "message": "$1 已經喺你嘅自訂網站入面，所以已重新啟用。"
   },
   "addedToBlocklist": {
-    "message": "$1 已加入自訂封鎖清單。"
+    "message": "已將 $1 加入你嘅自訂網站。"
   },
   "removedFromBlocklist": {
-    "message": "$1 已從自訂封鎖清單移除。"
+    "message": "已將 $1 從你嘅自訂網站移除。"
   },
   "metadataHeading": {
     "message": "按國家同類別封鎖"
   },
   "metadataIntro": {
-    "message": "按品牌營運嘅國家，或者佢供應嘅食物種類，成組封鎖網站。呢啲封鎖會加喺你現有嘅網站同自訂網址封鎖之上。"
+    "message": "按品牌營運嘅國家，或者佢供應嘅食物種類，成組封鎖網站。呢啲封鎖會加喺你現有嘅網站同自訂網站封鎖之上。"
   },
   "blockByCountryLabel": {
     "message": "按國家封鎖"
@@ -447,7 +447,7 @@
     "message": "重設攔截設定"
   },
   "resetBlockingHint": {
-    "message": "計時器、時間表、網站開關、自訂網址，同國家/類別攔截。"
+    "message": "計時器、時間表、網站開關、自訂網站，同國家/類別攔截。"
   },
   "resetAppearanceButton": {
     "message": "重設外觀"
@@ -477,7 +477,7 @@
     "message": "將 FitShield 還原原廠設定？呢個會清除本機所有設定、自訂網站同統計。冇得復原。"
   },
   "confirmRemoveCustomSite": {
-    "message": "將 $1 喺你自訂攔截清單度移除？"
+    "message": "要將 $1 從你嘅自訂網站移除嗎？"
   },
   "resetDoneNotice": {
     "message": "完成。重新載入緊…"
@@ -678,7 +678,7 @@
     "message": "。"
   },
   "quickAddEnabledCategory": {
-    "message": "已加入 $1，並已開啟自訂 URL，令佢被封鎖。"
+    "message": "已加入 $1，並已開啟自訂網站，令佢被封鎖。"
   },
   "customSiteSaveFailed": {
     "message": "無法儲存嗰個網站。你嘅封鎖清單冇改動。"

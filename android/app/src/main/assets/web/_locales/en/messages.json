@@ -114,7 +114,7 @@
     "message": "Major chain ordering domains."
   },
   "popupCustomLabel": {
-    "message": "Custom URLs"
+    "message": "Custom sites"
   },
   "popupCustomSubtitle": {
     "message": "Add your own sites and disable them individually."
@@ -258,7 +258,7 @@
     "message": "Fast food sites"
   },
   "customUrlsHeading": {
-    "message": "Custom URLs"
+    "message": "Custom sites"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Add your own domains and disable them individually."
@@ -270,10 +270,10 @@
     "message": "Hide sites"
   },
   "showUrlsButton": {
-    "message": "Show URLs"
+    "message": "Show sites"
   },
   "hideUrlsButton": {
-    "message": "Hide URLs"
+    "message": "Hide sites"
   },
   "deliveryToggleTitle": {
     "message": "Enable delivery site blocking"
@@ -282,7 +282,7 @@
     "message": "Enable fast food site blocking"
   },
   "customToggleTitle": {
-    "message": "Enable custom URL blocking"
+    "message": "Enable custom site blocking"
   },
   "allBlocklistsHeading": {
     "message": "All blocklists"
@@ -294,7 +294,7 @@
     "message": "Enable or disable all blocklists"
   },
   "addCustomUrlLabel": {
-    "message": "Add a custom blocked URL"
+    "message": "Add a custom site to block"
   },
   "customSitePlaceholder": {
     "message": "example.com or https://example.com"
@@ -306,7 +306,7 @@
     "message": "No custom blocked sites yet. Add a domain like example.com above to start blocking it."
   },
   "customNoMatch": {
-    "message": "No custom URLs match this search."
+    "message": "No custom sites match this search."
   },
   "emptyDeliverySearch": {
     "message": "No delivery sites match this search."
@@ -322,22 +322,22 @@
     "message": "That URL does not look valid yet. Try a domain like example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blocklist, so it has been re-enabled.",
+    "message": "$1 is already in your custom sites, so it has been re-enabled.",
     "description": "$1 is a domain."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blocklist.",
+    "message": "$1 was added to your custom sites.",
     "description": "$1 is a domain."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blocklist.",
+    "message": "$1 was removed from your custom sites.",
     "description": "$1 is a domain."
   },
   "metadataHeading": {
     "message": "Country & category blocking"
   },
   "metadataIntro": {
-    "message": "Block whole groups of sites by the country a brand operates in or the kind of food it serves. These blocks add to your existing site and custom-URL blocks."
+    "message": "Block whole groups of sites by the country a brand operates in or the kind of food it serves. These blocks add to your existing site and custom site blocks."
   },
   "blockByCountryLabel": {
     "message": "Block by country"
@@ -957,7 +957,7 @@
     "message": "Reset blocking settings"
   },
   "resetBlockingHint": {
-    "message": "Timers, schedule, site toggles, custom URLs, and country/category blocks."
+    "message": "Timers, schedule, site toggles, custom sites, and country/category blocks."
   },
   "resetAppearanceButton": {
     "message": "Reset appearance"
@@ -996,7 +996,7 @@
     "message": "Factory reset FitShield? This erases all settings, custom sites, and stats on this device. This cannot be undone."
   },
   "confirmRemoveCustomSite": {
-    "message": "Remove $1 from your custom blocklist?",
+    "message": "Remove $1 from your custom sites?",
     "description": "$1 is the domain being removed."
   },
   "resetDoneNotice": {
@@ -1012,7 +1012,7 @@
     "message": "Choose your language"
   },
   "welcomeLangBody": {
-    "message": "This sets the language for FitShield's popup, settings, and block screen."
+    "message": "This sets the language for FitShield's popup, settings, and block page."
   },
   "welcomeThemeTitle": {
     "message": "Pick a theme"
@@ -1021,7 +1021,7 @@
     "message": "You can fine-tune colors later in Settings."
   },
   "welcomeDeliveryBody": {
-    "message": "A short pause screen replaces the ordering page, with something you could make instead.",
+    "message": "A short pause replaces the ordering page, with something you could make instead.",
     "description": "Body text under the onboarding question 'What should FitShield interrupt?'. Covers every answer (delivery and fast food), so it must not name one kind of site."
   },
   "welcomeImportBody": {
@@ -2422,8 +2422,8 @@
     "description": "Android first-run welcome dialog."
   },
   "quickAddEnabledCategory": {
-    "message": "$1 was added, and Custom URLs was turned on so it is blocked.",
-    "description": "Popup quick-add success when the Custom URLs switch had been off and adding the site turned it on. $1 is a domain."
+    "message": "$1 was added, and Custom sites was turned on so it is blocked.",
+    "description": "Popup quick-add success when the Custom sites switch had been off and adding the site turned it on. $1 is a domain."
   },
   "customSiteSaveFailed": {
     "message": "Couldn't save that site. Your blocklist was not changed.",

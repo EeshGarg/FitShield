@@ -27,28 +27,28 @@
     "message": "View Bloķētlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Taimera ilgums"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Turpināt appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Pielāgotas sekundes"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long vietnes stay open after the timer ends."
+    "message": "Izvēlieties, cik ilgi vietnes paliek atvērtas pēc taimera beigām."
   },
   "customMinutesLabel": {
-    "message": "Custom minūtes"
+    "message": "Pielāgotas minūtes"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Sākuma laiks"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Beigu laiks"
   },
   "scheduleDefaultSummary": {
-    "message": "Bloķēšana will follow your daily grafiks when this is enabled."
+    "message": "Ja tas ir ieslēgts, bloķēšana ievēros jūsu dienas grafiku."
   },
   "currentScheduleSummary": {
     "message": "Pašreizējais grafiks: $1."
@@ -72,34 +72,34 @@
     "message": "FitShield bloķētājs"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategorija bloķēting"
+    "message": "Bloķēšana pēc valsts un kategorijas"
   },
   "popupMetadataSubtitle": {
-    "message": "Bloķēt whole groups of vietnes by valsts or food kategorija."
+    "message": "Bloķējiet veselas vietņu grupas pēc valsts vai ēdiena kategorijas."
   },
   "popupDeliveryLabel": {
     "message": "Piegādes vietnes"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Piegādes pasūtīšanas domēni."
   },
   "popupFastFoodLabel": {
     "message": "Ātrās ēdināšanas vietnes"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Lielo tīklu pasūtīšanas domēni."
   },
   "popupCustomLabel": {
-    "message": "Pielāgoti URL"
+    "message": "Pielāgotas vietnes"
   },
   "popupCustomSubtitle": {
-    "message": "Pievienot your own vietnes and disable them individually."
+    "message": "Pievienojiet savas vietnes un atspējojiet tās atsevišķi."
   },
   "popupScheduleLabel": {
     "message": "Bloķēt only during grafiksd hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Lietotful for meal budgets, late-night ordering, or work hours."
+    "message": "Noderīgi ēdienu budžetiem, vēlām pasūtījumiem vai darba laikam."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Bloķēšana resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Bloķētlist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual vietnes on or off, and add your own domains."
+    "message": "Izvēlieties, kuras iebūvētās grupas ir aktīvas, ieslēdziet vai izslēdziet atsevišķas vietnes un pievienojiet savus domēnus."
   },
   "deliverySitesHeading": {
     "message": "Piegādes vietnes"
@@ -135,67 +135,67 @@
     "message": "Ātrās ēdināšanas vietnes"
   },
   "customUrlsHeading": {
-    "message": "Pielāgoti URL"
+    "message": "Pielāgotas vietnes"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Pievienot your own domains and disable them individually."
+    "message": "Pievienojiet savus domēnus un atspējojiet tos atsevišķi."
   },
   "showSitesButton": {
-    "message": "Rādīt Sites"
+    "message": "Rādīt vietnes"
   },
   "hideSitesButton": {
-    "message": "Paslēpt Sites"
+    "message": "Paslēpt vietnes"
   },
   "showUrlsButton": {
-    "message": "Rādīt URLs"
+    "message": "Rādīt vietnes"
   },
   "hideUrlsButton": {
-    "message": "Paslēpt URLs"
+    "message": "Paslēpt vietnes"
   },
   "deliveryToggleTitle": {
-    "message": "Iespējot delivery vietne bloķēting"
+    "message": "Iespējot piegādes vietņu bloķēšanu"
   },
   "fastFoodToggleTitle": {
-    "message": "Iespējot fast food vietne bloķēting"
+    "message": "Iespējot ātrās ēdināšanas vietņu bloķēšanu"
   },
   "customToggleTitle": {
-    "message": "Iespējot custom URL bloķēting"
+    "message": "Iespējot pielāgoto vietņu bloķēšanu"
   },
   "addCustomUrlLabel": {
-    "message": "Pievienot a custom bloķēted URL"
+    "message": "Pievienot pielāgotu vietni bloķēšanai"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and bloķēted across all pages."
+    "message": "Ieraksti tiek normalizēti uz domēniem un bloķēti visās lapās."
   },
   "customEmptyDefault": {
     "message": "Vēl nav pielāgotu bloķētu vietņu. Pievienojiet augšā domēnu, piemēram, example.com, lai sāktu to bloķēt."
   },
   "customNoMatch": {
-    "message": "No pielāgoti URL match this search."
+    "message": "Neviena pielāgota vietne neatbilst šim meklējumam."
   },
   "emptyDeliverySearch": {
-    "message": "No piegādes vietnes match this search."
+    "message": "Neviena piegādes vietne neatbilst šim meklējumam."
   },
   "emptyFastFoodSearch": {
-    "message": "No ātrās ēdināšanas vietnes match this search."
+    "message": "Neviena ātrās ēdināšanas vietne neatbilst šim meklējumam."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 atbilda “$3”."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the bloķētlist, so it has been re-enabled."
+    "message": "$1 jau ir jūsu pielāgotajās vietnēs, tāpēc tas tika ieslēgts vēlreiz."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom bloķētlist."
+    "message": "$1 tika pievienots jūsu pielāgotajām vietnēm."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom bloķētlist."
+    "message": "$1 tika noņemts no jūsu pielāgotajām vietnēm."
   },
   "metadataHeading": {
-    "message": "Country & Category Bloķēšana"
+    "message": "Bloķēšana pēc valsts un kategorijas"
   },
   "metadataIntro": {
-    "message": "Bloķēt whole groups of vietnes by the valsts a brand operates in or the kind of food it serves. These bloķēts add to your existing vietne and custom-URL bloķēts."
+    "message": "Bloķējiet veselas vietņu grupas pēc valsts, kurā zīmols darbojas, vai pēc ēdiena veida, ko tas piedāvā. Šīs bloķēšanas papildina jūsu esošās vietņu un pielāgoto vietņu bloķēšanas."
   },
   "blockByCountryLabel": {
     "message": "Bloķēt pēc valsts"
@@ -210,7 +210,7 @@
     "message": "Ātrā piekļuve — valstis"
   },
   "countryQuickEmpty": {
-    "message": "Iespējot a valsts from search to pin it here."
+    "message": "Iespējojiet valsti no meklēšanas, lai to piespraustu šeit."
   },
   "blockByCategoryLabel": {
     "message": "Bloķēt pēc kategorijas"
@@ -225,28 +225,28 @@
     "message": "Ātrā piekļuve — kategorijas"
   },
   "categoryQuickEmpty": {
-    "message": "Iespējot a kategorija from search to pin it here."
+    "message": "Iespējojiet kategoriju no meklēšanas, lai to piespraustu šeit."
   },
   "noCountriesMatch": {
-    "message": "No valstis match that search."
+    "message": "Neviena valsts neatbilst šim meklējumam."
   },
   "noCategoriesMatch": {
-    "message": "No kategorijas match that search."
+    "message": "Neviena kategorija neatbilst šim meklējumam."
   },
   "languageHeading": {
     "message": "Valoda"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Attēlošanas valoda"
   },
   "languageHint": {
-    "message": "Meklēt for a language and select it. Choose Sistēma default to follow your browser."
+    "message": "Meklējiet valodu un izvēlieties to. Izvēlieties Sistēmas noklusējums, lai sekotu pārlūkprogrammai."
   },
   "languageSearchPlaceholder": {
     "message": "Meklēt valodas…"
   },
   "currentLanguageHead": {
-    "message": "Pašreizējais language"
+    "message": "Pašreizējā valoda"
   },
   "languageUseButton": {
     "message": "Lietot"
@@ -255,7 +255,7 @@
     "message": "Aktīvs"
   },
   "languageSystem": {
-    "message": "Sistēma default"
+    "message": "Sistēmas noklusējums"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Bloķēšana"
   },
   "mbChipRemoveAria": {
-    "message": "Noņemt $1 from quick access"
+    "message": "Noņemt $1 no ātrās piekļuves"
   },
   "themeHeading": {
     "message": "Motīvs"
@@ -279,7 +279,7 @@
     "message": "Atiestatīt Motīvs"
   },
   "systemThemeLabel": {
-    "message": "Sistēma theme"
+    "message": "Sistēmas motīvs"
   },
   "themeSystem": {
     "message": "Sistēma"
@@ -315,7 +315,7 @@
     "message": "Uznirstošā loga platums"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep bloķētlists and docs moving."
+    "message": "Ja FitShield palīdzēja izvairīties no nevajadzīga piegādes pasūtījuma, neobligāts atbalsts palīdz uzturēt bloķēšanas sarakstus un dokumentāciju."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -336,7 +336,7 @@
     "message": "Importēt datus un iestatījumus"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Iestatījumi eksportēti."
   },
   "blockReasonDomain": {
     "message": "Vietne"
@@ -381,7 +381,7 @@
     "message": "Atiestatīt bloķēšanu"
   },
   "resetBlockingHint": {
-    "message": "Taimeri, grafiks, vietņu slēdži, pielāgoti URL un valsts/kategorijas bloķēšana."
+    "message": "Taimeri, grafiks, vietņu slēdži, pielāgotas vietnes un valsts/kategorijas bloķēšana."
   },
   "resetAppearanceButton": {
     "message": "Atiestatīt izskatu"
@@ -411,7 +411,7 @@
     "message": "Atiestatīt FitShield uz rūpnīcas iestatījumiem? Tas izdzēš visus iestatījumus, pielāgotās vietnes un statistiku šajā ierīcē. To nevar atsaukt."
   },
   "confirmRemoveCustomSite": {
-    "message": "Noņemt $1 no jūsu pielāgotā bloķēšanas saraksta?"
+    "message": "Vai noņemt $1 no jūsu pielāgotajām vietnēm?"
   },
   "resetDoneNotice": {
     "message": "Pabeigts. Notiek atkārtota ielāde…"
@@ -429,7 +429,7 @@
     "message": "Izvēlieties valodu"
   },
   "welcomeLangBody": {
-    "message": "Tas iestata FitShield uznirstošā loga, iestatījumu un bloķēšanas ekrāna valodu."
+    "message": "Tas iestata FitShield uznirstošā loga, iestatījumu un bloķēšanas lapas valodu."
   },
   "welcomeThemeTitle": {
     "message": "Izvēlieties motīvu"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korejas Virtuve"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -609,7 +609,7 @@
     "message": "Pasūtīšana uz vietas"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 tika pievienots, un pielāgotie URL tika ieslēgti, lai tas tiktu bloķēts."
+    "message": "$1 tika pievienots, un pielāgotās vietnes tika ieslēgtas, lai tas tiktu bloķēts."
   },
   "customSiteSaveFailed": {
     "message": "Šo vietni neizdevās saglabāt. Jūsu bloķēšanas saraksts netika mainīts."
