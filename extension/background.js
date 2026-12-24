@@ -665,8 +665,7 @@ async function pruneStoredRepeatHistory(settings) {
 }
 
 async function refreshBlockingState() {
-  await observeClock();
-  const settings = await getSettings();
+  const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
   const activePasses = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
@@ -1046,12 +1045,31 @@ function observeClock() {
       return { stepped: true };
     }
 
-    if (highWater === null || now > highWater + CLOCK_HIGH_WATER_WRITE_MS) {
+    // Only a live pass needs the mark, so a profile with no passes (the cold
+    // start) costs no write. grantPass seeds it in the same write that stores
+    // the pass, so protection starts with the first pass.
+    const hasPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
+
+    if (hasPasses && (highWater === null || now > highWater + CLOCK_HIGH_WATER_WRITE_MS)) {
       await chrome.storage.local.set({ [CLOCK_HIGH_WATER_KEY]: now });
     }
 
     return { stepped: false };
   });
+}
+
+// Settings, with the clock check applied. The check only matters while a pass
+// exists, so a profile without passes (every cold start) pays no extra storage
+// read; after a revoke the settings are read again so callers never see the
+// revoked passes.
+async function getSettingsObservingClock() {
+  const settings = await getSettings();
+
+  if (Array.isArray(settings.passes) && settings.passes.length > 0 && (await observeClock()).stepped) {
+    return getSettings();
+  }
+
+  return settings;
 }
 
 function prunePassesOnChain() {
@@ -1379,8 +1397,7 @@ async function grantPass(request) {
     return { ok: true, granted: false, preview: true, destination: "" };
   }
 
-  await observeClock();
-  const settings = await getSettings();
+  const settings = await getSettingsObservingClock();
   const site = findSite(settings, input.site);
 
   // A site key that does not resolve must NOT fall back to some other brand —
@@ -1458,7 +1475,7 @@ async function grantPass(request) {
           })
         : stored.repeatHistory || {};
 
-    await chrome.storage.local.set({ passes: [...live, pass], repeatHistory });
+    await chrome.storage.local.set({ passes: [...live, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: Date.now() });
   });
 
   // Truthful: a dropped grant is neither reported as granted nor counted.
@@ -1502,8 +1519,7 @@ async function revokeAllPasses(options) {
 // ---------------------------------------------------------------------------
 
 async function getBlockState() {
-  await observeClock();
-  const settings = await getSettings();
+  const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
   const passes = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });

@@ -300,7 +300,7 @@ test("clock high-water mark: restart, small NTP steps and normal progress never 
 
 test("clock high-water mark: a malformed stored value is ignored and rewritten", async () => {
   for (const bad of ["x", null, -5, NaN, {}, [], 1e18]) {
-    const bg = loadBackground({ clockHighWater: bad });
+    const bg = loadBackground({ clockHighWater: bad, passes: [{ id: "k", scope: "site", target: "kfc.com", createdAt: at(20, 0), expiresAt: at(20, 0) + 600000, maxDurationMs: 600000 }] });
     installClock(bg, at(20, 0));
     await bg.context.queueRefreshBlockingState();
     assert.ok(Number.isFinite(bg.store.clockHighWater) && bg.store.clockHighWater <= at(20, 0) + 1, String(bad));
