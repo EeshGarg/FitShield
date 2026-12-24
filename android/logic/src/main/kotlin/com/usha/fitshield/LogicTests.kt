@@ -502,6 +502,24 @@ private fun breakerFixTests() {
         eq(PassLimitChange.clampNumber(-3L, 20), 0, "negative")
         eq(PassLimitChange.clampNumber(Double.NaN, 20), 0, "NaN")
     }
+    check("PassLimitChange: an out-of-range limit in force reads clamped, as core's passLimitPair") {
+        val out = PassLimitChange.applyRaw(PassLimitChange.State(21, 300, null), null, "60", 1_000L)!!
+        eq(out.limit, 20, "limit 21 clamps to 20")
+        eq(out.cooldown, 300.coerceAtMost(PassLimit.MAX_COOLDOWN_MINUTES), "cooldown clamps to 240")
+        eq(out.pending == null, true, "no pending")
+    }
+    check("PassLimitChange: an out-of-range limit in force does not keep a pending change alive") {
+        val p = PassLimitChange.pendingFrom(20.0, 20.0, -1.0, 4_102_444_800_000L)
+        val out = PassLimitChange.applyRaw(PassLimitChange.State(21, 0, p), null, "1000000000000000", 4_102_444_800_000L)!!
+        eq("${out.limit},${out.cooldown},${out.pending}", "20,240,null", "pending (20,240) equals in force (20,240), so it is dropped")
+    }
+    check("PassLimitChange: a fractional effectiveAt below 1 is already due, not 'missing'") {
+        val p = PassLimitChange.pendingFrom(4294967296.0, 25.0, 0.5, 0L)!!
+        eq(p.effectiveAt, 0L, "floor(0.5) = 0, as core's Math.floor")
+        val out = PassLimitChange.applyRaw(PassLimitChange.State(17, 68, p), "-1000000000000", "-1000000000000", 0L)!!
+        eq(out.limit, 20, "pending limit settled and clamped")
+        eq(out.cooldown, 25, "pending cooldown settled")
+    }
     check("Schedule: parseMinutes accepts only core's TIME_PATTERN shapes") {
         eq(Schedule.parseMinutes("7:05"), 425, "7:05")
         eq(Schedule.parseMinutes("07:05"), 425, "07:05")

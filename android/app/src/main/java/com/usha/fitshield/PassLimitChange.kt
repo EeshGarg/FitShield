@@ -48,12 +48,16 @@ object PassLimitChange {
      */
     fun pendingFrom(l: Any?, c: Any?, effectiveAt: Any?, now: Long): Pending? {
         if (l !is Number || c !is Number) return null
-        val at = (effectiveAt as? Number)?.toLong() ?: 0L
+        // Judged in the Double domain and floored afterwards, as core's
+        // normalizePassLimitPending does: 0.5 is positive (floors to 0, already due),
+        // where Number.toLong() first would read it as 0 = missing.
+        val raw = (effectiveAt as? Number)?.toDouble()
         val next = PassLimit.localMidnight(now, 1)
+        val at = if (raw != null && raw > 0.0 && raw <= (now + MAX_AHEAD_MS).toDouble()) Math.floor(raw).toLong() else next
         return Pending(
             clampNumber(l, PassLimit.MAX_DAILY_LIMIT),
             clampNumber(c, PassLimit.MAX_COOLDOWN_MINUTES),
-            if (at > 0L && at <= now + MAX_AHEAD_MS) at else next
+            at
         )
     }
 
@@ -87,8 +91,10 @@ object PassLimitChange {
      * pending change; stricter replaces it; looser is held.
      */
     fun request(state: State, reqLimit: Int?, reqCooldown: Int?, now: Long): State {
-        var limit = state.limit
-        var cooldown = state.cooldown
+        // The values in force are clamped like core's passLimitPair: an out-of-range
+        // stored value (21) is read as its clamp (20), not carried through.
+        var limit = PassLimit.clamp(state.limit, PassLimit.MAX_DAILY_LIMIT)
+        var cooldown = PassLimit.clamp(state.cooldown, PassLimit.MAX_COOLDOWN_MINUTES)
         var heldLimit = state.pending?.limit
         var heldCooldown = state.pending?.cooldown
         val at = state.pending?.effectiveAt ?: PassLimit.localMidnight(now, 1)
