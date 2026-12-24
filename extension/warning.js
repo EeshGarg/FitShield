@@ -374,6 +374,10 @@ const MAX_PASS_WAIT_MS = 6 * 60 * 60 * 1000;
 let passLimitTimer = 0;
 
 function schedulePassLimitRefresh() {
+  if (typeof setTimeout !== "function" || typeof clearTimeout !== "function") {
+    return;
+  }
+
   clearTimeout(passLimitTimer);
   passLimitTimer = 0;
   const ctx = state.context;

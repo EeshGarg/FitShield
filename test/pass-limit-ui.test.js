@@ -15,6 +15,16 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+// The pages arm a timer at nextPassAt (up to hours away). A real page is torn down
+// with its tab; here that timer would keep the test process alive, so long timers
+// are unref'd. Short ones (the behaviour under test) still fire normally.
+const realSetTimeout = global.setTimeout;
+global.setTimeout = (...args) => {
+  const timer = realSetTimeout(...args);
+  if (timer && timer.unref && Number(args[1]) > 60000) timer.unref();
+  return timer;
+};
+
 
 const { makeLazyDocument, settle } = require("./helpers/lazy-dom.js");
 const web = require("./helpers/android-webview.js");
@@ -188,7 +198,7 @@ test("settings markup: labelled, described, ranged like the engine", () => {
     assert.match(input[0], /type="number"/);
     assert.match(input[0], /min="0"/);
     assert.match(input[0], new RegExp(`max="${max}"`));
-    assert.match(input[0], new RegExp(`aria-describedby="${help}"`));
+    assert.match(input[0], new RegExp(`aria-describedby="${help}[ "]`));
     assert.match(html, new RegExp(`<label for="${id}" data-i18n="[A-Za-z]+">`));
     assert.match(html, new RegExp(`id="${help}" data-i18n="`));
   }
@@ -199,8 +209,11 @@ test("settings.js clamps with the engine's own normalizers and saves through sto
   const js = read("settings.js");
   assert.match(js, /core\.normalizePassDailyLimit\(passDailyLimitInput\.value\)/);
   assert.match(js, /core\.normalizePassCooldownMinutes\(passCooldownMinutesInput\.value\)/);
-  assert.match(js, /saveSettings\(\{ passDailyLimit \}\)/);
-  assert.match(js, /saveSettings\(\{ passCooldownMinutes \}\)/);
+  // Limits are never written to storage by the page: the worker applies a
+  // stricter value now and holds a looser one until midnight (setPassLimits).
+  assert.match(js, /type: "setPassLimits"/);
+  assert.doesNotMatch(js, /saveSettings\(\{ passDailyLimit/);
+  assert.doesNotMatch(js, /saveSettings\(\{ passCooldownMinutes/);
   // Both keys are swept by "Reset blocking options" like every other blocking value.
   assert.match(/const BLOCKING_KEYS = \[[\s\S]*?\];/.exec(js)[0], /passDailyLimit[\s\S]*passCooldownMinutes/);
 });
@@ -237,7 +250,7 @@ test("popup: the pass-limit line is info only, hidden when no limit is set", () 
 
 async function renderPopupLine(state) {
   const document = makeLazyDocument(read("popup.html"));
-  const fn = /function renderPassLimitLine\(state\) \{[\s\S]*?\n\}\n\nfunction tOrFallback[\s\S]*?\n\}\n/.exec(read("popup.js"))[0];
+  const fn = /function renderPassLimitLine\(state\) \{[\s\S]*?\n\}\n\nfunction tOrFallback[\s\S]*?\n\}\n/.exec(read("popup.js").replace(/\r\n/g, "\n"))[0];
   const sandbox = { document, Date, Number, String, t: (k, s) => (state.__catalog && KEYS[k] ? sub(KEYS[k], s || []) : k) };
   vm.createContext(sandbox);
   vm.runInContext(fn + "; this.run = renderPassLimitLine;", sandbox);
@@ -269,7 +282,7 @@ test("android settings markup: labelled, described, ranged like the engine", () 
     const input = new RegExp(`<input id="${id}"[^>]*>`).exec(html)[0];
     assert.match(input, /min="0"/);
     assert.match(input, new RegExp(`max="${max}"`));
-    assert.match(input, new RegExp(`aria-describedby="${help}"`));
+    assert.match(input, new RegExp(`aria-describedby="${help}[ "]`));
     assert.match(html, new RegExp(`<label for="${id}"`));
     assert.match(html, new RegExp(`id="${help}"`));
   }

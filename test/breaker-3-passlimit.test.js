@@ -14,6 +14,16 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+// The pages arm a timer at nextPassAt (up to hours away). A real page is torn down
+// with its tab; here that timer would keep the test process alive, so long timers
+// are unref'd. Short ones (the behaviour under test) still fire normally.
+const realSetTimeout = global.setTimeout;
+global.setTimeout = (...args) => {
+  const timer = realSetTimeout(...args);
+  if (timer && timer.unref && Number(args[1]) > 60000) timer.unref();
+  return timer;
+};
+
 
 const core = require("../extension/fitshield-core.js");
 const backup = require("../extension/backup.js");
