@@ -2066,6 +2066,7 @@
 
     // Custom sites: the oldest profiles stored bare strings.
     if (Array.isArray(next.customSites)) {
+      const dropped = [];
       next.customSites = next.customSites
         .map((entry) => {
           if (typeof entry === "string") {
@@ -2078,7 +2079,28 @@
 
           return null;
         })
-        .filter((entry) => entry && entry.domain);
+        .filter((entry, index) => {
+          if (entry && entry.domain) {
+            return true;
+          }
+          dropped.push(state.customSites[index]);
+          return false;
+        });
+
+      // Entries that could not be interpreted are kept, not discarded. Merging
+      // by serialized value keeps a repeated run from duplicating them.
+      if (dropped.length > 0) {
+        const kept = Array.isArray(legacy.customSites) ? legacy.customSites.slice() : [];
+        const seen = new Set(kept.map((entry) => JSON.stringify(entry)));
+        dropped.forEach((entry) => {
+          const key = JSON.stringify(entry);
+          if (key !== undefined && !seen.has(key)) {
+            seen.add(key);
+            kept.push(entry);
+          }
+        });
+        legacy.customSites = kept;
+      }
     }
 
     // Schedule: three flat keys become one structured object. The flat keys are
@@ -2184,6 +2206,11 @@
 
   function storedVersion(state) {
     const version = num(safeObject(state)[SCHEMA_KEY]);
+    // A finite version at or past ours (including a fractional 3.5) belongs to a
+    // newer build and is reported as-is so nothing downgrades its stamp.
+    if (Number.isFinite(version) && version >= SCHEMA_VERSION) {
+      return version;
+    }
     return Number.isInteger(version) && version >= 1 ? version : 1;
   }
 
