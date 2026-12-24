@@ -60,8 +60,10 @@ test.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
 // size depends on the zlib build.
 // ---------------------------------------------------------------------------
 const PACKAGE_BUDGET = {
-  // Measured 2,830,673 bytes (Firefox, the larger) -> +12%.
-  totalBytes: 3170000,
+  // Measured 2,830,673 bytes (Firefox, the larger) -> +12%. Raised 2026-12-24: the settings and
+  // diagnostics page-script strings were translated in all 82 locales (+~160 KB of message text,
+  // previously English-only); measured 3,248,176 (Chrome) -> +10%.
+  totalBytes: 3580000,
   // Measured 117 files -> +11%.
   fileCount: 130,
   // Measured 349,989 (blocklists/fast-food.json) -> +15%.
@@ -110,7 +112,8 @@ test("hot shipped files stay inside their per-file byte budgets", () => {
 });
 
 // Measured 46,187 bytes largest (en), 1,474,730 total, 83 locales -> +15%, +12%, +7 locales.
-const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 1650000, count: 90 };
+// Raised 2026-12-24 for the same translation work: measured 1,825,701 total -> +10%.
+const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 2010000, count: 90 };
 
 test("locale files stay inside their size budget", () => {
   const locales = packages.chrome.filter((f) => /^_locales\/[^/]+\/messages\.json$/.test(f.rel));
