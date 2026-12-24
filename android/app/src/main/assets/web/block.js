@@ -260,14 +260,66 @@
     const node = $("timerAnnounce");
     if (node) node.textContent = text;
   }
+  // Opt-in pass limit. `refused` is true once the daily limit or cooldown says no;
+  // the button then stays disabled whatever the timer does.
+  let refused = false;
+  let counting = false; // the pause countdown is still running
+  let refusalTimer = 0;
+  const MAX_WAIT_MS = 6 * 60 * 60 * 1000; // setTimeout caps near 24.8 days; re-armed when it fires early
+  // Clears the refusal once nextPassAt has passed, so a user who waited out the
+  // cooldown on this screen is not stuck until they reopen it.
+  function armRefusalTimer(at) {
+    clearTimeout(refusalTimer);
+    const left = Number(at) - Date.now();
+    if (!(left > 0)) return;
+    refusalTimer = setTimeout(() => {
+      if (Number(at) > Date.now()) { armRefusalTimer(at); return; }
+      refused = false;
+      const msg = $("passLimitMsg");
+      if (msg) { msg.textContent = ""; msg.hidden = true; }
+      const btn = $("openAnyway");
+      if (!counting) btn.disabled = false;
+    }, Math.min(left, MAX_WAIT_MS));
+  }
+  const clock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit" });
+  function showRefusal(reason, at) {
+    refused = true;
+    const time = clock(at);
+    const text = reason === "daily-limit"
+      ? tr("passLimitReached", "You've used today's passes. More are available at $1.", [time])
+      : tr("passCooldownActive", "Next pass available at $1.", [time]);
+    const msg = $("passLimitMsg");
+    if (msg) { msg.hidden = false; msg.textContent = ""; msg.textContent = text; }
+    const btn = $("openAnyway");
+    btn.disabled = true;
+    btn.setAttribute("aria-describedby", "passLimitMsg");
+    armRefusalTimer(at);
+  }
+  // From getInfo(): a pass is unavailable now when nextPassAt is in the future.
+  // passesLeftToday === 0 means the daily limit; otherwise it is the cooldown.
+  function applyInfoLimit(meta) {
+    const at = Number(meta.nextPassAt) || 0;
+    if (at > Date.now()) showRefusal(Number(meta.passesLeftToday) === 0 ? "daily-limit" : "cooldown", at);
+  }
+  // unlock() answers a JSON string. Anything that is not a parsable refusal
+  // (an older bridge returned nothing) is treated as granted, as before.
+  function parseUnlock(raw) {
+    try {
+      const r = typeof raw === "string" ? JSON.parse(raw) : raw;
+      return r && typeof r === "object" ? r : { ok: true };
+    } catch (e) { return { ok: true }; }
+  }
+
   function startTimer(seconds, unlockMinutes, appName) {
     const btn = $("openAnyway");
     const enable = () => {
-      btn.disabled = false;
+      counting = false;
+      btn.disabled = refused;
       btn.textContent = tr("androidOpenApp", "Open $1", [appName]);
     };
     if (!seconds || seconds <= 0) { enable(); return; }
     let left = seconds;
+    counting = true;
     btn.disabled = true;
     const tick = () => {
       if (ANNOUNCE_AT.has(left)) {
@@ -307,13 +359,22 @@
     renderStats();
     renderSchedule();
     renderRecipe();
+    applyInfoLimit(meta);
     startTimer(Number(meta.timerSeconds), Number(meta.unlockMinutes) || 5, name);
 
     // The buttons carry data-i18n in block.html, so they are already localized by
     // the time this runs ("Go back" is the extension's own key).
 
     $("notNow").addEventListener("click", () => { if (AB) AB.leave(); });
-    $("openAnyway").addEventListener("click", () => { if (AB && !$("openAnyway").disabled) AB.unlock(Number(meta.unlockMinutes) || 5); });
+    $("openAnyway").addEventListener("click", () => {
+      if (!AB || $("openAnyway").disabled || refused) return;
+      const r = parseUnlock(AB.unlock(Number(meta.unlockMinutes) || 5));
+      if (r.ok === false) {
+        // Raced a pass used elsewhere, or a cooldown began: nothing unlocked.
+        showRefusal(r.reason === "daily-limit" ? "daily-limit" : "cooldown", r.resetsAt || r.availableAt || r.nextPassAt);
+        $("openAnyway").textContent = tr("androidOpenAnyway", "Open anyway");
+      }
+    });
     $("openFs").addEventListener("click", () => { if (AB) AB.openFitShield(); });
     const lm = $("learnMore");
     if (lm) lm.addEventListener("click", (e) => { e.preventDefault(); if (fs.tabs && fs.tabs.create) fs.tabs.create("https://fitshield.net"); });

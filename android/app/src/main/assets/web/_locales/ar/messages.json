@@ -877,5 +877,38 @@
   },
   "customSitesLimitReached": {
     "message": "لقد بلغت الحد الأقصى وهو $1 من المواقع المخصصة. أزل موقعًا لإضافة آخر."
+  },
+  "passLimitHeading": {
+    "message": "حدود المرور"
+  },
+  "passDailyLimitLabel": {
+    "message": "عدد مرات المرور يوميًا"
+  },
+  "passDailyLimitHelp": {
+    "message": "عدد مرات المرور المؤقت التي يمكنك استخدامها كل يوم. القيمة 0 تعني بلا حد."
+  },
+  "passCooldownLabel": {
+    "message": "الانتظار بين مرات المرور (بالدقائق)"
+  },
+  "passCooldownHelp": {
+    "message": "أقل مدة بين مرورين. القيمة 0 تعني بلا انتظار."
+  },
+  "passesLeftToday": {
+    "message": "المرور المتبقي اليوم: $1 من $2"
+  },
+  "passLimitReached": {
+    "message": "لقد استخدمت مرات المرور لهذا اليوم. المزيد متاح عند $1."
+  },
+  "passCooldownActive": {
+    "message": "المرور التالي متاح عند $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield قيد التشغيل، لكن هذا خارج ساعاتك المجدولة. سيحظر مرة أخرى في نافذتك المجدولة التالية."
+  },
+  "passLimitLoosenNote": {
+    "message": "يسري رفع الحد أو إيقافه عند منتصف الليل. أما الحدود الأشد صرامة فتسري فورًا."
+  },
+  "passLimitPending": {
+    "message": "سيسري حدّك الأكثر تساهلًا عند $1."
   }
 }

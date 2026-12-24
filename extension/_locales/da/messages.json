@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Tilføj dine egne websteder og deaktivér dem enkeltvis."
   },
-  "popupScheduleLabel": {
-    "message": "Bloker only during tidspland hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Nyttigt til madbudgetter, bestillinger sent om natten eller arbejdstider."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokering resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 leveringssider enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Bloker efter land"
-  },
-  "blockByCountryHint": {
-    "message": "Søg by land name or code, e.g. \"United\" or \"US\". Enabling a land blokers every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Søg lande…"
@@ -619,5 +610,38 @@
   },
   "customSitesLimitReached": {
     "message": "Du har nået grænsen på $1 egne websteder. Fjern ét for at tilføje et andet."
+  },
+  "passLimitHeading": {
+    "message": "Grænser for pas"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pas pr. dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hvor mange midlertidige pas du kan tage hver dag. 0 betyder ingen grænse."
+  },
+  "passCooldownLabel": {
+    "message": "Ventetid mellem pas (minutter)"
+  },
+  "passCooldownHelp": {
+    "message": "Mindste tid mellem to pas. 0 betyder ingen ventetid."
+  },
+  "passesLeftToday": {
+    "message": "Pas tilbage i dag: $1 af $2"
+  },
+  "passLimitReached": {
+    "message": "Du har brugt dagens pas. Flere er tilgængelige kl. $1."
+  },
+  "passCooldownActive": {
+    "message": "Næste pas er tilgængeligt kl. $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield er slået til, men det er uden for dine planlagte timer. Det blokerer igen i dit næste planlagte vindue."
+  },
+  "passLimitLoosenNote": {
+    "message": "Hvis du hæver eller slår en grænse fra, træder det i kraft ved midnat. Strengere grænser gælder med det samme."
+  },
+  "passLimitPending": {
+    "message": "Din lempeligere grænse træder i kraft kl. $1."
   }
 }

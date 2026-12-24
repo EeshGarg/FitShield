@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Lisää omia sivustoja ja poista ne käytöstä yksitellen."
   },
-  "popupScheduleLabel": {
-    "message": "Estä only during aikataulud hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Hyödyllinen ruokabudjeteille, myöhäisille tilauksille tai työajoille."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Estäminen resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 toimitussivustot enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Estä maan mukaan"
-  },
-  "blockByCountryHint": {
-    "message": "Hae by maa name or code, e.g. \"United\" or \"US\". Enabling a maa estäs every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Hae maat…"
@@ -619,5 +610,38 @@
   },
   "customSitesLimitReached": {
     "message": "Olet saavuttanut $1 oman sivuston rajan. Poista yksi, jotta voit lisätä toisen."
+  },
+  "passLimitHeading": {
+    "message": "Kulkulupien rajat"
+  },
+  "passDailyLimitLabel": {
+    "message": "Kulkulupia päivässä"
+  },
+  "passDailyLimitHelp": {
+    "message": "Kuinka monta väliaikaista kulkulupaa voit ottaa joka päivä. 0 tarkoittaa, ettei rajaa ole."
+  },
+  "passCooldownLabel": {
+    "message": "Odotus kulkulupien välillä (minuuttia)"
+  },
+  "passCooldownHelp": {
+    "message": "Lyhin aika kahden kulkuluvan välillä. 0 tarkoittaa, ettei odotusta ole."
+  },
+  "passesLeftToday": {
+    "message": "Kulkulupia jäljellä tänään: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Olet käyttänyt tämän päivän kulkuluvat. Lisää on saatavilla klo $1."
+  },
+  "passCooldownActive": {
+    "message": "Seuraava kulkulupa on saatavilla klo $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield on päällä, mutta nyt ollaan ajastettujen tuntiesi ulkopuolella. Se alkaa estää uudelleen seuraavassa ajastetussa jaksossa."
+  },
+  "passLimitLoosenNote": {
+    "message": "Rajan nostaminen tai poistaminen käytöstä tulee voimaan keskiyöllä. Tiukemmat rajat tulevat voimaan heti."
+  },
+  "passLimitPending": {
+    "message": "Löysempi rajasi tulee voimaan klo $1."
   }
 }
