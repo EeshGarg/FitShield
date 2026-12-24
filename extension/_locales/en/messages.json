@@ -2460,5 +2460,9 @@
   "passLimitPending": {
     "message": "Your looser limit takes effect at $1.",
     "description": "Shown when a loosened pass limit is waiting for midnight. $1 is a clock time when the looser limit takes effect."
+  },
+  "androidAppCategoryOff": {
+    "message": "Category off",
+    "description": "Android: state of an app in the per-app list when its whole category is switched off, so it is not blocked."
   }
 }
