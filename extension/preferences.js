@@ -45,9 +45,41 @@
     return settings;
   }
 
+  // English until used with a locale that carries the key; the key exists in en.
+  const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
+
+  function announceSaveFailed() {
+    const message = t("saveFailedNotice");
+    const text = message === "saveFailedNotice" ? SAVE_FAILED_NOTICE : message;
+    const region = el("blocklistNotice") || el("customAltNotice") || el("scheduleStatus");
+
+    if (region) {
+      region.textContent = text;
+    }
+  }
+
+  // Resolves true when the write landed. A rejected write (quota, a closing
+  // profile) reloads what storage really holds, announces the failure and
+  // resolves false; every caller re-renders from `settings` afterwards, so the
+  // control cannot keep showing a value storage does not hold.
   async function save(partial) {
-    await chrome.storage.local.set(partial);
+    try {
+      await chrome.storage.local.set(partial);
+    } catch (error) {
+      console.error("FitShield: could not save settings", error);
+
+      try {
+        await load();
+      } catch (loadError) {
+        console.error("FitShield: could not reload settings", loadError);
+      }
+
+      announceSaveFailed();
+      return false;
+    }
+
     await load();
+    return true;
   }
 
   // ---------------------------------------------------------------------------
@@ -390,6 +422,10 @@
       diet.appendChild(option);
     });
 
+    // Set the value explicitly too: after a rejected write the select must show
+    // what storage holds, not the choice the user just made.
+    diet.value = settings.dietPreference;
+
     renderChips(
       el("allergenChips"),
       toOptions(ALLERGENS, (value) => t(`allergen_${value.replace("-", "")}`)),
@@ -635,7 +671,10 @@
         next.push(result.value);
       }
 
-      await save({ customAlternatives: next });
+      if (!(await save({ customAlternatives: next }))) {
+        renderCustomAlternatives();
+        return;
+      }
 
       el("customAltNotice").textContent = t("customAltSaved", [result.value.title]);
       resetForm();
