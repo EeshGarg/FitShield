@@ -27,6 +27,12 @@ const { loadBackground } = require("./helpers/background-harness.js");
 
 const ROOT = path.join(__dirname, "..");
 const manifestBase = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "manifest.json"), "utf8"));
+// Live brand count, read from the data so a curated removal or addition does not
+// silently turn a floor into a stale constant.
+const CATALOG_BRANDS = ["delivery", "fast-food"].reduce(
+  (n, f) => n + JSON.parse(fs.readFileSync(path.join(ROOT, "data", "blocklists", `${f}.json`), "utf8")).entries.length,
+  0
+);
 const REPORT = process.env.FS_PERF_REPORT === "1";
 const report = (label, value) => { if (REPORT) console.log(`PERF ${label} = ${value}`); };
 
@@ -207,7 +213,7 @@ test("everything enabled still fits under the browser cap with margin", async ()
   await bg.context.queueRefreshBlockingState();
   const rules = Array.from(bg.rules());
   report("everything.rules", rules.length);
-  assert.ok(rules.length >= 2505 + 200, "datasets and custom sites must all be installed");
+  assert.ok(rules.length >= CATALOG_BRANDS + 200, "datasets and custom sites must all be installed");
   assert.equal(bg.updateCalls().length, 1, "a single rule replacement installs everything");
   assert.ok(rules.length <= BROWSER_RULE_CAP * 0.6, `${rules.length} rules leaves under 40% of the ${BROWSER_RULE_CAP} cap free`);
 });
