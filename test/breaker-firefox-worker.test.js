@@ -99,7 +99,6 @@ test("Firefox with only the engine bundle missing: the worker registers its list
 
 test(
   "Firefox with fitshield-core.js missing: the worker still registers its listeners so diagnostics can show the boot error",
-  { todo: "DEFECT: background.js:128 dereferences FitShieldCore.SETTINGS_KEYS after recording bootError, so a missing core aborts the script before any listener is registered" },
   async () => {
     const load = firefoxHarness({ preload: ["blocklist.js", "blocklist-records.js"] });
     let bg;

@@ -125,7 +125,12 @@ const WORKER_UNUSED_SETTINGS = new Set([
   "themeMode"
 ]);
 
-const SETTINGS_KEYS = FitShieldCore.SETTINGS_KEYS.filter((key) => !WORKER_UNUSED_SETTINGS.has(key));
+// With fitshield-core.js missing there is no key list. The worker cannot block
+// anything then (see the message listener's boot-error branch), but it must still
+// finish loading so the diagnostics page can read FS_DIAG.bootError.
+const SETTINGS_KEYS = FS_DIAG.coreLoaded
+  ? FitShieldCore.SETTINGS_KEYS.filter((key) => !WORKER_UNUSED_SETTINGS.has(key))
+  : [];
 
 // The legacy delivery/fast-food site lists are sourced from the JSON blocklists.
 // They are populated on demand by ensureBlocklistsLoaded() and keep the
@@ -1961,6 +1966,19 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   const handler = message && HANDLERS[message.type];
 
   if (!handler) {
+    return false;
+  }
+
+  // Boot failed because the shared decision layer did not load. Nothing can be
+  // blocked, granted or counted without it, so every request gets the plain
+  // reason; diagnostics additionally gets the boot error, which is what the
+  // diagnostics page shows the user ("run npm run sync / reinstall").
+  if (!FS_DIAG.coreLoaded) {
+    sendResponse(
+      message.type === "getDiagnostics"
+        ? { ok: false, coreLoaded: false, engineLoaded: FS_DIAG.engineLoaded, bootError: FS_DIAG.bootError, error: FS_DIAG.bootError }
+        : { ok: false, error: FS_DIAG.bootError || "FitShield failed to start." }
+    );
     return false;
   }
 
