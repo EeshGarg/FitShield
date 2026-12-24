@@ -12,6 +12,7 @@ const FS_DIAG = {
   fastFoodCount: 0,
   lastRuleCount: 0,
   lastDecision: "not-yet-evaluated",
+  blocklistFailures: [],
   lastError: null,
   schemaVersion: null,
   migration: null
@@ -149,6 +150,14 @@ let blocklistLoadPromise = null;
 // guard against a duplication that no longer needs to exist: there is now one
 // implementation and both callers use it.
 
+// Appended to the diagnostics decision when a catalog file could not be read, so
+// a partial catalog is never reported as a complete one.
+function loadNote() {
+  return FS_DIAG.blocklistFailures.length > 0
+    ? ` (catalog incomplete: could not read ${FS_DIAG.blocklistFailures.join(", ")})`
+    : "";
+}
+
 async function ensureBlocklistsLoaded() {
   if (blocklistsLoaded) {
     return;
@@ -164,7 +173,16 @@ async function ensureBlocklistsLoaded() {
         const records = FitShieldBlocklistRecords.buildSiteRecords(entries, FitShieldBlocklist);
         DELIVERY_SITES = records.filter((record) => record.type === "delivery");
         FAST_FOOD_SITES = records.filter((record) => record.type === "fast_food");
-        blocklistsLoaded = true;
+        const failures =
+          typeof FitShieldBlocklist.getLoadFailures === "function" ? FitShieldBlocklist.getLoadFailures() : [];
+        FS_DIAG.blocklistFailures = failures;
+        // A partial load is used but never remembered as complete: the next call
+        // retries the unreadable file.
+        blocklistsLoaded = failures.length === 0;
+        if (failures.length > 0) {
+          blocklistLoadPromise = null;
+          fsError("Some blocklist files could not be read", failures.join(", "));
+        }
         FS_DIAG.blocklistCount = records.length;
         FS_DIAG.deliveryCount = DELIVERY_SITES.length;
         FS_DIAG.fastFoodCount = FAST_FOOD_SITES.length;
@@ -431,6 +449,21 @@ function getRuleCatalog(settings) {
 // hostnames to punycode so they still block, and drop anything that cannot be
 // made into a valid host — a single invalid rule makes Chrome reject the ENTIRE
 // updateDynamicRules batch, which silently disables all blocking.
+//
+// The shape is checked as well as the character set: at least two labels (a
+// single label such as "com" would be a TLD-wide rule), no empty labels, no label
+// over 63 characters or starting/ending with a hyphen, and no host over 253.
+function isValidRuleHost(host) {
+  const bare = host.endsWith(".") ? host.slice(0, -1) : host;
+
+  return (
+    bare.length > 0 &&
+    bare.length <= 253 &&
+    bare.includes(".") &&
+    bare.split(".").every((label) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(label))
+  );
+}
+
 function toUrlFilterHost(domain) {
   const host = String(domain || "").trim().toLowerCase();
 
@@ -439,12 +472,12 @@ function toUrlFilterHost(domain) {
   }
 
   if (/^[a-z0-9.-]+$/.test(host)) {
-    return host;
+    return isValidRuleHost(host) ? host : null;
   }
 
   try {
     const ascii = new URL(`https://${host}`).hostname;
-    return /^[a-z0-9.-]+$/.test(ascii) ? ascii : null;
+    return /^[a-z0-9.-]+$/.test(ascii) && isValidRuleHost(ascii) ? ascii : null;
   } catch {
     return null;
   }
@@ -841,7 +874,7 @@ async function refreshBlockingState(attempt = 0) {
             : "no matching redirect rules";
 
     FS_DIAG.lastRuleCount = 0;
-    FS_DIAG.lastDecision = `inactive — ${reason}`;
+    FS_DIAG.lastDecision = `inactive — ${reason}${loadNote()}`;
     fsLog("blocking inactive —", reason);
     await updateDynamicRules([]);
     await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
@@ -877,7 +910,7 @@ async function refreshBlockingState(attempt = 0) {
   }
 
   FS_DIAG.lastRuleCount = rules.length;
-  FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s)${capNote}`;
+  FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s)${capNote}${loadNote()}`;
   fsLog(`blocking active — ${rules.length} redirect rule(s)${capNote}`);
 
   try {

@@ -210,6 +210,33 @@
     renderSchedule();
   }
 
+  // Window edits are serialized. `settings` only reflects a write once its
+  // round trip finishes, so two quick edits (Mon then Tue, start then end) that
+  // each built their change from the render-time window would write the stale
+  // list back and undo the first. Each edit queues behind the previous one and
+  // reads the stored window when its turn comes. `patchOf(current)` returns the
+  // fields to change, or null for no change.
+  let scheduleQueue = Promise.resolve();
+
+  function updateWindow(index, patchOf) {
+    scheduleQueue = scheduleQueue
+      .then(async () => {
+        const current = settings.schedule.windows[index];
+        const patch = current ? patchOf(current) : null;
+
+        if (!patch) {
+          return;
+        }
+
+        const windows = settings.schedule.windows.slice();
+        windows[index] = { ...current, ...patch };
+        await saveSchedule({ mode: "windows", windows, until: settings.schedule.until });
+      })
+      .catch((error) => console.error("FitShield: could not update the schedule window", error));
+
+    return scheduleQueue;
+  }
+
   function describeSchedule(schedule) {
     if (schedule.until && schedule.until > Date.now()) {
       return t("scheduleOverrideActive");
@@ -251,19 +278,17 @@
         button.textContent = t(DAY_KEYS[day]);
         button.setAttribute("aria-pressed", String(window.days.includes(day)));
         button.addEventListener("click", () => {
-          const next = window.days.includes(day)
-            ? window.days.filter((value) => value !== day)
-            : [...window.days, day];
+          // The change is computed from the window as stored when this click's
+          // turn comes (see updateWindow), never from the render-time object.
+          updateWindow(index, (current) => {
+            const next = current.days.includes(day)
+              ? current.days.filter((value) => value !== day)
+              : [...current.days, day];
 
-          // A window with no days would silently never fire, so the last day
-          // cannot be removed.
-          if (next.length === 0) {
-            return;
-          }
-
-          const windows = settings.schedule.windows.slice();
-          windows[index] = { ...window, days: next };
-          saveSchedule({ mode: "windows", windows, until: settings.schedule.until });
+            // A window with no days would silently never fire, so the last day
+            // cannot be removed.
+            return next.length === 0 ? null : { days: next };
+          });
         });
         days.appendChild(button);
       });
@@ -280,9 +305,8 @@
         input.id = id;
         input.value = value;
         input.addEventListener("change", () => {
-          const windows = settings.schedule.windows.slice();
-          windows[index] = { ...window, [key]: core.normalizeTime(input.value, window[key]) };
-          saveSchedule({ mode: "windows", windows, until: settings.schedule.until });
+          const typed = input.value;
+          updateWindow(index, (current) => ({ [key]: core.normalizeTime(typed, current[key]) }));
         });
 
         wrapper.append(label, input);
