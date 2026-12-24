@@ -9,8 +9,8 @@
  * never depends on the machine's zone. Worker checks set process.env.TZ in
  * process and restore it afterwards.
  *
- * A test marked { todo: "breaker-11: ..." } reproduces a defect and fails until
- * the owning lane fixes it; node:test reports it as todo. Everything is
+ * The defect repros (pass ledger under clock steps, broken-clock grants, DST
+ * boundaries, repeated hour, 25-hour day) are regression guards. Everything is
  * deterministic: fixed instants, no random input.
  */
 
@@ -143,7 +143,6 @@ test("Asia/Kolkata (no DST): the boundary is exactly the flip for every window o
 
 test(
   "America/New_York fall-back: a window re-entered during the repeated hour still gets a boundary at the re-entry (22:00-01:30)",
-  { todo: "breaker-11: nextScheduleBoundary skips the repeated hour" },
   () => {
     const [c] = inZone("America/New_York", {
       kind: "cases",
@@ -158,7 +157,6 @@ test(
 
 test(
   "Europe/London fall-back: same repeated-hour miss (22:00-01:30, now 01:45 BST)",
-  { todo: "breaker-11: nextScheduleBoundary skips the repeated hour" },
   () => {
     const [c] = inZone("Europe/London", {
       kind: "cases",
@@ -170,7 +168,6 @@ test(
 
 test(
   "Australia/Lord_Howe fall-back (30-minute repeat): same miss (00:00-01:45, now 01:45 LHDT)",
-  { todo: "breaker-11: nextScheduleBoundary skips the repeated hour" },
   () => {
     const [c] = inZone("Australia/Lord_Howe", {
       kind: "cases",
@@ -182,7 +179,6 @@ test(
 
 test(
   "America/Havana spring-forward at MIDNIGHT: a window starting in the skipped 00:15 gets its boundary at the first real minute (01:00), not 01:15",
-  { todo: "breaker-11: localMomentAt rolls a skipped time forward when the whole prefix of the day is skipped" },
   () => {
     const [c] = inZone("America/Havana", {
       kind: "cases",
@@ -194,7 +190,6 @@ test(
 
 test(
   "America/New_York fall-back: a window 01:30-06:00 that has started stays active through the repeated 01:00-01:30 (blocking must not lift for 30 minutes mid-window)",
-  { todo: "breaker-11: wall-clock minutes make a started window look un-started in the repeated hour" },
   () => {
     const r = inZone("America/New_York", {
       kind: "continuity",
@@ -223,7 +218,6 @@ test("America/New_York: an overnight window 22:00-06:00 is active in every minut
 
 test(
   "'allTomorrow' pass granted at 00:30 on the 25-hour fall-back day lasts until midnight, not 23:30",
-  { todo: "breaker-11: normalizePass clamps to 1440 minutes, 30 minutes short of the promised midnight" },
   () => {
     process.env.TZ = "America/New_York";
     const granted = local(2026, 11, 1, 0, 30);
@@ -296,7 +290,6 @@ test("a held limit loosening takes effect at the local midnight exactly, also on
 
 test(
   "stepping the clock forward and taking one pass must not erase today's real grants once the clock is corrected",
-  { todo: "breaker-11: appendPassLedger prunes with the wrong clock, dropping the real entries" },
   () => {
     process.env.TZ = "America/New_York";
     const base = local(2026, 6, 10, 12, 0);
@@ -313,7 +306,6 @@ test(
 
 test(
   "a clock stuck at the maximum Date value cannot wipe the ledger in the worker",
-  { todo: "breaker-11: localMidnight(8.64e15, -1) is NaN so every older entry is dropped" },
   async () => {
     process.env.TZ = "America/New_York";
     const bg = loadBackground({ passDailyLimit: 1, passCooldownMinutes: 0 });
@@ -333,7 +325,6 @@ test(
 
 test(
   "a broken clock (Date.now() is NaN) is refused, not answered 'granted' with nothing stored and a null written to the ledger",
-  { todo: "breaker-11: grantPass at a NaN clock reports success" },
   async () => {
     process.env.TZ = "America/New_York";
     const bg = loadBackground({ passDailyLimit: 1, passCooldownMinutes: 0 });

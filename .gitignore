@@ -11,6 +11,7 @@ dist/
 android/.gradle/
 android/build/
 android/app/build/
+android/logic/build/
 android/local.properties
 android/.idea/
 *.apk
