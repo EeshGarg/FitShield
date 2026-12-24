@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Mae gan eich amserlen fwy nag un ffenestr neu ddim ond rhai diwrnodau, na all yr ap hwn ei dilyn, felly mae blocio ymlaen drwy'r dydd. Gallwch osod ffenestr ddyddiol yn Amserlen."
+  },
+  "androidUnlockFailed": {
+    "message": "Methu agor yr ap. Rhowch gynnig arall arni."
+  },
+  "androidAppListShowing": {
+    "message": "Yn dangos $1 o $2. Chwiliwch i gyfyngu'r rhestr."
   }
 }

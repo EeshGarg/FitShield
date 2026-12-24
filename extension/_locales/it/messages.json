@@ -658,5 +658,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "La tua pianificazione ha più di una fascia oraria o solo alcuni giorni, cosa che questa app non può seguire, quindi il blocco è attivo tutto il giorno. Puoi impostare una fascia giornaliera in Pianificazione."
+  },
+  "androidUnlockFailed": {
+    "message": "Impossibile aprire l'app. Riprova."
+  },
+  "androidAppListShowing": {
+    "message": "Visualizzati $1 di $2. Usa la ricerca per restringere l'elenco."
   }
 }

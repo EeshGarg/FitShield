@@ -649,5 +649,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Teie ajakavas on rohkem kui üks ajaaken või ainult mõned päevad, mida see rakendus järgida ei oska, seetõttu on blokeerimine sisse lülitatud terveks päevaks. Päevase ajaakna saate määrata jaotises Ajakava."
+  },
+  "androidUnlockFailed": {
+    "message": "Rakendust ei saanud avada. Proovige uuesti."
+  },
+  "androidAppListShowing": {
+    "message": "Kuvatakse $1 / $2. Loendi kitsendamiseks kasutage otsingut."
   }
 }

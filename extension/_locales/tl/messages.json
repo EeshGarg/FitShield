@@ -904,5 +904,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Ang iskedyul mo ay may higit sa isang window o ilang araw lang, na hindi masusunod ng app na ito, kaya naka-on ang pag-block buong araw. Maaari kang magtakda ng pang-araw-araw na window sa Iskedyul."
+  },
+  "androidUnlockFailed": {
+    "message": "Hindi nabuksan ang app. Subukan muli."
+  },
+  "androidAppListShowing": {
+    "message": "Ipinapakita ang $1 sa $2. Maghanap para paikliin ang listahan."
   }
 }

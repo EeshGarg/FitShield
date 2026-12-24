@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Programul tău are mai multe intervale sau doar anumite zile, ceea ce această aplicație nu poate urma, așa că blocarea este activă toată ziua. Poți seta un interval zilnic în Program."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplicația nu a putut fi deschisă. Încearcă din nou."
+  },
+  "androidAppListShowing": {
+    "message": "Se afișează $1 din $2. Caută pentru a restrânge lista."
   }
 }

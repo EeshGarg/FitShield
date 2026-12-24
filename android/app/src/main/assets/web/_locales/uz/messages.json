@@ -916,5 +916,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Jadvalingizda bitta oynadan ko‘p yoki faqat ayrim kunlar bor, bu ilova buni bajara olmaydi, shuning uchun bloklash kun bo‘yi yoqilgan. Kundalik oynani Jadval bo‘limida o‘rnatishingiz mumkin."
+  },
+  "androidUnlockFailed": {
+    "message": "Ilovani ochib bo‘lmadi. Qayta urinib ko‘ring."
+  },
+  "androidAppListShowing": {
+    "message": "$2 tadan $1 tasi ko‘rsatilmoqda. Ro‘yxatni toraytirish uchun qidiring."
   }
 }

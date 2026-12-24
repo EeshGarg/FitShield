@@ -649,5 +649,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Zure ordutegiak leiho bat baino gehiago edo egun batzuk soilik ditu, eta aplikazio honek ezin du hori jarraitu; beraz, blokeoa egun osoan aktibo dago. Eguneko leiho bat ezar dezakezu Ordutegia atalean."
+  },
+  "androidUnlockFailed": {
+    "message": "Ezin izan da aplikazioa ireki. Saiatu berriro."
+  },
+  "androidAppListShowing": {
+    "message": "$2 elementutik $1 erakusten dira. Bilatu zerrenda murrizteko."
   }
 }

@@ -721,5 +721,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Votre planning comporte plusieurs plages ou seulement certains jours, ce que cette application ne sait pas suivre ; le blocage est donc actif toute la journée. Vous pouvez définir une plage quotidienne dans Planning."
+  },
+  "androidUnlockFailed": {
+    "message": "Impossible d'ouvrir l'application. Réessayez."
+  },
+  "androidAppListShowing": {
+    "message": "Affichage de $1 sur $2. Utilisez la recherche pour affiner la liste."
   }
 }

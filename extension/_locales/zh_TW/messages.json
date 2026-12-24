@@ -727,5 +727,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "您的排程包含多個時段或僅部分日期，此應用程式無法遵循，因此封鎖會全天開啟。您可以在「排程」中設定每日時段。"
+  },
+  "androidUnlockFailed": {
+    "message": "無法開啟該應用程式。請再試一次。"
+  },
+  "androidAppListShowing": {
+    "message": "顯示 $2 項中的 $1 項。請搜尋以縮小清單範圍。"
   }
 }

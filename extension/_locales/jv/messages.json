@@ -874,5 +874,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Jadwal sampeyan duwe luwih saka siji jendhela utawa mung sawetara dina, sing ora bisa dituruti aplikasi iki, mula pamblokiran aktif sedina muput. Sampeyan bisa nyetel jendhela saben dina ing Jadwal."
+  },
+  "androidUnlockFailed": {
+    "message": "Ora bisa mbukak aplikasi. Cobanen maneh."
+  },
+  "androidAppListShowing": {
+    "message": "Nuduhake $1 saka $2. Golek kanggo nyempitake dhaptar."
   }
 }

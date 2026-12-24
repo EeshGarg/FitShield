@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Váš plán má viac než jedno okno alebo len niektoré dni, čo táto aplikácia nevie dodržať, takže blokovanie je zapnuté celý deň. Denné okno môžete nastaviť v časti Plán."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikáciu sa nepodarilo otvoriť. Skúste to znova."
+  },
+  "androidAppListShowing": {
+    "message": "Zobrazených $1 z $2. Zoznam zúžite vyhľadávaním."
   }
 }

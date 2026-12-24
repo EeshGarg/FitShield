@@ -649,5 +649,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Jou skedule het meer as een venster of net sekere dae, wat hierdie toepassing nie kan volg nie, so blokkering is heeldag aan. Jy kan in Skedule ’n daaglikse venster stel."
+  },
+  "androidUnlockFailed": {
+    "message": "Kon nie die app oopmaak nie. Probeer weer."
+  },
+  "androidAppListShowing": {
+    "message": "Wys $1 van $2. Soek om die lys te verklein."
   }
 }

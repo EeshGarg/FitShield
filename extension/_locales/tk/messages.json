@@ -892,5 +892,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Tertibiňizde bir penjireden köp ýa-da diňe käbir günler bar, bu programma muňa eýerip bilmeýär, şonuň üçin petikleme güni bilen açyk. Gündelik penjire \"Tertip\" bölüminde bellenip bilner."
+  },
+  "androidUnlockFailed": {
+    "message": "Programma açyp bolmady. Gaýtadan synanyşyň."
+  },
+  "androidAppListShowing": {
+    "message": "$2 içinden $1 görkezilýär. Sanawy daraltmak üçin gözläň."
   }
 }

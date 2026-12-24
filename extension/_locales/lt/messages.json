@@ -649,5 +649,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Jūsų tvarkaraštyje yra daugiau nei vienas laiko langas arba tik kai kurios dienos, ko ši programėlė negali laikytis, todėl blokavimas įjungtas visą dieną. Kasdienį laiko langą galite nustatyti skiltyje Tvarkaraštis."
+  },
+  "androidUnlockFailed": {
+    "message": "Nepavyko atidaryti programos. Bandykite dar kartą."
+  },
+  "androidAppListShowing": {
+    "message": "Rodoma $1 iš $2. Ieškokite, kad susiaurintumėte sąrašą."
   }
 }

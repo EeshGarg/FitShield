@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Vaš raspored ima više od jednog prozora ili samo neke dane, što ova aplikacija ne može pratiti, pa je blokiranje uključeno cijeli dan. Dnevni prozor možete postaviti u Rasporedu."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikaciju nije moguće otvoriti. Pokušajte ponovno."
+  },
+  "androidAppListShowing": {
+    "message": "Prikazano $1 od $2. Pretražite kako biste suzili popis."
   }
 }

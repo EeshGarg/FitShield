@@ -739,5 +739,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "您的日程包含多个时段或仅部分日期，此应用无法遵循，因此屏蔽将全天开启。您可以在“日程”中设置每日时段。"
+  },
+  "androidUnlockFailed": {
+    "message": "无法打开该应用。请重试。"
+  },
+  "androidAppListShowing": {
+    "message": "显示 $2 项中的 $1 项。请搜索以缩小列表范围。"
   }
 }

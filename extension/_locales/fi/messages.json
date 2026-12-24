@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Aikataulussasi on useampi kuin yksi aikaväli tai vain tiettyjä päiviä, mitä tämä sovellus ei osaa noudattaa, joten esto on päällä koko päivän. Voit asettaa päivittäisen aikavälin kohdassa Aikataulu."
+  },
+  "androidUnlockFailed": {
+    "message": "Sovellusta ei voitu avata. Yritä uudelleen."
+  },
+  "androidAppListShowing": {
+    "message": "Näytetään $1 / $2. Rajaa luetteloa hakemalla."
   }
 }

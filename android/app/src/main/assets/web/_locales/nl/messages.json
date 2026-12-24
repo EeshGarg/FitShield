@@ -643,5 +643,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Je schema heeft meer dan één tijdvenster of alleen bepaalde dagen, wat deze app niet kan volgen, dus blokkeren staat de hele dag aan. Je kunt een dagelijks tijdvenster instellen bij Schema."
+  },
+  "androidUnlockFailed": {
+    "message": "De app kon niet worden geopend. Probeer het opnieuw."
+  },
+  "androidAppListShowing": {
+    "message": "$1 van $2 weergegeven. Zoek om de lijst te verkleinen."
   }
 }

@@ -925,5 +925,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Sua programação tem mais de uma janela ou apenas alguns dias, o que este app não consegue seguir, então o bloqueio fica ativo o dia todo. Você pode definir uma janela diária em Programação."
+  },
+  "androidUnlockFailed": {
+    "message": "Não foi possível abrir o app. Tente novamente."
+  },
+  "androidAppListShowing": {
+    "message": "Mostrando $1 de $2. Pesquise para refinar a lista."
   }
 }

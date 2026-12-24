@@ -649,5 +649,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Az ütemezésed egynél több idősávot vagy csak bizonyos napokat tartalmaz, amit ez az alkalmazás nem tud követni, ezért a blokkolás egész nap be van kapcsolva. Napi idősávot az Ütemezésben állíthatsz be."
+  },
+  "androidUnlockFailed": {
+    "message": "Nem sikerült megnyitni az alkalmazást. Próbálja újra."
+  },
+  "androidAppListShowing": {
+    "message": "$1 látható a(z) $2 közül. A lista szűkítéséhez használja a keresést."
   }
 }

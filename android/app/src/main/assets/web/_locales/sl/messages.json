@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Vaš urnik ima več kot eno okno ali samo nekatere dneve, česar ta aplikacija ne zmore upoštevati, zato je blokiranje vklopljeno ves dan. Dnevno okno lahko nastavite v Urniku."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikacije ni bilo mogoče odpreti. Poskusite znova."
+  },
+  "androidAppListShowing": {
+    "message": "Prikazano: $1 od $2. Z iskanjem zožite seznam."
   }
 }

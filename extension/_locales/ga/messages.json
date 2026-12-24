@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Tá níos mó ná fuinneog amháin nó laethanta áirithe amháin i d’sceideal, rud nach féidir leis an aip seo a leanúint, mar sin tá blocáil ar siúl an lá ar fad. Is féidir leat fuinneog laethúil a shocrú in Sceideal."
+  },
+  "androidUnlockFailed": {
+    "message": "Níorbh fhéidir an aip a oscailt. Bain triail eile as."
+  },
+  "androidAppListShowing": {
+    "message": "Ag taispeáint $1 as $2. Cuardaigh chun an liosta a chúngú."
   }
 }

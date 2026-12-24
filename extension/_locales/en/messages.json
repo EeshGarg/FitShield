@@ -2472,5 +2472,13 @@
   "importNotCarriedSchedule": {
     "message": "Your schedule has more than one window or only some days, which this app can’t follow, so blocking is on all day. You can set a daily window in Schedule.",
     "description": "Android: shown after importing a backup whose schedule (several windows, or only some days) the Android app cannot follow; blocking is set to all day instead. \"Schedule\" is the name of the Android schedule section."
+  },
+  "androidUnlockFailed": {
+    "message": "Couldn't open the app. Try again.",
+    "description": "Block screen: shown when FitShield could not open the app from the block screen (the unlock bridge failed)."
+  },
+  "androidAppListShowing": {
+    "message": "Showing $1 of $2. Search to narrow the list.",
+    "description": "Android app-blocking panel: the list is capped, so only part of it is shown. $1 is the number of apps shown. $2 is the total number of apps. Search narrows the list."
   }
 }

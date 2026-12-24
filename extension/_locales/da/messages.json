@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Din tidsplan har mere end ét vindue eller kun nogle dage, hvilket denne app ikke kan følge, så blokering er slået til hele dagen. Du kan indstille et dagligt vindue under Tidsplan."
+  },
+  "androidUnlockFailed": {
+    "message": "Kunne ikke åbne appen. Prøv igen."
+  },
+  "androidAppListShowing": {
+    "message": "Viser $1 af $2. Søg for at indsnævre listen."
   }
 }

@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Tímaáætlunin þín hefur fleiri en einn glugga eða aðeins suma daga, sem þetta forrit getur ekki fylgt, þannig að lokun er í gangi allan daginn. Þú getur stillt daglegan glugga í Tímaáætlun."
+  },
+  "androidUnlockFailed": {
+    "message": "Ekki tókst að opna forritið. Reyndu aftur."
+  },
+  "androidAppListShowing": {
+    "message": "Sýni $1 af $2. Leitaðu til að þrengja listann."
   }
 }

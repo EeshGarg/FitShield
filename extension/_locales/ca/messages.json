@@ -649,5 +649,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "El vostre horari té més d’una finestra o només alguns dies, cosa que aquesta aplicació no pot seguir, de manera que el bloqueig està activat tot el dia. Podeu definir una finestra diària a Horari."
+  },
+  "androidUnlockFailed": {
+    "message": "No s'ha pogut obrir l'aplicació. Torna-ho a provar."
+  },
+  "androidAppListShowing": {
+    "message": "Es mostren $1 de $2. Cerca per reduir la llista."
   }
 }

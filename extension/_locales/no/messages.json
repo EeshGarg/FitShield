@@ -658,5 +658,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Timeplanen din har mer enn ett tidsvindu eller bare noen dager, noe denne appen ikke kan følge, så blokkering er på hele dagen. Du kan angi et daglig tidsvindu under Timeplan."
+  },
+  "androidUnlockFailed": {
+    "message": "Kunne ikke åpne appen. Prøv igjen."
+  },
+  "androidAppListShowing": {
+    "message": "Viser $1 av $2. Søk for å begrense listen."
   }
 }

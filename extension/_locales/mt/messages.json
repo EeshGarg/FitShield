@@ -658,5 +658,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "L-iskeda tiegħek għandha aktar minn tieqa waħda jew ċerti jiem biss, li din l-app ma tistax issegwi, għalhekk il-imblukkar huwa mixgħul il-jum kollu. Tista' tissettja tieqa ta' kuljum f'Skeda."
+  },
+  "androidUnlockFailed": {
+    "message": "Ma setgħetx tinfetaħ l-app. Erġa' pprova."
+  },
+  "androidAppListShowing": {
+    "message": "Qed juru $1 minn $2. Fittex biex tnaqqas il-lista."
   }
 }

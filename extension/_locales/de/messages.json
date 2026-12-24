@@ -928,5 +928,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Dein Zeitplan hat mehr als ein Zeitfenster oder nur einzelne Tage, was diese App nicht umsetzen kann, daher ist das Blockieren ganztägig aktiv. Ein tägliches Zeitfenster kannst du unter Zeitplan festlegen."
+  },
+  "androidUnlockFailed": {
+    "message": "Die App konnte nicht geöffnet werden. Versuche es erneut."
+  },
+  "androidAppListShowing": {
+    "message": "$1 von $2 werden angezeigt. Suche, um die Liste einzugrenzen."
   }
 }

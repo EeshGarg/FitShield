@@ -658,5 +658,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Ditt schema har fler än ett tidsfönster eller bara vissa dagar, vilket den här appen inte kan följa, så blockeringen är på hela dagen. Du kan ställa in ett dagligt tidsfönster under Schema."
+  },
+  "androidUnlockFailed": {
+    "message": "Det gick inte att öppna appen. Försök igen."
+  },
+  "androidAppListShowing": {
+    "message": "Visar $1 av $2. Sök för att begränsa listan."
   }
 }

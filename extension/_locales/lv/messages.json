@@ -649,5 +649,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Jūsu grafikā ir vairāk nekā viens laika logs vai tikai dažas dienas, ko šī lietotne nevar ievērot, tāpēc bloķēšana ir ieslēgta visu dienu. Ikdienas laika logu varat iestatīt sadaļā Grafiks."
+  },
+  "androidUnlockFailed": {
+    "message": "Neizdevās atvērt lietotni. Mēģiniet vēlreiz."
+  },
+  "androidAppListShowing": {
+    "message": "Rāda $1 no $2. Meklējiet, lai sašaurinātu sarakstu."
   }
 }

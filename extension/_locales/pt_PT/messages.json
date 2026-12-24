@@ -643,5 +643,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "O seu horário tem mais do que uma janela ou apenas alguns dias, o que esta aplicação não consegue seguir, pelo que o bloqueio fica ativo durante todo o dia. Pode definir uma janela diária em Horário."
+  },
+  "androidUnlockFailed": {
+    "message": "Não foi possível abrir a aplicação. Tente novamente."
+  },
+  "androidAppListShowing": {
+    "message": "A mostrar $1 de $2. Pesquise para restringir a lista."
   }
 }

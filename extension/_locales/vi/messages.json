@@ -919,5 +919,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Lịch của bạn có nhiều hơn một khung giờ hoặc chỉ một số ngày, mà ứng dụng này không thể làm theo, nên tính năng chặn được bật cả ngày. Bạn có thể đặt khung giờ hằng ngày trong Lịch."
+  },
+  "androidUnlockFailed": {
+    "message": "Không thể mở ứng dụng. Hãy thử lại."
+  },
+  "androidAppListShowing": {
+    "message": "Đang hiển thị $1 trên $2. Hãy tìm kiếm để thu hẹp danh sách."
   }
 }

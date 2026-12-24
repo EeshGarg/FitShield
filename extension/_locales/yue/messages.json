@@ -727,5 +727,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "你嘅時間表有多過一個時段或者淨係得部分日子，呢個App跟唔到，所以封鎖會成日開住。你可以喺「時間表」設定每日時段。"
+  },
+  "androidUnlockFailed": {
+    "message": "打唔開個App。請再試一次。"
+  },
+  "androidAppListShowing": {
+    "message": "顯示緊 $2 個入面嘅 $1 個。搜尋嚟收窄清單。"
   }
 }

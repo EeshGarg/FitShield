@@ -928,5 +928,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Ratiba yako ina dirisha zaidi ya moja au siku fulani tu, jambo ambalo programu hii haiwezi kufuata, kwa hivyo kuzuia kumewashwa siku nzima. Unaweza kuweka dirisha la kila siku katika Ratiba."
+  },
+  "androidUnlockFailed": {
+    "message": "Imeshindwa kufungua programu. Jaribu tena."
+  },
+  "androidAppListShowing": {
+    "message": "Inaonyesha $1 kati ya $2. Tafuta ili kupunguza orodha."
   }
 }

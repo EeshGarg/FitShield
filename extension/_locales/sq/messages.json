@@ -652,5 +652,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Orari juaj ka më shumë se një dritare ose vetëm disa ditë, gjë që kjo aplikacion nuk mund ta ndjekë, ndaj bllokimi është i aktivizuar gjithë ditën. Mund të caktoni një dritare ditore te Orari."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikacioni nuk u hap dot. Provo përsëri."
+  },
+  "androidAppListShowing": {
+    "message": "Po shfaqen $1 nga $2. Kërko për ta ngushtuar listën."
   }
 }

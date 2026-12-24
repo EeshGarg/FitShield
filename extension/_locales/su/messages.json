@@ -868,5 +868,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Jadwal anjeun boga leuwih ti hiji jandela atawa ukur sababaraha poé, anu teu bisa diturutan ku aplikasi ieu, jadi pamblokiran hurung sapoé pinuh. Anjeun bisa nyetél jandela poéan dina Jadwal."
+  },
+  "androidUnlockFailed": {
+    "message": "Teu bisa muka aplikasi. Cobian deui."
+  },
+  "androidAppListShowing": {
+    "message": "Nembongkeun $1 ti $2. Panggihan pikeun nyempitkeun daptar."
   }
 }

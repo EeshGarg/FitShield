@@ -916,5 +916,11 @@
   },
   "importNotCarriedSchedule": {
     "message": "Jadual anda mempunyai lebih daripada satu tetingkap atau hanya hari tertentu, yang tidak dapat diikuti oleh aplikasi ini, jadi penyekatan dihidupkan sepanjang hari. Anda boleh menetapkan tetingkap harian dalam Jadual."
+  },
+  "androidUnlockFailed": {
+    "message": "Tidak dapat membuka apl. Cuba lagi."
+  },
+  "androidAppListShowing": {
+    "message": "Menunjukkan $1 daripada $2. Cari untuk mengecilkan senarai."
   }
 }
