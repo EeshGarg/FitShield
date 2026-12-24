@@ -86,7 +86,10 @@ mean 18:00 local after a daylight-saving shift. The schedule-boundary alarm (`sc
 (and re-arms every 15 minutes through the `fitshieldSafetyRefresh` alarm, which
 covers timezone and clock changes that touch no stored key) is computed the same way: an all-day window's real transition is local midnight,
 and a wall-clock time that daylight saving *skips* resolves to the instant the
-clock jumps rather than to the hour it rolls forward into.
+clock jumps rather than to the hour it rolls forward into. A wall-clock time that
+happens *twice* when the clock goes back is a boundary at both occurrences, and
+the clock change itself is a boundary whenever it moves the answer (going back
+from 02:00 to 01:00 puts a window ending at 01:30 in force again).
 
 `until` is the "Block until tomorrow" override. While it is in the future the
 worker **refuses** an all-scope ("pause everything") temporary pass, so the

@@ -557,6 +557,69 @@
     return high;
   }
 
+  // Clock changes are 30, 60 or (rarely) 120 minutes. In the autumn hour that
+  // repeats, a wall time such as 01:30 happens TWICE, and setHours() always
+  // returns the first. The second is just as real a boundary: a window ending
+  // at 01:30 ends again at the second 01:30, after the clock went back into it.
+  const DST_SHIFT_MINUTES = [30, 60, 120];
+
+  function repeatedLocalMoment(moment) {
+    const first = new Date(moment);
+    const repeats = [];
+
+    DST_SHIFT_MINUTES.forEach((shift) => {
+      const later = new Date(moment + shift * 60 * 1000);
+
+      if (localDayKey(later) === localDayKey(first) && localWallMinutes(later) === localWallMinutes(first)) {
+        repeats.push(later.getTime());
+      }
+    });
+
+    return repeats;
+  }
+
+  // Every instant in (fromMs, toMs] at which the local UTC offset changes. The
+  // wall clock jumps there, so what evaluateSchedule answers can change there
+  // even though no window starts or ends: when the clock goes back from 02:00
+  // to 01:00, a window ending at 01:30 is suddenly in force again. Found by
+  // stepping an hour at a time and bisecting to the minute, like localMomentAt.
+  function utcOffsetChanges(fromMs, toMs) {
+    const changes = [];
+    const hour = 60 * 60 * 1000;
+    const offsetAt = (time) => new Date(time).getTimezoneOffset();
+
+    for (let low = fromMs; low < toMs; low += hour) {
+      let high = Math.min(low + hour, toMs);
+
+      if (offsetAt(low) === offsetAt(high)) {
+        continue;
+      }
+
+      let before = low;
+      const target = offsetAt(high);
+
+      while (high - before > 60 * 1000) {
+        const mid = before + Math.floor((high - before) / 120000) * 60000;
+
+        if (mid <= before || mid >= high) {
+          break;
+        }
+
+        if (offsetAt(mid) === target) {
+          high = mid;
+        } else {
+          before = mid;
+        }
+      }
+
+      if (high > fromMs) {
+        changes.push(high);
+      }
+    }
+
+    return changes;
+  }
+
   // The next moment the answer from evaluateSchedule could change, so the worker
   // can arm exactly one alarm. Searched forward over 8 local days, which keeps
   // the arithmetic in local wall-clock terms and therefore DST-correct.
@@ -592,9 +655,11 @@
 
             const moment = localMomentAt(at, offset, minutes);
 
-            if (moment > at.getTime()) {
-              candidates.push(moment);
-            }
+            [moment, ...repeatedLocalMoment(moment)].forEach((instant) => {
+              if (instant > at.getTime()) {
+                candidates.push(instant);
+              }
+            });
           });
         });
 
@@ -606,6 +671,16 @@
           }
         }
       }
+
+      // A clock change can move the answer with no window edge at all (see
+      // utcOffsetChanges). Only worth an alarm if it actually does.
+      const horizon = localMomentAt(at, 9, 0);
+      utcOffsetChanges(at.getTime(), horizon).forEach((change) => {
+        if (evaluateSchedule(normalized, new Date(change - 60 * 1000)).active !==
+            evaluateSchedule(normalized, new Date(change)).active) {
+          candidates.push(change);
+        }
+      });
     }
 
     return candidates.length > 0 ? Math.min(...candidates) : null;
