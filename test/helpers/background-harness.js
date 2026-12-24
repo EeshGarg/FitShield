@@ -58,6 +58,8 @@ function srcPath(rel) {
  * @param {Array}  [options.openTabs] What chrome.tabs.query resolves to.
  * @param {number} [options.ruleCap] Value of declarativeNetRequest.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES
  *   (the real constant the worker's over-cap guard reads).
+ * @param {boolean} [options.noSessionRules] Model a browser without declarativeNetRequest session rules.
+ * @param {Function} [options.rejectSessionUpdate] Like rejectUpdate, for updateSessionRules.
  * @param {Function} [options.rejectUpdate] Called with each updateDynamicRules config; return a
  *   message string to make the browser reject that batch (chrome.runtime.lastError is set for the
  *   callback and nothing is installed), anything else to accept it.
@@ -148,6 +150,22 @@ function loadBackground(initialStore, options) {
       // such call, so "did this action write rules at all" is a behaviour worth
       // asserting, not just "what rules ended up installed".
       _writes: 0,
+      // Session rules (per-tab pass allows). opts.noSessionRules models a
+      // browser without them.
+      _sessionRules: [],
+      ...(opts.noSessionRules ? {} : {
+        getSessionRules: (cb) => cb(chrome.declarativeNetRequest._sessionRules),
+        updateSessionRules: (config, cb) => {
+          const rejection = opts.rejectSessionUpdate ? opts.rejectSessionUpdate(config) : undefined;
+          if (typeof rejection === "string") {
+            chrome.runtime.lastError = { message: rejection };
+            try { cb(); } finally { chrome.runtime.lastError = null; }
+            return;
+          }
+          chrome.declarativeNetRequest._sessionRules = config.addRules || [];
+          cb();
+        }
+      }),
       getDynamicRules: (cb) => cb(chrome.declarativeNetRequest._rules),
       updateDynamicRules: (config, cb) => {
         chrome.declarativeNetRequest._updateCalls.push(config);
@@ -244,6 +262,7 @@ function loadBackground(initialStore, options) {
     createdTabs: () => listeners.created || [],
     setOpenTabs: (tabs) => { openTabs = tabs; },
     rules: () => chrome.declarativeNetRequest._rules,
+    sessionRules: () => chrome.declarativeNetRequest._sessionRules,
     ruleWrites: () => chrome.declarativeNetRequest._writes,
     setRuleCap: (n) => { chrome.declarativeNetRequest.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES = n; },
     updateCalls: () => chrome.declarativeNetRequest._updateCalls,

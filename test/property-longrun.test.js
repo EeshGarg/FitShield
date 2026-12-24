@@ -35,7 +35,7 @@ const assert = require("node:assert/strict");
 
 const core = require("../extension/fitshield-core.js");
 const { loadBackground } = require("./helpers/background-harness.js");
-const { ruleMatchesHost, signature } = require("./helpers/dnr.js");
+const { blockedInTab, ruleMatchesHost, signature } = require("./helpers/dnr.js");
 
 const BASE_SEED = Number.isFinite(Number(process.env.FS_PROP_SEED)) && process.env.FS_PROP_SEED !== ""
   ? Number(process.env.FS_PROP_SEED) >>> 0
@@ -238,6 +238,9 @@ function boot(store, carry, openTabs) {
   bg.context.Date = FakeDate;
   if (carry) {
     bg.context.chrome.declarativeNetRequest._rules = carry.rules;
+    // Session rules (per-tab pass allows) survive a service-worker restart and
+    // end with the browser session, like the browser's own.
+    bg.context.chrome.declarativeNetRequest._sessionRules = carry.sessionRules || [];
     bg.context.chrome.alarms._set = carry.alarms;
   }
   return bg;
@@ -302,6 +305,10 @@ async function simulate(rng, options) {
   function coverage(domain, t) {
     let global = "none";
     let site = "none";
+    // Site passes split by reach: an untabbed one opens the site in every tab;
+    // a tab-bound one ("Until I close this tab") opens it in its own tab only.
+    let anyTab = "none";
+    const sureTabs = [];
     for (const pass of passes) {
       if (deadSure(pass, t)) {
         continue;
@@ -311,9 +318,14 @@ async function simulate(rng, options) {
         global = global === "sure" || strength === "sure" ? "sure" : "maybe";
       } else if (pass.target === domain) {
         site = site === "sure" || strength === "sure" ? "sure" : "maybe";
+        if (pass.tabId === null) {
+          anyTab = anyTab === "sure" || strength === "sure" ? "sure" : "maybe";
+        } else if (strength === "sure") {
+          sureTabs.push(pass.tabId);
+        }
       }
     }
-    return { global, site };
+    return { global, site, anyTab, sureTabs };
   }
 
   // ---- delivery of due alarms ----------------------------------------------
@@ -419,8 +431,10 @@ async function simulate(rng, options) {
       assert.equal(rules.length, 0, `rules installed during a global pause (${ctx})`);
     }
 
+    const sessionRules = Array.from(bg.sessionRules ? bg.sessionRules() : []);
     model.customSites.forEach((site) => {
-      const blocked = rules.some((rule) => ruleMatchesHost(rule, site.domain));
+      // Blocked in a tab no tab-bound pass names (-1 is never a real tab id).
+      const blocked = blockedInTab(rules, sessionRules, site.domain, -1);
       const eligible = model.customSitesEnabled && site.enabled;
       if (!eligible) {
         assert.equal(blocked, false, `${site.domain} blocked though disabled (${ctx})`);
@@ -432,8 +446,16 @@ async function simulate(rng, options) {
         assert.equal(blocked, false, `${site.domain} blocked outside the schedule (${ctx})`);
       } else if (cover.site === "none" && !allPass) {
         assert.equal(blocked, true, `${site.domain} NOT blocked: no live pass, enabled, schedule active (a pass outlived its duration, or blocking stayed off) (${ctx})`);
-      } else if (cover.site === "sure" || allPassSure) {
+      } else if (cover.anyTab === "sure" || allPassSure) {
         assert.equal(blocked, false, `${site.domain} blocked despite a live pass (${ctx})`);
+      } else {
+        cover.sureTabs.forEach((tabId) => {
+          assert.equal(blockedInTab(rules, sessionRules, site.domain, tabId), false,
+            `${site.domain} blocked in tab ${tabId} despite its live tab pass (${ctx})`);
+        });
+        if (cover.anyTab === "none" && cover.global === "none" && cover.sureTabs.length > 0 && cover.site === "sure") {
+          assert.equal(blocked, true, `${site.domain} unblocked in every tab by a pass bound to one tab (${ctx})`);
+        }
       }
     });
 
@@ -532,7 +554,7 @@ async function simulate(rng, options) {
         await settle(bg);
         counters.restarts += 1;
         const before = signature(rulesNow());
-        const carry = { rules: rulesNow(), alarms: { ...bg.alarms() } };
+        const carry = { rules: rulesNow(), sessionRules: Array.from(bg.sessionRules()), alarms: { ...bg.alarms() } };
         bg = boot({ ...bg.store }, carry, tabsArray());
         // Nothing runs on a bare revival; the next event does the work.
         assert.deepEqual(signature(rulesNow()), before);

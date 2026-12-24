@@ -421,10 +421,6 @@ function createRules(settings, blockToken) {
   getRuleCatalog(settings).forEach((site) => {
     const redirectUrl = urlBase + site.key + urlToken;
 
-    const matchDomains = [site.match, ...(Array.isArray(site.aliases) ? site.aliases : [])]
-      .map(toUrlFilterHost)
-      .filter(Boolean);
-
     // ONE rule per site, matching by host (requestDomains) rather than by URL
     // text. requestDomains matches the domain and its subdomains on a label
     // boundary, so look-alikes (kfc.community, kfc.co.evil.example,
@@ -435,7 +431,7 @@ function createRules(settings, blockToken) {
     // Chrome (unsafe rules) and Firefox, which rejects the whole update and
     // silently disables all blocking. So each domain is listed twice INSIDE the
     // single rule: Chrome ignores the dot itself, Firefox needs the dotted copy.
-    const requestDomains = [...new Set(matchDomains)].flatMap((domain) => [domain, `${domain}.`]);
+    const requestDomains = siteRequestDomains(site);
 
     if (requestDomains.length === 0) {
       return;
@@ -452,6 +448,93 @@ function createRules(settings, blockToken) {
   });
 
   return rules.map((rule, index) => ({ id: index + 1, ...rule }));
+}
+
+// The domains one catalog site's redirect rule lists (bare and trailing-dot),
+// shared by the redirect rules and the per-tab allow rules so both always name
+// the same hosts.
+function siteRequestDomains(site) {
+  const matchDomains = [site.match, ...(Array.isArray(site.aliases) ? site.aliases : [])]
+    .map(toUrlFilterHost)
+    .filter(Boolean);
+
+  return [...new Set(matchDomains)].flatMap((domain) => [domain, `${domain}.`]);
+}
+
+// One allow rule per tab-bound pass, scoped to that tab, covering every
+// catalog site the pass covers (a pass for a domain covers its subdomains,
+// exactly as findCoveringPass decides for the global case). Priority 2 beats
+// the priority-1 redirect, so only that tab gets through.
+function createTabPassRules(settings, tabPasses) {
+  if (tabPasses.length === 0) {
+    return [];
+  }
+
+  const catalog = getRuleCatalog(settings);
+  const rules = [];
+
+  tabPasses.forEach((pass) => {
+    const requestDomains = [
+      ...new Set(
+        catalog
+          .filter((site) => {
+            const domain = String(site.domain || site.match || "").toLowerCase();
+            return domain === pass.target || domain.endsWith(`.${pass.target}`);
+          })
+          .flatMap(siteRequestDomains)
+      )
+    ];
+
+    if (requestDomains.length === 0) {
+      return;
+    }
+
+    rules.push({
+      id: rules.length + 1,
+      priority: 2,
+      action: { type: "allow" },
+      condition: { requestDomains, resourceTypes: ["main_frame"], tabIds: [pass.tabId] }
+    });
+  });
+
+  return rules;
+}
+
+function sessionRulesAvailable() {
+  const dnr = chrome.declarativeNetRequest;
+  return !!dnr && typeof dnr.updateSessionRules === "function" && typeof dnr.getSessionRules === "function";
+}
+
+let installedSessionSignature = null;
+
+async function updateSessionRules(addRules) {
+  if (!sessionRulesAvailable()) {
+    return undefined;
+  }
+
+  const signature = JSON.stringify(addRules);
+
+  if (installedSessionSignature === signature) {
+    return undefined;
+  }
+
+  const currentRules = await new Promise((resolve) => {
+    chrome.declarativeNetRequest.getSessionRules(resolve);
+  });
+  const removeRuleIds = (currentRules || []).map((rule) => rule.id);
+
+  return new Promise((resolve, reject) => {
+    chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds, addRules }, () => {
+      if (chrome.runtime.lastError) {
+        installedSessionSignature = null;
+        reject(new Error(chrome.runtime.lastError.message));
+        return;
+      }
+
+      installedSessionSignature = signature;
+      resolve();
+    });
+  });
 }
 
 function getDynamicRules() {
@@ -680,9 +763,28 @@ async function refreshBlockingState() {
   // delivery and fast-food). A pass is granted for a domain, so exclude by
   // DOMAIN — otherwise the other bucket's identical rule re-blocks the user the
   // instant they continue.
+  //
+  // A pass bound to one tab ("Until I close this tab") must unblock that tab
+  // only. Dropping the site's redirect rule, which is global, unblocked the
+  // site in every tab and window for as long as the one tab stayed open.
+  // Those passes become per-tab allow rules in the session ruleset instead
+  // (only session rules can name tabIds); the redirect rule stays. A browser
+  // without session rules keeps the old behaviour rather than no pass at all.
+  const tabScoped = (pass) => pass.tabId !== null && pass.scope === "site";
+  const tabPasses = sessionRulesAvailable() ? activePasses.filter(tabScoped) : [];
+  const globalPasses = activePasses.filter((pass) => !tabPasses.includes(pass));
+
+  let passesThatDropRules = globalPasses;
+  try {
+    await updateSessionRules(createTabPassRules(settings, tabPasses));
+  } catch (error) {
+    fsError("Failed to install the per-tab pass rules; tab passes unblock globally instead", error);
+    passesThatDropRules = activePasses;
+  }
+
   const passCovers = (site) =>
     !!FitShieldCore.findCoveringPass(
-      activePasses,
+      passesThatDropRules,
       { domain: site.domain || site.match, category: site.category },
       Date.now(),
       { openTabIds: tabs }
