@@ -20,7 +20,7 @@ function aliasAudit() {
   // Every primary domain across both files, for collision detection.
   const primaries = new Set();
   datasets.forEach((ds) =>
-    ds.data.entries.forEach((e) => primaries.add(String(e.domain || "").toLowerCase()))
+    ds.data.entries.forEach((e) => primaries.add(load.canonicalHost(e.domain) || String(e.domain || "").toLowerCase()))
   );
 
   const aliasOwner = new Map(); // alias -> "file[i] domain"
@@ -36,11 +36,14 @@ function aliasAudit() {
         return;
       }
 
-      const primary = String(entry.domain || "").toLowerCase();
+      // Compared as the canonical (punycode) host the engine matches, so an
+      // IDN and its xn-- spelling are one host here too.
+      const primary = load.canonicalHost(entry.domain) || String(entry.domain || "").toLowerCase();
       const within = new Set();
 
       entry.aliases.forEach((raw) => {
-        const alias = String(raw || "").toLowerCase();
+        const typed = String(raw || "").toLowerCase();
+        const alias = load.canonicalHost(typed) || typed;
         const where = `${ds.name}[${i}] ${entry.domain}`;
         count += 1;
 
@@ -48,8 +51,8 @@ function aliasAudit() {
           reporter.fail(`${where}: empty alias`);
           return;
         }
-        if (!load.isApexDomain(alias)) {
-          reporter.fail(`${where}: malformed alias "${alias}"`);
+        if (!load.isApexDomain(typed)) {
+          reporter.fail(`${where}: malformed alias "${typed}"`);
         }
         if (alias === primary) {
           reporter.fail(`${where}: alias equals its primary domain`);

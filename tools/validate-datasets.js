@@ -49,8 +49,13 @@ const MAX_TEMPLATE_SHARE = 0.12;
 function validateDatasets() {
   const reporter = new Reporter("Datasets — structure & metadata");
   let totalEntries = 0;
-  const acrossFiles = new Map(); // domain -> "file[index]"
-  const allApexes = new Map(); // domain -> file name
+  const acrossFiles = new Map(); // canonical host -> "file[index]"
+  // Every host the rules will match, primary domains AND aliases, keyed by the
+  // canonical (punycode) host the engine compares: canonical host ->
+  // { label, entry }. Raw strings let "bücher.de" and "xn--bcher-kva.de"
+  // through as two brands, and an alias was never checked against another
+  // entry's apex at all.
+  const allApexes = new Map();
 
   for (const ds of load.loadDatasets()) {
     if (ds.error) {
@@ -93,12 +98,13 @@ function validateDatasets() {
       if (domain && !load.isApexDomain(domain)) {
         reporter.fail(`${where}: domain is not a clean apex hostname`);
       }
+      const host = load.canonicalHost(domain) || domain;
       if (domain) {
-        if (seen.has(domain)) {
+        if (seen.has(host)) {
           dupes += 1;
-          reporter.fail(`${where}: duplicate domain (also at index ${seen.get(domain)})`);
+          reporter.fail(`${where}: duplicate domain (also at index ${seen.get(host)})`);
         } else {
-          seen.set(domain, i);
+          seen.set(host, i);
         }
 
         // Across files, too. This check did not exist, and 115 domains were
@@ -108,14 +114,21 @@ function validateDatasets() {
         // toggles: turning "BBQ Chicken" off in one list left the other rule
         // blocking the site, and the block page then named the brand
         // "Bbq.co.kr" and placed a Korean chain in Japan.
-        if (acrossFiles.has(domain)) {
+        if (acrossFiles.has(host)) {
           dupes += 1;
-          reporter.fail(`${where}: domain is also listed in ${acrossFiles.get(domain)} — one brand, two toggles`);
+          reporter.fail(`${where}: domain is also listed in ${acrossFiles.get(host)} — one brand, two toggles`);
         } else {
-          acrossFiles.set(domain, `${ds.name}[${i}]`);
+          acrossFiles.set(host, `${ds.name}[${i}]`);
         }
 
-        allApexes.set(domain, ds.name);
+        const owner = `${ds.name}[${i}]`;
+        allApexes.set(host, { label: `${domain} (${ds.name})`, owner });
+        (Array.isArray(entry.aliases) ? entry.aliases : []).forEach((alias) => {
+          const aliasHost = load.canonicalHost(alias);
+          if (aliasHost && !allApexes.has(aliasHost)) {
+            allApexes.set(aliasHost, { label: `alias ${aliasHost} of ${domain} (${ds.name})`, owner });
+          }
+        });
       }
 
       // A name built out of the domain is what the block page prints as the
@@ -186,13 +199,17 @@ function validateDatasets() {
   // it. The extra row only ever produced a second Settings toggle that could not
   // turn the site off, so the parent and the child have to be a deliberate
   // choice between "block the whole brand" and "block only its food surface".
-  [...allApexes.keys()].forEach((domain) => {
-    const parent = [...allApexes.keys()].find((other) => other !== domain && domain.endsWith(`.${other}`));
+  // Aliases count on both sides: an alias under another entry's apex is the
+  // same unreachable second toggle. Within one entry it is only redundant.
+  [...allApexes.keys()].forEach((host) => {
+    const self = allApexes.get(host);
+    const parent = [...allApexes.keys()].find(
+      (other) => other !== host && host.endsWith(`.${other}`) && allApexes.get(other).owner !== self.owner
+    );
 
     if (parent) {
       reporter.fail(
-        `${domain} (${allApexes.get(domain)}) is already blocked by the listed apex ${parent} ` +
-        `(${allApexes.get(parent)}) — list one or the other, not both`
+        `${self.label} is already blocked by the listed ${allApexes.get(parent).label} — list one or the other, not both`
       );
     }
   });
