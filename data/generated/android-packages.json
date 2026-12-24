@@ -24,7 +24,7 @@
     "noApp": 760,
     "sharedApp": 262
   },
-  "sha256": "0ffc172175bb10c271ca2eb7fc9a6c4e82ccc8326ec68cafce60934627dc28e9",
+  "sha256": "892254e13a6df0da10f50938970dfed2b4b5b6072731a9f59116934570fe6fe6",
   "packages": {
     "ai.appfront.coffeebeanery": {
       "brandId": "coffeebeanery.com",
@@ -53278,7 +53278,9 @@
         "com.sankuai.meituan"
       ],
       "domains": [
-        "meituanwaimai.com"
+        "meishi.meituan.com",
+        "meituanwaimai.com",
+        "waimai.meituan.com"
       ],
       "countryCodes": [
         "CN"

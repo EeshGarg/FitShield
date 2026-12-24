@@ -5903,7 +5903,11 @@
         "food delivery",
         "takeout ordering"
       ],
-      "enabled": true
+      "enabled": true,
+      "aliases": [
+        "waimai.meituan.com",
+        "meishi.meituan.com"
+      ]
     },
     {
       "domain": "menu.ca",
