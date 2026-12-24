@@ -726,6 +726,17 @@
       align-items: flex-start;
     }
 
+    .pass-limit-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .pass-limit-inputs input {
+      width: 100%;
+    }
+
     .dual-inputs,
     /* Was two rules, the first of which (1fr 1fr) was entirely overridden by the
        second and only made the cascade harder to read. `.schedule-grid` was a
@@ -1538,6 +1549,26 @@
             <div>
               <label for="passDurationMinutes" data-i18n="customMinutesLabel">Custom minutes</label>
               <input id="passDurationMinutes" type="number" min="1" max="240" step="1">
+            </div>
+          </div>
+        </div>
+
+        <!-- Opt-in pass limits. Both default to 0 (off): nothing changes until the
+             user asks for it. Ranges match fitshield-core.js (1-20 passes per day,
+             0-240 minutes between passes); settings.js clamps with the same
+             normalizers the engine uses. -->
+        <div class="field" role="group" aria-labelledby="passLimitHeading">
+          <h3 id="passLimitHeading" data-i18n="passLimitHeading">Pass limits</h3>
+          <div class="pass-limit-inputs">
+            <div>
+              <label for="passDailyLimit" data-i18n="passDailyLimitLabel">Passes per day</label>
+              <input id="passDailyLimit" type="number" min="0" max="20" step="1" inputmode="numeric" aria-describedby="passDailyLimitHelp">
+              <small id="passDailyLimitHelp" data-i18n="passDailyLimitHelp">How many temporary passes you can take each day. 0 means no limit.</small>
+            </div>
+            <div>
+              <label for="passCooldownMinutes" data-i18n="passCooldownLabel">Wait between passes (minutes)</label>
+              <input id="passCooldownMinutes" type="number" min="0" max="240" step="1" inputmode="numeric" aria-describedby="passCooldownHelp">
+              <small id="passCooldownHelp" data-i18n="passCooldownHelp">Minimum time between two passes. 0 means no wait.</small>
             </div>
           </div>
         </div>

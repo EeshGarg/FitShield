@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.SystemClock
 import android.provider.Settings
+import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Calendar
 
@@ -27,6 +28,17 @@ object AppBlockPolicy {
      * the anchor means nothing on another device or after a reboot.
      */
     internal const val KEY_UNLOCK_ANCHORS = "appUnlockAnchors"
+    /**
+     * When temporary unlocks were granted on THIS device (a JSON array of epoch
+     * ms), for the opt-in daily limit and cooldown ([PassLimit]). One counter
+     * across every app, not one per brand: the limit exists so a person cannot
+     * unlock their way to an order, and a per-brand count would let them switch
+     * brands instead. Separate from the extension's ledger on purpose: the two
+     * run on different devices, so a shared count would have nothing to sync it.
+     * Device-local like KEY_UNLOCKS (never exported or imported, never page-writable).
+     * Written only while a limit or cooldown is set.
+     */
+    internal const val KEY_UNLOCK_LEDGER = "appUnlockLedger"
     /** Brands the user switched to "Allowed". */
     private const val KEY_ALLOW_BRANDS = "appAllowBrands"          // [ brandId, … ]
 
@@ -70,6 +82,20 @@ object AppBlockPolicy {
     /** Minutes a temporary unlock lasts (reuses the extension's pass duration). */
     fun unlockMinutes(context: Context): Int =
         int(prefs(context), "appUnlockMinutes", int(prefs(context), "passDurationMinutes", 5)).coerceIn(1, 240)
+
+    /** `passDailyLimit`: unlocks per local day, 0 = off (default), 1-20. */
+    fun dailyLimit(context: Context): Int =
+        PassLimit.clamp(int(prefs(context), "passDailyLimit", 0), PassLimit.MAX_DAILY_LIMIT)
+
+    /** `passCooldownMinutes`: least time between unlocks, 0 = off (default), up to 240. */
+    fun cooldownMinutes(context: Context): Int =
+        PassLimit.clamp(int(prefs(context), "passCooldownMinutes", 0), PassLimit.MAX_COOLDOWN_MINUTES)
+
+    /** Whether an unlock would be allowed right now, and what to show. Read-only. */
+    fun unlockGate(context: Context): PassLimit.Verdict = PassLimit.evaluate(
+        PassLimit.parse(prefs(context).getString(KEY_UNLOCK_LEDGER, null)),
+        dailyLimit(context), cooldownMinutes(context), System.currentTimeMillis()
+    )
 
     /**
      * One branch per APP GROUPING, matching the pills in web/index.html, the
@@ -161,13 +187,24 @@ object AppBlockPolicy {
         } catch (e: Exception) { emptySet() }
     }
 
-    /** Record a temporary unlock for [brandId] lasting [minutes]. */
-    fun unlock(context: Context, brandId: String, minutes: Int) {
+    /**
+     * Record a temporary unlock for [brandId] lasting [minutes], unless the opt-in
+     * daily limit or cooldown refuses it. The check and the ledger write share the
+     * lock with the grant, so two unlocks cannot both slip under the limit. The
+     * returned verdict is not ok when nothing was granted. Ending an unlock early
+     * never touches the ledger, so it never refunds the count.
+     */
+    fun unlock(context: Context, brandId: String, minutes: Int): PassLimit.Verdict {
         val p = prefs(context)
-        synchronized(this) {
+        return synchronized(this) {
+            val now = System.currentTimeMillis()
+            val limit = dailyLimit(context)
+            val cooldown = cooldownMinutes(context)
+            val ledger = PassLimit.parse(p.getString(KEY_UNLOCK_LEDGER, null))
+            val verdict = PassLimit.evaluate(ledger, limit, cooldown, now)
+            if (!verdict.ok) return@synchronized verdict
             val obj = unlocks(p)
             // prune expired entries so the map does not grow unbounded
-            val now = System.currentTimeMillis()
             val pruned = JSONObject()
             obj.keys().forEach { k -> if (obj.optLong(k, 0L) > now) pruned.put(k, obj.optLong(k, 0L)) }
             val duration = minutes.coerceIn(1, 240) * 60_000L
@@ -184,10 +221,17 @@ object AppBlockPolicy {
                 .put("a", SystemClock.elapsedRealtime())
                 .put("b", bootId(context))
                 .put("d", duration))
-            p.edit()
+            val edit = p.edit()
                 .putString(KEY_UNLOCKS, pruned.toString())
                 .putString(KEY_UNLOCK_ANCHORS, newAnchors.toString())
-                .apply()
+            if (limit > 0 || cooldown > 0) {
+                edit.putString(KEY_UNLOCK_LEDGER, JSONArray(PassLimit.append(ledger, now)).toString())
+            }
+            edit.apply()
+            PassLimit.evaluate(PassLimit.append(ledger, now), limit, cooldown, now).let {
+                // The grant itself succeeded; report the state AFTER it for display.
+                PassLimit.Verdict(true, "", 0L, 0L, it.used, it.left, it.nextAt)
+            }
         }
     }
 

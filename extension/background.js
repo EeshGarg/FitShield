@@ -925,6 +925,9 @@ async function getBlockContext(siteKey, options) {
     baseTimerSeconds: baseSeconds,
     repeat,
     passDurationMinutes: settings.passDurationMinutes,
+    passDailyLimit: settings.passDailyLimit,
+    passCooldownMinutes: settings.passCooldownMinutes,
+    ...(await readPassLimitState(settings)),
     frictionProfile: settings.frictionProfile,
     askIntent: settings.askIntent,
     preferences: {
@@ -1021,6 +1024,11 @@ let revokeGeneration = 0;
 // which would otherwise stretch a time-limited pass past the length it was
 // granted for. Passes are revoked then, through the same generation counter
 // "End all passes" uses. Missing or malformed stored values are ignored.
+// When temporary passes were granted (local epoch ms), for the opt-in daily
+// limit and cooldown. See evaluatePassLimit in fitshield-core.js for the clock
+// rule. Deliberately NOT cleared by observeClock's backward-step revoke: the
+// step removes live passes, never the record that they were granted.
+const PASS_LEDGER_KEY = "passLedger";
 const CLOCK_HIGH_WATER_KEY = "clockHighWater";
 const CLOCK_STEP_TOLERANCE_MS = 60 * 1000;
 const CLOCK_HIGH_WATER_WRITE_MS = 30 * 1000;
@@ -1455,6 +1463,7 @@ async function grantPass(request) {
   // snapshot above: that snapshot was read before any awaiting this call did,
   // so appending to it is what lost a concurrent grant in the first place.
   let supersededByRevoke = false;
+  let limitRefusal = null;
 
   await queuePassUpdate(async () => {
     // A revoke issued after this grant started outranks it, however the two
@@ -1464,7 +1473,17 @@ async function grantPass(request) {
       return;
     }
 
-    const stored = await chrome.storage.local.get(["passes", "repeatHistory"]);
+    const stored = await chrome.storage.local.get(["passes", "repeatHistory", PASS_LEDGER_KEY]);
+
+    // The opt-in daily limit and cooldown. Decided HERE, on the same chain that
+    // appends to the ledger, so two block pages granting at once cannot both
+    // pass the check. Both settings default to off, which evaluates to ok.
+    const verdict = FitShieldCore.evaluatePassLimit(stored[PASS_LEDGER_KEY], settings, Date.now());
+
+    if (!verdict.ok) {
+      limitRefusal = verdict;
+      return;
+    }
     const tabs = await openTabIds();
     const live = FitShieldCore.activePasses(stored.passes, Date.now(), { openTabIds: tabs });
 
@@ -1480,8 +1499,41 @@ async function grantPass(request) {
           })
         : stored.repeatHistory || {};
 
-    await chrome.storage.local.set({ passes: [...live, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: Date.now() });
+    // The ledger is written only when a limit or cooldown is in force: for a
+    // user who never opted in this adds no storage and no record of when they
+    // ordered. Ending a pass early does not touch it, so it never refunds.
+    // The clock high-water mark is seeded in this same write so a later
+    // backward clock step can be detected while the pass lives.
+    const limited = settings.passDailyLimit > 0 || settings.passCooldownMinutes > 0;
+    const grantedAt = Date.now();
+
+    await chrome.storage.local.set(
+      limited
+        ? {
+            passes: [...live, pass],
+            repeatHistory,
+            [CLOCK_HIGH_WATER_KEY]: grantedAt,
+            [PASS_LEDGER_KEY]: FitShieldCore.appendPassLedger(stored[PASS_LEDGER_KEY], grantedAt)
+          }
+        : { passes: [...live, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: grantedAt }
+    );
   });
+
+  if (limitRefusal) {
+    return {
+      ok: false,
+      error:
+        limitRefusal.reason === "daily-limit"
+          ? "The daily pass limit has been reached."
+          : "A pass was granted too recently.",
+      reason: limitRefusal.reason,
+      ...(limitRefusal.reason === "daily-limit"
+        ? { resetsAt: limitRefusal.resetsAt }
+        : { availableAt: limitRefusal.availableAt }),
+      passesLeftToday: limitRefusal.passesLeftToday,
+      nextPassAt: limitRefusal.nextPassAt
+    };
+  }
 
   // Truthful: a dropped grant is neither reported as granted nor counted.
   if (supersededByRevoke) {
@@ -1523,17 +1575,34 @@ async function revokeAllPasses(options) {
 // State + diagnostics
 // ---------------------------------------------------------------------------
 
+// What a surface needs to show the pass limit: passesLeftToday (null = no limit
+// set), nextPassAt (epoch ms, 0 = a pass is available now) and passLimitReason
+// ("" | "daily-limit" | "cooldown").
+async function readPassLimitState(settings) {
+  const stored = await chrome.storage.local.get([PASS_LEDGER_KEY]);
+  const verdict = FitShieldCore.evaluatePassLimit(stored[PASS_LEDGER_KEY], settings, Date.now());
+
+  return {
+    passesLeftToday: verdict.passesLeftToday,
+    passesUsedToday: verdict.passesUsedToday,
+    nextPassAt: verdict.nextPassAt,
+    passLimitReason: verdict.ok ? "" : verdict.reason
+  };
+}
+
 async function getBlockState() {
   const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
   const passes = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
+  const passLimit = await readPassLimitState(settings);
 
   await expirePendingAlternatives();
 
   return {
     ok: true,
     ...settings,
+    ...passLimit,
     passes,
     scheduleActive: schedule.active,
     scheduleReason: schedule.reason,

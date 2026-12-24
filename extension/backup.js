@@ -62,6 +62,8 @@
     "enabled",
     "timerSeconds",
     "passDurationMinutes",
+    "passDailyLimit",
+    "passCooldownMinutes",
     "frictionProfile",
     "askIntent",
     "repeatFrictionEnabled",
@@ -127,6 +129,11 @@
   //   repeatHistory     — a short-lived, device-local behavioural window.
   //   recentAlternatives / dismissedAlternatives — rotation state, not settings.
   //   pendingAlternatives, lastSeenVersion, recapDismissedFor — install-local.
+  //
+  // `passLedger` (when passes were granted today, for the opt-in daily limit) is
+  // in neither list. It is not DURABLE, so a file can never carry or inject it,
+  // and it is not EXCLUDED, so applyImport does not remove it: an import must not
+  // wipe today's count, or Replace would be a one-click bypass of the limit.
   const EXCLUDED_KEYS = [
     "passes",
     "siteBypasses",
@@ -137,6 +144,8 @@
     "lastSeenVersion",
     "recapDismissedFor"
   ];
+
+  const PASS_LEDGER_KEY = "passLedger";
 
   const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
@@ -544,6 +553,22 @@
   }
 
   /**
+   * Erase every FitShield key EXCEPT the pass ledger ("Reset everything").
+   * `storage.local.clear()` would take today's grant record with it, and a reset
+   * would then be a one-click way past the daily pass limit. Only uninstalling
+   * clears the ledger. The limit and cooldown SETTINGS are ordinary settings and
+   * do reset. A failed write leaves what it could not erase, never half a ledger.
+   */
+  async function resetAll() {
+    const kept = await chrome.storage.local.get([PASS_LEDGER_KEY]);
+    await chrome.storage.local.clear();
+
+    if (Object.prototype.hasOwnProperty.call(kept, PASS_LEDGER_KEY)) {
+      await chrome.storage.local.set({ [PASS_LEDGER_KEY]: kept[PASS_LEDGER_KEY] });
+    }
+  }
+
+  /**
    * Browser: validate a file's text and write it into storage.
    *
    * Everything is validated BEFORE anything is written, so a file that fails
@@ -569,6 +594,7 @@
     restoredCount,
     downloadBackup,
     applyImport,
+    resetAll,
     importFromText
   };
 

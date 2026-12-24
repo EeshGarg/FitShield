@@ -91,6 +91,8 @@ const timerSecondsInput = document.getElementById("timerSeconds");
 const passDurationSlider = document.getElementById("passDurationSlider");
 const passDurationDisplay = document.getElementById("passDurationDisplay");
 const passDurationMinutesInput = document.getElementById("passDurationMinutes");
+const passDailyLimitInput = document.getElementById("passDailyLimit");
+const passCooldownMinutesInput = document.getElementById("passCooldownMinutes");
 const allBlocklistsEnabledInput = document.getElementById("allBlocklistsEnabled");
 const deliverySitesEnabledInput = document.getElementById("deliverySitesEnabled");
 const fastFoodSitesEnabledInput = document.getElementById("fastFoodSitesEnabled");
@@ -524,6 +526,15 @@ function updateBlockingControls(state) {
   passDurationSlider.value = normalizePassDurationMinutes(passDurationMinutes);
   passDurationMinutesInput.value = normalizePassDurationMinutes(passDurationMinutes);
   setPassDisplay(normalizePassDurationMinutes(passDurationMinutes));
+  // Opt-in pass limits. Both read as 0 (off) when the state predates them.
+  // Never overwrite a field the user is typing in: a refresh triggered by
+  // another save would otherwise replace half-typed digits.
+  if (document.activeElement !== passDailyLimitInput) {
+    passDailyLimitInput.value = core.normalizePassDailyLimit(state.passDailyLimit);
+  }
+  if (document.activeElement !== passCooldownMinutesInput) {
+    passCooldownMinutesInput.value = core.normalizePassCooldownMinutes(state.passCooldownMinutes);
+  }
 }
 
 // Keep the "All Blocklists" master toggle in sync with the three group toggles:
@@ -647,6 +658,8 @@ async function buildLocalBlockState() {
     "enabled",
     "timerSeconds",
     "passDurationMinutes",
+    "passDailyLimit",
+    "passCooldownMinutes",
     "scheduleEnabled",
     "scheduleStart",
     "scheduleEnd",
@@ -689,6 +702,8 @@ async function buildLocalBlockState() {
     enabled: stored.enabled ?? true,
     timerSeconds: normalizeTimerSeconds(stored.timerSeconds),
     passDurationMinutes: normalizePassDurationMinutes(stored.passDurationMinutes),
+    passDailyLimit: core.normalizePassDailyLimit(stored.passDailyLimit),
+    passCooldownMinutes: core.normalizePassCooldownMinutes(stored.passCooldownMinutes),
     scheduleEnabled: stored.scheduleEnabled ?? false,
     scheduleStart: stored.scheduleStart ?? DEFAULT_SCHEDULE_START,
     scheduleEnd: stored.scheduleEnd ?? DEFAULT_SCHEDULE_END,
@@ -842,6 +857,21 @@ passDurationMinutesInput.addEventListener("change", async () => {
   passDurationSlider.value = passDurationMinutes;
   setPassDisplay(passDurationMinutes);
   await saveFrictionValues({ passDurationMinutes });
+});
+
+// Pass limits: clamp with the engine's own normalizers (empty or junk reads as
+// 0 = off, anything above the maximum is held at it), show the clamped value
+// back so what is stored is what is displayed, then save.
+passDailyLimitInput.addEventListener("change", async () => {
+  const passDailyLimit = core.normalizePassDailyLimit(passDailyLimitInput.value);
+  passDailyLimitInput.value = passDailyLimit;
+  await saveSettings({ passDailyLimit });
+});
+
+passCooldownMinutesInput.addEventListener("change", async () => {
+  const passCooldownMinutes = core.normalizePassCooldownMinutes(passCooldownMinutesInput.value);
+  passCooldownMinutesInput.value = passCooldownMinutes;
+  await saveSettings({ passCooldownMinutes });
 });
 
 if (allBlocklistsEnabledInput) {
@@ -2253,6 +2283,8 @@ const BLOCKING_KEYS = [
   "enabled",
   "timerSeconds",
   "passDurationMinutes",
+  "passDailyLimit",
+  "passCooldownMinutes",
   "scheduleEnabled",
   "scheduleStart",
   "scheduleEnd",
@@ -2363,7 +2395,9 @@ if (resetPreferencesButton) {
 if (factoryResetButton) {
   factoryResetButton.addEventListener("click", async () => {
     if (await confirmAction(t("confirmFactoryReset"))) {
-      await chrome.storage.local.clear();
+      // Not storage.local.clear(): resetAll keeps today's pass ledger so a reset
+      // is not a one-click way past the daily limit. The limit settings reset.
+      await FitShieldBackup.resetAll();
       reloadSoon();
     }
   });

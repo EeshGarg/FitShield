@@ -85,7 +85,8 @@ const ui = {
   passPanel: el("passPanel"),
   passOptions: el("passOptions"),
   passNote: el("passNote"),
-  passCancel: el("passCancel")
+  passCancel: el("passCancel"),
+  passLimitNote: el("passLimitNote")
 };
 
 // ---------------------------------------------------------------------------
@@ -316,11 +317,52 @@ function startTimer() {
   }, 1000);
 }
 
+// English fallback for a catalog that predates the pass-limit keys.
+function tOr(key, fallback, subs) {
+  const value = t(key, subs);
+  if (value && value !== key) {
+    return value;
+  }
+  const list = subs == null ? [] : subs;
+  return fallback.replace(/\$([1-9])/g, (m, n) => (list[Number(n) - 1] == null ? "" : String(list[Number(n) - 1])));
+}
+
+const formatClock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+// "" when a pass is available (or no limit is set), else "daily-limit" / "cooldown".
+function passLimitReason() {
+  const reason = state.context && state.context.passLimitReason;
+  return reason === "daily-limit" || reason === "cooldown" ? reason : "";
+}
+
+function passLimitMessage() {
+  const reason = passLimitReason();
+  if (!reason) {
+    return "";
+  }
+  const at = formatClock(state.context.nextPassAt);
+  return reason === "daily-limit"
+    ? tOr("passLimitReached", "You've used today's passes. More are available at $1.", [at])
+    : tOr("passCooldownActive", "Next pass available at $1.", [at]);
+}
+
+function renderPassLimit() {
+  const ctx = state.context || {};
+  const limited = ctx.passesLeftToday !== null && ctx.passesLeftToday !== undefined && Number(ctx.passDailyLimit) > 0;
+  ui.passLimitNote.hidden = !limited;
+  ui.passLimitNote.textContent = limited
+    ? tOr("passesLeftToday", "$1 of $2 passes left today", [String(ctx.passesLeftToday), String(ctx.passDailyLimit)])
+    : "";
+
+  const blocked = !!passLimitReason();
+  ui.continue.disabled = blocked || !state.unlocked;
+  ui.continue.classList.toggle("ready", state.unlocked && !blocked);
+}
+
 function unlock() {
   state.unlocked = true;
-  ui.continue.disabled = false;
-  ui.continue.classList.add("ready");
   renderStaticText();
+  renderPassLimit();
 }
 
 // ---------------------------------------------------------------------------
@@ -456,8 +498,12 @@ function renderStaticText() {
     ui.brand.hidden = true;
   }
 
-  ui.hint.textContent = state.unlocked ? t("warningUnlockedHint") : t("warningLockedHint");
-  ui.continue.textContent = state.unlocked ? t("warningContinueButton") : t("warningLockedButton");
+  // A refused pass keeps the button locked and says why, in the sentence the
+  // button is described by.
+  const limitMessage = passLimitMessage();
+  const open = state.unlocked && !limitMessage;
+  ui.hint.textContent = limitMessage || (state.unlocked ? t("warningUnlockedHint") : t("warningLockedHint"));
+  ui.continue.textContent = open ? t("warningContinueButton") : t("warningLockedButton");
 
   if (isPreview) {
     ui.previewBanner.textContent = t("previewBanner");
@@ -974,6 +1020,25 @@ async function grantPass(presetId, button, labelEl) {
       }
     }
 
+    // Refused by the opt-in pass limit (another tab used the last pass, or a
+    // cooldown began). Adopt the worker's numbers, lock every option, say why
+    // in the alert, and leave only "Never mind" working.
+    if (response && (response.reason === "daily-limit" || response.reason === "cooldown")) {
+      state.context = {
+        ...(state.context || {}),
+        passesLeftToday: response.passesLeftToday,
+        nextPassAt: response.nextPassAt,
+        passLimitReason: response.reason
+      };
+      labelEl.textContent = original;
+      ui.passOptions.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+      renderStaticText();
+      renderPassLimit();
+      setPassNote(passLimitMessage());
+      ui.passCancel.focus();
+      return;
+    }
+
     button.disabled = false;
     labelEl.textContent = original;
     setPassNote(t(response && response.reason === "staleSurface" ? "warningStaleHint" : "warningErrorHint"));
@@ -1171,6 +1236,7 @@ async function initialize() {
 
   renderStaticText();
   renderRepeatNote();
+  renderPassLimit();
   renderTimer();
   startTimer();
 

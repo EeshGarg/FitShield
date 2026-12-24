@@ -191,12 +191,30 @@ class BlockActivity : AppCompatActivity() {
             .put("packageId", packageId)
             .put("unlockMinutes", AppBlockPolicy.unlockMinutes(this@BlockActivity))
             .put("timerSeconds", timerSeconds())
+            .put("passesLeftToday", gateLeft())
+            .put("nextPassAt", AppBlockPolicy.unlockGate(this@BlockActivity).nextAt)
             .toString()
 
-        /** "Open anyway": grant a temporary unlock and open the app. */
+        /**
+         * "Open anyway": grant a temporary unlock and open the app. Answers with
+         * JSON: {"ok":true,"passesLeftToday":n|null,"nextPassAt":ms}, or when the
+         * opt-in daily limit or cooldown refuses it, {"ok":false,"reason":
+         * "daily-limit"|"cooldown","resetsAt"|"availableAt":ms,...} and nothing is
+         * unlocked or reopened, so the block screen stays up.
+         */
         @JavascriptInterface
-        fun unlock(minutes: Int) {
-            AppBlockPolicy.unlock(this@BlockActivity, brandId, minutes)
+        fun unlock(minutes: Int): String {
+            val verdict = AppBlockPolicy.unlock(this@BlockActivity, brandId, minutes)
+            val result = JSONObject()
+                .put("ok", verdict.ok)
+                .put("passesLeftToday", if (verdict.left < 0) JSONObject.NULL else verdict.left)
+                .put("nextPassAt", verdict.nextAt)
+            if (!verdict.ok) {
+                result.put("reason", verdict.reason)
+                if (verdict.reason == "daily-limit") result.put("resetsAt", verdict.resetsAt)
+                else result.put("availableAt", verdict.availableAt)
+                return result.toString()
+            }
             runOnUiThread {
                 // The blocked app was sent to the background before this screen
                 // was shown, so re-open it explicitly rather than relying on it
@@ -214,6 +232,7 @@ class BlockActivity : AppCompatActivity() {
                 ).show()
                 finish()
             }
+            return result.toString()
         }
 
         /** "Not now": go to the home screen. */
@@ -236,6 +255,12 @@ class BlockActivity : AppCompatActivity() {
                 ).show()
             }
         }
+    }
+
+    /** Unlocks left today, or null (JSON null) when no daily limit is set. */
+    private fun gateLeft(): Any {
+        val left = AppBlockPolicy.unlockGate(this).left
+        return if (left < 0) JSONObject.NULL else left
     }
 
     private fun timerSeconds(): Int {
