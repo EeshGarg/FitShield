@@ -128,6 +128,10 @@ function renderReleases(entries) {
   }
 
   entries.forEach((entry) => {
+    // One malformed entry must not blank the releases around it.
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      return;
+    }
     const release = document.createElement("section");
     release.className = "release";
     if (entry.version === currentVersion) {
@@ -166,8 +170,12 @@ function renderReleases(entries) {
 
     const list = document.createElement("ul");
     (Array.isArray(entry.changes) ? entry.changes : []).forEach((change) => {
+      // Primitives are coerced; objects would print "[object Object]", so skip.
+      if (change === null || change === undefined || typeof change === "object" || typeof change === "function") {
+        return;
+      }
       const item = document.createElement("li");
-      item.textContent = change;
+      item.textContent = String(change);
       list.appendChild(item);
     });
     release.appendChild(list);
@@ -190,16 +198,23 @@ async function init() {
     console.error("Failed to load theme:", error);
   }
 
+  let loaded = false;
   try {
     const response = await fetch(chrome.runtime.getURL("changelog.json"));
     const data = await response.json();
     renderReleases(data && data.entries);
+    loaded = true;
   } catch (error) {
     console.error("Failed to load changelog:", error);
-    renderReleases([]);
+    try { renderReleases([]); } catch (e) { /* page stays as is */ }
   }
 
-  // Mark this version as seen so it does not re-open on the next launch.
+  // Mark this version as seen so it does not re-open on the next launch, but
+  // only when the changelog actually loaded: a failed load must not consume the
+  // once-per-update notice.
+  if (!loaded) {
+    return;
+  }
   try {
     await chrome.storage.local.set({ lastSeenVersion: currentVersion });
   } catch (error) {

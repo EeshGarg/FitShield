@@ -113,7 +113,11 @@ languageSelect.addEventListener("change", async () => {
 const themeButtons = Array.from(document.querySelectorAll("[data-theme-mode]"));
 
 function setActiveThemeButton(mode) {
-  themeButtons.forEach((button) => button.classList.toggle("active", button.dataset.themeMode === mode));
+  themeButtons.forEach((button) => {
+    const on = button.dataset.themeMode === mode;
+    button.classList.toggle("active", on);
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+  });
 }
 
 async function loadThemeMode() {
@@ -424,12 +428,50 @@ const i18nReady = (typeof FitShieldI18n !== "undefined" && FitShieldI18n.ready)
   ? FitShieldI18n.ready
   : Promise.resolve();
 
-async function init() {
-  await i18nReady;
-  await loadThemeMode();
-  populateLanguages();
-  await loadAnswers();
-  render();
+// Shown when stored settings cannot be read: the wizard still renders with its
+// defaults, and says so rather than presenting defaults as the user's choices.
+const LOAD_FAILED_NOTICE = "Could not read your saved settings. Showing defaults.";
+
+function announceLoadFailure() {
+  const note = document.getElementById("saveNotice");
+  if (!note) {
+    return;
+  }
+  // English only until a message key exists for it (reported to localization).
+  note.textContent = LOAD_FAILED_NOTICE;
 }
 
-init();
+async function init() {
+  let failed = false;
+  try {
+    await i18nReady;
+  } catch (error) {
+    failed = true;
+  }
+  try {
+    await loadThemeMode();
+  } catch (error) {
+    failed = true;
+    console.error("Failed to load theme:", error);
+    setActiveThemeButton("dark");
+    try { applyTheme("dark"); } catch (e) { /* default palette */ }
+  }
+  try {
+    populateLanguages();
+  } catch (error) {
+    failed = true;
+  }
+  try {
+    await loadAnswers();
+  } catch (error) {
+    failed = true;
+    console.error("Failed to load answers:", error);
+    try { renderQuestions(); } catch (e) { /* static markup remains */ }
+  }
+  render();
+  if (failed) {
+    announceLoadFailure();
+  }
+}
+
+init().catch((error) => console.error("welcome init failed:", error));
