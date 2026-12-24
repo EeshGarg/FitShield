@@ -4,8 +4,8 @@
  * schedule editor (preferences.js), the country/category and export controls on
  * the settings page, currency.js and recipes.js.
  *
- * Plain tests are held invariants. Tests marked { todo: "breaker-17: ..." } assert
- * the CORRECT behaviour and fail today; each names file:line and what goes wrong.
+ * Plain tests are held invariants or reproduce a defect fixed in the same batch;
+ * every test asserts the CORRECT behaviour.
  * Deterministic: seeded PRNG (seed printed in every property failure message), no
  * browser, no network.
  */
@@ -443,12 +443,12 @@ test("formatMoney: NaN, junk and non-numbers read as 0, negatives and -0 are san
   assert.equal(currency.formatMoney(1234, "INR", "hi"), "\u20b91,234");
 });
 
-test("formatMoney: Infinity is not shown as an amount", { todo: "breaker-17: extension/currency.js:214 `Number(amount) || 0` only catches NaN; Infinity formats as '$∞' / '-$∞' on the stats card" }, () => {
+test("formatMoney: Infinity is not shown as an amount", () => {
   assert.doesNotMatch(currency.formatMoney(Infinity, "USD", "en"), /\u221e/);
   assert.doesNotMatch(currency.formatMoney(-Infinity, "USD", "en"), /\u221e/);
 });
 
-test("formatMoney and displayName treat the extension's own underscore locale ids (pt_BR, zh_TW, es_419) like their BCP-47 form", { todo: "breaker-17: extension/currency.js:219 (and :298 displayName) pass the raw locale to Intl; settings.js:1920 statsLocale() hands over FitShieldI18n.getLanguage() which is 'pt_BR' form, Intl throws RangeError, and the catch falls back to English grouping with no minimum decimals: a pt_BR user sees 'R$1,234.5' instead of 'R$ 1.234,50'" }, () => {
+test("formatMoney and displayName treat the extension's own underscore locale ids (pt_BR, zh_TW, es_419) like their BCP-47 form", () => {
   for (const [amount, code, underscore] of [[1234.5, "BRL", "pt_BR"], [1234.5, "TWD", "zh_TW"], [1234.5, "MXN", "es_419"], [1234.5, "EUR", "pt_PT"]]) {
     const dashed = underscore.replace("_", "-");
     assert.equal(currency.formatMoney(amount, code, underscore), currency.formatMoney(amount, code, dashed), underscore);
@@ -456,7 +456,7 @@ test("formatMoney and displayName treat the extension's own underscore locale id
   }
 });
 
-test("localeDefaults and resolveCurrency never return an undefined currency for ordinary and Object.prototype-named locales", { todo: "breaker-17: extension/currency.js:158 and :166 LOCALE_DEFAULTS[norm] finds inherited keys, so 'constructor' / '__proto__' / 'toString'-style ids (e.g. a hostile stored uiLanguage) spread to {} and resolveCurrency/defaultCalories return undefined" }, () => {
+test("localeDefaults and resolveCurrency never return an undefined currency for ordinary and Object.prototype-named locales", () => {
   for (const locale of ["constructor", "__proto__", "hasOwnProperty", "valueOf", "zh-Hant-TW", "zh-Hans-CN"]) {
     const d = currency.localeDefaults(locale);
     assert.equal(typeof d.currency, "string", `${locale}: currency`);
@@ -498,7 +498,7 @@ test("recipes: a peanut allergy removes every catalog entry that lists peanut, i
   assert.ok(all.some((e) => (e.allergens || []).includes("peanut")));
 });
 
-test("recipes: a diet or taxonomy key named like an Object.prototype slot does not throw", { todo: "breaker-17: extension/recipes.js:255 DIET_ALLOWS[normalize(userDiet)] finds 'constructor'/'__proto__' on the prototype and `.includes` is not a function; recipes.js:162/172/177 taxonomy.specialtyCravings[..] / categoryCravings[..] do the same for a specialty or category 'constructor'/'__proto__' (a blocklist row with that category crashes the block page's alternative picker)" }, async () => {
+test("recipes: a diet or taxonomy key named like an Object.prototype slot does not throw", async () => {
   await recipes.loadRecipes();
   for (const key of ["constructor", "__proto__"]) {
     assert.doesNotThrow(() => recipes.rankAlternatives(INFO, { dietPreference: key }, {}), `diet ${key}`);
@@ -506,7 +506,7 @@ test("recipes: a diet or taxonomy key named like an Object.prototype slot does n
   }
 });
 
-test("recipes: an alternative whose allergens field is malformed is not offered to someone avoiding allergens", { todo: "breaker-17: extension/recipes.js:301 allergenSafe treats a non-array `allergens` (a string 'peanut', objects) as an empty list, so a corrupt or imported entry passes the 'never offer something the user does not eat' filter for a peanut-allergic user" }, async () => {
+test("recipes: an alternative whose allergens field is malformed is not offered to someone avoiding allergens", async () => {
   await recipes.loadRecipes();
   const custom = [
     { id: "c-str", name: "pb toast", diet: "omnivore", allergens: "peanut", totalMinutes: 5 },
