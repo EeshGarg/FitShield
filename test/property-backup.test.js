@@ -375,7 +375,11 @@ test("property: a partial backup writes only the keys it carried (plus schema ma
       continue;
     }
     Object.keys(out).forEach((key) => {
-      assert.ok(key === "schemaVersion" || key in settings || DERIVED.includes(key),
+      // showEstimates is derived only from a carried, non-zero caloriesAvoided
+      // (migrateV1toV2 keeps the 0.54 estimate panel on), and only as true.
+      const derivedEstimates =
+        key === "showEstimates" && "caloriesAvoided" in settings && out.showEstimates === true;
+      assert.ok(key === "schemaVersion" || key in settings || DERIVED.includes(key) || derivedEstimates,
         fail(g, i, `import invented key ${key}; carried ${Object.keys(settings)}`));
     });
   }
