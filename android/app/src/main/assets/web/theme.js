@@ -85,8 +85,22 @@
     return { text: rgbToHex(t1), text2: rgbToHex(t2), ink: accentInk(c.accent) };
   }
 
-  function applyThemeColors(c) {
+  // A text colour the user picked can equal (or nearly equal) the background,
+  // which makes every label, including the Reset button, unreadable. Below the
+  // WCAG bar it is replaced by the nearest readable colour for display; the
+  // stored choice is untouched, so changing the background brings it back.
+  function readableText(c) {
+    const bg = hexToRgb(c.bg);
+    if (contrast(hexToRgb(c.text), bg) >= TEXT_MIN) return c.text;
+    const light = isLightColor(c.bg), surf = surfaces(c, light);
+    const black = { r: 0, g: 0, b: 0 }, white = { r: 255, g: 255, b: 255 };
+    const ext = minContrast(black, surf) >= minContrast(white, surf) ? black : white;
+    return rgbToHex(readableMix(hexToRgb(c.text), ext, 1, surf, TEXT_MIN));
+  }
+
+  function applyThemeColors(input) {
     const s = document.documentElement.style;
+    const c = { ...input, text: readableText(input) };
     const light = isLightColor(c.bg);
     const derived = accentTextColors(c);
     s.setProperty("--accent-text", derived.text);
@@ -114,5 +128,5 @@
     return colors;
   }
 
-  global.FitShieldTheme = { PRESETS, hexToRgb, hexToRgba, isLightColor, resolveMode, presetFor, applyThemeColors, applyStored, accentTextColors, contrast, surfaces };
+  global.FitShieldTheme = { PRESETS, hexToRgb, hexToRgba, isLightColor, resolveMode, presetFor, applyThemeColors, applyStored, accentTextColors, readableText, contrast, surfaces };
 })(typeof self !== "undefined" ? self : globalThis);

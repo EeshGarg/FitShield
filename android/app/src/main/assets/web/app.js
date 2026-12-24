@@ -209,7 +209,8 @@
     // poll.) `statusMetaDrawn` is only latched once a version has actually come
     // back, so a bridge that is not ready yet is retried.
     if (!statusMetaDrawn) {
-      const version = await fs.blocking.rulesVersion();
+      let version = "";
+      try { version = await fs.blocking.rulesVersion(); } catch (e) {}
       $("footerVersion").textContent = version ? `FitShield ${version}` : "FitShield";
       statusMetaDrawn = !!version;
     }
@@ -379,7 +380,16 @@
       $("timerSeconds").value = next.timerSeconds;
       $("scheduleStart").value = next.scheduleStart;
       $("scheduleEnd").value = next.scheduleEnd;
-      return saved(fs.storage.set(next));
+      return saved(fs.storage.set(next)).then(async (ok) => {
+        if (ok) return true;
+        // Rejected: show what storage holds, not what was typed.
+        const now = await fs.storage.get(["timerSeconds", "scheduleEnabled", "scheduleStart", "scheduleEnd"]);
+        $("timerSeconds").value = String(Number(now.timerSeconds) || 60);
+        $("scheduleEnabled").checked = !!now.scheduleEnabled;
+        $("scheduleStart").value = now.scheduleStart || "18:00";
+        $("scheduleEnd").value = now.scheduleEnd || "23:00";
+        return false;
+      });
     };
     ["timerSeconds", "scheduleStart", "scheduleEnd"].forEach((id) => $(id).addEventListener("change", save));
     $("scheduleEnabled").addEventListener("change", save);
@@ -548,13 +558,15 @@
     const stored = (await fs.storage.get(["themeColors"])).themeColors;
     document.documentElement.setAttribute("data-theme", mode || "system");
     $("themeMode").value = mode;
+    let savedMode = mode; // the last mode that actually reached storage
     const colors = (stored && stored.bg) ? { ...presetFor(mode), ...stored } : presetFor(mode);
     populateThemeInputs(colors);
     applyThemeColors(colors);
 
     $("themeMode").addEventListener("change", async () => {
       const m = $("themeMode").value;
-      if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = mode; return; }
+      if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = savedMode; return; }
+      savedMode = m;
       const preset = presetFor(m);
       preset.radius = Number($("radiusRange").value) || preset.radius; // keep chosen radius across light/dark
       document.documentElement.setAttribute("data-theme", m);
@@ -592,7 +604,7 @@
         || nameOf(o).toLowerCase().includes(q)
         || o.value.toLowerCase().includes(q));
       if (!matches.length) { list.appendChild(el("li", "item muted", tr("noLanguagesMatch", "No languages match that search."))); return; }
-      matches.slice(0, 80).forEach((o) => {
+      matches.forEach((o) => {
         const name = nameOf(o);
         const label = (o.native && o.native !== name) ? `${o.native} · ${name}` : name;
         const row = el("li", "item");
@@ -620,13 +632,19 @@
   // First tap arms, second tap (within 3 s) confirms. The armed state is spoken
   // through #resetNote (role=status) together with what the action removes, so the
   // label change on the button is not the only signal.
+  const armedResets = new Set(); // disarm(): put a button back without announcing
   function armConfirm(btn, action, removes) {
     let armed = false, timer, orig = "";
+    const disarm = () => { clearTimeout(timer); if (armed) { armed = false; btn.textContent = orig; } };
+    armedResets.add(disarm);
     const note = $("resetNote");
     const say = (m) => { if (note) note.textContent = m; };
     btn.addEventListener("click", async () => {
       if (!armed) {
         // Read at the tap, not at wiring: the label follows the chosen language.
+        // Only one button is armed at a time; the earlier one is put back
+        // quietly so no "canceled" is announced while another is armed.
+        armedResets.forEach((d) => { if (d !== disarm) d(); });
         orig = btn.textContent;
         armed = true;
         btn.textContent = tr("androidResetTapAgain", "Tap again to confirm");
@@ -891,8 +909,11 @@
     // Optional "background protection" keep-alive toggle + battery exemption.
     if ($("keepAliveEnabled") && ab.keepAliveEnabled) {
       try { $("keepAliveEnabled").checked = await ab.keepAliveEnabled(); } catch (e) {}
-      $("keepAliveEnabled").addEventListener("change", () => {
-        if (ab.setKeepAlive) ab.setKeepAlive($("keepAliveEnabled").checked);
+      $("keepAliveEnabled").addEventListener("change", async () => {
+        if (!ab.setKeepAlive) return;
+        const box = $("keepAliveEnabled");
+        const want = box.checked;
+        if (!(await saved(ab.setKeepAlive(want)))) box.checked = !want;
       });
     }
     if ($("batteryOpen") && ab.openBatterySettings) {
@@ -971,10 +992,10 @@
       const lang = self.FitShieldI18n && self.FitShieldI18n.getLanguage ? self.FitShieldI18n.getLanguage() : "";
       try { return new Date(Number(ms) || 0).toLocaleTimeString(lang || [], o); } catch (e) { return new Date(Number(ms) || 0).toLocaleTimeString([], o); }
     };
-    async function showLimits() {
+    async function showLimits(force) {
       const pl = await fs.storage.get(LIMIT_KEYS.concat("passLimitPending"));
       LIMIT_KEYS.forEach((key) => {
-        if (document.activeElement !== $(key)) $(key).value = clampLimit(key, pl[key], 0);
+        if (force || document.activeElement !== $(key)) $(key).value = String(clampLimit(key, pl[key], 0));
       });
       const note = $("passLimitPendingNote");
       if (note) {
@@ -988,17 +1009,19 @@
       $(key).addEventListener("change", async () => {
         const value = clampLimit(key, $(key).value, 0);
         $(key).value = value;
-        await saved(fs.storage.set({ [key]: value }));
-        await showLimits();
+        const ok = await saved(fs.storage.set({ [key]: value }));
+        await showLimits(!ok); // a rejected save redraws from storage even while focused
       });
     });
 
     $("appUnlockMinutes").value = Number(s.appUnlockMinutes) || 5;
-    $("appUnlockMinutes").addEventListener("change", () => {
-      const write = saved(fs.storage.set({ appUnlockMinutes: clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5) }));
+    $("appUnlockMinutes").addEventListener("change", async () => {
       // Show what is stored, not what was typed.
-      $("appUnlockMinutes").value = clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5);
-      return write;
+      $("appUnlockMinutes").value = String(clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5));
+      if (!(await saved(fs.storage.set({ appUnlockMinutes: clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5) })))) {
+        const now = await fs.storage.get(["appUnlockMinutes"]);
+        $("appUnlockMinutes").value = String(Number(now.appUnlockMinutes) || 5);
+      }
     });
 
     renderAppList();
@@ -1014,7 +1037,8 @@
     try { apps = await fs.appBlocking.list(); } catch (e) { failed = true; }
     if (!Array.isArray(apps)) { apps = []; failed = true; }
     apps.sort((a, b) => String(a.displayName).localeCompare(String(b.displayName)));
-    let allowed = new Set(((await fs.storage.get(["appAllowBrands"])).appAllowBrands) || []);
+    const storedAllow = (await fs.storage.get(["appAllowBrands"])).appAllowBrands;
+    let allowed = new Set(Array.isArray(storedAllow) ? storedAllow : []);
     function draw() {
       const q = (search.value || "").trim().toLowerCase();
       list.replaceChildren();
@@ -1030,7 +1054,8 @@
       }
       const matches = apps.filter((a) => !q || String(a.displayName).toLowerCase().includes(q) || String(a.brandId).includes(q));
       if (!matches.length) { list.appendChild(el("li", "item muted", apps.length ? tr("androidNoMatches", "No matches") : tr("androidNoAppsMapped", "No apps mapped yet."))); return; }
-      matches.slice(0, 60).forEach((a) => {
+      const SHOWN = 60;
+      matches.slice(0, SHOWN).forEach((a) => {
         const row = el("li", "item");
         row.append(el("span", null, a.displayName));
         const on = !allowed.has(a.brandId);   // "on" = blocked
@@ -1053,6 +1078,9 @@
         row.appendChild(pill);
         list.appendChild(row);
       });
+      if (matches.length > SHOWN) {
+        list.appendChild(el("li", "item muted", tr("androidAppListShowing", "Showing $1 of $2. Search to narrow the list.", [String(SHOWN), String(matches.length)])));
+      }
     }
     search.addEventListener("input", draw);
     appListDraw = draw;

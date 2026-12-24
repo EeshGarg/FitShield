@@ -269,7 +269,7 @@
       // Optional "background protection": an opt-in keep-alive foreground service
       // + battery-optimization exemption, for devices that freeze idle apps.
       keepAliveEnabled: () => Promise.resolve(!!(A.keepAliveEnabled && A.keepAliveEnabled())),
-      setKeepAlive: (on) => { if (A.setKeepAlive) A.setKeepAlive(!!on); return Promise.resolve(); },
+      setKeepAlive: (on) => (A.setKeepAlive ? settle([callNative(() => A.setKeepAlive(!!on))]) : Promise.resolve()),
       batteryUnrestricted: () => Promise.resolve(!!(A.batteryUnrestricted && A.batteryUnrestricted())),
       openBatterySettings: () => { if (A.openBatterySettings) A.openBatterySettings(); return Promise.resolve(); }
     },

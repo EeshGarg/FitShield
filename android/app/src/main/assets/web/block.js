@@ -27,7 +27,18 @@
   }
 
   function info() {
-    try { return AB ? JSON.parse(AB.getInfo()) : {}; } catch (e) { return {}; }
+    try {
+      const parsed = AB ? JSON.parse(AB.getInfo()) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) { return {}; }
+  }
+  // The pause when the bridge cannot say what the user configured: friction
+  // fails closed, so an unreadable setting never means "no pause".
+  const DEFAULT_TIMER_SECONDS = 60;
+  function pauseSeconds(meta) {
+    if (!AB) return 0;
+    const n = Number(meta.timerSeconds);
+    return meta.timerSeconds != null && Number.isFinite(n) && n >= 0 ? n : DEFAULT_TIMER_SECONDS;
   }
 
   // What was blocked, in CURATED terms — the same vocabulary the extension's
@@ -360,19 +371,37 @@
     renderSchedule();
     renderRecipe();
     applyInfoLimit(meta);
-    startTimer(Number(meta.timerSeconds), Number(meta.unlockMinutes) || 5, name);
+    startTimer(pauseSeconds(meta), Number(meta.unlockMinutes) || 5, name);
 
     // The buttons carry data-i18n in block.html, so they are already localized by
     // the time this runs ("Go back" is the extension's own key).
 
     $("notNow").addEventListener("click", () => { if (AB) AB.leave(); });
+    let unlocking = false; // one tap spends one pass: a second tap must not reach native
     $("openAnyway").addEventListener("click", () => {
-      if (!AB || $("openAnyway").disabled || refused) return;
-      const r = parseUnlock(AB.unlock(Number(meta.unlockMinutes) || 5));
+      const btn = $("openAnyway");
+      if (!AB || unlocking || btn.disabled || refused) return;
+      unlocking = true;
+      btn.disabled = true;
+      let r;
+      try {
+        r = parseUnlock(AB.unlock(Number(meta.unlockMinutes) || 5));
+      } catch (e) {
+        unlocking = false;
+        if (!counting && !refused) btn.disabled = false;
+        const msg = $("passLimitMsg");
+        if (msg) { msg.hidden = false; msg.textContent = tr("androidUnlockFailed", "Couldn't open the app. Try again."); }
+        return;
+      }
       if (r.ok === false) {
         // Raced a pass used elsewhere, or a cooldown began: nothing unlocked.
+        unlocking = false;
         showRefusal(r.reason === "daily-limit" ? "daily-limit" : "cooldown", r.resetsAt || r.availableAt || r.nextPassAt);
-        $("openAnyway").textContent = tr("androidOpenAnyway", "Open anyway");
+        btn.textContent = tr("androidOpenAnyway", "Open anyway");
+      } else {
+        // Granted: the activity is closing. The latch stays set so a second tap
+        // cannot spend another pass; the button is not left looking dead.
+        btn.disabled = false;
       }
     });
     $("openFs").addEventListener("click", () => { if (AB) AB.openFitShield(); });
