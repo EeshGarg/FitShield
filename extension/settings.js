@@ -2395,7 +2395,9 @@ if (resetPreferencesButton) {
 if (factoryResetButton) {
   factoryResetButton.addEventListener("click", async () => {
     if (await confirmAction(t("confirmFactoryReset"))) {
-      await chrome.storage.local.clear();
+      // Not storage.local.clear(): resetAll keeps today's pass ledger so a reset
+      // is not a one-click way past the daily limit. The limit settings reset.
+      await FitShieldBackup.resetAll();
       reloadSoon();
     }
   });

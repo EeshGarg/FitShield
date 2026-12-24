@@ -310,7 +310,7 @@
   // instead. All three layers (the input's min/max, this clamp, the Kotlin
   // coerceIn) now carry the same two numbers, and test/android-controls.test.js
   // reads core's exported constants and holds every layer to them.
-  const LIMITS = { timerSeconds: [10, 900], appUnlockMinutes: [1, 240] };
+  const LIMITS = { timerSeconds: [10, 900], appUnlockMinutes: [1, 240], passDailyLimit: [0, 20], passCooldownMinutes: [0, 240] };
   // `clampInt` from extension/fitshield-core.js, to the letter: parse as an
   // integer, fall back only when that is not a number at all, and otherwise clamp.
   //
@@ -613,7 +613,7 @@
     // blocklist row was ever `convenience`, so it could never match an app), but
     // a phone that ran an earlier build may still hold the value. It stays on the
     // removal list so "Reset settings" sweeps it instead of orphaning it.
-    const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
+    const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "passDailyLimit", "passCooldownMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
     const note = (m) => { $("resetNote").textContent = m; };
     armConfirm($("resetStats"), async () => { if (!(await saved(fs.storage.remove(STATS)))) { note(tr("androidStatsNotReset", "Stats were not reset.")); return; } note(tr("androidStatsReset", "Stats reset.")); refresh(); },
       () => tr("androidResetRemovesStats", "your counts of interrupted apps and the most-blocked-apps list; settings stay"));
@@ -910,6 +910,17 @@
           pill.classList.toggle("on", !next);
           pill.setAttribute("aria-pressed", String(!next));
         }
+      });
+    });
+
+    // Opt-in pass limits; 0 = off. Same range and same clamp as core / PassLimit.kt.
+    const pl = await fs.storage.get(["passDailyLimit", "passCooldownMinutes"]);
+    ["passDailyLimit", "passCooldownMinutes"].forEach((key) => {
+      $(key).value = clampLimit(key, pl[key], 0);
+      $(key).addEventListener("change", async () => {
+        const value = clampLimit(key, $(key).value, 0);
+        $(key).value = value;
+        await saved(fs.storage.set({ [key]: value }));
       });
     });
 

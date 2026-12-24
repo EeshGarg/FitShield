@@ -260,10 +260,41 @@
     const node = $("timerAnnounce");
     if (node) node.textContent = text;
   }
+  // Opt-in pass limit. `refused` is true once the daily limit or cooldown says no;
+  // the button then stays disabled whatever the timer does.
+  let refused = false;
+  const clock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit" });
+  function showRefusal(reason, at) {
+    refused = true;
+    const time = clock(at);
+    const text = reason === "daily-limit"
+      ? tr("passLimitReached", "You've used today's passes. More are available at $1.", [time])
+      : tr("passCooldownActive", "Next pass available at $1.", [time]);
+    const msg = $("passLimitMsg");
+    if (msg) { msg.hidden = false; msg.textContent = ""; msg.textContent = text; }
+    const btn = $("openAnyway");
+    btn.disabled = true;
+    btn.setAttribute("aria-describedby", "passLimitMsg");
+  }
+  // From getInfo(): a pass is unavailable now when nextPassAt is in the future.
+  // passesLeftToday === 0 means the daily limit; otherwise it is the cooldown.
+  function applyInfoLimit(meta) {
+    const at = Number(meta.nextPassAt) || 0;
+    if (at > Date.now()) showRefusal(Number(meta.passesLeftToday) === 0 ? "daily-limit" : "cooldown", at);
+  }
+  // unlock() answers a JSON string. Anything that is not a parsable refusal
+  // (an older bridge returned nothing) is treated as granted, as before.
+  function parseUnlock(raw) {
+    try {
+      const r = typeof raw === "string" ? JSON.parse(raw) : raw;
+      return r && typeof r === "object" ? r : { ok: true };
+    } catch (e) { return { ok: true }; }
+  }
+
   function startTimer(seconds, unlockMinutes, appName) {
     const btn = $("openAnyway");
     const enable = () => {
-      btn.disabled = false;
+      btn.disabled = refused;
       btn.textContent = tr("androidOpenApp", "Open $1", [appName]);
     };
     if (!seconds || seconds <= 0) { enable(); return; }
@@ -307,13 +338,22 @@
     renderStats();
     renderSchedule();
     renderRecipe();
+    applyInfoLimit(meta);
     startTimer(Number(meta.timerSeconds), Number(meta.unlockMinutes) || 5, name);
 
     // The buttons carry data-i18n in block.html, so they are already localized by
     // the time this runs ("Go back" is the extension's own key).
 
     $("notNow").addEventListener("click", () => { if (AB) AB.leave(); });
-    $("openAnyway").addEventListener("click", () => { if (AB && !$("openAnyway").disabled) AB.unlock(Number(meta.unlockMinutes) || 5); });
+    $("openAnyway").addEventListener("click", () => {
+      if (!AB || $("openAnyway").disabled || refused) return;
+      const r = parseUnlock(AB.unlock(Number(meta.unlockMinutes) || 5));
+      if (r.ok === false) {
+        // Raced a pass used elsewhere, or a cooldown began: nothing unlocked.
+        showRefusal(r.reason === "daily-limit" ? "daily-limit" : "cooldown", r.resetsAt || r.availableAt || r.nextPassAt);
+        $("openAnyway").textContent = tr("androidOpenAnyway", "Open anyway");
+      }
+    });
     $("openFs").addEventListener("click", () => { if (AB) AB.openFitShield(); });
     const lm = $("learnMore");
     if (lm) lm.addEventListener("click", (e) => { e.preventDefault(); if (fs.tabs && fs.tabs.create) fs.tabs.create("https://fitshield.net"); });
