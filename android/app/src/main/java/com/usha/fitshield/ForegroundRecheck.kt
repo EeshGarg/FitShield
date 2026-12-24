@@ -1,5 +1,7 @@
 package com.usha.fitshield
 
+import java.time.ZoneId
+
 /**
  * When must the app-blocking service look again at the app that is ALREADY in the
  * foreground? Blocking is otherwise decided only on a window-state event, so an
@@ -45,6 +47,34 @@ object ForegroundRecheck {
             if (from != null) {
                 val minutes = ((from - nowMinutes) % 1440 + 1440) % 1440
                 val d = minutes * 60_000L - msIntoMinute.coerceIn(0L, 59_999L) + SLACK_MS
+                best = if (best == null) d else minOf(best, d)
+            }
+        }
+        return best?.coerceIn(MIN_DELAY_MS, MAX_DELAY_MS)
+    }
+
+    /**
+     * [nextDelayMs] on the instant: the schedule is judged with [Schedule.withinWindowAt]
+     * and the window opening is [Schedule.nextStartAfter], so a DST day neither
+     * reads a repeated hour as outside the window nor lands an hour late on a
+     * skipped start. Production callers use this one.
+     */
+    fun nextDelayMs(
+        unlockExpiry: Long?,
+        now: Long,
+        scheduleEnabled: Boolean,
+        start: String,
+        end: String,
+        zone: ZoneId,
+    ): Long? {
+        var best: Long? = null
+        if (unlockExpiry != null && unlockExpiry > now && unlockExpiry - now <= UnlockRules.MAX_UNLOCK_MS) {
+            best = unlockExpiry - now + SLACK_MS
+        }
+        if (scheduleEnabled && !Schedule.withinWindowAt(true, start, end, now, zone)) {
+            val opens = Schedule.nextStartAfter(start, end, now, zone)
+            if (opens != null) {
+                val d = opens - now + SLACK_MS
                 best = if (best == null) d else minOf(best, d)
             }
         }
