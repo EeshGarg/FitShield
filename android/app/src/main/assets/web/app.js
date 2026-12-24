@@ -332,12 +332,19 @@
     $("scheduleEnabled").checked = !!s.scheduleEnabled;
     $("scheduleStart").value = s.scheduleStart || "18:00";
     $("scheduleEnd").value = s.scheduleEnd || "23:00";
-    const save = () => saved(fs.storage.set({
-      timerSeconds: clampLimit("timerSeconds", $("timerSeconds").value, 60),
-      scheduleEnabled: $("scheduleEnabled").checked,
-      scheduleStart: $("scheduleStart").value || "18:00",
-      scheduleEnd: $("scheduleEnd").value || "23:00"
-    }));
+    const save = () => {
+      const next = {
+        timerSeconds: clampLimit("timerSeconds", $("timerSeconds").value, 60),
+        scheduleEnabled: $("scheduleEnabled").checked,
+        scheduleStart: $("scheduleStart").value || "18:00",
+        scheduleEnd: $("scheduleEnd").value || "23:00"
+      };
+      // Show what is stored, not what was typed.
+      $("timerSeconds").value = next.timerSeconds;
+      $("scheduleStart").value = next.scheduleStart;
+      $("scheduleEnd").value = next.scheduleEnd;
+      return saved(fs.storage.set(next));
+    };
     ["timerSeconds", "scheduleStart", "scheduleEnd"].forEach((id) => $(id).addEventListener("change", save));
     $("scheduleEnabled").addEventListener("change", save);
   }
@@ -605,7 +612,7 @@
     // longer a headline number, but it is their data"). Listing it here is what
     // makes it the USER's to clear: drop it and the value is orphaned on the
     // device with no control anywhere that can reach it.
-    const STATS = ["blockedVisits", "blockedByApp", "blockedByDomain", "blockedByCategory", "blockedByCountry", "caloriesAvoided", "recipesChosen"];
+    const STATS = ["stats", "legacy", "blockedVisits", "blockedByApp", "blockedByDomain", "blockedByCategory", "blockedByCountry", "caloriesAvoided", "recipesChosen"];
     // `avgMealCost`, `avgMealCalories`, `mealStatsCustomized` and `currency` are
     // legacy for the same reason: the estimate row they fed is gone, and the
     // values stay on the device until the user asks for them to go.
@@ -951,8 +958,12 @@
     });
 
     $("appUnlockMinutes").value = Number(s.appUnlockMinutes) || 5;
-    $("appUnlockMinutes").addEventListener("change", () =>
-      saved(fs.storage.set({ appUnlockMinutes: clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5) })));
+    $("appUnlockMinutes").addEventListener("change", () => {
+      const write = saved(fs.storage.set({ appUnlockMinutes: clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5) }));
+      // Show what is stored, not what was typed.
+      $("appUnlockMinutes").value = clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5);
+      return write;
+    });
 
     renderAppList();
     refreshA11y();
