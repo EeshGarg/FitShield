@@ -243,10 +243,28 @@ function buildThemeForMode(mode, baseTheme = {}) {
   });
 }
 
+// A theme write that fails must not leave the page wearing colours the next
+// open will not have: put the stored theme back and say so.
+async function persistTheme(partial) {
+  try {
+    await chrome.storage.local.set(partial);
+    return true;
+  } catch (error) {
+    console.error("Failed to save the theme:", error);
+    try {
+      await loadTheme();
+    } catch (reloadError) {
+      // Storage is unreadable too; the notice below is still true.
+    }
+    setRepeatableNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    return false;
+  }
+}
+
 async function saveTheme() {
   const theme = readThemeFromInputs();
   applyTheme(theme);
-  await chrome.storage.local.set({ theme });
+  await persistTheme({ theme });
 }
 
 function applyThemeMode(mode) {
@@ -272,7 +290,7 @@ async function setThemeMode(mode) {
   populateInputs(theme);
   applyTheme(theme);
   applyThemeMode(normalizedMode);
-  await chrome.storage.local.set({ theme, themeMode: normalizedMode });
+  await persistTheme({ theme, themeMode: normalizedMode });
 }
 
 async function loadTheme() {
@@ -370,6 +388,16 @@ function getDisabledKeys(sites) {
 
 function setNotice(message) {
   blocklistNotice.textContent = message;
+}
+
+// A live region only speaks when its text changes, so the same failure twice in
+// a row (two colour drags, then a mode button) would be silent the second time.
+// Alternating a trailing no-break space makes every failure a fresh announcement.
+let repeatNoticeFlip = false;
+
+function setRepeatableNotice(message) {
+  repeatNoticeFlip = !repeatNoticeFlip;
+  blocklistNotice.textContent = repeatNoticeFlip ? message : message + "\u00a0";
 }
 
 function getSearchableText(site) {
@@ -838,7 +866,7 @@ resetThemeButton.addEventListener("click", async () => {
   populateInputs(theme);
   applyTheme(theme);
   applyThemeMode(DEFAULT_THEME_MODE);
-  await chrome.storage.local.set({ theme, themeMode: DEFAULT_THEME_MODE });
+  await persistTheme({ theme, themeMode: DEFAULT_THEME_MODE });
 });
 
 // ---------------------------------------------------------------------------
@@ -1068,6 +1096,18 @@ fastFoodList.addEventListener("change", async (event) => {
   });
 });
 
+// The custom list is rebuilt from STORAGE inside each handler, never from the
+// snapshot of the last render: the popup's quick add (or a second Settings tab)
+// writes it directly, and building from a stale snapshot would erase that site.
+async function readStoredCustomSites() {
+  try {
+    const stored = await chrome.storage.local.get(["customSites"]);
+    return core.normalizeCustomSites(stored.customSites);
+  } catch (error) {
+    return latestBlockState?.customSites || [];
+  }
+}
+
 let addingCustomSite = false;
 
 addCustomSiteButton.addEventListener("click", async () => {
@@ -1082,7 +1122,7 @@ addCustomSiteButton.addEventListener("click", async () => {
     return;
   }
 
-  const currentSites = (latestBlockState?.customSites || []).map((site) => ({ ...site }));
+  const currentSites = (await readStoredCustomSites()).map((site) => ({ ...site }));
   const updatedSites = [...currentSites];
   const existingSite = updatedSites.find((site) => site.domain === domain);
 
@@ -1111,7 +1151,9 @@ addCustomSiteButton.addEventListener("click", async () => {
       updatedSites.push({ domain, enabled: true });
     }
 
-    await saveSettings({ customSites: updatedSites });
+    if (!(await saveSettings({ customSites: updatedSites }))) {
+      return;
+    }
     customSiteInput.value = "";
     setNotice(t(existingSite ? "alreadyOnBlocklist" : "addedToBlocklist", [domain]));
   } catch (error) {
@@ -1136,7 +1178,7 @@ customSiteList.addEventListener("change", async (event) => {
     return;
   }
 
-  const customSites = latestBlockState.customSites.map((site) =>
+  const customSites = (await readStoredCustomSites()).map((site) =>
     site.domain === input.dataset.key ? { ...site, enabled: input.checked } : site
   );
 
@@ -1156,9 +1198,11 @@ customSiteList.addEventListener("click", async (event) => {
     return;
   }
 
-  const customSites = latestBlockState.customSites.filter((site) => site.domain !== domain);
-  setNotice(t("removedFromBlocklist", [domain]));
-  await saveSettings({ customSites });
+  const customSites = (await readStoredCustomSites()).filter((site) => site.domain !== domain);
+
+  if (await saveSettings({ customSites })) {
+    setNotice(t("removedFromBlocklist", [domain]));
+  }
 });
 
 const initialSearch = new URLSearchParams(window.location.search).get("q");
@@ -1176,6 +1220,15 @@ const i18nReady = (typeof FitShieldI18n !== "undefined" && FitShieldI18n.ready)
 
 loadTheme();
 i18nReady.then(loadBlocklist);
+
+// A site added from the popup (or another Settings tab) appears here without a reload.
+if (chrome.storage && chrome.storage.onChanged) {
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes.customSites) {
+      loadBlocklist();
+    }
+  });
+}
 
 // ===========================================================================
 // Country & category blocking (metadata-driven).
@@ -1297,7 +1350,28 @@ function buildQuickChip(label, enabled, onToggle, onRemove) {
 }
 
 async function persistMetadataBlocking(partial) {
-  await chrome.storage.local.set(partial);
+  try {
+    await chrome.storage.local.set(partial);
+    return true;
+  } catch (error) {
+    console.error("Failed to save settings:", error);
+    try {
+      const stored = await chrome.storage.local.get([
+        "enabledCountries",
+        "enabledCategories",
+        "quickAccessCountries",
+        "quickAccessCategories"
+      ]);
+      metadataBlocking.enabledCountries = asStringArray(stored.enabledCountries);
+      metadataBlocking.enabledCategories = asStringArray(stored.enabledCategories);
+      metadataBlocking.quickAccessCountries = asStringArray(stored.quickAccessCountries);
+      metadataBlocking.quickAccessCategories = asStringArray(stored.quickAccessCategories);
+    } catch (reloadError) {
+      // Storage unreadable; keep what is shown and say the save failed.
+    }
+    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    return false;
+  }
 }
 
 // --- Country actions ---
@@ -2197,31 +2271,55 @@ async function initProtectionStatus() {
   await refreshStats({ persist: true });
 }
 
+// A rejected write must not leave the cost, currency or estimates control
+// showing a value storage does not hold: re-read what is stored and announce it.
+async function persistProtection(partial) {
+  try {
+    await chrome.storage.local.set(partial);
+    return true;
+  } catch (error) {
+    console.error("Failed to save settings:", error);
+    try {
+      await initProtectionStatus();
+    } catch (reloadError) {
+      // Storage unreadable; the notice below is still true.
+    }
+    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    return false;
+  }
+}
+
 if (currencySelect) {
   currencySelect.addEventListener("change", async () => {
-    protectionData.currencyChoice = currencySelect.value || "";
-    await chrome.storage.local.set({ currency: protectionData.currencyChoice });
+    const chosen = currencySelect.value || "";
+    if (!(await persistProtection({ currency: chosen }))) {
+      return;
+    }
+    protectionData.currencyChoice = chosen;
     await applyCurrencyDefaults({ persist: true });
   });
 }
 
 if (avgMealCostInput) {
   avgMealCostInput.addEventListener("change", async () => {
-    protectionData.avgMealCost = normalizeMealCost(avgMealCostInput.value);
-    avgMealCostInput.value = protectionData.avgMealCost;
+    const cost = normalizeMealCost(avgMealCostInput.value);
+    if (!(await persistProtection({ avgMealCost: cost, mealStatsCustomized: true }))) {
+      return;
+    }
+    protectionData.avgMealCost = cost;
+    avgMealCostInput.value = cost;
     protectionData.customized = true;
-    await chrome.storage.local.set({
-      avgMealCost: protectionData.avgMealCost,
-      mealStatsCustomized: true
-    });
     renderProtectionStatus();
   });
 }
 
 if (showEstimatesToggle) {
   showEstimatesToggle.addEventListener("change", async () => {
-    protectionData.showEstimates = showEstimatesToggle.checked;
-    await chrome.storage.local.set({ showEstimates: protectionData.showEstimates });
+    const wanted = showEstimatesToggle.checked;
+    if (!(await persistProtection({ showEstimates: wanted }))) {
+      return;
+    }
+    protectionData.showEstimates = wanted;
     renderEstimate();
   });
 }
@@ -2557,7 +2655,18 @@ if (factoryResetButton) {
 
   function persistOrder() {
     const order = getSections().map((section) => section.id).filter(Boolean);
-    chrome.storage.local.set({ [CARD_ORDER_KEY]: order });
+    Promise.resolve()
+      .then(() => chrome.storage.local.set({ [CARD_ORDER_KEY]: order }))
+      .catch(async (error) => {
+        console.error("Failed to save the card order:", error);
+        try {
+          const stored = await chrome.storage.local.get([CARD_ORDER_KEY]);
+          applyStoredOrder(stored[CARD_ORDER_KEY]);
+        } catch (reloadError) {
+          // Storage unreadable; the order stays as shown.
+        }
+        setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+      });
   }
 
   // Re-order the cards to match a saved id list. Cards not named in the saved
