@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield je vklopljen, vendar je zdaj zunaj vaših načrtovanih ur. Znova bo blokiral v naslednjem načrtovanem časovnem oknu."
+  },
+  "passLimitLoosenNote": {
+    "message": "Zvišanje ali izklop omejitve začne veljati opolnoči. Strožje omejitve veljajo takoj."
+  },
+  "passLimitPending": {
+    "message": "Vaša milejša omejitev bo začela veljati ob $1."
   }
 }

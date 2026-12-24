@@ -643,5 +643,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield huwa mixgħul, imma dan huwa barra mis-sigħat skedati tiegħek. Se jibblokka mill-ġdid fit-tieqa skedata li jmiss."
+  },
+  "passLimitLoosenNote": {
+    "message": "It-tela' jew l-għeluq ta' limitu jidħol fis-seħħ f'nofs il-lejl. Limiti aktar stretti japplikaw minnufih."
+  },
+  "passLimitPending": {
+    "message": "Il-limitu iktar laxk tiegħek jidħol fis-seħħ fil-$1."
   }
 }

@@ -913,5 +913,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield imewashwa, lakini hii ni nje ya saa ulizopanga. Itazuia tena katika kipindi chako kijacho kilichopangwa."
+  },
+  "passLimitLoosenNote": {
+    "message": "Kuongeza au kuzima kikomo kunaanza kutumika usiku wa manane. Vikomo vikali zaidi hutumika mara moja."
+  },
+  "passLimitPending": {
+    "message": "Kikomo chako kilicholegezwa kitaanza kutumika saa $1."
   }
 }

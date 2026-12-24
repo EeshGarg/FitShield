@@ -901,5 +901,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield פועל, אך זה מחוץ לשעות המתוזמנות שלך. הוא יחסום שוב בחלון המתוזמן הבא."
+  },
+  "passLimitLoosenNote": {
+    "message": "העלאה או ביטול של מגבלה נכנסים לתוקף בחצות. מגבלות מחמירות יותר חלות מיד."
+  },
+  "passLimitPending": {
+    "message": "המגבלה המקלה שלך תיכנס לתוקף ב-$1."
   }
 }

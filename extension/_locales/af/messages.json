@@ -634,5 +634,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield is aan, maar dit is buite jou geskeduleerde ure. Dit sal weer blokkeer in jou volgende geskeduleerde venster."
+  },
+  "passLimitLoosenNote": {
+    "message": "'n Beperking verhoog of afskakel tree om middernag in werking. Strenger beperkings geld dadelik."
+  },
+  "passLimitPending": {
+    "message": "Jou ruimer beperking tree om $1 in werking."
   }
 }

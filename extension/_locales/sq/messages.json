@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield është i ndezur, por kjo është jashtë orëve të tua të planifikuara. Do të bllokojë përsëri në dritaren e radhës të planifikuar."
+  },
+  "passLimitLoosenNote": {
+    "message": "Rritja ose çaktivizimi i një kufiri hyn në fuqi në mesnatë. Kufijtë më të rreptë zbatohen menjëherë."
+  },
+  "passLimitPending": {
+    "message": "Kufiri juaj më i lehtë do të hyjë në fuqi në $1."
   }
 }

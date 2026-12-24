@@ -901,5 +901,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield yoqilgan, lekin hozir siz belgilagan soatlardan tashqarida. Keyingi belgilangan oraliqda yana bloklaydi."
+  },
+  "passLimitLoosenNote": {
+    "message": "Cheklovni oshirish yoki o‘chirish yarim tunda kuchga kiradi. Qattiqroq cheklovlar darhol qo‘llanadi."
+  },
+  "passLimitPending": {
+    "message": "Yumshatilgan cheklovingiz $1 da kuchga kiradi."
   }
 }

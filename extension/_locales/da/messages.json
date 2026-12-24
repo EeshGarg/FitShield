@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield er slået til, men det er uden for dine planlagte timer. Det blokerer igen i dit næste planlagte vindue."
+  },
+  "passLimitLoosenNote": {
+    "message": "Hvis du hæver eller slår en grænse fra, træder det i kraft ved midnat. Strengere grænser gælder med det samme."
+  },
+  "passLimitPending": {
+    "message": "Din lempeligere grænse træder i kraft kl. $1."
   }
 }

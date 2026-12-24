@@ -889,5 +889,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield በርቷል፣ ነገር ግን ይህ ከተያዘለት ሰዓትዎ ውጭ ነው። በሚቀጥለው የተያዘለት ጊዜ እንደገና ያግዳል።"
+  },
+  "passLimitLoosenNote": {
+    "message": "ገደብን ማሳደግ ወይም ማጥፋት እኩለ ሌሊት ላይ ተግባራዊ ይሆናል። ጥብቅ ገደቦች ወዲያውኑ ተግባራዊ ይሆናሉ።"
+  },
+  "passLimitPending": {
+    "message": "የላላው ገደብዎ በ$1 ተግባራዊ ይሆናል።"
   }
 }

@@ -634,5 +634,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield įjungtas, bet dabar ne jūsų suplanuotos valandos. Jis vėl blokuos kitu suplanuotu laikotarpiu."
+  },
+  "passLimitLoosenNote": {
+    "message": "Apribojimo padidinimas ar išjungimas įsigalioja vidurnaktį. Griežtesni apribojimai taikomi iš karto."
+  },
+  "passLimitPending": {
+    "message": "Jūsų švelnesnis apribojimas įsigalios $1."
   }
 }

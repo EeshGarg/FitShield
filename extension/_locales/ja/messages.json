@@ -721,5 +721,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShieldはオンですが、現在は設定した時間帯の外です。次に設定した時間帯になると、再びブロックします。"
+  },
+  "passLimitLoosenNote": {
+    "message": "上限を引き上げたりオフにしたりした場合は、午前0時に反映されます。より厳しい上限はすぐに適用されます。"
+  },
+  "passLimitPending": {
+    "message": "緩和した上限は$1に反映されます。"
   }
 }

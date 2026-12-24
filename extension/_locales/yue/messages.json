@@ -712,5 +712,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield 已開啟,不過依家喺你設定嘅時段以外。下一個設定時段嘅時候會再封鎖。"
+  },
+  "passLimitLoosenNote": {
+    "message": "調高或者關閉上限，會喺午夜生效。更嚴格嘅上限即時生效。"
+  },
+  "passLimitPending": {
+    "message": "你放寬咗嘅上限會喺 $1 生效。"
   }
 }
