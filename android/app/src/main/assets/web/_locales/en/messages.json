@@ -2416,5 +2416,9 @@
   "customSitesLimitReached": {
     "message": "You've reached the limit of $1 custom sites. Remove one to add another.",
     "description": "Shown when adding a custom site would exceed the maximum number of custom sites. $1 is the number (500)."
+  },
+  "androidAppCategoryOff": {
+    "message": "Category off",
+    "description": "Android: state of an app in the per-app list when its whole category is switched off, so it is not blocked."
   }
 }

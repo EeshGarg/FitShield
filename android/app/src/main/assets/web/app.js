@@ -691,6 +691,11 @@
   // drawn from storage.
   let appBlockingOn = true;
 
+  // App-grouping categories the user has switched off (`delivery`, `coffee`, …).
+  // An app in one of them is not blocked whatever its own row says, because
+  // AppBlockPolicy checks the category first, so the per-app list reads it too.
+  const appCategoryOff = new Set();
+
   // ---- native app blocking (Android AccessibilityService) ------------------
   // Whether the restricted-settings help applies to this install: Android 13+
   // (SDK 33) and not installed from Google Play. Neither value changes while
@@ -896,6 +901,9 @@
     const s = await fs.storage.get(["appUnlockMinutes", ...Object.values(CATS)]);
     appBlockingOn = await fs.blocking.isEnabled();
 
+    appCategoryOff.clear();
+    Object.keys(CATS).forEach((cat) => { if (s[CATS[cat]] === false) appCategoryOff.add(cat); });
+
     document.querySelectorAll("#appBlockPanel .pill[data-cat]").forEach((pill) => {
       const key = CATS[pill.dataset.cat];
       const on = s[key] === undefined ? true : !!s[key];   // categories default ON
@@ -909,7 +917,10 @@
           // Not stored: show the real state, not the one that was tapped.
           pill.classList.toggle("on", !next);
           pill.setAttribute("aria-pressed", String(!next));
+          return;
         }
+        if (next) appCategoryOff.delete(pill.dataset.cat); else appCategoryOff.add(pill.dataset.cat);
+        appListDraw();
       });
     });
 
@@ -949,10 +960,17 @@
       matches.slice(0, 60).forEach((a) => {
         const row = el("li", "item");
         row.append(el("span", null, a.displayName));
-        const on = !allowed.has(a.brandId);   // "on" = blocked
-        const stateText = on ? tr("androidBlocked", "Blocked") : tr("androidAllowed", "Allowed");
+        // "on" = blocked. A switched-off category wins over the app's own row,
+        // exactly as in AppBlockPolicy; the row used to say "Blocked" for an app
+        // that opened with no pause at all.
+        const categoryOff = appCategoryOff.has(a.category);
+        const on = !categoryOff && !allowed.has(a.brandId);
+        const stateText = categoryOff
+          ? tr("androidAppCategoryOff", "Category off")
+          : on ? tr("androidBlocked", "Blocked") : tr("androidAllowed", "Allowed");
         const pill = el("button", on ? "pill on" : "pill", stateText);
         pill.dataset.brand = a.brandId;
+        pill.disabled = categoryOff;
         pill.setAttribute("aria-pressed", String(on));
         pill.setAttribute("aria-label", tr("androidLabelColon", "$1: $2", [a.displayName, stateText]));
         pill.addEventListener("click", async () => {

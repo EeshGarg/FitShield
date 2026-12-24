@@ -902,3 +902,43 @@ test("contrast: theme.js has no selectable accent palette; the only accent is th
   assert.deepEqual(Object.keys(T.PRESETS).sort(), ["dark", "light"]);
   assert.equal(T.PRESETS.dark.accent, T.PRESETS.light.accent);
 });
+
+// ---------------------------------------------------------------------------
+// The per-app list agrees with the category switches
+//
+// AppBlockPolicy checks an app's category before its own row, so with Coffee
+// switched off Starbucks opens with no pause. The list still said "Blocked".
+// ---------------------------------------------------------------------------
+
+const COFFEE_APPS = [
+  { brandId: "starbucks", displayName: "Starbucks", category: "coffee" },
+  { brandId: "doordash", displayName: "DoorDash", category: "delivery" }
+];
+
+function appRow(page, brand) {
+  return Array.from(page.$("appList").querySelectorAll("button[data-brand]")).find((b) => b.dataset.brand === brand);
+}
+
+test("app list: an app whose category is off does not claim to be blocked", async () => {
+  const page = await loadApp({ stored: { appBlockCoffee: false }, list: async () => COFFEE_APPS });
+  await page.settle();
+
+  const starbucks = appRow(page, "starbucks");
+  assert.ok(starbucks, "the row is drawn");
+  assert.doesNotMatch(starbucks.textContent, /^Blocked$/, "Coffee is off, so Starbucks is not blocked");
+  assert.equal(starbucks.getAttribute("aria-pressed"), "false");
+  assert.equal(appRow(page, "doordash").textContent, "Blocked", "an app in a category that is on still is");
+});
+
+test("app list: turning the category back on redraws its apps as blocked", async () => {
+  const page = await loadApp({ stored: { appBlockCoffee: false }, list: async () => COFFEE_APPS });
+  await page.settle();
+  assert.notEqual(appRow(page, "starbucks").textContent, "Blocked", "precondition: Coffee is off");
+
+  const coffee = Array.from(page.doc.querySelectorAll("#appBlockPanel .pill[data-cat]")).find((p) => p.dataset.cat === "coffee");
+  coffee.click();
+  await page.settle();
+
+  assert.equal(page.storage.data.appBlockCoffee, true, "precondition: the switch was saved");
+  assert.equal(appRow(page, "starbucks").textContent, "Blocked", "and the list follows without a reload");
+});
