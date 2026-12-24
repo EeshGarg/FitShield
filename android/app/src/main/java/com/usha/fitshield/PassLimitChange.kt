@@ -1,8 +1,5 @@
 package com.usha.fitshield
 
-import android.content.SharedPreferences
-import org.json.JSONObject
-
 /**
  * "Tighten now, loosen at the next local midnight" for the pass limit and
  * cooldown, with the same rule and the same `passLimitPending` shape as the
@@ -29,7 +26,7 @@ object PassLimitChange {
     const val KEY_PENDING = "passLimitPending"
     const val KEY_LIMIT = "passDailyLimit"
     const val KEY_COOLDOWN = "passCooldownMinutes"
-    private const val MAX_AHEAD_MS = 49L * 60L * 60_000L
+    internal const val MAX_AHEAD_MS = 49L * 60L * 60_000L
 
     /** Keys whose page writes are routed through [apply]. */
     val LIMIT_KEYS: Set<String> = setOf(KEY_LIMIT, KEY_COOLDOWN)
@@ -41,26 +38,34 @@ object PassLimitChange {
     /** Is [next] a looser daily limit than [cur]? 0 is "no limit", the loosest. */
     fun limitLooser(cur: Int, next: Int): Boolean = cur > 0 && (next == 0 || next > cur)
 
-    /** Anything unusable (null, malformed, missing a field) reads as no pending change. */
-    fun parsePending(raw: String?, now: Long): Pending? {
-        if (raw == null) return null
-        return try {
-            val o = JSONObject(raw)
-            val l = o.opt(KEY_LIMIT)
-            val c = o.opt(KEY_COOLDOWN)
-            if (l !is Number || c !is Number) return null
-            val at = (o.opt("effectiveAt") as? Number)?.toLong() ?: 0L
-            val next = PassLimit.localMidnight(now, 1)
-            Pending(
-                PassLimit.clamp(l.toInt(), PassLimit.MAX_DAILY_LIMIT),
-                PassLimit.clamp(c.toInt(), PassLimit.MAX_COOLDOWN_MINUTES),
-                if (at > 0L && at <= now + MAX_AHEAD_MS) at else next
-            )
-        } catch (e: Exception) { null }
+    /**
+     * The pending change from already-decoded JSON values. Anything unusable (a
+     * non-number limit or cooldown) reads as no pending change; a missing or
+     * implausible `effectiveAt` (not positive, or more than 49 hours ahead, which
+     * a corrupt or hostile value could use to defer a change for years) becomes the
+     * next local midnight. The text form is `PassLimitChange.parsePending` in
+     * PassLimitStore.kt.
+     */
+    fun pendingFrom(l: Any?, c: Any?, effectiveAt: Any?, now: Long): Pending? {
+        if (l !is Number || c !is Number) return null
+        val at = (effectiveAt as? Number)?.toLong() ?: 0L
+        val next = PassLimit.localMidnight(now, 1)
+        return Pending(
+            PassLimit.clamp(l.toInt(), PassLimit.MAX_DAILY_LIMIT),
+            PassLimit.clamp(c.toInt(), PassLimit.MAX_COOLDOWN_MINUTES),
+            if (at > 0L && at <= now + MAX_AHEAD_MS) at else next
+        )
     }
 
-    fun encode(p: Pending): String =
-        JSONObject().put(KEY_LIMIT, p.limit).put(KEY_COOLDOWN, p.cooldown).put("effectiveAt", p.effectiveAt).toString()
+    /** A stored value (JSON text, maybe quoted) as a clamped int; anything unusable is 0 (off). */
+    fun storedInt(raw: String?, max: Int): Int {
+        val t = raw?.trim('"') ?: return 0
+        return PassLimit.clamp(t.toDoubleOrNull()?.toInt() ?: 0, max)
+    }
+
+    /** A requested value as an int, or null when it is not a finite number. */
+    fun requestedInt(raw: String?): Int? =
+        raw?.trim()?.trim('"')?.toDoubleOrNull()?.takeIf { it.isFinite() }?.toInt()
 
     /** A pending change that has come due becomes the values in force. */
     fun settle(state: State, now: Long): State {
@@ -106,49 +111,15 @@ object PassLimitChange {
         return State(limit, cooldown, pending)
     }
 
-    private fun readInt(p: SharedPreferences, key: String): Int {
-        val raw = p.getString(key, null)?.trim('"') ?: return 0
-        return PassLimit.clamp(raw.toDoubleOrNull()?.toInt() ?: 0, if (key == KEY_LIMIT) PassLimit.MAX_DAILY_LIMIT else PassLimit.MAX_COOLDOWN_MINUTES)
-    }
-
-    fun read(p: SharedPreferences, now: Long): State =
-        State(readInt(p, KEY_LIMIT), readInt(p, KEY_COOLDOWN), parsePending(p.getString(KEY_PENDING, null), now))
-
-    private fun write(editor: SharedPreferences.Editor, state: State) {
-        editor.putString(KEY_LIMIT, state.limit.toString())
-        editor.putString(KEY_COOLDOWN, state.cooldown.toString())
-        if (state.pending != null) editor.putString(KEY_PENDING, encode(state.pending)) else editor.remove(KEY_PENDING)
-    }
-
     /**
-     * The limits in force, with a due pending change applied (and stored). Cheap and
-     * idempotent: nothing is written unless a change came due.
+     * A write of the two limit keys as raw JSON text (null = not requested), applied
+     * to [state]: a due pending change settles first, then the request. Null when a
+     * requested value is not a number, in which case nothing may be written.
      */
-    @Synchronized
-    fun effective(p: SharedPreferences, now: Long): State {
-        val state = read(p, now)
-        val settled = settle(state, now)
-        if (settled !== state) {
-            val e = p.edit()
-            write(e, settled)
-            e.apply()
-        }
-        return settled
-    }
-
-    /**
-     * Route a write of [KEY_LIMIT] and/or [KEY_COOLDOWN] (JSON text such as "3")
-     * through the rule, into [editor]. Returns false when a value is not a number,
-     * in which case nothing is written.
-     */
-    @Synchronized
-    fun apply(p: SharedPreferences, editor: SharedPreferences.Editor, limitRaw: String?, cooldownRaw: String?, now: Long): Boolean {
-        fun num(raw: String?): Int? = raw?.trim()?.trim('"')?.toDoubleOrNull()?.takeIf { it.isFinite() }?.toInt()
-        val reqLimit = num(limitRaw)
-        val reqCooldown = num(cooldownRaw)
-        if ((limitRaw != null && reqLimit == null) || (cooldownRaw != null && reqCooldown == null)) return false
-        val state = settle(read(p, now), now)
-        write(editor, request(state, reqLimit, reqCooldown, now))
-        return true
+    fun applyRaw(state: State, limitRaw: String?, cooldownRaw: String?, now: Long): State? {
+        val reqLimit = requestedInt(limitRaw)
+        val reqCooldown = requestedInt(cooldownRaw)
+        if ((limitRaw != null && reqLimit == null) || (cooldownRaw != null && reqCooldown == null)) return null
+        return request(settle(state, now), reqLimit, reqCooldown, now)
     }
 }
