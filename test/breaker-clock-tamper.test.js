@@ -92,7 +92,6 @@ test("clock stepped backwards BEFORE the grant revokes the pass (existing fix)",
 
 test(
   "clock stepped back INSIDE the pass window must not stretch the pass past its granted length",
-  { todo: "DEFECT: activePasses (fitshield-core.js ~802-835) only compares wall time to createdAt/maxDurationMs; a backward step that stays after createdAt (e.g. 10 of 30 minutes) extends the pass by the step size" },
   async () => {
     const bg = loadBackground();
     const clock = installClock(bg, at(20, 0));
@@ -134,7 +133,6 @@ test("a pass record hand-edited to expire in year 9999 is clamped by maxDuration
 
 test(
   "a pass record forged with BOTH expiresAt and maxDurationMs huge is not honoured beyond the 24h cap",
-  { todo: "DEFECT: normalizePass (fitshield-core.js ~770-795) trusts stored maxDurationMs/expiresAt; createPass caps minutes at 1440 but a tampered storage record has no cap, so a pass lasts for years" },
   () => {
     const now = at(20, 0);
     const forged = {
@@ -220,7 +218,6 @@ test("schedule: backward step into the window blocks again (fail closed)", () =>
 
 test(
   "schedule: an Invalid Date (clock read failed) must fail closed, not disable blocking",
-  { todo: "DEFECT: evaluateSchedule (fitshield-core.js ~454-480) accepts `now instanceof Date` without checking isNaN(getTime()); an Invalid Date yields NaN hours so no window matches and active=false" },
   () => {
     const r = core.evaluateSchedule(evening, new Date(NaN));
     assert.equal(r.active, true);
@@ -286,4 +283,26 @@ test("timezone change (±14h) re-evaluates the schedule using the new local time
   const a = core.evaluateSchedule(evening, new Date(t)).active;
   const b = core.evaluateSchedule(evening, new Date(shifted)).active;
   assert.notEqual(a, b, "a 14h shift must move 19:00 (blocked) to 09:00 (open)");
+});
+
+test("clock high-water mark: restart, small NTP steps and normal progress never revoke a pass", async () => {
+  const bg = loadBackground();
+  const clock = installClock(bg, at(20, 0));
+  await bg.context.queueRefreshBlockingState();
+  await bg.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "site30" });
+  clock.advance(5 * MIN);
+  await bg.context.queueRefreshBlockingState();
+  clock.set(at(20, 5) - 20 * 1000); // 20s NTP correction
+  await bg.context.queueRefreshBlockingState();
+  assert.ok(!hasDomain(bg.rules(), "doordash.com"), "small backward step keeps the pass");
+  assert.equal(bg.store.passes.length, 1);
+});
+
+test("clock high-water mark: a malformed stored value is ignored and rewritten", async () => {
+  for (const bad of ["x", null, -5, NaN, {}, [], 1e18]) {
+    const bg = loadBackground({ clockHighWater: bad });
+    installClock(bg, at(20, 0));
+    await bg.context.queueRefreshBlockingState();
+    assert.ok(Number.isFinite(bg.store.clockHighWater) && bg.store.clockHighWater <= at(20, 0) + 1, String(bad));
+  }
 });

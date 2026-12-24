@@ -665,6 +665,7 @@ async function pruneStoredRepeatHistory(settings) {
 }
 
 async function refreshBlockingState() {
+  await observeClock();
   const settings = await getSettings();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
@@ -1010,6 +1011,49 @@ function queuePassUpdate(task) {
 // grant was dropped until the clock caught up, while still answering granted.
 let revokeGeneration = 0;
 
+// Highest wall-clock time this worker has observed, persisted so a worker
+// restart cannot forget it. A reading well BELOW it means the clock was stepped
+// backwards (manual change; an NTP correction is far smaller than the tolerance),
+// which would otherwise stretch a time-limited pass past the length it was
+// granted for. Passes are revoked then, through the same generation counter
+// "End all passes" uses. Missing or malformed stored values are ignored.
+const CLOCK_HIGH_WATER_KEY = "clockHighWater";
+const CLOCK_STEP_TOLERANCE_MS = 60 * 1000;
+const CLOCK_HIGH_WATER_WRITE_MS = 30 * 1000;
+
+function observeClock() {
+  return queuePassUpdate(async () => {
+    const now = Date.now();
+
+    if (!Number.isFinite(now)) {
+      return { stepped: false };
+    }
+
+    const stored = await chrome.storage.local.get([CLOCK_HIGH_WATER_KEY, "passes"]);
+    const raw = stored[CLOCK_HIGH_WATER_KEY];
+    const highWater = typeof raw === "number" && Number.isFinite(raw) && raw > 0 ? raw : null;
+
+    if (highWater !== null && now < highWater - CLOCK_STEP_TOLERANCE_MS) {
+      const hadPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
+
+      if (hadPasses) {
+        revokeGeneration += 1;
+      }
+
+      await chrome.storage.local.set(
+        hadPasses ? { passes: [], [CLOCK_HIGH_WATER_KEY]: now } : { [CLOCK_HIGH_WATER_KEY]: now }
+      );
+      return { stepped: true };
+    }
+
+    if (highWater === null || now > highWater + CLOCK_HIGH_WATER_WRITE_MS) {
+      await chrome.storage.local.set({ [CLOCK_HIGH_WATER_KEY]: now });
+    }
+
+    return { stepped: false };
+  });
+}
+
 function prunePassesOnChain() {
   return queuePassUpdate(async () => {
     const stored = await chrome.storage.local.get(["passes"]);
@@ -1335,6 +1379,7 @@ async function grantPass(request) {
     return { ok: true, granted: false, preview: true, destination: "" };
   }
 
+  await observeClock();
   const settings = await getSettings();
   const site = findSite(settings, input.site);
 
@@ -1457,6 +1502,7 @@ async function revokeAllPasses(options) {
 // ---------------------------------------------------------------------------
 
 async function getBlockState() {
+  await observeClock();
   const settings = await getSettings();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
