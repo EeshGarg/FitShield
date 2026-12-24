@@ -898,5 +898,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield aktif, tetapi saat ini di luar jam terjadwal Anda. FitShield akan memblokir lagi pada jadwal Anda berikutnya."
+  },
+  "passLimitLoosenNote": {
+    "message": "Menaikkan atau mematikan batas berlaku mulai tengah malam. Batas yang lebih ketat berlaku segera."
+  },
+  "passLimitPending": {
+    "message": "Batas Anda yang lebih longgar berlaku mulai pukul $1."
   }
 }

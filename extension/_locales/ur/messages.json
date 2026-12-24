@@ -901,5 +901,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield آن ہے، لیکن یہ آپ کے مقررہ اوقات سے باہر ہے۔ یہ اگلی مقررہ مدت میں دوبارہ بلاک کرے گا۔"
+  },
+  "passLimitLoosenNote": {
+    "message": "حد بڑھانا یا بند کرنا آدھی رات کو نافذ ہوتا ہے۔ سخت حدیں فوراً نافذ ہو جاتی ہیں۔"
+  },
+  "passLimitPending": {
+    "message": "آپ کی نرم کی گئی حد $1 پر نافذ ہوگی۔"
   }
 }

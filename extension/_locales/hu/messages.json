@@ -634,5 +634,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "A FitShield be van kapcsolva, de ez a beütemezett óráidon kívül van. A következő beütemezett időszakban újra blokkolni fog."
+  },
+  "passLimitLoosenNote": {
+    "message": "A korlát emelése vagy kikapcsolása éjfélkor lép érvénybe. A szigorúbb korlátok azonnal érvényesek."
+  },
+  "passLimitPending": {
+    "message": "A lazább korlát ekkor lép érvénybe: $1."
   }
 }

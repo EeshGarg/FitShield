@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield er í gangi, en þetta er utan tímasettra tíma þinna. Það lokar aftur á næsta tímasetta tímabili."
+  },
+  "passLimitLoosenNote": {
+    "message": "Hækkun eða afnám takmarks tekur gildi á miðnætti. Strangari takmörk gilda strax."
+  },
+  "passLimitPending": {
+    "message": "Vægara takmarkið þitt tekur gildi kl. $1."
   }
 }

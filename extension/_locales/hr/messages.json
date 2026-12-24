@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield je uključen, ali ovo je izvan vaših zakazanih sati. Ponovno će blokirati u vašem sljedećem zakazanom razdoblju."
+  },
+  "passLimitLoosenNote": {
+    "message": "Podizanje ili isključivanje ograničenja stupa na snagu u ponoć. Stroža ograničenja primjenjuju se odmah."
+  },
+  "passLimitPending": {
+    "message": "Vaše blaže ograničenje stupa na snagu u $1."
   }
 }

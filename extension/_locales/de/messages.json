@@ -913,5 +913,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ist an, aber es ist außerhalb deiner geplanten Zeiten. Es blockiert wieder in deinem nächsten geplanten Zeitfenster."
+  },
+  "passLimitLoosenNote": {
+    "message": "Das Erhöhen oder Ausschalten eines Limits gilt ab Mitternacht. Strengere Limits gelten sofort."
+  },
+  "passLimitPending": {
+    "message": "Dein gelockertes Limit gilt ab $1."
   }
 }

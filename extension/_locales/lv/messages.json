@@ -634,5 +634,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ir ieslēgts, bet šobrīd ir ārpus jūsu ieplānotajām stundām. Tas atkal bloķēs nākamajā ieplānotajā laikā."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ierobežojuma palielināšana vai izslēgšana stājas spēkā pusnaktī. Stingrāki ierobežojumi stājas spēkā uzreiz."
+  },
+  "passLimitPending": {
+    "message": "Jūsu atvieglotais ierobežojums stāsies spēkā plkst. $1."
   }
 }

@@ -631,5 +631,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield açık, ancak şu an zamanlanmış saatlerinizin dışında. Bir sonraki zamanlanmış aralıkta yeniden engelleyecek."
+  },
+  "passLimitLoosenNote": {
+    "message": "Sınırı artırmak veya kapatmak gece yarısı yürürlüğe girer. Daha sıkı sınırlar hemen uygulanır."
+  },
+  "passLimitPending": {
+    "message": "Gevşettiğiniz sınır saat $1'de yürürlüğe girecek."
   }
 }

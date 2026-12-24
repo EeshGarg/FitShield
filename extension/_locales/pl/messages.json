@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield jest włączony, ale jesteś poza zaplanowanymi godzinami. Znów zacznie blokować w następnym zaplanowanym oknie."
+  },
+  "passLimitLoosenNote": {
+    "message": "Podwyższenie lub wyłączenie limitu zaczyna obowiązywać o północy. Surowsze limity obowiązują od razu."
+  },
+  "passLimitPending": {
+    "message": "Złagodzony limit zacznie obowiązywać o $1."
   }
 }

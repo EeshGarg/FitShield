@@ -634,5 +634,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield aktibo dago, baina hau programatutako orduetatik kanpo dago. Hurrengo programatutako tartean berriro blokeatuko du."
+  },
+  "passLimitLoosenNote": {
+    "message": "Muga handitzeak edo desaktibatzeak gauerdian izango du eragina. Muga zorrotzagoak berehala aplikatzen dira."
+  },
+  "passLimitPending": {
+    "message": "Zure muga malguagoa honako ordutik aurrera aplikatuko da: $1."
   }
 }

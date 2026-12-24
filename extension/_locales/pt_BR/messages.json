@@ -910,5 +910,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "O FitShield está ativado, mas isso está fora dos seus horários programados. Ele voltará a bloquear na sua próxima janela programada."
+  },
+  "passLimitLoosenNote": {
+    "message": "Aumentar ou desativar um limite entra em vigor à meia-noite. Limites mais rígidos valem na hora."
+  },
+  "passLimitPending": {
+    "message": "Seu limite mais flexível entrará em vigor às $1."
   }
 }

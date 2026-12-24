@@ -637,5 +637,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield on päällä, mutta nyt ollaan ajastettujen tuntiesi ulkopuolella. Se alkaa estää uudelleen seuraavassa ajastetussa jaksossa."
+  },
+  "passLimitLoosenNote": {
+    "message": "Rajan nostaminen tai poistaminen käytöstä tulee voimaan keskiyöllä. Tiukemmat rajat tulevat voimaan heti."
+  },
+  "passLimitPending": {
+    "message": "Löysempi rajasi tulee voimaan klo $1."
   }
 }

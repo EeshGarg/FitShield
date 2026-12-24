@@ -715,5 +715,11 @@
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield está activado, pero esto queda fuera de tu horario programado. Volverá a bloquear en tu próxima franja programada."
+  },
+  "passLimitLoosenNote": {
+    "message": "Subir o desactivar un límite surte efecto a medianoche. Los límites más estrictos se aplican de inmediato."
+  },
+  "passLimitPending": {
+    "message": "Tu límite más flexible entrará en vigor a las $1."
   }
 }
