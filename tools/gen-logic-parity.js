@@ -65,6 +65,18 @@
  *                explicit {limit, cooldown} per field. Requested values are finite (Kotlin
  *                rejects NaN/Infinity requests outright; JS reads them as 0).
  *
+ *  SCHED_WINDOW_AT  Schedule.withinWindowAt(true, start, end, epochMs, ZoneId.of(tz)) <->
+ *                core.evaluateSchedule({mode: "windows", windows: [{days: all seven,
+ *                start, end}], until: null}, new Date(epochMs)).active, computed in a
+ *                child with TZ=tz. Instants sit at the edges of each 2026 skipped or
+ *                repeated interval and +-1 minute around window starts and ends, for
+ *                same-day, overnight, in-gap/in-overlap, start == end and unparseable
+ *                windows; a seeded shuffle bounds the rows per zone.
+ *  NEXT_BOUNDARY (deliberately absent) JS nextScheduleBoundary returns the next flip
+ *                of EITHER kind (start or end, plus until and all-day midnight);
+ *                Kotlin Schedule.nextStartAfter returns only the next START. The
+ *                contracts differ, so a comparison would assert nothing true.
+ *
  * EXPONENT TEXT (formerly a known divergence, now pinned): core used to read an integer
  * setting with parseInt(String(v)), so 1e21 read as 1 and 1e-7 as 1. clampInt now
  * reads a number as a number (Math.trunc), so 1e21 clamps to the maximum and 1e-7
@@ -76,6 +88,10 @@ const { spawnSync } = require("node:child_process");
 
 const OUT = path.join(__dirname, "..", "android", "logic", "src", "main", "resources", "parity-cases.txt");
 const SEED = 0x46535031; // "FSP1"
+// SCHED_WINDOW_AT carries its zone in the row (Kotlin passes a ZoneId), so these are
+// not default-zone replays; Havana changes at midnight, Kolkata never changes.
+const AT_ZONES = ["America/New_York", "Europe/London", "Australia/Lord_Howe", "America/Havana", "Asia/Kolkata"];
+const AT_MAX_PER_ZONE = 300;
 const ZONES = ["UTC", "America/New_York", "Asia/Kolkata", "Pacific/Auckland", "Australia/Lord_Howe"];
 
 function prng(seed) {
@@ -339,8 +355,63 @@ function zoneLines(core, zone) {
   return lines;
 }
 
-function runZone(zone) {
-  const res = spawnSync(process.execPath, [__filename, "--worker", zone], {
+const fmtMin = (m) => { const x = ((m % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0"); };
+
+function atLines(core, zone) {
+  const rand = prng(SEED ^ 0x41540000 ^ [...zone].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261));
+  const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
+  // Transitions of 2026: minute scan for a change of the zone's UTC offset.
+  const transitions = [];
+  const t0 = Date.UTC(2025, 11, 31, 0, 0);
+  const t1 = Date.UTC(2027, 0, 2, 0, 0);
+  let prev = new Date(t0).getTimezoneOffset();
+  for (let t = t0 + MIN; t < t1; t += MIN) {
+    const off = new Date(t).getTimezoneOffset();
+    if (off !== prev) { transitions.push({ t, delta: prev - off }); prev = off; } // delta>0: clocks forward (gap)
+  }
+  const wallMin = (t) => { const d = new Date(t); return d.getHours() * 60 + d.getMinutes(); };
+  const shapes = [["09:00", "17:00"], ["22:00", "06:00"], ["00:00", "00:00"], ["bogus", "25:00"]];
+  const days = []; // local calendar days to probe
+  const addDay = (t, off) => { const d = new Date(t); days.push([d.getFullYear(), d.getMonth(), d.getDate() + off]); };
+  const instants = [];
+  const atLocal = (day, minute) => new Date(day[0], day[1], day[2], 0, minute).getTime();
+  transitions.forEach(({ t, delta }) => {
+    const len = Math.abs(delta) * MIN;
+    [-MIN, 0, MIN, len - MIN, len, len + MIN, -len, -len - MIN, 2 * len].forEach((o) => instants.push(t + o));
+    const before = wallMin(t - MIN), after = wallMin(t);
+    const lo = Math.min(before, after), hi = Math.max(before, after) + 1;
+    shapes.push([fmtMin(lo - 60), fmtMin(hi + 60)], [fmtMin(lo + 30), fmtMin(hi + 120)], [fmtMin(lo - 120), fmtMin(lo + 30)],
+      [fmtMin(hi + 60), fmtMin(lo + 30)], [fmtMin(lo), fmtMin(lo)], [fmtMin(before), fmtMin(after)], [fmtMin(after), fmtMin(before)],
+      [fmtMin(lo), fmtMin(hi)], [fmtMin(hi), fmtMin(lo)]);
+    addDay(t, -1); addDay(t, 0); addDay(t, 1);
+  });
+  addDay(Date.UTC(2026, 5, 10, 12), 0); addDay(Date.UTC(2026, 0, 15, 12), 0);
+  const uniqShapes = [...new Map(shapes.map((x) => [x.join("|"), x])).values()];
+  const rows = new Map();
+  const push = (start, end, ms) => {
+    if (!Number.isFinite(ms)) return;
+    const key = start + "|" + end + "|" + ms;
+    if (rows.has(key)) return;
+    const active = core.evaluateSchedule({ mode: "windows", windows: [{ days: ALL_DAYS, start, end }], until: null }, new Date(ms)).active;
+    rows.set(key, ["SCHED_WINDOW_AT", zone, esc(start), esc(end), String(ms), active ? "1" : "0"]);
+  };
+  uniqShapes.forEach(([start, end]) => {
+    const sm = minutesOf(core, start), em = minutesOf(core, end);
+    const edgeMins = [sm, em].filter((m) => m !== null);
+    days.forEach((day) => {
+      edgeMins.forEach((m) => [-1, 0, 1].forEach((d) => push(start, end, atLocal(day, m + d))));
+      push(start, end, atLocal(day, 720));
+    });
+    instants.forEach((ms) => push(start, end, ms));
+  });
+  const all = [...rows.values()];
+  // Seeded Fisher-Yates, then keep a bounded sample; sorted for stable output.
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  return all.slice(0, AT_MAX_PER_ZONE).sort((a, b) => (a[2] + a[3] + a[1]).localeCompare(b[2] + b[3] + b[1]) || Number(a[4]) - Number(b[4]));
+}
+
+function runZone(zone, mode) {
+  const res = spawnSync(process.execPath, [__filename, mode || "--worker", zone], {
     env: { ...process.env, TZ: zone },
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024
@@ -356,12 +427,15 @@ function build() {
   ZONES.forEach((zone) => {
     runZone(zone).forEach((f) => all.push(f));
   });
+  AT_ZONES.forEach((zone) => {
+    runZone(zone, "--worker-at").forEach((f) => all.push(f));
+  });
   const counts = {};
   all.forEach((f) => { counts[f[0]] = (counts[f[0]] || 0) + 1; });
   const header = [
     "# FitShield cross-engine parity fixture. GENERATED by tools/gen-logic-parity.js; do not edit.",
     "# Expected values are the JS engine's (extension/fitshield-core.js). Replayed by android/logic LogicTests.kt.",
-    "# seed " + SEED + " zones " + ZONES.join(" "),
+    "# seed " + SEED + " zones " + ZONES.join(" ") + " at-zones " + AT_ZONES.join(" "),
     ...Object.keys(counts).sort().map((k) => `# count ${k} ${counts[k]}`)
   ];
   return header.concat(all.map((f) => f.join("\t"))).join("\n") + "\n";
@@ -369,6 +443,11 @@ function build() {
 
 function main() {
   const args = process.argv.slice(2);
+  if (args[0] === "--worker-at") {
+    if (process.env.TZ !== args[1]) throw new Error("worker TZ not set");
+    process.stdout.write(atLines(loadCore(), args[1]).map((l) => l.join("\t")).join("\n") + "\n");
+    return;
+  }
   if (args[0] === "--worker") {
     const zone = args[1];
     if (process.env.TZ !== zone) throw new Error("worker TZ not set");

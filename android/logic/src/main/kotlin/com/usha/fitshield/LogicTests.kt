@@ -668,6 +668,10 @@ private fun parityTests() {
         val got = if (Schedule.withinWindow(f[1] == "1", unescapeField(f[2]), unescapeField(f[3]), f[4].toInt())) "1" else "0"
         if (got == f[5]) null else "Kotlin $got, JS ${f[5]}"
     }
+    replay("SCHED_WINDOW_AT") { f ->
+        val got = if (Schedule.withinWindowAt(true, unescapeField(f[2]), unescapeField(f[3]), f[4].toLong(), java.time.ZoneId.of(f[1]))) "1" else "0"
+        if (got == f[5]) null else "Kotlin $got, JS ${f[5]}"
+    }
     replay("SETTINGS_TIME") { f ->
         val got = if (SettingsRules.isTime(unescapeField(f[1]))) "1" else "0"
         if (got == f[2]) null else "Kotlin $got, JS ${f[2]}"

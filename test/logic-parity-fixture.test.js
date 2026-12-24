@@ -14,7 +14,7 @@ const { spawnSync } = require("node:child_process");
 
 const ROOT = path.join(__dirname, "..");
 const FIXTURE = path.join(ROOT, "android", "logic", "src", "main", "resources", "parity-cases.txt");
-const KINDS = ["SCHED_PARSE", "SCHED_WINDOW", "SETTINGS_TIME", "CLAMP_INT", "PASS_EVAL", "PASS_APPEND", "PASS_REQUEST"];
+const KINDS = ["SCHED_PARSE", "SCHED_WINDOW", "SCHED_WINDOW_AT", "SETTINGS_TIME", "CLAMP_INT", "PASS_EVAL", "PASS_APPEND", "PASS_REQUEST"];
 
 test("the committed fixture equals the JS engine's answers (gen-logic-parity --check)", () => {
   const r = spawnSync(process.execPath, [path.join(ROOT, "tools", "gen-logic-parity.js"), "--check"], { encoding: "utf8" });
