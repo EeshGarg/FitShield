@@ -437,6 +437,28 @@ async function launchFirefox({
     }
   }
 
+  async function topLevel() {
+    try {
+      const { contexts } = await send("browsingContext.getTree", {});
+      return (contexts || []).map((c) => c.context);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  let anchor = (await topLevel())[0] || null;
+
+  async function reanchor(forceWindow) {
+    const alive = forceWindow ? [] : await topLevel();
+    if (alive.length) return alive[0];
+    try {
+      const { context } = await send("browsingContext.create", { type: "window" });
+      return context;
+    } catch (_) {
+      return null;
+    }
+  }
+
   return {
     send,
     geckoId,
@@ -446,21 +468,33 @@ async function launchFirefox({
     settleConsole: () => Promise.all(originLookups.splice(0)),
     url: (page) => `moz-extension://${uuid}/${page}`,
     async newPage() {
-      // Creating a tab is idempotent in effect (a failed create opens nothing),
-      // and right after startup under load Firefox can answer with an error
-      // while its first browser window is still being set up. Retry only
-      // error responses, for a bounded time, and surface the last real error.
+      // Tabs are created next to an ANCHOR: the session's initial top-level
+      // context, which page.close() never closes. Without a reference Firefox
+      // opens the tab in the "current" window; once that window is gone every
+      // create fails with "no such frame DiscardedBrowsingContextError". If the
+      // anchor is discarded anyway, re-anchor on any surviving top-level
+      // context, or open a fresh window. A generic error response (first window
+      // still being set up under load) is retried for a bounded time.
       const createDeadline = Date.now() + 20000;
       let context;
+      let discarded = 0;
 
       for (;;) {
         try {
-          ({ context } = await send("browsingContext.create", { type: "tab" }));
+          const params = { type: "tab" };
+          if (anchor) params.referenceContext = anchor;
+          ({ context } = await send("browsingContext.create", params));
           break;
         } catch (error) {
           const answered = /^browsingContext\.create: /.test(error.message);
           if (!answered || Date.now() > createDeadline) throw error;
-          await sleep(500);
+          if (/no such frame|Discarded|does no longer exist/i.test(error.message)) {
+            // First re-anchor on a surviving context; if that is discarded too
+            // (startup window swap), open a fresh window instead.
+            discarded += 1;
+            anchor = await reanchor(discarded > 1);
+          }
+          await sleep(discarded ? 250 : 500);
         }
       }
 

@@ -7,7 +7,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const bidi = require("../tools/lib/bidi.js");
+const bidi = require(process.env.FS_BIDI_LIB || "../tools/lib/bidi.js");
 
 const binary = bidi.findFirefox();
 
@@ -20,6 +20,13 @@ test("newPage works after the previous page was closed", { skip: binary ? false 
       assert.equal(await page.evaluate("1 + 1"), 2);
       await page.close();
     }
+
+    // Discard everything, anchor included: the next newPage must recover.
+    const { contexts } = await ff.send("browsingContext.getTree", {});
+    for (const c of contexts) await ff.send("browsingContext.close", { context: c.context }).catch(() => {});
+    const again = await ff.newPage();
+    assert.equal(await again.evaluate("2 + 2"), 4);
+    await again.close();
   } finally {
     await ff.close();
   }

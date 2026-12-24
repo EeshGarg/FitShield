@@ -432,7 +432,6 @@ test("settings page (real Firefox): Custom sites wording in en and de, no raw ke
     Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "_locales", "en", "messages.json"), "utf8")))
   );
   const enMessages = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "_locales", "en", "messages.json"), "utf8"));
-  const renamed = enMessages.customUrlsHeading.message === "Custom sites";
 
   const page = await openExtensionPage("settings.html");
 
@@ -450,11 +449,9 @@ test("settings page (real Firefox): Custom sites wording in en and de, no raw ke
     return found;
   };
 
-  // Rename shipped on ci-batch-l10n but absent from main at the time of writing;
-  // todo until it lands, a hard assertion from then on.
   await t.test(
     "en shows 'Custom sites'",
-    renamed ? {} : { todo: "DEFECT: en customUrlsHeading/popupCustomLabel still read 'Custom URLs' on main; the rename is only on ci-batch-l10n (extension/_locales/en/messages.json:117,261,2409)" },
+    {},
     async () => {
       const s = await snapshot();
       assert.equal(s.heading.trim(), "Custom sites");
