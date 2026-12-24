@@ -95,9 +95,6 @@
   "popupCustomSubtitle": {
     "message": "Lägg till egna webbplatser och inaktivera dem en och en."
   },
-  "popupScheduleLabel": {
-    "message": "Blockera only during schemad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Användbart för matbudgetar, sena beställningar eller arbetstider."
   },
@@ -619,5 +616,38 @@
   },
   "customSitesLimitReached": {
     "message": "Du har nått gränsen på $1 egna webbplatser. Ta bort en för att lägga till en annan."
+  },
+  "passLimitHeading": {
+    "message": "Passgränser"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass per dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hur många tillfälliga pass du kan ta varje dag. 0 betyder ingen gräns."
+  },
+  "passCooldownLabel": {
+    "message": "Väntetid mellan pass (minuter)"
+  },
+  "passCooldownHelp": {
+    "message": "Minsta tid mellan två pass. 0 betyder ingen väntetid."
+  },
+  "passesLeftToday": {
+    "message": "Pass kvar i dag: $1 av $2"
+  },
+  "passLimitReached": {
+    "message": "Du har använt dagens pass. Fler finns tillgängliga kl. $1."
+  },
+  "passCooldownActive": {
+    "message": "Nästa pass är tillgängligt kl. $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield är på, men det är utanför dina schemalagda timmar. Det blockerar igen i ditt nästa schemalagda fönster."
+  },
+  "passLimitLoosenNote": {
+    "message": "Att höja eller stänga av en gräns gäller från midnatt. Strängare gränser gäller direkt."
+  },
+  "passLimitPending": {
+    "message": "Din lösare gräns börjar gälla kl. $1."
   }
 }

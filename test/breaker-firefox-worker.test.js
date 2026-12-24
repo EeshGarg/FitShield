@@ -18,24 +18,12 @@ const path = require("node:path");
 
 const build = require("../build.js");
 const { hasDomain } = require("./helpers/dnr.js");
+const { loadBackground } = require("./helpers/background-harness.js");
 
-const HARNESS = path.join(__dirname, "helpers", "background-harness.js");
 const ROOT = path.join(__dirname, "..");
 
 function firefoxHarness({ preload }) {
-  const src = fs.readFileSync(HARNESS, "utf8");
-  const marker = /sandbox\.importScripts = \(file\) =>\s*\n\s*vm\.runInContext\(fs\.readFileSync\(srcPath\(file\), "utf8"\), context, \{ filename: file \}\);/;
-  assert.ok(marker.test(src), "background-harness.js changed shape; update the Firefox rewrite");
-  const preloadList = JSON.stringify(preload);
-  const rewritten = src.replace(
-    marker,
-    `// Firefox: no importScripts; the manifest's background.scripts evaluate these first, in order.
-  ${preloadList}.forEach((file) => vm.runInContext(fs.readFileSync(srcPath(file), "utf8"), context, { filename: file }));`
-  );
-  const mod = { exports: {} };
-  const helperRequire = require("node:module").createRequire(HARNESS);
-  new Function("module", "exports", "require", "__dirname", rewritten)(mod, mod.exports, helperRequire, path.dirname(HARNESS));
-  return mod.exports.loadBackground;
+  return (store, options) => loadBackground(store, { ...options, engineScripts: preload });
 }
 
 test("the Firefox manifest lists the engine modules before background.js and every one ships", () => {

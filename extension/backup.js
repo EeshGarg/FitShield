@@ -62,6 +62,8 @@
     "enabled",
     "timerSeconds",
     "passDurationMinutes",
+    "passDailyLimit",
+    "passCooldownMinutes",
     "frictionProfile",
     "askIntent",
     "repeatFrictionEnabled",
@@ -127,6 +129,11 @@
   //   repeatHistory     — a short-lived, device-local behavioural window.
   //   recentAlternatives / dismissedAlternatives — rotation state, not settings.
   //   pendingAlternatives, lastSeenVersion, recapDismissedFor — install-local.
+  //
+  // `passLedger` (when passes were granted today, for the opt-in daily limit) is
+  // in neither list. It is not DURABLE, so a file can never carry or inject it,
+  // and it is not EXCLUDED, so applyImport does not remove it: an import must not
+  // wipe today's count, or Replace would be a one-click bypass of the limit.
   const EXCLUDED_KEYS = [
     "passes",
     "siteBypasses",
@@ -137,6 +144,10 @@
     "lastSeenVersion",
     "recapDismissedFor"
   ];
+
+  const PASS_LEDGER_KEY = "passLedger";
+  const PASS_LIMIT_ENFORCED_KEY = "passLimitEnforced";
+  const PASS_LIMIT_PENDING_KEY = "passLimitPending";
 
   const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
@@ -538,9 +549,83 @@
     // importantly any active pass, which would otherwise unblock a site the user
     // is not currently looking at. The caller is expected to have said so.
     await chrome.storage.local.remove(EXCLUDED_KEYS);
-    await chrome.storage.local.set(settings);
+
+    // An imported limit or cooldown goes through the same rule as any other
+    // change: stricter values apply now, looser ones are held until the next
+    // local midnight (passLimitPending). A file can never carry the pending or
+    // enforced record itself (neither is a DURABLE key).
+    const toWrite = { ...settings };
+    let pendingToWrite = null;
+    let clearPending = false;
+    const core = getCore();
+    const hasLimitKey = "passDailyLimit" in toWrite || "passCooldownMinutes" in toWrite;
+
+    if (hasLimitKey && core && typeof core.resolvePassLimits === "function") {
+      const current = await chrome.storage.local.get([
+        "passDailyLimit",
+        "passCooldownMinutes",
+        PASS_LIMIT_ENFORCED_KEY,
+        PASS_LIMIT_PENDING_KEY
+      ]);
+      const now = Date.now();
+      const settled = core.resolvePassLimits({
+        stored: current,
+        enforced: current[PASS_LIMIT_ENFORCED_KEY],
+        pending: current[PASS_LIMIT_PENDING_KEY],
+        now
+      });
+      const given = (value) => typeof value === "number" && Number.isFinite(value);
+      const result = core.resolvePassLimits({
+        stored: {
+          passDailyLimit: given(toWrite.passDailyLimit) ? toWrite.passDailyLimit : settled.effective.passDailyLimit,
+          passCooldownMinutes: given(toWrite.passCooldownMinutes)
+            ? toWrite.passCooldownMinutes
+            : settled.effective.passCooldownMinutes
+        },
+        enforced: settled.effective,
+        pending: settled.pending,
+        now,
+        explicit: true
+      });
+
+      toWrite.passDailyLimit = result.effective.passDailyLimit;
+      toWrite.passCooldownMinutes = result.effective.passCooldownMinutes;
+      toWrite[PASS_LIMIT_ENFORCED_KEY] = { ...result.effective };
+      pendingToWrite = result.pending;
+      clearPending = !result.pending;
+      if (pendingToWrite) {
+        toWrite[PASS_LIMIT_PENDING_KEY] = pendingToWrite;
+      }
+    }
+
+    await chrome.storage.local.set(toWrite);
+
+    if (clearPending) {
+      await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
+    }
 
     return restoredCount(settings);
+  }
+
+  /**
+   * Erase every FitShield key EXCEPT the pass ledger ("Reset everything").
+   * `storage.local.clear()` would take today's grant record with it, and a reset
+   * would then be a one-click way past the daily pass limit. Only uninstalling
+   * clears the ledger. The limit and cooldown SETTINGS are ordinary settings and
+   * do reset. A failed removal leaves what it could not erase, never half a ledger.
+   */
+  async function resetAll() {
+    // Remove every key except the ledger, rather than clear() then restore it:
+    // there is no instant at which the ledger is absent from storage, so a
+    // failed write or a worker killed midway cannot refund the day's passes.
+    // Resetting also turns the limit and cooldown off (and drops any pending
+    // change): an explicit, separately confirmed, destructive action.
+    const all = await chrome.storage.local.get(null);
+    const doomed = Object.keys(all || {}).filter((key) => key !== PASS_LEDGER_KEY);
+
+    if (doomed.length > 0) {
+      await chrome.storage.local.remove(doomed);
+    }
   }
 
   /**
@@ -569,6 +654,7 @@
     restoredCount,
     downloadBackup,
     applyImport,
+    resetAll,
     importFromText
   };
 

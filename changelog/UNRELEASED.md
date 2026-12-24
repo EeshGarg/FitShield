@@ -26,6 +26,28 @@ messages.
   are unchanged. Applies to the extension pages and to the Android UI
   (`test/accent-contrast.test.js`).
 
+- **Opt-in daily pass limit and cooldown.** Settings has "Passes per day"
+  (0–20) and "Wait between passes" (0–240 minutes), both off by default, in the
+  extension and the Android app. The count lives in a device-local ledger that
+  is not in backups and survives import and factory reset. Tightening a limit
+  applies at once; loosening it (a higher limit, off, or a shorter cooldown) is
+  held until the next local midnight, on every path (settings, direct storage
+  write, backup import, Android bridge), and a cooldown carries across midnight.
+  The held change is stored as device-local `passLimitPending` (not in backups;
+  page-protected on Android) beside `passLimitEnforced`. The factory reset turns
+  limits off but keeps the day's ledger, and now removes every other key instead
+  of clearing storage. Not covered: the master on/off switch stays an immediate
+  escape hatch, and stepping the clock forward past midnight applies a pending
+  loosening early. It is friction, not a lock.
+- **Clock hardening.** A backward clock step revokes active extension passes, a
+  stored pass is capped at 24 hours, an invalid date keeps schedules blocking,
+  and Android unlocks are anchored to the monotonic clock within a boot. Stepping
+  the clock forward past midnight still starts a new day for the counter, a
+  backward step of more than 72 hours refunds the count, and after a reboot
+  Android falls back to the wall clock with a 240-minute cap.
+- **Diagnostics shows a missing-core failure.** When `fitshield-core.js` is
+  missing the worker still loads, so the diagnostics page receives the boot error.
+
 ## Extension (Chrome, Firefox)
 
 - **Quick-add a custom site from the popup.** The popup has an "Add a custom

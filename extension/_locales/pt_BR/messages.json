@@ -883,5 +883,38 @@
   },
   "customSitesLimitReached": {
     "message": "Você atingiu o limite de $1 sites personalizados. Remova um para adicionar outro."
+  },
+  "passLimitHeading": {
+    "message": "Limites de passes"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passes por dia"
+  },
+  "passDailyLimitHelp": {
+    "message": "Quantos passes temporários você pode usar por dia. 0 significa sem limite."
+  },
+  "passCooldownLabel": {
+    "message": "Espera entre passes (minutos)"
+  },
+  "passCooldownHelp": {
+    "message": "Tempo mínimo entre dois passes. 0 significa sem espera."
+  },
+  "passesLeftToday": {
+    "message": "Passes restantes hoje: $1 de $2"
+  },
+  "passLimitReached": {
+    "message": "Você usou os passes de hoje. Mais estarão disponíveis às $1."
+  },
+  "passCooldownActive": {
+    "message": "O próximo passe estará disponível às $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "O FitShield está ativado, mas isso está fora dos seus horários programados. Ele voltará a bloquear na sua próxima janela programada."
+  },
+  "passLimitLoosenNote": {
+    "message": "Aumentar ou desativar um limite entra em vigor à meia-noite. Limites mais rígidos valem na hora."
+  },
+  "passLimitPending": {
+    "message": "Seu limite mais flexível entrará em vigor às $1."
   }
 }

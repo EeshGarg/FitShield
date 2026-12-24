@@ -871,5 +871,38 @@
   },
   "customSitesLimitReached": {
     "message": "আপনি $1টি কাস্টম সাইটের সীমায় পৌঁছেছেন। আরেকটি যোগ করতে একটি সরান।"
+  },
+  "passLimitHeading": {
+    "message": "পাসের সীমা"
+  },
+  "passDailyLimitLabel": {
+    "message": "প্রতিদিন পাস"
+  },
+  "passDailyLimitHelp": {
+    "message": "প্রতিদিন আপনি কতগুলো অস্থায়ী পাস নিতে পারবেন। 0 মানে কোনো সীমা নেই।"
+  },
+  "passCooldownLabel": {
+    "message": "পাসের মধ্যে অপেক্ষা (মিনিট)"
+  },
+  "passCooldownHelp": {
+    "message": "দুটি পাসের মধ্যে সর্বনিম্ন সময়। 0 মানে অপেক্ষা নেই।"
+  },
+  "passesLeftToday": {
+    "message": "আজ বাকি পাস: $2-এর মধ্যে $1"
+  },
+  "passLimitReached": {
+    "message": "আপনি আজকের পাস ব্যবহার করে ফেলেছেন। $1-এ আরও পাওয়া যাবে।"
+  },
+  "passCooldownActive": {
+    "message": "পরবর্তী পাস $1-এ পাওয়া যাবে।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield চালু আছে, কিন্তু এটি আপনার নির্ধারিত সময়ের বাইরে। পরবর্তী নির্ধারিত সময়ে এটি আবার ব্লক করবে।"
+  },
+  "passLimitLoosenNote": {
+    "message": "সীমা বাড়ানো বা বন্ধ করা মধ্যরাতে কার্যকর হয়। কঠোর সীমা সঙ্গে সঙ্গে প্রযোজ্য হয়।"
+  },
+  "passLimitPending": {
+    "message": "আপনার শিথিল করা সীমা $1-এ কার্যকর হবে।"
   }
 }

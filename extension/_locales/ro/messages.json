@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Adaugă propriile site-uri și dezactivează-le individual."
   },
-  "popupScheduleLabel": {
-    "message": "Blochează only during programd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Util pentru bugete de mese, comenzi târzii noaptea sau program de lucru."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blocare resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 site-uri de livrare enabled."
@@ -616,5 +610,38 @@
   },
   "customSitesLimitReached": {
     "message": "Ai atins limita de $1 site-uri personalizate. Elimină unul pentru a adăuga altul."
+  },
+  "passLimitHeading": {
+    "message": "Limite pentru permise"
+  },
+  "passDailyLimitLabel": {
+    "message": "Permise pe zi"
+  },
+  "passDailyLimitHelp": {
+    "message": "Câte permise temporare poți lua în fiecare zi. 0 înseamnă fără limită."
+  },
+  "passCooldownLabel": {
+    "message": "Așteptare între permise (minute)"
+  },
+  "passCooldownHelp": {
+    "message": "Timpul minim între două permise. 0 înseamnă fără așteptare."
+  },
+  "passesLeftToday": {
+    "message": "Permise rămase azi: $1 din $2"
+  },
+  "passLimitReached": {
+    "message": "Ai folosit permisele de azi. Mai multe vor fi disponibile la $1."
+  },
+  "passCooldownActive": {
+    "message": "Următorul permis va fi disponibil la $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield este pornit, dar acesta este în afara orelor tale programate. Va bloca din nou în următoarea fereastră programată."
+  },
+  "passLimitLoosenNote": {
+    "message": "Creșterea sau dezactivarea unei limite se aplică de la miezul nopții. Limitele mai stricte se aplică imediat."
+  },
+  "passLimitPending": {
+    "message": "Limita ta mai relaxată se va aplica la $1."
   }
 }
