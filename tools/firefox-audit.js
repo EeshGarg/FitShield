@@ -208,7 +208,7 @@ async function firefoxAudit() {
     firefox = await launchWithRetry(PACKAGE_DIR);
   } catch (error) {
     if (error.code === "NO_BROWSER") {
-      reporter.warn("no Firefox found — real-browser Firefox checks skipped (set FS_FIREFOX to a binary)");
+      reporter.warn(`${require("./lib/bidi.js").realBrowserRefusal() || "no Firefox found"} — real-browser Firefox checks skipped (set FS_FIREFOX to a binary, FS_REAL_BROWSER=1 to force)`);
       return reporter;
     }
 

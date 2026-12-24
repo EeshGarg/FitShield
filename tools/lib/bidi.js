@@ -23,7 +23,19 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
+/** Why a real browser is not to be launched here right now ("" when it may be). */
+function realBrowserRefusal() {
+  const decision = require("./browser-gate.js").realBrowserDecision();
+  return decision.allowed ? "" : decision.reason;
+}
+
+/** Path to Firefox, or null when none is installed or the memory gate refuses (see realBrowserRefusal). */
 function findFirefox() {
+  if (realBrowserRefusal()) return null;
+  return findInstalledFirefox();
+}
+
+function findInstalledFirefox() {
   const fromEnv = process.env.FS_FIREFOX;
 
   if (fromEnv && fs.existsSync(fromEnv)) {
@@ -594,4 +606,4 @@ function removeProfile(profile) {
   }
 }
 
-module.exports = { launchFirefox, findFirefox, sleep, launchCount, liveCount, killTree };
+module.exports = { launchFirefox, findFirefox, findInstalledFirefox, realBrowserRefusal, sleep, launchCount, liveCount, killTree };

@@ -123,7 +123,7 @@ test.after(async () => {
 
 function ready(t) {
   if (NO_FIREFOX) {
-    t.skip("no Firefox found");
+    t.skip(require("../tools/lib/bidi.js").realBrowserRefusal() || "no Firefox found");
     return false;
   }
   if (!firefox) throw new Error(`Firefox would not start: ${launchError && launchError.message}`);
