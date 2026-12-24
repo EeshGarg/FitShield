@@ -68,6 +68,8 @@ fails `npm run validate` and `npm test` rather than shipping silently.
 | `npm run locales:status` | `locale-status.js` | translation coverage per locale; `--todo <locale>` writes a worklist |
 | `npm run locales:prune` | `locale-prune.js` | finds (and removes) unreachable locale keys: those no source file references, and those English has dropped but translations still carry |
 
+Gradle daemon residency: `android/gradle.properties` sets `org.gradle.daemon.idletimeout=600000` (10 min, down from Gradle's 3 h) and `kotlin.compiler.execution.strategy=in-process`, so a finished build leaves one ~0.9 GB JVM for 10 minutes instead of two (~1.4 GB) for 3 hours. Set `FS_GRADLE_STOP_AFTER=1` to run `gradlew --stop` right after the build (a cold daemon costs ~20 s on the next one).
+
 ## Module form
 
 Every audit is also a module: `require("./tools/alias-audit")()` returns a
