@@ -277,7 +277,7 @@ function failWrites(doc) {
 // save(), re-render from `load()`, announce tOr("saveFailedNotice").
 for (const [id, kind, value] of [["recapEnabled", "change", false], ["repeatFrictionToggle", "change", true], ["dietSelect", "change", "vegan"]]) {
   test(`settings: rejected write on #${id} does not leave the control showing a value storage does not hold`, async () => {
-    const store = { uiLanguage: "en", recapEnabled: true, repeatFrictionEnabled: false, dietPreference: "any" };
+    const store = { uiLanguage: "en", recapEnabled: true, repeatFrictionEnabled: false, dietPreference: "omnivore" };
     const doc = await boot(store);
     const ctl = doc.getById(id);
     assert.ok(ctl, `#${id} missing`);
@@ -291,7 +291,7 @@ for (const [id, kind, value] of [["recapEnabled", "change", false], ["repeatFric
     assert.deepEqual(rejected, [], "handler threw (unhandled rejection) instead of reporting");
     assert.notEqual(liveText(doc), before, "no live-region announcement of the failed save");
     const shown = typeof value === "boolean" ? ctl.checked : ctl.value;
-    const held = id === "recapEnabled" ? true : id === "repeatFrictionToggle" ? false : "any";
+    const held = id === "recapEnabled" ? true : id === "repeatFrictionToggle" ? false : "omnivore";
     assert.equal(shown, held, "control shows a state that storage does not hold");
   });
 }
