@@ -1137,6 +1137,7 @@ function buildResultRow(name, sub, enabled, onToggle, labels) {
   // (the pill's on/off is otherwise a colour class only).
   button.setAttribute("aria-label", `${enabled ? onLabel : offLabel}: ${name}`);
   button.setAttribute("aria-pressed", String(!!enabled));
+  button.dataset.focusKey = `result:${name}`;
   button.addEventListener("click", onToggle);
 
   row.append(label, button);
@@ -1168,6 +1169,7 @@ function buildQuickChip(label, enabled, onToggle, onRemove) {
   // always done this correctly.
   toggle.setAttribute("aria-label", `${stateLabel}: ${label}`);
   toggle.setAttribute("aria-pressed", String(!!enabled));
+  toggle.dataset.focusKey = `chip:${label}`;
   toggle.addEventListener("click", onToggle);
 
   const remove = document.createElement("button");
@@ -1176,6 +1178,7 @@ function buildQuickChip(label, enabled, onToggle, onRemove) {
   remove.textContent = "×";
   remove.title = t("mbChipRemoveTitle");
   remove.setAttribute("aria-label", t("mbChipRemoveAria", [label]));
+  remove.dataset.focusKey = `unpin:${label}`;
   remove.addEventListener("click", onRemove);
 
   chip.append(labelEl, toggle, remove);
@@ -1184,6 +1187,48 @@ function buildQuickChip(label, enabled, onToggle, onRemove) {
 
 async function persistMetadataBlocking(partial) {
   await chrome.storage.local.set(partial);
+}
+
+// Every pill and chip press re-renders its result list and its shortcuts,
+// which removes the button that had focus: focus fell to the page body and a
+// screen reader never heard "Blocking, pressed". Each button carries a stable
+// data-focus-key; after the re-render focus goes back to the button with the
+// same key, or, when an unpinned chip is gone, to the next chip's "x" and
+// then to the search field.
+function keepMbFocus(containers, render, fallback) {
+  const active = document.activeElement;
+  const key = active && active.dataset ? active.dataset.focusKey : null;
+  const owner = key
+    ? containers.find((container) => container && typeof container.contains === "function" && container.contains(active))
+    : null;
+  const unpins = (container) =>
+    Array.from(container.querySelectorAll("button")).filter((button) => (button.dataset.focusKey || "").startsWith("unpin:"));
+  const unpinIndex = owner && key.startsWith("unpin:") ? unpins(owner).indexOf(active) : -1;
+
+  render();
+
+  if (!owner) {
+    return;
+  }
+
+  const same = Array.from(owner.querySelectorAll("button")).find((button) => button.dataset.focusKey === key);
+  if (same) {
+    same.focus();
+    return;
+  }
+
+  if (unpinIndex >= 0) {
+    const left = unpins(owner);
+    const next = left[Math.min(unpinIndex, left.length - 1)];
+    if (next) {
+      next.focus();
+      return;
+    }
+  }
+
+  if (fallback && typeof fallback.focus === "function") {
+    fallback.focus();
+  }
 }
 
 // --- Country actions ---
@@ -1203,8 +1248,10 @@ async function setCountryEnabled(code, enabled) {
     quickAccessCountries: metadataBlocking.quickAccessCountries
   });
 
-  renderCountryResults();
-  renderCountryQuickAccess();
+  keepMbFocus([countrySearchResults, countryQuickAccess], () => {
+    renderCountryResults();
+    renderCountryQuickAccess();
+  }, countrySearchInput);
 }
 
 async function unpinCountry(code) {
@@ -1212,7 +1259,7 @@ async function unpinCountry(code) {
   // discoverable through search.
   metadataBlocking.quickAccessCountries = removeValue(metadataBlocking.quickAccessCountries, code);
   await persistMetadataBlocking({ quickAccessCountries: metadataBlocking.quickAccessCountries });
-  renderCountryQuickAccess();
+  keepMbFocus([countryQuickAccess], renderCountryQuickAccess, countrySearchInput);
 }
 
 function renderCountryResults() {
@@ -1289,14 +1336,16 @@ async function setCategoryEnabled(category, enabled) {
     quickAccessCategories: metadataBlocking.quickAccessCategories
   });
 
-  renderCategoryResults();
-  renderCategoryQuickAccess();
+  keepMbFocus([categorySearchResults, categoryQuickAccess], () => {
+    renderCategoryResults();
+    renderCategoryQuickAccess();
+  }, categorySearchInput);
 }
 
 async function unpinCategory(category) {
   metadataBlocking.quickAccessCategories = removeValue(metadataBlocking.quickAccessCategories, category);
   await persistMetadataBlocking({ quickAccessCategories: metadataBlocking.quickAccessCategories });
-  renderCategoryQuickAccess();
+  keepMbFocus([categoryQuickAccess], renderCategoryQuickAccess, categorySearchInput);
 }
 
 function renderCategoryResults() {
