@@ -571,14 +571,24 @@ function ensureEndPassButton() {
   button.addEventListener("click", async () => {
     button.disabled = true;
 
+    let ended = false;
+
     try {
-      await chrome.runtime.sendMessage({ type: "revokeAllPasses" });
+      const response = await chrome.runtime.sendMessage({ type: "revokeAllPasses" });
+      ended = Boolean(response && response.ok);
     } catch (error) {
       console.error("Failed to end the temporary pass:", error);
     }
 
     button.disabled = false;
     await loadState();
+
+    if (!ended) {
+      showQuickAddResult(
+        tOr("saveFailedNotice", SAVE_FAILED_NOTICE),
+        "error"
+      );
+    }
   });
 
   status.parentNode.insertBefore(button, status.nextSibling);
@@ -988,12 +998,47 @@ function updateUI(state) {
   refreshStatusOnly(true);
 }
 
+// Never rejects: a restarting worker must not turn into an unhandled rejection,
+// and must not be mistaken for a failed write by the callers that follow one.
+// Returns true when the worker answered with a state.
 async function loadState() {
-  const response = await chrome.runtime.sendMessage({ type: "getBlockState" });
+  let response = null;
+
+  try {
+    response = await chrome.runtime.sendMessage({ type: "getBlockState" });
+  } catch (error) {
+    response = null;
+  }
 
   if (response?.ok) {
     updateUI(response);
+    return true;
   }
+
+  if (!latestState) {
+    await renderUnreachable();
+  }
+
+  return false;
+}
+
+// The worker did not answer and nothing has ever rendered: say so, and show the
+// stored master switch instead of the HTML default (which reads OFF).
+async function renderUnreachable() {
+  try {
+    const stored = await chrome.storage.local.get(["enabled"]);
+
+    if (stored && typeof stored.enabled === "boolean") {
+      toggle.checked = stored.enabled;
+    }
+  } catch (error) {
+    // Storage unreadable too: the sentence below is still true.
+  }
+
+  status.textContent = tOr(
+    "diagWorkerDown",
+    "FitShield's background service is not responding, so nothing is being blocked."
+  );
 }
 
 // English until localization adds a "saveFailedNotice" message (no locale key yet).
@@ -1008,10 +1053,7 @@ async function reportSaveFailure(error) {
   } catch (reloadError) {
     // The worker is unreachable; the next tick repaints from the last state.
   }
-  const note = document.getElementById("quickAddResult");
-  if (note) {
-    note.textContent = tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
-  }
+  showQuickAddResult(tOr("saveFailedNotice", SAVE_FAILED_NOTICE), "error");
 }
 
 // `rethrow` lets a caller with its own error reporting (quick add) keep it.
@@ -1290,7 +1332,7 @@ const i18nReady = (typeof FitShieldI18n !== "undefined" && FitShieldI18n.ready)
   ? FitShieldI18n.ready
   : Promise.resolve();
 
-i18nReady.then(loadState).then(renderMadePrompt);
+i18nReady.then(loadState).then(renderMadePrompt).catch(() => {});
 loadTheme();
 // Called with no argument on purpose: the ticker never forces a render past the
 // guard inside refreshStatusOnly, so an idle popup costs one comparison a second.
