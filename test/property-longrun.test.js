@@ -194,7 +194,9 @@ function genSchedule(rng, now) {
 
 let domainCounter = 0;
 const freshDomain = () => `fslong-${(domainCounter += 1)}.test`;
-const customKey = (domain) => `custom-${domain.replace(/[^a-z0-9]+/g, "-")}`;
+// The worker's key scheme: "-" becomes "--" and "." becomes "-", so two
+// domains never share a key (see getCustomSiteKey).
+const customKey = (domain) => `custom-${domain.replace(/-/g, "--").replace(/\./g, "-").replace(/[^a-z0-9-]+/g, "-")}`;
 
 // ---------------------------------------------------------------------------
 // Simulation
