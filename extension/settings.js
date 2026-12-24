@@ -462,8 +462,61 @@ function createSiteRow(site, category) {
 // DOM. Every path that can expand a list (the toggle buttons, and
 // applyBlocklistSearch, which force-expands all three) re-renders afterwards, so
 // the rows are built the moment they become visible.
+// Every per-site switch and Remove saves, and every save rebuilds the lists,
+// so the control the user just pressed is removed with focus on it and focus
+// falls to the top of the page (mid-way down a list of up to 2,505 sites).
+// Note what had focus before a rebuild and put it back afterwards: the same
+// switch, or for a removed site the Remove button that took its place.
+function focusedSiteControl(container) {
+  const active = document.activeElement;
+  if (!active || active === container || typeof container.contains !== "function" || !container.contains(active)) {
+    return null;
+  }
+
+  const data = active.dataset || {};
+  if (data.removeDomain) {
+    const removes = Array.from(container.querySelectorAll("button")).filter((button) => button.dataset.removeDomain);
+    return { remove: data.removeDomain, index: removes.indexOf(active) };
+  }
+
+  return data.key ? { key: data.key } : null;
+}
+
+function restoreSiteControlFocus(container, focused) {
+  if (!focused) {
+    return;
+  }
+
+  if (focused.key) {
+    const input = Array.from(container.querySelectorAll("input")).find((item) => item.dataset.key === focused.key);
+    if (input) {
+      input.focus();
+    }
+    return;
+  }
+
+  const removes = Array.from(container.querySelectorAll("button")).filter((button) => button.dataset.removeDomain);
+  const same = removes.find((button) => button.dataset.removeDomain === focused.remove);
+  const next = same || removes[Math.min(Math.max(focused.index, 0), removes.length - 1)];
+  if (next) {
+    next.focus();
+  } else if (customSiteInput) {
+    // The last custom site is gone: the add field is where the user goes next.
+    customSiteInput.focus();
+  }
+}
+
 function renderSiteList(container, sites, category, emptyMessage, expanded) {
+  const focused = focusedSiteControl(container);
   container.replaceChildren();
+  try {
+    buildSiteList(container, sites, category, emptyMessage, expanded);
+  } finally {
+    restoreSiteControlFocus(container, focused);
+  }
+}
+
+function buildSiteList(container, sites, category, emptyMessage, expanded) {
 
   if (!expanded) {
     return;
@@ -480,7 +533,16 @@ function renderSiteList(container, sites, category, emptyMessage, expanded) {
 }
 
 function renderCustomSites(customSites) {
+  const focused = focusedSiteControl(customSiteList);
   customSiteList.replaceChildren();
+  try {
+    buildCustomSites(customSites);
+  } finally {
+    restoreSiteControlFocus(customSiteList, focused);
+  }
+}
+
+function buildCustomSites(customSites) {
 
   if (customSites.length === 0) {
     customSiteEmpty.textContent = currentSearch

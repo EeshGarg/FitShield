@@ -799,6 +799,7 @@ function buildDocument(htmlPath) {
     addEventListener() {},
     removeEventListener() {},
     getElementById: findById,
+    get activeElement() { return El.active || null; },
     createElement: (t) => new El(t),
     createTextNode: (t) => new TextNode(t),
     createDocumentFragment: () => { const f = new El("#fragment"); f._isFragment = true; return f; },
@@ -862,8 +863,11 @@ class El {
   removeEventListener(type, fn) { this._listeners[type] = (this._listeners[type] || []).filter((f) => f !== fn); }
   // The confirmation modal moves focus to its OK button when it opens; without
   // this every path through confirmAction threw instead of showing the dialog.
-  focus() {}
-  blur() {}
+  // Keyboard focus: the pages read document.activeElement to put focus back
+  // after they rebuild a list.
+  focus() { El.active = this; }
+  blur() { if (El.active === this) El.active = null; }
+  contains(node) { return node === this || this.children.some((child) => child instanceof El && child.contains(node)); }
   get firstChild() { return this.children[0] || null; }
   get childElementCount() { return this.children.filter((c) => c instanceof El).length; }
   set textContent(v) { this.children = []; this._text = String(v); }
@@ -1161,4 +1165,53 @@ test("a quick-access chip and a search result use the same two words", async () 
       "the visible word dropped out of the accessible name"
     );
   });
+});
+
+test("switching a custom site off with the keyboard keeps focus on its switch", async () => {
+  const store = { uiLanguage: "en", customSites: [{ domain: "a.fixture.test", enabled: true }, { domain: "b.fixture.test", enabled: true }] };
+  const doc = renderSettings(store, undefined);
+  const list = () => doc.getById("customSiteList");
+  assert.ok(await waitFor(() => list() && list().query("input").length === 2), "two rows rendered");
+  await new Promise((resolve) => setTimeout(resolve, 50));
+
+  const input = list().query("input").find((item) => item.dataset.key === "b.fixture.test");
+  input.focus();
+  input.checked = false;
+  await Promise.all((list()._listeners.change || []).map((fn) => fn({ target: { closest: () => input } })));
+  await waitFor(() => store.customSites.find((site) => site.domain === "b.fixture.test").enabled === false);
+  await new Promise((resolve) => setTimeout(resolve, 50));
+
+  const focused = doc.document.activeElement;
+  assert.notEqual(focused, input, "precondition: the list was rebuilt");
+  assert.ok(list().contains(focused), "focus must stay in the list, not fall to the page top");
+  assert.equal(focused.dataset.key, "b.fixture.test");
+  assert.equal(focused.checked, false);
+});
+
+test("removing a custom site moves focus to the next Remove button, then to the add field", async () => {
+  const store = { uiLanguage: "en", customSites: [{ domain: "a.fixture.test", enabled: true }, { domain: "b.fixture.test", enabled: true }] };
+  const doc = renderSettings(store, undefined);
+  const list = () => doc.getById("customSiteList");
+  assert.ok(await waitFor(() => list() && list().query("button").filter((b) => b.dataset.removeDomain).length === 2));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+
+  const remove = async (domain) => {
+    const button = list().query("button").find((b) => b.dataset.removeDomain === domain);
+    button.focus();
+    const pending = Promise.all((list()._listeners.click || []).map((fn) => fn({ target: { closest: () => button } })));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    const ok = doc.getById("confirmOk");
+    await Promise.all((ok._listeners.click || []).map((fn) => fn({ target: ok, preventDefault() {} })));
+    await pending;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  };
+
+  await remove("a.fixture.test");
+  assert.deepEqual(JSON.parse(JSON.stringify(store.customSites.map((site) => site.domain))), ["b.fixture.test"]);
+  assert.equal(doc.document.activeElement && doc.document.activeElement.dataset.removeDomain, "b.fixture.test",
+    "focus moves to the Remove button that took the removed row's place");
+
+  await remove("b.fixture.test");
+  assert.equal(store.customSites.length, 0);
+  assert.equal(doc.document.activeElement, doc.getById("customSiteInput"), "with no rows left, focus goes to the add field");
 });
