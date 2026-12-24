@@ -105,6 +105,7 @@
   // Resets on every page start, so this runs on every load.
   try {
     if (typeof Android !== "undefined" && Android && typeof Android.resultListenerReady === "function") Android.resultListenerReady();
+    else if (window.fitshield && window.fitshield.native && typeof window.fitshield.native.resultListenerReady === "function") window.fitshield.native.resultListenerReady();
   } catch (e) { /* no bridge (tests, preview): nothing to tell */ }
 
   // Await a save. Resolves true when it stuck; on failure says so and resolves

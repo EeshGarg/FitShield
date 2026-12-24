@@ -299,7 +299,7 @@ test("app blocking, and every category under it, defaults ON in both the policy 
   const shimSource = read(path.join(ROOT, "android", "web-src", "android-shim.js"));
   assert.match(
     shimSource,
-    /storageGet\("appBlockingEnabled"\);\s*if \(raw === null \|\| raw === undefined\) return Promise\.resolve\(true\);/,
+    /storageGet",\s*"appBlockingEnabled"\)\.then\(\(raw\) => \{\s*if \(raw === null \|\| raw === undefined\) return true;/,
     "the shim must read absent appBlockingEnabled as ON, matching AppBlockPolicy.isEnabled"
   );
 });

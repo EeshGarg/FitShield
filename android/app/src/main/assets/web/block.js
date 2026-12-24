@@ -26,8 +26,15 @@
     return (ui || "en").replace(/_/g, "-");
   }
 
-  function info() {
-    try { return AB ? JSON.parse(AB.getInfo()) : {}; } catch (e) { return {}; }
+  // Legacy bridge: a JSON string, synchronously. Message bridge: an object, via a
+  // Promise. Either way, never throws and always yields an object.
+  async function info() {
+    try {
+      if (!AB) return {};
+      const raw = await AB.getInfo();
+      const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) { return {}; }
   }
 
   // What was blocked, in CURATED terms — the same vocabulary the extension's
@@ -216,7 +223,7 @@
     // needs chrome.runtime or Node's fs and a WebView has neither.
     R.primeCatalog(doc);
 
-    const meta = info();
+    const meta = await info();
     const picks = [];
     const seen = new Set();
 
@@ -283,8 +290,8 @@
     tick();
   }
 
-  function start() {
-    const meta = info();
+  async function start() {
+    const meta = await info();
     const name = meta.displayName || tr("androidThisApp", "this app");
     // TONE is keyed on the app grouping — COPY has one entry per Settings pill,
     // and the grouping is the thing that always resolves to one of them.
