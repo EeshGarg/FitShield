@@ -218,7 +218,7 @@ class WebAppBridge(host: AppCompatActivity) {
         // commit(): a reset that did not reach disk must say so, not look done.
         val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
         // keepAliveEnabled was just erased, so the service must not outlive its switch.
-        runCatching { AppBlockKeepAliveService.stop(context) }
+        if (written) runCatching { AppBlockKeepAliveService.stop(context) }
         return if (written) ok("storageClear") else report("storageClear", false, "save_failed")
     }
 
