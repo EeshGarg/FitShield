@@ -1058,10 +1058,34 @@ function showPassChooser() {
   }
 }
 
+// One decision mints one pass: while a grant is in flight every option and
+// "Never mind" is locked, so a second option cannot request a second pass.
+let grantPending = false;
+
+function setGrantControlsDisabled(disabled) {
+  ui.passOptions.querySelectorAll("button").forEach((b) => { b.disabled = disabled; });
+  ui.passCancel.disabled = disabled;
+}
+
 async function grantPass(presetId, button, labelEl) {
-  button.disabled = true;
+  if (grantPending) {
+    return;
+  }
+
+  grantPending = true;
+  setGrantControlsDisabled(true);
   const original = labelEl.textContent;
   labelEl.textContent = t("passOpening");
+
+  try {
+    await grantPassInner(presetId, button, labelEl, original);
+  } finally {
+    grantPending = false;
+    ui.passCancel.disabled = false;
+  }
+}
+
+async function grantPassInner(presetId, button, labelEl, original) {
 
   if (isPreview) {
     // Preview mode grants nothing on purpose, so saying so belongs beside the
@@ -1069,7 +1093,7 @@ async function grantPass(presetId, button, labelEl) {
     // #altAnnounce inside the ALTERNATIVE card, which is hidden entirely when a
     // preview is opened straight to the chooser — the press looked ignored.
     setPassNote(t("previewPassNote"));
-    button.disabled = false;
+    setGrantControlsDisabled(false);
     labelEl.textContent = original;
     return;
   }
@@ -1113,7 +1137,7 @@ async function grantPass(presetId, button, labelEl) {
       return;
     }
 
-    button.disabled = false;
+    setGrantControlsDisabled(false);
     labelEl.textContent = original;
     setPassNote(t(response && response.reason === "staleSurface" ? "warningStaleHint" : "warningErrorHint"));
     return;
@@ -1286,6 +1310,45 @@ function markTabCountedThisSite() {
 // Boot
 // ---------------------------------------------------------------------------
 
+async function fallbackTimerSeconds() {
+  const engine = typeof FitShieldCore !== "undefined" ? FitShieldCore : null;
+  const longest = engine && Number(engine.MAX_TIMER_SECONDS) > 0 ? Number(engine.MAX_TIMER_SECONDS) : 900;
+
+  try {
+    const { timerSeconds } = await chrome.storage.local.get(["timerSeconds"]);
+
+    if (timerSeconds === undefined || timerSeconds === null) {
+      // Never configured: the engine's default applies.
+      return engine && Number(engine.DEFAULT_TIMER_SECONDS) > 0 ? Number(engine.DEFAULT_TIMER_SECONDS) : 60;
+    }
+
+    const value = engine && typeof engine.normalizeTimerSeconds === "function"
+      ? engine.normalizeTimerSeconds(timerSeconds)
+      : Number(timerSeconds);
+
+    return Number.isFinite(value) && value > 0 ? value : longest;
+  } catch (error) {
+    return longest;
+  }
+}
+
+// A block page restored from the back/forward cache keeps its old DOM, which
+// can be frozen mid-grant ("Opening…", every option disabled). Start the
+// chooser over rather than leave controls that do nothing.
+if (typeof window.addEventListener === "function") window.addEventListener("pageshow", (event) => {
+  if (!event || !event.persisted) {
+    return;
+  }
+
+  grantPending = false;
+  ui.passCancel.disabled = false;
+
+  if (!ui.passPanel.hidden) {
+    renderPassOptions();
+    setPassNote("");
+  }
+});
+
 async function initialize() {
   try {
     const { theme, themeMode } = await chrome.storage.local.get(["theme", "themeMode"]);
@@ -1305,6 +1368,12 @@ async function initialize() {
       ? state.preferences.alternativeFavorites.slice()
       : [];
     state.secondsLeft = Number(context.timerSeconds) || 60;
+    state.totalSeconds = state.secondsLeft;
+  } else {
+    // The worker did not answer. The countdown is the product, so fail toward
+    // MORE friction, never less: use the stored value, or the longest the
+    // settings allow when even storage cannot be read.
+    state.secondsLeft = await fallbackTimerSeconds();
     state.totalSeconds = state.secondsLeft;
   }
 
