@@ -194,11 +194,19 @@ function render(d) {
 
   // The worker responded, so it is registered and alive.
   setText("v-sw", tOr("diagValueResponding", "Responding"), "ok");
-  setText("v-manifest", `${d.manifestName || "FitShield"} v${d.manifestVersion}`);
+  const hasVersion = typeof d.manifestVersion === "string" && d.manifestVersion !== "";
+  setText(
+    "v-manifest",
+    hasVersion ? `${typeof d.manifestName === "string" && d.manifestName ? d.manifestName : "FitShield"} v${d.manifestVersion}` : "—",
+    hasVersion ? "" : "warn"
+  );
 
   // Whether this snapshot is allowed to claim "everything is fine". Collected as
   // it is read and answered once, at the end of render().
   let healthy = true;
+  // "Good" is only painted for a snapshot that carries a version and a finite
+  // rule count; a partial answer is an honest "incomplete", never green.
+  let incomplete = !hasVersion;
 
   if (d.engineLoaded) {
     setText("v-engine", tOr("diagValueLoaded", "Loaded"), "ok");
@@ -244,11 +252,15 @@ function render(d) {
     healthy = false;
     setText("v-rules", tOr("diagValueError", "Error: $1", [String(d.dynamicRuleError)]), "bad");
   } else {
-    const rules = Number(d.dynamicRuleCount);
+    const rules = typeof d.dynamicRuleCount === "number" ? d.dynamicRuleCount : NaN;
+    if (!Number.isFinite(rules)) {
+      incomplete = true;
+    }
     setText("v-rules", Number.isFinite(rules) ? String(rules) : "—", rules > 0 ? "ok" : "warn");
   }
 
-  setText("v-decision", d.lastDecision || "—", (d.lastDecision || "").startsWith("active") ? "ok" : "");
+  const decision = typeof d.lastDecision === "string" ? d.lastDecision : "";
+  setText("v-decision", decision || "—", decision.startsWith("active") ? "ok" : "");
 
   if (d.lastError && d.lastError.message) {
     healthy = false;
@@ -279,7 +291,9 @@ function render(d) {
    * paths above have already spoken, and the remaining cases are marked on the
    * individual rows. Silence is never used to mean "fine".
    */
-  if (healthy) {
+  if (healthy && incomplete) {
+    showBanner("warn", tOr("diagNoResult", "No result."), recoveryAdvice());
+  } else if (healthy) {
     showBanner(
       "good",
       tOr(
@@ -291,15 +305,26 @@ function render(d) {
 }
 
 async function refresh() {
+  let d;
   try {
-    const d = await ask({ type: "getDiagnostics" });
-    render(d);
+    d = await ask({ type: "getDiagnostics" });
   } catch (error) {
     renderError(error);
+    return;
+  }
+  // A fault while drawing an answer that DID arrive is a page fault, never a
+  // worker outage.
+  try {
+    render(d);
+  } catch (error) {
+    showBanner("warn", tOr("diagNoResult", "No result."), recoveryAdvice());
   }
 }
 
+let testSeq = 0;
+
 async function testDomain() {
+  const seq = ++testSeq;
   const input = el("domain").value.trim();
   const out = el("test-result");
   if (!input) {
@@ -310,6 +335,9 @@ async function testDomain() {
   out.className = "test-result";
   try {
     const d = await ask({ type: "getDiagnostics", domain: input });
+    if (seq !== testSeq) {
+      return;
+    }
     const test = d && d.test;
     if (!test) {
       out.textContent = tOr("diagNoResult", "No result.");
@@ -344,6 +372,9 @@ async function testDomain() {
       out.className = "test-result warn";
     }
   } catch (error) {
+    if (seq !== testSeq) {
+      return;
+    }
     out.textContent = error && error.fsNothingToShow
       ? tOr("diagWorkerDown", "FitShield's background service is not responding, so nothing is being blocked.")
       : tOr(
