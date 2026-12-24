@@ -9,8 +9,8 @@
  * multi-purpose host (ride-hailing, payments, search) is an over-block, and why
  * a shared-hosting parent would be catastrophic (every tenant site).
  *
- * Plain tests are guards that hold today. Tests marked todo reproduce a defect;
- * they are expected to fail until curated-data-engineer fixes the data.
+ * Every test is a guard. The over-block cases (super-app apexes, CDN hosts, rider
+ * apps) were defects fixed in the data; they keep those entries from returning.
  * Nothing here asserts whether a brand "is really food": those go to a human.
  */
 
@@ -178,7 +178,7 @@ test("guard: every Android package id belongs to exactly one brand and is well-f
 });
 
 // ---------------------------------------------------------------------------
-// Defects (todo until the data lane fixes them)
+// Former defects, now guards: multi-purpose apexes and rider apps stay out
 // ---------------------------------------------------------------------------
 
 // Ride-hailing / payments super-apps. The existing quality test already removed
@@ -192,7 +192,7 @@ const SUPER_APP_APEXES = [
 ];
 
 SUPER_APP_APEXES.forEach(([apex]) => {
-  test(`over-block: ${apex} is a multi-purpose super-app apex, not a food-only host`, { todo: `breaker-13: ${apex} blocks ride-hailing/payments/travel` }, () => {
+  test(`over-block: ${apex} is a multi-purpose super-app apex, not a food-only host`, () => {
     assert.equal(
       engine.isBlockedHost(apex, { entries: ALL }),
       false,
@@ -201,11 +201,11 @@ SUPER_APP_APEXES.forEach(([apex]) => {
   });
 });
 
-test("over-block: meituan.net is a static-asset CDN host, not a brand surface", { todo: "breaker-13: meituan.net is a CDN apex" }, () => {
+test("over-block: meituan.net is a static-asset CDN host, not a brand surface", () => {
   assert.equal(engine.isBlockedHost("meituan.net", { entries: ALL }), false);
 });
 
-test("over-block: no Android package is a ride-hailing rider app", { todo: "breaker-13: ee.mtakso.client (Bolt rides), com.careem.acma, com.gojek.app" }, () => {
+test("over-block: no Android package is a ride-hailing rider app", () => {
   const rider = new Set(["ee.mtakso.client", "com.careem.acma", "com.gojek.app", "com.ubercab", "com.grabtaxi.passenger", "com.didiglobal.passenger", "com.lyft.android"]);
   const hits = ANDROID.flatMap((a) => (a.packageIds || []).filter((p) => rider.has(p)).map((p) => `${a.brandId}: ${p}`));
   assert.deepEqual(hits, [], "blocking a ride-hailing app takes away a user's transport, not their food habit; Bolt Food is com.bolt.deliveryclient");
