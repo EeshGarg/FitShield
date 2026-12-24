@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Gaan terug"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the werf. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Instellings"
   },

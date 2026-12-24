@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Torna"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the lloc. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Configuració"
   },

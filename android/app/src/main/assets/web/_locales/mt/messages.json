@@ -110,9 +110,6 @@
   "warningBackButton": {
     "message": "Mur lura"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the sit. Please try again."
-  },
   "settingsTitle": {
     "message": "Issettjar ta' FitShield"
   },

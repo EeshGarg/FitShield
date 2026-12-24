@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Wróć"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the strona. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Ustawienia"
   },

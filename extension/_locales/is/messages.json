@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Fara til baka"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the síða. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Stillingar"
   },

@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Vissza"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the oldal. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Beállítások"
   },

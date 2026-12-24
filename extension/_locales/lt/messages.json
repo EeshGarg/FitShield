@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Grįžti"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the svetainė. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Nustatymai"
   },

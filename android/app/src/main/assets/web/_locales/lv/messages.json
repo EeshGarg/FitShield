@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Atpakaļ"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the vietne. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Iestatījumi"
   },

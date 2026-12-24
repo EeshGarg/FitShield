@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Tagasi"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the sait. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Seaded"
   },

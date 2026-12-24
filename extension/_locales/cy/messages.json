@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Mynd yn ôl"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the gwefan. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Gosodiadau"
   },

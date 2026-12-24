@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Gå tilbage"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the side. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Indstillinger"
   },

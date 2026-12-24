@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Palaa"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the sivusto. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Asetukset"
   },

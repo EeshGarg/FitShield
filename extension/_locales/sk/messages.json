@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Späť"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the stránka. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Nastavenia"
   },

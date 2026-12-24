@@ -107,9 +107,6 @@
   "warningBackButton": {
     "message": "Natrag"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the stranica. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Postavke"
   },

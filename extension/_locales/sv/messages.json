@@ -110,9 +110,6 @@
   "warningBackButton": {
     "message": "Gå tillbaka"
   },
-  "warningErrorHint": {
-    "message": "Something went wrong while opening the webbplats. Please try again."
-  },
   "settingsTitle": {
     "message": "FitShield Inställningar"
   },
