@@ -688,15 +688,37 @@ async function ensureBlockPageToken() {
 // each of which Chrome persists to disk and re-indexes in the matcher.
 let installedRuleSignature = null;
 let installedRuleCount = null;
+// Set by the safety alarm and onStartup: the next update asks the browser what
+// is installed before trusting the cache. Ordinary refreshes (every settings
+// change) keep the cache and add no read; the 15-minute alarm bounds how long
+// externally dropped rules can stay unnoticed.
+let verifyInstalledRules = false;
+
+function installedRulesMatch(currentRules, addRules) {
+  if (getDynamicRules.unreadable || !Array.isArray(currentRules) || currentRules.length !== addRules.length) {
+    return false;
+  }
+
+  const ids = new Set(currentRules.map((rule) => rule && rule.id));
+  return addRules.every((rule) => ids.has(rule.id));
+}
 
 async function updateDynamicRules(addRules) {
   const signature = JSON.stringify(addRules);
 
-  if (installedRuleSignature === signature) {
+  const verify = verifyInstalledRules;
+  verifyInstalledRules = false;
+
+  if (installedRuleSignature === signature && !verify) {
     return undefined;
   }
 
   const currentRules = await getDynamicRules();
+
+  if (installedRuleSignature === signature && installedRulesMatch(currentRules, addRules)) {
+    return undefined;
+  }
+
   let removeRuleIds = currentRules.map((rule) => rule.id);
 
   if (getDynamicRules.unreadable) {
@@ -854,7 +876,12 @@ async function refreshBlockingState(attempt = 0) {
   const hasBlockingRules = rules.length > 0;
   const globalPause = activePasses.some((pass) => pass.scope === "all");
 
-  await pruneStoredRepeatHistory(settings);
+  // Hygiene only: a rejected write (quota) must not stop rules being updated.
+  try {
+    await pruneStoredRepeatHistory(settings);
+  } catch (error) {
+    fsError("Could not prune repeat history", error);
+  }
 
   // Stats hygiene, not blocking: a failure here must never stop rules being
   // written, so it is caught rather than allowed to reject the refresh.
@@ -1293,7 +1320,25 @@ function incrementCount(map, key, by) {
     return next;
   }
 
-  next[cleanKey] = (Number(next[cleanKey]) || 0) + (Number(by) || 1);
+  // A negative, non-finite or non-number stored value counts as zero.
+  const raw = typeof next[cleanKey] === "object" ? NaN : Number(next[cleanKey]);
+  const stored = Number.isFinite(raw) && raw > 0 ? raw : 0;
+  const step = Number(by) || 1;
+  next[cleanKey] = Math.min(FitShieldCore.MAX_STAT_TOTAL, stored + step);
+
+  // Bounded on write at the reader's cap: evict the lowest counts, never the
+  // key just recorded. Statistics only; settings are never touched.
+  const keys = Object.keys(next);
+  const cap = FitShieldCore.MAX_COUNT_KEYS;
+
+  if (keys.length > cap) {
+    const victims = keys
+      .filter((k) => k !== cleanKey)
+      .sort((a, b) => (Number(next[a]) || 0) - (Number(next[b]) || 0))
+      .slice(0, keys.length - cap);
+    victims.forEach((k) => delete next[k]);
+  }
+
   return next;
 }
 
@@ -1685,8 +1730,15 @@ async function grantPass(request) {
     return { ok: false, error: "Passes were ended while this one was being granted.", reason: "revoked" };
   }
 
-  await recordEvent("passesUsed");
-  await recordEvent("continued");
+  // The pass is committed: statistics are best-effort and must not turn a live
+  // pass into an error (the user would retry and stack passes).
+  for (const event of ["passesUsed", "continued"]) {
+    try {
+      await recordEvent(event);
+    } catch (error) {
+      fsError(`Could not record ${event} after granting a pass`, error);
+    }
+  }
   await queueRefreshBlockingState();
 
   return {
@@ -2067,6 +2119,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 });
 
 chrome.runtime.onStartup.addListener(() => {
+  verifyInstalledRules = true;
   // A browser restart is exactly when stale passes must disappear:
   // refreshBlockingState re-reads them through activePasses, which drops
   // anything already expired.
@@ -2176,6 +2229,10 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === SAFETY_ALARM) {
+    verifyInstalledRules = true;
+  }
+
   if (alarm.name === PASS_ALARM || alarm.name === SCHEDULE_ALARM || alarm.name === SAFETY_ALARM) {
     queueRefreshBlockingState().catch((error) => {
       fsError(`Failed to refresh after ${alarm.name}`, error);

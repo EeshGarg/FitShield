@@ -1373,6 +1373,10 @@
   // a second observation.
 
   const MAX_HISTORY_DAYS = 70;
+  // Shared with the worker's write-side cap so reader and writer agree.
+  const MAX_COUNT_KEYS = 2000;
+  // A counter that reaches 2^53 stops moving (+= 1 is a no-op); cap far below.
+  const MAX_STAT_TOTAL = 1e9;
 
   function localDayKey(now) {
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
@@ -1393,7 +1397,7 @@
 
     STAT_EVENTS.forEach((event) => {
       const count = num(source[event]);
-      totals[event] = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
+      totals[event] = Number.isFinite(count) && count > 0 ? Math.min(MAX_STAT_TOTAL, Math.floor(count)) : 0;
     });
 
     return totals;
@@ -1406,14 +1410,14 @@
     const out = {};
 
     Object.keys(source)
-      .slice(0, 2000)
+      .slice(0, MAX_COUNT_KEYS)
       .forEach((key) => {
         // Floor first, then keep only counts >= 1: 0.4 floors to 0 and is
         // dropped now, so re-reading stored data is a fixed point.
         const count = Math.floor(num(source[key]));
 
         if (key.trim() && Number.isFinite(count) && count >= 1) {
-          out[key] = count;
+          out[key] = Math.min(MAX_STAT_TOTAL, count);
         }
       });
 
@@ -1450,14 +1454,19 @@
     const by = Number.isFinite(num(amount)) ? Math.max(1, Math.floor(num(amount))) : 1;
     const day = localDayKey(now);
 
-    totals[event] += by;
+    totals[event] = Math.min(MAX_STAT_TOTAL, totals[event] + by);
 
     const existing = history.find((entry) => entry.day === day);
 
     if (existing) {
-      existing[event] += by;
+      existing[event] = Math.min(MAX_STAT_TOTAL, existing[event] + by);
+    } else if (history.length >= MAX_HISTORY_DAYS && day < history[0].day) {
+      // Older than the whole window (a bad clock or a stale event): the lifetime
+      // total counts it, but it must not evict a real day.
     } else {
       history.push({ day, ...emptyStatTotals(), [event]: by });
+      // A backward clock step lands inside the window: keep the rows ordered.
+      history.sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0));
     }
 
     return { totals, history: history.slice(-MAX_HISTORY_DAYS) };
@@ -2616,6 +2625,8 @@
     emptyStatTotals,
     normalizeStatTotals,
     normalizeCountMap,
+    MAX_COUNT_KEYS,
+    MAX_STAT_TOTAL,
     normalizeStatHistory,
     applyStatEvent,
     weeklyRecap,
