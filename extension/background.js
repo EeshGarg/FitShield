@@ -188,7 +188,7 @@ async function ensureBlocklistsLoaded() {
 // ---------------------------------------------------------------------------
 
 let migrationPromise = null;
-// Migrated keys that could not be written yet (see ensureMigrated); overlaid on reads.
+// Migrated keys not yet written (ensureMigrated); overlaid on reads.
 let migratedFallback = null;
 
 // Bring storage up to the current schema exactly once per worker generation.
@@ -241,9 +241,7 @@ async function ensureMigrated() {
       }
 
       if (result.changed) {
-        // Write only the keys the migration changed (plus the schema stamp that
-        // is one of them), never the whole snapshot: a user change made since
-        // `get(null)` must not be overwritten by the stale copy of itself.
+        // Only changed keys: a newer user write must not be overwritten.
         const changes = {};
         const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
         Object.keys(result.state).forEach((key) => {
@@ -259,11 +257,10 @@ async function ensureMigrated() {
           FS_DIAG.migration = result.notes.join("; ");
           fsLog(`storage migrated: ${result.notes.join("; ")}`);
         } catch (error) {
-          // A rejected write (quota, disk) must never switch blocking off. Serve
-          // reads from the migrated in-memory state and retry on the next call.
+          // Never switch blocking off: serve the migrated state from memory, retry next call.
           migratedFallback = changes;
           FS_DIAG.migration = "write failed";
-          fsError("Storage migration could not be written — serving the migrated profile from memory", error);
+          fsError("Storage migration write failed; serving from memory", error);
           migrationPromise = null;
         }
       } else {
@@ -1666,10 +1663,13 @@ async function writePassLimits(result) {
     }
   };
 
-  // One atomic set. A cleared pending change is written as null in the same
-  // call (every reader treats null as none), so no instant exists where a new,
-  // stricter limit sits next to a stale "off at midnight" change.
-  set[PASS_LIMIT_PENDING_KEY] = result.pending || null;
+  // Remove pending BEFORE setting limits: a crash never leaves a stale loosening.
+  if (result.pending) {
+    set[PASS_LIMIT_PENDING_KEY] = result.pending;
+  } else {
+    await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
+  }
+
   await chrome.storage.local.set(set);
 }
 

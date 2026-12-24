@@ -591,9 +591,15 @@
       toWrite.passCooldownMinutes = result.effective.passCooldownMinutes;
       toWrite[PASS_LIMIT_ENFORCED_KEY] = { ...result.effective };
       pendingToWrite = result.pending;
-      // Same set() as the new limits: null reads as no pending change, so there
-      // is no instant with a tighter limit beside a stale looser pending one.
-      toWrite[PASS_LIMIT_PENDING_KEY] = pendingToWrite || null;
+      if (pendingToWrite) {
+        toWrite[PASS_LIMIT_PENDING_KEY] = pendingToWrite;
+      }
+    }
+
+    // Drop a stale pending change BEFORE writing the new limits: a crash between
+    // the two leaves the old limit, never a new limit beside a stale loosening.
+    if (!toWrite[PASS_LIMIT_PENDING_KEY] && toWrite[PASS_LIMIT_ENFORCED_KEY]) {
+      await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
     }
 
     await chrome.storage.local.set(toWrite);
