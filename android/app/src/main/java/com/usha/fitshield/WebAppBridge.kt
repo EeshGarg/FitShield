@@ -413,6 +413,59 @@ class WebAppBridge(host: AppCompatActivity) {
     @JavascriptInterface
     fun lastResult(): String = lastResultJson
 
+    // ---- message-based transport (NativeBridge) ---------------------------------
+
+    /**
+     * The same methods as above, addressed by name for [NativeBridgeRouter]. Action
+     * methods answer a JSON OBJECT (`{action, ok, reason?}`) instead of a JSON string;
+     * everything else answers what the `@JavascriptInterface` method answers. This
+     * table is the whole message surface: a name not listed here does not exist.
+     */
+    internal fun methods(): Map<String, NativeMethod> {
+        val str = NativeBridgeRouter.Companion::str
+        val obj = NativeBridgeRouter.Companion::obj
+        return mapOf(
+            "storageGet" to { a -> storageGet(str(a, 0)) },
+            "storageGetMany" to { a -> storageGetMany(str(a, 0)) },
+            "storageSet" to { a -> obj(storageSet(str(a, 0), str(a, 1))) },
+            "storageSetChecked" to { a -> obj(storageSetChecked(str(a, 0), str(a, 1))) },
+            "storageRemove" to { a -> obj(storageRemove(str(a, 0))) },
+            "storageClear" to { _ -> obj(storageClear()) },
+            "storageKeys" to { _ -> storageKeys() },
+            "getVersion" to { _ -> getVersion() },
+            "getUiLanguage" to { _ -> getUiLanguage() },
+            "sdkInt" to { _ -> sdkInt() },
+            "installedFromPlayStore" to { _ -> installedFromPlayStore() },
+            "accessibilityEnabled" to { _ -> accessibilityEnabled() },
+            "openAccessibilitySettings" to { _ -> obj(openAccessibilitySettings()) },
+            "accessibilityConsentGiven" to { _ -> accessibilityConsentGiven() },
+            "recordAccessibilityConsent" to { _ -> obj(recordAccessibilityConsent()) },
+            "clearAccessibilityConsent" to { _ -> obj(clearAccessibilityConsent()) },
+            "notificationsEnabled" to { _ -> notificationsEnabled() },
+            "openNotificationSettings" to { _ -> obj(openNotificationSettings()) },
+            "overlayEnabled" to { _ -> overlayEnabled() },
+            "openOverlaySettings" to { _ -> obj(openOverlaySettings()) },
+            "appPackageCount" to { _ -> appPackageCount() },
+            "blockableApps" to { _ -> blockableApps() },
+            "keepAliveEnabled" to { _ -> keepAliveEnabled() },
+            "setKeepAlive" to { a -> obj(setKeepAlive(a.optBoolean(0, false))) },
+            "batteryUnrestricted" to { _ -> batteryUnrestricted() },
+            "openBatterySettings" to { _ -> obj(openBatterySettings()) },
+            "openUrl" to { a -> obj(openUrl(str(a, 0))) },
+            "exportSettings" to { _ -> obj(exportSettings()) },
+            "importSettings" to { _ -> obj(importSettings()) },
+            "resultListenerReady" to { _ -> resultListenerReady() },
+            "lastResult" to { _ -> lastResult() }
+        )
+    }
+
+    /** What the page needs synchronously at start-up and that cannot change while the process lives. */
+    internal fun bootValues(): JSONObject = JSONObject()
+        .put("uiLanguage", getUiLanguage())
+        .put("version", getVersion())
+        .put("sdkInt", sdkInt())
+        .put("installedFromPlayStore", installedFromPlayStore())
+
     // ---- result plumbing ------------------------------------------------------
 
     private fun ok(action: String): String = JSONObject().put("action", action).put("ok", true).toString()

@@ -79,4 +79,24 @@ class BlockPageBridge(activity: Activity) {
         activity.runOnUiThread { WebViewSecurity.openHttps(activity, parsed) }
         return """{"ok":true}"""
     }
+
+    /** The block screen's whole message surface (see [NativeBridgeRouter]); a subset of the dashboard's. */
+    internal fun methods(): Map<String, NativeMethod> {
+        val str = NativeBridgeRouter.Companion::str
+        val obj = NativeBridgeRouter.Companion::obj
+        return mapOf(
+            "storageGet" to { a -> storageGet(str(a, 0)) },
+            "storageGetMany" to { a -> storageGetMany(str(a, 0)) },
+            "storageSet" to { a -> obj(storageSet(str(a, 0), str(a, 1))) },
+            "storageKeys" to { _ -> storageKeys() },
+            "getVersion" to { _ -> getVersion() },
+            "getUiLanguage" to { _ -> getUiLanguage() },
+            "openUrl" to { a -> obj(openUrl(str(a, 0))) }
+        )
+    }
+
+    internal fun bootValues(): JSONObject = JSONObject()
+        .put("uiLanguage", getUiLanguage())
+        .put("version", getVersion())
+        .put("sdkInt", android.os.Build.VERSION.SDK_INT)
 }

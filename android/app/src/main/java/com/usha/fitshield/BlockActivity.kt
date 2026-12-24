@@ -23,6 +23,7 @@ import org.json.JSONObject
 class BlockActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private var nativeBridge: NativeBridge? = null
 
     @Volatile private var brandId: String = ""
     @Volatile private var displayName: String = ""
@@ -64,8 +65,16 @@ class BlockActivity : AppCompatActivity() {
         }
         // The block screen gets only the reduced bridge it needs (see BlockPageBridge),
         // never the dashboard's WebAppBridge.
-        webView.addJavascriptInterface(BlockPageBridge(this), "Android")
-        webView.addJavascriptInterface(BlockBridge(), "AndroidBlock")
+        // Preferred transport is one origin-pinned message listener (see NativeBridge);
+        // the two legacy @JavascriptInterface objects remain only as the fallback.
+        val pageBridge = BlockPageBridge(this)
+        val blockBridge = BlockBridge()
+        val table = pageBridge.methods() + blockBridge.methods()
+        nativeBridge = NativeBridge.install(webView, NativeBridgeRouter(table), pageBridge.bootValues())
+        if (nativeBridge == null) {
+            webView.addJavascriptInterface(pageBridge, "Android")
+            webView.addJavascriptInterface(blockBridge, "AndroidBlock")
+        }
 
         // Back = "Not now": leave to the launcher, never back into the blocked app.
         // A dispatcher callback (not the deprecated onBackPressed) so it still runs
@@ -125,6 +134,8 @@ class BlockActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        nativeBridge?.close()
+        nativeBridge = null
         WebViewSecurity.destroy(webView, "Android", "AndroidBlock")
         super.onDestroy()
     }
@@ -192,6 +203,14 @@ class BlockActivity : AppCompatActivity() {
             .put("unlockMinutes", AppBlockPolicy.unlockMinutes(this@BlockActivity))
             .put("timerSeconds", timerSeconds())
             .toString()
+
+        /** The block screen's message surface; the names are namespaced so they cannot collide with the page's. */
+        internal fun methods(): Map<String, NativeMethod> = mapOf(
+            "block.getInfo" to { _ -> JSONObject(getInfo()) },
+            "block.unlock" to { a -> unlock(a.optInt(0, 0)) },
+            "block.leave" to { _ -> leave() },
+            "block.openFitShield" to { _ -> openFitShield() }
+        )
 
         /** "Open anyway": grant a temporary unlock and open the app. */
         @JavascriptInterface

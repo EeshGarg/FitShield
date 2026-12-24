@@ -35,6 +35,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private var importDialog: AlertDialog? = null
+    private var nativeBridge: NativeBridge? = null
 
     // Registered at construction (before STARTED) as the ActivityResult API requires.
     // The backup text is rebuilt from current settings when the result arrives, so
@@ -86,7 +87,14 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
         }
-        webView.addJavascriptInterface(WebAppBridge(this), "Android")
+        // Preferred: a message listener pinned to the bundled origin, so no other
+        // frame can reach native code. Fallback (a WebView too old for the listener
+        // or document-start scripts; minSdk 26 does not guarantee a current WebView):
+        // the legacy @JavascriptInterface bridge, safe only because WebViewSecurity
+        // already confines the WebView to the bundled origin.
+        val bridge = WebAppBridge(this)
+        nativeBridge = NativeBridge.install(webView, NativeBridgeRouter(bridge.methods()), bridge.bootValues())
+        if (nativeBridge == null) webView.addJavascriptInterface(bridge, "Android")
         webView.loadUrl(WebViewSecurity.START_URL)
     }
 
@@ -105,6 +113,8 @@ class MainActivity : AppCompatActivity() {
         pageHandlesResults = false
         importDialog?.dismiss()
         importDialog = null
+        nativeBridge?.close()
+        nativeBridge = null
         WebViewSecurity.destroy(webView, "Android")
         super.onDestroy()
     }
