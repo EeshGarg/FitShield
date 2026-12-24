@@ -925,5 +925,68 @@
   },
   "androidAppListShowing": {
     "message": "عرض $1 من $2. استخدم البحث لتضييق القائمة."
+  },
+  "exportErrorNotice": {
+    "message": "لم يتمكن FitShield من حفظ ملف النسخة الاحتياطية. تأكد من السماح بالتنزيلات في هذا المتصفح ثم حاول مرة أخرى."
+  },
+  "importCancelledNotice": {
+    "message": "تم إلغاء الاستيراد. لم يتغير أي شيء."
+  },
+  "confirmImportBackup": {
+    "message": "هل تريد استعادة $1 من الإعدادات من هذا الملف؟ ستحل محل ما هو موجود في هذا الملف الشخصي، وسيتم مسح أي تصريح مؤقت نشط وأي سؤال «هل حضّرتها؟» لم تتم الإجابة عنه. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "diagValueResponding": {
+    "message": "يستجيب"
+  },
+  "diagValueNotResponding": {
+    "message": "لا يستجيب"
+  },
+  "diagValueLoaded": {
+    "message": "تم التحميل"
+  },
+  "diagValueMissing": {
+    "message": "مفقود"
+  },
+  "diagValueNone": {
+    "message": "لا شيء"
+  },
+  "diagValueError": {
+    "message": "خطأ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "افتح صفحة الحظر"
+  },
+  "diagWorkerDown": {
+    "message": "خدمة FitShield الخلفية لا تستجيب، لذلك لا يتم حظر أي شيء."
+  },
+  "diagAllGood": {
+    "message": "FitShield مثبّت ويعمل. توضح الصفوف أدناه ما يفعله الآن."
+  },
+  "diagWorkerDownFix": {
+    "message": "أوقف تشغيل FitShield ثم أعد تشغيله من صفحة الإضافات في متصفحك. إذا لم يفد ذلك، فأعد تشغيل المتصفح."
+  },
+  "diagEngineDown": {
+    "message": "لم يتم تحميل جزء من FitShield، لذلك لن يتم حظر أي شيء."
+  },
+  "diagDetails": {
+    "message": "التفاصيل: $1"
+  },
+  "diagChecking": {
+    "message": "جارٍ التحقق…"
+  },
+  "diagNoResult": {
+    "message": "لا توجد نتيجة."
+  },
+  "diagTestBlocked": {
+    "message": "سيتم إيقاف «$1» — وسيعرض FitShield صفحة الحظر بدلاً منه."
+  },
+  "diagTestOpen": {
+    "message": "«$1» ليس في قائمة الحظر — وسيُفتح بشكل طبيعي."
+  },
+  "diagCheckFailed": {
+    "message": "تعذر التحقق من «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "لم تستجب خدمة FitShield الخلفية: $1"
   }
 }

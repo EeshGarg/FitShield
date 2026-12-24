@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksportuoti duomenis ir nustatymus"
   },
@@ -655,5 +652,68 @@
   },
   "androidAppListShowing": {
     "message": "Rodoma $1 iš $2. Ieškokite, kad susiaurintumėte sąrašą."
+  },
+  "exportErrorNotice": {
+    "message": "„FitShield“ nepavyko išsaugoti atsarginės kopijos failo. Patikrinkite, ar šioje naršyklėje leidžiami atsisiuntimai, ir bandykite dar kartą."
+  },
+  "importCancelledNotice": {
+    "message": "Importas atšauktas. Niekas nepakeista."
+  },
+  "confirmImportBackup": {
+    "message": "Atkurti $1 nustatymus iš šio failo? Jie pakeis tai, kas yra šiame profilyje, o visi aktyvūs laikini leidimai ir neatsakyti klausimai „Ar tai pagaminote?“ bus išvalyti. Šio veiksmo atšaukti negalima."
+  },
+  "diagValueResponding": {
+    "message": "Atsako"
+  },
+  "diagValueNotResponding": {
+    "message": "Neatsako"
+  },
+  "diagValueLoaded": {
+    "message": "Įkelta"
+  },
+  "diagValueMissing": {
+    "message": "Trūksta"
+  },
+  "diagValueNone": {
+    "message": "Nėra"
+  },
+  "diagValueError": {
+    "message": "Klaida: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Atidaryti blokavimo puslapį"
+  },
+  "diagWorkerDown": {
+    "message": "„FitShield“ foninė paslauga neatsako, todėl niekas neblokuojama."
+  },
+  "diagAllGood": {
+    "message": "„FitShield“ įdiegta ir veikia. Toliau esančios eilutės rodo, ką ji daro dabar."
+  },
+  "diagWorkerDownFix": {
+    "message": "Išjunkite „FitShield“ ir vėl įjunkite naršyklės plėtinių puslapyje. Jei tai nepadeda, iš naujo paleiskite naršyklę."
+  },
+  "diagEngineDown": {
+    "message": "Dalis „FitShield“ neįsikėlė, todėl niekas nebus blokuojama."
+  },
+  "diagDetails": {
+    "message": "Išsami informacija: $1"
+  },
+  "diagChecking": {
+    "message": "Tikrinama…"
+  },
+  "diagNoResult": {
+    "message": "Rezultato nėra."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ būtų pertrauktas — vietoj jo „FitShield“ parodytų blokavimo puslapį."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ nėra blokavimo sąraše — jis atsivertų įprastai."
+  },
+  "diagCheckFailed": {
+    "message": "Nepavyko patikrinti „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "„FitShield“ foninė paslauga neatsakė: $1"
   }
 }

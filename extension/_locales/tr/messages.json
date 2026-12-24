@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Verileri ve ayarları dışa aktar"
   },
@@ -655,5 +652,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 içinden $1 gösteriliyor. Listeyi daraltmak için arama yapın."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield yedek dosyasını kaydedemedi. Bu tarayıcıda indirmelere izin verildiğini kontrol edip tekrar deneyin."
+  },
+  "importCancelledNotice": {
+    "message": "İçe aktarma iptal edildi. Hiçbir şey değiştirilmedi."
+  },
+  "confirmImportBackup": {
+    "message": "Bu dosyadaki $1 ayar geri yüklensin mi? Bu profildekilerin yerini alırlar; etkin geçici geçiş ve yanıtlanmamış “Yaptınız mı?” soruları da temizlenir. Bu işlem geri alınamaz."
+  },
+  "diagValueResponding": {
+    "message": "Yanıt veriyor"
+  },
+  "diagValueNotResponding": {
+    "message": "Yanıt vermiyor"
+  },
+  "diagValueLoaded": {
+    "message": "Yüklendi"
+  },
+  "diagValueMissing": {
+    "message": "Eksik"
+  },
+  "diagValueNone": {
+    "message": "Yok"
+  },
+  "diagValueError": {
+    "message": "Hata: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Engel sayfasını aç"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield'ın arka plan hizmeti yanıt vermiyor, bu yüzden hiçbir şey engellenmiyor."
+  },
+  "diagAllGood": {
+    "message": "FitShield yüklü ve çalışıyor. Aşağıdaki satırlar şu anda ne yaptığını gösterir."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield'ı tarayıcınızın uzantılar sayfasından kapatıp tekrar açın. Bu işe yaramazsa tarayıcınızı yeniden başlatın."
+  },
+  "diagEngineDown": {
+    "message": "FitShield'ın bir bölümü yüklenmedi, bu yüzden hiçbir şey engellenmeyecek."
+  },
+  "diagDetails": {
+    "message": "Ayrıntılar: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrol ediliyor…"
+  },
+  "diagNoResult": {
+    "message": "Sonuç yok."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” kesintiye uğrardı — FitShield bunun yerine engel sayfasını gösterirdi."
+  },
+  "diagTestOpen": {
+    "message": "“$1” engelleme listesinde değil — normal şekilde açılırdı."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” kontrol edilemedi: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield'ın arka plan hizmeti yanıt vermedi: $1"
   }
 }

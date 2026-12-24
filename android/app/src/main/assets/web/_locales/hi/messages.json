@@ -739,5 +739,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 में से $1 दिखाए जा रहे हैं। सूची को सीमित करने के लिए खोजें।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield बैकअप फ़ाइल सहेज नहीं सका। जाँचें कि इस ब्राउज़र में डाउनलोड की अनुमति है, फिर दोबारा प्रयास करें।"
+  },
+  "importCancelledNotice": {
+    "message": "आयात रद्द किया गया। कुछ भी नहीं बदला।"
+  },
+  "confirmImportBackup": {
+    "message": "इस फ़ाइल से $1 सेटिंग बहाल करें? ये इस प्रोफ़ाइल की मौजूदा सेटिंग की जगह ले लेंगी, और कोई भी सक्रिय अस्थायी पास तथा अनुत्तरित «क्या आपने इसे बनाया?» प्रश्न साफ़ हो जाएगा। इसे पूर्ववत नहीं किया जा सकता।"
+  },
+  "diagValueResponding": {
+    "message": "प्रतिक्रिया दे रहा है"
+  },
+  "diagValueNotResponding": {
+    "message": "प्रतिक्रिया नहीं दे रहा"
+  },
+  "diagValueLoaded": {
+    "message": "लोड हुआ"
+  },
+  "diagValueMissing": {
+    "message": "अनुपलब्ध"
+  },
+  "diagValueNone": {
+    "message": "कोई नहीं"
+  },
+  "diagValueError": {
+    "message": "त्रुटि: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ब्लॉक पेज खोलें"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield की बैकग्राउंड सेवा प्रतिक्रिया नहीं दे रही है, इसलिए कुछ भी ब्लॉक नहीं हो रहा है।"
+  },
+  "diagAllGood": {
+    "message": "FitShield इंस्टॉल है और चल रहा है। नीचे की पंक्तियाँ दिखाती हैं कि यह अभी क्या कर रहा है।"
+  },
+  "diagWorkerDownFix": {
+    "message": "अपने ब्राउज़र के एक्सटेंशन पेज से FitShield को बंद करके फिर चालू करें। इससे मदद न मिले तो ब्राउज़र को रीस्टार्ट करें।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield का एक हिस्सा लोड नहीं हुआ, इसलिए कुछ भी ब्लॉक नहीं होगा।"
+  },
+  "diagDetails": {
+    "message": "विवरण: $1"
+  },
+  "diagChecking": {
+    "message": "जाँच हो रही है…"
+  },
+  "diagNoResult": {
+    "message": "कोई परिणाम नहीं।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” बाधित होता — FitShield उसके बजाय ब्लॉक पेज दिखाता।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ब्लॉकलिस्ट में नहीं है — यह सामान्य रूप से खुलता।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” की जाँच नहीं हो सकी: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield की बैकग्राउंड सेवा ने जवाब नहीं दिया: $1"
   }
 }

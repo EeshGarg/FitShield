@@ -587,9 +587,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Maglumatlary we sazlamalary eksport et"
   },
@@ -898,5 +895,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 içinden $1 görkezilýär. Sanawy daraltmak üçin gözläň."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ätiýaçlyk faýlyny saklap bilmedi. Bu brauzerde ýüklemelere rugsat berlenligini barlaň we ýene synanyşyň."
+  },
+  "importCancelledNotice": {
+    "message": "Import ýatyryldy. Hiç zat üýtgedilmedi."
+  },
+  "confirmImportBackup": {
+    "message": "Bu faýldan $1 sazlamany dikeltmelimi? Olar bu profildäki zatlaryň ornuny tutar we işjeň wagtlaýyn rugsat bilen jogap berilmedik «Muny taýýarladyňyzmy?» soragy arassalanar. Muny yzyna gaýtaryp bolmaz."
+  },
+  "diagValueResponding": {
+    "message": "Jogap berýär"
+  },
+  "diagValueNotResponding": {
+    "message": "Jogap bermeýär"
+  },
+  "diagValueLoaded": {
+    "message": "Ýüklendi"
+  },
+  "diagValueMissing": {
+    "message": "Ýok"
+  },
+  "diagValueNone": {
+    "message": "Hiç biri"
+  },
+  "diagValueError": {
+    "message": "Ýalňyşlyk: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Böwet sahypasyny aç"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-iň arka fon hyzmaty jogap bermeýär, şonuň üçin hiç zat böwetlenmeýär."
+  },
+  "diagAllGood": {
+    "message": "FitShield gurlan we işleýär. Aşakdaky setirler onuň häzir näme edýändigini görkezýär."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield-i brauzeriň giňeltmeler sahypasyndan öçüriň we ýene açyň. Kömek etmese, brauzeri täzeden işlediň."
+  },
+  "diagEngineDown": {
+    "message": "FitShield-iň bir bölegi ýüklenmedi, şonuň üçin hiç zat böwetlenmez."
+  },
+  "diagDetails": {
+    "message": "Jikme-jiklikler: $1"
+  },
+  "diagChecking": {
+    "message": "Barlanýar…"
+  },
+  "diagNoResult": {
+    "message": "Netije ýok."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” kesilerdi — onuň ýerine FitShield böwet sahypasyny görkezerdi."
+  },
+  "diagTestOpen": {
+    "message": "“$1” böwet sanawynda ýok — ol adaty açylardy."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” barlanyp bilinmedi: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-iň arka fon hyzmaty jogap bermedi: $1"
   }
 }

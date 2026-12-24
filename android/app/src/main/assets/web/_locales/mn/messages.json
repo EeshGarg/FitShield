@@ -919,5 +919,68 @@
   },
   "androidAppListShowing": {
     "message": "$2-аас $1-г харуулж байна. Жагсаалтыг нарийсгахын тулд хайна уу."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield нөөцлөх файлыг хадгалж чадсангүй. Энэ хөтөч дээр татаж авахыг зөвшөөрсөн эсэхийг шалгаад дахин оролдоно уу."
+  },
+  "importCancelledNotice": {
+    "message": "Импортыг цуцаллаа. Юу ч өөрчлөгдөөгүй."
+  },
+  "confirmImportBackup": {
+    "message": "Энэ файлаас $1 тохиргоог сэргээх үү? Тэд энэ профайл дахь байгаа тохиргоог солих бөгөөд идэвхтэй түр нэвтрэх эрх болон хариулаагүй «Та үүнийг хийсэн үү?» асуулт устгагдана. Үүнийг буцаах боломжгүй."
+  },
+  "diagValueResponding": {
+    "message": "Хариу өгч байна"
+  },
+  "diagValueNotResponding": {
+    "message": "Хариу өгөхгүй байна"
+  },
+  "diagValueLoaded": {
+    "message": "Ачаалсан"
+  },
+  "diagValueMissing": {
+    "message": "Алга"
+  },
+  "diagValueNone": {
+    "message": "Байхгүй"
+  },
+  "diagValueError": {
+    "message": "Алдаа: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Хаах хуудсыг нээх"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-ийн арын үйлчилгээ хариу өгөхгүй байгаа тул юу ч хаагдахгүй байна."
+  },
+  "diagAllGood": {
+    "message": "FitShield суулгагдсан бөгөөд ажиллаж байна. Доорх мөрүүд одоо юу хийж байгааг харуулна."
+  },
+  "diagWorkerDownFix": {
+    "message": "Хөтчийнхөө өргөтгөлийн хуудаснаас FitShield-ийг унтраагаад дахин асаана уу. Үүнээс тус болохгүй бол хөтчөө дахин эхлүүлнэ үү."
+  },
+  "diagEngineDown": {
+    "message": "FitShield-ийн нэг хэсэг ачаалагдсангүй тул юу ч хаагдахгүй."
+  },
+  "diagDetails": {
+    "message": "Дэлгэрэнгүй: $1"
+  },
+  "diagChecking": {
+    "message": "Шалгаж байна…"
+  },
+  "diagNoResult": {
+    "message": "Үр дүн алга."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” тасалдах байсан — оронд нь FitShield хаах хуудсыг харуулах байсан."
+  },
+  "diagTestOpen": {
+    "message": "“$1” хаах жагсаалтад байхгүй — энэ хэвийн нээгдэх байсан."
+  },
+  "diagCheckFailed": {
+    "message": "“$1”-г шалгаж чадсангүй: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-ийн арын үйлчилгээ хариу өгсөнгүй: $1"
   }
 }

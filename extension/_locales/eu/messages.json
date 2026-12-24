@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Esportatu datuak eta ezarpenak"
   },
@@ -655,5 +652,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 elementutik $1 erakusten dira. Bilatu zerrenda murrizteko."
+  },
+  "exportErrorNotice": {
+    "message": "FitShieldek ezin izan du babeskopia-fitxategia gorde. Egiaztatu deskargak baimenduta daudela nabigatzaile honetan eta saiatu berriro."
+  },
+  "importCancelledNotice": {
+    "message": "Inportazioa bertan behera utzi da. Ez da ezer aldatu."
+  },
+  "confirmImportBackup": {
+    "message": "Ezarpen hauek ($1) fitxategi honetatik leheneratu? Profil honetan dagoena ordezkatuko dute, eta aktibo dagoen aldi baterako pasea eta erantzun gabeko «prestatu duzu?» galdera ezabatuko dira. Ezin da desegin."
+  },
+  "diagValueResponding": {
+    "message": "Erantzuten du"
+  },
+  "diagValueNotResponding": {
+    "message": "Ez du erantzuten"
+  },
+  "diagValueLoaded": {
+    "message": "Kargatuta"
+  },
+  "diagValueMissing": {
+    "message": "Falta da"
+  },
+  "diagValueNone": {
+    "message": "Bat ere ez"
+  },
+  "diagValueError": {
+    "message": "Errorea: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Ireki blokeo-orria"
+  },
+  "diagWorkerDown": {
+    "message": "FitShielden atzeko planoko zerbitzuak ez du erantzuten, beraz ez da ezer blokeatzen ari."
+  },
+  "diagAllGood": {
+    "message": "FitShield instalatuta dago eta martxan. Beheko errenkadek orain zer egiten ari den erakusten dute."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desaktibatu FitShield eta aktibatu berriro nabigatzailearen hedapen-orrian. Horrek laguntzen ez badu, berrabiarazi nabigatzailea."
+  },
+  "diagEngineDown": {
+    "message": "FitShielden zati bat ez da kargatu, beraz ez da ezer blokeatuko."
+  },
+  "diagDetails": {
+    "message": "Xehetasunak: $1"
+  },
+  "diagChecking": {
+    "message": "Egiaztatzen…"
+  },
+  "diagNoResult": {
+    "message": "Emaitzarik ez."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” eten egingo litzateke — FitShieldek blokeo-orria erakutsiko luke horren ordez."
+  },
+  "diagTestOpen": {
+    "message": "“$1” ez dago blokeo-zerrendan — ohiko moduan irekiko litzateke."
+  },
+  "diagCheckFailed": {
+    "message": "Ezin izan da “$1” egiaztatu: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShielden atzeko planoko zerbitzuak ez du erantzun: $1"
   }
 }

@@ -919,5 +919,68 @@
   },
   "androidAppListShowing": {
     "message": "ნაჩვენებია $1 $2-დან. სიის შესამცირებლად გამოიყენეთ ძებნა."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield-მა ვერ შეინახა სარეზერვო ფაილი. შეამოწმეთ, ნებადართულია თუ არა ჩამოტვირთვები ამ ბრაუზერში, და სცადეთ ხელახლა."
+  },
+  "importCancelledNotice": {
+    "message": "იმპორტი გაუქმდა. არაფერი შეცვლილა."
+  },
+  "confirmImportBackup": {
+    "message": "აღვადგინოთ $1 პარამეტრი ამ ფაილიდან? ისინი ჩაანაცვლებენ ამ პროფილში არსებულს, ხოლო ნებისმიერი აქტიური დროებითი გაშვება და უპასუხო შეკითხვა «მოამზადეთ?» წაიშლება. ამის გაუქმება შეუძლებელია."
+  },
+  "diagValueResponding": {
+    "message": "პასუხობს"
+  },
+  "diagValueNotResponding": {
+    "message": "არ პასუხობს"
+  },
+  "diagValueLoaded": {
+    "message": "ჩატვირთულია"
+  },
+  "diagValueMissing": {
+    "message": "აკლია"
+  },
+  "diagValueNone": {
+    "message": "არცერთი"
+  },
+  "diagValueError": {
+    "message": "შეცდომა: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ბლოკირების გვერდის გახსნა"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-ის ფონური სერვისი არ პასუხობს, ამიტომ არაფერი იბლოკება."
+  },
+  "diagAllGood": {
+    "message": "FitShield დაყენებულია და მუშაობს. ქვემოთ მოცემული სტრიქონები აჩვენებს, რას აკეთებს ის ახლა."
+  },
+  "diagWorkerDownFix": {
+    "message": "გამორთეთ FitShield და ისევ ჩართეთ ბრაუზერის გაფართოებების გვერდიდან. თუ ეს არ დაგეხმარათ, გადატვირთეთ ბრაუზერი."
+  },
+  "diagEngineDown": {
+    "message": "FitShield-ის ნაწილი არ ჩაიტვირთა, ამიტომ არაფერი დაიბლოკება."
+  },
+  "diagDetails": {
+    "message": "დეტალები: $1"
+  },
+  "diagChecking": {
+    "message": "მოწმდება…"
+  },
+  "diagNoResult": {
+    "message": "შედეგი არ არის."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ შეწყდებოდა — ამის ნაცვლად FitShield აჩვენებდა ბლოკირების გვერდს."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ ბლოკირების სიაში არ არის — ის ჩვეულებრივად გაიხსნებოდა."
+  },
+  "diagCheckFailed": {
+    "message": "„$1“ ვერ შემოწმდა: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-ის ფონურმა სერვისმა არ უპასუხა: $1"
   }
 }

@@ -745,5 +745,68 @@
   },
   "androidAppListShowing": {
     "message": "显示 $2 项中的 $1 项。请搜索以缩小列表范围。"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield 无法保存备份文件。请检查此浏览器是否允许下载，然后重试。"
+  },
+  "importCancelledNotice": {
+    "message": "已取消导入。未更改任何内容。"
+  },
+  "confirmImportBackup": {
+    "message": "要从此文件还原 $1 项设置吗？它们将替换此配置文件中的现有设置，并且任何生效中的临时通行和未回答的“你做了吗？”提示都会被清除。此操作无法撤销。"
+  },
+  "diagValueResponding": {
+    "message": "正在响应"
+  },
+  "diagValueNotResponding": {
+    "message": "无响应"
+  },
+  "diagValueLoaded": {
+    "message": "已加载"
+  },
+  "diagValueMissing": {
+    "message": "缺失"
+  },
+  "diagValueNone": {
+    "message": "无"
+  },
+  "diagValueError": {
+    "message": "错误：$1"
+  },
+  "diagOpenBlockPage": {
+    "message": "打开拦截页面"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield 的后台服务没有响应，因此目前没有拦截任何内容。"
+  },
+  "diagAllGood": {
+    "message": "FitShield 已安装并正在运行。下方各行显示它当前正在做什么。"
+  },
+  "diagWorkerDownFix": {
+    "message": "请在浏览器的扩展程序页面中关闭 FitShield，然后重新开启。如果仍无效，请重启浏览器。"
+  },
+  "diagEngineDown": {
+    "message": "FitShield 的一部分未能加载，因此不会拦截任何内容。"
+  },
+  "diagDetails": {
+    "message": "详细信息：$1"
+  },
+  "diagChecking": {
+    "message": "正在检查…"
+  },
+  "diagNoResult": {
+    "message": "没有结果。"
+  },
+  "diagTestBlocked": {
+    "message": "“$1”将被中断——FitShield 会改为显示拦截页面。"
+  },
+  "diagTestOpen": {
+    "message": "“$1”不在拦截列表中——它会正常打开。"
+  },
+  "diagCheckFailed": {
+    "message": "无法检查“$1”：$2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield 的后台服务没有响应：$1"
   }
 }

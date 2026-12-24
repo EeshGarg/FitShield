@@ -587,9 +587,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "នាំចេញទិន្នន័យ និងការកំណត់"
   },
@@ -877,5 +874,68 @@
   },
   "androidAppListShowing": {
     "message": "កំពុងបង្ហាញ $1 ក្នុងចំណោម $2។ ស្វែងរកដើម្បីកាត់បន្ថយបញ្ជី។"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield មិនអាចរក្សាទុកឯកសារបម្រុងទុកបានទេ។ សូមពិនិត្យថាការទាញយកត្រូវបានអនុញ្ញាតក្នុងកម្មវិធីរុករកនេះ រួចព្យាយាមម្តងទៀត។"
+  },
+  "importCancelledNotice": {
+    "message": "បានបោះបង់ការនាំចូល។ គ្មានអ្វីត្រូវបានផ្លាស់ប្តូរទេ។"
+  },
+  "confirmImportBackup": {
+    "message": "ស្ដារការកំណត់ $1 ពីឯកសារនេះឬ? វានឹងជំនួសអ្វីដែលមានក្នុងប្រូហ្វាល់នេះ ហើយអនុញ្ញាតបណ្ដោះអាសន្នដែលកំពុងសកម្ម និងសំណួរ «តើអ្នកបានធ្វើវាឬនៅ?» ដែលមិនទាន់បានឆ្លើយ នឹងត្រូវបានសម្អាត។ មិនអាចមិនធ្វើវិញបានទេ។"
+  },
+  "diagValueResponding": {
+    "message": "កំពុងឆ្លើយតប"
+  },
+  "diagValueNotResponding": {
+    "message": "មិនឆ្លើយតប"
+  },
+  "diagValueLoaded": {
+    "message": "បានផ្ទុក"
+  },
+  "diagValueMissing": {
+    "message": "បាត់"
+  },
+  "diagValueNone": {
+    "message": "គ្មាន"
+  },
+  "diagValueError": {
+    "message": "កំហុស៖ $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "បើកទំព័របង្ខាំង"
+  },
+  "diagWorkerDown": {
+    "message": "សេវាកម្មផ្ទៃខាងក្រោយរបស់ FitShield មិនឆ្លើយតបទេ ដូច្នេះគ្មានអ្វីត្រូវបានទប់ស្កាត់ឡើយ។"
+  },
+  "diagAllGood": {
+    "message": "FitShield ត្រូវបានដំឡើង ហើយកំពុងដំណើរការ។ ជួរខាងក្រោមបង្ហាញពីអ្វីដែលវាកំពុងធ្វើឥឡូវនេះ។"
+  },
+  "diagWorkerDownFix": {
+    "message": "បិទ FitShield រួចបើកវាឡើងវិញពីទំព័រផ្នែកបន្ថែមរបស់កម្មវិធីរុករក។ ប្រសិនបើមិនបានជួយ សូមចាប់ផ្ដើមកម្មវិធីរុករកឡើងវិញ។"
+  },
+  "diagEngineDown": {
+    "message": "ផ្នែកមួយនៃ FitShield មិនបានផ្ទុកទេ ដូច្នេះគ្មានអ្វីត្រូវបានទប់ស្កាត់ឡើយ។"
+  },
+  "diagDetails": {
+    "message": "ព័ត៌មានលម្អិត៖ $1"
+  },
+  "diagChecking": {
+    "message": "កំពុងពិនិត្យ…"
+  },
+  "diagNoResult": {
+    "message": "គ្មានលទ្ធផល។"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” នឹងត្រូវបានរំខាន — FitShield នឹងបង្ហាញទំព័របង្ខាំងជំនួសវិញ។"
+  },
+  "diagTestOpen": {
+    "message": "“$1” មិនស្ថិតក្នុងបញ្ជីទប់ស្កាត់ទេ — វានឹងបើកជាធម្មតា។"
+  },
+  "diagCheckFailed": {
+    "message": "មិនអាចពិនិត្យ “$1” បានទេ៖ $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "សេវាកម្មផ្ទៃខាងក្រោយរបស់ FitShield មិនបានឆ្លើយតបទេ៖ $1"
   }
 }

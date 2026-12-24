@@ -829,5 +829,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 ମଧ୍ୟରୁ $1 ଦେଖାଯାଉଛି। ତାଲିକା ସଂକୀର୍ଣ୍ଣ କରିବାକୁ ଖୋଜନ୍ତୁ।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ବ୍ୟାକଅପ୍ ଫାଇଲ୍ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ଏହି ବ୍ରାଉଜରରେ ଡାଉନଲୋଡ୍ ଅନୁମତି ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "importCancelledNotice": {
+    "message": "ଆମଦାନି ବାତିଲ୍ ହେଲା। କିଛି ବଦଳି ନାହିଁ।"
+  },
+  "confirmImportBackup": {
+    "message": "ଏହି ଫାଇଲରୁ $1ଟି ସେଟିଂସ୍ ପୁନରୁଦ୍ଧାର କରିବେ? ସେଗୁଡ଼ିକ ଏହି ପ୍ରୋଫାଇଲରେ ଥିବା ସେଟିଂସକୁ ବଦଳାଇବ, ଏବଂ ଯେକୌଣସି ସକ୍ରିୟ ଅସ୍ଥାୟୀ ପାସ୍ ଓ ଉତ୍ତର ନଦିଆଯାଇଥିବା «ଆପଣ ଏହାକୁ ତିଆରି କଲେ କି?» ପ୍ରଶ୍ନ ସଫା ହୋଇଯିବ। ଏହାକୁ ପୂର୍ବାବସ୍ଥାକୁ ଫେରାଇହେବ ନାହିଁ।"
+  },
+  "diagValueResponding": {
+    "message": "ପ୍ରତିକ୍ରିୟା ଦେଉଛି"
+  },
+  "diagValueNotResponding": {
+    "message": "ପ୍ରତିକ୍ରିୟା ଦେଉନାହିଁ"
+  },
+  "diagValueLoaded": {
+    "message": "ଲୋଡ୍ ହୋଇଛି"
+  },
+  "diagValueMissing": {
+    "message": "ନାହିଁ"
+  },
+  "diagValueNone": {
+    "message": "କିଛି ନାହିଁ"
+  },
+  "diagValueError": {
+    "message": "ତ୍ରୁଟି: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ବ୍ଲକ୍ ପୃଷ୍ଠା ଖୋଲନ୍ତୁ"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield ର ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ସେବା ପ୍ରତିକ୍ରିୟା ଦେଉନାହିଁ, ତେଣୁ କିଛି ବ୍ଲକ୍ ହେଉନାହିଁ।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ଇନଷ୍ଟଲ୍ ହୋଇଛି ଏବଂ ଚାଲୁଛି। ତଳ ଧାଡ଼ିଗୁଡ଼ିକ ଏହା ବର୍ତ୍ତମାନ କ'ଣ କରୁଛି ତାହା ଦେଖାଏ।"
+  },
+  "diagWorkerDownFix": {
+    "message": "ଆପଣଙ୍କ ବ୍ରାଉଜରର ଏକ୍ସଟେନସନ୍ ପୃଷ୍ଠାରୁ FitShield ବନ୍ଦ କରି ପୁଣି ଚାଲୁ କରନ୍ତୁ। ତାହା ସାହାଯ୍ୟ ନକଲେ ବ୍ରାଉଜର୍ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield ର ଏକ ଅଂଶ ଲୋଡ୍ ହୋଇନାହିଁ, ତେଣୁ କିଛି ବ୍ଲକ୍ ହେବ ନାହିଁ।"
+  },
+  "diagDetails": {
+    "message": "ବିବରଣୀ: $1"
+  },
+  "diagChecking": {
+    "message": "ଯାଞ୍ଚ କରୁଛି…"
+  },
+  "diagNoResult": {
+    "message": "କୌଣସି ଫଳାଫଳ ନାହିଁ।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ରେ ବାଧା ଆସିଥାନ୍ତା — FitShield ଏହା ବଦଳରେ ବ୍ଲକ୍ ପୃଷ୍ଠା ଦେଖାଇଥାନ୍ତା।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ବ୍ଲକ୍‌ଲିଷ୍ଟରେ ନାହିଁ — ଏହା ସାଧାରଣ ଭାବେ ଖୋଲିଥାନ୍ତା।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” ଯାଞ୍ଚ କରାଯାଇପାରିଲା ନାହିଁ: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield ର ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ସେବା ପ୍ରତିକ୍ରିୟା ଦେଇନାହିଁ: $1"
   }
 }

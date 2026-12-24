@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exportovat data a nastavení"
   },
@@ -658,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Zobrazeno $1 z $2. Seznam zúžíte vyhledáváním."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nemohl uložit soubor zálohy. Zkontrolujte, zda jsou v tomto prohlížeči povolena stahování, a zkuste to znovu."
+  },
+  "importCancelledNotice": {
+    "message": "Importování bylo zrušeno. Nic se nezměnilo."
+  },
+  "confirmImportBackup": {
+    "message": "Obnovit nastavení ($1) z tohoto souboru? Nahradí to, co je v tomto profilu, a vymažou se i všechny aktivní dočasné propustky a nezodpovězené dotazy „Připravili jste to?“. Tento krok nelze vrátit zpět."
+  },
+  "diagValueResponding": {
+    "message": "Odpovídá"
+  },
+  "diagValueNotResponding": {
+    "message": "Neodpovídá"
+  },
+  "diagValueLoaded": {
+    "message": "Načteno"
+  },
+  "diagValueMissing": {
+    "message": "Chybí"
+  },
+  "diagValueNone": {
+    "message": "Žádná"
+  },
+  "diagValueError": {
+    "message": "Chyba: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Otevřít blokovací stránku"
+  },
+  "diagWorkerDown": {
+    "message": "Služba FitShield na pozadí neodpovídá, takže se nic neblokuje."
+  },
+  "diagAllGood": {
+    "message": "FitShield je nainstalován a běží. Řádky níže ukazují, co právě dělá."
+  },
+  "diagWorkerDownFix": {
+    "message": "Vypněte FitShield a znovu jej zapněte na stránce rozšíření v prohlížeči. Pokud to nepomůže, restartujte prohlížeč."
+  },
+  "diagEngineDown": {
+    "message": "Část FitShieldu se nenačetla, takže se nic nebude blokovat."
+  },
+  "diagDetails": {
+    "message": "Podrobnosti: $1"
+  },
+  "diagChecking": {
+    "message": "Kontroluje se…"
+  },
+  "diagNoResult": {
+    "message": "Žádný výsledek."
+  },
+  "diagTestBlocked": {
+    "message": "Web „$1“ by byl přerušen — FitShield by místo něj zobrazil blokovací stránku."
+  },
+  "diagTestOpen": {
+    "message": "Web „$1“ není v seznamu blokování — otevřel by se normálně."
+  },
+  "diagCheckFailed": {
+    "message": "Nelze zkontrolovat „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Služba FitShield na pozadí neodpověděla: $1"
   }
 }

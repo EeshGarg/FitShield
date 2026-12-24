@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Adatok és beállítások exportálása"
   },
@@ -655,5 +652,68 @@
   },
   "androidAppListShowing": {
     "message": "$1 látható a(z) $2 közül. A lista szűkítéséhez használja a keresést."
+  },
+  "exportErrorNotice": {
+    "message": "A FitShield nem tudta elmenteni a biztonsági mentés fájlját. Ellenőrizd, hogy engedélyezve vannak-e a letöltések ebben a böngészőben, majd próbáld újra."
+  },
+  "importCancelledNotice": {
+    "message": "Az importálás megszakítva. Semmi sem változott."
+  },
+  "confirmImportBackup": {
+    "message": "Visszaállítod a fájlban lévő $1 beállítást? Felülírják a profil jelenlegi beállításait, és minden aktív ideiglenes átengedés és megválaszolatlan „Elkészítetted?” kérdés törlődik. Ez nem vonható vissza."
+  },
+  "diagValueResponding": {
+    "message": "Válaszol"
+  },
+  "diagValueNotResponding": {
+    "message": "Nem válaszol"
+  },
+  "diagValueLoaded": {
+    "message": "Betöltve"
+  },
+  "diagValueMissing": {
+    "message": "Hiányzik"
+  },
+  "diagValueNone": {
+    "message": "Nincs"
+  },
+  "diagValueError": {
+    "message": "Hiba: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Blokkoló oldal megnyitása"
+  },
+  "diagWorkerDown": {
+    "message": "A FitShield háttérszolgáltatása nem válaszol, ezért semmi sem kerül blokkolásra."
+  },
+  "diagAllGood": {
+    "message": "A FitShield telepítve van és fut. Az alábbi sorok azt mutatják, mit csinál éppen."
+  },
+  "diagWorkerDownFix": {
+    "message": "Kapcsold ki a FitShieldet a böngésző bővítményoldalán, majd kapcsold vissza. Ha ez nem segít, indítsd újra a böngészőt."
+  },
+  "diagEngineDown": {
+    "message": "A FitShield egy része nem töltődött be, ezért semmi sem lesz blokkolva."
+  },
+  "diagDetails": {
+    "message": "Részletek: $1"
+  },
+  "diagChecking": {
+    "message": "Ellenőrzés…"
+  },
+  "diagNoResult": {
+    "message": "Nincs eredmény."
+  },
+  "diagTestBlocked": {
+    "message": "„$1” megszakadna — a FitShield helyette a blokkoló oldalt jelenítené meg."
+  },
+  "diagTestOpen": {
+    "message": "„$1” nincs a blokkolólistán — normálisan megnyílna."
+  },
+  "diagCheckFailed": {
+    "message": "Nem sikerült ellenőrizni: „$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "A FitShield háttérszolgáltatása nem válaszolt: $1"
   }
 }

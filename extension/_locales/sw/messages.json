@@ -596,9 +596,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Hamisha data na mipangilio"
   },
@@ -934,5 +931,68 @@
   },
   "androidAppListShowing": {
     "message": "Inaonyesha $1 kati ya $2. Tafuta ili kupunguza orodha."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield haikuweza kuhifadhi faili ya nakala rudufu. Hakikisha upakuaji unaruhusiwa kwenye kivinjari hiki, kisha ujaribu tena."
+  },
+  "importCancelledNotice": {
+    "message": "Uingizaji umeghairiwa. Hakuna kilichobadilishwa."
+  },
+  "confirmImportBackup": {
+    "message": "Rejesha mipangilio $1 kutoka faili hii? Itachukua nafasi ya iliyopo kwenye wasifu huu, na pasi yoyote ya muda inayotumika pamoja na swali lolote la «je, uliipika?» lisilojibiwa litafutwa. Hili haliwezi kutenduliwa."
+  },
+  "diagValueResponding": {
+    "message": "Inajibu"
+  },
+  "diagValueNotResponding": {
+    "message": "Haijibu"
+  },
+  "diagValueLoaded": {
+    "message": "Imepakiwa"
+  },
+  "diagValueMissing": {
+    "message": "Haipo"
+  },
+  "diagValueNone": {
+    "message": "Hakuna"
+  },
+  "diagValueError": {
+    "message": "Hitilafu: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Fungua ukurasa wa kuzuia"
+  },
+  "diagWorkerDown": {
+    "message": "Huduma ya mandharinyuma ya FitShield haijibu, kwa hivyo hakuna kinachozuiwa."
+  },
+  "diagAllGood": {
+    "message": "FitShield imesakinishwa na inafanya kazi. Safu zilizo hapa chini zinaonyesha inachofanya sasa hivi."
+  },
+  "diagWorkerDownFix": {
+    "message": "Zima FitShield kisha uiwashe tena kutoka ukurasa wa viendelezi wa kivinjari chako. Ikiwa hilo halisaidii, anzisha upya kivinjari."
+  },
+  "diagEngineDown": {
+    "message": "Sehemu ya FitShield haikupakiwa, kwa hivyo hakuna kitakachozuiwa."
+  },
+  "diagDetails": {
+    "message": "Maelezo: $1"
+  },
+  "diagChecking": {
+    "message": "Inakagua…"
+  },
+  "diagNoResult": {
+    "message": "Hakuna matokeo."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ingekatizwa — FitShield ingeonyesha ukurasa wa kuzuia badala yake."
+  },
+  "diagTestOpen": {
+    "message": "“$1” haipo kwenye orodha ya kuzuia — ingefunguka kawaida."
+  },
+  "diagCheckFailed": {
+    "message": "Imeshindwa kukagua “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Huduma ya mandharinyuma ya FitShield haikujibu: $1"
   }
 }

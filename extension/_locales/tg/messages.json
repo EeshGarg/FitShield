@@ -892,5 +892,68 @@
   },
   "androidAppListShowing": {
     "message": "$1 аз $2 нишон дода мешавад. Барои танг кардани рӯйхат ҷустуҷӯ кунед."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield файли нусхаи эҳтиётиро захира карда натавонист. Санҷед, ки боргирӣ дар ин браузер иҷозат дода шудааст ва бори дигар кӯшиш кунед."
+  },
+  "importCancelledNotice": {
+    "message": "Воридот бекор карда шуд. Ҳеҷ чиз тағйир наёфт."
+  },
+  "confirmImportBackup": {
+    "message": "$1 танзимотро аз ин файл барқарор кунед? Онҳо ҷойи он чиро, ки дар ин профил ҳаст, мегиранд ва ҳар гуна иҷозати муваққатии фаъол ва саволи беҷавоби «Шумо инро омода кардед?» тоза карда мешавад. Инро бекор кардан мумкин нест."
+  },
+  "diagValueResponding": {
+    "message": "Ҷавоб медиҳад"
+  },
+  "diagValueNotResponding": {
+    "message": "Ҷавоб намедиҳад"
+  },
+  "diagValueLoaded": {
+    "message": "Бор шуд"
+  },
+  "diagValueMissing": {
+    "message": "Нест"
+  },
+  "diagValueNone": {
+    "message": "Не"
+  },
+  "diagValueError": {
+    "message": "Хато: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Саҳифаи манъро кушодан"
+  },
+  "diagWorkerDown": {
+    "message": "Хидмати пасзаминаи FitShield ҷавоб намедиҳад, бинобар ин ҳеҷ чиз манъ карда намешавад."
+  },
+  "diagAllGood": {
+    "message": "FitShield насб шудааст ва кор мекунад. Сатрҳои зер нишон медиҳанд, ки он ҳоло чӣ кор мекунад."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield-ро аз саҳифаи васеъшавиҳои браузер хомӯш карда, дубора фаъол кунед. Агар кӯмак нанамояд, браузерро аз нав оғоз кунед."
+  },
+  "diagEngineDown": {
+    "message": "Як қисми FitShield бор нашуд, бинобар ин ҳеҷ чиз манъ карда намешавад."
+  },
+  "diagDetails": {
+    "message": "Тафсилот: $1"
+  },
+  "diagChecking": {
+    "message": "Санҷида истодааст…"
+  },
+  "diagNoResult": {
+    "message": "Натиҷа нест."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» қатъ карда мешуд — ба ҷои он FitShield саҳифаи манъро нишон медод."
+  },
+  "diagTestOpen": {
+    "message": "«$1» дар феҳристи манъ нест — он муқаррарӣ кушода мешуд."
+  },
+  "diagCheckFailed": {
+    "message": "«$1» санҷида нашуд: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Хидмати пасзаминаи FitShield ҷавоб надод: $1"
   }
 }

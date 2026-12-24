@@ -311,9 +311,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Gegevens en instellingen exporteren"
   },
@@ -652,5 +649,68 @@
   },
   "androidAppListShowing": {
     "message": "$1 van $2 weergegeven. Zoek om de lijst te verkleinen."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kon het back-upbestand niet opslaan. Controleer of downloads zijn toegestaan in deze browser en probeer het opnieuw."
+  },
+  "importCancelledNotice": {
+    "message": "Importeren geannuleerd. Er is niets gewijzigd."
+  },
+  "confirmImportBackup": {
+    "message": "$1 instellingen uit dit bestand herstellen? Ze vervangen wat er in dit profiel staat, en elke actieve tijdelijke pas en onbeantwoorde vraag “Heb je het gemaakt?” wordt gewist. Dit kan niet ongedaan worden gemaakt."
+  },
+  "diagValueResponding": {
+    "message": "Reageert"
+  },
+  "diagValueNotResponding": {
+    "message": "Reageert niet"
+  },
+  "diagValueLoaded": {
+    "message": "Geladen"
+  },
+  "diagValueMissing": {
+    "message": "Ontbreekt"
+  },
+  "diagValueNone": {
+    "message": "Geen"
+  },
+  "diagValueError": {
+    "message": "Fout: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "De blokkeerpagina openen"
+  },
+  "diagWorkerDown": {
+    "message": "De achtergrondservice van FitShield reageert niet, dus er wordt niets geblokkeerd."
+  },
+  "diagAllGood": {
+    "message": "FitShield is geïnstalleerd en actief. De rijen hieronder tonen wat het nu doet."
+  },
+  "diagWorkerDownFix": {
+    "message": "Zet FitShield uit en weer aan op de extensiepagina van je browser. Helpt dat niet, start je browser dan opnieuw op."
+  },
+  "diagEngineDown": {
+    "message": "Een deel van FitShield is niet geladen, dus er wordt niets geblokkeerd."
+  },
+  "diagDetails": {
+    "message": "Details: $1"
+  },
+  "diagChecking": {
+    "message": "Controleren…"
+  },
+  "diagNoResult": {
+    "message": "Geen resultaat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” zou worden onderbroken — FitShield zou in plaats daarvan de blokkeerpagina tonen."
+  },
+  "diagTestOpen": {
+    "message": "“$1” staat niet op de blokkeerlijst — de site zou normaal openen."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” kon niet worden gecontroleerd: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "De achtergrondservice van FitShield reageerde niet: $1"
   }
 }

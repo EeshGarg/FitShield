@@ -584,9 +584,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ekspor data lan setelan"
   },
@@ -880,5 +877,68 @@
   },
   "androidAppListShowing": {
     "message": "Nuduhake $1 saka $2. Golek kanggo nyempitake dhaptar."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ora bisa nyimpen berkas serep. Priksa manawa unduhan diidini ing browser iki, banjur coba maneh."
+  },
+  "importCancelledNotice": {
+    "message": "Impor dibatalake. Ora ana sing diowahi."
+  },
+  "confirmImportBackup": {
+    "message": "Pulihake $1 setelan saka berkas iki? Setelan kuwi bakal ngganti sing ana ing profil iki, lan sembarang pass sementara sing aktif lan pitakon «apa kowe nggawe?» sing durung dijawab bakal dibusak. Iki ora bisa dibatalake."
+  },
+  "diagValueResponding": {
+    "message": "Mangsuli"
+  },
+  "diagValueNotResponding": {
+    "message": "Ora mangsuli"
+  },
+  "diagValueLoaded": {
+    "message": "Wis dimuat"
+  },
+  "diagValueMissing": {
+    "message": "Ilang"
+  },
+  "diagValueNone": {
+    "message": "Ora ana"
+  },
+  "diagValueError": {
+    "message": "Kasalahan: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Bukak kaca blokir"
+  },
+  "diagWorkerDown": {
+    "message": "Layanan latar mburi FitShield ora mangsuli, dadi ora ana sing diblokir."
+  },
+  "diagAllGood": {
+    "message": "FitShield wis dipasang lan mlaku. Baris ing ngisor nuduhake apa sing lagi ditindakake."
+  },
+  "diagWorkerDownFix": {
+    "message": "Pateni FitShield banjur urupake maneh saka kaca ekstensi browser. Yen ora mbantu, miwiti maneh browser."
+  },
+  "diagEngineDown": {
+    "message": "Sapérangan FitShield ora kamuat, dadi ora ana sing bakal diblokir."
+  },
+  "diagDetails": {
+    "message": "Rincian: $1"
+  },
+  "diagChecking": {
+    "message": "Lagi mriksa…"
+  },
+  "diagNoResult": {
+    "message": "Ora ana asil."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” bakal diselani — FitShield bakal nuduhake kaca blokir kanggo gantine."
+  },
+  "diagTestOpen": {
+    "message": "“$1” ora ana ing dhaptar blokir — bakal dibukak kaya biasane."
+  },
+  "diagCheckFailed": {
+    "message": "Ora bisa mriksa “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Layanan latar mburi FitShield ora mangsuli: $1"
   }
 }

@@ -919,5 +919,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 లో $1 చూపిస్తోంది. జాబితాను తగ్గించడానికి శోధించండి."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield బ్యాకప్ ఫైల్‌ను సేవ్ చేయలేకపోయింది. ఈ బ్రౌజర్‌లో డౌన్‌లోడ్‌లకు అనుమతి ఉందో లేదో తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి."
+  },
+  "importCancelledNotice": {
+    "message": "దిగుమతి రద్దు చేయబడింది. ఏదీ మార్చబడలేదు."
+  },
+  "confirmImportBackup": {
+    "message": "ఈ ఫైల్ నుండి $1 సెట్టింగ్‌లను పునరుద్ధరించాలా? అవి ఈ ప్రొఫైల్‌లో ఉన్నవాటిని భర్తీ చేస్తాయి, మరియు ఏదైనా సక్రియ తాత్కాలిక పాస్ మరియు సమాధానం ఇవ్వని «మీరు దీన్ని తయారు చేశారా?» ప్రశ్న క్లియర్ చేయబడతాయి. దీన్ని రద్దు చేయడం సాధ్యం కాదు."
+  },
+  "diagValueResponding": {
+    "message": "ప్రతిస్పందిస్తోంది"
+  },
+  "diagValueNotResponding": {
+    "message": "ప్రతిస్పందించడం లేదు"
+  },
+  "diagValueLoaded": {
+    "message": "లోడ్ అయింది"
+  },
+  "diagValueMissing": {
+    "message": "లేదు"
+  },
+  "diagValueNone": {
+    "message": "ఏదీ లేదు"
+  },
+  "diagValueError": {
+    "message": "లోపం: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "బ్లాక్ పేజీని తెరవండి"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield నేపథ్య సేవ ప్రతిస్పందించడం లేదు, కాబట్టి ఏదీ బ్లాక్ చేయబడటం లేదు."
+  },
+  "diagAllGood": {
+    "message": "FitShield ఇన్‌స్టాల్ చేయబడి నడుస్తోంది. దిగువ వరుసలు అది ఇప్పుడు ఏమి చేస్తోందో చూపిస్తాయి."
+  },
+  "diagWorkerDownFix": {
+    "message": "మీ బ్రౌజర్ ఎక్స్‌టెన్షన్‌ల పేజీ నుండి FitShield ని ఆఫ్ చేసి మళ్లీ ఆన్ చేయండి. అది సహాయపడకపోతే, బ్రౌజర్‌ను పునఃప్రారంభించండి."
+  },
+  "diagEngineDown": {
+    "message": "FitShield లో ఒక భాగం లోడ్ కాలేదు, కాబట్టి ఏదీ బ్లాక్ చేయబడదు."
+  },
+  "diagDetails": {
+    "message": "వివరాలు: $1"
+  },
+  "diagChecking": {
+    "message": "తనిఖీ చేస్తోంది…"
+  },
+  "diagNoResult": {
+    "message": "ఫలితం లేదు."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” కు అంతరాయం కలిగేది — బదులుగా FitShield బ్లాక్ పేజీని చూపేది."
+  },
+  "diagTestOpen": {
+    "message": "“$1” బ్లాక్‌లిస్ట్‌లో లేదు — అది సాధారణంగా తెరుచుకునేది."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” ను తనిఖీ చేయలేకపోయింది: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield నేపథ్య సేవ ప్రతిస్పందించలేదు: $1"
   }
 }

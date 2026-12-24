@@ -733,5 +733,68 @@
   },
   "androidAppListShowing": {
     "message": "Se muestran $1 de $2. Usa la búsqueda para acotar la lista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield no pudo guardar el archivo de copia de seguridad. Verifica que las descargas estén permitidas en este navegador e inténtalo de nuevo."
+  },
+  "importCancelledNotice": {
+    "message": "Importación cancelada. No se cambió nada."
+  },
+  "confirmImportBackup": {
+    "message": "¿Restaurar $1 ajustes de este archivo? Reemplazan lo que hay en este perfil, y se borrarán cualquier pase temporal activo y cualquier pregunta «¿lo preparaste?» sin responder. Esto no se puede deshacer."
+  },
+  "diagValueResponding": {
+    "message": "Responde"
+  },
+  "diagValueNotResponding": {
+    "message": "No responde"
+  },
+  "diagValueLoaded": {
+    "message": "Cargado"
+  },
+  "diagValueMissing": {
+    "message": "Falta"
+  },
+  "diagValueNone": {
+    "message": "Ninguno"
+  },
+  "diagValueError": {
+    "message": "Error: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Abrir la página de bloqueo"
+  },
+  "diagWorkerDown": {
+    "message": "El servicio en segundo plano de FitShield no responde, así que no se está bloqueando nada."
+  },
+  "diagAllGood": {
+    "message": "FitShield está instalado y en funcionamiento. Las filas de abajo muestran lo que está haciendo en este momento."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desactiva FitShield y vuelve a activarlo desde la página de extensiones del navegador. Si no ayuda, reinicia el navegador."
+  },
+  "diagEngineDown": {
+    "message": "Una parte de FitShield no se cargó, así que no se bloqueará nada."
+  },
+  "diagDetails": {
+    "message": "Detalles: $1"
+  },
+  "diagChecking": {
+    "message": "Verificando…"
+  },
+  "diagNoResult": {
+    "message": "Sin resultado."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» se interrumpiría: FitShield mostraría en su lugar la página de bloqueo."
+  },
+  "diagTestOpen": {
+    "message": "«$1» no está en la lista de bloqueo: se abriría normalmente."
+  },
+  "diagCheckFailed": {
+    "message": "No se pudo verificar «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "El servicio en segundo plano de FitShield no respondió: $1"
   }
 }

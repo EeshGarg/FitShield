@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksportér data og indstillinger"
   },
@@ -658,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Viser $1 af $2. Søg for at indsnævre listen."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kunne ikke gemme sikkerhedskopifilen. Kontrollér, at downloads er tilladt i denne browser, og prøv igen."
+  },
+  "importCancelledNotice": {
+    "message": "Importen blev annulleret. Intet er ændret."
+  },
+  "confirmImportBackup": {
+    "message": "Gendan $1 indstillinger fra denne fil? De erstatter det, der er på denne profil, og enhver aktiv midlertidig adgang og ubesvaret «lavede du den?»-prompt ryddes. Det kan ikke fortrydes."
+  },
+  "diagValueResponding": {
+    "message": "Svarer"
+  },
+  "diagValueNotResponding": {
+    "message": "Svarer ikke"
+  },
+  "diagValueLoaded": {
+    "message": "Indlæst"
+  },
+  "diagValueMissing": {
+    "message": "Mangler"
+  },
+  "diagValueNone": {
+    "message": "Ingen"
+  },
+  "diagValueError": {
+    "message": "Fejl: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Åbn blokeringssiden"
+  },
+  "diagWorkerDown": {
+    "message": "FitShields baggrundstjeneste svarer ikke, så intet bliver blokeret."
+  },
+  "diagAllGood": {
+    "message": "FitShield er installeret og kører. Rækkerne nedenfor viser, hvad den gør lige nu."
+  },
+  "diagWorkerDownFix": {
+    "message": "Slå FitShield fra og til igen på din browsers udvidelsesside. Hjælper det ikke, så genstart din browser."
+  },
+  "diagEngineDown": {
+    "message": "En del af FitShield blev ikke indlæst, så intet bliver blokeret."
+  },
+  "diagDetails": {
+    "message": "Detaljer: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrollerer…"
+  },
+  "diagNoResult": {
+    "message": "Intet resultat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ville blive afbrudt — FitShield ville vise blokeringssiden i stedet."
+  },
+  "diagTestOpen": {
+    "message": "“$1” er ikke på blokeringslisten — den ville åbne som normalt."
+  },
+  "diagCheckFailed": {
+    "message": "Kunne ikke kontrollere “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShields baggrundstjeneste svarede ikke: $1"
   }
 }

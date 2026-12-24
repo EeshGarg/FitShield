@@ -919,5 +919,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 ичинен $1 көрсөтүлүүдө. Тизмени кыскартуу үчүн издеңиз."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield камдык көчүрмө файлын сактай алган жок. Бул серепчиде жүктөп алууга уруксат бар экенин текшерип, кайра аракет кылыңыз."
+  },
+  "importCancelledNotice": {
+    "message": "Импорт токтотулду. Эч нерсе өзгөргөн жок."
+  },
+  "confirmImportBackup": {
+    "message": "Бул файлдан $1 жөндөөнү калыбына келтиресизби? Алар бул профилдеги жөндөөлөрдүн ордуна коюлат, ал эми ар кандай активдүү убактылуу өткөрмө жана жооп берилбеген «Муну даярдадыңызбы?» суроосу тазаланат. Муну артка кайтаруу мүмкүн эмес."
+  },
+  "diagValueResponding": {
+    "message": "Жооп берип жатат"
+  },
+  "diagValueNotResponding": {
+    "message": "Жооп бербейт"
+  },
+  "diagValueLoaded": {
+    "message": "Жүктөлдү"
+  },
+  "diagValueMissing": {
+    "message": "Жок"
+  },
+  "diagValueNone": {
+    "message": "Эч бири"
+  },
+  "diagValueError": {
+    "message": "Ката: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Бөгөттөө баракчасын ачуу"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield'дин фондук кызматы жооп бербейт, ошондуктан эч нерсе бөгөттөлгөн жок."
+  },
+  "diagAllGood": {
+    "message": "FitShield орнотулган жана иштеп жатат. Төмөнкү саптар анын азыр эмне кылып жатканын көрсөтөт."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield'ди серепчинин кеңейтүүлөр баракчасынан өчүрүп, кайра күйгүзүңүз. Жардам бербесе, серепчини кайра иштетиңиз."
+  },
+  "diagEngineDown": {
+    "message": "FitShield'дин бир бөлүгү жүктөлгөн жок, ошондуктан эч нерсе бөгөттөлбөйт."
+  },
+  "diagDetails": {
+    "message": "Чоо-жайы: $1"
+  },
+  "diagChecking": {
+    "message": "Текшерилүүдө…"
+  },
+  "diagNoResult": {
+    "message": "Жыйынтык жок."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» үзгүлтүккө учурайт — анын ордуна FitShield бөгөттөө баракчасын көрсөтөт."
+  },
+  "diagTestOpen": {
+    "message": "«$1» бөгөттөө тизмесинде жок — ал кадимкидей ачылат."
+  },
+  "diagCheckFailed": {
+    "message": "«$1» текшерилген жок: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield'дин фондук кызматы жооп берген жок: $1"
   }
 }

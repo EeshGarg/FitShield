@@ -889,5 +889,68 @@
   },
   "androidAppListShowing": {
     "message": "$2 টাৰ ভিতৰত $1 টা দেখুৱাইছে। তালিকা সংকীৰ্ণ কৰিবলৈ সন্ধান কৰক।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield-এ বেকআপ ফাইলটো সংৰক্ষণ কৰিব নোৱাৰিলে। এই ব্ৰাউজাৰত ডাউনলোডৰ অনুমতি আছে নেকি পৰীক্ষা কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।"
+  },
+  "importCancelledNotice": {
+    "message": "আমদানি বাতিল কৰা হ'ল। একোৱেই সলনি কৰা হোৱা নাই।"
+  },
+  "confirmImportBackup": {
+    "message": "এই ফাইলৰ পৰা $1টা ছেটিং পুনৰুদ্ধাৰ কৰিবনে? এই প্ৰফাইলত থকাবোৰ সলনি হ'ব, আৰু যিকোনো সক্ৰিয় অস্থায়ী পাছ আৰু উত্তৰ নিদিয়া «আপুনি বনালেনে?» প্ৰশ্ন মচি পেলোৱা হ'ব। এইটো পূৰ্বাৱস্থালৈ ঘূৰাব নোৱাৰি।"
+  },
+  "diagValueResponding": {
+    "message": "সঁহাৰি দিছে"
+  },
+  "diagValueNotResponding": {
+    "message": "সঁহাৰি দিয়া নাই"
+  },
+  "diagValueLoaded": {
+    "message": "লোড হৈছে"
+  },
+  "diagValueMissing": {
+    "message": "নাই"
+  },
+  "diagValueNone": {
+    "message": "একো নাই"
+  },
+  "diagValueError": {
+    "message": "ত্ৰুটি: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ব্লক পৃষ্ঠা খোলক"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-ৰ বেকগ্ৰাউণ্ড সেৱাই সঁহাৰি দিয়া নাই, গতিকে একোৱেই ব্লক কৰা হোৱা নাই।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ইনস্টল হৈ চলি আছে। তলৰ শাৰীবোৰে ই এতিয়া কি কৰি আছে সেয়া দেখুৱায়।"
+  },
+  "diagWorkerDownFix": {
+    "message": "আপোনাৰ ব্ৰাউজাৰৰ এক্সটেনচন পৃষ্ঠাৰ পৰা FitShield বন্ধ কৰি পুনৰ চালু কৰক। ইয়াৰ দ্বাৰা সমাধান নহ'লে ব্ৰাউজাৰ পুনৰ আৰম্ভ কৰক।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield-ৰ এটা অংশ লোড হোৱা নাই, গতিকে একোৱেই ব্লক কৰা নহ'ব।"
+  },
+  "diagDetails": {
+    "message": "বিৱৰণ: $1"
+  },
+  "diagChecking": {
+    "message": "পৰীক্ষা কৰি আছে…"
+  },
+  "diagNoResult": {
+    "message": "কোনো ফলাফল নাই।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” বাধা পাব — FitShield-এ ইয়াৰ সলনি ব্লক পৃষ্ঠা দেখুৱাব।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ব্লকলিষ্টত নাই — ই সাধাৰণভাৱে খোলিব।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” পৰীক্ষা কৰিব নোৱাৰিলে: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-ৰ বেকগ্ৰাউণ্ড সেৱাই সঁহাৰি দিয়া নাই: $1"
   }
 }

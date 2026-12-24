@@ -919,5 +919,68 @@
   },
   "androidAppListShowing": {
     "message": "نمایش $1 از $2. برای محدود کردن فهرست جستجو کنید."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield نتوانست فایل پشتیبان را ذخیره کند. بررسی کنید که دانلودها در این مرورگر مجاز باشند، سپس دوباره تلاش کنید."
+  },
+  "importCancelledNotice": {
+    "message": "درون‌ریزی لغو شد. چیزی تغییر نکرد."
+  },
+  "confirmImportBackup": {
+    "message": "$1 تنظیم از این فایل بازیابی شود؟ این تنظیم‌ها جایگزین آنچه در این نمایه است می‌شوند و هر گذرنامه موقت فعال و هر پرسش بی‌پاسخ «آیا آن را درست کردید؟» پاک می‌شود. این کار قابل بازگشت نیست."
+  },
+  "diagValueResponding": {
+    "message": "پاسخ می‌دهد"
+  },
+  "diagValueNotResponding": {
+    "message": "پاسخ نمی‌دهد"
+  },
+  "diagValueLoaded": {
+    "message": "بارگذاری شد"
+  },
+  "diagValueMissing": {
+    "message": "موجود نیست"
+  },
+  "diagValueNone": {
+    "message": "هیچ"
+  },
+  "diagValueError": {
+    "message": "خطا: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "باز کردن صفحه مسدودسازی"
+  },
+  "diagWorkerDown": {
+    "message": "سرویس پس‌زمینه FitShield پاسخ نمی‌دهد، بنابراین چیزی مسدود نمی‌شود."
+  },
+  "diagAllGood": {
+    "message": "FitShield نصب شده و در حال اجراست. ردیف‌های زیر نشان می‌دهند اکنون چه کاری انجام می‌دهد."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield را از صفحه افزونه‌های مرورگر خاموش و دوباره روشن کنید. اگر کمکی نکرد، مرورگر را دوباره راه‌اندازی کنید."
+  },
+  "diagEngineDown": {
+    "message": "بخشی از FitShield بارگذاری نشد، بنابراین چیزی مسدود نخواهد شد."
+  },
+  "diagDetails": {
+    "message": "جزئیات: $1"
+  },
+  "diagChecking": {
+    "message": "در حال بررسی…"
+  },
+  "diagNoResult": {
+    "message": "نتیجه‌ای نیست."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» قطع می‌شد — FitShield به‌جای آن صفحه مسدودسازی را نشان می‌داد."
+  },
+  "diagTestOpen": {
+    "message": "«$1» در فهرست مسدودسازی نیست — به‌طور عادی باز می‌شد."
+  },
+  "diagCheckFailed": {
+    "message": "بررسی «$1» ممکن نبود: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "سرویس پس‌زمینه FitShield پاسخ نداد: $1"
   }
 }

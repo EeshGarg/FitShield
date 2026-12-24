@@ -733,5 +733,68 @@
   },
   "androidAppListShowing": {
     "message": "顯示緊 $2 個入面嘅 $1 個。搜尋嚟收窄清單。"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield 儲存唔到備份檔案。請檢查呢個瀏覽器有冇允許下載，然後再試一次。"
+  },
+  "importCancelledNotice": {
+    "message": "已取消匯入。冇任何嘢被更改。"
+  },
+  "confirmImportBackup": {
+    "message": "要由呢個檔案還原 $1 項設定嗎？佢哋會取代呢個設定檔而家嘅內容，而任何生效中嘅臨時通行同未回答嘅「你整咗未？」提示都會被清除。呢個動作無法復原。"
+  },
+  "diagValueResponding": {
+    "message": "有回應"
+  },
+  "diagValueNotResponding": {
+    "message": "冇回應"
+  },
+  "diagValueLoaded": {
+    "message": "已載入"
+  },
+  "diagValueMissing": {
+    "message": "缺少"
+  },
+  "diagValueNone": {
+    "message": "無"
+  },
+  "diagValueError": {
+    "message": "錯誤：$1"
+  },
+  "diagOpenBlockPage": {
+    "message": "開啟封鎖頁面"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield 嘅背景服務冇回應，所以暫時冇封鎖任何嘢。"
+  },
+  "diagAllGood": {
+    "message": "FitShield 已安裝並運行中。下面嘅列顯示佢而家做緊乜嘢。"
+  },
+  "diagWorkerDownFix": {
+    "message": "請喺瀏覽器嘅擴充功能頁面關閉 FitShield，再重新開啟。如果仍然唔得，請重新啟動瀏覽器。"
+  },
+  "diagEngineDown": {
+    "message": "FitShield 有一部分冇載入，所以唔會封鎖任何嘢。"
+  },
+  "diagDetails": {
+    "message": "詳情：$1"
+  },
+  "diagChecking": {
+    "message": "檢查緊…"
+  },
+  "diagNoResult": {
+    "message": "冇結果。"
+  },
+  "diagTestBlocked": {
+    "message": "「$1」會被中斷——FitShield 會改為顯示封鎖頁面。"
+  },
+  "diagTestOpen": {
+    "message": "「$1」唔喺封鎖清單入面——會正常開啟。"
+  },
+  "diagCheckFailed": {
+    "message": "無法檢查「$1」：$2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield 嘅背景服務冇回應：$1"
   }
 }

@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksportēt datus un iestatījumus"
   },
@@ -655,5 +652,68 @@
   },
   "androidAppListShowing": {
     "message": "Rāda $1 no $2. Meklējiet, lai sašaurinātu sarakstu."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nevarēja saglabāt dublējuma failu. Pārbaudiet, vai šajā pārlūkā ir atļauta lejupielāde, un mēģiniet vēlreiz."
+  },
+  "importCancelledNotice": {
+    "message": "Imports atcelts. Nekas netika mainīts."
+  },
+  "confirmImportBackup": {
+    "message": "Vai atjaunot $1 iestatījumus no šī faila? Tie aizstās to, kas ir šajā profilā, un visas aktīvās pagaidu caurlaides un neatbildētie jautājumi „Vai jūs to pagatavojāt?“ tiks notīrīti. Šo darbību nevar atsaukt."
+  },
+  "diagValueResponding": {
+    "message": "Atbild"
+  },
+  "diagValueNotResponding": {
+    "message": "Neatbild"
+  },
+  "diagValueLoaded": {
+    "message": "Ielādēts"
+  },
+  "diagValueMissing": {
+    "message": "Trūkst"
+  },
+  "diagValueNone": {
+    "message": "Nav"
+  },
+  "diagValueError": {
+    "message": "Kļūda: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Atvērt bloķēšanas lapu"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield fona pakalpojums neatbild, tāpēc nekas netiek bloķēts."
+  },
+  "diagAllGood": {
+    "message": "FitShield ir instalēts un darbojas. Tālāk redzamās rindas parāda, ko tas dara pašlaik."
+  },
+  "diagWorkerDownFix": {
+    "message": "Izslēdziet FitShield un atkal ieslēdziet to pārlūka paplašinājumu lapā. Ja tas nepalīdz, restartējiet pārlūku."
+  },
+  "diagEngineDown": {
+    "message": "Daļa FitShield netika ielādēta, tāpēc nekas netiks bloķēts."
+  },
+  "diagDetails": {
+    "message": "Detalizēta informācija: $1"
+  },
+  "diagChecking": {
+    "message": "Notiek pārbaude…"
+  },
+  "diagNoResult": {
+    "message": "Nav rezultāta."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ tiktu pārtraukts — FitShield tā vietā parādītu bloķēšanas lapu."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ nav bloķēšanas sarakstā — tas atvērtos kā parasti."
+  },
+  "diagCheckFailed": {
+    "message": "Neizdevās pārbaudīt „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield fona pakalpojums neatbildēja: $1"
   }
 }

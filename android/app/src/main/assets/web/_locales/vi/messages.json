@@ -587,9 +587,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Xuất dữ liệu và cài đặt"
   },
@@ -925,5 +922,68 @@
   },
   "androidAppListShowing": {
     "message": "Đang hiển thị $1 trên $2. Hãy tìm kiếm để thu hẹp danh sách."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield không thể lưu tệp sao lưu. Hãy kiểm tra xem trình duyệt này có cho phép tải xuống không, rồi thử lại."
+  },
+  "importCancelledNotice": {
+    "message": "Đã hủy nhập. Không có gì bị thay đổi."
+  },
+  "confirmImportBackup": {
+    "message": "Khôi phục $1 cài đặt từ tệp này? Chúng sẽ thay thế những gì có trong hồ sơ này, và mọi lượt cho qua tạm thời đang hoạt động cùng câu hỏi “bạn đã làm chưa?” chưa trả lời sẽ bị xóa. Không thể hoàn tác thao tác này."
+  },
+  "diagValueResponding": {
+    "message": "Đang phản hồi"
+  },
+  "diagValueNotResponding": {
+    "message": "Không phản hồi"
+  },
+  "diagValueLoaded": {
+    "message": "Đã tải"
+  },
+  "diagValueMissing": {
+    "message": "Thiếu"
+  },
+  "diagValueNone": {
+    "message": "Không có"
+  },
+  "diagValueError": {
+    "message": "Lỗi: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Mở trang chặn"
+  },
+  "diagWorkerDown": {
+    "message": "Dịch vụ nền của FitShield không phản hồi, nên không có gì đang bị chặn."
+  },
+  "diagAllGood": {
+    "message": "FitShield đã được cài đặt và đang chạy. Các hàng bên dưới cho biết nó đang làm gì ngay bây giờ."
+  },
+  "diagWorkerDownFix": {
+    "message": "Hãy tắt FitShield rồi bật lại từ trang tiện ích mở rộng của trình duyệt. Nếu không được, hãy khởi động lại trình duyệt."
+  },
+  "diagEngineDown": {
+    "message": "Một phần của FitShield chưa được tải, nên sẽ không có gì bị chặn."
+  },
+  "diagDetails": {
+    "message": "Chi tiết: $1"
+  },
+  "diagChecking": {
+    "message": "Đang kiểm tra…"
+  },
+  "diagNoResult": {
+    "message": "Không có kết quả."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” sẽ bị gián đoạn — thay vào đó FitShield sẽ hiển thị trang chặn."
+  },
+  "diagTestOpen": {
+    "message": "“$1” không có trong danh sách chặn — trang sẽ mở bình thường."
+  },
+  "diagCheckFailed": {
+    "message": "Không thể kiểm tra “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Dịch vụ nền của FitShield không phản hồi: $1"
   }
 }

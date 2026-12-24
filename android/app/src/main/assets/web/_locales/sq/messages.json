@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksporto të dhënat dhe cilësimet"
   },
@@ -658,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Po shfaqen $1 nga $2. Kërko për ta ngushtuar listën."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nuk mundi ta ruante skedarin e kopjes rezervë. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
+  },
+  "importCancelledNotice": {
+    "message": "Importimi u anulua. Asgjë nuk u ndryshua."
+  },
+  "confirmImportBackup": {
+    "message": "Të rikthehen $1 cilësime nga ky skedar? Ato zëvendësojnë ato që ka ky profil, dhe çdo kalim i përkohshëm aktiv dhe çdo pyetje «e bëre?» pa përgjigje do të pastrohet. Kjo nuk mund të zhbëhet."
+  },
+  "diagValueResponding": {
+    "message": "Përgjigjet"
+  },
+  "diagValueNotResponding": {
+    "message": "Nuk përgjigjet"
+  },
+  "diagValueLoaded": {
+    "message": "U ngarkua"
+  },
+  "diagValueMissing": {
+    "message": "Mungon"
+  },
+  "diagValueNone": {
+    "message": "Asnjë"
+  },
+  "diagValueError": {
+    "message": "Gabim: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Hap faqen e bllokimit"
+  },
+  "diagWorkerDown": {
+    "message": "Shërbimi i FitShield në prapavijë nuk përgjigjet, ndaj asgjë nuk po bllokohet."
+  },
+  "diagAllGood": {
+    "message": "FitShield është i instaluar dhe po funksionon. Rreshtat më poshtë tregojnë çfarë po bën tani."
+  },
+  "diagWorkerDownFix": {
+    "message": "Çaktivizo FitShield dhe aktivizoje përsëri nga faqja e shtesave të shfletuesit. Nëse nuk ndihmon, rinise shfletuesin."
+  },
+  "diagEngineDown": {
+    "message": "Një pjesë e FitShield nuk u ngarkua, ndaj asgjë nuk do të bllokohet."
+  },
+  "diagDetails": {
+    "message": "Detaje: $1"
+  },
+  "diagChecking": {
+    "message": "Po kontrollohet…"
+  },
+  "diagNoResult": {
+    "message": "Pa rezultat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” do të ndërpritej — FitShield do të shfaqte në vend të tij faqen e bllokimit."
+  },
+  "diagTestOpen": {
+    "message": "“$1” nuk është në listën e bllokimit — do të hapej normalisht."
+  },
+  "diagCheckFailed": {
+    "message": "Nuk mund të kontrollohej “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Shërbimi i FitShield në prapavijë nuk u përgjigj: $1"
   }
 }

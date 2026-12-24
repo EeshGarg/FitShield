@@ -595,5 +595,68 @@
   },
   "androidAppListShowing": {
     "message": "Паказана $1 з $2. Скарыстайце пошук, каб звузіць спіс."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield не змог захаваць файл рэзервовай копіі. Праверце, ці дазволены загрузкі ў гэтым браўзеры, і паспрабуйце яшчэ раз."
+  },
+  "importCancelledNotice": {
+    "message": "Імпарт скасаваны. Нічога не змянілася."
+  },
+  "confirmImportBackup": {
+    "message": "Аднавіць налады ($1) з гэтага файла? Яны заменяць тое, што ёсць у гэтым профілі, а любы актыўны часовы пропуск і неатрыманы адказ на пытанне «вы гэта прыгатавалі?» будуць ачышчаны. Гэта нельга адмяніць."
+  },
+  "diagValueResponding": {
+    "message": "Адказвае"
+  },
+  "diagValueNotResponding": {
+    "message": "Не адказвае"
+  },
+  "diagValueLoaded": {
+    "message": "Загружана"
+  },
+  "diagValueMissing": {
+    "message": "Адсутнічае"
+  },
+  "diagValueNone": {
+    "message": "Няма"
+  },
+  "diagValueError": {
+    "message": "Памылка: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Адкрыць старонку блакіроўкі"
+  },
+  "diagWorkerDown": {
+    "message": "Фонавая служба FitShield не адказвае, таму нічога не блакіруецца."
+  },
+  "diagAllGood": {
+    "message": "FitShield усталяваны і працуе. Радкі ніжэй паказваюць, што ён робіць зараз."
+  },
+  "diagWorkerDownFix": {
+    "message": "Выключыце FitShield і зноў уключыце яго на старонцы пашырэнняў вашага браўзера. Калі гэта не дапамагло, перазапусціце браўзер."
+  },
+  "diagEngineDown": {
+    "message": "Частка FitShield не загрузілася, таму нічога не будзе блакіравацца."
+  },
+  "diagDetails": {
+    "message": "Падрабязнасці: $1"
+  },
+  "diagChecking": {
+    "message": "Правяраецца…"
+  },
+  "diagNoResult": {
+    "message": "Няма вынікаў."
+  },
+  "diagTestBlocked": {
+    "message": "Сайт «$1» быў бы перапынены — замест яго FitShield паказаў бы старонку блакіроўкі."
+  },
+  "diagTestOpen": {
+    "message": "Сайта «$1» няма ў спісе блакіроўкі — ён адкрыўся б як звычайна."
+  },
+  "diagCheckFailed": {
+    "message": "Не ўдалося праверыць «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Фонавая служба FitShield не адказала: $1"
   }
 }

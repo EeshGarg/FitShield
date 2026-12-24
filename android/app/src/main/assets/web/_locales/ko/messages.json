@@ -739,5 +739,68 @@
   },
   "androidAppListShowing": {
     "message": "$2개 중 $1개를 표시하고 있습니다. 검색하여 목록을 좁혀 보세요."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield가 백업 파일을 저장하지 못했습니다. 이 브라우저에서 다운로드가 허용되어 있는지 확인한 뒤 다시 시도하세요."
+  },
+  "importCancelledNotice": {
+    "message": "가져오기를 취소했습니다. 아무것도 변경되지 않았습니다."
+  },
+  "confirmImportBackup": {
+    "message": "이 파일에서 설정 $1개를 복원할까요? 이 프로필의 현재 설정을 대체하며, 활성 상태의 임시 통과와 답하지 않은 “만들어 먹었나요?” 질문이 모두 지워집니다. 이 작업은 되돌릴 수 없습니다."
+  },
+  "diagValueResponding": {
+    "message": "응답 중"
+  },
+  "diagValueNotResponding": {
+    "message": "응답 없음"
+  },
+  "diagValueLoaded": {
+    "message": "불러옴"
+  },
+  "diagValueMissing": {
+    "message": "없음"
+  },
+  "diagValueNone": {
+    "message": "없음"
+  },
+  "diagValueError": {
+    "message": "오류: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "차단 페이지 열기"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield의 백그라운드 서비스가 응답하지 않아 아무것도 차단되지 않습니다."
+  },
+  "diagAllGood": {
+    "message": "FitShield가 설치되어 실행 중입니다. 아래 행은 지금 무엇을 하고 있는지 보여 줍니다."
+  },
+  "diagWorkerDownFix": {
+    "message": "브라우저의 확장 프로그램 페이지에서 FitShield를 끄고 다시 켜세요. 그래도 해결되지 않으면 브라우저를 다시 시작하세요."
+  },
+  "diagEngineDown": {
+    "message": "FitShield의 일부가 로드되지 않아 아무것도 차단되지 않습니다."
+  },
+  "diagDetails": {
+    "message": "세부 정보: $1"
+  },
+  "diagChecking": {
+    "message": "확인 중…"
+  },
+  "diagNoResult": {
+    "message": "결과 없음."
+  },
+  "diagTestBlocked": {
+    "message": "“$1”은(는) 중단되며, 대신 FitShield가 차단 페이지를 표시합니다."
+  },
+  "diagTestOpen": {
+    "message": "“$1”은(는) 차단 목록에 없으므로 정상적으로 열립니다."
+  },
+  "diagCheckFailed": {
+    "message": "“$1”을(를) 확인할 수 없습니다: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield의 백그라운드 서비스가 응답하지 않았습니다: $1"
   }
 }

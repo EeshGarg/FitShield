@@ -98,9 +98,6 @@
   "popupScheduleSubtitle": {
     "message": "Nyttig for matbudsjetter, bestillinger sent på kvelden eller arbeidstid."
   },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokkering resumes in $1."
-  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 leveringssider enabled."
   },
@@ -196,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokker etter land"
-  },
-  "blockByCountryHint": {
-    "message": "Søk by land name or code, e.g. \"United\" or \"US\". Enabling a land blokkers every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Søk land…"
@@ -322,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Eksporter data og innstillinger"
@@ -664,5 +655,68 @@
   },
   "androidAppListShowing": {
     "message": "Viser $1 av $2. Søk for å begrense listen."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kunne ikke lagre sikkerhetskopifilen. Kontroller at nedlastinger er tillatt i denne nettleseren, og prøv igjen."
+  },
+  "importCancelledNotice": {
+    "message": "Importen ble avbrutt. Ingenting er endret."
+  },
+  "confirmImportBackup": {
+    "message": "Gjenopprette $1 innstillinger fra denne filen? De erstatter det som er på denne profilen, og alle aktive midlertidige pass og ubesvarte «laget du det?»-spørsmål fjernes. Dette kan ikke angres."
+  },
+  "diagValueResponding": {
+    "message": "Svarer"
+  },
+  "diagValueNotResponding": {
+    "message": "Svarer ikke"
+  },
+  "diagValueLoaded": {
+    "message": "Lastet"
+  },
+  "diagValueMissing": {
+    "message": "Mangler"
+  },
+  "diagValueNone": {
+    "message": "Ingen"
+  },
+  "diagValueError": {
+    "message": "Feil: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Åpne blokkeringssiden"
+  },
+  "diagWorkerDown": {
+    "message": "FitShields bakgrunnstjeneste svarer ikke, så ingenting blir blokkert."
+  },
+  "diagAllGood": {
+    "message": "FitShield er installert og kjører. Radene nedenfor viser hva den gjør akkurat nå."
+  },
+  "diagWorkerDownFix": {
+    "message": "Slå FitShield av og på igjen fra utvidelsessiden i nettleseren. Hjelper ikke det, start nettleseren på nytt."
+  },
+  "diagEngineDown": {
+    "message": "En del av FitShield ble ikke lastet, så ingenting blir blokkert."
+  },
+  "diagDetails": {
+    "message": "Detaljer: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrollerer…"
+  },
+  "diagNoResult": {
+    "message": "Ingen resultat."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» ville blitt avbrutt — FitShield ville vist blokkeringssiden i stedet."
+  },
+  "diagTestOpen": {
+    "message": "«$1» står ikke på blokkeringslisten — den ville åpnet seg som vanlig."
+  },
+  "diagCheckFailed": {
+    "message": "Kunne ikke kontrollere «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShields bakgrunnstjeneste svarte ikke: $1"
   }
 }
