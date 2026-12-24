@@ -2460,5 +2460,9 @@
   "passLimitPending": {
     "message": "Your looser limit takes effect at $1.",
     "description": "Shown when a loosened pass limit is waiting for midnight. $1 is a clock time when the looser limit takes effect."
+  },
+  "androidAppListShowing": {
+    "message": "Showing $1 of $2 apps. Search by name to find the rest.",
+    "description": "Android app-blocking panel: under the per-app list when it is cut short. $1 rows shown, $2 apps matching."
   }
 }

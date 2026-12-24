@@ -99,7 +99,10 @@
     s.setProperty("--border", hexToRgba(c.text, 0.12));
     s.setProperty("--muted", hexToRgba(c.text, 0.62));
     s.setProperty("--accent-ink", derived.ink);
-    s.setProperty("--radius", (Number(c.radius) || 16) + "px");
+    // 0 is a real radius (square corners), so only a missing or invalid value
+    // falls back to 16; `Number(r) || 16` turned 0 into 16.
+    const radius = Number.parseInt(c.radius, 10);
+    s.setProperty("--radius", (Number.isFinite(radius) && radius >= 0 ? radius : 16) + "px");
     s.setProperty("--accent-soft", hexToRgba(c.accent, 0.28));
     s.setProperty("--glass-hi", light ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.10)");
     s.setProperty("--glass-bloom", light ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.06)");

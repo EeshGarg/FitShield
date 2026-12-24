@@ -493,12 +493,19 @@
   // Color math + application live in the shared theme.js (FitShieldTheme), used
   // by both this dashboard and the block screen.
   const { presetFor, applyThemeColors } = self.FitShieldTheme;
+  // The corner radius slider starts at 0, and 0 is a real choice (square
+  // corners). `Number(v) || 16` turned it into 16: the slider sat at 0 while
+  // the label and the stored theme said 16px.
+  const radiusOf = (value, fallback) => {
+    const parsed = Number.parseInt(value, 10);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+  };
   function populateThemeInputs(c) {
     $("bgColor").value = c.bg; $("panelColor").value = c.panel; $("textColor").value = c.text; $("accentColor").value = c.accent;
     $("radiusRange").value = c.radius; $("radiusValue").textContent = String(c.radius);
   }
   function readThemeInputs() {
-    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius: Number($("radiusRange").value) || 16 };
+    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius: radiusOf($("radiusRange").value, 16) };
   }
   async function renderTheme() {
     const mode = await fs.theme.getMode();
@@ -513,7 +520,7 @@
       const m = $("themeMode").value;
       if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = mode; return; }
       const preset = presetFor(m);
-      preset.radius = Number($("radiusRange").value) || preset.radius; // keep chosen radius across light/dark
+      preset.radius = radiusOf($("radiusRange").value, preset.radius); // keep chosen radius across light/dark
       document.documentElement.setAttribute("data-theme", m);
       populateThemeInputs(preset);
       applyThemeColors(preset);
@@ -549,7 +556,10 @@
         || nameOf(o).toLowerCase().includes(q)
         || o.value.toLowerCase().includes(q));
       if (!matches.length) { list.appendChild(el("li", "item muted", tr("noLanguagesMatch", "No languages match that search."))); return; }
-      matches.slice(0, 80).forEach((o) => {
+      // Every match. This was capped at 80 of 83 languages, so with an empty
+      // search Português (Brasil), Kiswahili and Amharic could only be reached by
+      // typing their names.
+      matches.forEach((o) => {
         const name = nameOf(o);
         const label = (o.native && o.native !== name) ? `${o.native} · ${name}` : name;
         const row = el("li", "item");
@@ -893,7 +903,11 @@
     // the behaviour disagreed, and only the switch was visible.
     // The master switch is the dashboard toggle (fs.blocking), not a second
     // control here. Defaults ON when absent, matching AppBlockPolicy.isEnabled.
-    const s = await fs.storage.get(["appUnlockMinutes", ...Object.values(CATS)]);
+    // passDurationMinutes too: AppBlockPolicy.unlockMinutes falls back to it when
+    // appUnlockMinutes is absent (an extension backup restored on the phone
+    // carries only passDurationMinutes), so the field has to show the same
+    // number "Open anyway" will actually grant.
+    const s = await fs.storage.get(["appUnlockMinutes", "passDurationMinutes", ...Object.values(CATS)]);
     appBlockingOn = await fs.blocking.isEnabled();
 
     document.querySelectorAll("#appBlockPanel .pill[data-cat]").forEach((pill) => {
@@ -950,7 +964,11 @@
       });
     });
 
-    $("appUnlockMinutes").value = Number(s.appUnlockMinutes) || 5;
+    $("appUnlockMinutes").value = clampLimit(
+      "appUnlockMinutes",
+      s.appUnlockMinutes !== undefined ? s.appUnlockMinutes : s.passDurationMinutes,
+      5
+    );
     $("appUnlockMinutes").addEventListener("change", () =>
       saved(fs.storage.set({ appUnlockMinutes: clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5) })));
 
@@ -959,6 +977,9 @@
   }
 
   // Per-app on/off list (opt out specific apps even when their category is on).
+  // Capped because 1,400+ apps are mapped and each row is a live control; the
+  // cap is said on screen, never silent (see draw).
+  const APP_LIST_LIMIT = 60;
   async function renderAppList() {
     const search = $("appSearch"), list = $("appList");
     if (!search || !list) return;
@@ -968,6 +989,7 @@
     if (!Array.isArray(apps)) { apps = []; failed = true; }
     apps.sort((a, b) => String(a.displayName).localeCompare(String(b.displayName)));
     let allowed = new Set(((await fs.storage.get(["appAllowBrands"])).appAllowBrands) || []);
+    const pinned = new Set(allowed);
     function draw() {
       const q = (search.value || "").trim().toLowerCase();
       list.replaceChildren();
@@ -983,7 +1005,19 @@
       }
       const matches = apps.filter((a) => !q || String(a.displayName).toLowerCase().includes(q) || String(a.brandId).includes(q));
       if (!matches.length) { list.appendChild(el("li", "item muted", apps.length ? tr("androidNoMatches", "No matches") : tr("androidNoAppsMapped", "No apps mapped yet."))); return; }
-      matches.slice(0, 60).forEach((a) => {
+      // The list draws at most APP_LIST_LIMIT rows (1,400+ apps are mapped), and
+      // it used to stop there silently: with an empty search, 60 rows and no
+      // word that there were more, and an app the user had set to Allowed was
+      // invisible unless they searched for it. Allowed apps now come first, and
+      // a line says how many of the matches are showing.
+      // Pinned from the list as it was when the panel opened, so tapping a pill
+      // does not make its row jump to the top under the user's finger.
+      const ordered = [
+        ...matches.filter((a) => pinned.has(a.brandId)),
+        ...matches.filter((a) => !pinned.has(a.brandId))
+      ];
+      const shown = ordered.slice(0, APP_LIST_LIMIT);
+      shown.forEach((a) => {
         const row = el("li", "item");
         row.append(el("span", null, a.displayName));
         const on = !allowed.has(a.brandId);   // "on" = blocked
@@ -1006,6 +1040,13 @@
         row.appendChild(pill);
         list.appendChild(row);
       });
+      if (shown.length < ordered.length) {
+        list.appendChild(el("li", "item muted", tr(
+          "androidAppListShowing",
+          "Showing $1 of $2 apps. Search by name to find the rest.",
+          [String(shown.length), String(ordered.length)]
+        )));
+      }
     }
     search.addEventListener("input", draw);
     appListDraw = draw;
