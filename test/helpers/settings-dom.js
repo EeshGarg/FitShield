@@ -20,6 +20,7 @@ function srcPath(rel) {
 
 // Render settings.html + its scripts against a seeded storage, with a worker
 // that returns `workerResponse` for getBlockState (undefined => fallback path).
+// A function `workerResponse` is called with each message and answers per type.
 function renderSettings(store, workerResponse) {
   const doc = buildDocument(srcPath("settings.html"));
 
@@ -27,7 +28,7 @@ function renderSettings(store, workerResponse) {
     runtime: {
       getURL: (p) => "chrome-extension://test/" + p,
       getManifest: () => ({ version: "0.54" }),
-      sendMessage: async () => workerResponse
+      sendMessage: async (m) => (typeof workerResponse === "function" ? workerResponse(m) : workerResponse)
     },
     storage: {
       local: {
@@ -244,4 +245,13 @@ function parseHTML(html) {
   return root;
 }
 
-module.exports = { srcPath, renderSettings, buildDocument, parseHTML };
+async function waitFor(predicate, timeoutMs = 20000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (predicate()) return true;
+    await new Promise((r) => setTimeout(r, 10));
+  }
+  return false;
+}
+
+module.exports = { srcPath, renderSettings, waitFor, buildDocument, parseHTML };

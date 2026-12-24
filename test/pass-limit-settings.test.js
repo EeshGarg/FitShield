@@ -3,31 +3,14 @@
  * Settings pass limits go through the worker: `setPassLimits` is the only write,
  * the inputs show the limits in force, and a looser limit that is waiting for
  * local midnight is announced under the controls. The page is rendered with the
- * same compact DOM as settings-blocklist.test.js (its helpers are reused, not
- * copied, by loading that file with the test registrar stubbed out).
+ * same compact DOM as settings-blocklist.test.js (test/helpers/settings-dom.js).
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const vm = require("node:vm");
 
-function helpers() {
-  const file = path.join(__dirname, "settings-blocklist.test.js");
-  let src = fs.readFileSync(file, "utf8");
-  src = src.replace("sendMessage: async () => workerResponse",
-    "sendMessage: async (m) => (typeof workerResponse === 'function' ? workerResponse(m) : workerResponse)");
-  const mod = { exports: {} };
-  const fakeRequire = (id) => (id === "node:test" ? () => {} : require(path.join(__dirname, id.startsWith(".") ? id : "../node_modules/" + id)));
-  const wrapped = vm.runInThisContext(
-    `(function (require, module, exports, __dirname, __filename) { ${src}\n;module.exports = { renderSettings, waitFor }; })`,
-    { filename: file }
-  );
-  wrapped((id) => (id === "node:test" ? () => {} : id.startsWith(".") ? require(path.join(__dirname, id)) : require(id)), mod, mod.exports, __dirname, file);
-  return mod.exports;
-}
-
-const { renderSettings, waitFor } = helpers();
+const { renderSettings, waitFor } = require("./helpers/settings-dom.js");
 
 function worker(setReply, state = {}) {
   const sent = [];
