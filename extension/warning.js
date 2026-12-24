@@ -1029,7 +1029,7 @@ function renderPassOptions() {
     // the button itself would collapse both spans into one string, so restoring
     // it after a preview or a failure would fuse the option and its scope into
     // "For 10 minutesThis site only".
-    button.addEventListener("click", () => grantPass(option.presetId, button, label));
+    button.addEventListener("click", () => requestPass(option.presetId, button, label));
     ui.passOptions.appendChild(button);
   });
 }
@@ -1063,11 +1063,11 @@ function showPassChooser() {
 let grantPending = false;
 
 function setGrantControlsDisabled(disabled) {
-  ui.passOptions.querySelectorAll("button").forEach((b) => { b.disabled = disabled; });
+  Array.from(ui.passOptions.children).forEach((b) => { b.disabled = disabled; });
   ui.passCancel.disabled = disabled;
 }
 
-async function grantPass(presetId, button, labelEl) {
+async function requestPass(presetId, button, labelEl) {
   if (grantPending) {
     return;
   }
@@ -1078,14 +1078,14 @@ async function grantPass(presetId, button, labelEl) {
   labelEl.textContent = t("passOpening");
 
   try {
-    await grantPassInner(presetId, button, labelEl, original);
+    await grantPass(presetId, button, labelEl, original);
   } finally {
     grantPending = false;
     ui.passCancel.disabled = false;
   }
 }
 
-async function grantPassInner(presetId, button, labelEl, original) {
+async function grantPass(presetId, button, labelEl, original) {
 
   if (isPreview) {
     // Preview mode grants nothing on purpose, so saying so belongs beside the
@@ -1128,7 +1128,7 @@ async function grantPassInner(presetId, button, labelEl, original) {
         passLimitReason: response.reason
       };
       labelEl.textContent = original;
-      ui.passOptions.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+      Array.from(ui.passOptions.children).forEach((b) => { b.disabled = true; });
       renderStaticText();
       renderPassLimit();
       setPassNote(passLimitMessage());
