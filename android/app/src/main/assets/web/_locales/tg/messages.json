@@ -869,6 +869,12 @@
   "passCooldownActive": {
     "message": "Иҷозатномаи навбатӣ дар $1 дастрас мешавад."
   },
+  "passLimitReachedNoTime": {
+    "message": "Шумо иҷозатномаҳои имрӯзаро истифода бурдед."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Иҷозатномаи навбатӣ ҳоло дастрас нест."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield фаъол аст, аммо ин берун аз соатҳои банақшагирифтаи шумост. Он дар вақти банақшагирифтаи навбатӣ боз манъ мекунад."
   },

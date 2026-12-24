@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Następna przepustka będzie dostępna o $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Wykorzystano dzisiejsze przepustki."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Następna przepustka nie jest jeszcze dostępna."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield jest włączony, ale jesteś poza zaplanowanymi godzinami. Znów zacznie blokować w następnym zaplanowanym oknie."
   },

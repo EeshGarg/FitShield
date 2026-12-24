@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Næsti passi verður í boði kl. $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Þú hefur notað passa dagsins."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Næsti passi er ekki í boði ennþá."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield er í gangi, en þetta er utan tímasettra tíma þinna. Það lokar aftur á næsta tímasetta tímabili."
   },

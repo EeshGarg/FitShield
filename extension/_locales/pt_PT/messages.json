@@ -626,6 +626,12 @@
   "passCooldownActive": {
     "message": "O próximo passe estará disponível às $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Utilizou os passes de hoje."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "O próximo passe ainda não está disponível."
+  },
   "statusOutsideScheduleWindows": {
     "message": "O FitShield está ativado, mas isto está fora dos seus horários programados. Voltará a bloquear na sua próxima janela programada."
   },

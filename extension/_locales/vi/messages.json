@@ -899,6 +899,12 @@
   "passCooldownActive": {
     "message": "Thẻ tiếp theo sẽ dùng được lúc $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Bạn đã dùng hết thẻ của hôm nay."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Thẻ tiếp theo chưa dùng được."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield đang bật, nhưng hiện ngoài giờ đã lên lịch của bạn. Nó sẽ chặn lại trong khung giờ đã lên lịch tiếp theo."
   },

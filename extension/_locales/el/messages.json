@@ -572,6 +572,12 @@
   "passCooldownActive": {
     "message": "Η επόμενη άδεια θα είναι διαθέσιμη στις $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Χρησιμοποιήσατε τις σημερινές άδειες."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Η επόμενη άδεια δεν είναι ακόμη διαθέσιμη."
+  },
   "statusOutsideScheduleWindows": {
     "message": "Το FitShield είναι ενεργό, αλλά αυτό είναι εκτός των προγραμματισμένων ωρών σας. Θα αποκλείσει ξανά στο επόμενο προγραμματισμένο παράθυρο."
   },

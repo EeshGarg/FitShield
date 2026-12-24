@@ -854,6 +854,12 @@
   "passCooldownActive": {
     "message": "Pass sabanjure kasedhiya jam $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Sampeyan wis nggunakake pass dina iki."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pass sabanjure durung kasedhiya."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield aktif, nanging saiki ana ing njaba jam sing dijadwalake. FitShield bakal mblokir maneh ing jadwal sabanjure."
   },

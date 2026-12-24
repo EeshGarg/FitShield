@@ -629,6 +629,12 @@
   "passCooldownActive": {
     "message": "Nākamā caurlaide būs pieejama plkst. $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Esat izmantojis šodienas caurlaides."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Nākamā caurlaide vēl nav pieejama."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ir ieslēgts, bet šobrīd ir ārpus jūsu ieplānotajām stundām. Tas atkal bloķēs nākamajā ieplānotajā laikā."
   },

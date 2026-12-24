@@ -632,6 +632,12 @@
   "passCooldownActive": {
     "message": "Beidh an chéad phas eile ar fáil ag $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "D'úsáid tú pasanna an lae inniu."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Níl an chéad phas eile ar fáil go fóill."
+  },
   "statusOutsideScheduleWindows": {
     "message": "Tá FitShield ar siúl, ach tá sé seo lasmuigh de do chuid uaireanta sceidealta. Blocálfaidh sé arís i do chéad fhuinneog sceidealta eile."
   },

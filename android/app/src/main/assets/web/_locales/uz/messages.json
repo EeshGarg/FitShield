@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "Keyingi ruxsatnoma $1 da mavjud bo‘ladi."
   },
+  "passLimitReachedNoTime": {
+    "message": "Bugungi ruxsatnomalarni ishlatib bo‘ldingiz."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Keyingi ruxsatnoma hali mavjud emas."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield yoqilgan, lekin hozir siz belgilagan soatlardan tashqarida. Keyingi belgilangan oraliqda yana bloklaydi."
   },

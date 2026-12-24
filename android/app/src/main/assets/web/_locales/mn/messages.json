@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "Дараагийн тасалбар $1-д боломжтой болно."
   },
+  "passLimitReachedNoTime": {
+    "message": "Та өнөөдрийн тасалбараа ашиглаж дууссан."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Дараагийн тасалбар хараахан боломжгүй байна."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield асаалттай боловч одоо таны товлосон цагаас гадуур байна. Дараагийн товлосон цонхонд дахин хориглоно."
   },

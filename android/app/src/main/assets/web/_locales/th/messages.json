@@ -710,6 +710,12 @@
   "passCooldownActive": {
     "message": "บัตรผ่านใบถัดไปจะใช้ได้เมื่อเวลา $1"
   },
+  "passLimitReachedNoTime": {
+    "message": "คุณใช้บัตรผ่านของวันนี้หมดแล้ว"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "บัตรผ่านใบถัดไปยังใช้ไม่ได้"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield เปิดอยู่ แต่ตอนนี้อยู่นอกช่วงเวลาที่คุณกำหนดไว้ จะบล็อกอีกครั้งในช่วงเวลาที่กำหนดครั้งถัดไป"
   },
