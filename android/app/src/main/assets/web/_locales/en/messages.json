@@ -1825,6 +1825,22 @@
     "message": "“$1” is not on the blocklist — it would open normally.",
     "description": "$1 is the domain that was tested."
   },
+  "diagTestSwitchedOff": {
+    "message": "“$1” is on a blocklist you have switched off, so it would open normally.",
+    "description": "Diagnostics domain test: the domain is on a curated list, but the user's settings (a blocklist, a per-site switch, a country or a category) leave it out. $1 is the domain."
+  },
+  "diagTestFitShieldOff": {
+    "message": "“$1” is on your blocklist, but FitShield is off, so it would open normally.",
+    "description": "Diagnostics domain test: the master switch is off. $1 is the domain. The subject is always \"FitShield\"."
+  },
+  "diagTestPass": {
+    "message": "“$1” is on your blocklist, but a temporary pass covers it right now, so it would open normally until the pass ends.",
+    "description": "Diagnostics domain test: an active temporary pass covers the domain. $1 is the domain."
+  },
+  "diagTestOutsideSchedule": {
+    "message": "“$1” is on your blocklist, but this is outside your scheduled hours, so it would open normally right now.",
+    "description": "Diagnostics domain test: the schedule is not active now. $1 is the domain."
+  },
   "diagCheckFailed": {
     "message": "Could not check “$1”: $2",
     "description": "$1 is the domain that was typed, $2 the reason it could not be checked."

@@ -1607,7 +1607,7 @@ async function getDiagnostics(testDomain) {
       try {
         await ensureBlocklistsLoaded();
         const host = FitShieldBlocklist.normalizeHostname(domain);
-        result.test = { input: domain, host, blocked: FitShieldBlocklist.isBlockedHost(host) };
+        result.test = { input: domain, host, ...(await diagnoseHost(host)) };
       } catch (error) {
         result.test = { input: domain, error: String(error && error.message ? error.message : error) };
       }
@@ -1615,6 +1615,60 @@ async function getDiagnostics(testDomain) {
   }
 
   return result;
+}
+
+/**
+ * Would visiting `host` right now be interrupted, and if not, why not?
+ *
+ * The domain test used to answer from the curated lists alone
+ * (FitShieldBlocklist.isBlockedHost), ignoring everything the user had set: a
+ * custom site the user added was reported as opening normally while a rule for
+ * it was installed, and with a bucket switched off — or FitShield itself off —
+ * the page still promised the site "would be interrupted". It now decides from
+ * the same inputs refreshBlockingState turns into rules: the rule catalog (the
+ * user's buckets, per-site switches, custom sites, countries and categories),
+ * the master switch, active passes and the schedule.
+ *
+ *   reason: "interrupted" | "notListed" | "switchedOff" | "off" | "pass" | "outsideSchedule"
+ */
+async function diagnoseHost(host) {
+  const settings = await getSettings();
+  const now = Date.now();
+  const site = getRuleCatalog(settings).find((entry) =>
+    FitShieldBlocklist.domainMatches(host, entry.domain || entry.match)
+  );
+
+  const answer = (reason) => ({ blocked: reason === "interrupted", listed: !!site, reason });
+
+  if (!site) {
+    // On a curated list, but not in the user's catalog: a bucket, site switch,
+    // country or category the user turned off.
+    return answer(FitShieldBlocklist.isBlockedHost(host) ? "switchedOff" : "notListed");
+  }
+
+  if (!settings.enabled) {
+    return answer("off");
+  }
+
+  const tabs = await openTabIds();
+  const passes = FitShieldCore.activePasses(settings.passes, now, { openTabIds: tabs });
+  // The same question refreshBlockingState asks before it writes a rule.
+  const covered = FitShieldCore.findCoveringPass(
+    passes,
+    { domain: site.domain || site.match, category: site.category },
+    now,
+    { openTabIds: tabs }
+  );
+
+  if (covered) {
+    return answer("pass");
+  }
+
+  if (!FitShieldCore.evaluateSchedule(settings.schedule).active) {
+    return answer("outsideSchedule");
+  }
+
+  return answer("interrupted");
 }
 
 // ---------------------------------------------------------------------------
