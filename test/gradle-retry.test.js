@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
-const { classifyFailure, decide, runWithRetry } = require("../tools/lib/gradle-retry");
+const { classifyFailure, decide, runWithRetry, resolveInvocation, cmdQuote } = require("../tools/lib/gradle-retry");
 
 const RESOLUTION = `FAILURE: Build failed with an exception.
 * What went wrong:
@@ -68,4 +68,52 @@ test("loop: persistent resolution failure stops at 3 attempts with the failing s
 test("loop: compile and test failures run exactly once", () => {
   assert.strictEqual(drive([{ status: 1, output: KOTLIN }]).calls, 1);
   assert.strictEqual(drive([{ status: 1, output: TESTFAIL }]).calls, 1);
+});
+
+// Pure resolution only: nothing here spawns Gradle. The platform is injected,
+// so the win32 expectations hold on Linux CI as well as on Windows.
+const WIN_ANDROID = "C:\\Users\\Bennyt 2\\Desktop\\projects\\FitShield\\android";
+const WIN_CMD = "C:\\Windows\\System32\\cmd.exe";
+
+test("win32: ./gradlew resolves to gradlew.bat in the target dir, run by cmd.exe with a quoted path", () => {
+  const inv = resolveInvocation(["./gradlew", ":logic:logicTest", "--console=plain"], {
+    platform: "win32", cwd: WIN_ANDROID, comspec: WIN_CMD,
+  });
+  const line = '"C:\\Users\\Bennyt 2\\Desktop\\projects\\FitShield\\android\\gradlew.bat" :logic:logicTest --console=plain';
+  assert.strictEqual(inv.file, WIN_CMD);
+  assert.deepStrictEqual(inv.args, ["/d", "/s", "/c", `"${line}"`]);
+  assert.strictEqual(inv.windowsVerbatimArguments, true);
+  assert.strictEqual(inv.shell, false);
+  assert.strictEqual(inv.command, undefined);
+});
+
+test("win32: bare gradlew is resolved the same way as ./gradlew", () => {
+  const a = resolveInvocation(["gradlew", "build"], { platform: "win32", cwd: WIN_ANDROID, comspec: WIN_CMD });
+  const b = resolveInvocation(["./gradlew", "build"], { platform: "win32", cwd: WIN_ANDROID, comspec: WIN_CMD });
+  assert.deepStrictEqual(a, b);
+  assert.match(a.args[3], /android\\gradlew\.bat" build"$/);
+});
+
+test("linux: the historical shell join is unchanged", () => {
+  const inv = resolveInvocation(["./gradlew", ":logic:logicTest", "--console=plain"], {
+    platform: "linux", cwd: "/repo/android",
+  });
+  assert.deepStrictEqual(inv, { command: "./gradlew :logic:logicTest --console=plain", shell: true });
+});
+
+test("win32: other commands keep the shell join rather than the gradlew mapping", () => {
+  const inv = resolveInvocation(["node", "-e", "1"], { platform: "win32", cwd: WIN_ANDROID });
+  assert.deepStrictEqual(inv, { command: "node -e 1", shell: true });
+});
+
+test("cmdQuote leaves simple words bare and quotes anything with spaces", () => {
+  assert.strictEqual(cmdQuote(":logic:logicTest"), ":logic:logicTest");
+  assert.strictEqual(cmdQuote("C:\\a b\\c"), '"C:\\a b\\c"');
+  assert.strictEqual(cmdQuote(""), '""');
+});
+
+test("cmdQuote refuses arguments cmd.exe cannot quote safely", () => {
+  assert.throws(() => cmdQuote('a"b'), /cannot quote safely/);
+  assert.throws(() => cmdQuote("50%"), /cannot quote safely/);
+  assert.throws(() => cmdQuote("a!b"), /cannot quote safely/);
 });
