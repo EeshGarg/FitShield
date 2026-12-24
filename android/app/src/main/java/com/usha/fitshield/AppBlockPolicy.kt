@@ -85,11 +85,11 @@ object AppBlockPolicy {
 
     /** `passDailyLimit`: unlocks per local day, 0 = off (default), 1-20. */
     fun dailyLimit(context: Context): Int =
-        PassLimit.clamp(int(prefs(context), "passDailyLimit", 0), PassLimit.MAX_DAILY_LIMIT)
+        PassLimitChange.effective(prefs(context), System.currentTimeMillis()).limit
 
     /** `passCooldownMinutes`: least time between unlocks, 0 = off (default), up to 240. */
     fun cooldownMinutes(context: Context): Int =
-        PassLimit.clamp(int(prefs(context), "passCooldownMinutes", 0), PassLimit.MAX_COOLDOWN_MINUTES)
+        PassLimitChange.effective(prefs(context), System.currentTimeMillis()).cooldown
 
     /** Whether an unlock would be allowed right now, and what to show. Read-only. */
     fun unlockGate(context: Context): PassLimit.Verdict = PassLimit.evaluate(
@@ -224,7 +224,8 @@ object AppBlockPolicy {
             val edit = p.edit()
                 .putString(KEY_UNLOCKS, pruned.toString())
                 .putString(KEY_UNLOCK_ANCHORS, newAnchors.toString())
-            if (limit > 0 || cooldown > 0) {
+            // A pending loosening counts too: the limit is still in force until it lands.
+            if (limit > 0 || cooldown > 0 || PassLimitChange.read(p, now).pending != null) {
                 edit.putString(KEY_UNLOCK_LEDGER, JSONArray(PassLimit.append(ledger, now)).toString())
             }
             edit.apply()

@@ -88,7 +88,12 @@ class WebAppBridge(host: AppCompatActivity) {
     // ---- storage (backs fitshield.storage) ----------------------------------
 
     @JavascriptInterface
-    fun storageGet(key: String): String? = prefs.getString(key, null)
+    fun storageGet(key: String): String? {
+        if (key in PassLimitChange.LIMIT_KEYS || key == PassLimitChange.KEY_PENDING) {
+            runCatching { PassLimitChange.effective(prefs, System.currentTimeMillis()) }
+        }
+        return prefs.getString(key, null)
+    }
 
     /**
      * Every key in [keysJson] in ONE bridge hop.
@@ -117,6 +122,8 @@ class WebAppBridge(host: AppCompatActivity) {
     fun storageGetMany(keysJson: String): String {
         val keys = runCatching { JSONArray(keysJson) }.getOrNull() ?: JSONArray()
         val out = JSONObject()
+        // A pending limit change that has come due lands before the settings are read.
+        runCatching { PassLimitChange.effective(prefs, System.currentTimeMillis()) }
         for (i in 0 until keys.length()) {
             val key = keys.optString(i, "")
             if (key.isEmpty()) continue
@@ -130,6 +137,22 @@ class WebAppBridge(host: AppCompatActivity) {
     fun storageSet(key: String, value: String): String {
         // The consent record is written only by recordAccessibilityConsent().
         if (isPageProtected(key, value)) return report("storageSet", false, "protected_key")
+        if (key in PassLimitChange.LIMIT_KEYS) {
+            // Tighten now, loosen at the next local midnight (PassLimitChange).
+            return runCatching {
+                StatsStore.withWrite(false) {
+                    val editor = prefs.edit()
+                    val applied = PassLimitChange.apply(
+                        prefs, editor,
+                        if (key == PassLimitChange.KEY_LIMIT) value else null,
+                        if (key == PassLimitChange.KEY_COOLDOWN) value else null,
+                        System.currentTimeMillis()
+                    )
+                    if (applied) editor.apply()
+                    applied
+                }
+            }.fold({ if (it) ok("storageSet") else report("storageSet", false, "invalid_value") }, { report("storageSet", false, "save_failed") })
+        }
         return runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).apply() } }
             .fold({ ok("storageSet") }, { report("storageSet", false, "save_failed") })
     }
@@ -142,6 +165,21 @@ class WebAppBridge(host: AppCompatActivity) {
     @JavascriptInterface
     fun storageSetChecked(key: String, value: String): String {
         if (isPageProtected(key, value)) return report("storageSetChecked", false, "protected_key")
+        if (key in PassLimitChange.LIMIT_KEYS) {
+            val limited = runCatching {
+                StatsStore.withWrite(false) {
+                    val editor = prefs.edit()
+                    val applied = PassLimitChange.apply(
+                        prefs, editor,
+                        if (key == PassLimitChange.KEY_LIMIT) value else null,
+                        if (key == PassLimitChange.KEY_COOLDOWN) value else null,
+                        System.currentTimeMillis()
+                    )
+                    applied && editor.commit()
+                }
+            }.getOrDefault(false)
+            return if (limited) ok("storageSetChecked") else report("storageSetChecked", false, "save_failed")
+        }
         val written = runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).commit() } }.getOrDefault(false)
         return if (written) ok("storageSetChecked") else report("storageSetChecked", false, "save_failed")
     }
@@ -460,7 +498,7 @@ class WebAppBridge(host: AppCompatActivity) {
          */
         internal fun isPageProtected(key: String, value: String): Boolean =
             key.isEmpty() || key.length > MAX_PAGE_KEY || value.length > MAX_PAGE_VALUE ||
-                key == ACCESSIBILITY_CONSENT_KEY || key == "appUnlocks" || key == AppBlockPolicy.KEY_UNLOCK_ANCHORS || key == AppBlockPolicy.KEY_UNLOCK_LEDGER || key == "keepAliveEnabled" ||
+                key == ACCESSIBILITY_CONSENT_KEY || key == "appUnlocks" || key == AppBlockPolicy.KEY_UNLOCK_ANCHORS || key == AppBlockPolicy.KEY_UNLOCK_LEDGER || key == PassLimitChange.KEY_PENDING || key == "keepAliveEnabled" ||
                 StatsStore.isCounterKey(key)
 
         @Volatile
