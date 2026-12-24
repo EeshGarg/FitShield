@@ -12,6 +12,14 @@ messages.
 
 ## Both platforms
 
+- **"Custom sites" is the name everywhere.** The category, the add, remove and
+  already-listed messages and the settings text now say "custom sites" instead
+  of "custom URLs", in English and in every locale catalog.
+- **Translation corrections.** English words left inside Latin-script
+  translations, and English text filed as if translated, were replaced with
+  translations in many locales. Locale files are checked by
+  `npm run validate:hybrids` and `npm run validate:locales`.
+
 - **Readable text on any accent colour.** Accent-derived text and ink colours are
   now computed so that they reach a 4.5:1 contrast ratio against the surfaces
   they can sit on, for whatever accent a user picks. Presets that already passed
@@ -21,9 +29,9 @@ messages.
 ## Extension (Chrome, Firefox)
 
 - **Quick-add a custom site from the popup.** The popup has an "Add a custom
-  blocked URL" field and Add button (Enter also adds). It accepts a bare domain
+  site to block" field and Add button (Enter also adds). It accepts a bare domain
   or a pasted URL, using the same normaliser as Settings. A site already on the
-  list is re-enabled instead of duplicated. If the Custom URLs category was off,
+  list is re-enabled instead of duplicated. If the Custom sites category was off,
   it is turned on and the message says so, so the new site actually blocks. The
   list holds at most 500 custom sites: at the limit the popup says so and adds
   nothing. If storage fails, it says "Your blocklist was not changed."
@@ -31,6 +39,16 @@ messages.
   and trailing dots are stripped until the host settles, and malformed
   internationalised (punycode) domains are rejected instead of stored.
 - **"What's new" badge spacing is correct in right-to-left languages.**
+
+- **Pass and schedule state is re-checked every 15 minutes.** A repeating alarm
+  (`fitshieldSafetyRefresh`) makes the worker recompute its rules and re-arm the
+  pass-expiry and schedule alarms, so a timezone change or a clock jump, which
+  no stored setting announces, can leave a wrong block state for at most one
+  period. The rule write is skipped when nothing changed. No new permission:
+  `alarms` was already requested.
+- **Ending passes wins over a pass being granted.** If "end passes" lands while
+  a pass is still being written, the grant is dropped and reported as not
+  granted (`ok: false`, reason `revoked`) and not counted as a pass used.
 
 - **Settings jump navigation.** A row of links at the top of Settings jumps to
   each section (stats, blocking options, friction, schedule, kitchen, backup and
@@ -67,6 +85,16 @@ messages.
   opening system settings now report whether they worked: a failed save is
   reverted in the UI and announced, and a failure the page cannot show becomes a
   toast. Success is left to the system rather than shown twice.
+- **Import and export are hardened.** Import reads at most 2 MB, accepts at
+  most 500 keys, limits nested values (depth 8, 20,000 nodes, 2,000-character
+  strings; a field over a limit is rejected whole), strips control and
+  bidirectional-override characters and drops prototype-pollution keys. A
+  `customSites` list over 500 entries is truncated to 500 instead of rejecting
+  the field. Export is read back byte for byte and a failed or partial file is
+  deleted. The page can no longer write the accessibility consent, `appUnlocks`,
+  `keepAliveEnabled` or the interruption counters through either bridge, nor
+  keys over 200 characters or values over 2 MB, and the WebView loads only the
+  bundled `appassets.androidplatform.net/assets/` origin.
 - **Export saves a file.** Export now opens the system "save as" document
   picker and writes `fitshield-settings.json` where you choose, then reads it
   back to confirm it was written. If the device has no picker it falls back to

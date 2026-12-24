@@ -27,28 +27,28 @@
     "message": "View Blockeralist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Timerns längd"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Fortsätt appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Egna sekunder"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long webbplatser stay open after the timer ends."
+    "message": "Välj hur länge webbplatser förblir öppna efter att timern tar slut."
   },
   "customMinutesLabel": {
-    "message": "Custom minutr"
+    "message": "Egna minuter"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Starttid"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Sluttid"
   },
   "scheduleDefaultSummary": {
-    "message": "Blockeraerareing will follow your daily schema when this is enabled."
+    "message": "Blockering följer ditt dagliga schema när detta är aktiverat."
   },
   "currentScheduleSummary": {
     "message": "Aktuell schema: $1."
@@ -72,34 +72,34 @@
     "message": "FitShield blockeraerare"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategori blockeraing"
+    "message": "Land- och kategoriblockering"
   },
   "popupMetadataSubtitle": {
-    "message": "Blockera whole groups of webbplatser by land or food kategori."
+    "message": "Blockera hela grupper av webbplatser efter land eller matkategori."
   },
   "popupDeliveryLabel": {
     "message": "Leveranssidor"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Beställningsdomäner för leverans."
   },
   "popupFastFoodLabel": {
     "message": "Snabbmatsidor"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Beställningsdomäner för stora kedjor."
   },
   "popupCustomLabel": {
-    "message": "Anpassade URL:er"
+    "message": "Egna webbplatser"
   },
   "popupCustomSubtitle": {
-    "message": "Lägg till your own webbplatser and disable them individually."
+    "message": "Lägg till egna webbplatser och inaktivera dem en och en."
   },
   "popupScheduleLabel": {
     "message": "Blockera only during schemad hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Användful for meal budgets, late-night ordering, or work hours."
+    "message": "Användbart för matbudgetar, sena beställningar eller arbetstider."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Blockeraerareing resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Blockeralist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual webbplatser on or off, and add your own domains."
+    "message": "Välj vilka inbyggda grupper som är aktiva, slå på eller av enskilda webbplatser och lägg till egna domäner."
   },
   "deliverySitesHeading": {
     "message": "Leveranssidor"
@@ -135,67 +135,67 @@
     "message": "Snabbmatsidor"
   },
   "customUrlsHeading": {
-    "message": "Anpassade URL:er"
+    "message": "Egna webbplatser"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Lägg till your own domains and disable them individually."
+    "message": "Lägg till egna domäner och inaktivera dem en och en."
   },
   "showSitesButton": {
-    "message": "Visa Sites"
+    "message": "Visa webbplatser"
   },
   "hideSitesButton": {
-    "message": "Dölj Sites"
+    "message": "Dölj webbplatser"
   },
   "showUrlsButton": {
-    "message": "Visa URLs"
+    "message": "Visa webbplatser"
   },
   "hideUrlsButton": {
-    "message": "Dölj URLs"
+    "message": "Dölj webbplatser"
   },
   "deliveryToggleTitle": {
-    "message": "Aktivera delivery webbplats blockeraing"
+    "message": "Aktivera blockering av leveranssidor"
   },
   "fastFoodToggleTitle": {
-    "message": "Aktivera fast food webbplats blockeraing"
+    "message": "Aktivera blockering av snabbmatsidor"
   },
   "customToggleTitle": {
-    "message": "Aktivera custom URL blockeraing"
+    "message": "Aktivera blockering av egna webbplatser"
   },
   "addCustomUrlLabel": {
-    "message": "Lägg till a custom blockeraed URL"
+    "message": "Lägg till en egen webbplats att blockera"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blockeraed across all pages."
+    "message": "Poster normaliseras till domäner och blockeras på alla sidor."
   },
   "customEmptyDefault": {
     "message": "Inga egna blockerade webbplatser än. Lägg till en domän som example.com ovan för att börja blockera den."
   },
   "customNoMatch": {
-    "message": "No anpassade URL:er match this search."
+    "message": "Inga egna webbplatser matchar den här sökningen."
   },
   "emptyDeliverySearch": {
-    "message": "No leveranssidor match this search."
+    "message": "Inga leveranssidor matchar den här sökningen."
   },
   "emptyFastFoodSearch": {
-    "message": "No snabbmatsidor match this search."
+    "message": "Inga snabbmatsidor matchar den här sökningen."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 matchade \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blockeralist, so it has been re-enabled."
+    "message": "$1 finns redan i dina egna webbplatser och har därför aktiverats igen."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blockeralist."
+    "message": "$1 lades till i dina egna webbplatser."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blockeralist."
+    "message": "$1 togs bort från dina egna webbplatser."
   },
   "metadataHeading": {
-    "message": "Country & Category Blockeraerareing"
+    "message": "Land- och kategoriblockering"
   },
   "metadataIntro": {
-    "message": "Blockera whole groups of webbplatser by the land a brand operates in or the kind of food it serves. These blockeras add to your existing webbplats and custom-URL blockeras."
+    "message": "Blockera hela grupper av webbplatser efter landet ett varumärke verkar i eller vilken typ av mat det serverar. Dessa blockeringar läggs till dina befintliga webbplats- och egna webbplatsblockeringar."
   },
   "blockByCountryLabel": {
     "message": "Blockera efter land"
@@ -210,7 +210,7 @@
     "message": "Snabbåtkomst — länder"
   },
   "countryQuickEmpty": {
-    "message": "Aktivera a land from search to pin it here."
+    "message": "Aktivera ett land från sökningen för att fästa det här."
   },
   "blockByCategoryLabel": {
     "message": "Blockera efter kategori"
@@ -225,28 +225,28 @@
     "message": "Snabbåtkomst — kategorier"
   },
   "categoryQuickEmpty": {
-    "message": "Aktivera a kategori from search to pin it here."
+    "message": "Aktivera en kategori från sökningen för att fästa den här."
   },
   "noCountriesMatch": {
-    "message": "No länder match that search."
+    "message": "Inga länder matchar den sökningen."
   },
   "noCategoriesMatch": {
-    "message": "No kategorier match that search."
+    "message": "Inga kategorier matchar den sökningen."
   },
   "languageHeading": {
     "message": "Språk"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Visningsspråk"
   },
   "languageHint": {
-    "message": "Sök for a language and select it. Choose System default to follow your browser."
+    "message": "Sök efter ett språk och välj det. Välj Systemstandard för att följa din webbläsare."
   },
   "languageSearchPlaceholder": {
     "message": "Sök språk…"
   },
   "currentLanguageHead": {
-    "message": "Aktuell language"
+    "message": "Aktuellt språk"
   },
   "languageUseButton": {
     "message": "Använd"
@@ -255,7 +255,7 @@
     "message": "Aktiv"
   },
   "languageSystem": {
-    "message": "System default"
+    "message": "Systemstandard"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Blockeraerareing"
   },
   "mbChipRemoveAria": {
-    "message": "Ta bort $1 from quick access"
+    "message": "Ta bort $1 från snabbåtkomst"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +279,7 @@
     "message": "Återställ Tema"
   },
   "systemThemeLabel": {
-    "message": "System theme"
+    "message": "Systemtema"
   },
   "themeSystem": {
     "message": "System"
@@ -315,7 +315,7 @@
     "message": "Popupbredd"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blockeralists and docs moving."
+    "message": "Om FitShield hjälpte dig att undvika en onödig leveransbeställning hjälper valfritt stöd till att hålla blockeringslistor och dokumentation igång."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -336,7 +336,7 @@
     "message": "Importera data och inställningar"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Inställningar exporterade."
   },
   "blockReasonDomain": {
     "message": "Webbplats"
@@ -381,7 +381,7 @@
     "message": "Återställ blockering"
   },
   "resetBlockingHint": {
-    "message": "Timers, schema, webbplatsväxlar, egna URL:er och land-/kategoriblock."
+    "message": "Timers, schema, webbplatsväxlar, egna webbplatser och land-/kategoriblock."
   },
   "resetAppearanceButton": {
     "message": "Återställ utseende"
@@ -411,7 +411,7 @@
     "message": "Fabriksåterställa FitShield? Detta raderar alla inställningar, egna webbplatser och statistik på den här enheten. Kan inte ångras."
   },
   "confirmRemoveCustomSite": {
-    "message": "Ta bort $1 från din egna blockeringslista?"
+    "message": "Ta bort $1 från dina egna webbplatser?"
   },
   "resetDoneNotice": {
     "message": "Klart. Läser om…"
@@ -429,7 +429,7 @@
     "message": "Välj ditt språk"
   },
   "welcomeLangBody": {
-    "message": "Detta ställer in språket för FitShields popup, inställningar och blockeringsskärm."
+    "message": "Detta ställer in språket för FitShields popup, inställningar och blockeringssida."
   },
   "welcomeThemeTitle": {
     "message": "Välj ett tema"
@@ -612,7 +612,7 @@
     "message": "Du öppnade"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 lades till och Egna URL:er slogs på så att den blockeras."
+    "message": "$1 lades till och Egna webbplatser slogs på så att den blockeras."
   },
   "customSiteSaveFailed": {
     "message": "Det gick inte att spara webbplatsen. Din blockeringslista ändrades inte."

@@ -149,10 +149,11 @@ explicit do-not-edit list.
 | `privacy-security-engineer` | `extension/fitshield-core.js`, `extension/background.js`, the engine support modules (`backup.js`, `preferences.js`, `blocklist.js`, `blocklist-records.js`, `browser-shim.js`), `extension/manifest.json` permissions and wiring, `FS Engine/**` (canonical engine source), Android Kotlin `android/app/src/main/java/**` and `android/app/src/androidTest/**`, `AndroidManifest.xml`, `android/app/build.gradle`, `android/build.gradle` |
 | `build-infrastructure-engineer` | `build.js`, `tools/**` (except the locale tools above), `test/**`, `package.json` (except `version`), `.github/**`, `.gitignore`, Gradle wrapper and settings files (`android/gradle.properties`, `android/settings.gradle`, `android/gradlew*`, `android/gradle/wrapper/**`); runs generators for synced and generated copies (`extension/blocklists`, `extension/data`, `android/app/src/main/assets/android-packages.json`, and the copied files in `android/app/src/main/assets/web/`) |
 | `release-engineer` | `changelog/**`, version fields (`package.json` `version`, `extension/manifest.json` `version`), and all documentation not listed against another lane: `docs/**` (except `docs/LOCALIZATION.md` and `docs/history/**`), root `DevOps.md`, root `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CONSUMERS.md`, `LICENSE`, `DATA_LICENSE.md`, `BRANDING_LICENSE.md`, `android/README.md`, `brand/**` |
-| `qa-engineer` | adversarial verification; adds new files under `test/**` only (edits to existing tests go to `build-infrastructure-engineer`) |
+| `qa-engineer` | verification of a finished lane's claims; adds new files under `test/**` only (edits to existing tests go to `build-infrastructure-engineer`) |
+| `breaker-engineer` | proactive, continuous adversarial testing: breaks the software (hostile inputs; race, restart, clock, quota and storage-failure scenarios; platform quirks), never the repository; adds new failing-case tests and repros under `test/**` only and reports defects to the owning lane |
 | `repository-historian` | `docs/history/**` (including `LESSONS.md`): architecture and decision history, institutional continuity |
 | `git-historian` | nothing tracked — read-only analysis of commits, regressions, reverts and deleted implementations; hands findings to `repository-historian` and the owning lane |
-| `efficiency-engineer` | nothing tracked — measures build, test, runtime and agent cost and hands measured proposals to the owning lane |
+| `efficiency-engineer` | nothing tracked — measures build, test, runtime, agent and development-machine (RAM, CPU, disk) cost and hands measured proposals to the owning lane |
 | `storage-engineer` | nothing tracked — audits repository and working-copy storage; may delete only untracked, regenerable local artifacts after verifying they can be regenerated |
 
 Every file under `docs/` has exactly one owner: `docs/LOCALIZATION.md` belongs to
@@ -227,7 +228,14 @@ A green suite is necessary, not sufficient. Reason about behaviour.
 - **Never silently reset user data.** Migrations are idempotent, versioned, and
   safe on missing or malformed input.
 - **Scope discipline.** FitShield is a blocker and a decision-friction tool. It is
-  not a fitness app, calorie tracker, meal planner, or social product.
+  not a fitness app, calorie tracker, meal planner, or social product. The shipped
+  extension and Android app stay in that scope.
+- **Workout-tracker exploration.** As of 2026-12-24 the owner authorizes exploring
+  a free, open-source, local-first workout tracker (exercises, sets, reps, weight,
+  routines, history, personal records) on `rapid-fire/...` experiment branches
+  only. It obeys every invariant (no network, telemetry, accounts or dependencies,
+  no new extension permissions, no silent data loss) and merges to `main` only on
+  an owner decision about where it lives (inside FitShield or a sibling app).
 
 ---
 
@@ -256,6 +264,26 @@ compatibility; installation and updates; documentation; and release maturity.
 - **Repeated reasoning becomes a mechanism.** When the same check or fix is done
   by hand twice, turn it into a script, test or validator.
 - **Routine reports are not stopping points.** Report, then continue.
+- **Adversarial testing is a standing lane.** `breaker-engineer` hunts fault
+  lines continuously; a reproduced fault is work for the owning lane (§1).
+- **Concurrency is earned.** Add multithreading or parallelism only with a
+  measured baseline, before/after numbers, bounded concurrency, cancellation and
+  error handling, and regression tests; stay sequential when that is faster or
+  more reliable. Findings go in [`docs/PARALLELISM.md`](docs/PARALLELISM.md).
+- **Native Linux.** The dev toolchain (`npm test`, `npm run validate`,
+  `npm run build`, the Android build) must run natively on Linux and be verified
+  there (CI's Linux jobs count; a local Linux run where available), not assumed.
+- **Machine health.** Respect the RAM ceiling before heavy runs, prefer bounded
+  adaptive concurrency, leave no idle daemons (Gradle, browsers) behind, and keep
+  scratch output inside the repo's ignored folders, never beside it.
+- **Experiments are isolated and archived.** Alternative architectures live on
+  isolated branches with reproducible benchmarks; a finished experiment is
+  archived by pushing the branch and then deleting the local copies.
+- **Automation surfaces stay local.** CLI, API and MCP access may be added where
+  safe and local-only; it never adds network access, telemetry or permissions to
+  the product.
+- **Architectural debt that blocks more advanced work is prioritised**, not
+  deferred.
 
 ## 8. Release maturity
 

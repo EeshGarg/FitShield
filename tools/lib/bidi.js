@@ -102,18 +102,6 @@ function liveCount() {
   return liveProcs.size;
 }
 
-/** Ask the OS for a free loopback port; parallel runs cannot share a pid-derived one. */
-function freePort() {
-  return new Promise((resolve, reject) => {
-    const server = require("net").createServer();
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => {
-      const { port } = server.address();
-      server.close(() => resolve(port));
-    });
-  });
-}
-
 // One WebSocket attempt, bounded: an upgrade that a loaded machine never
 // completes neither opens nor errors, and awaiting it unbounded hangs forever.
 function openSocket(url, timeoutMs) {
@@ -214,10 +202,14 @@ async function launchFirefox({
     throw error;
   }
 
-  // Ask the OS for a free port. A pid-derived one collided when several runs
-  // started at once, and a run that connected to ANOTHER run's Firefox then
-  // fought it for the BiDi session.
-  const chosen = port || (await freePort());
+  // Port 0: Firefox binds a free port itself and announces the one it got on
+  // stderr ("WebDriver BiDi listening on ws://127.0.0.1:PORT"). Picking a port
+  // here and releasing it before Firefox bound it was a check-then-use race:
+  // under parallel suites a second launch could be answered by ANOTHER
+  // harness's Firefox and the two sessions then discarded each other's
+  // contexts. Reading the port from our own child's stderr removes the race.
+  // An explicit `port` (tests with a stand-in server) is used as given.
+  let chosen = port || 0;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "fs-bidi-"));
   let proc = null;
   let ws = null;
@@ -290,6 +282,10 @@ async function launchFirefox({
   if (proc.stderr) {
     proc.stderr.on("data", (chunk) => {
       stderr = (stderr + chunk.toString()).slice(-4000);
+      if (!chosen) {
+        const m = /WebDriver BiDi listening on ws:\/\/[^\s:]+:(\d+)/.exec(stderr);
+        if (m) chosen = Number(m[1]);
+      }
     });
   }
 
@@ -299,6 +295,16 @@ async function launchFirefox({
   // The Remote Agent needs a moment; retry the socket rather than guessing one
   // sleep long enough for every machine. Each attempt and the whole phase are bounded.
   for (;;) {
+    if (!chosen) {
+      if (exited === null && Date.now() <= startupDeadline) {
+        await sleep(100);
+        continue;
+      }
+      if (exited === null) {
+        throw new Error(`Firefox never announced its BiDi port within ${startupTimeoutMs}ms (step: port announce).\n${stderr}`);
+      }
+    }
+
     if (exited !== null) {
       throw new Error(`Firefox exited (${exited}) before the Remote Agent answered on ${chosen}.\n${stderr}`);
     }
@@ -437,6 +443,65 @@ async function launchFirefox({
     }
   }
 
+  async function topLevel() {
+    try {
+      const { contexts } = await send("browsingContext.getTree", {});
+      // A context without an id is a half-built window; it cannot anchor anything.
+      return (contexts || []).map((c) => c.context).filter((id) => typeof id === "string" && id);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  // Anchor on a real, id-bearing top-level context. Right after start-up the
+  // initial window can still be half-built (no id), and an unanchored session
+  // is exactly the one a later close/discard can leave without any window.
+  let anchor = null;
+  for (const until = Date.now() + 15000; !anchor && Date.now() < until; ) {
+    anchor = (await topLevel())[0] || null;
+    if (!anchor) await sleep(250);
+  }
+  if (!anchor) {
+    try {
+      const made = await send("browsingContext.create", { type: "tab" });
+      anchor = typeof made.context === "string" && made.context ? made.context : null;
+    } catch (_) {
+      /* handled just below */
+    }
+  }
+  if (!anchor) {
+    // A Firefox that came up wedged (windows without ids, every create discarded)
+    // never recovers; fail the launch so the caller starts a fresh browser.
+    throw new Error(`Firefox started without a usable top-level browsing context (step: anchor)${await diagnostics()}`);
+  }
+  let windowsOpened = 0;
+
+  async function diagnostics() {
+    let tree = "unavailable";
+    try {
+      const { contexts } = await send("browsingContext.getTree", {}, 5000);
+      tree = JSON.stringify((contexts || []).map((c) => [String(c.context).slice(0, 8), c.url]));
+    } catch (e) {
+      tree = `getTree failed: ${e.message}`;
+    }
+    return `\n  [bidi diagnostics] anchor=${anchor} firefoxPid=${proc && proc.pid} port=${chosen} topLevel=${tree}`;
+  }
+
+  async function reanchor(forceWindow) {
+    const alive = forceWindow ? [] : await topLevel();
+    if (alive.length) return alive[0];
+    // Bounded: a wedged Firefox answers every create with a null context, and an
+    // unbounded loop used to leak a window per retry.
+    if (windowsOpened >= 2) return null;
+    windowsOpened += 1;
+    try {
+      const { context } = await send("browsingContext.create", { type: "window" });
+      return typeof context === "string" && context ? context : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   return {
     send,
     geckoId,
@@ -446,21 +511,39 @@ async function launchFirefox({
     settleConsole: () => Promise.all(originLookups.splice(0)),
     url: (page) => `moz-extension://${uuid}/${page}`,
     async newPage() {
-      // Creating a tab is idempotent in effect (a failed create opens nothing),
-      // and right after startup under load Firefox can answer with an error
-      // while its first browser window is still being set up. Retry only
-      // error responses, for a bounded time, and surface the last real error.
+      // Tabs are created next to an ANCHOR: the session's initial top-level
+      // context, which page.close() never closes. Without a reference Firefox
+      // opens the tab in the "current" window; once that window is gone every
+      // create fails with "no such frame DiscardedBrowsingContextError". If the
+      // anchor is discarded anyway, re-anchor on any surviving top-level
+      // context, or open a fresh window. A generic error response (first window
+      // still being set up under load) is retried for a bounded time.
       const createDeadline = Date.now() + 20000;
       let context;
+      let discarded = 0;
 
       for (;;) {
         try {
-          ({ context } = await send("browsingContext.create", { type: "tab" }));
+          const params = { type: "tab" };
+          if (anchor) params.referenceContext = anchor;
+          ({ context } = await send("browsingContext.create", params));
+          if (typeof context !== "string" || !context) {
+            throw new Error("browsingContext.create: no such frame (Firefox answered without a context id)");
+          }
           break;
         } catch (error) {
           const answered = /^browsingContext\.create: /.test(error.message);
-          if (!answered || Date.now() > createDeadline) throw error;
-          await sleep(500);
+          if (!answered || Date.now() > createDeadline) {
+            if (answered) error.message += await diagnostics();
+            throw error;
+          }
+          if (/no such frame|Discarded|does no longer exist/i.test(error.message)) {
+            // First re-anchor on a surviving context; if that is discarded too
+            // (startup window swap), open a fresh window instead.
+            discarded += 1;
+            anchor = await reanchor(discarded > 1);
+          }
+          await sleep(discarded ? 250 : 500);
         }
       }
 

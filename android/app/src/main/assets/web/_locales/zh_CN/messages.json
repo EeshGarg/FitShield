@@ -102,7 +102,7 @@
     "message": "主要连锁点单域名。"
   },
   "popupCustomLabel": {
-    "message": "自定义网址"
+    "message": "自定义网站"
   },
   "popupCustomSubtitle": {
     "message": "添加你自己的网站并可单独停用。"
@@ -150,7 +150,7 @@
     "message": "快餐网站"
   },
   "customUrlsHeading": {
-    "message": "自定义网址"
+    "message": "自定义网站"
   },
   "customUrlsSettingsSubtitle": {
     "message": "添加你自己的域名并可单独停用。"
@@ -162,10 +162,10 @@
     "message": "隐藏网站"
   },
   "showUrlsButton": {
-    "message": "显示网址"
+    "message": "显示网站"
   },
   "hideUrlsButton": {
-    "message": "隐藏网址"
+    "message": "隐藏网站"
   },
   "deliveryToggleTitle": {
     "message": "启用外卖网站屏蔽"
@@ -174,10 +174,10 @@
     "message": "启用快餐网站屏蔽"
   },
   "customToggleTitle": {
-    "message": "启用自定义网址屏蔽"
+    "message": "启用自定义网站屏蔽"
   },
   "addCustomUrlLabel": {
-    "message": "添加要屏蔽的自定义网址"
+    "message": "添加要屏蔽的自定义网站"
   },
   "customSitePlaceholder": {
     "message": "example.com 或 https://example.com"
@@ -189,7 +189,7 @@
     "message": "还没有自定义拦截的网站。在上方添加像 example.com 这样的域名即可开始拦截。"
   },
   "customNoMatch": {
-    "message": "没有与此搜索匹配的自定义网址。"
+    "message": "没有与此搜索匹配的自定义网站。"
   },
   "emptyDeliverySearch": {
     "message": "没有与此搜索匹配的外卖网站。"
@@ -204,19 +204,19 @@
     "message": "该网址似乎尚不有效。请尝试类似 example.com 的域名。"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 已在屏蔽列表中，因此已重新启用。"
+    "message": "$1 已在你的自定义网站中，因此已重新启用。"
   },
   "addedToBlocklist": {
-    "message": "$1 已添加到自定义屏蔽列表。"
+    "message": "已将 $1 添加到你的自定义网站。"
   },
   "removedFromBlocklist": {
-    "message": "$1 已从自定义屏蔽列表中移除。"
+    "message": "已将 $1 从你的自定义网站中移除。"
   },
   "metadataHeading": {
     "message": "按国家和类别屏蔽"
   },
   "metadataIntro": {
-    "message": "按品牌运营所在的国家或其提供的食品种类整组屏蔽网站。这些屏蔽会叠加在你现有的网站和自定义网址屏蔽之上。"
+    "message": "按品牌运营所在的国家或其提供的食品种类整组屏蔽网站。这些屏蔽会叠加在你现有的网站和自定义网站屏蔽之上。"
   },
   "blockByCountryLabel": {
     "message": "按国家屏蔽"
@@ -459,7 +459,7 @@
     "message": "重置拦截设置"
   },
   "resetBlockingHint": {
-    "message": "计时器、计划、网站开关、自定义网址，以及国家/类别拦截。"
+    "message": "计时器、计划、网站开关、自定义网站，以及国家/类别拦截。"
   },
   "resetAppearanceButton": {
     "message": "重置外观"
@@ -489,7 +489,7 @@
     "message": "将 FitShield 恢复出厂设置？这会清除本设备上的所有设置、自定义网站和统计。无法撤销。"
   },
   "confirmRemoveCustomSite": {
-    "message": "将 $1 从你的自定义拦截列表中移除？"
+    "message": "要将 $1 从你的自定义网站中移除吗？"
   },
   "resetDoneNotice": {
     "message": "完成。正在重新加载…"
@@ -690,7 +690,7 @@
     "message": "。"
   },
   "quickAddEnabledCategory": {
-    "message": "已添加 $1，并已开启自定义 URL，使其被屏蔽。"
+    "message": "已添加 $1，并已开启自定义网站，使其被屏蔽。"
   },
   "customSiteSaveFailed": {
     "message": "无法保存该网站。你的屏蔽列表未更改。"
