@@ -104,15 +104,29 @@ test("passes stored as junk never grant access", async () => {
 
 test(
   "a tampered pass record with an absurd lifetime does not unblock a site for years",
-  { todo: "DEFECT: normalizePass/activePasses (fitshield-core.js ~770-835) accept any finite expiresAt+maxDurationMs; a stored {scope:'all'|'site', expiresAt: now+1e15} pass is honoured. Fix: clamp expiresAt-createdAt to <= 1440 min (createPass cap) in normalizePass. Owner: privacy-security-engineer" },
   async () => {
     const n = Date.now();
     const forged = [{ id: "f", scope: "site", target: "doordash.com", createdAt: n, expiresAt: n + 1e15, maxDurationMs: 1e15 }];
     const bg = loadBackground({ passes: forged });
     await bg.context.queueRefreshBlockingState();
-    assert.ok(hasDomain(bg.rules(), "doordash.com"));
+    // Created just now, so it is honoured for at most the createPass cap (24h)...
+    assert.ok(!hasDomain(bg.rules(), "doordash.com"));
+    const kept = bg.store.passes;
+    assert.equal(kept.length, 1);
+    assert.ok(kept[0].expiresAt - kept[0].createdAt <= 1440 * 60 * 1000, "stored lifetime is clamped");
+    assert.ok(kept[0].maxDurationMs <= 1440 * 60 * 1000);
+    // ...and is gone a little over a day later, not years later.
+    assert.equal(core.activePasses(kept, n + 1441 * 60 * 1000).length, 0);
   }
 );
+
+test("a stored pass with an unrecognised scope is dropped, not downgraded to a site pass", () => {
+  const n = Date.now();
+  const rec = { id: "s", target: "doordash.com", createdAt: n, expiresAt: n + 60000, maxDurationMs: 60000 };
+  assert.equal(core.activePasses([{ ...rec, scope: "everything" }], n + 1).length, 0);
+  assert.equal(core.activePasses([{ ...rec }], n + 1).length, 0);
+  assert.equal(core.activePasses([{ ...rec, scope: "site" }], n + 1).length, 1);
+});
 
 test("a 200k-entry passes array and a 1M-entry customSites array are bounded, not fatal", async () => {
   const big = Array.from({ length: 200000 }, (_, i) => ({ id: "p" + i, scope: "site", target: "a" + i + ".com", createdAt: 1, expiresAt: 2 }));
