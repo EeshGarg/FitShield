@@ -611,6 +611,34 @@
     return candidates.length > 0 ? Math.min(...candidates) : null;
   }
 
+  // The next moment blocking actually STARTS under this schedule, or null. Not
+  // the same as nextScheduleBoundary, which proposes every window edge on every
+  // day as a moment the answer COULD change (cheap to wake the worker at, wrong
+  // to show a person): for a weekday-only window seen on Friday evening it
+  // returns Saturday 09:00, when nothing happens. This walks those boundaries
+  // until one is active. Bounded: each step moves forward by at least a minute,
+  // and there are at most a few edges per window per day over the 8-day search.
+  function nextScheduleStart(schedule, now) {
+    const at = now instanceof Date ? now : new Date();
+    let cursor = at;
+
+    for (let step = 0; step < 512; step += 1) {
+      const boundary = nextScheduleBoundary(schedule, cursor);
+
+      if (boundary === null || boundary <= cursor.getTime()) {
+        return null;
+      }
+
+      if (evaluateSchedule(schedule, new Date(boundary)).active) {
+        return boundary;
+      }
+
+      cursor = new Date(boundary);
+    }
+
+    return null;
+  }
+
   // Local midnight after `now` — the anchor for "until tomorrow" everywhere.
   function nextLocalMidnight(now) {
     const at = now instanceof Date ? now : new Date();
@@ -2200,6 +2228,7 @@
     evaluateSchedule,
     scheduleOverrideActive,
     nextScheduleBoundary,
+    nextScheduleStart,
     nextLocalMidnight,
     schedulePresetValues,
     copyScheduleDay,
