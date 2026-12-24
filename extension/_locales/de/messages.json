@@ -997,5 +997,11 @@
   },
   "diagTestNoAnswer": {
     "message": "Der Hintergrunddienst von FitShield hat nicht geantwortet: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield hat geantwortet, aber die Diagnose ist unvollständig, daher kann diese Seite nicht bestätigen, dass es funktioniert. Klicke auf Aktualisieren, um es erneut zu versuchen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Deine gespeicherten Einstellungen konnten nicht gelesen werden. Es werden die Standardeinstellungen angezeigt."
   }
 }

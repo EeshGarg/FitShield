@@ -724,5 +724,11 @@
   },
   "backupHeading": {
     "message": "Copiere de rezervă și restaurare"
+  },
+  "diagIncomplete": {
+    "message": "FitShield a răspuns, dar diagnosticarea este incompletă, așa că această pagină nu poate confirma că funcționează. Apasă Reîmprospătează pentru a încerca din nou."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Setările salvate nu au putut fi citite. Se afișează setările implicite."
   }
 }

@@ -808,5 +808,11 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShield 的后台服务没有响应：$1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield 已响应，但诊断信息不完整，因此此页面无法确认它是否正常工作。请按“刷新”重试。"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "无法读取你保存的设置。正在显示默认设置。"
   }
 }

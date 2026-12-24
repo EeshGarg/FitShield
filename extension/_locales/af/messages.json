@@ -718,5 +718,11 @@
   },
   "backupHeading": {
     "message": "Rugsteun en herstel"
+  },
+  "diagIncomplete": {
+    "message": "FitShield het geantwoord, maar die diagnostiek is onvolledig, so hierdie bladsy kan nie bevestig dat dit werk nie. Druk Herlaai om weer te probeer."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Kon nie jou gestoorde instellings lees nie. Verstekwaardes word gewys."
   }
 }

@@ -985,5 +985,11 @@
   },
   "diagTestNoAnswer": {
     "message": "שירות הרקע של FitShield לא הגיב: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield הגיב, אך האבחון חלקי, ולכן הדף הזה אינו יכול לאשר שהוא פועל. לחץ על רענון כדי לנסות שוב."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "לא ניתן היה לקרוא את ההגדרות השמורות שלך. מוצגות הגדרות ברירת המחדל."
   }
 }

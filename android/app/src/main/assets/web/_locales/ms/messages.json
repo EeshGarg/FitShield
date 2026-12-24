@@ -985,5 +985,11 @@
   },
   "backupHeading": {
     "message": "Sandaran & pemulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield telah bertindak balas, tetapi diagnostik tidak lengkap, jadi halaman ini tidak dapat mengesahkan bahawa ia berfungsi. Tekan Muat semula untuk mencuba lagi."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Tidak dapat membaca tetapan tersimpan anda. Memaparkan tetapan lalai."
   }
 }

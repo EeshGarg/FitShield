@@ -937,5 +937,11 @@
   },
   "backupHeading": {
     "message": "Cadangan & pamulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ngawaler, tapi diagnostikna teu lengkep, jadi kaca ieu teu bisa mastikeun yén éta jalan. Pencét Segerkeun pikeun nyobian deui."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Teu bisa maca setélan nu disimpen. Nembongkeun setélan baku."
   }
 }

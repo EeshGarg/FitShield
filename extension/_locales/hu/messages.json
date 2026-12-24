@@ -718,5 +718,11 @@
   },
   "backupHeading": {
     "message": "Biztonsági mentés és visszaállítás"
+  },
+  "diagIncomplete": {
+    "message": "A FitShield válaszolt, de a diagnosztika hiányos, ezért ez az oldal nem tudja megerősíteni, hogy működik. A újrapróbáláshoz nyomd meg a Frissítés gombot."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Nem sikerült beolvasni a mentett beállításaidat. Az alapértelmezett beállítások láthatók."
   }
 }

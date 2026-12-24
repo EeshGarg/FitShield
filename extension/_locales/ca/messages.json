@@ -718,5 +718,11 @@
   },
   "backupHeading": {
     "message": "Còpia de seguretat i restauració"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ha respost, però els diagnòstics són incomplets, així que aquesta pàgina no pot confirmar que funciona. Prem Actualitza per tornar-ho a provar."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "No s'han pogut llegir els teus paràmetres desats. Es mostren els valors per defecte."
   }
 }

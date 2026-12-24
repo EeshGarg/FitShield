@@ -790,5 +790,11 @@
   },
   "backupHeading": {
     "message": "Sauvegarde et restauration"
+  },
+  "diagIncomplete": {
+    "message": "FitShield a répondu, mais le diagnostic est incomplet, donc cette page ne peut pas confirmer qu'il fonctionne. Appuyez sur Actualiser pour réessayer."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Impossible de lire vos paramètres enregistrés. Les paramètres par défaut sont affichés."
   }
 }

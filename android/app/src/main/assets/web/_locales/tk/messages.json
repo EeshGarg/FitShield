@@ -961,5 +961,11 @@
   },
   "backupHeading": {
     "message": "Ätiýaçlyk nusga we dikeltmek"
+  },
+  "diagIncomplete": {
+    "message": "FitShield jogap berdi, ýöne diagnostika doly däl, şonuň üçin bu sahypa onuň işleýändigini tassyklap bilmeýär. Täzeden synanyşmak üçin Täzele düwmesine basyň."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ýatda saklanan sazlamalaryňyz okalmady. Adaty sazlamalar görkezilýär."
   }
 }

@@ -718,5 +718,11 @@
   },
   "backupHeading": {
     "message": "Yedekleme ve geri yükleme"
+  },
+  "diagIncomplete": {
+    "message": "FitShield yanıt verdi ancak tanılama bilgileri eksik, bu yüzden bu sayfa çalıştığını doğrulayamıyor. Tekrar denemek için Yenile'ye bas."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Kayıtlı ayarların okunamadı. Varsayılan ayarlar gösteriliyor."
   }
 }

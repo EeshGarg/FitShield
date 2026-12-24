@@ -799,5 +799,11 @@
   },
   "diagTestNoAnswer": {
     "message": "El servicio en segundo plano de FitShield no respondió: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ha respondido, pero el diagnóstico está incompleto, así que esta página no puede confirmar que funcione. Pulsa Actualizar para volver a intentarlo."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "No se han podido leer tus ajustes guardados. Se muestran los ajustes predeterminados."
   }
 }

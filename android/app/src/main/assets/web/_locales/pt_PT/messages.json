@@ -715,5 +715,11 @@
   },
   "backupHeading": {
     "message": "Cópia de segurança e restauro"
+  },
+  "diagIncomplete": {
+    "message": "O FitShield respondeu, mas o diagnóstico está incompleto, pelo que esta página não consegue confirmar que está a funcionar. Prima Atualizar para tentar novamente."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Não foi possível ler as suas definições guardadas. A mostrar as predefinições."
   }
 }

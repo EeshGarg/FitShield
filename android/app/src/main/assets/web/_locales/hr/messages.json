@@ -721,5 +721,11 @@
   },
   "backupHeading": {
     "message": "Sigurnosna kopija i vraćanje"
+  },
+  "diagIncomplete": {
+    "message": "FitShield je odgovorio, ali je dijagnostika nepotpuna, pa ova stranica ne može potvrditi da radi. Pritisnite Osvježi za novi pokušaj."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Spremljene postavke nije bilo moguće pročitati. Prikazuju se zadane postavke."
   }
 }

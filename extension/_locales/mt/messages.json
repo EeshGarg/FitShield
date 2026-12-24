@@ -727,5 +727,11 @@
   },
   "backupHeading": {
     "message": "Backup u restawr"
+  },
+  "diagIncomplete": {
+    "message": "FitShield wieġeb, imma d-dijanjostika mhijiex kompluta, għalhekk din il-paġna ma tistax tikkonferma li qed jaħdem. Agħfas Aġġorna biex terġa' tipprova."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ma setgħux jinqraw l-issettjar maħżun tiegħek. Qed jintwerew l-issettjar awtomatiku."
   }
 }

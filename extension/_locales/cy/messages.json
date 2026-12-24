@@ -721,5 +721,11 @@
   },
   "backupHeading": {
     "message": "Copi wrth gefn ac adfer"
+  },
+  "diagIncomplete": {
+    "message": "Atebodd FitShield, ond mae'r diagnosteg yn anghyflawn, felly ni all y dudalen hon gadarnhau ei fod yn gweithio. Pwyswch Adnewyddu i geisio eto."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Methu darllen eich gosodiadau wedi'u cadw. Dangosir y rhagosodiadau."
   }
 }

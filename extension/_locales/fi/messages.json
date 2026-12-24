@@ -721,5 +721,11 @@
   },
   "backupHeading": {
     "message": "Varmuuskopiointi ja palautus"
+  },
+  "diagIncomplete": {
+    "message": "FitShield vastasi, mutta diagnostiikka on epätäydellinen, joten tämä sivu ei voi vahvistaa sen toimivan. Yritä uudelleen painamalla Päivitä."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Tallennettuja asetuksia ei voitu lukea. Näytetään oletusasetukset."
   }
 }
