@@ -76,3 +76,40 @@ test("tree-guard reports a tracked file that changed, appeared or vanished", () 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// A test file must not read another test file's (or a helper's) source to
+// borrow code from it: slicing text between markers breaks silently when the
+// donor is restructured and hides the shared code from review. Shared builders
+// live in test/helpers/ as modules, and every consumer require()s them.
+const SOURCE_BORROW =
+  /\b(?:readFileSync|readFile)\s*\([^)]*(?:__dirname\s*,\s*["'`][^"'`]*\.test\.js["'`]|["'`]helpers["'`]|test[\\/]helpers[\\/])/;
+const BORROWED_PATH = /__dirname\s*,\s*["'`](?:[^"'`]*\.test\.js|helpers)["'`]/;
+
+test("no test file reads another test file's or a helper's source to extract code", () => {
+  const offenders = [];
+  for (const file of testFiles(__dirname)) {
+    const rel = path.relative(ROOT, file).split(path.sep).join("/");
+    if (rel === "test/test-isolation.test.js") continue;
+    fs.readFileSync(file, "utf8")
+      .split(/\r?\n/)
+      .forEach((line, i) => {
+        if (SOURCE_BORROW.test(line) || BORROWED_PATH.test(line)) offenders.push(`${rel}:${i + 1}: ${line.trim()}`);
+      });
+  }
+  assert.deepEqual(offenders, [], `move the shared code into a test/helpers/ module and require() it:\n${offenders.join("\n")}`);
+});
+
+test("the source-borrowing lint recognises the patterns it exists to stop", () => {
+  const bad = [
+    'const src = fs.readFileSync(path.join(__dirname, "settings-blocklist.test.js"), "utf8");',
+    'const HARNESS = path.join(__dirname, "helpers", "background-harness.js");',
+    'fs.readFileSync(path.join(__dirname, "helpers", "x.js"), "utf8")'
+  ];
+  const good = [
+    'const { loadBackground } = require("./helpers/background-harness.js");',
+    'const text = fs.readFileSync(path.join(__dirname, "..", "extension", "popup.js"), "utf8");',
+    'const f = path.join(work, "pass.test.js");'
+  ];
+  bad.forEach((l) => assert.ok(SOURCE_BORROW.test(l) || BORROWED_PATH.test(l), l));
+  good.forEach((l) => assert.ok(!(SOURCE_BORROW.test(l) || BORROWED_PATH.test(l)), l));
+});

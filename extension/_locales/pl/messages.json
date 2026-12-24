@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Dodaj własne witryny i wyłączaj je pojedynczo."
   },
-  "popupScheduleLabel": {
-    "message": "Blokuj only during harmonogramd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Przydatne przy budżetach na posiłki, nocnych zamówieniach lub w godzinach pracy."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokowanie resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 strony dostaw enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokuj według kraju"
-  },
-  "blockByCountryHint": {
-    "message": "Szukaj by kraj name or code, e.g. \"United\" or \"US\". Enabling a kraj blokujs every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Szukaj kraje…"
@@ -619,5 +610,38 @@
   },
   "customSitesLimitReached": {
     "message": "Osiągnięto limit $1 własnych witryn. Usuń jedną, aby dodać kolejną."
+  },
+  "passLimitHeading": {
+    "message": "Limity przepustek"
+  },
+  "passDailyLimitLabel": {
+    "message": "Przepustki na dzień"
+  },
+  "passDailyLimitHelp": {
+    "message": "Ile tymczasowych przepustek możesz wziąć każdego dnia. 0 oznacza brak limitu."
+  },
+  "passCooldownLabel": {
+    "message": "Odstęp między przepustkami (minuty)"
+  },
+  "passCooldownHelp": {
+    "message": "Minimalny czas między dwiema przepustkami. 0 oznacza brak oczekiwania."
+  },
+  "passesLeftToday": {
+    "message": "Pozostałe dziś przepustki: $1 z $2"
+  },
+  "passLimitReached": {
+    "message": "Wykorzystano dzisiejsze przepustki. Kolejne będą dostępne o $1."
+  },
+  "passCooldownActive": {
+    "message": "Następna przepustka będzie dostępna o $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield jest włączony, ale jesteś poza zaplanowanymi godzinami. Znów zacznie blokować w następnym zaplanowanym oknie."
+  },
+  "passLimitLoosenNote": {
+    "message": "Podwyższenie lub wyłączenie limitu zaczyna obowiązywać o północy. Surowsze limity obowiązują od razu."
+  },
+  "passLimitPending": {
+    "message": "Złagodzony limit zacznie obowiązywać o $1."
   }
 }

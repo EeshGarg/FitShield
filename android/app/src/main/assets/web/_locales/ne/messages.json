@@ -862,5 +862,38 @@
   },
   "customSitesLimitReached": {
     "message": "तपाईं $1 अनुकूलन साइटको सीमामा पुग्नुभएको छ। अर्को थप्न एउटा हटाउनुहोस्।"
+  },
+  "passLimitHeading": {
+    "message": "पास सीमाहरू"
+  },
+  "passDailyLimitLabel": {
+    "message": "दैनिक पास"
+  },
+  "passDailyLimitHelp": {
+    "message": "तपाईंले हरेक दिन कतिवटा अस्थायी पास लिन सक्नुहुन्छ। 0 को अर्थ सीमा छैन।"
+  },
+  "passCooldownLabel": {
+    "message": "पासहरूबीचको प्रतीक्षा (मिनेट)"
+  },
+  "passCooldownHelp": {
+    "message": "दुई पासबीचको न्यूनतम समय। 0 को अर्थ प्रतीक्षा छैन।"
+  },
+  "passesLeftToday": {
+    "message": "आज बाँकी पास: $2 मध्ये $1"
+  },
+  "passLimitReached": {
+    "message": "तपाईंले आजका पासहरू प्रयोग गरिसक्नुभयो। थप $1 बजे उपलब्ध हुनेछ।"
+  },
+  "passCooldownActive": {
+    "message": "अर्को पास $1 बजे उपलब्ध हुनेछ।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield चालू छ, तर यो तपाईंको तोकिएको समयभन्दा बाहिर छ। अर्को तोकिएको समयमा यसले फेरि अवरुद्ध गर्नेछ।"
+  },
+  "passLimitLoosenNote": {
+    "message": "सीमा बढाउँदा वा बन्द गर्दा मध्यरातमा लागू हुन्छ। कडा सीमाहरू तुरुन्तै लागू हुन्छन्।"
+  },
+  "passLimitPending": {
+    "message": "तपाईंको खुकुलो सीमा $1 बजे लागू हुनेछ।"
   }
 }

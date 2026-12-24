@@ -92,14 +92,8 @@
   "popupCustomSubtitle": {
     "message": "Adicione os seus próprios sites e desative-os individualmente."
   },
-  "popupScheduleLabel": {
-    "message": "Bloquear only during agendad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Útil para orçamentos de refeições, encomendas tardias ou horário de trabalho."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Bloqueio resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 sites de entrega enabled."
@@ -190,9 +184,6 @@
   },
   "blockByCountryLabel": {
     "message": "Bloquear por país"
-  },
-  "blockByCountryHint": {
-    "message": "Pesquisar by país name or code, e.g. \"United\" or \"US\". Enabling a país bloquears every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Pesquisar países…"
@@ -610,5 +601,38 @@
   },
   "customSitesLimitReached": {
     "message": "Atingiu o limite de $1 sites personalizados. Remova um para adicionar outro."
+  },
+  "passLimitHeading": {
+    "message": "Limites de passes"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passes por dia"
+  },
+  "passDailyLimitHelp": {
+    "message": "Quantos passes temporários pode usar por dia. 0 significa sem limite."
+  },
+  "passCooldownLabel": {
+    "message": "Espera entre passes (minutos)"
+  },
+  "passCooldownHelp": {
+    "message": "Tempo mínimo entre dois passes. 0 significa sem espera."
+  },
+  "passesLeftToday": {
+    "message": "Passes restantes hoje: $1 de $2"
+  },
+  "passLimitReached": {
+    "message": "Utilizou os passes de hoje. Haverá mais disponíveis às $1."
+  },
+  "passCooldownActive": {
+    "message": "O próximo passe estará disponível às $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "O FitShield está ativado, mas isto está fora dos seus horários programados. Voltará a bloquear na sua próxima janela programada."
+  },
+  "passLimitLoosenNote": {
+    "message": "Aumentar ou desativar um limite entra em vigor à meia-noite. Os limites mais rígidos aplicam-se de imediato."
+  },
+  "passLimitPending": {
+    "message": "O seu limite mais flexível entra em vigor às $1."
   }
 }

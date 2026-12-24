@@ -832,5 +832,38 @@
   },
   "customSitesLimitReached": {
     "message": "Sampeyan wis tekan wates $1 situs kustom. Busak siji kanggo nambah liyane."
+  },
+  "passLimitHeading": {
+    "message": "Wates pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass saben dina"
+  },
+  "passDailyLimitHelp": {
+    "message": "Pira pass sementara sing bisa sampeyan jupuk saben dina. 0 tegese tanpa wates."
+  },
+  "passCooldownLabel": {
+    "message": "Ngenteni antarane pass (menit)"
+  },
+  "passCooldownHelp": {
+    "message": "Wektu paling sethithik antarane rong pass. 0 tegese tanpa ngenteni."
+  },
+  "passesLeftToday": {
+    "message": "Sisa pass dina iki: $1 saka $2"
+  },
+  "passLimitReached": {
+    "message": "Sampeyan wis nggunakake pass dina iki. Liyane kasedhiya jam $1."
+  },
+  "passCooldownActive": {
+    "message": "Pass sabanjure kasedhiya jam $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield aktif, nanging saiki ana ing njaba jam sing dijadwalake. FitShield bakal mblokir maneh ing jadwal sabanjure."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ngunggahake utawa mateni wates bakal ditrapake nalika tengah wengi. Wates sing luwih ketat ditrapake saiki uga."
+  },
+  "passLimitPending": {
+    "message": "Wates sing luwih longgar bakal ditrapake jam $1."
   }
 }
