@@ -81,7 +81,7 @@
     "message": "Mga setting"
   },
   "popupBlockerTitle": {
-    "message": "FitShield blocker"
+    "message": "Tagaharang ng FitShield"
   },
   "popupMetadataLabel": {
     "message": "Pag-block ng bansa at kategorya"
@@ -102,7 +102,7 @@
     "message": "Mga pangunahing domain ng pag-order ng chain."
   },
   "popupCustomLabel": {
-    "message": "Mga custom na URL"
+    "message": "Mga custom na site"
   },
   "popupCustomSubtitle": {
     "message": "Idagdag ang iyong sariling mga site at huwag paganahin ang mga ito nang paisa-isa."
@@ -120,7 +120,7 @@
     "message": "$1 ng $2 na mga site ng paghahatid ay pinagana."
   },
   "fastFoodSitesEnabledCount": {
-    "message": "$1 ng $2 fast food sites pinagana."
+    "message": "$1 sa $2 site ng fast food ang pinagana."
   },
   "searchMatchSuffix": {
     "message": " $1 tumugma sa paghahanap."
@@ -144,28 +144,28 @@
     "message": "Piliin kung aling mga built-in na grupo ang aktibo, i-on o i-off ang mga indibidwal na site, at idagdag ang sarili mong mga domain."
   },
   "deliverySitesHeading": {
-    "message": "Mga Delivery Site"
+    "message": "Mga Site ng Paghahatid"
   },
   "fastFoodSitesHeading": {
     "message": "Mga Fast Food Site"
   },
   "customUrlsHeading": {
-    "message": "Mga custom na URL"
+    "message": "Mga custom na site"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Idagdag ang iyong sariling mga domain at i-disable ang mga ito nang paisa-isa."
   },
   "showSitesButton": {
-    "message": "Ipakita ang Mga Site"
+    "message": "Ipakita ang mga site"
   },
   "hideSitesButton": {
-    "message": "Itago ang Mga Site"
+    "message": "Itago ang mga site"
   },
   "showUrlsButton": {
-    "message": "Ipakita ang mga URL"
+    "message": "Ipakita ang mga site"
   },
   "hideUrlsButton": {
-    "message": "Itago ang mga URL"
+    "message": "Itago ang mga site"
   },
   "deliveryToggleTitle": {
     "message": "Paganahin ang pagharang sa site ng paghahatid"
@@ -174,10 +174,10 @@
     "message": "Paganahin ang pag-block ng site ng fast food"
   },
   "customToggleTitle": {
-    "message": "Paganahin ang custom na pag-block ng URL"
+    "message": "Paganahin ang pag-block ng custom na site"
   },
   "addCustomUrlLabel": {
-    "message": "Magdagdag ng custom na naka-block na URL"
+    "message": "Magdagdag ng custom na site na iba-block"
   },
   "customSitePlaceholder": {
     "message": "example.com o https://example.com"
@@ -189,7 +189,7 @@
     "message": "Wala pang custom na naka-block na site. Magdagdag ng domain tulad ng example.com sa itaas para simulang i-block ito."
   },
   "customNoMatch": {
-    "message": "Walang custom na URL ang tumutugma sa paghahanap na ito."
+    "message": "Walang custom na site ang tumutugma sa paghahanap na ito."
   },
   "emptyDeliverySearch": {
     "message": "Walang mga site ng paghahatid na tumutugma sa paghahanap na ito."
@@ -204,19 +204,19 @@
     "message": "Mukhang hindi pa valid ang URL na iyon. Subukan ang isang domain tulad ng example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "Ang $1 ay nasa blocklist na, kaya ito ay muling pinagana."
+    "message": "Nasa iyong mga custom na site na ang $1, kaya muli itong pinagana."
   },
   "addedToBlocklist": {
-    "message": "Ang $1 ay idinagdag sa custom na blocklist."
+    "message": "Naidagdag ang $1 sa iyong mga custom na site."
   },
   "removedFromBlocklist": {
-    "message": "$1 ay inalis mula sa custom na blocklist."
+    "message": "Naalis ang $1 sa iyong mga custom na site."
   },
   "metadataHeading": {
     "message": "Pag-block ng Bansa at Kategorya"
   },
   "metadataIntro": {
-    "message": "I-block ang buong grupo ng mga site ayon sa bansa kung saan pinapatakbo ang isang brand o ang uri ng pagkain na inihahain nito. Ang mga bloke na ito ay nagdaragdag sa iyong umiiral na mga bloke ng site at custom-URL."
+    "message": "I-block ang buong grupo ng mga site ayon sa bansa kung saan pinapatakbo ang isang brand o ang uri ng pagkain na inihahain nito. Ang mga bloke na ito ay nagdaragdag sa iyong umiiral na mga bloke ng site at custom na site."
   },
   "blockByCountryLabel": {
     "message": "I-block ayon sa bansa"
@@ -573,7 +573,7 @@
     "message": "Lapad ng Popup"
   },
   "supportFooterText": {
-    "message": "Kung tinulungan ka ng FitShield na maiwasan ang hindi kinakailangang delivery order, nakakatulong ang opsyonal na suporta na panatilihing gumagalaw ang mga blocklist at doc."
+    "message": "Kung natulungan ka ng FitShield na maiwasan ang hindi kinakailangang order ng paghahatid, nakakatulong ang opsyonal na suporta na panatilihing gumagalaw ang mga listahan ng pagharang at dokumentasyon."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -594,7 +594,7 @@
     "message": "I-import ang data at mga setting"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Na-export ang mga setting."
   },
   "blockReasonDomain": {
     "message": "Site"
@@ -639,7 +639,7 @@
     "message": "I-reset ang pag-block"
   },
   "resetBlockingHint": {
-    "message": "Mga timer, iskedyul, site toggle, custom na URL, at block kada bansa/kategorya."
+    "message": "Mga timer, iskedyul, site toggle, custom na site, at block kada bansa/kategorya."
   },
   "resetAppearanceButton": {
     "message": "I-reset ang itsura"
@@ -648,7 +648,7 @@
     "message": "Mga kulay ng tema at light/dark mode."
   },
   "factoryResetButton": {
-    "message": "Factory reset"
+    "message": "I-reset sa factory settings"
   },
   "factoryResetHint": {
     "message": "Burahin ang lahat at ibalik ang FitShield sa bagong install."
@@ -669,7 +669,7 @@
     "message": "Factory reset ang FitShield? Buburahin nito ang lahat ng setting, custom na site, at stats sa device na ito. Hindi ito maibabalik."
   },
   "confirmRemoveCustomSite": {
-    "message": "Alisin ang $1 sa iyong custom na block list?"
+    "message": "Alisin ang $1 sa iyong mga custom na site?"
   },
   "resetDoneNotice": {
     "message": "Tapos na. Niri-reload…"
@@ -687,7 +687,7 @@
     "message": "Piliin ang iyong wika"
   },
   "welcomeLangBody": {
-    "message": "Itinatakda nito ang wika para sa popup, mga setting, at block screen ng FitShield."
+    "message": "Itinatakda nito ang wika para sa popup, mga setting, at block page ng FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Pumili ng tema"
@@ -786,7 +786,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Pagkaing Koreano"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -855,12 +855,45 @@
     "message": "Pag-order sa upuan"
   },
   "quickAddEnabledCategory": {
-    "message": "Naidagdag ang $1, at in-on ang Custom URLs para ma-block ito."
+    "message": "Naidagdag ang $1, at in-on ang Mga custom na site para ma-block ito."
   },
   "customSiteSaveFailed": {
     "message": "Hindi ma-save ang site na iyon. Hindi nabago ang iyong blocklist."
   },
   "customSitesLimitReached": {
     "message": "Naabot mo na ang limitasyong $1 custom na site. Mag-alis ng isa para makapagdagdag ng iba."
+  },
+  "passLimitHeading": {
+    "message": "Mga limitasyon ng pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Mga pass bawat araw"
+  },
+  "passDailyLimitHelp": {
+    "message": "Ilang pansamantalang pass ang maaari mong kunin bawat araw. Ang 0 ay nangangahulugang walang limitasyon."
+  },
+  "passCooldownLabel": {
+    "message": "Paghihintay sa pagitan ng mga pass (minuto)"
+  },
+  "passCooldownHelp": {
+    "message": "Pinakamaikling oras sa pagitan ng dalawang pass. Ang 0 ay nangangahulugang walang paghihintay."
+  },
+  "passesLeftToday": {
+    "message": "Natitirang mga pass ngayon: $1 sa $2"
+  },
+  "passLimitReached": {
+    "message": "Nagamit mo na ang mga pass ngayong araw. May dagdag pa sa $1."
+  },
+  "passCooldownActive": {
+    "message": "Magiging available ang susunod na pass sa $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "Naka-on ang FitShield, ngunit nasa labas ito ng iyong mga naka-iskedyul na oras. Magba-block itong muli sa susunod mong naka-iskedyul na window."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ang pagtaas o pag-off ng limitasyon ay magkakabisa sa hatinggabi. Agad na nalalapat ang mas mahigpit na limitasyon."
+  },
+  "passLimitPending": {
+    "message": "Magkakabisa ang niluwagan mong limitasyon sa $1."
   }
 }

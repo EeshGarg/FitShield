@@ -27,28 +27,28 @@
     "message": "View Engellelist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Zamanlayıcı süresi"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Devam et appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Özel saniye"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long siteler stay open after the timer ends."
+    "message": "Zamanlayıcı bittikten sonra sitelerin ne kadar açık kalacağını seçin."
   },
   "customMinutesLabel": {
-    "message": "Custom dakika"
+    "message": "Özel dakika"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Başlangıç saati"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Bitiş saati"
   },
   "scheduleDefaultSummary": {
-    "message": "Engelleme will follow your daily program when this is enabled."
+    "message": "Bu etkinleştirildiğinde engelleme günlük programınızı izler."
   },
   "currentScheduleSummary": {
     "message": "Geçerli program: $1."
@@ -72,37 +72,31 @@
     "message": "FitShield engelleyici"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategori engelleing"
+    "message": "Ülke ve kategoriye göre engelleme"
   },
   "popupMetadataSubtitle": {
-    "message": "Engelle whole groups of siteler by ülke or food kategori."
+    "message": "Sitelerin tamamını ülkeye veya yemek kategorisine göre engelleyin."
   },
   "popupDeliveryLabel": {
     "message": "Teslimat siteleri"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Teslimat sipariş alan adları."
   },
   "popupFastFoodLabel": {
     "message": "Fast food siteleri"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Büyük zincirlerin sipariş alan adları."
   },
   "popupCustomLabel": {
-    "message": "Özel URL'ler"
+    "message": "Özel siteler"
   },
   "popupCustomSubtitle": {
-    "message": "Ekle your own siteler and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Engelle only during programd hours"
+    "message": "Kendi sitelerinizi ekleyin ve tek tek devre dışı bırakın."
   },
   "popupScheduleSubtitle": {
-    "message": "Kullanful for meal budgets, late-night ordering, or work hours."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Engelleme resumes in $1."
+    "message": "Yemek bütçeleri, gece geç saat siparişleri veya çalışma saatleri için kullanışlıdır."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 teslimat siteleri enabled."
@@ -123,7 +117,7 @@
     "message": "Customize Engellelist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual siteler on or off, and add your own domains."
+    "message": "Hangi yerleşik grupların etkin olduğunu seçin, tek tek siteleri açıp kapatın ve kendi alan adlarınızı ekleyin."
   },
   "deliverySitesHeading": {
     "message": "Teslimat siteleri"
@@ -132,73 +126,70 @@
     "message": "Fast food siteleri"
   },
   "customUrlsHeading": {
-    "message": "Özel URL'ler"
+    "message": "Özel siteler"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Ekle your own domains and disable them individually."
+    "message": "Kendi alan adlarınızı ekleyin ve tek tek devre dışı bırakın."
   },
   "showSitesButton": {
-    "message": "Göster Sites"
+    "message": "Siteleri göster"
   },
   "hideSitesButton": {
-    "message": "Gizle Sites"
+    "message": "Siteleri gizle"
   },
   "showUrlsButton": {
-    "message": "Göster URLs"
+    "message": "Siteleri göster"
   },
   "hideUrlsButton": {
-    "message": "Gizle URLs"
+    "message": "Siteleri gizle"
   },
   "deliveryToggleTitle": {
-    "message": "Etkinleştir delivery site engelleing"
+    "message": "Teslimat sitelerini engellemeyi etkinleştir"
   },
   "fastFoodToggleTitle": {
     "message": "Etkinleştir fast food site engelleing"
   },
   "customToggleTitle": {
-    "message": "Etkinleştir custom URL engelleing"
+    "message": "Özel site engellemeyi etkinleştir"
   },
   "addCustomUrlLabel": {
-    "message": "Ekle a custom engelleed URL"
+    "message": "Engellemek için özel site ekle"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and engelleed across all pages."
+    "message": "Girişler alan adlarına normalleştirilir ve tüm sayfalarda engellenir."
   },
   "customEmptyDefault": {
     "message": "Henüz özel engellenen site yok. Engellemeye başlamak için yukarıya example.com gibi bir alan adı ekle."
   },
   "customNoMatch": {
-    "message": "No özel URL'ler match this search."
+    "message": "Bu aramayla eşleşen özel site yok."
   },
   "emptyDeliverySearch": {
-    "message": "No teslimat siteleri match this search."
+    "message": "Bu aramayla eşleşen teslimat sitesi yok."
   },
   "emptyFastFoodSearch": {
-    "message": "No fast food siteleri match this search."
+    "message": "Bu aramayla eşleşen fast food sitesi yok."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 \"$3\" ile eşleşti."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the engellelist, so it has been re-enabled."
+    "message": "$1 zaten özel sitelerinizde olduğundan yeniden etkinleştirildi."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom engellelist."
+    "message": "$1 özel sitelerinize eklendi."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom engellelist."
+    "message": "$1 özel sitelerinizden kaldırıldı."
   },
   "metadataHeading": {
-    "message": "Country & Category Engelleme"
+    "message": "Ülke ve kategoriye göre engelleme"
   },
   "metadataIntro": {
-    "message": "Engelle whole groups of siteler by the ülke a brand operates in or the kind of food it serves. These engelles add to your existing site and custom-URL engelles."
+    "message": "Sitelerin tamamını bir markanın faaliyet gösterdiği ülkeye veya sunduğu yemek türüne göre engelleyin. Bu engeller mevcut site ve özel site engellerinize eklenir."
   },
   "blockByCountryLabel": {
     "message": "Ülkeye göre engelle"
-  },
-  "blockByCountryHint": {
-    "message": "Ara by ülke name or code, e.g. \"United\" or \"US\". Enabling a ülke engelles every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Ara ülkeler…"
@@ -207,7 +198,7 @@
     "message": "Hızlı erişim — ülkeler"
   },
   "countryQuickEmpty": {
-    "message": "Etkinleştir a ülke from search to pin it here."
+    "message": "Buraya sabitlemek için aramadan bir ülkeyi etkinleştirin."
   },
   "blockByCategoryLabel": {
     "message": "Kategoriye göre engelle"
@@ -222,28 +213,28 @@
     "message": "Hızlı erişim — kategoriler"
   },
   "categoryQuickEmpty": {
-    "message": "Etkinleştir a kategori from search to pin it here."
+    "message": "Buraya sabitlemek için aramadan bir kategoriyi etkinleştirin."
   },
   "noCountriesMatch": {
-    "message": "No ülkeler match that search."
+    "message": "Bu aramayla eşleşen ülke yok."
   },
   "noCategoriesMatch": {
-    "message": "No kategoriler match that search."
+    "message": "Bu aramayla eşleşen kategori yok."
   },
   "languageHeading": {
     "message": "Dil"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Görüntüleme dili"
   },
   "languageHint": {
-    "message": "Ara for a language and select it. Choose Sistem default to follow your browser."
+    "message": "Bir dil arayın ve seçin. Tarayıcınızı izlemek için Sistem varsayılanı seçeneğini seçin."
   },
   "languageSearchPlaceholder": {
     "message": "Dil ara…"
   },
   "currentLanguageHead": {
-    "message": "Geçerli language"
+    "message": "Geçerli dil"
   },
   "languageUseButton": {
     "message": "Kullan"
@@ -252,7 +243,7 @@
     "message": "Aktif"
   },
   "languageSystem": {
-    "message": "Sistem default"
+    "message": "Sistem varsayılanı"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -267,7 +258,7 @@
     "message": "Engelleme"
   },
   "mbChipRemoveAria": {
-    "message": "Kaldır $1 from quick access"
+    "message": "$1 öğesini hızlı erişimden kaldır"
   },
   "themeHeading": {
     "message": "Tema"
@@ -276,7 +267,7 @@
     "message": "Sıfırla Tema"
   },
   "systemThemeLabel": {
-    "message": "Sistem theme"
+    "message": "Sistem teması"
   },
   "themeSystem": {
     "message": "Sistem"
@@ -312,7 +303,7 @@
     "message": "Açılır pencere genişliği"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep engellelists and docs moving."
+    "message": "FitShield gereksiz bir teslimat siparişinden kaçınmanıza yardımcı olduysa, isteğe bağlı destek engelleme listelerini ve belgeleri ayakta tutmaya yardımcı olur."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -333,7 +324,7 @@
     "message": "Verileri ve ayarları içe aktar"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Ayarlar dışa aktarıldı."
   },
   "blockReasonDomain": {
     "message": "Site"
@@ -378,7 +369,7 @@
     "message": "Engellemeyi sıfırla"
   },
   "resetBlockingHint": {
-    "message": "Zamanlayıcılar, program, siteler, özel URL'ler ve ülke/kategori engelleri."
+    "message": "Zamanlayıcılar, program, siteler, özel siteler ve ülke/kategori engelleri."
   },
   "resetAppearanceButton": {
     "message": "Görünümü sıfırla"
@@ -408,7 +399,7 @@
     "message": "FitShield fabrika ayarlarına döndürülsün mü? Bu, bu cihazdaki tüm ayarları, özel siteleri ve istatistikleri siler. Geri alınamaz."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 özel engelleme listenden kaldırılsın mı?"
+    "message": "$1 özel sitelerinizden kaldırılsın mı?"
   },
   "resetDoneNotice": {
     "message": "Tamam. Yeniden yükleniyor…"
@@ -426,7 +417,7 @@
     "message": "Dilini seç"
   },
   "welcomeLangBody": {
-    "message": "FitShield'in açılır penceresi, ayarları ve engelleme ekranı için dili belirler."
+    "message": "FitShield'in açılır penceresi, ayarları ve engelleme sayfası için dili belirler."
   },
   "welcomeThemeTitle": {
     "message": "Bir tema seç"
@@ -606,12 +597,45 @@
     "message": "Mekânda sipariş"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 eklendi ve engellenmesi için Özel URL'ler açıldı."
+    "message": "$1 eklendi ve engellenmesi için Özel siteler açıldı."
   },
   "customSiteSaveFailed": {
     "message": "Bu site kaydedilemedi. Engelleme listeniz değiştirilmedi."
   },
   "customSitesLimitReached": {
     "message": "$1 özel site sınırına ulaştınız. Başka bir site eklemek için birini kaldırın."
+  },
+  "passLimitHeading": {
+    "message": "Geçiş sınırları"
+  },
+  "passDailyLimitLabel": {
+    "message": "Günlük geçiş sayısı"
+  },
+  "passDailyLimitHelp": {
+    "message": "Her gün kaç geçici geçiş alabileceğiniz. 0 sınır yok demektir."
+  },
+  "passCooldownLabel": {
+    "message": "Geçişler arası bekleme (dakika)"
+  },
+  "passCooldownHelp": {
+    "message": "İki geçiş arasındaki en kısa süre. 0 bekleme yok demektir."
+  },
+  "passesLeftToday": {
+    "message": "Bugün kalan geçiş: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Bugünkü geçişlerinizi kullandınız. Daha fazlası saat $1'de kullanılabilir."
+  },
+  "passCooldownActive": {
+    "message": "Sonraki geçiş saat $1'de kullanılabilir."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield açık, ancak şu an zamanlanmış saatlerinizin dışında. Bir sonraki zamanlanmış aralıkta yeniden engelleyecek."
+  },
+  "passLimitLoosenNote": {
+    "message": "Sınırı artırmak veya kapatmak gece yarısı yürürlüğe girer. Daha sıkı sınırlar hemen uygulanır."
+  },
+  "passLimitPending": {
+    "message": "Gevşettiğiniz sınır saat $1'de yürürlüğe girecek."
   }
 }

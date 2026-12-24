@@ -99,7 +99,7 @@
     "message": "ፈጣን ምግብ ጣቢያዎች"
   },
   "popupCustomLabel": {
-    "message": "ብጁ URLs"
+    "message": "ብጁ ጣቢያዎች"
   },
   "popupCustomSubtitle": {
     "message": "የራስዎን ጣቢያዎች ያክሉ እና በተናጥል ያሰናክሏቸው።"
@@ -141,7 +141,7 @@
     "message": "የማገጃ መዝገብ ያብጁ"
   },
   "customUrlsHeading": {
-    "message": "ብጁ URLs"
+    "message": "ብጁ ጣቢያዎች"
   },
   "customizeBlocklistIntro": {
     "message": "የትኛዎቹ አብሮገነብ ቡድኖች ንቁ እንደሆኑ ይምረጡ፣ ነጠላ ጣቢያዎችን ያብሩ ወይም ያጥፉ እና የራስዎን ጎራዎች ያክሉ።"
@@ -159,31 +159,31 @@
     "message": "የራስዎን ጎራዎች ያክሉ እና በተናጥል ያሰናክሏቸው።"
   },
   "hideUrlsButton": {
-    "message": "URLs ደብቅ"
+    "message": "ጣቢያዎችን ደብቅ"
   },
   "hideSitesButton": {
     "message": "ጣቢያዎችን ደብቅ"
   },
   "showUrlsButton": {
-    "message": "URLs አሳይ"
+    "message": "ጣቢያዎችን አሳይ"
   },
   "deliveryToggleTitle": {
     "message": "የመላኪያ ቦታን ማገድን አንቃ"
   },
   "addCustomUrlLabel": {
-    "message": "ብጁ የታገደ URL ያክሉ"
+    "message": "ለማገድ ብጁ ጣቢያ ያክሉ"
   },
   "fastFoodToggleTitle": {
     "message": "ፈጣን ምግብ ጣቢያን ማገድን አንቃ"
   },
   "customToggleTitle": {
-    "message": "ብጁ URL እገዳን አንቃ"
+    "message": "ብጁ ጣቢያ እገዳን አንቃ"
   },
   "customSitePlaceholder": {
     "message": "example.com ወይም https://example.com"
   },
   "customNoMatch": {
-    "message": "ምንም ብጁ URLs ከዚህ ፍለጋ ጋር አይዛመድም።"
+    "message": "ምንም ብጁ ጣቢያዎች ከዚህ ፍለጋ ጋር አይዛመዱም።"
   },
   "emptyDeliverySearch": {
     "message": "ምንም የመላኪያ ጣቢያዎች ከዚህ ፍለጋ ጋር አይዛመዱም።"
@@ -204,16 +204,16 @@
     "message": "ያ URL እስካሁን የሚሰራ አይመስልም። እንደ example.com ያለ ጎራ ይሞክሩ።"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 አስቀድሞ በብሎክ ዝርዝሩ ውስጥ አለ፣ ስለዚህ እንደገና ነቅቷል።"
+    "message": "$1 አስቀድሞ በብጁ ጣቢያዎችዎ ውስጥ አለ፣ ስለዚህ እንደገና ነቅቷል።"
   },
   "metadataIntro": {
-    "message": "አንድ የምርት ስም የሚሠራበትን ወይም የሚያቀርበውን የምግብ ዓይነት በአገሩ ያግዱ። እነዚህ ብሎኮች ወደ እርስዎ ጣቢያ እና ብጁ-URL ብሎኮች ይጨምራሉ።"
+    "message": "አንድ የምርት ስም የሚሠራበትን ወይም የሚያቀርበውን የምግብ ዓይነት በአገሩ ያግዱ። እነዚህ ብሎኮች ወደ እርስዎ ጣቢያ እና ብጁ ጣቢያ ብሎኮች ይጨምራሉ።"
   },
   "addedToBlocklist": {
-    "message": "$1 ወደ ብጁ የማገጃ ዝርዝሩ ታክሏል።"
+    "message": "$1 ወደ ብጁ ጣቢያዎችዎ ታክሏል።"
   },
   "removedFromBlocklist": {
-    "message": "$1 ከብጁ የማገጃ ዝርዝሩ ተወግዷል።"
+    "message": "$1 ከብጁ ጣቢያዎችዎ ተወግዷል።"
   },
   "metadataHeading": {
     "message": "አገር እና ምድብ ማገድ"
@@ -606,7 +606,7 @@
     "message": "ውሂብ እና ቅንብሮችን አስገባ"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "ቅንብሮች ወደ ውጭ ተልከዋል።"
   },
   "blockReasonDomain": {
     "message": "ድረ-ገጽ"
@@ -651,7 +651,7 @@
     "message": "ማገድን ዳግም አስጀምር"
   },
   "resetBlockingHint": {
-    "message": "ቆጣሪዎች፣ መርሐ ግብር፣ የጣቢያ መቀየሪያዎች፣ ብጁ URLዎች እና የአገር/ምድብ እገዳዎች።"
+    "message": "ቆጣሪዎች፣ መርሐ ግብር፣ የጣቢያ መቀየሪያዎች፣ ብጁ ጣቢያዎች እና የአገር/ምድብ እገዳዎች።"
   },
   "resetAppearanceButton": {
     "message": "መልክን ዳግም አስጀምር"
@@ -681,7 +681,7 @@
     "message": "FitShield የፋብሪካ ዳግም ይጀምሩ? ይህ በዚህ መሣሪያ ላይ ያሉትን ሁሉንም ቅንብሮች፣ ብጁ ጣቢያዎች እና ስታትስቲክስ ይሰርዛል። መቀልበስ አይቻልም።"
   },
   "confirmRemoveCustomSite": {
-    "message": "$1ን ከብጁ የእገዳ ዝርዝርዎ ያስወግዱ?"
+    "message": "$1ን ከብጁ ጣቢያዎችዎ ይወገድ?"
   },
   "resetDoneNotice": {
     "message": "ተጠናቋል። እንደገና በመጫን ላይ…"
@@ -699,7 +699,7 @@
     "message": "ቋንቋዎን ይምረጡ"
   },
   "welcomeLangBody": {
-    "message": "ይህ ለFitShield ብቅ-ባይ፣ ቅንብሮች እና የእገዳ ማያ ገጽ ቋንቋን ያዘጋጃል።"
+    "message": "ይህ ለFitShield ብቅ-ባይ፣ ቅንብሮች እና የእገዳ ገጽ ቋንቋን ያዘጋጃል።"
   },
   "welcomeThemeTitle": {
     "message": "ገጽታ ይምረጡ"
@@ -798,10 +798,10 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "የኮሪያ ምግብ"
   },
   "catLabelFastCasual": {
-    "message": "Fast Casual"
+    "message": "ፈጣን ተራ ምግብ ቤት"
   },
   "catLabelGrocery": {
     "message": "Grocery"
@@ -855,12 +855,45 @@
     "message": "የምግብ ቤት ሶፍትዌር"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ URLs ተከፍቷል።"
+    "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ ጣቢያዎች ተከፍተዋል።"
   },
   "customSiteSaveFailed": {
     "message": "ያንን ጣቢያ ማስቀመጥ አልተቻለም። የማገጃ ዝርዝርዎ አልተለወጠም።"
   },
   "customSitesLimitReached": {
     "message": "የ$1 ብጁ ጣቢያዎች ገደብ ላይ ደርሰዋል። ሌላ ለመጨመር አንዱን ያስወግዱ።"
+  },
+  "passLimitHeading": {
+    "message": "የማለፊያ ገደቦች"
+  },
+  "passDailyLimitLabel": {
+    "message": "በቀን የማለፊያዎች ብዛት"
+  },
+  "passDailyLimitHelp": {
+    "message": "በየቀኑ ስንት ጊዜያዊ ማለፊያዎችን መውሰድ እንደሚችሉ። 0 ማለት ገደብ የለም ማለት ነው።"
+  },
+  "passCooldownLabel": {
+    "message": "በማለፊያዎች መካከል የሚቆይበት ጊዜ (ደቂቃዎች)"
+  },
+  "passCooldownHelp": {
+    "message": "በሁለት ማለፊያዎች መካከል ዝቅተኛው ጊዜ። 0 ማለት መጠበቅ የለም ማለት ነው።"
+  },
+  "passesLeftToday": {
+    "message": "ዛሬ የቀሩ ማለፊያዎች፡ ከ$2 ውስጥ $1"
+  },
+  "passLimitReached": {
+    "message": "የዛሬውን ማለፊያዎች ተጠቅመዋል። ተጨማሪ በ$1 ይገኛል።"
+  },
+  "passCooldownActive": {
+    "message": "ቀጣዩ ማለፊያ በ$1 ይገኛል።"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield በርቷል፣ ነገር ግን ይህ ከተያዘለት ሰዓትዎ ውጭ ነው። በሚቀጥለው የተያዘለት ጊዜ እንደገና ያግዳል።"
+  },
+  "passLimitLoosenNote": {
+    "message": "ገደብን ማሳደግ ወይም ማጥፋት እኩለ ሌሊት ላይ ተግባራዊ ይሆናል። ጥብቅ ገደቦች ወዲያውኑ ተግባራዊ ይሆናሉ።"
+  },
+  "passLimitPending": {
+    "message": "የላላው ገደብዎ በ$1 ተግባራዊ ይሆናል።"
   }
 }

@@ -726,6 +726,17 @@
       align-items: flex-start;
     }
 
+    .pass-limit-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .pass-limit-inputs input {
+      width: 100%;
+    }
+
     .dual-inputs,
     /* Was two rules, the first of which (1fr 1fr) was entirely overridden by the
        second and only made the cascade harder to read. `.schedule-grid` was a
@@ -1542,6 +1553,28 @@
           </div>
         </div>
 
+        <!-- Opt-in pass limits. Both default to 0 (off): nothing changes until the
+             user asks for it. Ranges match fitshield-core.js (1-20 passes per day,
+             0-240 minutes between passes); settings.js clamps with the same
+             normalizers the engine uses. -->
+        <div class="field" role="group" aria-labelledby="passLimitHeading">
+          <h3 id="passLimitHeading" data-i18n="passLimitHeading">Pass limits</h3>
+          <div class="pass-limit-inputs">
+            <div>
+              <label for="passDailyLimit" data-i18n="passDailyLimitLabel">Passes per day</label>
+              <input id="passDailyLimit" type="number" min="0" max="20" step="1" inputmode="numeric" aria-describedby="passDailyLimitHelp passLimitLoosenNote passLimitPendingNote">
+              <small id="passDailyLimitHelp" data-i18n="passDailyLimitHelp">How many temporary passes you can take each day. 0 means no limit.</small>
+            </div>
+            <div>
+              <label for="passCooldownMinutes" data-i18n="passCooldownLabel">Wait between passes (minutes)</label>
+              <input id="passCooldownMinutes" type="number" min="0" max="240" step="1" inputmode="numeric" aria-describedby="passCooldownHelp passLimitLoosenNote passLimitPendingNote">
+              <small id="passCooldownHelp" data-i18n="passCooldownHelp">Minimum time between two passes. 0 means no wait.</small>
+            </div>
+          </div>
+          <small id="passLimitLoosenNote" data-i18n="passLimitLoosenNote">Raising or turning off a limit takes effect at midnight. Stricter limits apply right away.</small>
+          <small id="passLimitPendingNote" role="status" aria-live="polite" hidden></small>
+        </div>
+
         <!-- A simple start/end pair used to sit here as well, asking the same
              question the "When FitShield is on" section below asks with presets
              and a full editor. Two editable controls for one setting: whichever
@@ -1814,19 +1847,19 @@
       <div class="category-card">
         <div class="row stack-row">
           <div>
-            <h3 id="customUrlsTitle" data-i18n="customUrlsHeading">Custom URLs</h3>
+            <h3 id="customUrlsTitle" data-i18n="customUrlsHeading">Custom sites</h3>
             <p data-i18n="customUrlsSettingsSubtitle">Add your own domains and disable them individually.</p>
           </div>
           <div class="category-actions">
-            <button id="toggleCustomList" class="secondary list-toggle" type="button" aria-expanded="false" data-i18n="showUrlsButton">Show URLs</button>
-            <label class="toggle" title="Enable custom URL blocking" data-i18n-title="customToggleTitle">
+            <button id="toggleCustomList" class="secondary list-toggle" type="button" aria-expanded="false" data-i18n="showUrlsButton">Show sites</button>
+            <label class="toggle" title="Enable custom site blocking" data-i18n-title="customToggleTitle">
               <input id="customSitesEnabled" type="checkbox" aria-labelledby="customUrlsTitle">
               <span class="slider"></span>
             </label>
           </div>
         </div>
         <div class="site-list">
-          <label for="customSiteInput" data-i18n="addCustomUrlLabel">Add a custom blocked URL</label>
+          <label for="customSiteInput" data-i18n="addCustomUrlLabel">Add a custom site to block</label>
           <div class="custom-row">
             <input id="customSiteInput" type="text" placeholder="example.com or https://example.com" data-i18n-placeholder="customSitePlaceholder">
             <button id="addCustomSite" class="primary" type="button" data-i18n="addButton">Add</button>
@@ -1841,7 +1874,7 @@
 
     <section id="metadata-blocking" class="section full">
       <h2 data-i18n="metadataHeading">Country &amp; category blocking</h2>
-      <p data-i18n="metadataIntro">Block whole groups of sites by the country a brand operates in or the kind of food it serves. These blocks add to your existing site and custom-URL blocks.</p>
+      <p data-i18n="metadataIntro">Block whole groups of sites by the country a brand operates in or the kind of food it serves. These blocks add to your existing site and custom site blocks.</p>
 
       <div class="grid mb-grid">
         <div class="field mb-card">
@@ -1975,7 +2008,7 @@
       <div class="reset-grid">
         <div class="reset-item">
           <button id="resetBlocking" class="secondary" type="button" data-i18n="resetBlockingButton">Reset blocking settings</button>
-          <small data-i18n="resetBlockingHint">Timers, schedule, site toggles, custom URLs, and country/category blocks.</small>
+          <small data-i18n="resetBlockingHint">Timers, schedule, site toggles, custom sites, and country/category blocks.</small>
         </div>
         <div class="reset-item">
           <button id="resetAppearance" class="secondary" type="button" data-i18n="resetAppearanceButton">Reset appearance</button>

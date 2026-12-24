@@ -72,7 +72,7 @@
     "message": "Дамены для заказу ў буйных сетках."
   },
   "popupCustomLabel": {
-    "message": "Карыстальніцкія URL"
+    "message": "Свае сайты"
   },
   "warningBackButton": {
     "message": "Назад"
@@ -93,19 +93,19 @@
     "message": "Сайты фастфуду"
   },
   "customUrlsHeading": {
-    "message": "Карыстальніцкія URL"
+    "message": "Свае сайты"
   },
   "showSitesButton": {
-    "message": "Паказаць Sites"
+    "message": "Паказаць сайты"
   },
   "hideSitesButton": {
-    "message": "Схаваць Sites"
+    "message": "Схаваць сайты"
   },
   "showUrlsButton": {
-    "message": "Паказаць URLs"
+    "message": "Паказаць сайты"
   },
   "hideUrlsButton": {
-    "message": "Схаваць URLs"
+    "message": "Схаваць сайты"
   },
   "deliveryToggleTitle": {
     "message": "Уключыць блакіраванне сайтаў дастаўкі"
@@ -114,16 +114,28 @@
     "message": "Уключыць блакіраванне сайтаў фастфуду"
   },
   "customToggleTitle": {
-    "message": "Уключыць блакіраванне ўласных URL"
+    "message": "Уключыць блакіраванне ўласных сайтаў"
   },
   "addCustomUrlLabel": {
-    "message": "Дадаць уласны заблакіраваны URL"
+    "message": "Дадаць уласны сайт для блакіравання"
   },
   "customEmptyDefault": {
     "message": "Пакуль няма ўласных заблакіраваных сайтаў. Дадайце вышэй дамен накшталт example.com, каб пачаць яго блакіраваць."
   },
+  "customNoMatch": {
+    "message": "Ніводзін уласны сайт не адпавядае гэтаму пошуку."
+  },
   "noticeMatched": {
     "message": "$1 $2 адпавядае запыту «$3»."
+  },
+  "alreadyOnBlocklist": {
+    "message": "$1 ужо ў вашых уласных сайтах, таму ён зноў уключаны."
+  },
+  "addedToBlocklist": {
+    "message": "$1 дададзены ў вашы ўласныя сайты."
+  },
+  "removedFromBlocklist": {
+    "message": "$1 выдалены з вашых уласных сайтаў."
   },
   "metadataHeading": {
     "message": "Country & Category Блакіраванне"
@@ -294,7 +306,7 @@
     "message": "Скінуць блакіроўку"
   },
   "resetBlockingHint": {
-    "message": "Таймеры, расклад, пераключальнікі сайтаў, уласныя URL і блакіроўкі па краіне/катэгорыі."
+    "message": "Таймеры, расклад, пераключальнікі сайтаў, уласныя сайты і блакіроўкі па краіне/катэгорыі."
   },
   "resetAppearanceButton": {
     "message": "Скінуць выгляд"
@@ -324,7 +336,7 @@
     "message": "Зрабіць заводскі скід FitShield? Гэта сцірае ўсе налады, уласныя сайты і статыстыку на гэтай прыладзе. Нельга адмяніць."
   },
   "confirmRemoveCustomSite": {
-    "message": "Выдаліць $1 з вашага ўласнага спіса блакіроўкі?"
+    "message": "Выдаліць $1 з вашых уласных сайтаў?"
   },
   "resetDoneNotice": {
     "message": "Гатова. Перазагрузка…"
@@ -342,7 +354,7 @@
     "message": "Выберыце мову"
   },
   "welcomeLangBody": {
-    "message": "Задае мову ўсплывальнага акна, налад і экрана блакіроўкі FitShield."
+    "message": "Задае мову ўсплывальнага акна, налад і старонкі блакіроўкі FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Выберыце тэму"
@@ -525,12 +537,45 @@
     "message": "Заказ на месцы"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 дададзены, і «Свае URL» уключаны, каб ён блакіраваўся."
+    "message": "$1 дададзены, і «Свае сайты» уключаны, каб ён блакіраваўся."
   },
   "customSiteSaveFailed": {
     "message": "Не атрымалася захаваць гэты сайт. Ваш спіс блакіроўкі не змяніўся."
   },
   "customSitesLimitReached": {
     "message": "Вы дасягнулі ліміту ў $1 уласных сайтаў. Выдаліце адзін, каб дадаць іншы."
+  },
+  "passLimitHeading": {
+    "message": "Ліміты пропускаў"
+  },
+  "passDailyLimitLabel": {
+    "message": "Пропускаў у дзень"
+  },
+  "passDailyLimitHelp": {
+    "message": "Колькі часовых пропускаў можна браць кожны дзень. 0 азначае без ліміту."
+  },
+  "passCooldownLabel": {
+    "message": "Чаканне паміж пропускамі (хвіліны)"
+  },
+  "passCooldownHelp": {
+    "message": "Мінімальны час паміж двума пропускамі. 0 азначае без чакання."
+  },
+  "passesLeftToday": {
+    "message": "Засталося пропускаў сёння: $1 з $2"
+  },
+  "passLimitReached": {
+    "message": "Вы выкарысталі сённяшнія пропускі. Іншыя будуць даступныя ў $1."
+  },
+  "passCooldownActive": {
+    "message": "Наступны пропуск будзе даступны ў $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield уключаны, але зараз не ваш запланаваны час. Ён зноў будзе блакаваць у наступным запланаваным акне."
+  },
+  "passLimitLoosenNote": {
+    "message": "Павышэнне або адключэнне ліміту ўступае ў сілу апоўначы. Больш строгія ліміты дзейнічаюць адразу."
+  },
+  "passLimitPending": {
+    "message": "Ваш больш мяккі ліміт уступіць у сілу ў $1."
   }
 }

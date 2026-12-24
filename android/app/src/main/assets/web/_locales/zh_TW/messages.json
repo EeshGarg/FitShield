@@ -102,7 +102,7 @@
     "message": "主要連鎖店訂餐網域。"
   },
   "popupCustomLabel": {
-    "message": "自訂 URL"
+    "message": "自訂網站"
   },
   "popupCustomSubtitle": {
     "message": "新增你自己的網站，並可個別停用。"
@@ -150,7 +150,7 @@
     "message": "速食網站"
   },
   "customUrlsHeading": {
-    "message": "自訂 URL"
+    "message": "自訂網站"
   },
   "customUrlsSettingsSubtitle": {
     "message": "新增你自己的網域，並可個別停用。"
@@ -162,10 +162,10 @@
     "message": "隱藏網站"
   },
   "showUrlsButton": {
-    "message": "顯示 URL"
+    "message": "顯示網站"
   },
   "hideUrlsButton": {
-    "message": "隱藏 URL"
+    "message": "隱藏網站"
   },
   "deliveryToggleTitle": {
     "message": "啟用外送網站封鎖"
@@ -174,10 +174,10 @@
     "message": "啟用速食網站封鎖"
   },
   "customToggleTitle": {
-    "message": "啟用自訂 URL 封鎖"
+    "message": "啟用自訂網站封鎖"
   },
   "addCustomUrlLabel": {
-    "message": "新增要封鎖的自訂 URL"
+    "message": "新增要封鎖的自訂網站"
   },
   "customSitePlaceholder": {
     "message": "example.com 或 https://example.com"
@@ -189,7 +189,7 @@
     "message": "還沒有自訂攔截的網站。在上方加入像 example.com 這樣的網域即可開始攔截。"
   },
   "customNoMatch": {
-    "message": "沒有自訂 URL 符合此搜尋。"
+    "message": "沒有自訂網站符合此搜尋。"
   },
   "emptyDeliverySearch": {
     "message": "沒有外送網站符合此搜尋。"
@@ -204,19 +204,19 @@
     "message": "該 URL 看起來尚未有效。請嘗試像 example.com 這樣的網域。"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 已在封鎖清單中，因此已重新啟用。"
+    "message": "$1 已在你的自訂網站中，因此已重新啟用。"
   },
   "addedToBlocklist": {
-    "message": "$1 已加入自訂封鎖清單。"
+    "message": "已將 $1 加入你的自訂網站。"
   },
   "removedFromBlocklist": {
-    "message": "$1 已從自訂封鎖清單移除。"
+    "message": "已將 $1 從你的自訂網站移除。"
   },
   "metadataHeading": {
     "message": "依國家和類別封鎖"
   },
   "metadataIntro": {
-    "message": "依品牌營運所在的國家或其提供的食物類型，封鎖整組網站。這些封鎖會加到你既有的網站和自訂 URL 封鎖之上。"
+    "message": "依品牌營運所在的國家或其提供的食物類型，封鎖整組網站。這些封鎖會加到你既有的網站和自訂網站封鎖之上。"
   },
   "blockByCountryLabel": {
     "message": "依國家封鎖"
@@ -447,7 +447,7 @@
     "message": "重設攔截設定"
   },
   "resetBlockingHint": {
-    "message": "計時器、排程、網站開關、自訂網址，以及國家/類別攔截。"
+    "message": "計時器、排程、網站開關、自訂網站，以及國家/類別攔截。"
   },
   "resetAppearanceButton": {
     "message": "重設外觀"
@@ -477,7 +477,7 @@
     "message": "將 FitShield 還原原廠設定？這會清除本裝置上的所有設定、自訂網站和統計。無法復原。"
   },
   "confirmRemoveCustomSite": {
-    "message": "將 $1 從你的自訂攔截清單中移除？"
+    "message": "要將 $1 從你的自訂網站移除嗎？"
   },
   "resetDoneNotice": {
     "message": "完成。正在重新載入…"
@@ -678,12 +678,45 @@
     "message": "。"
   },
   "quickAddEnabledCategory": {
-    "message": "已加入 $1，並已開啟自訂 URL，使其被封鎖。"
+    "message": "已加入 $1，並已開啟自訂網站，使其被封鎖。"
   },
   "customSiteSaveFailed": {
     "message": "無法儲存該網站。你的封鎖清單未變更。"
   },
   "customSitesLimitReached": {
     "message": "你已達到 $1 個自訂網站的上限。請移除一個後再新增其他網站。"
+  },
+  "passLimitHeading": {
+    "message": "通行證上限"
+  },
+  "passDailyLimitLabel": {
+    "message": "每日通行證數量"
+  },
+  "passDailyLimitHelp": {
+    "message": "每天可取得的暫時通行證數量。0 表示不限制。"
+  },
+  "passCooldownLabel": {
+    "message": "通行證之間的等待時間(分鐘)"
+  },
+  "passCooldownHelp": {
+    "message": "兩個通行證之間的最短間隔。0 表示無需等待。"
+  },
+  "passesLeftToday": {
+    "message": "今日剩餘通行證:$1/$2"
+  },
+  "passLimitReached": {
+    "message": "你已用完今天的通行證。$1 將可再取得。"
+  },
+  "passCooldownActive": {
+    "message": "下一個通行證將於 $1 可用。"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield 已開啟,但現在不在你設定的時段內。下一個設定時段開始時將再次封鎖。"
+  },
+  "passLimitLoosenNote": {
+    "message": "提高或關閉上限會在午夜生效。更嚴格的上限會立即生效。"
+  },
+  "passLimitPending": {
+    "message": "你放寬後的上限將於 $1 生效。"
   }
 }

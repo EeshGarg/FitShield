@@ -105,7 +105,7 @@
     "message": "Sites de fast food"
   },
   "popupCustomLabel": {
-    "message": "URLs personalizados"
+    "message": "Sites personalizados"
   },
   "popupScheduleLabel": {
     "message": "Bloquear apenas durante horários programados"
@@ -141,7 +141,7 @@
     "message": "Escolha quais grupos integrados estão ativos, ative ou desative sites individuais e adicione seus próprios domínios."
   },
   "customUrlsHeading": {
-    "message": "URLs personalizados"
+    "message": "Sites personalizados"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Adicione seus próprios domínios e desative-os individualmente."
@@ -156,10 +156,10 @@
     "message": "Locais de entrega"
   },
   "hideUrlsButton": {
-    "message": "Ocultar URLs"
+    "message": "Ocultar sites"
   },
   "showUrlsButton": {
-    "message": "Mostrar URLs"
+    "message": "Mostrar sites"
   },
   "showSitesButton": {
     "message": "Mostrar sites"
@@ -171,13 +171,13 @@
     "message": "Habilite o bloqueio de sites de fast food"
   },
   "customToggleTitle": {
-    "message": "Habilitar bloqueio URL personalizado"
+    "message": "Ativar o bloqueio de sites personalizados"
   },
   "deliveryToggleTitle": {
     "message": "Ativar bloqueio de site de entrega"
   },
   "addCustomUrlLabel": {
-    "message": "Adicionar um URL bloqueado personalizado"
+    "message": "Adicionar um site personalizado para bloquear"
   },
   "customEmptyDefault": {
     "message": "Ainda não há sites bloqueados personalizados. Adicione acima um domínio como example.com para começar a bloqueá-lo."
@@ -186,7 +186,7 @@
     "message": "As entradas são normalizadas para domínios e bloqueadas em todas as páginas."
   },
   "customNoMatch": {
-    "message": "Nenhum URL personalizado corresponde a esta pesquisa."
+    "message": "Nenhum site personalizado corresponde a esta pesquisa."
   },
   "emptyDeliverySearch": {
     "message": "Nenhum site de entrega corresponde a esta pesquisa."
@@ -204,19 +204,19 @@
     "message": "example.com ou https://example.com"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 já está na lista de bloqueio, então foi reativado."
+    "message": "$1 já está nos seus sites personalizados, então foi reativado."
   },
   "addedToBlocklist": {
-    "message": "$1 foi adicionado à lista de bloqueio personalizada."
+    "message": "$1 foi adicionado aos seus sites personalizados."
   },
   "removedFromBlocklist": {
-    "message": "$1 foi removido da lista de bloqueio personalizada."
+    "message": "$1 foi removido dos seus sites personalizados."
   },
   "metadataHeading": {
     "message": "Bloqueio de país e categoria"
   },
   "metadataIntro": {
-    "message": "Bloqueie grupos inteiros de sites de acordo com o país em que a marca opera ou o tipo de comida que ela serve. Esses blocos são adicionados ao seu site existente e aos blocos URL personalizados."
+    "message": "Bloqueie grupos inteiros de sites de acordo com o país em que a marca opera ou o tipo de comida que ela serve. Esses blocos são adicionados ao seu site existente e aos blocos de sites personalizados."
   },
   "quickAccessCountries": {
     "message": "Acesso rápido — países"
@@ -603,7 +603,7 @@
     "message": "Importar dados e configurações"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Configurações exportadas."
   },
   "blockReasonDomain": {
     "message": "Site"
@@ -648,7 +648,7 @@
     "message": "Redefinir bloqueio"
   },
   "resetBlockingHint": {
-    "message": "Timers, agenda, sites, URLs personalizadas e bloqueios por país/categoria."
+    "message": "Timers, agenda, interruptores de sites, sites personalizados e bloqueios por país/categoria."
   },
   "resetAppearanceButton": {
     "message": "Redefinir aparência"
@@ -678,7 +678,7 @@
     "message": "Restaurar o FitShield de fábrica? Isso apaga todas as configurações, sites personalizados e estatísticas neste dispositivo. Não dá para desfazer."
   },
   "confirmRemoveCustomSite": {
-    "message": "Remover $1 da sua lista de bloqueio personalizada?"
+    "message": "Remover $1 dos seus sites personalizados?"
   },
   "resetDoneNotice": {
     "message": "Pronto. Recarregando…"
@@ -696,7 +696,7 @@
     "message": "Escolha seu idioma"
   },
   "welcomeLangBody": {
-    "message": "Define o idioma do popup, das configurações e da tela de bloqueio do FitShield."
+    "message": "Define o idioma do popup, das configurações e da página de bloqueio do FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Escolha um tema"
@@ -876,12 +876,45 @@
     "message": "Você abriu"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 foi adicionado e as URLs personalizadas foram ativadas para que ele seja bloqueado."
+    "message": "$1 foi adicionado e os sites personalizados foram ativados para que ele seja bloqueado."
   },
   "customSiteSaveFailed": {
     "message": "Não foi possível salvar esse site. Sua lista de bloqueio não foi alterada."
   },
   "customSitesLimitReached": {
     "message": "Você atingiu o limite de $1 sites personalizados. Remova um para adicionar outro."
+  },
+  "passLimitHeading": {
+    "message": "Limites de passes"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passes por dia"
+  },
+  "passDailyLimitHelp": {
+    "message": "Quantos passes temporários você pode usar por dia. 0 significa sem limite."
+  },
+  "passCooldownLabel": {
+    "message": "Espera entre passes (minutos)"
+  },
+  "passCooldownHelp": {
+    "message": "Tempo mínimo entre dois passes. 0 significa sem espera."
+  },
+  "passesLeftToday": {
+    "message": "Passes restantes hoje: $1 de $2"
+  },
+  "passLimitReached": {
+    "message": "Você usou os passes de hoje. Mais estarão disponíveis às $1."
+  },
+  "passCooldownActive": {
+    "message": "O próximo passe estará disponível às $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "O FitShield está ativado, mas isso está fora dos seus horários programados. Ele voltará a bloquear na sua próxima janela programada."
+  },
+  "passLimitLoosenNote": {
+    "message": "Aumentar ou desativar um limite entra em vigor à meia-noite. Limites mais rígidos valem na hora."
+  },
+  "passLimitPending": {
+    "message": "Seu limite mais flexível entrará em vigor às $1."
   }
 }

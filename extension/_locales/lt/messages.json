@@ -27,28 +27,28 @@
     "message": "View Blokuotilist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Laikmačio trukmė"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Tęsti appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Pasirinktinės sekundės"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long svetainės stay open after the timer ends."
+    "message": "Pasirinkite, kiek laiko svetainės lieka atidarytos pasibaigus laikmačiui."
   },
   "customMinutesLabel": {
-    "message": "Custom minutės"
+    "message": "Pasirinktinės minutės"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Pradžios laikas"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Pabaigos laikas"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokavimas will follow your daily tvarkaraštis when this is enabled."
+    "message": "Įjungus blokavimas vyks pagal jūsų kasdienį tvarkaraštį."
   },
   "currentScheduleSummary": {
     "message": "Dabartinis tvarkaraštis: $1."
@@ -72,37 +72,31 @@
     "message": "FitShield blokuoklis"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategorija blokuotiing"
+    "message": "Blokavimas pagal šalį ir kategoriją"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokuoti whole groups of svetainės by šalis or food kategorija."
+    "message": "Blokuokite ištisas svetainių grupes pagal šalį arba maisto kategoriją."
   },
   "popupDeliveryLabel": {
     "message": "Pristatymo svetainės"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Pristatymo užsakymo domenai."
   },
   "popupFastFoodLabel": {
     "message": "Greito maisto svetainės"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Didžiųjų tinklų užsakymo domenai."
   },
   "popupCustomLabel": {
-    "message": "Pasirinktiniai URL"
+    "message": "Pasirinktinės svetainės"
   },
   "popupCustomSubtitle": {
-    "message": "Pridėti your own svetainės and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Blokuoti only during tvarkaraštisd hours"
+    "message": "Pridėkite savo svetaines ir išjunkite jas po vieną."
   },
   "popupScheduleSubtitle": {
-    "message": "Naudotiful for meal budgets, late-night ordering, or work hours."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokavimas resumes in $1."
+    "message": "Naudinga maisto biudžetams, vėlyviems užsakymams ar darbo valandoms."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 pristatymo svetainės enabled."
@@ -126,7 +120,7 @@
     "message": "Customize Blokuotilist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual svetainės on or off, and add your own domains."
+    "message": "Pasirinkite, kurios integruotos grupės aktyvios, įjunkite ar išjunkite atskiras svetaines ir pridėkite savo domenus."
   },
   "deliverySitesHeading": {
     "message": "Pristatymo svetainės"
@@ -135,73 +129,70 @@
     "message": "Greito maisto svetainės"
   },
   "customUrlsHeading": {
-    "message": "Pasirinktiniai URL"
+    "message": "Pasirinktinės svetainės"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Pridėti your own domains and disable them individually."
+    "message": "Pridėkite savo domenus ir išjunkite juos po vieną."
   },
   "showSitesButton": {
-    "message": "Rodyti Sites"
+    "message": "Rodyti svetaines"
   },
   "hideSitesButton": {
-    "message": "Slėpti Sites"
+    "message": "Slėpti svetaines"
   },
   "showUrlsButton": {
-    "message": "Rodyti URLs"
+    "message": "Rodyti svetaines"
   },
   "hideUrlsButton": {
-    "message": "Slėpti URLs"
+    "message": "Slėpti svetaines"
   },
   "deliveryToggleTitle": {
-    "message": "Įjungti delivery svetainė blokuotiing"
+    "message": "Įjungti pristatymo svetainių blokavimą"
   },
   "fastFoodToggleTitle": {
-    "message": "Įjungti fast food svetainė blokuotiing"
+    "message": "Įjungti greito maisto svetainių blokavimą"
   },
   "customToggleTitle": {
-    "message": "Įjungti custom URL blokuotiing"
+    "message": "Įjungti pasirinktinių svetainių blokavimą"
   },
   "addCustomUrlLabel": {
-    "message": "Pridėti a custom blokuotied URL"
+    "message": "Pridėti blokuotiną pasirinktinę svetainę"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokuotied across all pages."
+    "message": "Įrašai normalizuojami į domenus ir blokuojami visuose puslapiuose."
   },
   "customEmptyDefault": {
     "message": "Pasirinktinių užblokuotų svetainių dar nėra. Pridėkite domeną, pvz., example.com, viršuje, kad pradėtumėte jį blokuoti."
   },
   "customNoMatch": {
-    "message": "No pasirinktiniai URL match this search."
+    "message": "Nė viena pasirinktinė svetainė neatitinka šios paieškos."
   },
   "emptyDeliverySearch": {
-    "message": "No pristatymo svetainės match this search."
+    "message": "Nė viena pristatymo svetainė neatitinka šios paieškos."
   },
   "emptyFastFoodSearch": {
-    "message": "No greito maisto svetainės match this search."
+    "message": "Nė viena greito maisto svetainė neatitinka šios paieškos."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 atitiko „$3“."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokuotilist, so it has been re-enabled."
+    "message": "$1 jau yra jūsų pasirinktinėse svetainėse, todėl ji vėl įjungta."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokuotilist."
+    "message": "$1 pridėta prie jūsų pasirinktinių svetainių."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokuotilist."
+    "message": "$1 pašalinta iš jūsų pasirinktinių svetainių."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokavimas"
+    "message": "Blokavimas pagal šalį ir kategoriją"
   },
   "metadataIntro": {
-    "message": "Blokuoti whole groups of svetainės by the šalis a brand operates in or the kind of food it serves. These blokuotis add to your existing svetainė and custom-URL blokuotis."
+    "message": "Blokuokite ištisas svetainių grupes pagal šalį, kurioje veikia prekės ženklas, arba pagal patiekiamo maisto rūšį. Šie blokavimai papildo jūsų esamus svetainių ir pasirinktinių svetainių blokavimus."
   },
   "blockByCountryLabel": {
     "message": "Blokuoti pagal šalį"
-  },
-  "blockByCountryHint": {
-    "message": "Ieškoti by šalis name or code, e.g. \"United\" or \"US\". Enabling a šalis blokuotis every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Ieškoti šalys…"
@@ -210,7 +201,7 @@
     "message": "Greita prieiga — šalys"
   },
   "countryQuickEmpty": {
-    "message": "Įjungti a šalis from search to pin it here."
+    "message": "Įjunkite šalį iš paieškos, kad ją čia prisegtumėte."
   },
   "blockByCategoryLabel": {
     "message": "Blokuoti pagal kategoriją"
@@ -225,28 +216,28 @@
     "message": "Greita prieiga — kategorijos"
   },
   "categoryQuickEmpty": {
-    "message": "Įjungti a kategorija from search to pin it here."
+    "message": "Įjunkite kategoriją iš paieškos, kad ją čia prisegtumėte."
   },
   "noCountriesMatch": {
-    "message": "No šalys match that search."
+    "message": "Nė viena šalis neatitinka šios paieškos."
   },
   "noCategoriesMatch": {
-    "message": "No kategorijos match that search."
+    "message": "Nė viena kategorija neatitinka šios paieškos."
   },
   "languageHeading": {
     "message": "Kalba"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Rodymo kalba"
   },
   "languageHint": {
-    "message": "Ieškoti for a language and select it. Choose Sistema default to follow your browser."
+    "message": "Ieškokite kalbos ir pasirinkite ją. Pasirinkite Numatytoji sistemos, kad būtų naudojama naršyklės kalba."
   },
   "languageSearchPlaceholder": {
     "message": "Ieškoti kalbų…"
   },
   "currentLanguageHead": {
-    "message": "Dabartinis language"
+    "message": "Dabartinė kalba"
   },
   "languageUseButton": {
     "message": "Naudoti"
@@ -255,7 +246,7 @@
     "message": "Aktyvi"
   },
   "languageSystem": {
-    "message": "Sistema default"
+    "message": "Numatytoji sistemos"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +261,7 @@
     "message": "Blokavimas"
   },
   "mbChipRemoveAria": {
-    "message": "Pašalinti $1 from quick access"
+    "message": "Pašalinti $1 iš greitosios prieigos"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +270,7 @@
     "message": "Atkurti Tema"
   },
   "systemThemeLabel": {
-    "message": "Sistema theme"
+    "message": "Sistemos tema"
   },
   "themeSystem": {
     "message": "Sistema"
@@ -315,7 +306,7 @@
     "message": "Iššokančio lango plotis"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokuotilists and docs moving."
+    "message": "Jei FitShield padėjo išvengti nereikalingo pristatymo užsakymo, neprivaloma parama padeda palaikyti blokavimo sąrašus ir dokumentaciją."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -336,7 +327,7 @@
     "message": "Importuoti duomenis ir nustatymus"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Nustatymai eksportuoti."
   },
   "blockReasonDomain": {
     "message": "Svetainė"
@@ -381,7 +372,7 @@
     "message": "Atstatyti blokavimą"
   },
   "resetBlockingHint": {
-    "message": "Laikmačiai, tvarkaraštis, svetainių jungikliai, pasirinktiniai URL ir šalies/kategorijos blokai."
+    "message": "Laikmačiai, tvarkaraštis, svetainių jungikliai, pasirinktinės svetainės ir šalies/kategorijos blokai."
   },
   "resetAppearanceButton": {
     "message": "Atstatyti išvaizdą"
@@ -411,7 +402,7 @@
     "message": "Gamykliškai atstatyti FitShield? Tai ištrins visus nustatymus, pasirinktines svetaines ir statistiką šiame įrenginyje. Negalima atšaukti."
   },
   "confirmRemoveCustomSite": {
-    "message": "Pašalinti $1 iš jūsų pasirinktinio blokavimo sąrašo?"
+    "message": "Pašalinti $1 iš jūsų pasirinktinių svetainių?"
   },
   "resetDoneNotice": {
     "message": "Atlikta. Įkeliama iš naujo…"
@@ -429,7 +420,7 @@
     "message": "Pasirinkite kalbą"
   },
   "welcomeLangBody": {
-    "message": "Tai nustato FitShield iškylančiojo lango, nustatymų ir blokavimo ekrano kalbą."
+    "message": "Tai nustato FitShield iškylančiojo lango, nustatymų ir blokavimo puslapio kalbą."
   },
   "welcomeThemeTitle": {
     "message": "Pasirinkite temą"
@@ -528,7 +519,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korėjietiška Virtuvė"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -609,12 +600,45 @@
     "message": "Užsakymas vietoje"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 pridėtas ir įjungti pasirinktiniai URL, kad jis būtų blokuojamas."
+    "message": "$1 pridėtas ir įjungtos pasirinktinės svetainės, kad jis būtų blokuojamas."
   },
   "customSiteSaveFailed": {
     "message": "Nepavyko išsaugoti šios svetainės. Jūsų blokavimo sąrašas nepakeistas."
   },
   "customSitesLimitReached": {
     "message": "Pasiekėte $1 pasirinktinių svetainių ribą. Pašalinkite vieną, kad pridėtumėte kitą."
+  },
+  "passLimitHeading": {
+    "message": "Leidimų apribojimai"
+  },
+  "passDailyLimitLabel": {
+    "message": "Leidimų per dieną"
+  },
+  "passDailyLimitHelp": {
+    "message": "Kiek laikinų leidimų galite gauti kiekvieną dieną. 0 reiškia be apribojimo."
+  },
+  "passCooldownLabel": {
+    "message": "Laukimas tarp leidimų (minutės)"
+  },
+  "passCooldownHelp": {
+    "message": "Mažiausias laikas tarp dviejų leidimų. 0 reiškia be laukimo."
+  },
+  "passesLeftToday": {
+    "message": "Šiandien liko leidimų: $1 iš $2"
+  },
+  "passLimitReached": {
+    "message": "Šiandienos leidimus panaudojote. Daugiau bus galima $1."
+  },
+  "passCooldownActive": {
+    "message": "Kitas leidimas bus galimas $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield įjungtas, bet dabar ne jūsų suplanuotos valandos. Jis vėl blokuos kitu suplanuotu laikotarpiu."
+  },
+  "passLimitLoosenNote": {
+    "message": "Apribojimo padidinimas ar išjungimas įsigalioja vidurnaktį. Griežtesni apribojimai taikomi iš karto."
+  },
+  "passLimitPending": {
+    "message": "Jūsų švelnesnis apribojimas įsigalios $1."
   }
 }
