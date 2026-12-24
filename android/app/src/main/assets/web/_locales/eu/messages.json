@@ -718,5 +718,11 @@
   },
   "backupHeading": {
     "message": "Babeskopia eta leheneratzea"
+  },
+  "diagIncomplete": {
+    "message": "FitShieldek erantzun du, baina diagnostikoa osatu gabe dago, beraz orri honek ezin du baieztatu funtzionatzen ari denik. Sakatu Freskatu berriro saiatzeko."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ezin izan dira gordetako ezarpenak irakurri. Lehenetsiak erakusten ari dira."
   }
 }

@@ -721,5 +721,11 @@
   },
   "backupHeading": {
     "message": "Zálohovanie a obnovenie"
+  },
+  "diagIncomplete": {
+    "message": "FitShield odpovedal, ale diagnostika je neúplná, takže táto stránka nemôže potvrdiť, že funguje. Skúste to znova stlačením tlačidla Obnoviť."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Uložené nastavenia sa nepodarilo načítať. Zobrazujú sa predvolené nastavenia."
   }
 }

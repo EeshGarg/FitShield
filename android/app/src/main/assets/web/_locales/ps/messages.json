@@ -937,5 +937,11 @@
   },
   "diagTestNoAnswer": {
     "message": "د FitShield شاليد خدمت ځواب نه ورکړ: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ځواب ورکړ، خو تشخیص نیمګړی دی، نو دا پاڼه نشي تایید کولای چې دا کار کوي. د بیا هڅې لپاره تازه کړئ ته ټک ورکړئ."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ستاسو خوندي شوي ترتیبات ولوستل نشول. ډیفالټ ښودل کیږي."
   }
 }

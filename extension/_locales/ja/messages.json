@@ -805,5 +805,11 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShield のバックグラウンドサービスが応答しませんでした: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield は応答しましたが、診断情報が不完全なため、このページでは正常に動作していることを確認できません。もう一度試すには「更新」を押してください。"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "保存された設定を読み込めませんでした。初期設定を表示しています。"
   }
 }

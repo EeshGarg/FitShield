@@ -973,5 +973,11 @@
   },
   "backupHeading": {
     "message": "ምትኬ እና እነበረበት መልስ"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ምላሽ ሰጥቷል፣ ነገር ግን ምርመራው ያልተሟላ ስለሆነ ይህ ገጽ እየሠራ መሆኑን ማረጋገጥ አይችልም። እንደገና ለመሞከር አድስን ይጫኑ።"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "የተቀመጡ ቅንብሮችዎን ማንበብ አልተቻለም። ነባሪዎች እየታዩ ነው።"
   }
 }

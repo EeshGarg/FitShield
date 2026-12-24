@@ -997,5 +997,11 @@
   },
   "backupHeading": {
     "message": "Hifadhi nakala na urejeshaji"
+  },
+  "diagIncomplete": {
+    "message": "FitShield imejibu, lakini uchunguzi haujakamilika, kwa hivyo ukurasa huu hauwezi kuthibitisha kuwa inafanya kazi. Bonyeza Onyesha upya ili ujaribu tena."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Imeshindwa kusoma mipangilio yako iliyohifadhiwa. Inaonyesha mipangilio chaguomsingi."
   }
 }

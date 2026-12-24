@@ -718,5 +718,11 @@
   },
   "backupHeading": {
     "message": "Atsarginė kopija ir atkūrimas"
+  },
+  "diagIncomplete": {
+    "message": "„FitShield“ atsakė, bet diagnostika neišsami, todėl šis puslapis negali patvirtinti, kad jis veikia. Paspauskite Atnaujinti, kad bandytumėte dar kartą."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Nepavyko nuskaityti jūsų išsaugotų nustatymų. Rodomi numatytieji nustatymai."
   }
 }

@@ -2480,5 +2480,13 @@
   "androidAppListShowing": {
     "message": "Showing $1 of $2. Search to narrow the list.",
     "description": "Android app-blocking panel: the list is capped, so only part of it is shown. $1 is the number of apps shown. $2 is the total number of apps. Search narrows the list."
+  },
+  "diagIncomplete": {
+    "message": "FitShield answered, but the diagnostics are incomplete, so this page cannot confirm it is working. Press Refresh to try again.",
+    "description": "Diagnostics page. Shown when the background service answered but its snapshot lacks a version or rule count. \"FitShield\" is the product name and stays as-is. \"Refresh\" must match the diagnostics Refresh button label."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Could not read your saved settings. Showing defaults.",
+    "description": "Welcome page. Notice shown when reading saved settings from storage fails and defaults are displayed instead."
   }
 }

@@ -718,5 +718,11 @@
   },
   "backupHeading": {
     "message": "Varundamine ja taastamine"
+  },
+  "diagIncomplete": {
+    "message": "FitShield vastas, kuid diagnostika on poolik, seega ei saa see leht kinnitada, et see töötab. Proovimiseks vajuta Värskenda."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Salvestatud seadeid ei õnnestunud lugeda. Kuvatakse vaikeseaded."
   }
 }

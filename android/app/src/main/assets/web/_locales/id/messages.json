@@ -982,5 +982,11 @@
   },
   "backupHeading": {
     "message": "Pencadangan & pemulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield merespons, tetapi diagnostiknya tidak lengkap, sehingga halaman ini tidak dapat memastikan bahwa FitShield berfungsi. Tekan Segarkan untuk mencoba lagi."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Tidak dapat membaca pengaturan tersimpan Anda. Menampilkan pengaturan default."
   }
 }

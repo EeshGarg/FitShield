@@ -721,5 +721,11 @@
   },
   "backupHeading": {
     "message": "Varnostno kopiranje in obnovitev"
+  },
+  "diagIncomplete": {
+    "message": "FitShield se je odzval, vendar je diagnostika nepopolna, zato ta stran ne more potrditi, da deluje. Pritisnite Osveži, da poskusite znova."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Shranjenih nastavitev ni bilo mogoče prebrati. Prikazane so privzete nastavitve."
   }
 }

@@ -715,5 +715,11 @@
   },
   "backupHeading": {
     "message": "Back-up en herstel"
+  },
+  "diagIncomplete": {
+    "message": "FitShield heeft gereageerd, maar de diagnose is onvolledig, dus deze pagina kan niet bevestigen dat het werkt. Druk op Vernieuwen om het opnieuw te proberen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Je opgeslagen instellingen konden niet worden gelezen. De standaardinstellingen worden getoond."
   }
 }

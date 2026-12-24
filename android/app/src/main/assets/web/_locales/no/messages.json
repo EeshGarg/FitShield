@@ -727,5 +727,11 @@
   },
   "backupHeading": {
     "message": "Sikkerhetskopiering og gjenoppretting"
+  },
+  "diagIncomplete": {
+    "message": "FitShield svarte, men diagnostikken er ufullstendig, så denne siden kan ikke bekrefte at den fungerer. Trykk på Oppdater for å prøve igjen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Kunne ikke lese de lagrede innstillingene dine. Viser standardinnstillinger."
   }
 }

@@ -985,5 +985,11 @@
   },
   "backupHeading": {
     "message": "Zaxira va tiklash"
+  },
+  "diagIncomplete": {
+    "message": "FitShield javob berdi, lekin diagnostika to'liq emas, shuning uchun bu sahifa uning ishlayotganini tasdiqlay olmaydi. Qayta urinish uchun Yangilash tugmasini bosing."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Saqlangan sozlamalaringizni o'qib bo'lmadi. Standart sozlamalar ko'rsatilmoqda."
   }
 }

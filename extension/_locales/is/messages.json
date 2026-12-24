@@ -721,5 +721,11 @@
   },
   "backupHeading": {
     "message": "Afritun og endurheimt"
+  },
+  "diagIncomplete": {
+    "message": "FitShield svaraði en greiningin er ófullkomin, svo þessi síða getur ekki staðfest að það virki. Ýttu á Endurnýja til að reyna aftur."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ekki tókst að lesa vistaðar stillingar þínar. Sjálfgefnar stillingar eru sýndar."
   }
 }

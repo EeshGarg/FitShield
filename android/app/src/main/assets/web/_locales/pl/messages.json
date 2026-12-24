@@ -721,5 +721,11 @@
   },
   "backupHeading": {
     "message": "Kopia zapasowa i przywracanie"
+  },
+  "diagIncomplete": {
+    "message": "FitShield odpowiedział, ale diagnostyka jest niepełna, więc ta strona nie może potwierdzić, że działa. Naciśnij Odśwież, aby spróbować ponownie."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Nie udało się odczytać zapisanych ustawień. Wyświetlane są ustawienia domyślne."
   }
 }

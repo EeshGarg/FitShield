@@ -718,5 +718,11 @@
   },
   "backupHeading": {
     "message": "Dublēšana un atjaunošana"
+  },
+  "diagIncomplete": {
+    "message": "FitShield atbildēja, taču diagnostika ir nepilnīga, tāpēc šī lapa nevar apstiprināt, ka tas darbojas. Nospiediet Atsvaidzināt, lai mēģinātu vēlreiz."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Neizdevās nolasīt jūsu saglabātos iestatījumus. Tiek rādīti noklusējuma iestatījumi."
   }
 }

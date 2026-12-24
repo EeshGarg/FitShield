@@ -943,5 +943,11 @@
   },
   "backupHeading": {
     "message": "Serep lan pemulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield wis mangsuli, nanging diagnostike ora lengkap, dadi kaca iki ora bisa mesthekake yen FitShield mlaku. Pencet Segerake kanggo nyoba maneh."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ora bisa maca setelan sing disimpen. Nuduhake setelan standar."
   }
 }

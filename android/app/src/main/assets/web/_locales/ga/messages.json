@@ -721,5 +721,11 @@
   },
   "backupHeading": {
     "message": "Cúltaca agus athchóiriú"
+  },
+  "diagIncomplete": {
+    "message": "D'fhreagair FitShield, ach tá an diagnóisic neamhiomlán, mar sin ní féidir leis an leathanach seo a dheimhniú go bhfuil sé ag obair. Brúigh Athnuaigh chun triail eile a bhaint as."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Níorbh fhéidir do shocruithe sábháilte a léamh. Á dtaispeáint na réamhshocruithe."
   }
 }

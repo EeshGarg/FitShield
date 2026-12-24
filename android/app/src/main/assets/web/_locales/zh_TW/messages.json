@@ -796,5 +796,11 @@
   },
   "diagTestNoAnswer": {
     "message": "FitShield 的背景服務沒有回應：$1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield 已回應，但診斷資訊不完整，因此此頁面無法確認它是否正常運作。請按「重新整理」再試一次。"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "無法讀取你儲存的設定。目前顯示預設值。"
   }
 }

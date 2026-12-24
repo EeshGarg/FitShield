@@ -727,5 +727,11 @@
   },
   "backupHeading": {
     "message": "Backup e ripristino"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ha risposto, ma la diagnostica è incompleta, quindi questa pagina non può confermare che funzioni. Premi Aggiorna per riprovare."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Impossibile leggere le impostazioni salvate. Vengono mostrate quelle predefinite."
   }
 }

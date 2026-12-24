@@ -988,5 +988,11 @@
   },
   "backupHeading": {
     "message": "Sao lưu và khôi phục"
+  },
+  "diagIncomplete": {
+    "message": "FitShield đã phản hồi nhưng dữ liệu chẩn đoán chưa đầy đủ, nên trang này không thể xác nhận FitShield đang hoạt động. Nhấn Làm mới để thử lại."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Không thể đọc cài đặt đã lưu của bạn. Đang hiển thị cài đặt mặc định."
   }
 }

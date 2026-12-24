@@ -994,5 +994,11 @@
   },
   "backupHeading": {
     "message": "Backup e restauração"
+  },
+  "diagIncomplete": {
+    "message": "O FitShield respondeu, mas o diagnóstico está incompleto, então esta página não consegue confirmar que ele está funcionando. Toque em Atualizar para tentar de novo."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Não foi possível ler suas configurações salvas. Mostrando as configurações padrão."
   }
 }

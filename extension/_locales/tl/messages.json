@@ -973,5 +973,11 @@
   },
   "diagTestNoAnswer": {
     "message": "Hindi tumugon ang background service ng FitShield: $1"
+  },
+  "diagIncomplete": {
+    "message": "Tumugon ang FitShield, ngunit hindi kumpleto ang diagnostics, kaya hindi makukumpirma ng page na ito na gumagana ito. Pindutin ang I-refresh para subukan ulit."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Hindi mabasa ang iyong mga nai-save na setting. Ipinapakita ang mga default."
   }
 }

@@ -721,5 +721,11 @@
   },
   "backupHeading": {
     "message": "Kopje rezervë dhe rikthim"
+  },
+  "diagIncomplete": {
+    "message": "FitShield u përgjigj, por diagnostikimi është i paplotë, ndaj kjo faqe nuk mund të konfirmojë se po funksionon. Shtyp Rifresko për të provuar përsëri."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Cilësimet e ruajtura nuk u lexuan dot. Po shfaqen ato të parazgjedhura."
   }
 }
