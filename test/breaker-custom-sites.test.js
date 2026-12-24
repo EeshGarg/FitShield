@@ -11,10 +11,8 @@
  * paste is covered at the normalizer/worker boundary where a backup, a legacy
  * profile or a restored sync could deliver thousands of entries.
  *
- * The compact DOM and renderSettings() are borrowed from
- * settings-blocklist.test.js by slicing its source, so this file adds no
- * second copy of a fake DOM to drift. If that file is restructured the slice
- * markers below fail loudly.
+ * The compact DOM and renderSettings() come from test/helpers/settings-dom.js,
+ * so this file adds no second copy of a fake DOM to drift.
  */
 
 const test = require("node:test");
@@ -35,17 +33,7 @@ function prng(seed) {
   return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
 }
 
-function loadSettingsHarness() {
-  const src = fs.readFileSync(path.join(__dirname, "settings-blocklist.test.js"), "utf8");
-  const a = src.indexOf("function srcPath(rel)");
-  const b = src.indexOf("async function waitFor(");
-  const c = src.indexOf("const VOID_TAGS");
-  assert.ok(a > 0 && b > a && c > b, "settings-blocklist.test.js layout changed; update the slice markers");
-  const body = src.slice(a, b) + src.slice(c) + "\nreturn { renderSettings };";
-  // Tests that live after the DOM classes in that file are neutralised with a no-op `test`.
-  return new Function("require", "fs", "path", "vm", "build", "ROOT", "__dirname", "test", "assert", body)(require, fs, path, vm, build, ROOT, __dirname, () => {}, assert);
-}
-const { renderSettings } = loadSettingsHarness();
+const { renderSettings } = require("./helpers/settings-dom.js");
 
 async function waitFor(predicate, timeoutMs = 20000) {
   const start = Date.now();
