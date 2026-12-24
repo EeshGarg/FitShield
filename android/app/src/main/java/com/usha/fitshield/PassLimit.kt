@@ -80,8 +80,11 @@ object PassLimit {
         val lim = clamp(limit, MAX_DAILY_LIMIT)
         val cool = clamp(cooldownMinutes, MAX_COOLDOWN_MINUTES)
         val dayStart = localMidnight(now, 0)
-        val counted = ledger.filter { it >= dayStart && it <= now + FUTURE_MS }
-        val latest = counted.maxOrNull() ?: 0L
+        // Every in-bound entry decides the cooldown (a 23:50 grant still holds at
+        // 00:05); only today's entries count toward the daily limit.
+        val inBounds = ledger.filter { it <= now + FUTURE_MS }
+        val counted = inBounds.filter { it >= dayStart }
+        val latest = inBounds.maxOrNull() ?: 0L
         val used = counted.size
         val left = if (lim > 0) maxOf(0, lim - used) else -1
         val resetsAt = localMidnight(maxOf(now, latest), 1)

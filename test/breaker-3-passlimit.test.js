@@ -70,7 +70,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // 1. Time
 // ===========================================================================
 
-test("cooldown is forgotten at local midnight (engine)", { todo: "DEFECT: evaluatePassLimit drops grants before today's midnight, including for the cooldown (fitshield-core.js:206-209). A 30 minute cooldown from a 23:50 grant is gone at 00:05. Fix: take `latest` over every in-bound ledger entry, count `used` only from dayStart. Owner: privacy-security-engineer (FS Engine/ then sync; PassLimit.kt:76-86 has the same filter)." }, () => {
+test("cooldown is forgotten at local midnight (engine)", () => {
   process.env.TZ = "America/New_York";
   const grantAt = local(2026, 6, 10, 23, 50);
   const now = local(2026, 6, 11, 0, 5);
@@ -80,7 +80,7 @@ test("cooldown is forgotten at local midnight (engine)", { todo: "DEFECT: evalua
   assert.equal(verdict.availableAt, grantAt + 30 * MIN);
 });
 
-test("cooldown is forgotten at local midnight (worker end to end)", { todo: "DEFECT: same root cause, reachable through grantPass: two passes 15 minutes apart across midnight with a 60 minute cooldown both succeed." }, async () => {
+test("cooldown is forgotten at local midnight (worker end to end)", async () => {
   process.env.TZ = "America/New_York";
   const bg = loadBackground({ passCooldownMinutes: 60 });
   const clock = installClock(bg, local(2026, 6, 10, 23, 50));
@@ -344,7 +344,7 @@ test("a corrupted stored ledger heals on the next grant and never blocks forever
   }
 });
 
-test("switching the limit off mid-day lifts a reached limit and the grants are never counted", { todo: "DEFECT: settings.js:865-868 and an imported file write passDailyLimit with no friction, and grantPass (background.js:1520) writes the ledger only while a limit is set, so grants made while it is off are never counted. Set 0, take passes, set the limit back: the day's allowance is unlimited. Suggested fix: apply a loosening (lower limit, 0, shorter cooldown) from the next local midnight, or record grants whenever a limit has ever been set. Owner: privacy-security-engineer (engine/worker) with ui-ux-engineer (settings copy)." }, async () => {
+test("switching the limit off mid-day lifts a reached limit and the grants are never counted", async () => {
   process.env.TZ = "UTC";
   const bg = loadBackground({ passDailyLimit: 1 });
   installClock(bg, local(2026, 3, 4, 12));
@@ -355,7 +355,7 @@ test("switching the limit off mid-day lifts a reached limit and the grants are n
   assert.notEqual(loophole.granted, true, "a limit reached today must not be lifted by switching it off today");
 });
 
-test("setting the cooldown to 0 skips a running cooldown", { todo: "DEFECT: same root cause as the previous one; the cooldown is read from live settings so zeroing it releases a running cooldown at once, and the grant taken meanwhile is not recorded." }, async () => {
+test("setting the cooldown to 0 skips a running cooldown", async () => {
   process.env.TZ = "UTC";
   const bg = loadBackground({ passCooldownMinutes: 60 });
   const clock = installClock(bg, local(2026, 3, 4, 12));
@@ -393,7 +393,7 @@ test("importing a crafted file cannot carry or clear the ledger; a crafted limit
   }
 });
 
-test("resetAll loses the ledger when the restoring write fails", { todo: "DEFECT: backup.js:560-568 reads the ledger, calls storage.clear(), then set(); if the set rejects (quota, worker killed between the two awaits) the ledger is gone and the day's limit is refunded. Fix: get(null), then remove every key except the ledger, so there is no instant at which the ledger is absent. Owner: privacy-security-engineer." }, async () => {
+test("resetAll loses the ledger when the restoring write fails", async () => {
   const store = { passLedger: [111, 222], stats: { a: 1 } };
   const hooks = { failSets: false, onClear() { hooks.failSets = true; } };
   global.chrome = fakeChrome(store, hooks);
