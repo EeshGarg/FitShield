@@ -755,3 +755,21 @@ test("every durable key survives a full round trip with its value intact", () =>
     assert.deepEqual(restored[key], profile[key], `${key} must survive the round trip unchanged`);
   });
 });
+
+test("restoring a 0.54 backup with a calorie estimate shows the estimate panel, as an in-place upgrade does", () => {
+  const old = { timerSeconds: 60, blockedVisits: 12, recipesChosen: 3, caloriesAvoided: 5000 };
+
+  // The same profile upgraded in place keeps the panel on.
+  assert.equal(core.migrateState({ ...old }).state.showEstimates, true);
+
+  const restored = normalizeImported(parseBackup(JSON.stringify(old)));
+  assert.equal(restored.showEstimates, true);
+
+  // A zero estimate says nothing about the panel, so the device's choice stays.
+  const zero = normalizeImported(parseBackup(JSON.stringify({ timerSeconds: 60, caloriesAvoided: 0 })));
+  assert.equal(Object.prototype.hasOwnProperty.call(zero, "showEstimates"), false);
+
+  // A file that carries the choice itself keeps it.
+  const chosen = normalizeImported(parseBackup(JSON.stringify({ caloriesAvoided: 5000, showEstimates: false })));
+  assert.equal(chosen.showEstimates, false);
+});

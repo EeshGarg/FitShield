@@ -456,6 +456,20 @@
       }
     });
 
+    // 0.54 always showed the calorie estimate, and migrateV1toV2 keeps the
+    // panel on for a profile with a non-zero one. That is a derived key too,
+    // but only when the migration set it: a file carrying caloriesAvoided: 0
+    // says nothing about the panel and must not switch it off. Without this a
+    // restored 0.54 backup hid the panel the same profile shows when upgraded
+    // in place.
+    if (
+      !Object.prototype.hasOwnProperty.call(settings, "showEstimates") &&
+      Object.prototype.hasOwnProperty.call(settings, "caloriesAvoided") &&
+      normalized.showEstimates === true
+    ) {
+      out.showEstimates = true;
+    }
+
     // Custom alternatives are re-validated individually: a hostile entry is
     // dropped rather than allowed to reach the renderer, and duplicate ids are
     // re-issued so deleting one entry cannot delete several.
