@@ -506,7 +506,10 @@ private fun breakerFixTests() {
         val out = PassLimitChange.applyRaw(PassLimitChange.State(21, 300, null), null, "60", 1_000L)!!
         eq(out.limit, 20, "limit 21 clamps to 20")
         eq(out.cooldown, 300.coerceAtMost(PassLimit.MAX_COOLDOWN_MINUTES), "cooldown clamps to 240")
-        eq(out.pending == null, true, "no pending")
+        // 60 is below the clamped 240 in force, so it is a loosening: held to midnight.
+        val p = out.pending
+        eq(p != null, true, "the lower cooldown is held, not applied")
+        eq("${p!!.limit},${p.cooldown},${p.effectiveAt}", "20,60,${PassLimit.localMidnight(1_000L, 1)}", "held at the clamped limit, until the next local midnight")
     }
     check("PassLimitChange: an out-of-range limit in force does not keep a pending change alive") {
         val p = PassLimitChange.pendingFrom(20.0, 20.0, -1.0, 4_102_444_800_000L)
