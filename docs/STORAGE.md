@@ -209,9 +209,30 @@ Passes are **not** included in backups; see [Backups](#backups).
 "stats": {
   "totals":  { "interruptions": 0, "left": 0, "continued": 0, "passesUsed": 0,
                "alternativesViewed": 0, "alternativesSelected": 0, "alternativesMade": 0 },
-  "history": [ { "day": "2026-07-31", ...the same counters } ]   // last 70 local days
+  "history": [ { "day": "2026-07-31", ...the same counters,
+                 "hours": [0, 0, ..., 2, 1, 0] } ]   // last 70 local days
 }
 ```
+
+`hours` is optional, and present only on a day with at least one interruption
+recorded since it was added: exactly 24 counts, index = the **local hour** the
+interruption happened in. Only `interruptions` is bucketed, and only as a count
+per hour — never a minute, a timestamp, a domain, or anything about the page.
+It lives inside the day's entry on purpose, so it ages out with the 70-day
+history, is cleared by the same reset, and travels in the same backup.
+`normalizeHourBuckets` drops it (keeping the day) when it is not 24 entries,
+is all zero, or sums to more interruptions than the day itself records — a chart
+may never show more interruptions than the panel beside it. A day whose buckets
+sum to fewer is kept: the difference is interruptions counted before hours were
+recorded, which Settings reports as not in the chart rather than spreading them
+across hours it never saw.
+
+`interruptionRhythm(stats, now)` reads it for Settings' "When interruptions
+happen": the last 28 local days by hour and by weekday, and the busiest 3-hour
+stretch once at least 5 interruptions carry an hour. Two separate stretches with
+the same count are a tie, and the panel says no stretch stands out rather than
+picking one. The Android app does not record hours; its own dashboard does not
+show this panel.
 
 Every name describes something FitShield **observed**. Nothing here asserts that
 an order was prevented, that a meal was skipped, or that money or calories changed

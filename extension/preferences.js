@@ -732,6 +732,175 @@
   }
 
   // ---------------------------------------------------------------------------
+  // When interruptions happen
+  // ---------------------------------------------------------------------------
+  //
+  // The hour-of-day pattern of the last four weeks, from the same `stats`
+  // object as the recap. Counts only: it names the busiest stretch so someone
+  // can plan around it (a snack ready before 9 PM), and says nothing about
+  // whether that is good or bad. The chart is decoration for sighted readers
+  // and is aria-hidden; the table under it carries every figure.
+
+  function rhythmLocale() {
+    if (typeof FitShieldI18n !== "undefined" && typeof FitShieldI18n.displayLocale === "function") {
+      return FitShieldI18n.displayLocale();
+    }
+
+    return (document.documentElement && document.documentElement.lang) || "en";
+  }
+
+  // An hour of the day in the reader's own convention ("9 PM", "21 Uhr",
+  // "21時"), from Intl rather than a translated string per hour. A fixed date is
+  // used so a daylight-saving jump can never shift the label.
+  function formatHour(hour) {
+    const date = new Date(2001, 0, 1, hour, 0, 0);
+
+    try {
+      return new Intl.DateTimeFormat(rhythmLocale(), { hour: "numeric" }).format(date);
+    } catch (error) {
+      return String(hour);
+    }
+  }
+
+  function formatWeekday(index) {
+    // 2001-01-07 was a Sunday, so day 7 + index is that weekday.
+    const date = new Date(2001, 0, 7 + index);
+
+    try {
+      return new Intl.DateTimeFormat(rhythmLocale(), { weekday: "long" }).format(date);
+    } catch (error) {
+      return String(index);
+    }
+  }
+
+  function inPeak(hour, peak) {
+    if (!peak) {
+      return false;
+    }
+
+    const offset = (hour - peak.start + core.HOURS_PER_DAY) % core.HOURS_PER_DAY;
+    return offset < core.RHYTHM_PEAK_HOURS;
+  }
+
+  function rhythmNote(text, className) {
+    const note = document.createElement("p");
+    note.className = className || "pref-note";
+    note.textContent = text;
+    return note;
+  }
+
+  function buildRhythmChart(rhythm) {
+    const chart = document.createElement("div");
+    chart.className = "rhythm-chart";
+    chart.setAttribute("aria-hidden", "true");
+
+    const tallest = Math.max(1, ...rhythm.hours);
+
+    rhythm.hours.forEach((count, hour) => {
+      const bar = document.createElement("span");
+      bar.className = ["rhythm-bar", count > 0 ? "has-count" : "", inPeak(hour, rhythm.peak) ? "in-peak" : ""]
+        .filter(Boolean)
+        .join(" ");
+      bar.style.height = `${Math.round((count / tallest) * 100)}%`;
+      bar.title = `${formatHour(hour)}: ${count}`;
+      chart.appendChild(bar);
+    });
+
+    const axis = document.createElement("div");
+    axis.className = "rhythm-axis";
+    axis.setAttribute("aria-hidden", "true");
+    [0, 6, 12, 18].forEach((hour) => {
+      const tick = document.createElement("span");
+      tick.textContent = formatHour(hour);
+      axis.appendChild(tick);
+    });
+
+    return [chart, axis];
+  }
+
+  // Only the hours that have interruptions: 24 rows of mostly zeros would bury
+  // the few that matter, and the chart already shows the empty hours.
+  function buildRhythmTable(rhythm) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = t("rhythmTableSummary");
+    details.appendChild(summary);
+
+    const table = document.createElement("table");
+    table.className = "rhythm-table";
+
+    const head = document.createElement("tr");
+    ["rhythmTableHour", "rhythmTableCount"].forEach((key) => {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = t(key);
+      head.appendChild(cell);
+    });
+
+    const thead = document.createElement("thead");
+    thead.appendChild(head);
+    const tbody = document.createElement("tbody");
+
+    rhythm.hours.forEach((count, hour) => {
+      if (count === 0) {
+        return;
+      }
+
+      const row = document.createElement("tr");
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = t("scheduleRange", [formatHour(hour), formatHour((hour + 1) % core.HOURS_PER_DAY)]);
+      const value = document.createElement("td");
+      value.textContent = String(count);
+      row.append(label, value);
+      tbody.appendChild(row);
+    });
+
+    table.append(thead, tbody);
+    details.appendChild(table);
+    return details;
+  }
+
+  function renderRhythm() {
+    if (!has("rhythmBody")) {
+      return;
+    }
+
+    const body = el("rhythmBody");
+    body.replaceChildren();
+
+    const rhythm = core.interruptionRhythm(settings.stats, Date.now());
+
+    if (!rhythm.hasPattern) {
+      body.appendChild(rhythmNote(t("rhythmNotEnough", [String(core.RHYTHM_MIN_TIMED)])));
+    } else {
+      body.appendChild(
+        rhythm.peak
+          ? rhythmNote(
+            t("rhythmPeak", [
+              formatHour(rhythm.peak.start),
+              formatHour(rhythm.peak.end),
+              String(rhythm.peak.count),
+              String(rhythm.timed)
+            ]),
+            "rhythm-summary"
+          )
+          : rhythmNote(t("rhythmNoPeak"), "rhythm-summary")
+      );
+
+      if (rhythm.busiestWeekday !== null) {
+        body.appendChild(rhythmNote(t("rhythmBusiestDay", [formatWeekday(rhythm.busiestWeekday)]), "rhythm-summary"));
+      }
+
+      body.append(...buildRhythmChart(rhythm), buildRhythmTable(rhythm));
+    }
+
+    if (rhythm.untimed > 0) {
+      body.appendChild(rhythmNote(t("rhythmUntimed", [String(rhythm.untimed)])));
+    }
+  }
+
+  // ---------------------------------------------------------------------------
   // Preview
   // ---------------------------------------------------------------------------
 
@@ -908,6 +1077,7 @@
     renderSchedule();
     renderKitchen();
     renderCustomAlternatives();
+    renderRhythm();
     await renderRecap();
   }
 
@@ -967,6 +1137,14 @@
 
       if (!affectsRecap) {
         return;
+      }
+
+      if (changes.stats) {
+        try {
+          renderRhythm();
+        } catch (error) {
+          console.error("FitShield: could not refresh the interruption pattern", error);
+        }
       }
 
       renderRecap()

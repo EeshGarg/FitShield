@@ -2416,5 +2416,45 @@
   "customSitesLimitReached": {
     "message": "You've reached the limit of $1 custom sites. Remove one to add another.",
     "description": "Shown when adding a custom site would exceed the maximum number of custom sites. $1 is the number (500)."
+  },
+  "rhythmHeading": {
+    "message": "When interruptions happen",
+    "description": "Settings card title. Sentence case. Shows which hours of the day ordering pages were interrupted."
+  },
+  "rhythmIntro": {
+    "message": "The hours of the day FitShield interrupted an ordering page, over the last 4 weeks. Counted on this device only.",
+    "description": "Settings: intro under rhythmHeading. A rolling 28 local days, not calendar weeks."
+  },
+  "rhythmNotEnough": {
+    "message": "Not enough interruptions yet to show a pattern. It appears once $1 have been counted in the last 4 weeks.",
+    "description": "Settings: shown until enough hour-stamped interruptions exist. $1 is a number (currently 5)."
+  },
+  "rhythmPeak": {
+    "message": "Busiest stretch: $1 to $2, with $3 of $4 interruptions.",
+    "description": "Settings: $1 and $2 are hours of the day formatted for the locale (for example 9 PM, 21); $3 is how many interruptions fell in that 3-hour stretch; $4 is all interruptions in the chart."
+  },
+  "rhythmNoPeak": {
+    "message": "No single stretch of the day stands out yet.",
+    "description": "Settings: shown when two different stretches of the day have the same count."
+  },
+  "rhythmBusiestDay": {
+    "message": "Busiest day of the week: $1.",
+    "description": "Settings: $1 is a weekday name formatted for the locale (for example Friday)."
+  },
+  "rhythmUntimed": {
+    "message": "Interruptions counted before FitShield began noting the hour are not in the chart: $1.",
+    "description": "Settings: $1 is a number. Shown only when some interruptions in the last 4 weeks have no hour."
+  },
+  "rhythmTableSummary": {
+    "message": "Hour by hour",
+    "description": "Settings: the expandable table under the interruption chart."
+  },
+  "rhythmTableHour": {
+    "message": "Hour",
+    "description": "Settings: column heading in the hour-by-hour table."
+  },
+  "rhythmTableCount": {
+    "message": "Interruptions",
+    "description": "Settings: column heading in the hour-by-hour table."
   }
 }
