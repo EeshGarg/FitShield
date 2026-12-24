@@ -16,6 +16,7 @@ kotlin {
         'com/usha/fitshield/PassLimit.kt',
         'com/usha/fitshield/PassLimitChange.kt',
         'com/usha/fitshield/UnlockRules.kt',
+        'com/usha/fitshield/UnlockLatch.kt',
         'com/usha/fitshield/SettingsRules.kt',
         'com/usha/fitshield/Schedule.kt',
         'com/usha/fitshield/ForegroundRecheck.kt',
