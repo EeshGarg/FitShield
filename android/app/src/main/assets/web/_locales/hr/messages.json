@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Vaše blaže ograničenje stupa na snagu u $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ta se promjena nije mogla spremiti. Prikazuje se ono što je spremljeno."
   }
 }

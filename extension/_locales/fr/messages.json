@@ -712,5 +712,8 @@
   },
   "passLimitPending": {
     "message": "Votre limite assouplie prendra effet à $1."
+  },
+  "saveFailedNotice": {
+    "message": "Impossible d'enregistrer cette modification. Affichage de ce qui est enregistré."
   }
 }

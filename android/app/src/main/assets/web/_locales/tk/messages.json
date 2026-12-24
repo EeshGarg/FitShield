@@ -883,5 +883,8 @@
   },
   "passLimitPending": {
     "message": "Gowşadylan çäklendirmäňiz sagat $1-de güýje girer."
+  },
+  "saveFailedNotice": {
+    "message": "Bu üýtgeşme ýatda saklanmady. Saklanan zat görkezilýär."
   }
 }

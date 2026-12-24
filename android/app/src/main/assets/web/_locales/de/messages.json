@@ -919,5 +919,8 @@
   },
   "passLimitPending": {
     "message": "Dein gelockertes Limit gilt ab $1."
+  },
+  "saveFailedNotice": {
+    "message": "Diese Änderung konnte nicht gespeichert werden. Angezeigt wird, was gespeichert ist."
   }
 }

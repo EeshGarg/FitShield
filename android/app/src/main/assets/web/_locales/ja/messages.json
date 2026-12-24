@@ -727,5 +727,8 @@
   },
   "passLimitPending": {
     "message": "緩和した上限は$1に反映されます。"
+  },
+  "saveFailedNotice": {
+    "message": "その変更を保存できませんでした。保存されている内容を表示しています。"
   }
 }

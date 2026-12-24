@@ -577,5 +577,8 @@
   },
   "passLimitPending": {
     "message": "Ваше блаже ограничење ступа на снагу у $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ta promena nije mogla da se sačuva. Prikazuje se ono što je sačuvano."
   }
 }

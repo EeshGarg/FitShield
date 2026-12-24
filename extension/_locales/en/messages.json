@@ -2460,5 +2460,9 @@
   "passLimitPending": {
     "message": "Your looser limit takes effect at $1.",
     "description": "Shown when a loosened pass limit is waiting for midnight. $1 is a clock time when the looser limit takes effect."
+  },
+  "saveFailedNotice": {
+    "message": "Could not save that change. Showing what is stored.",
+    "description": "Shown in the live region when saving a setting or quick-add change fails and the page re-renders from stored state. No placeholders."
   }
 }

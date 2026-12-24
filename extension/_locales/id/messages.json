@@ -904,5 +904,8 @@
   },
   "passLimitPending": {
     "message": "Batas Anda yang lebih longgar berlaku mulai pukul $1."
+  },
+  "saveFailedNotice": {
+    "message": "Perubahan itu tidak dapat disimpan. Menampilkan data yang tersimpan."
   }
 }

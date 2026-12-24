@@ -1010,7 +1010,7 @@ async function reportSaveFailure(error) {
   }
   const note = document.getElementById("quickAddResult");
   if (note) {
-    note.textContent = SAVE_FAILED_NOTICE;
+    note.textContent = tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
   }
 }
 

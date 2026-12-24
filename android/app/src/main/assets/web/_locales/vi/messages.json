@@ -910,5 +910,8 @@
   },
   "passLimitPending": {
     "message": "Giới hạn nới lỏng của bạn sẽ có hiệu lực lúc $1."
+  },
+  "saveFailedNotice": {
+    "message": "Không thể lưu thay đổi đó. Đang hiển thị nội dung đã lưu."
   }
 }

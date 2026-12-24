@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Kufiri juaj më i lehtë do të hyjë në fuqi në $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ky ndryshim nuk u ruajt dot. Po shfaqet ajo që është e ruajtur."
   }
 }

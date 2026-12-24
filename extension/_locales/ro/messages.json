@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Limita ta mai relaxată se va aplica la $1."
+  },
+  "saveFailedNotice": {
+    "message": "Nu s-a putut salva modificarea. Se afișează ce este salvat."
   }
 }

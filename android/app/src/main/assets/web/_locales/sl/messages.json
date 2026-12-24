@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Vaša milejša omejitev bo začela veljati ob $1."
+  },
+  "saveFailedNotice": {
+    "message": "Te spremembe ni bilo mogoče shraniti. Prikazano je shranjeno stanje."
   }
 }

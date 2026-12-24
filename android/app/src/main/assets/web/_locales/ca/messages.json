@@ -640,5 +640,8 @@
   },
   "passLimitPending": {
     "message": "El teu límit més flexible tindrà efecte a les $1."
+  },
+  "saveFailedNotice": {
+    "message": "No s'ha pogut desar aquest canvi. Es mostra el que hi ha desat."
   }
 }

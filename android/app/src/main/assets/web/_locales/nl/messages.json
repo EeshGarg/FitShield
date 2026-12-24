@@ -634,5 +634,8 @@
   },
   "passLimitPending": {
     "message": "Je ruimere limiet gaat in om $1."
+  },
+  "saveFailedNotice": {
+    "message": "Die wijziging kon niet worden opgeslagen. Het opgeslagen resultaat wordt getoond."
   }
 }

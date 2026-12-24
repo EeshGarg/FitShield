@@ -907,5 +907,8 @@
   },
   "passLimitPending": {
     "message": "Had anda yang lebih longgar berkuat kuasa pada $1."
+  },
+  "saveFailedNotice": {
+    "message": "Perubahan itu tidak dapat disimpan. Memaparkan apa yang tersimpan."
   }
 }

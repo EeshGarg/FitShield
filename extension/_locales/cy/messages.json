@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Bydd eich terfyn llacach yn dod i rym am $1."
+  },
+  "saveFailedNotice": {
+    "message": "Methwyd cadw'r newid hwnnw. Dangosir yr hyn sydd wedi'i gadw."
   }
 }

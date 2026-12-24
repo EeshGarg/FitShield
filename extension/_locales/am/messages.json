@@ -895,5 +895,8 @@
   },
   "passLimitPending": {
     "message": "የላላው ገደብዎ በ$1 ተግባራዊ ይሆናል።"
+  },
+  "saveFailedNotice": {
+    "message": "ያንን ለውጥ ማስቀመጥ አልተቻለም። የተቀመጠው ይታያል።"
   }
 }

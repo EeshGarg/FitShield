@@ -649,5 +649,8 @@
   },
   "passLimitPending": {
     "message": "Din lösare gräns börjar gälla kl. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ändringen kunde inte sparas. Visar det som är sparat."
   }
 }

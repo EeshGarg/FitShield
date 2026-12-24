@@ -643,5 +643,8 @@
   },
   "passLimitPending": {
     "message": "Din lempeligere grænse træder i kraft kl. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ændringen kunne ikke gemmes. Viser det, der er gemt."
   }
 }

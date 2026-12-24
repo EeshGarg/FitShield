@@ -730,5 +730,8 @@
   },
   "passLimitPending": {
     "message": "你放宽后的上限将于 $1 生效。"
+  },
+  "saveFailedNotice": {
+    "message": "无法保存该更改。正在显示已保存的内容。"
   }
 }
