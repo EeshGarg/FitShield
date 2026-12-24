@@ -62,6 +62,8 @@
     "enabled",
     "timerSeconds",
     "passDurationMinutes",
+    "passDailyLimit",
+    "passCooldownMinutes",
     "frictionProfile",
     "askIntent",
     "repeatFrictionEnabled",
@@ -127,8 +129,11 @@
   //   repeatHistory     — a short-lived, device-local behavioural window.
   //   recentAlternatives / dismissedAlternatives — rotation state, not settings.
   //   pendingAlternatives, lastSeenVersion, recapDismissedFor — install-local.
+  //   passLedger        — when passes were granted today; device-local, and
+  //                       restoring it would let a backup undo the day's count.
   const EXCLUDED_KEYS = [
     "passes",
+    "passLedger",
     "siteBypasses",
     "repeatHistory",
     "recentAlternatives",
