@@ -117,7 +117,7 @@ flowchart TD
   GRANT --> RULES["Worker rebuilds rules; PASS_ALARM wakes it at expiry"]
   RULES --> PASS2["Site loads; rule returns when the pass expires"]
   SET["settings.js, popup.js"] -- "messages" --> BG
-  ALARM["alarms: temporaryPassExpired, scheduleBoundaryReached"] --> BG
+  ALARM["alarms: temporaryPassExpired, scheduleBoundaryReached, fitshieldSafetyRefresh"] --> BG
 ```
 
 Key points (details in the sections below and in
@@ -125,8 +125,11 @@ Key points (details in the sections below and in
 
 - **Rules are derived, not stored.** The worker turns blocklist entries plus the
   user's settings into dynamic redirect rules (`updateDynamicRules`). Passes
-  and schedule boundaries change the rules; the two alarms re-arm the worker
-  because an MV3 worker can be torn down at any moment.
+  and schedule boundaries change the rules; the two one-shot alarms re-arm the
+  worker because an MV3 worker can be torn down at any moment. A third, repeating
+  alarm (`fitshieldSafetyRefresh`, every 15 minutes) makes the worker recompute
+  and re-arm everything, so a timezone change or clock jump, which no storage
+  event announces, leaves wrong state for at most one period.
 - **The worker is the only holder of decisions.** Pages never read the engine;
   they message the worker, and the worker resolves everything against
   `FitShieldBlocklist` (matching) and `FitShieldCore` (everything around it).

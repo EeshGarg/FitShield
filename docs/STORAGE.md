@@ -83,7 +83,8 @@ of that day.
 Everything is evaluated against the device's local wall clock. There is no stored
 offset and no remote time service, which is what makes an "evenings" window still
 mean 18:00 local after a daylight-saving shift. The schedule-boundary alarm (`scheduleBoundaryReached`) the worker arms
-is computed the same way: an all-day window's real transition is local midnight,
+(and re-arms every 15 minutes through the `fitshieldSafetyRefresh` alarm, which
+covers timezone and clock changes that touch no stored key) is computed the same way: an all-day window's real transition is local midnight,
 and a wall-clock time that daylight saving *skips* resolves to the instant the
 clock jumps rather than to the hour it rolls forward into.
 

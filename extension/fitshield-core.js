@@ -453,6 +453,13 @@
    */
   function evaluateSchedule(schedule, now) {
     const at = now instanceof Date ? now : new Date();
+
+    // An Invalid Date (a failed clock read) gives NaN hours, so no window would
+    // match and blocking would silently turn off. Fail closed instead.
+    if (!Number.isFinite(at.getTime())) {
+      return { active: true, reason: "always" };
+    }
+
     const normalized = normalizeSchedule(schedule);
 
     // "Always" is checked FIRST, and deliberately.
@@ -554,7 +561,7 @@
   // can arm exactly one alarm. Searched forward over 8 local days, which keeps
   // the arithmetic in local wall-clock terms and therefore DST-correct.
   function nextScheduleBoundary(schedule, now) {
-    const at = now instanceof Date ? now : new Date();
+    const at = now instanceof Date && Number.isFinite(now.getTime()) ? now : new Date();
     const normalized = normalizeSchedule(schedule);
     const candidates = [];
 
@@ -771,6 +778,18 @@
       return null;
     }
 
+    // A scope this build does not know is not a site pass: dropping it keeps a
+    // corrupted record from quietly granting something narrower than intended.
+    if (!PASS_SCOPES.includes(value.scope)) {
+      return null;
+    }
+
+    // No pass lasts longer than createPass allows (1440 minutes; "until
+    // tomorrow" is at most ~25h on a DST day, so it is clamped, not dropped).
+    const maxLifetimeMs = 1440 * 60 * 1000;
+    const storedMax = num(value.maxDurationMs);
+    const lifetimeMs = Math.min(maxLifetimeMs, Math.max(60 * 1000, expiresAt - createdAt));
+
     // The "once" / "site5" preset shim that used to sit here is gone. Those two
     // labels existed only inside 0.55's development and never shipped, and a pass
     // lives minutes to hours — so no profile can hold one. An unrecognised preset
@@ -779,13 +798,13 @@
     return {
       id: str(value.id || "").slice(0, 64) || `p${createdAt}`,
       preset: PASS_PRESET_IDS.includes(value.preset) ? value.preset : "custom",
-      scope: PASS_SCOPES.includes(value.scope) ? value.scope : "site",
+      scope: value.scope,
       target: str(value.target || "").trim().toLowerCase().slice(0, 253),
       createdAt,
-      expiresAt,
-      maxDurationMs: Number.isFinite(num(value.maxDurationMs))
-        ? num(value.maxDurationMs)
-        : Math.max(60 * 1000, expiresAt - createdAt),
+      expiresAt: Math.min(expiresAt, createdAt + maxLifetimeMs),
+      maxDurationMs: Number.isFinite(storedMax)
+        ? Math.min(maxLifetimeMs, Math.max(0, storedMax))
+        : lifetimeMs,
       // A pass stored by an earlier build may carry `reason`; dropping it here
       // means the next write of the passes array erases it from disk.
       tabId: Number.isInteger(value.tabId) ? value.tabId : null
