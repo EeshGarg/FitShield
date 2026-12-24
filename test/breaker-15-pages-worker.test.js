@@ -3,8 +3,8 @@
  * Breaker round 15: the welcome import flow, back/forward cache, language
  * persistence failure, and the worker's onInstalled / getDiagnostics paths.
  *
- * Held invariants are plain tests. A reproduced defect is { todo: "breaker-15: ..." }
- * so it is reported, runs, and flips to a plain test when the owning lane fixes it.
+ * Held invariants and the reproduced defects (all fixed in the same batch) are
+ * plain tests asserting the correct behaviour.
  * Deterministic: no PRNG needed, nothing here is timing-lucky except the bounded
  * hang race (3.5 s, under the diagnostics page's 4 s deadline).
  */
@@ -193,7 +193,6 @@ test("welcome import: two imports started back to back both finish and storage h
 // --- defects ---
 
 test("welcome import: a multi-gigabyte file is refused on size before file.text() loads it into memory",
-  { todo: "breaker-15: welcome.js:343 reads file.text() with no file.size guard; backup.js only checks length after the whole file is already a string" },
   async () => {
     const w = renderWelcome({ store: SEED });
     await settle();
@@ -205,7 +204,6 @@ test("welcome import: a multi-gigabyte file is refused on size before file.text(
   });
 
 test("welcome import: a storage write that rejects mid-import leaves the user's passes and settings intact",
-  { todo: "breaker-15: backup.js:609 removes EXCLUDED_KEYS (passes, siteBypasses, ...) BEFORE the set at :663; if set rejects (quota) the active passes are already gone and the import reports failure" },
   async () => {
     const w = renderWelcome({ store: SEED, failSet: true });
     await settle();
@@ -215,7 +213,6 @@ test("welcome import: a storage write that rejects mid-import leaves the user's 
   });
 
 test("welcome import: a refresh failure after a successful write does not report the import as failed",
-  { todo: "breaker-15: welcome.js:343-368 one try/catch covers both the import and the UI refresh (loadThemeMode/loadAnswers); a get() rejection AFTER the data was written prints the failure notice although settings were applied" },
   async () => {
     const w = renderWelcome({ store: {}, failGetAfterSet: true });
     await settle();
@@ -230,7 +227,6 @@ test("welcome import: a refresh failure after a successful write does not report
 // ---------------------------------------------------------------------------
 
 test("welcome: a bfcache restore (pageshow persisted) re-reads stored answers",
-  { todo: "breaker-15: welcome.js registers no pageshow handler; a restored wizard keeps the DOM it was frozen with, including answers changed elsewhere and a frozen import notice" },
   async () => {
     const w = renderWelcome({ store: {} });
     await settle();
@@ -243,7 +239,6 @@ test("welcome: a bfcache restore (pageshow persisted) re-reads stored answers",
   });
 
 test("settings: a bfcache restore (pageshow persisted) re-renders from storage",
-  { todo: "breaker-15: settings.js registers no pageshow handler (only warning.js does); a restored settings page shows controls frozen before changes made in another tab or the popup" },
   () => {
     assert.match(read("settings.js"), /["']pageshow["']/);
   });
@@ -293,7 +288,6 @@ test("language: a successful persisted change is stored and applied", async () =
 });
 
 test("language: when the persist write rejects, the failure is surfaced and the UI does not claim it saved",
-  { todo: "breaker-15: i18n.js:568-573 swallows the rejected storage.set (console.error only), then localizes, notifies and resolves normally; settings.js:1612 and welcome.js:107 cannot tell, so the user sees the new language and it silently reverts on next open" },
   async () => {
     const { i18n, store } = loadI18n({ failSet: true });
     await i18n.ready;
@@ -363,7 +357,6 @@ test("onInstalled: a malformed event (null details) never throws and opens nothi
 });
 
 test("onInstalled: install with an unreadable store still opens welcome",
-  { todo: "breaker-15: background.js:1935-1992 runs migration, seed and refresh in one try; any storage failure before showOnboardingOrWhatsNew() (line 1988) skips the welcome page entirely, so a first-time user on a profile whose storage hiccups at install gets no onboarding and no explanation" },
   async () => {
     const bg = loadBackground({}, {
       onStorageGet: () => { throw new Error("storage unavailable"); }
@@ -416,7 +409,6 @@ test("getDiagnostics: a missing engine answers ok:false with the boot error", as
 });
 
 test("getDiagnostics: a dynamic-rules read that fails (lastError) is reported as unreadable, not as zero rules",
-  { todo: "breaker-15: background.js:518-524 getDynamicRules() turns lastError into [] and records .unreadable, but getDiagnostics (1855-1866) ignores that flag: it returns dynamicRuleCount 0 and dynamicRuleError null, so the diagnostics page shows 'no rules, no error' when blocking is in fact unverifiable" },
   async () => {
     const bg = loadBackground({});
     bg.context.chrome.declarativeNetRequest.getDynamicRules = (cb) => {
@@ -429,7 +421,6 @@ test("getDiagnostics: a dynamic-rules read that fails (lastError) is reported as
   });
 
 test("getDiagnostics: a getDynamicRules callback that never fires still answers before the page's 4 s deadline",
-  { todo: "breaker-15: background.js:518 getDynamicRules() has no timeout; getDiagnostics awaits it unguarded, so a hung DNR call hangs the message forever and the diagnostics page falsely says the whole background service is not responding (diagnostics.js:164 gives up at 4000 ms)" },
   async () => {
     const bg = loadBackground({});
     bg.context.chrome.declarativeNetRequest.getDynamicRules = () => {};
@@ -439,7 +430,6 @@ test("getDiagnostics: a getDynamicRules callback that never fires still answers 
   });
 
 test("getDiagnostics: a domain check against a hung blocklist load answers before the page's 4 s deadline",
-  { todo: "breaker-15: background.js:1881-1884 awaits ensureBlocklistsLoaded() with no deadline inside getDiagnostics; a stalled fetch hangs the 'Check a site' button's request" },
   async () => {
     const bg = loadBackground({});
     bg.context.fetch = () => new Promise(() => {});

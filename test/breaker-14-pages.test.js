@@ -1,8 +1,8 @@
 "use strict";
 /**
  * Breaker round 14: welcome, what's-new and diagnostics, driven through their
- * REAL page scripts on a small fake DOM. A test marked todo encodes a confirmed
- * defect and asserts the CORRECT behaviour; passing tests record attacks held.
+ * REAL page scripts on a small fake DOM. Each test reproduced a confirmed
+ * defect (now fixed) or records an attack held; all assert CORRECT behaviour.
  * Deterministic: no PRNG, short settle delays only.
  */
 
@@ -176,7 +176,7 @@ test("diagnostics: storage rejecting the theme read does not break the page", as
 // tells the user the background service is "not responding" and "nothing is
 // being blocked" - a false-red from a fault in the page itself.
 // Lane: ui-ux-engineer. Fix: String(d.lastDecision || "") before startsWith.
-test("diagnostics: a non-string lastDecision does not turn into 'service not responding'", { todo: "breaker-14: lastDecision type crash reports worker down" }, async () => {
+test("diagnostics: a non-string lastDecision does not turn into 'service not responding'", async () => {
   const p = diag(async () => goodSnapshot({ lastDecision: 7 }));
   await sleep(80);
   assert.doesNotMatch(p.byId.get("banner").textContent, /not responding/i);
@@ -189,7 +189,7 @@ test("diagnostics: a non-string lastDecision does not turn into 'service not res
 // verdict is not backed by anything measured (no rule count, no version).
 // Lane: ui-ux-engineer. Fix: require a finite dynamicRuleCount and a manifestVersion
 // string before claiming "good"; otherwise treat as a malformed answer.
-test("diagnostics: a snapshot with no version and no rule count is not painted green", { todo: "breaker-14: false-green on partial snapshot" }, async () => {
+test("diagnostics: a snapshot with no version and no rule count is not painted green", async () => {
   const p = diag(async () => ({ ok: true, engineLoaded: true }));
   await sleep(80);
   assert.doesNotMatch(p.byId.get("banner").className, /good/);
@@ -201,7 +201,7 @@ test("diagnostics: a snapshot with no version and no rule count is not painted g
 // answer overwrites the newer one, so the result line describes a domain that is
 // not the one in the input box.
 // Lane: ui-ux-engineer. Fix: keep a request counter and ignore stale replies.
-test("diagnostics: a slow earlier domain check cannot overwrite the latest one", { todo: "breaker-14: stale test-domain result wins" }, async () => {
+test("diagnostics: a slow earlier domain check cannot overwrite the latest one", async () => {
   const gate = {};
   const p = diag(async (m) => {
     if (!m.domain) return goodSnapshot();
@@ -310,7 +310,7 @@ test("whats-new: marks the current version seen once, whatever the stored value 
 // every valid release around it.
 // Lane: ui-ux-engineer. Fix: skip entries that are not plain objects, and coerce
 // non-string `changes` items with String().
-test("whats-new: one malformed entry does not hide the valid releases", { todo: "breaker-14: null entry blanks the changelog" }, async () => {
+test("whats-new: one malformed entry does not hide the valid releases", async () => {
   const p = whatsNew({ entries: [{ version: "2.0.0", changes: ["kept"] }, null, { version: "1.9.0", changes: ["also kept"] }] });
   await sleep(100);
   const text = textOf(p.byId.get("releases"));
@@ -321,7 +321,7 @@ test("whats-new: one malformed entry does not hide the valid releases", { todo: 
 // Defect W2 (whats-new.js:168-172): a non-string item in `changes` is written
 // through textContent as "[object Object]" rather than being skipped.
 // Lane: ui-ux-engineer (data owner: release-engineer for changelog.json).
-test("whats-new: a non-string change never renders as [object Object]", { todo: "breaker-14: object change item prints [object Object]" }, async () => {
+test("whats-new: a non-string change never renders as [object Object]", async () => {
   const p = whatsNew({ entries: [{ version: "2.0.0", changes: [{ a: 1 }, "ok"] }] });
   await sleep(100);
   assert.doesNotMatch(textOf(p.byId.get("releases")), /\[object Object\]/);
@@ -331,7 +331,7 @@ test("whats-new: a non-string change never renders as [object Object]", { todo: 
 // changelog failed to load/render, so the user is told nothing now and is never
 // shown the update again.
 // Lane: ui-ux-engineer. Fix: only stamp after a non-empty render.
-test("whats-new: a failed changelog load does not consume the once-per-update notice", { todo: "breaker-14: stamps seen after failed load" }, async () => {
+test("whats-new: a failed changelog load does not consume the once-per-update notice", async () => {
   const p = loadPage("whats-new.html", ["browser-shim.js", "i18n.js", "fitshield-core.js", "whats-new.js"], {
     fetch: async () => { throw new Error("offline"); }, store: { lastSeenVersion: "1.0.0" }
   });
@@ -423,7 +423,7 @@ test("welcome: malformed stored values do not crash the wizard", async () => {
 // with three blank questions and no message.
 // Lane: ui-ux-engineer. Fix: try/catch each load, always call render(), and call
 // announceSaveFailure/a load notice.
-test("welcome: storage get rejecting still renders the wizard and an honest notice", { todo: "breaker-14: init aborts before render on storage failure" }, async () => {
+test("welcome: storage get rejecting still renders the wizard and an honest notice", async () => {
   const rej = await collectRejections(async () => {
     const p = welcome({ failGet: true });
     await sleep(150);
@@ -438,7 +438,7 @@ test("welcome: storage get rejecting still renders the wizard and an honest noti
 // aria-pressed (the three question groups do have it). A screen-reader user
 // cannot tell which theme is chosen.
 // Lane: ui-ux-engineer. Fix: setAttribute("aria-pressed", ...) in setActiveThemeButton.
-test("welcome: the theme buttons expose their selected state to assistive tech", { todo: "breaker-14: theme buttons lack aria-pressed" }, async () => {
+test("welcome: the theme buttons expose their selected state to assistive tech", async () => {
   const p = welcome({ store: { themeMode: "light" } });
   await sleep(150);
   const states = p.themeButtons.map((b) => b.getAttribute("aria-pressed"));
@@ -450,7 +450,7 @@ test("welcome: the theme buttons expose their selected state to assistive tech",
 // and focus stays on the button with no pointer to the new content.
 // Lane: ui-ux-engineer. Fix: aria-live="polite" on #stepLabel (and/or move focus
 // to the step heading).
-test("welcome: moving between steps is announced", { todo: "breaker-14: step change not announced" }, () => {
+test("welcome: moving between steps is announced", () => {
   const html = read("welcome.html");
   const tag = /<[^>]*id="stepLabel"[^>]*>/.exec(html)[0];
   const parentLive = /aria-live|role="status"/.test(tag);
