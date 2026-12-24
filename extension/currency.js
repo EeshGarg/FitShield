@@ -146,6 +146,17 @@
     VND: "₫", IDR: "Rp", ILS: "₪", ZAR: "R", NGN: "₦", UAH: "₴"
   };
 
+  // The form Intl accepts. FitShield's locale ids are Chrome _locales folder
+  // names ("pt_BR", "zh_CN", "es_419"), and Intl rejects an underscore: every
+  // formatter below threw on them and fell back to a raw code and the browser's
+  // own number format, so a Brazilian Portuguese profile read "R$1,234.5" and a
+  // currency picker of bare codes ("BRL") where "R$ 1.234,50" and "Real
+  // brasileiro" belonged. Language-only ids ("de", "ja") were unaffected.
+  function intlLocale(locale) {
+    const tag = String(locale || "").trim().replace(/_/g, "-");
+    return tag || "en";
+  }
+
   function normalizeLocale(locale) {
     return String(locale || "").trim().replace(/-/g, "_");
   }
@@ -216,7 +227,7 @@
 
     try {
       const fractionDigits = Number.isInteger(value) ? 0 : undefined;
-      return new Intl.NumberFormat(locale || "en", {
+      return new Intl.NumberFormat(intlLocale(locale), {
         style: "currency",
         currency,
         minimumFractionDigits: fractionDigits,
@@ -264,7 +275,7 @@
   // Just the currency symbol ("$", "¥", "₹"), pulled from Intl when possible.
   function symbolFor(code, locale) {
     const currency = String(code || "USD").toUpperCase();
-    const loc = locale || "en";
+    const loc = intlLocale(locale);
     const cacheKey = loc + "|" + currency;
 
     if (symbolCache.has(cacheKey)) {
@@ -297,7 +308,7 @@
   // Localized display name for a currency ("US Dollar", "日元" …) for the picker.
   function displayName(code, locale) {
     const currency = String(code || "USD").toUpperCase();
-    const loc = locale || "en";
+    const loc = intlLocale(locale);
     const cacheKey = loc + "|" + currency;
 
     if (displayNameCache.has(cacheKey)) {
