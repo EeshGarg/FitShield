@@ -922,5 +922,11 @@
   },
   "saveFailedNotice": {
     "message": "Diese Änderung konnte nicht gespeichert werden. Angezeigt wird, was gespeichert ist."
+  },
+  "importNotCarriedTheme": {
+    "message": "Deine Designfarben konnten nicht übernommen werden."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Dein Zeitplan hat mehr als ein Zeitfenster oder nur einzelne Tage, was diese App nicht umsetzen kann, daher ist das Blockieren ganztägig aktiv. Ein tägliches Zeitfenster kannst du unter Zeitplan festlegen."
   }
 }

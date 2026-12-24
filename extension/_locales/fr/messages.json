@@ -715,5 +715,11 @@
   },
   "saveFailedNotice": {
     "message": "Impossible d'enregistrer cette modification. Affichage de ce qui est enregistré."
+  },
+  "importNotCarriedTheme": {
+    "message": "Les couleurs de votre thème n’ont pas pu être reprises."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Votre planning comporte plusieurs plages ou seulement certains jours, ce que cette application ne sait pas suivre ; le blocage est donc actif toute la journée. Vous pouvez définir une plage quotidienne dans Planning."
   }
 }

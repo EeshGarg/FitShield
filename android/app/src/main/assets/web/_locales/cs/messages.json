@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Tuto změnu se nepodařilo uložit. Zobrazuje se to, co je uloženo."
+  },
+  "importNotCarriedTheme": {
+    "message": "Barvy vašeho motivu se nepodařilo převzít."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Váš plán má více než jedno okno nebo jen některé dny, což tato aplikace neumí sledovat, takže blokování je zapnuté celý den. Denní okno můžete nastavit v části Plán."
   }
 }

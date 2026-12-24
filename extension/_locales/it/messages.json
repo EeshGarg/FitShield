@@ -652,5 +652,11 @@
   },
   "saveFailedNotice": {
     "message": "Impossibile salvare la modifica. Viene mostrato ciò che è salvato."
+  },
+  "importNotCarriedTheme": {
+    "message": "Non è stato possibile trasferire i colori del tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "La tua pianificazione ha più di una fascia oraria o solo alcuni giorni, cosa che questa app non può seguire, quindi il blocco è attivo tutto il giorno. Puoi impostare una fascia giornaliera in Pianificazione."
   }
 }

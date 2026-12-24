@@ -643,5 +643,11 @@
   },
   "saveFailedNotice": {
     "message": "Ezin izan da aldaketa hori gorde. Gordeta dagoena erakusten da."
+  },
+  "importNotCarriedTheme": {
+    "message": "Zure gaiaren koloreak ezin izan dira eraman."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Zure ordutegiak leiho bat baino gehiago edo egun batzuk soilik ditu, eta aplikazio honek ezin du hori jarraitu; beraz, blokeoa egun osoan aktibo dago. Eguneko leiho bat ezar dezakezu Ordutegia atalean."
   }
 }

@@ -643,5 +643,11 @@
   },
   "saveFailedNotice": {
     "message": "Seda muudatust ei õnnestunud salvestada. Kuvatakse salvestatud sisu."
+  },
+  "importNotCarriedTheme": {
+    "message": "Teie teema värve ei õnnestunud üle võtta."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Teie ajakavas on rohkem kui üks ajaaken või ainult mõned päevad, mida see rakendus järgida ei oska, seetõttu on blokeerimine sisse lülitatud terveks päevaks. Päevase ajaakna saate määrata jaotises Ajakava."
   }
 }

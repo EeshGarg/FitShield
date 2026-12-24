@@ -643,5 +643,11 @@
   },
   "saveFailedNotice": {
     "message": "Kon nie daardie verandering stoor nie. Wys wat gestoor is."
+  },
+  "importNotCarriedTheme": {
+    "message": "Jou temakleure kon nie oorgedra word nie."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jou skedule het meer as een venster of net sekere dae, wat hierdie toepassing nie kan volg nie, so blokkering is heeldag aan. Jy kan in Skedule ’n daaglikse venster stel."
   }
 }

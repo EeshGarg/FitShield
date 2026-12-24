@@ -691,6 +691,48 @@ private fun parityTests() {
     }
 }
 
+private fun crossPlatformTests() {
+    val all = listOf(0, 1, 2, 3, 4, 5, 6)
+    fun w(days: List<Int>?, s: String?, e: String?) = CrossPlatformImport.Window(days, s, e)
+    check("CrossPlatform: one daily window maps exactly") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(all, "19:30", "02:00"))),
+            CrossPlatformImport.Flat(true, "19:30", "02:00", true))
+    }
+    check("CrossPlatform: a window with no days means every day, times are zero-padded") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(null, "9:05", "17:00"))),
+            CrossPlatformImport.Flat(true, "09:05", "17:00", true))
+    }
+    check("CrossPlatform: two windows are not carried and fail toward blocking all day") {
+        val f = CrossPlatformImport.scheduleToFlat("windows", listOf(w(all, "11:00", "14:00"), w(all, "18:00", "22:00")))
+        eq(f, CrossPlatformImport.Flat(false, null, null, false))
+    }
+    check("CrossPlatform: a weekdays-only window is not carried") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(listOf(1, 2, 3, 4, 5), "18:00", "23:00"))).carried, false)
+    }
+    check("CrossPlatform: always mode is exact and keeps a lone daily window's hours") {
+        eq(CrossPlatformImport.scheduleToFlat("always", listOf(w(all, "20:00", "23:00"))),
+            CrossPlatformImport.Flat(false, "20:00", "23:00", true))
+        eq(CrossPlatformImport.scheduleToFlat("always", emptyList()), CrossPlatformImport.Flat(false, null, null, true))
+    }
+    check("CrossPlatform: windows that do not parse are dropped like core, leaving always") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(all, "25:00", "23:00"), null)),
+            CrossPlatformImport.Flat(false, null, null, true))
+    }
+    check("CrossPlatform: out-of-range and duplicate days collapse like normalizeDays") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(listOf(0, 1, 2, 3, 4, 5, 6, 6, 9), "18:00", "23:00"))).carried, true)
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(listOf(9), "18:00", "23:00"))).enabled, true)
+    }
+    check("CrossPlatform: theme maps hex colours and clamps radius") {
+        val m = CrossPlatformImport.themeColors("#101820", "rgb(1,2,3)", "#fff", null, 999.0)!!
+        eq(m["bg"], "#101820"); eq(m["text"], "#fff"); eq(m["radius"], 48L)
+        yes(!m.containsKey("panel") && !m.containsKey("accent"), "non-hex colours are dropped")
+    }
+    check("CrossPlatform: theme without a hex background is not carried") {
+        eq(CrossPlatformImport.themeColors("rgb(1,2,3)", "#fff", "#000", "#123", 10.0), null)
+        eq(CrossPlatformImport.themeColors(null, null, null, null, null), null)
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -698,6 +740,7 @@ fun main() {
     unlockTests()
     settingsTests()
     scheduleTests()
+    crossPlatformTests()
     foregroundRecheckTests()
     breakerFixTests()
     parityTests()

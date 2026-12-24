@@ -637,5 +637,11 @@
   },
   "saveFailedNotice": {
     "message": "Não foi possível guardar essa alteração. A mostrar o que está guardado."
+  },
+  "importNotCarriedTheme": {
+    "message": "Não foi possível transferir as cores do seu tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "O seu horário tem mais do que uma janela ou apenas alguns dias, o que esta aplicação não consegue seguir, pelo que o bloqueio fica ativo durante todo o dia. Pode definir uma janela diária em Horário."
   }
 }

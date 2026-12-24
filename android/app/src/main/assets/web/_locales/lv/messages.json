@@ -643,5 +643,11 @@
   },
   "saveFailedNotice": {
     "message": "Šīs izmaiņas neizdevās saglabāt. Tiek rādīts saglabātais."
+  },
+  "importNotCarriedTheme": {
+    "message": "Jūsu motīva krāsas nevarēja pārnest."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jūsu grafikā ir vairāk nekā viens laika logs vai tikai dažas dienas, ko šī lietotne nevar ievērot, tāpēc bloķēšana ir ieslēgta visu dienu. Ikdienas laika logu varat iestatīt sadaļā Grafiks."
   }
 }

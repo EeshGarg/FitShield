@@ -637,5 +637,11 @@
   },
   "saveFailedNotice": {
     "message": "Die wijziging kon niet worden opgeslagen. Het opgeslagen resultaat wordt getoond."
+  },
+  "importNotCarriedTheme": {
+    "message": "De kleuren van je thema konden niet worden overgenomen."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Je schema heeft meer dan één tijdvenster of alleen bepaalde dagen, wat deze app niet kan volgen, dus blokkeren staat de hele dag aan. Je kunt een dagelijks tijdvenster instellen bij Schema."
   }
 }

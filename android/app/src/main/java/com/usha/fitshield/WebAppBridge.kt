@@ -511,10 +511,12 @@ class WebAppBridge(host: AppCompatActivity) {
         internal var lastResultJson: String = ""
 
         /** The one JSON shape every result takes; see the contract above. */
-        internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?): String =
+        internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList()): String =
             JSONObject().put("action", action).put("ok", ok).apply {
                 if (reason != null) put("reason", reason)
                 if (count != null) put("count", count)
+                // Settings from the other platform that this device could not carry exactly.
+                if (notCarried.isNotEmpty()) put("notCarried", org.json.JSONArray(notCarried))
             }.toString()
     }
 }

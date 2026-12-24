@@ -640,5 +640,11 @@
   },
   "saveFailedNotice": {
     "message": "Bu değişiklik kaydedilemedi. Kayıtlı olan gösteriliyor."
+  },
+  "importNotCarriedTheme": {
+    "message": "Tema renkleriniz aktarılamadı."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Takviminizde birden fazla zaman aralığı veya yalnızca belirli günler var; bu uygulama bunu izleyemediği için engelleme gün boyu açık. Günlük bir aralığı Takvim bölümünden ayarlayabilirsiniz."
   }
 }

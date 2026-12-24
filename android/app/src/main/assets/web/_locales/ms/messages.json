@@ -910,5 +910,11 @@
   },
   "saveFailedNotice": {
     "message": "Perubahan itu tidak dapat disimpan. Memaparkan apa yang tersimpan."
+  },
+  "importNotCarriedTheme": {
+    "message": "Warna tema anda tidak dapat dibawa bersama."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadual anda mempunyai lebih daripada satu tetingkap atau hanya hari tertentu, yang tidak dapat diikuti oleh aplikasi ini, jadi penyekatan dihidupkan sepanjang hari. Anda boleh menetapkan tetingkap harian dalam Jadual."
   }
 }

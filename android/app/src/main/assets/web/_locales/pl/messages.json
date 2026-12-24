@@ -646,5 +646,11 @@
   },
   "saveFailedNotice": {
     "message": "Nie udało się zapisać tej zmiany. Wyświetlane jest to, co jest zapisane."
+  },
+  "importNotCarriedTheme": {
+    "message": "Nie udało się przenieść kolorów motywu."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Twój harmonogram ma więcej niż jedno okno lub tylko niektóre dni, czego ta aplikacja nie obsługuje, więc blokowanie jest włączone przez cały dzień. Dzienne okno możesz ustawić w sekcji Harmonogram."
   }
 }

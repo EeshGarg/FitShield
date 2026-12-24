@@ -1706,6 +1706,17 @@ if (exportSettingsButton && typeof FitShieldBackup !== "undefined") {
   });
 }
 
+/**
+ * The success line for an import, plus one honest sentence when the file held settings this
+ * build could not carry (Android's theme colors). Without it the import would read as complete.
+ */
+function importResultNotice(restored, notCarried) {
+  const base = t("importSuccessNotice", [String(restored)]);
+  return Array.isArray(notCarried) && notCarried.length
+    ? `${base} ${tOr("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")}`
+    : base;
+}
+
 if (importSettingsButton && importSettingsInput) {
   importSettingsButton.addEventListener("click", () => importSettingsInput.click());
 
@@ -1743,7 +1754,8 @@ if (importSettingsButton && importSettingsInput) {
         return;
       }
 
-      setBackupNotice(t("importSuccessNotice", [String(await FitShieldBackup.applyImport(settings))]));
+      const restored = await FitShieldBackup.applyImport(settings);
+      setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)));
       // Reload so every control reflects the restored values.
       setTimeout(() => window.location.reload(), 900);
     } catch (error) {

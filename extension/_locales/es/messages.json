@@ -724,5 +724,11 @@
   },
   "saveFailedNotice": {
     "message": "No se pudo guardar ese cambio. Se muestra lo que está guardado."
+  },
+  "importNotCarriedTheme": {
+    "message": "No se pudieron trasladar los colores de tu tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Tu horario tiene más de una franja o solo algunos días, algo que esta aplicación no puede seguir, así que el bloqueo está activado todo el día. Puedes definir una franja diaria en Horario."
   }
 }

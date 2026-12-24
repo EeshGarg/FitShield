@@ -886,5 +886,11 @@
   },
   "saveFailedNotice": {
     "message": "Bu üýtgeşme ýatda saklanmady. Saklanan zat görkezilýär."
+  },
+  "importNotCarriedTheme": {
+    "message": "Mowzugyňyzyň reňkleri geçirilip bilinmedi."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Tertibiňizde bir penjireden köp ýa-da diňe käbir günler bar, bu programma muňa eýerip bilmeýär, şonuň üçin petikleme güni bilen açyk. Gündelik penjire \"Tertip\" bölüminde bellenip bilner."
   }
 }
