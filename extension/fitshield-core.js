@@ -90,7 +90,11 @@
   }
 
   function clampInt(value, min, max, fallback) {
-    const parsed = Number.parseInt(str(value), 10);
+    // A number is read as a number. parseInt(String(1e21)) reads the TEXT "1e+21" as 1
+    // (and 1e-7 as 1), so a huge value silently became the smallest one; the Android
+    // adapter clamps the whole double, and the two must agree. Strings keep the
+    // parseInt reading ("5", "5px"); non-finite numbers are not usable and fall back.
+    const parsed = typeof value === "number" ? Math.trunc(value) : Number.parseInt(str(value), 10);
 
     if (!Number.isFinite(parsed)) {
       return fallback;

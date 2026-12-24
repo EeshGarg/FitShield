@@ -54,8 +54,8 @@
  *                text-to-int conversion is the one under test. Kotlin's null
  *                `left` is -1, and an absent resetsAt/availableAt is 0.
  *                Limit and cooldown values include NaN and +-Infinity (both read as
- *                0 = off) but no number whose text has an exponent (see KNOWN
- *                DIVERGENCE below).
+ *                0 = off), and numbers whose text has an
+ *                exponent (see EXPONENT TEXT below).
  *  PASS_APPEND   PassLimit.append <-> core.appendPassLedger.
  *  PASS_REQUEST  PassLimitChange.applyRaw(State(limit, cooldown,
  *                pendingFrom(l, c, at, now)), text(reqLimit), text(reqCooldown),
@@ -65,13 +65,10 @@
  *                under explicit:true). Requested values are finite (Kotlin
  *                rejects NaN/Infinity requests outright; JS reads them as 0).
  *
- * KNOWN DIVERGENCE, outside the generated domain: core reads an integer setting
- * with parseInt(String(v)), so a number whose text has an exponent (1e21, 1e-7)
- * reads as its mantissa digit (1) in JS, while Kotlin parses the whole double
- * and clamps. The stored settings are clamped integers 0..20 / 0..240 before they
- * are ever stored (requestedInt + clamp, and the import schema), so the domain is
- * unreachable; it is reported rather than fixtured so the file does not pin a
- * quirk as a contract.
+ * EXPONENT TEXT (formerly a known divergence, now pinned): core used to read an integer
+ * setting with parseInt(String(v)), so 1e21 read as 1 and 1e-7 as 1. clampInt now
+ * reads a number as a number (Math.trunc), so 1e21 clamps to the maximum and 1e-7
+ * to 0 like Kotlin; the exponent cases are in PASS_EVAL and PASS_REQUEST.
  */
 const fs = require("node:fs");
 const path = require("node:path");
@@ -246,7 +243,7 @@ function zoneLines(core, zone) {
     Date.UTC(2026, 3, 5, 15, 30), Date.UTC(2026, 9, 3, 15, 30), Date.UTC(2026, 10, 1, 5, 30), Date.UTC(2026, 10, 1, 6, 30),
     Date.UTC(2026, 11, 31, 23, 59), Date.UTC(2026, 5, 10, 12, 0)
   ];
-  const limitNumbers = [0, -0, 1, 2, 3, 5, 19, 20, 21, 100, 240, 241, 300, -1, -5, 0.5, 2.9, -0.5, 19.99, 2147483647, 2147483648, 4294967296, 1e12 + 1, -1e12, NaN, Infinity, -Infinity];
+  const limitNumbers = [1e21, -1e21, 1e-7, -1e-7, 1e300, 5e-324, 1.5e21, 2.5e-7, 0, -0, 1, 2, 3, 5, 19, 20, 21, 100, 240, 241, 300, -1, -5, 0.5, 2.9, -0.5, 19.99, 2147483647, 2147483648, 4294967296, 1e12 + 1, -1e12, NaN, Infinity, -Infinity];
 
   const ledgerAround = (now) => {
     const n = Math.floor(rand() * 8);
@@ -291,7 +288,7 @@ function zoneLines(core, zone) {
   }
 
   const pendNum = [0, 1, 3, 20, 25, 50, 100, 240, 300, -1, 2.5, 4294967296, 1e12 + 1];
-  const reqNum = [0, 1, 2, 3, 5, 10, 20, 21, 30, 60, 120, 240, 241, 1000, -1, -0.5, 0.5, 2.9, 2147483648, 4294967296, 1e12 + 1, -1e12, 1e15];
+  const reqNum = [1e21, -1e21, 1e-7, 1e300, 0, 1, 2, 3, 5, 10, 20, 21, 30, 60, 120, 240, 241, 1000, -1, -0.5, 0.5, 2.9, 2147483648, 4294967296, 1e12 + 1, -1e12, 1e15];
   for (let i = 0; i < 220; i++) {
     const now = caseNow();
     const curL = Math.floor(rand() * 22);
