@@ -885,6 +885,11 @@ if (dismissMadeButton) {
 // is available. The popup grants nothing itself, so this is information only.
 let passLimitLineExpiresAt = 0;
 
+// English until localization adds "passLimitReachedNoTime" / "passCooldownActiveNoTime":
+// used only when the time to name is outside the Date range.
+const NO_TIME_LIMIT_SENTENCE = "You've used today's passes.";
+const NO_TIME_COOLDOWN_SENTENCE = "The next pass is not available yet.";
+
 function renderPassLimitLine(state) {
   const line = document.getElementById("passLimitLine");
   if (!line) {
@@ -902,10 +907,14 @@ function renderPassLimitLine(state) {
     parts.push(tOrFallback("passesLeftToday", "$1 of $2 passes left today", [String(state.passesLeftToday), String(limit)]));
   }
   if (reason === "daily-limit" || reason === "cooldown") {
-    const at = new Date(Number(state.nextPassAt) || 0).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    const when = new Date(Number(state.nextPassAt) || 0);
+    // A clock beyond the Date range gives "Invalid Date": say the sentence without a time.
+    const at = Number.isNaN(when.getTime()) ? "" : when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     parts.push(reason === "daily-limit"
-      ? tOrFallback("passLimitReached", "You've used today's passes. More are available at $1.", [at])
-      : tOrFallback("passCooldownActive", "Next pass available at $1.", [at]));
+      ? (at ? tOrFallback("passLimitReached", "You've used today's passes. More are available at $1.", [at])
+        : NO_TIME_LIMIT_SENTENCE)
+      : (at ? tOrFallback("passCooldownActive", "Next pass available at $1.", [at])
+        : NO_TIME_COOLDOWN_SENTENCE));
   }
 
   line.textContent = parts.join(" ");
@@ -920,7 +929,26 @@ function tOrFallback(key, fallback, subs) {
   return fallback.replace(/\$([1-9])/g, (m, n) => (subs[Number(n) - 1] == null ? "" : String(subs[Number(n) - 1])));
 }
 
-function updateUI(state) {
+// A worker answer is data from another context: lists that are not arrays and
+// schedule times that are not "HH:MM" strings fall back to defaults instead of
+// throwing inside the render.
+function sanitizeState(state) {
+  const list = (value) => (Array.isArray(value) ? value : []);
+  const time = (value, fallback) => (typeof value === "string" && /^\d{1,2}:\d{2}$/.test(value) ? value : fallback);
+
+  return {
+    ...state,
+    deliverySites: list(state.deliverySites),
+    fastFoodSites: list(state.fastFoodSites),
+    customSites: list(state.customSites),
+    passes: list(state.passes),
+    scheduleStart: time(state.scheduleStart, DEFAULT_SCHEDULE_START),
+    scheduleEnd: time(state.scheduleEnd, DEFAULT_SCHEDULE_END)
+  };
+}
+
+function updateUI(rawState) {
+  const state = sanitizeState(rawState);
   latestState = state;
   renderPassLimitLine(state);
 
@@ -1001,18 +1029,40 @@ function updateUI(state) {
 // Never rejects: a restarting worker must not turn into an unhandled rejection,
 // and must not be mistaken for a failed write by the callers that follow one.
 // Returns true when the worker answered with a state.
+const STATE_DEADLINE_MS = 3000;
+let stateRequestSeq = 0;
+
 async function loadState() {
+  const seq = (stateRequestSeq += 1);
   let response = null;
+  let timer = null;
 
   try {
-    response = await chrome.runtime.sendMessage({ type: "getBlockState" });
+    // A worker that hangs (rather than rejecting) must still end in a sentence.
+    response = await Promise.race([
+      chrome.runtime.sendMessage({ type: "getBlockState" }),
+      new Promise((resolve) => { timer = setTimeout(() => resolve(null), STATE_DEADLINE_MS); })
+    ]);
   } catch (error) {
     response = null;
   }
 
-  if (response?.ok) {
-    updateUI(response);
-    return true;
+  clearTimeout(timer);
+
+  // A newer request has been issued since: its answer wins, this one is dropped.
+  if (seq !== stateRequestSeq) {
+    return Boolean(response && response.ok);
+  }
+
+  if (response && response.ok) {
+    try {
+      updateUI(response);
+      return true;
+    } catch (error) {
+      console.error("Could not render the state:", error);
+      await renderUnreachable();
+      return false;
+    }
   }
 
   if (!latestState) {
@@ -1238,7 +1288,16 @@ const FRICTION_VALUE_KEYS = Object.keys(core.frictionProfileValues("standard")).
 const frictionProfileFor = (values) => core.detectFrictionProfile(values);
 
 async function saveFrictionValues(partial) {
-  const stored = await chrome.storage.local.get(FRICTION_VALUE_KEYS);
+  let stored;
+
+  try {
+    stored = await chrome.storage.local.get(FRICTION_VALUE_KEYS);
+  } catch (error) {
+    // Say so and re-render from what is stored, which reverts the control.
+    await reportSaveFailure(error);
+    return;
+  }
+
   const next = { ...core.readSettings(stored), ...partial };
 
   await saveSettings({ ...partial, frictionProfile: frictionProfileFor(next) });
@@ -1332,7 +1391,10 @@ const i18nReady = (typeof FitShieldI18n !== "undefined" && FitShieldI18n.ready)
   ? FitShieldI18n.ready
   : Promise.resolve();
 
-i18nReady.then(loadState).then(renderMadePrompt).catch(() => {});
+i18nReady.then(loadState).then(renderMadePrompt).catch((error) => {
+  console.error("Popup start-up failed:", error);
+  return renderUnreachable();
+}).catch(() => {});
 loadTheme();
 // Called with no argument on purpose: the ticker never forces a render past the
 // guard inside refreshStatusOnly, so an idle popup costs one comparison a second.

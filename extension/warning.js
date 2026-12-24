@@ -327,7 +327,12 @@ function tOr(key, fallback, subs) {
   return fallback.replace(/\$([1-9])/g, (m, n) => (list[Number(n) - 1] == null ? "" : String(list[Number(n) - 1])));
 }
 
-const formatClock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+// "" for a time outside the Date range (a device clock set absurdly far ahead):
+// "Invalid Date" must never reach the page.
+const formatClock = (ms) => {
+  const when = new Date(Number(ms) || 0);
+  return Number.isNaN(when.getTime()) ? "" : when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+};
 
 // "" when a pass is available (or no limit is set), else "daily-limit" / "cooldown".
 function rawPassLimitReason() {
@@ -348,6 +353,13 @@ function passLimitMessage() {
     return "";
   }
   const at = formatClock(state.context.nextPassAt);
+  if (!at) {
+    // Still refused (so Continue stays locked), just without a time to name.
+    // English until localization adds passLimitReachedNoTime / passCooldownActiveNoTime.
+    return reason === "daily-limit"
+      ? "You've used today's passes."
+      : "The next pass is not available yet.";
+  }
   return reason === "daily-limit"
     ? tOr("passLimitReached", "You've used today's passes. More are available at $1.", [at])
     : tOr("passCooldownActive", "Next pass available at $1.", [at]);
@@ -1349,6 +1361,8 @@ if (typeof window.addEventListener === "function") window.addEventListener("page
   }
 });
 
+const CONTEXT_DEADLINE_MS = 3000;
+
 async function initialize() {
   try {
     const { theme, themeMode } = await chrome.storage.local.get(["theme", "themeMode"]);
@@ -1358,7 +1372,12 @@ async function initialize() {
     applyTheme(null, { light: false });
   }
 
-  const context = await send("getBlockContext", { site: siteKey });
+  // A worker that hangs (rather than rejecting) takes the same road as one that
+  // fails: the fallback pause, never a blank page.
+  const context = await Promise.race([
+    send("getBlockContext", { site: siteKey }),
+    new Promise((resolve) => { window.setTimeout(() => resolve(null), CONTEXT_DEADLINE_MS); })
+  ]);
 
   if (context && context.ok) {
     state.context = context;
@@ -1367,7 +1386,11 @@ async function initialize() {
     state.favorites = Array.isArray(state.preferences.alternativeFavorites)
       ? state.preferences.alternativeFavorites.slice()
       : [];
-    state.secondsLeft = Number(context.timerSeconds) || 60;
+    // Fail closed, as Android's pauseSeconds(): a value that is not a finite
+    // number >= 0 (or is absent or zero) means the default pause, never no pause.
+    const given = context.timerSeconds;
+    const parsed = given === null || given === undefined || given === "" ? NaN : Number(given);
+    state.secondsLeft = Number.isFinite(parsed) && parsed > 0 ? parsed : 60;
     state.totalSeconds = state.secondsLeft;
   } else {
     // The worker did not answer. The countdown is the product, so fail toward
