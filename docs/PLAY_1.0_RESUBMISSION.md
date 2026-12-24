@@ -120,7 +120,7 @@ Use [STORE_LISTING_DRAFT.md](STORE_LISTING_DRAFT.md), which has been rewritten f
    website blocking is available in the FitShield browser extension.
 2. Screenshots and feature graphic: remove or replace every image that shows
    website blocking, a "Site blocking (VPN)" row, the VPN consent dialog, or the
-   always-allow domain or custom URL screens. Capture fresh ones from the 1.0
+   always-allow domain or custom site screens. Capture fresh ones from the 1.0
    build.
 3. "What's new" for versionCode 10: use the 1.0 text in the draft.
 4. Check any translated listings for the same claims.

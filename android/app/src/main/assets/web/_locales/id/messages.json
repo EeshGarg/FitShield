@@ -102,7 +102,7 @@
     "message": "Domain pemesanan rantai utama."
   },
   "popupCustomLabel": {
-    "message": "URL khusus"
+    "message": "Situs khusus"
   },
   "popupCustomSubtitle": {
     "message": "Tambahkan situs Anda sendiri dan nonaktifkan satu per satu."
@@ -150,22 +150,22 @@
     "message": "Situs Makanan Cepat Saji"
   },
   "customUrlsHeading": {
-    "message": "URL khusus"
+    "message": "Situs khusus"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Tambahkan domain Anda sendiri dan nonaktifkan satu per satu."
   },
   "showSitesButton": {
-    "message": "Tampilkan Situs"
+    "message": "Tampilkan situs"
   },
   "hideSitesButton": {
-    "message": "Sembunyikan Situs"
+    "message": "Sembunyikan situs"
   },
   "showUrlsButton": {
-    "message": "Tampilkan URL"
+    "message": "Tampilkan situs"
   },
   "hideUrlsButton": {
-    "message": "Sembunyikan URL"
+    "message": "Sembunyikan situs"
   },
   "deliveryToggleTitle": {
     "message": "Aktifkan pemblokiran situs pengiriman"
@@ -174,10 +174,10 @@
     "message": "Aktifkan pemblokiran situs makanan cepat saji"
   },
   "customToggleTitle": {
-    "message": "Aktifkan pemblokiran URL khusus"
+    "message": "Aktifkan pemblokiran situs khusus"
   },
   "addCustomUrlLabel": {
-    "message": "Tambahkan URL khusus yang diblokir"
+    "message": "Tambahkan situs khusus untuk diblokir"
   },
   "customSitePlaceholder": {
     "message": "example.com atau https://example.com"
@@ -189,7 +189,7 @@
     "message": "Belum ada situs khusus yang diblokir. Tambahkan domain seperti example.com di atas untuk mulai memblokirnya."
   },
   "customNoMatch": {
-    "message": "Tidak ada URL khusus yang cocok dengan penelusuran ini."
+    "message": "Tidak ada situs khusus yang cocok dengan penelusuran ini."
   },
   "emptyDeliverySearch": {
     "message": "Tidak ada situs pengiriman yang cocok dengan penelusuran ini."
@@ -204,19 +204,19 @@
     "message": "URL tersebut tampaknya belum valid. Coba domain seperti example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 sudah ada dalam daftar blokir, jadi telah diaktifkan kembali."
+    "message": "$1 sudah ada di situs khusus Anda, jadi diaktifkan kembali."
   },
   "addedToBlocklist": {
-    "message": "$1 telah ditambahkan ke daftar blokir khusus."
+    "message": "$1 ditambahkan ke situs khusus Anda."
   },
   "removedFromBlocklist": {
-    "message": "$1 telah dihapus dari daftar blokir khusus."
+    "message": "$1 dihapus dari situs khusus Anda."
   },
   "metadataHeading": {
     "message": "Pemblokiran Negara & Kategori"
   },
   "metadataIntro": {
-    "message": "Blokir seluruh grup situs berdasarkan negara tempat merek beroperasi atau jenis makanan yang disajikan. Pemblokiran ini menambah pemblokiran situs dan URL khusus Anda yang sudah ada."
+    "message": "Blokir seluruh grup situs berdasarkan negara tempat merek beroperasi atau jenis makanan yang disajikan. Pemblokiran ini menambah pemblokiran situs dan situs khusus Anda yang sudah ada."
   },
   "blockByCountryLabel": {
     "message": "Blokir menurut negara"
@@ -264,7 +264,7 @@
     "message": "Bahasa tampilan"
   },
   "languageHint": {
-    "message": "Cari bahasa dan pilih. Pilih Sistem default untuk mengikuti browser Anda."
+    "message": "Cari bahasa dan pilih. Pilih Bawaan sistem untuk mengikuti browser Anda."
   },
   "languageSearchPlaceholder": {
     "message": "Cari bahasa…"
@@ -594,7 +594,7 @@
     "message": "Impor data dan pengaturan"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Pengaturan diekspor."
   },
   "blockReasonDomain": {
     "message": "Situs"
@@ -639,7 +639,7 @@
     "message": "Reset pemblokiran"
   },
   "resetBlockingHint": {
-    "message": "Timer, jadwal, situs, URL khusus, dan blokir per negara/kategori."
+    "message": "Timer, jadwal, situs, situs khusus, dan blokir per negara/kategori."
   },
   "resetAppearanceButton": {
     "message": "Reset tampilan"
@@ -669,7 +669,7 @@
     "message": "Reset pabrik FitShield? Ini menghapus semua setelan, situs khusus, dan statistik di perangkat ini. Tidak bisa dibatalkan."
   },
   "confirmRemoveCustomSite": {
-    "message": "Hapus $1 dari daftar blokir khususmu?"
+    "message": "Hapus $1 dari situs khusus Anda?"
   },
   "resetDoneNotice": {
     "message": "Selesai. Memuat ulang…"
@@ -687,7 +687,7 @@
     "message": "Pilih bahasamu"
   },
   "welcomeLangBody": {
-    "message": "Ini menetapkan bahasa untuk popup, pengaturan, dan layar blokir FitShield."
+    "message": "Ini menetapkan bahasa untuk popup, pengaturan, dan halaman blokir FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Pilih tema"
@@ -864,7 +864,7 @@
     "message": "Pesan dari tempat duduk"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ditambahkan, dan URL Khusus diaktifkan agar situs ini diblokir."
+    "message": "$1 ditambahkan, dan Situs Khusus diaktifkan agar situs ini diblokir."
   },
   "customSiteSaveFailed": {
     "message": "Tidak dapat menyimpan situs itu. Daftar blokir Anda tidak berubah."

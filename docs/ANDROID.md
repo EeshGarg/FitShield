@@ -85,7 +85,7 @@ platform are the two boundaries; UI code targets those names, not raw APIs.
   schedule, pause timer, temporary-unlock duration, keep-alive, theme, language,
   settings export/import, statistics.
 - **Controls gone:** the site-blocking status row, "Always-allow domains",
-  "Custom URLs" and the domain tester — they only ever fed the connection filter.
+  "Custom sites" and the domain tester — they only ever fed the connection filter.
 - **Statistics** are one counter — ordering pages interrupted — plus a per-app
   count (`blockedByApp`; the counter is `blockedVisits`), kept in the app's private
   `SharedPreferences`. No savings and no calorie figure is computed or stored.
@@ -93,7 +93,7 @@ platform are the two boundaries; UI code targets those names, not raw APIs.
 ### Intentional Android deviations from the extension
 
 - No website blocking on Android (see above); the extension blocks sites.
-- No block page for websites, no country-based site policy, no Custom URLs.
+- No block page for websites, no country-based site policy, no custom sites.
 - The pause screen suggests an alternative matched to the blocked **brand**; it
   does not know the user's diet, allergens or kitchen (the Android app asks for
   none), and it shows title, total time and description rather than the
@@ -166,8 +166,10 @@ data/generated/android-packages.json ── bundled ──▶ assets/android-pac
    scoped `<queries>` (MAIN/LAUNCHER only, **not** `QUERY_ALL_PACKAGES`) lets the
    launch intent resolve.
 
-**Loop and battery safety:** own-package events are ignored; a per-package
-cooldown debounces repeats; the service exits early when app blocking is off;
+**Loop and battery safety:** own-package, system UI and keyboard (input
+method) windows are ignored without resetting the repeat guard, so a keyboard
+opening over a blocked app does not trigger the pause screen again; a
+per-package cooldown debounces repeats; the service exits early when app blocking is off;
 `BlockActivity` is its own task, excluded from recents.
 
 **Overlay permission (opt-in):** `SYSTEM_ALERT_WINDOW` lets the pause screen
@@ -203,7 +205,18 @@ dashboard says so rather than failing silently.
   confirm, and falls back to the share sheet only when no picker exists. The
   consent timestamp and device-local keys are never exported. Import validates
   every key against one canonical table (`SettingsSchema.kt`): unknown keys are
-  dropped and a wrong-type or out-of-range value is rejected per key. Save,
+  dropped and a wrong-type or out-of-range value is rejected per key (the device
+  keeps its current value). The file is read at most 2 MB (the extension's cap);
+  nested values are limited to depth 8, 20,000 nodes and 2,000-character strings
+  (a field over a limit is rejected whole); control and bidirectional-override
+  characters are stripped; prototype-pollution keys are dropped; at most 500
+  keys are accepted; and a `customSites` list over 500 entries is truncated to
+  500, not rejected. Export is read back and compared byte for byte, and a
+  failed or partial file is deleted. Both bridges (`WebAppBridge`,
+  `BlockPageBridge`) refuse page writes to the consent record, `appUnlocks`,
+  `keepAliveEnabled` and the interruption counters, to keys over 200 characters
+  and to values over 2 MB; the WebView loads only the bundled
+  `appassets.androidplatform.net/assets/` origin (`WebViewSecurity.kt`). Save,
   export, import and open-settings failures are reported to the page (and as a
   toast when the page cannot show them), never swallowed.
 - **Restricted setting (Android 13+).** An app installed outside Google Play has
