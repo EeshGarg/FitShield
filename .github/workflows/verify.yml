@@ -318,6 +318,20 @@ jobs:
         # APK. It exits non-zero if Gradle fails or produces no APK.
         run: npm run build:android
 
+      - name: Run the Android decision-logic tests
+        # Behaviour tests (not source greps) for PassLimit, PassLimitChange, the
+        # unlock rule, SettingsRules and Schedule: the Android-free Kotlin runs on
+        # a plain JVM with only the Kotlin stdlib (android/logic). Prints TAP and
+        # exits non-zero on any failed check. Uses the same toolchain the APK
+        # build just used.
+        run: |
+          if [ -d "$HOME/.fitshield-toolchain/jdk/bin" ]; then
+            export JAVA_HOME="$HOME/.fitshield-toolchain/jdk"
+            export ANDROID_HOME="$HOME/.fitshield-toolchain/android-sdk"
+            export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          fi
+          cd android && ./gradlew :logic:logicTest --console=plain
+
       - name: Prove an APK was actually produced
         # tools/build-android.js exits 0 when it finds no Android tooling at all
         # - correct for a laptop, a false green here. The artifact on disk is
