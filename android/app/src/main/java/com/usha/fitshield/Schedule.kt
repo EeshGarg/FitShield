@@ -29,13 +29,22 @@ object Schedule {
 
     /** "18:30" -> 1110 minutes past midnight. Null when it is not a time. */
     fun parseMinutes(hhmm: String): Int? {
-        // core's TIME_PATTERN, so no sign, no padding and no one-digit minutes get through.
-        if (!TIME.matches(hhmm)) return null
-        val parts = hhmm.split(":")
+        // core's normalizeTime: String.trim() first, then TIME_PATTERN, so no sign, no padding
+        // and no one-digit minutes get through, but surrounding whitespace does. Kotlin's own
+        // trim() has a different whitespace set (no no-break space, but control chars), so the
+        // JS set is spelled out; tools/gen-logic-parity.js pins the two together.
+        val text = hhmm.trim { isJsSpace(it) }
+        if (!TIME.matches(text)) return null
+        val parts = text.split(":")
         val h = parts[0].toIntOrNull() ?: return null
         val m = parts[1].toIntOrNull() ?: return null
         return h * 60 + m
     }
+
+    /** ECMAScript WhiteSpace and LineTerminator, which is what String.prototype.trim strips. */
+    private fun isJsSpace(c: Char): Boolean =
+        c in '\u0009'..'\u000D' || c == ' ' || c == '\u00A0' || c == '\u1680' || c in '\u2000'..'\u200A' ||
+            c == '\u2028' || c == '\u2029' || c == '\u202F' || c == '\u205F' || c == '\u3000' || c == '\uFEFF'
 
     private val TIME = Regex("([01]?[0-9]|2[0-3]):([0-5][0-9])")
 
