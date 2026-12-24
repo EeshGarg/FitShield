@@ -841,5 +841,38 @@
   },
   "customSitesLimitReached": {
     "message": "আপুনি $1 টা স্বনিৰ্বাচিত ছাইটৰ সীমাত পাইছে। আন এটা যোগ কৰিবলৈ এটা আঁতৰাওক।"
+  },
+  "passLimitHeading": {
+    "message": "পাছৰ সীমা"
+  },
+  "passDailyLimitLabel": {
+    "message": "দিনে পাছ"
+  },
+  "passDailyLimitHelp": {
+    "message": "আপুনি প্ৰতি দিনে কিমান অস্থায়ী পাছ ল’ব পাৰে। 0 মানে সীমা নাই।"
+  },
+  "passCooldownLabel": {
+    "message": "পাছৰ মাজত অপেক্ষা (মিনিট)"
+  },
+  "passCooldownHelp": {
+    "message": "দুটা পাছৰ মাজৰ নূন্যতম সময়। 0 মানে অপেক্ষা নাই।"
+  },
+  "passesLeftToday": {
+    "message": "আজি বাকী থকা পাছ: $2 ৰ ভিতৰত $1"
+  },
+  "passLimitReached": {
+    "message": "আপুনি আজিৰ পাছবোৰ ব্যৱহাৰ কৰি শেষ কৰিছে। আৰু $1 ত উপলব্ধ হ’ব।"
+  },
+  "passCooldownActive": {
+    "message": "পৰৱৰ্তী পাছ $1 ত উপলব্ধ।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield চলি আছে, কিন্তু এয়া আপোনাৰ নিৰ্ধাৰিত সময়ৰ বাহিৰত। পৰৱৰ্তী নিৰ্ধাৰিত সময়ত ই আকৌ ব্লক কৰিব।"
+  },
+  "passLimitLoosenNote": {
+    "message": "সীমা বঢ়ালে বা বন্ধ কৰিলে মধ্যৰাতিৰ পৰা কাৰ্যকৰী হ’ব। কঠোৰ সীমা লগে লগে প্ৰযোজ্য হয়।"
+  },
+  "passLimitPending": {
+    "message": "আপোনাৰ শিথিল সীমা $1 ত কাৰ্যকৰী হ’ব।"
   }
 }

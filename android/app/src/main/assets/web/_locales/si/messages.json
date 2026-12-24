@@ -868,5 +868,38 @@
   },
   "customSitesLimitReached": {
     "message": "ඔබ අභිරුචි අඩවි $1 ක සීමාවට පැමිණ ඇත. තවත් එකක් එක් කිරීමට එකක් ඉවත් කරන්න."
+  },
+  "passLimitHeading": {
+    "message": "අවසර පත්‍ර සීමා"
+  },
+  "passDailyLimitLabel": {
+    "message": "දිනකට අවසර පත්‍ර"
+  },
+  "passDailyLimitHelp": {
+    "message": "ඔබට දිනකට ගත හැකි තාවකාලික අවසර පත්‍ර ගණන. 0 යනු සීමාවක් නැත."
+  },
+  "passCooldownLabel": {
+    "message": "අවසර පත්‍ර අතර රැඳී සිටීම (මිනිත්තු)"
+  },
+  "passCooldownHelp": {
+    "message": "අවසර පත්‍ර දෙකක් අතර අවම කාලය. 0 යනු රැඳී සිටීමක් නැත."
+  },
+  "passesLeftToday": {
+    "message": "අද ඉතිරි අවසර පත්‍ර: $2 න් $1"
+  },
+  "passLimitReached": {
+    "message": "ඔබ අද අවසර පත්‍ර භාවිතා කර අවසන්. තවත් $1 ට ලබා ගත හැක."
+  },
+  "passCooldownActive": {
+    "message": "ඊළඟ අවසර පත්‍රය $1 ට ලබා ගත හැක."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ක්‍රියාත්මකයි, නමුත් මෙය ඔබේ කාලසටහන් කළ පැයවලින් පිටත ය. ඊළඟ කාලසටහන් කළ කාලයේදී එය නැවත අවහිර කරයි."
+  },
+  "passLimitLoosenNote": {
+    "message": "සීමාවක් වැඩි කිරීම හෝ අක්‍රිය කිරීම මැදියම් රැයේ සිට බලපැවැත්වේ. දැඩි සීමා වහාම බලපැවැත්වේ."
+  },
+  "passLimitPending": {
+    "message": "ඔබේ ලිහිල් කළ සීමාව $1 ට බලපැවැත්වේ."
   }
 }

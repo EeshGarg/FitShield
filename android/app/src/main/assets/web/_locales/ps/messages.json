@@ -826,5 +826,38 @@
   },
   "customSitesLimitReached": {
     "message": "تاسو د $1 دودیزو سایټونو حد ته رسېدلي یاست. بل اضافه کولو لپاره یو لرې کړئ."
+  },
+  "passLimitHeading": {
+    "message": "د پاس محدودیتونه"
+  },
+  "passDailyLimitLabel": {
+    "message": "په ورځ کې پاسونه"
+  },
+  "passDailyLimitHelp": {
+    "message": "هره ورځ څو لنډمهاله پاسونه اخیستلی شئ. 0 یعنې بې حده."
+  },
+  "passCooldownLabel": {
+    "message": "د پاسونو ترمنځ انتظار (دقیقې)"
+  },
+  "passCooldownHelp": {
+    "message": "د دوو پاسونو ترمنځ لږ تر لږه وخت. 0 یعنې انتظار نشته."
+  },
+  "passesLeftToday": {
+    "message": "نن پاتې پاسونه: $1 له $2 څخه"
+  },
+  "passLimitReached": {
+    "message": "تاسو د نن پاسونه کارولي دي. نور به په $1 کې شتون ولري."
+  },
+  "passCooldownActive": {
+    "message": "بل پاس به په $1 کې شتون ولري."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield فعال دی، خو دا ستاسو د ټاکل شویو ساعتونو بهر دی. په راتلونکې ټاکل شوې موده کې به بیا بلاک کړي."
+  },
+  "passLimitLoosenNote": {
+    "message": "د محدودیت لوړول یا بندول په نیمه شپه کې اغیزمن کېږي. سخت محدودیتونه سمدستي پلی کېږي."
+  },
+  "passLimitPending": {
+    "message": "ستاسو نرم شوی محدودیت به په $1 کې اغیزمن شي."
   }
 }

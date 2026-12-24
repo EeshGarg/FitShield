@@ -85,7 +85,8 @@ const ui = {
   passPanel: el("passPanel"),
   passOptions: el("passOptions"),
   passNote: el("passNote"),
-  passCancel: el("passCancel")
+  passCancel: el("passCancel"),
+  passLimitNote: el("passLimitNote")
 };
 
 // ---------------------------------------------------------------------------
@@ -316,11 +317,125 @@ function startTimer() {
   }, 1000);
 }
 
+// English fallback for a catalog that predates the pass-limit keys.
+function tOr(key, fallback, subs) {
+  const value = t(key, subs);
+  if (value && value !== key) {
+    return value;
+  }
+  const list = subs == null ? [] : subs;
+  return fallback.replace(/\$([1-9])/g, (m, n) => (list[Number(n) - 1] == null ? "" : String(list[Number(n) - 1])));
+}
+
+const formatClock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+// "" when a pass is available (or no limit is set), else "daily-limit" / "cooldown".
+function rawPassLimitReason() {
+  const reason = state.context && state.context.passLimitReason;
+  return reason === "daily-limit" || reason === "cooldown" ? reason : "";
+}
+
+// A refusal only stands until the time it names: once nextPassAt is behind us the
+// reason is spent, whether or not the worker has been asked again yet.
+function passLimitReason() {
+  const reason = rawPassLimitReason();
+  return reason && Number(state.context.nextPassAt) > Date.now() ? reason : "";
+}
+
+function passLimitMessage() {
+  const reason = passLimitReason();
+  if (!reason) {
+    return "";
+  }
+  const at = formatClock(state.context.nextPassAt);
+  return reason === "daily-limit"
+    ? tOr("passLimitReached", "You've used today's passes. More are available at $1.", [at])
+    : tOr("passCooldownActive", "Next pass available at $1.", [at]);
+}
+
+function renderPassLimit() {
+  const ctx = state.context || {};
+  const limited = ctx.passesLeftToday !== null && ctx.passesLeftToday !== undefined && Number(ctx.passDailyLimit) > 0;
+  ui.passLimitNote.hidden = !limited;
+  ui.passLimitNote.textContent = limited
+    ? tOr("passesLeftToday", "$1 of $2 passes left today", [String(ctx.passesLeftToday), String(ctx.passDailyLimit)])
+    : "";
+
+  const blocked = !!passLimitReason();
+  ui.continue.disabled = blocked || !state.unlocked;
+  ui.continue.classList.toggle("ready", state.unlocked && !blocked);
+}
+
+// The worker's answer is a snapshot. When the limit is a cooldown or the day's
+// allowance, nextPassAt says when it stops being true, so wait for exactly that
+// moment, ask the worker again and render what it now allows. setTimeout caps
+// near 24.8 days, so long waits are slept in bounded steps.
+const MAX_PASS_WAIT_MS = 6 * 60 * 60 * 1000;
+let passLimitTimer = 0;
+
+function schedulePassLimitRefresh() {
+  if (typeof setTimeout !== "function" || typeof clearTimeout !== "function") {
+    return;
+  }
+
+  clearTimeout(passLimitTimer);
+  passLimitTimer = 0;
+  const ctx = state.context;
+  const at = ctx && rawPassLimitReason() ? Number(ctx.nextPassAt) : 0;
+  const left = at - Date.now();
+
+  if (!(at > 0)) {
+    return;
+  }
+
+  passLimitTimer = setTimeout(refreshPassLimit, Math.max(0, Math.min(left, MAX_PASS_WAIT_MS)));
+}
+
+async function refreshPassLimit() {
+  passLimitTimer = 0;
+  const ctx = state.context;
+
+  if (!ctx || !rawPassLimitReason()) {
+    return;
+  }
+
+  if (Number(ctx.nextPassAt) > Date.now()) {
+    schedulePassLimitRefresh();
+    return;
+  }
+
+  const fresh = await send("getBlockContext", { site: siteKey });
+
+  if (fresh && fresh.ok) {
+    state.context = { ...ctx, ...fresh };
+  } else {
+    // Worker unreachable: the time has passed, so stop claiming a future time and
+    // let the next grant attempt get the authoritative answer.
+    state.context = { ...ctx, passLimitReason: "", nextPassAt: 0 };
+  }
+
+  renderStaticText();
+  renderPassLimit();
+
+  if (passLimitReason()) {
+    // Still refused (a pass was taken elsewhere meanwhile): keep everything
+    // locked, show the new time and wait for that.
+    if (!ui.passPanel.hidden) {
+      setPassNote(passLimitMessage());
+    }
+    schedulePassLimitRefresh();
+    return;
+  }
+
+  // #hint is a polite status region: it now reads the unlocked sentence.
+  ui.passOptions.querySelectorAll("button").forEach((b) => { b.disabled = false; });
+  setPassNote("");
+}
+
 function unlock() {
   state.unlocked = true;
-  ui.continue.disabled = false;
-  ui.continue.classList.add("ready");
   renderStaticText();
+  renderPassLimit();
 }
 
 // ---------------------------------------------------------------------------
@@ -456,8 +571,12 @@ function renderStaticText() {
     ui.brand.hidden = true;
   }
 
-  ui.hint.textContent = state.unlocked ? t("warningUnlockedHint") : t("warningLockedHint");
-  ui.continue.textContent = state.unlocked ? t("warningContinueButton") : t("warningLockedButton");
+  // A refused pass keeps the button locked and says why, in the sentence the
+  // button is described by.
+  const limitMessage = passLimitMessage();
+  const open = state.unlocked && !limitMessage;
+  ui.hint.textContent = limitMessage || (state.unlocked ? t("warningUnlockedHint") : t("warningLockedHint"));
+  ui.continue.textContent = open ? t("warningContinueButton") : t("warningLockedButton");
 
   if (isPreview) {
     ui.previewBanner.textContent = t("previewBanner");
@@ -974,6 +1093,26 @@ async function grantPass(presetId, button, labelEl) {
       }
     }
 
+    // Refused by the opt-in pass limit (another tab used the last pass, or a
+    // cooldown began). Adopt the worker's numbers, lock every option, say why
+    // in the alert, and leave only "Never mind" working.
+    if (response && (response.reason === "daily-limit" || response.reason === "cooldown")) {
+      state.context = {
+        ...(state.context || {}),
+        passesLeftToday: response.passesLeftToday,
+        nextPassAt: response.nextPassAt,
+        passLimitReason: response.reason
+      };
+      labelEl.textContent = original;
+      ui.passOptions.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+      renderStaticText();
+      renderPassLimit();
+      setPassNote(passLimitMessage());
+      schedulePassLimitRefresh();
+      ui.passCancel.focus();
+      return;
+    }
+
     button.disabled = false;
     labelEl.textContent = original;
     setPassNote(t(response && response.reason === "staleSurface" ? "warningStaleHint" : "warningErrorHint"));
@@ -1171,6 +1310,8 @@ async function initialize() {
 
   renderStaticText();
   renderRepeatNote();
+  renderPassLimit();
+  schedulePassLimitRefresh();
   renderTimer();
   startTimer();
 

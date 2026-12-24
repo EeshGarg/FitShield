@@ -850,5 +850,38 @@
   },
   "customSitesLimitReached": {
     "message": "Siz $1 ýörite sahypa çäklendirmesine ýetdiňiz. Başga birini goşmak üçin birini aýyryň."
+  },
+  "passLimitHeading": {
+    "message": "Geçiş çäklendirmeleri"
+  },
+  "passDailyLimitLabel": {
+    "message": "Günde geçişler"
+  },
+  "passDailyLimitHelp": {
+    "message": "Her gün näçe wagtlaýyn geçiş alyp bolýar. 0 çäksiz diýmekdir."
+  },
+  "passCooldownLabel": {
+    "message": "Geçişleriň arasyndaky garaşma (minut)"
+  },
+  "passCooldownHelp": {
+    "message": "Iki geçişiň arasyndaky iň az wagt. 0 garaşmasyz diýmekdir."
+  },
+  "passesLeftToday": {
+    "message": "Şu gün galan geçişler: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Şu günki geçişleri ulandyňyz. Has köpüsi sagat $1-de elýeterli bolar."
+  },
+  "passCooldownActive": {
+    "message": "Indiki geçiş sagat $1-de elýeterli bolar."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield açyk, ýöne bu meýilleşdirilen sagatlaryňyzdan daşarda. Indiki meýilleşdirilen wagtda ýene bloklar."
+  },
+  "passLimitLoosenNote": {
+    "message": "Çäklendirmäni ýokarlandyrmak ýa-da öçürmek ýarym gijede güýje girýär. Has berk çäklendirmeler derrew ulanylýar."
+  },
+  "passLimitPending": {
+    "message": "Gowşadylan çäklendirmäňiz sagat $1-de güýje girer."
   }
 }
