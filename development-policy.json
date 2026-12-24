@@ -15,6 +15,7 @@
     "lanes_partitioned_by_file_ownership": true,
     "reviewer_may_not_terminate_task": true,
     "required_agent_definitions": [
+      "breaker-engineer",
       "build-infrastructure-engineer",
       "curated-data-engineer",
       "efficiency-engineer",
@@ -99,6 +100,14 @@
     "idle_waiting_on_running_jobs_allowed": false,
     "untested_work_reported_as_verified": false,
     "status_label_requires_evidenced_criteria": true,
-    "maturity_criteria_doc": "docs/MATURITY.md"
+    "maturity_criteria_doc": "docs/MATURITY.md",
+    "adversarial_lane": "breaker-engineer",
+    "parallelism_requires_measured_baseline": true,
+    "parallelism_findings_doc": "docs/PARALLELISM.md",
+    "native_linux_toolchain_required": true,
+    "architectural_debt_blocking_work_is_prioritised": true,
+    "automation_surfaces_must_be_local_only": true,
+    "scratch_output_inside_ignored_folders": true,
+    "idle_daemons_left_behind_allowed": false
   }
 }

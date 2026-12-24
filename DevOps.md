@@ -81,10 +81,43 @@ install. Every spawned browser is killed when its test process exits.
 - Put the time saved back into more verification and product improvement.
   Never trade away coverage or a release gate for speed.
 
+## Machine health and concurrency
+
+- Check free RAM against the machine's ceiling before a heavy run (full test
+  suite, browsers, Gradle); when it is exceeded, run single targeted tests and
+  let CI run the rest.
+- Concurrency is bounded and adaptive. Adding parallelism needs a measured
+  baseline, before/after numbers, cancellation and error handling and regression
+  tests; keep it sequential when that is faster or more reliable. Results are
+  recorded in [`docs/PARALLELISM.md`](docs/PARALLELISM.md).
+- Leave no idle daemons behind (Gradle, Kotlin, browsers, watchers); Gradle
+  residency is bounded in `android/gradle.properties`.
+- Scratch output stays inside the repo's ignored folders, never beside the
+  working copy. `/reports/` and `/competitors/` are ignored, local working notes.
+
+## Native Linux
+
+The toolchain (`npm test`, `npm run validate`, `npm run build`,
+`npm run build:android`) must run natively on Linux. CI's Linux jobs are the
+verification; where a Linux environment is available locally, run the same
+commands there. Path, line-ending and case-sensitivity assumptions that only
+hold on Windows are defects.
+
+## Experiments and automation surfaces
+
+- Alternative architectures are explored on isolated branches with reproducible
+  benchmarks. A finished experiment is archived by pushing the branch, verifying
+  it on the remote, then deleting the local copies.
+- Safe CLI, API and MCP automation surfaces may be added where they are
+  local-only. They never add network access, telemetry or permissions to the
+  product.
+- Architectural debt that blocks more advanced work is prioritised.
+
 ## Roles
 
 The operational roles are defined in [`.claude/agents/`](.claude/agents/):
-`efficiency-engineer` (cost of builds, tests and agent work), `storage-engineer`
+`breaker-engineer` (proactive adversarial testing),
+`efficiency-engineer` (cost of builds, tests, agent work and machine health), `storage-engineer`
 (repository and working-copy size), `git-historian` and `repository-historian`
 (prior art and institutional memory), alongside the engineering lanes in
 `CLAUDE.md` §4.

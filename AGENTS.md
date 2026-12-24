@@ -15,6 +15,11 @@ Pointer for coding agents other than Claude Code (Codex, Cursor, Copilot and so 
 5. Do not loosen a test or validator to get green; fix the root cause. FitShield is in active engineering (`CLAUDE.md` section 7): improve it inside the product scope and invariants, keep `FS Engine/` the only engine implementation, and change a status label only when `docs/MATURITY.md` criteria are evidenced.
 6. Done means `CLAUDE.md` section 5: 0 test failures, 0 validator errors, Chrome and Firefox packages build and pass the real-browser checks (`npm run validate:a11y`, `npm run validate:firefox`), no dead control, no claim the code does not honour. Only things this machine physically cannot do (on-device Android, a person with a screen reader, human acceptance) may be left, per `CLAUDE.md` section 3.
 
+## Also standing
+
+- Adversarial testing, concurrency only with measurement (`docs/PARALLELISM.md`), native Linux verification, bounded resource use with no idle daemons, local-only automation surfaces and prioritised architectural debt are defined in `CLAUDE.md` section 7.
+- Scratch output stays inside the repo's ignored folders. `/reports/` and `/competitors/` are local, non-public working notes.
+
 ## Verify before finishing
 
 ```bash
