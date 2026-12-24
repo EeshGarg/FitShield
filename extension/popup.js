@@ -885,10 +885,9 @@ if (dismissMadeButton) {
 // is available. The popup grants nothing itself, so this is information only.
 let passLimitLineExpiresAt = 0;
 
-// English until localization adds "passLimitReachedNoTime" / "passCooldownActiveNoTime":
-// used only when the time to name is outside the Date range.
-const NO_TIME_LIMIT_SENTENCE = "You've used today's passes.";
-const NO_TIME_COOLDOWN_SENTENCE = "The next pass is not available yet.";
+// Used only when the time to name is outside the Date range.
+const noTimeLimitSentence = () => tOrFallback("passLimitReachedNoTime", "You've used today's passes.", []);
+const noTimeCooldownSentence = () => tOrFallback("passCooldownActiveNoTime", "The next pass is not available yet.", []);
 
 function renderPassLimitLine(state) {
   const line = document.getElementById("passLimitLine");
@@ -912,9 +911,9 @@ function renderPassLimitLine(state) {
     const at = Number.isNaN(when.getTime()) ? "" : when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     parts.push(reason === "daily-limit"
       ? (at ? tOrFallback("passLimitReached", "You've used today's passes. More are available at $1.", [at])
-        : NO_TIME_LIMIT_SENTENCE)
+        : noTimeLimitSentence())
       : (at ? tOrFallback("passCooldownActive", "Next pass available at $1.", [at])
-        : NO_TIME_COOLDOWN_SENTENCE));
+        : noTimeCooldownSentence()));
   }
 
   line.textContent = parts.join(" ");
