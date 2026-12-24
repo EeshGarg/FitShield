@@ -4,11 +4,11 @@
   "schema": 1,
   "generator": "tools/generate-android-packages.js",
   "counts": {
-    "brands": 2505,
-    "packages": 1512,
+    "brands": 2500,
+    "packages": 1508,
     "needsReview": 36,
-    "noApp": 757,
-    "sharedApp": 266
+    "noApp": 760,
+    "sharedApp": 262
   },
   "packages": {
     "ai.appfront.coffeebeanery": {
@@ -2210,19 +2210,6 @@
         "rotisserie chicken",
         "fried chicken",
         "fries"
-      ]
-    },
-    "com.careem.acma": {
-      "brandId": "careem.com",
-      "displayName": "Careem",
-      "category": "delivery",
-      "foodCategory": "delivery",
-      "foodType": "delivery",
-      "specialties": [
-        "food delivery",
-        "grocery delivery",
-        "ride hailing",
-        "local services"
       ]
     },
     "com.caribou.caribouapp": {
@@ -4889,19 +4876,6 @@
         "coffee",
         "espresso",
         "tea"
-      ]
-    },
-    "com.gojek.app": {
-      "brandId": "gojek.com",
-      "displayName": "Gojek",
-      "category": "delivery",
-      "foodCategory": "delivery",
-      "foodType": "delivery",
-      "specialties": [
-        "GoFood",
-        "restaurant delivery",
-        "courier delivery",
-        "ride hailing"
       ]
     },
     "com.goldstarchili.app": {
@@ -10107,17 +10081,14 @@
       ]
     },
     "com.sankuai.meituan": {
-      "brandId": "meituan.com",
-      "displayName": "Meituan",
+      "brandId": "meituanwaimai.com",
+      "displayName": "Meituan Waimai",
       "category": "delivery",
       "foodCategory": "delivery",
       "foodType": "delivery",
       "specialties": [
         "food delivery",
-        "instant retail",
-        "grocery delivery",
-        "restaurant discovery",
-        "local services"
+        "takeout ordering"
       ]
     },
     "com.sankuai.sailor.afooddelivery": {
@@ -12578,19 +12549,6 @@
         "fresh food delivery"
       ]
     },
-    "com.yatechnologies.yassir_rider": {
-      "brandId": "yassir.app",
-      "displayName": "Yassir",
-      "category": "delivery",
-      "foodCategory": "delivery",
-      "foodType": "delivery",
-      "specialties": [
-        "restaurant delivery",
-        "grocery delivery",
-        "ride hailing",
-        "courier delivery"
-      ]
-    },
     "com.yatechnologies.yassirfoodclient": {
       "brandId": "yassir.com",
       "displayName": "Yassir",
@@ -13157,18 +13115,6 @@
       "foodCategory": "grocery",
       "foodType": "fast_food",
       "specialties": []
-    },
-    "ee.mtakso.client": {
-      "brandId": "bolt.eu",
-      "displayName": "Bolt",
-      "category": "delivery",
-      "foodCategory": "delivery",
-      "foodType": "delivery",
-      "specialties": [
-        "restaurant delivery",
-        "grocery delivery",
-        "local commerce"
-      ]
     },
     "eg.mcdonalds.delivery": {
       "brandId": "mcdonalds.eg",

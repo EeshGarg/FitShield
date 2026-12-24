@@ -657,40 +657,6 @@
       "enabled": true
     },
     {
-      "domain": "bolt.eu",
-      "name": "Bolt",
-      "type": "delivery",
-      "countries": [
-        "EE",
-        "LV",
-        "LT",
-        "PL",
-        "PT",
-        "RO",
-        "SK",
-        "CZ",
-        "HU",
-        "HR",
-        "SI",
-        "FI",
-        "NG",
-        "GH",
-        "ZA",
-        "KE"
-      ],
-      "regions": [
-        "EU",
-        "AF"
-      ],
-      "category": "delivery",
-      "specialties": [
-        "restaurant delivery",
-        "grocery delivery",
-        "local commerce"
-      ],
-      "enabled": true
-    },
-    {
       "domain": "boltfood.com",
       "name": "Bolt Food",
       "type": "delivery",
@@ -1071,25 +1037,6 @@
         "restaurant delivery",
         "japanese food delivery",
         "takeout ordering"
-      ],
-      "enabled": true
-    },
-    {
-      "domain": "careem.com",
-      "name": "Careem",
-      "type": "delivery",
-      "countries": [
-        "AE"
-      ],
-      "regions": [
-        "AS"
-      ],
-      "category": "delivery",
-      "specialties": [
-        "food delivery",
-        "grocery delivery",
-        "ride hailing",
-        "local services"
       ],
       "enabled": true
     },
@@ -4142,25 +4089,6 @@
       "enabled": true
     },
     {
-      "domain": "gojek.com",
-      "name": "Gojek",
-      "type": "delivery",
-      "countries": [
-        "ID"
-      ],
-      "regions": [
-        "AS"
-      ],
-      "category": "delivery",
-      "specialties": [
-        "GoFood",
-        "restaurant delivery",
-        "courier delivery",
-        "ride hailing"
-      ],
-      "enabled": true
-    },
-    {
       "domain": "goldbelly.com",
       "name": "Goldbelly",
       "type": "delivery",
@@ -5943,26 +5871,6 @@
       "enabled": true
     },
     {
-      "domain": "meituan.com",
-      "name": "Meituan",
-      "type": "delivery",
-      "countries": [
-        "CN"
-      ],
-      "regions": [
-        "AS"
-      ],
-      "category": "delivery",
-      "specialties": [
-        "food delivery",
-        "instant retail",
-        "grocery delivery",
-        "restaurant discovery",
-        "local services"
-      ],
-      "enabled": true
-    },
-    {
       "domain": "meituan.hk",
       "name": "Meituan Hong Kong",
       "type": "delivery",
@@ -5977,25 +5885,6 @@
         "restaurant delivery",
         "takeout ordering",
         "local services"
-      ],
-      "enabled": true
-    },
-    {
-      "domain": "meituan.net",
-      "name": "Meituan",
-      "type": "delivery",
-      "countries": [
-        "CN"
-      ],
-      "regions": [
-        "AS"
-      ],
-      "category": "delivery",
-      "specialties": [
-        "food delivery",
-        "instant retail",
-        "local services",
-        "platform domain"
       ],
       "enabled": true
     },
