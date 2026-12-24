@@ -21,16 +21,7 @@ const build = require("../build.js");
 const ROOT = path.join(__dirname, "..");
 const EXT = path.join(ROOT, "extension");
 
-function loadSettingsHarness() {
-  const src = fs.readFileSync(path.join(__dirname, "settings-blocklist.test.js"), "utf8");
-  const a = src.indexOf("function srcPath(rel)");
-  const b = src.indexOf("async function waitFor(");
-  const c = src.indexOf("const VOID_TAGS");
-  assert.ok(a > 0 && b > a && c > b, "settings-blocklist.test.js layout changed; update the slice markers");
-  const body = src.slice(a, b) + src.slice(c) + "\nreturn { renderSettings };";
-  return new Function("require", "fs", "path", "vm", "build", "ROOT", "__dirname", "test", "assert", body)(require, fs, path, vm, build, ROOT, __dirname, () => {}, assert);
-}
-const { renderSettings } = loadSettingsHarness();
+const { renderSettings } = require("./helpers/settings-dom.js");
 
 const en = JSON.parse(fs.readFileSync(path.join(EXT, "_locales", "en", "messages.json"), "utf8"));
 const locales = fs.readdirSync(path.join(EXT, "_locales"));
