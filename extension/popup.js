@@ -996,9 +996,44 @@ async function loadState() {
   }
 }
 
-async function saveSettings(partialState) {
-  await chrome.storage.local.set(partialState);
+// English until localization adds a "saveFailedNotice" message (no locale key yet).
+const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
+
+// A rejected write must not leave a control showing a state storage does not
+// hold: re-render from what is stored and say so in the existing live region.
+async function reportSaveFailure(error) {
+  console.error("Failed to save settings:", error);
+  try {
+    await loadState();
+  } catch (reloadError) {
+    // The worker is unreachable; the next tick repaints from the last state.
+  }
+  const note = document.getElementById("quickAddResult");
+  if (note) {
+    note.textContent = SAVE_FAILED_NOTICE;
+  }
+}
+
+// `rethrow` lets a caller with its own error reporting (quick add) keep it.
+async function saveSettings(partialState, { rethrow = false } = {}) {
+  try {
+    await chrome.storage.local.set(partialState);
+  } catch (error) {
+    if (rethrow) {
+      throw error;
+    }
+    await reportSaveFailure(error);
+    return false;
+  }
+
   await loadState();
+  return true;
+}
+
+function saveLiveValue(partialState) {
+  Promise.resolve()
+    .then(() => chrome.storage.local.set(partialState))
+    .catch(reportSaveFailure);
 }
 
 function openSettings(path = "settings.html") {
@@ -1099,7 +1134,7 @@ async function quickAddSite() {
 
     // A site the user just added must actually block: make sure the custom
     // bucket is on, as the Custom sites switch beside it would show.
-    await saveSettings({ customSites: sites, customSitesEnabled: true });
+    await saveSettings({ customSites: sites, customSitesEnabled: true }, { rethrow: true });
     customSitesEnabledInput.checked = true;
     quickAddInput.value = "";
 
@@ -1174,7 +1209,7 @@ timerSlider.addEventListener("input", () => {
   const timerSeconds = normalizeTimerSeconds(timerSlider.value);
   timerSecondsInput.value = timerSeconds;
   setTimerDisplay(timerSeconds);
-  chrome.storage.local.set({ timerSeconds });
+  saveLiveValue({ timerSeconds });
 });
 
 timerSlider.addEventListener("change", async () => {
@@ -1193,7 +1228,7 @@ passDurationSlider.addEventListener("input", () => {
   const passDurationMinutes = normalizePassDurationMinutes(passDurationSlider.value);
   passDurationMinutesInput.value = passDurationMinutes;
   setPassDisplay(passDurationMinutes);
-  chrome.storage.local.set({ passDurationMinutes });
+  saveLiveValue({ passDurationMinutes });
 });
 
 passDurationSlider.addEventListener("change", async () => {
