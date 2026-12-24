@@ -1162,3 +1162,71 @@ test("a quick-access chip and a search result use the same two words", async () 
     );
   });
 });
+
+async function fireChange(element) {
+  await Promise.all((element._listeners.change || []).map((fn) => fn({})));
+}
+
+test("clearing the meal cost goes back to the currency's own default, not 15 in any currency", async () => {
+  const core = require("../extension/fitshield-core.js");
+  const store = {
+    ...core.migrateState({}).state,
+    uiLanguage: "ja",
+    showEstimates: true,
+    currency: "JPY",
+    stats: { totals: { interruptions: 5, left: 3, continued: 2, passesUsed: 0, alternativesViewed: 4, alternativesSelected: 3, alternativesMade: 3 }, history: [] }
+  };
+  const doc = renderSettings(store, undefined);
+  assert.ok(await waitFor(() => store.avgMealCost === 1000), "precondition: the yen default is seeded");
+
+  const input = doc.getById("avgMealCost");
+  input.value = "";
+  await fireChange(input);
+
+  assert.equal(store.avgMealCost, 1000, "an emptied box must not store 15 yen for a meal");
+  assert.equal(store.mealStatsCustomized, false, "and it is not the user's own figure");
+  assert.equal(Number(input.value), 1000);
+});
+
+test("a typed meal cost keeps its currency when the interface language changes", async () => {
+  const core = require("../extension/fitshield-core.js");
+  const store = { ...core.migrateState({}).state, uiLanguage: "en", currency: "" };
+  const doc = renderSettings(store, undefined);
+  assert.ok(await waitFor(() => store.avgMealCost === 15), "precondition: the dollar default is seeded");
+
+  const input = doc.getById("avgMealCost");
+  input.value = "18";
+  await fireChange(input);
+
+  assert.equal(store.avgMealCost, 18);
+  assert.equal(store.mealStatsCustomized, true);
+  // "Automatic" followed the language; a language change would have turned
+  // $18 into 18 yen. The figure now names its currency.
+  assert.equal(store.currency, "USD");
+  assert.equal(doc.getById("currencyMode").value, "USD");
+});
+
+test("picking another currency replaces a typed cost with that currency's default", async () => {
+  const core = require("../extension/fitshield-core.js");
+  const store = { ...core.migrateState({}).state, uiLanguage: "en", currency: "USD", avgMealCost: 18, mealStatsCustomized: true };
+  const doc = renderSettings(store, undefined);
+  assert.ok(await waitFor(() => doc.getById("currencyMode").childElementCount > 1), "settings rendered");
+  await new Promise((resolve) => setTimeout(resolve, 60));
+
+  const select = doc.getById("currencyMode");
+  select.value = "JPY";
+  await fireChange(select);
+
+  assert.equal(store.currency, "JPY");
+  assert.equal(store.avgMealCost, 1000, "$18 must not become 18 yen");
+  assert.equal(store.mealStatsCustomized, false);
+
+  // Re-picking the currency already in force keeps a typed figure.
+  const input = doc.getById("avgMealCost");
+  input.value = "1200";
+  await fireChange(input);
+  select.value = "JPY";
+  await fireChange(select);
+  assert.equal(store.avgMealCost, 1200);
+  assert.equal(store.mealStatsCustomized, true);
+});

@@ -256,6 +256,13 @@ deliberately not derived from interruptions — a page being interrupted says
 nothing about whether an order would have been placed — and the basis is printed
 under the figure so it cannot read as a measurement.
 
+`avgMealCost` is an amount in one currency. Until the user types their own
+figure (`mealStatsCustomized`), it is the default for the currency in force.
+Typing a figure while the currency is "Automatic" pins `currency` to the one on
+screen, so a later language change cannot relabel $18 as 18 yen. Picking a
+different currency, or emptying the box, puts back that currency's default and
+clears `mealStatsCustomized`: there are no exchange rates to convert with.
+
 `avgMealCalories` is retained and backed up for anyone who set it, but no
 surface reads it. The "calories avoided" figure it fed was removed: FitShield
 cannot observe what was eaten, and estimating a calorie saving from a displayed

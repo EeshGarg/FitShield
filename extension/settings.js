@@ -2073,21 +2073,64 @@ async function initProtectionStatus() {
 
 if (currencySelect) {
   currencySelect.addEventListener("change", async () => {
+    const before = resolvedCurrency();
     protectionData.currencyChoice = currencySelect.value || "";
-    await chrome.storage.local.set({ currency: protectionData.currencyChoice });
+
+    // A cost the user typed is an amount in the currency it was typed in. Kept
+    // across a currency change it only got a new symbol: $15 became 15 yen.
+    // Without exchange rates (no network, by design) it cannot be converted,
+    // so a real change of currency puts back that currency's own default.
+    const changes = { currency: protectionData.currencyChoice };
+    if (protectionData.customized && resolvedCurrency() !== before) {
+      protectionData.customized = false;
+      changes.mealStatsCustomized = false;
+    }
+
+    await chrome.storage.local.set(changes);
     await applyCurrencyDefaults({ persist: true });
   });
 }
 
 if (avgMealCostInput) {
   avgMealCostInput.addEventListener("change", async () => {
-    protectionData.avgMealCost = normalizeMealCost(avgMealCostInput.value);
+    const typed = String(avgMealCostInput.value == null ? "" : avgMealCostInput.value).trim();
+    const parsed = Number.parseFloat(typed);
+
+    // An emptied (or unreadable) box means "I don't want my own figure", not
+    // "15". Storing DEFAULT_AVG_MEAL_COST here put 15 into any currency (15 yen
+    // for a meal) and marked it as the user's own, so the right default never
+    // came back. Go back to the currency's default instead.
+    if (typed === "" || !Number.isFinite(parsed) || parsed < 0) {
+      protectionData.customized = false;
+      if (!currencyApi) {
+        protectionData.avgMealCost = DEFAULT_AVG_MEAL_COST;
+        avgMealCostInput.value = protectionData.avgMealCost;
+      }
+      await chrome.storage.local.set({ mealStatsCustomized: false });
+      await applyCurrencyDefaults({ persist: true });
+      return;
+    }
+
+    protectionData.avgMealCost = parsed;
     avgMealCostInput.value = protectionData.avgMealCost;
     protectionData.customized = true;
-    await chrome.storage.local.set({
+    const changes = {
       avgMealCost: protectionData.avgMealCost,
       mealStatsCustomized: true
-    });
+    };
+
+    // The figure is in the currency on screen. While that currency only
+    // follows the interface language, switching language would relabel the
+    // same number in another currency, so the typed figure pins it.
+    if (!protectionData.currencyChoice && currencyApi) {
+      protectionData.currencyChoice = resolvedCurrency();
+      changes.currency = protectionData.currencyChoice;
+      if (currencySelect) {
+        currencySelect.value = protectionData.currencyChoice;
+      }
+    }
+
+    await chrome.storage.local.set(changes);
     renderProtectionStatus();
   });
 }
