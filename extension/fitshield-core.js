@@ -392,8 +392,14 @@
    */
   function scheduleToLegacy(schedule) {
     const normalized = normalizeSchedule(schedule);
+    // A switched-off schedule ("always") still carries the user's window, so
+    // the hours they will get back when they switch it on are projected too.
+    // Projecting the 18:00-23:00 defaults instead lost those hours: a restore
+    // wrote the defaults into the flat pair, and the next change to it (the
+    // restore's own write, or re-ticking the schedule box) rebuilt the
+    // schedule from them.
     const single =
-      normalized.mode === "windows" &&
+      (normalized.mode === "windows" || normalized.mode === "always") &&
       normalized.windows.length === 1 &&
       normalized.windows[0].days.length === ALL_DAYS.length
         ? normalized.windows[0]
