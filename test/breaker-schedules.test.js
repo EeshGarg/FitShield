@@ -222,7 +222,6 @@ test("popup status agrees with the engine: armed-but-outside exactly when no rul
 
 test(
   "popup status for a weekday-only schedule never states hours the schedule does not have",
-  { todo: "DEFECT: popup.js getStatusMessage prints the flat-trio default hours (6:00 PM-11:00 PM) for schedules the pair cannot express" },
   async () => {
     // Mon-Fri 09:00-17:00; Wednesday 04:00 is outside it. scheduleSimple is false.
     const sched = { mode: "windows", windows: [{ days: [1, 2, 3, 4, 5], start: "09:00", end: "17:00" }], until: null };

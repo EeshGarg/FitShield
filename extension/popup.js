@@ -514,6 +514,16 @@ function getStatusMessage(state) {
   }
 
   if (scheduleEnabled && !scheduleActive) {
+    // The flat start/end pair cannot express every schedule (weekday-only,
+    // several windows); then the worker's pair is a placeholder and printing it
+    // states hours the schedule does not have. Say it without hours.
+    if (state.scheduleSimple === false) {
+      return tOr(
+        "statusOutsideScheduleWindows",
+        "FitShield is on, but this is outside your scheduled hours. It will block again in your next scheduled window."
+      );
+    }
+
     return t("statusOutsideSchedule", [formatScheduleText(scheduleStart, scheduleEnd)]);
   }
 
