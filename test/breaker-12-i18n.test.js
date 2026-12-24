@@ -2,8 +2,8 @@
 /**
  * Breaker round 12: runtime i18n (extension/i18n.js, identical Android copy).
  * Loads the real module in a vm with a fake host, fake fetch and a tiny DOM.
- * Defects are { todo } repros asserting the CORRECT behaviour; invariants that
- * hold are plain tests.
+ * The defect repros (regional device locales, raw keys, stale language writes,
+ * prototype keys, named placeholders) are regression guards; the rest are invariants.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -151,7 +151,7 @@ test("an unresolved key leaves authored fallback text in place", async () => {
 
 // ---------------------------------------------------------------- defects
 
-test("t() answers with a string for keys that collide with Object.prototype members", { todo: "breaker-12: t('constructor'/'toString'/'__proto__') returns a non-string (function or object, or throws in applySubstitutions) while an override locale is active (i18n.js:198, messages map is a plain {} so messages[key] is an inherited function)" }, async () => {
+test("t() answers with a string for keys that collide with Object.prototype members", async () => {
   const { i18n } = load({ stored: "en", android: true, catalogs: { en: EN } });
   await i18n.ready;
   for (const k of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
@@ -159,7 +159,7 @@ test("t() answers with a string for keys that collide with Object.prototype memb
   }
 });
 
-test("Android: a device locale with a region subtag resolves to its bundled language", { todo: "breaker-12: init() normalizeLocale(getUiLanguage()) only accepts exact codes, so de_DE, fr_FR, ja_JP, es_MX, zh_Hans_CN, zh_Hant_TW, nb_NO, fil all land on English (i18n.js:133, :503; bridge WebAppBridge.kt:236 emits toLanguageTag with _)" }, async () => {
+test("Android: a device locale with a region subtag resolves to its bundled language", async () => {
   const want = { de_DE: "de", fr_FR: "fr", ja_JP: "ja", es_MX: "es_419", es_ES: "es", zh_Hans_CN: "zh_CN", zh_Hant_TW: "zh_TW", pt_BR: "pt_BR", pt_PT: "pt_PT", nb_NO: "no", fil_PH: "tl", en_US: "en" };
   const got = {};
   for (const [dev] of Object.entries(want)) {
@@ -179,7 +179,7 @@ test("Android: pt_BR / zh_TW device codes that are exact codes are honoured (inv
   }
 });
 
-test("Android: t() never returns raw keys after the stored language is garbage or cleared", { todo: "breaker-12: with no host getMessage, a stored/synced uiLanguage that normalizes to '' (garbage, 'system', or onChanged newValue '') leaves overrideLocale '' so t() answers with the raw key instead of English (i18n.js:501-506, :517-520)" }, async () => {
+test("Android: t() never returns raw keys after the stored language is garbage or cleared", async () => {
   for (const stored of ["garbage", "system", "EN", "de_DE"]) {
     const { i18n } = load({ android: true, stored, catalogs: { en: EN } });
     await i18n.ready;
@@ -192,7 +192,7 @@ test("Android: t() never returns raw keys after the stored language is garbage o
   assert.equal(i18n.t("only"), "en only", "cross-context clear");
 });
 
-test("rapid language changes: the persisted value equals the last choice", { todo: "breaker-12: setLanguage(a,{persist}) then setLanguage(b,{persist}) while a's catalog is slow writes b then a, leaving storage (and, via onChanged, the UI) on the stale choice (i18n.js:457-481 has no sequence guard)" }, async () => {
+test("rapid language changes: the persisted value equals the last choice", async () => {
   const c = { en: EN, ja: cat({ plain: "JA" }), de: cat({ plain: "DE" }) };
   const { i18n, store, listeners } = load({ stored: "en", android: true, catalogs: c, delay: { ja: 60 } });
   await i18n.ready;
@@ -205,7 +205,7 @@ test("rapid language changes: the persisted value equals the last choice", { tod
   assert.equal(i18n.getLanguage(), "de");
 });
 
-test("override path substitutes declared named placeholders like chrome.i18n does", { todo: "breaker-12: fetchLocaleMessages keeps only .message and drops .placeholders, so a $NAME$ placeholder renders literally in override mode (i18n.js:175-177, :145); latent, no shipped locale uses one" }, async () => {
+test("override path substitutes declared named placeholders like chrome.i18n does", async () => {
   const c = { en: { greet: { message: "Hi $NAME$", placeholders: { name: { content: "$1" } } } } };
   const { i18n } = load({ stored: "en", android: true, catalogs: c });
   await i18n.ready;
