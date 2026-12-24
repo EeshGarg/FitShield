@@ -104,6 +104,23 @@ platform are the two boundaries; UI code targets those names, not raw APIs.
   end, and `start == end` means all day (`Schedule.withinWindow`).
 - `timerSeconds` is held to 10–900 and the pass length to 1–240 minutes, the same
   ranges the extension's core enforces.
+- Opt-in pass limit: `passDailyLimit` (0–20) and `passCooldownMinutes` (0–240)
+  are the same settings as in the extension and are off by default. When set,
+  one device-local count (`appUnlockLedger`) covers unlocks across every app, so
+  switching brands does not get around it. It survives the app's factory reset
+  and is not exported. Tightening applies at once; loosening (a higher limit, off,
+  or a shorter cooldown) is held as `passLimitPending` until the next local
+  midnight (`PassLimitChange.kt`), whether it comes from the settings page, the
+  bridge or an imported backup, and a cooldown carries across midnight. The page
+  cannot write `passLimitPending`. Residual limits: the master app-blocking
+  switch stays an immediate escape hatch, the factory reset turns the limits off
+  but keeps the ledger, moving the clock forward past midnight applies a pending
+  loosening early, and a backward step of more than 72 hours refunds the count.
+- Unlocks are anchored to the monotonic clock within a boot, so a small backward
+  wall-clock step cannot stretch one. After a reboot the wall clock is used, and
+  an unlock is never longer than 240 minutes. Stepping the clock forward past
+  midnight starts a new day for the counter. See
+  [STORAGE.md](STORAGE.md#clock-changes-and-passes).
 
 ---
 

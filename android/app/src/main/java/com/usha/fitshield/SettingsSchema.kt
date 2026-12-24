@@ -62,6 +62,8 @@ internal object SettingsSchema {
         "enabled" to bool(),
         "timerSeconds" to int(10, 900),
         "passDurationMinutes" to int(1, 240),
+        "passDailyLimit" to int(0, 20),
+        "passCooldownMinutes" to int(0, 240),
         "frictionProfile" to enumOf("light", "standard", "strict", "custom"),
         "askIntent" to bool(),
         "repeatFrictionEnabled" to bool(),
