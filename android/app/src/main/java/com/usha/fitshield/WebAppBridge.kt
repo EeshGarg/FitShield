@@ -150,6 +150,9 @@ class WebAppBridge(host: AppCompatActivity) {
     fun storageRemove(key: String): String {
         // ...and withdrawn only by clearAccessibilityConsent().
         if (key == ACCESSIBILITY_CONSENT_KEY) return report("storageRemove", false, "protected_key")
+        // ...and today's unlock record is erased only by uninstalling, so no reset
+        // is a way past the daily unlock limit.
+        if (key == AppBlockPolicy.KEY_UNLOCK_LEDGER) return report("storageRemove", false, "protected_key")
         return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().remove(key).apply() } }
             .fold({ ok("storageRemove") }, { report("storageRemove", false, "save_failed") })
     }
@@ -162,8 +165,12 @@ class WebAppBridge(host: AppCompatActivity) {
         // it would only send an existing user back through the disclosure for no
         // reason. Withdrawing it is the explicit clearAccessibilityConsent().
         val consent = runCatching { prefs.getString(ACCESSIBILITY_CONSENT_KEY, null) }.getOrNull()
+        // The unlock ledger survives for the same reason the limit exists: a reset
+        // must not be a one-tap way past the daily unlock limit.
+        val ledger = runCatching { prefs.getString(AppBlockPolicy.KEY_UNLOCK_LEDGER, null) }.getOrNull()
         val editor = prefs.edit().clear()
         if (consent != null) editor.putString(ACCESSIBILITY_CONSENT_KEY, consent)
+        if (ledger != null) editor.putString(AppBlockPolicy.KEY_UNLOCK_LEDGER, ledger)
         // commit(): a reset that did not reach disk must say so, not look done.
         val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
         // keepAliveEnabled was just erased, so the service must not outlive its switch.
