@@ -51,6 +51,8 @@ before 0.55.
 | `enabled` | bool | Master switch. |
 | `timerSeconds` | int, 10–900 | Length of the pause. |
 | `passDurationMinutes` | int, 1–240 | Default pass length. |
+| `passDailyLimit` | int, 0–20, default 0 (off) | Opt-in cap on temporary passes granted per local day. In backups. See [Pass limit and cooldown](#pass-limit-and-cooldown). |
+| `passCooldownMinutes` | int, 0–240, default 0 (off) | Opt-in least time between two passes. In backups. |
 | `frictionProfile` | `"light" \| "standard" \| "strict" \| "custom"` | Which preset the current values match. |
 | `askIntent` | bool | Show the optional "what brought you here?" prompt. |
 | `repeatFrictionEnabled` | bool | Add extra pause on a repeat visit. |
@@ -189,6 +191,33 @@ apparent age exceeds the duration it was granted for is treated as expired
 regardless of the wall clock.
 
 Passes are **not** included in backups; see [Backups](#backups).
+
+### Pass limit and cooldown
+
+Both are **off by default** and are friction, not a lock: anyone can set them
+back to 0 in settings. They exist so that a decision made on a calm day holds a
+little longer on a bad one.
+
+| Key | Where | Meaning |
+| --- | --- | --- |
+| `passLedger` | extension, `chrome.storage.local` | Grant timestamps (ms). Capped at 64 entries and pruned to yesterday and today. Written only while a limit or cooldown is set, so a profile that never opted in stores no record of when it took passes. **Not in backups**, and it **survives an import and the factory reset**, so neither can be used to refill the count. Ending a pass early does not refund it. |
+| `clockHighWater` | extension, `chrome.storage.local` | Number: the last wall-clock reading the worker observed. Written only while a pass exists (a grant seeds it). Used to detect a backward clock step; see [Clock changes](#clock-changes-and-passes). |
+| `appUnlockLedger` | Android, app preferences | Same idea for app unlocks: one device-local count across every app. Page-protected (the web UI cannot write it) and kept by the app's factory reset. Not exported. |
+| `appUnlockAnchors` | Android, app preferences | Monotonic-clock anchors for active unlocks. Device-local, page-protected, never exported or imported. |
+
+### Clock changes and passes
+
+- A backward wall-clock step revokes active passes in the extension.
+- A stored pass is never longer than 24 hours, whatever the stored record says.
+- An invalid date (a failed clock read) keeps schedules blocking.
+- On Android an unlock is also anchored to the monotonic clock within one boot,
+  so a smaller backward step cannot stretch it.
+
+Limits that remain, because an offline, permission-free tool cannot tell them
+from real time passing: stepping the clock **forward** past local midnight starts
+a new day for the counter; a backward step of more than 72 hours refunds the
+count (so a mis-set clock cannot lock the limit for years); and after a reboot
+Android falls back to the wall clock with a 240-minute cap on an unlock.
 
 ### Kitchen and alternatives
 
@@ -378,7 +407,8 @@ to reach a blocked site — restoring one on another machine, or days later, wou
 silently unblock something the user did not ask for *now*), `repeatHistory` (it
 expires in hours; carrying it between installs would be the one browsing-adjacent
 map outliving the device it was recorded on), `recentAlternatives`,
-`dismissedAlternatives`, `pendingAlternatives`, `lastSeenVersion`. The exclusion
+`dismissedAlternatives`, `pendingAlternatives`, `lastSeenVersion`. `passLedger` is
+in neither list: a file cannot carry it, and an import does not clear it. The exclusion
 list also still names the retired `recapDismissedFor`, which is harmless — an
 excluded key that no longer exists is simply never seen.
 
