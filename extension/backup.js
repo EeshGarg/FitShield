@@ -52,6 +52,11 @@
   // either corrupt or hostile, and parsing it would be the first thing to hurt.
   const MAX_BYTES = 2 * 1024 * 1024;
 
+  /** Pure: true when a file of `size` bytes is within the import limit (check BEFORE reading it). */
+  function checkFileSize(size) {
+    return Number.isFinite(size) && size >= 0 && size <= MAX_BYTES;
+  }
+
   // Everything FitShield owns and is worth carrying between installs. An
   // allowlist rather than a blocklist: a key nobody here recognises is dropped
   // instead of being written into the store the worker reads.
@@ -603,11 +608,6 @@
    * Returns the count of the user's settings restored.
    */
   async function applyImport(settings) {
-    // Clear the install-local keys a restore should not inherit — most
-    // importantly any active pass, which would otherwise unblock a site the user
-    // is not currently looking at. The caller is expected to have said so.
-    await chrome.storage.local.remove(EXCLUDED_KEYS);
-
     // An imported limit or cooldown goes through the same rule as any other
     // change: stricter values apply now, looser ones are held until the next
     // local midnight (passLimitPending). A file can never carry the pending or
@@ -654,13 +654,36 @@
       }
     }
 
-    // Drop a stale pending change BEFORE writing the new limits: a crash between
-    // the two leaves the old limit, never a new limit beside a stale loosening.
+    // A stale pending change is dropped BEFORE the new limits are written: a crash
+    // between the two leaves the old limit, never a new limit beside a stale
+    // loosening that would win at midnight. It is derived limit state, not user
+    // data, so losing it on a rejected write only means the loosening is re-asked.
     if (!toWrite[PASS_LIMIT_PENDING_KEY] && toWrite[PASS_LIMIT_ENFORCED_KEY]) {
       await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
     }
 
+    // WRITE FIRST for everything else. Nothing is removed until the new settings are safely stored,
+    // so a rejected write (quota, storage fault) leaves the user's passes and
+    // every existing setting exactly as they were.
     await chrome.storage.local.set(toWrite);
+
+    // Only now clear the install-local keys a restore should not inherit (most
+    // importantly any active pass, which would otherwise unblock a site the user
+    // is not looking at) in one removal call.
+    const doomed = EXCLUDED_KEYS.filter((key) => !(key in toWrite));
+    if (doomed.length > 0) {
+      try {
+        await chrome.storage.local.remove(doomed);
+      } catch (error) {
+        const detail = error && error.message ? error.message : String(error);
+        const failure = new Error(
+          "Your settings were restored, but the old passes and temporary state could not be cleared (" + detail + "). Import again to finish."
+        );
+        failure.settingsWritten = true;
+        failure.restored = restoredCount(settings);
+        throw failure;
+      }
+    }
 
     return restoredCount(settings);
   }
@@ -716,6 +739,7 @@
     BACKUP_TYPE,
     SCHEMA_VERSION,
     MAX_BYTES,
+    checkFileSize,
     DURABLE_KEYS,
     EXCLUDED_KEYS,
     collectBackup,
