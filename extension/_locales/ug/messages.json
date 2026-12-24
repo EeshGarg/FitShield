@@ -760,5 +760,32 @@
   },
   "customSitesLimitReached": {
     "message": "ئىختىيارىي تور بېكەت چېكى $1 غا يەتتىڭىز. باشقىسىنى قوشۇش ئۈچۈن بىرىنى چىقىرىۋېتىڭ."
+  },
+  "passLimitHeading": {
+    "message": "پاس چەكلىمىسى"
+  },
+  "passDailyLimitLabel": {
+    "message": "كۈنىگە پاس"
+  },
+  "passDailyLimitHelp": {
+    "message": "ھەر كۈنى قانچە ۋاقىتلىق پاس ئالالايسىز. 0 چەكسىز دېگەنلىك."
+  },
+  "passCooldownLabel": {
+    "message": "پاسلار ئارىسىدىكى ساقلاش (مىنۇت)"
+  },
+  "passCooldownHelp": {
+    "message": "ئىككى پاس ئارىسىدىكى ئەڭ ئاز ۋاقىت. 0 ساقلىماسلىق دېگەنلىك."
+  },
+  "passesLeftToday": {
+    "message": "بۈگۈن قالغان پاس: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "بۈگۈنكى پاسلارنى ئىشلىتىپ بولدىڭىز. $1 دە يەنە ئىشلىتىشكە بولىدۇ."
+  },
+  "passCooldownActive": {
+    "message": "كېيىنكى پاس $1 دە ئىشلىتىشكە بولىدۇ."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ئوچۇق، لېكىن بۇ سىز بەلگىلىگەن ۋاقىتتىن سىرتىدا. كېيىنكى بەلگىلەنگەن ۋاقىتتا قايتا توسىدۇ."
   }
 }

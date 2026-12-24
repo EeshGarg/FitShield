@@ -874,5 +874,32 @@
   },
   "customSitesLimitReached": {
     "message": "Anda telah mencapai had $1 tapak tersuai. Alih keluar satu untuk menambah yang lain."
+  },
+  "passLimitHeading": {
+    "message": "Had pas"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pas sehari"
+  },
+  "passDailyLimitHelp": {
+    "message": "Berapa banyak pas sementara yang boleh anda ambil setiap hari. 0 bermaksud tiada had."
+  },
+  "passCooldownLabel": {
+    "message": "Tempoh menunggu antara pas (minit)"
+  },
+  "passCooldownHelp": {
+    "message": "Masa minimum antara dua pas. 0 bermaksud tiada penantian."
+  },
+  "passesLeftToday": {
+    "message": "Baki pas hari ini: $1 daripada $2"
+  },
+  "passLimitReached": {
+    "message": "Anda telah menggunakan pas hari ini. Lagi akan tersedia pada $1."
+  },
+  "passCooldownActive": {
+    "message": "Pas seterusnya tersedia pada $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield dihidupkan, tetapi ini di luar waktu berjadual anda. Ia akan menyekat semula dalam tempoh berjadual anda yang seterusnya."
   }
 }

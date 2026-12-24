@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Pridajte vlastné weby a vypínajte ich jednotlivo."
   },
-  "popupScheduleLabel": {
-    "message": "Blokovať only during plánd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Užitočné pre rozpočty na jedlo, nočné objednávky alebo pracovný čas."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokovanie resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 doručovacie stránky enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokovať podľa krajiny"
-  },
-  "blockByCountryHint": {
-    "message": "Hľadať by krajina name or code, e.g. \"United\" or \"US\". Enabling a krajina blokovaťs every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Hľadať krajiny…"
@@ -619,5 +610,32 @@
   },
   "customSitesLimitReached": {
     "message": "Dosiahli ste limit $1 vlastných stránok. Ak chcete pridať ďalšiu, jednu odstráňte."
+  },
+  "passLimitHeading": {
+    "message": "Limity priepustiek"
+  },
+  "passDailyLimitLabel": {
+    "message": "Priepustky za deň"
+  },
+  "passDailyLimitHelp": {
+    "message": "Koľko dočasných priepustiek môžete použiť každý deň. 0 znamená bez obmedzenia."
+  },
+  "passCooldownLabel": {
+    "message": "Čakanie medzi priepustkami (minúty)"
+  },
+  "passCooldownHelp": {
+    "message": "Minimálny čas medzi dvoma priepustkami. 0 znamená bez čakania."
+  },
+  "passesLeftToday": {
+    "message": "Zostáva dnes priepustiek: $1 z $2"
+  },
+  "passLimitReached": {
+    "message": "Dnešné priepustky ste vyčerpali. Ďalšie budú k dispozícii o $1."
+  },
+  "passCooldownActive": {
+    "message": "Ďalšia priepustka bude k dispozícii o $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield je zapnutý, ale je mimo vašich naplánovaných hodín. Znova začne blokovať v nasledujúcom naplánovanom okne."
   }
 }

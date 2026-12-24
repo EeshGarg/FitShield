@@ -95,9 +95,6 @@
   "popupCustomSubtitle": {
     "message": "Legg til dine egne nettsteder og deaktiver dem enkeltvis."
   },
-  "popupScheduleLabel": {
-    "message": "Blokker only during tidspland hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Nyttig for matbudsjetter, bestillinger sent på kvelden eller arbeidstid."
   },
@@ -619,5 +616,32 @@
   },
   "customSitesLimitReached": {
     "message": "Du har nådd grensen på $1 egne nettsteder. Fjern ett for å legge til et annet."
+  },
+  "passLimitHeading": {
+    "message": "Passgrenser"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass per dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hvor mange midlertidige pass du kan ta hver dag. 0 betyr ingen grense."
+  },
+  "passCooldownLabel": {
+    "message": "Ventetid mellom pass (minutter)"
+  },
+  "passCooldownHelp": {
+    "message": "Minste tid mellom to pass. 0 betyr ingen ventetid."
+  },
+  "passesLeftToday": {
+    "message": "Pass igjen i dag: $1 av $2"
+  },
+  "passLimitReached": {
+    "message": "Du har brukt dagens pass. Flere er tilgjengelige kl. $1."
+  },
+  "passCooldownActive": {
+    "message": "Neste pass er tilgjengelig kl. $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield er på, men dette er utenfor de planlagte timene dine. Det blokkerer igjen i ditt neste planlagte vindu."
   }
 }

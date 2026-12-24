@@ -829,5 +829,32 @@
   },
   "customSitesLimitReached": {
     "message": "អ្នកបានដល់ដែនកំណត់ $1 គេហទំព័រផ្ទាល់ខ្លួនហើយ។ សូមលុបមួយ ដើម្បីបន្ថែមមួយទៀត។"
+  },
+  "passLimitHeading": {
+    "message": "ដែនកំណត់ប័ណ្ណ"
+  },
+  "passDailyLimitLabel": {
+    "message": "ប័ណ្ណក្នុងមួយថ្ងៃ"
+  },
+  "passDailyLimitHelp": {
+    "message": "ចំនួនប័ណ្ណបណ្តោះអាសន្នដែលអ្នកអាចយកបានរាល់ថ្ងៃ។ 0 មានន័យថាគ្មានដែនកំណត់។"
+  },
+  "passCooldownLabel": {
+    "message": "ការរង់ចាំរវាងប័ណ្ណ (នាទី)"
+  },
+  "passCooldownHelp": {
+    "message": "រយៈពេលអប្បបរមារវាងប័ណ្ណពីរ។ 0 មានន័យថាមិនចាំ។"
+  },
+  "passesLeftToday": {
+    "message": "ប័ណ្ណនៅសល់ថ្ងៃនេះ៖ $1 ក្នុងចំណោម $2"
+  },
+  "passLimitReached": {
+    "message": "អ្នកបានប្រើប័ណ្ណសម្រាប់ថ្ងៃនេះអស់ហើយ។ នឹងមានបន្ថែមនៅម៉ោង $1។"
+  },
+  "passCooldownActive": {
+    "message": "ប័ណ្ណបន្ទាប់នឹងមាននៅម៉ោង $1។"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield បើកហើយ ប៉ុន្តែឥឡូវនេះនៅក្រៅម៉ោងដែលបានកំណត់ពេលរបស់អ្នក។ វានឹងទប់ស្កាត់ម្តងទៀតនៅក្នុងរយៈពេលកំណត់បន្ទាប់។"
   }
 }

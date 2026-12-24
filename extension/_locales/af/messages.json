@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Voeg jou eie werwe by en deaktiveer hulle individueel."
   },
-  "popupScheduleLabel": {
-    "message": "Blokkeer only during skeduled hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Nuttig vir etebegrotings, laataandbestellings of werksure."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokkering resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 afleweringswerwe enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokkeer volgens land"
-  },
-  "blockByCountryHint": {
-    "message": "Soek by land name or code, e.g. \"United\" or \"US\". Enabling a land blokkeers every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Soek lande…"
@@ -616,5 +607,32 @@
   },
   "customSitesLimitReached": {
     "message": "Jy het die limiet van $1 eie werwe bereik. Verwyder een om nog een by te voeg."
+  },
+  "passLimitHeading": {
+    "message": "Pasbeperkings"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passe per dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hoeveel tydelike passe jy elke dag kan neem. 0 beteken geen limiet."
+  },
+  "passCooldownLabel": {
+    "message": "Wag tussen passe (minute)"
+  },
+  "passCooldownHelp": {
+    "message": "Minimum tyd tussen twee passe. 0 beteken geen wag."
+  },
+  "passesLeftToday": {
+    "message": "Passe oor vandag: $1 van $2"
+  },
+  "passLimitReached": {
+    "message": "Jy het vandag se passe gebruik. Meer is beskikbaar om $1."
+  },
+  "passCooldownActive": {
+    "message": "Volgende pas beskikbaar om $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield is aan, maar dit is buite jou geskeduleerde ure. Dit sal weer blokkeer in jou volgende geskeduleerde venster."
   }
 }

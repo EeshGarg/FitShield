@@ -874,5 +874,32 @@
   },
   "customSitesLimitReached": {
     "message": "آپ $1 حسب ضرورت سائٹس کی حد تک پہنچ گئے ہیں۔ دوسری شامل کرنے کے لیے ایک ہٹائیں۔"
+  },
+  "passLimitHeading": {
+    "message": "پاس کی حدیں"
+  },
+  "passDailyLimitLabel": {
+    "message": "روزانہ پاس"
+  },
+  "passDailyLimitHelp": {
+    "message": "آپ ہر روز کتنے عارضی پاس لے سکتے ہیں۔ 0 کا مطلب کوئی حد نہیں۔"
+  },
+  "passCooldownLabel": {
+    "message": "پاسز کے درمیان انتظار (منٹ)"
+  },
+  "passCooldownHelp": {
+    "message": "دو پاسز کے درمیان کم از کم وقت۔ 0 کا مطلب کوئی انتظار نہیں۔"
+  },
+  "passesLeftToday": {
+    "message": "آج باقی پاسز: $1 از $2"
+  },
+  "passLimitReached": {
+    "message": "آپ آج کے پاسز استعمال کر چکے ہیں۔ مزید $1 پر دستیاب ہوں گے۔"
+  },
+  "passCooldownActive": {
+    "message": "اگلا پاس $1 پر دستیاب ہوگا۔"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield آن ہے، لیکن یہ آپ کے مقررہ اوقات سے باہر ہے۔ یہ اگلی مقررہ مدت میں دوبارہ بلاک کرے گا۔"
   }
 }

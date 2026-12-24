@@ -682,5 +682,32 @@
   },
   "customSitesLimitReached": {
     "message": "ਤੁਸੀਂ $1 ਕਸਟਮ ਸਾਈਟਾਂ ਦੀ ਸੀਮਾ ਤੱਕ ਪਹੁੰਚ ਗਏ ਹੋ। ਹੋਰ ਜੋੜਨ ਲਈ ਇੱਕ ਹਟਾਓ।"
+  },
+  "passLimitHeading": {
+    "message": "ਪਾਸ ਸੀਮਾਵਾਂ"
+  },
+  "passDailyLimitLabel": {
+    "message": "ਪ੍ਰਤੀ ਦਿਨ ਪਾਸ"
+  },
+  "passDailyLimitHelp": {
+    "message": "ਤੁਸੀਂ ਹਰ ਰੋਜ਼ ਕਿੰਨੇ ਅਸਥਾਈ ਪਾਸ ਲੈ ਸਕਦੇ ਹੋ। 0 ਦਾ ਮਤਲਬ ਕੋਈ ਸੀਮਾ ਨਹੀਂ।"
+  },
+  "passCooldownLabel": {
+    "message": "ਪਾਸਾਂ ਵਿਚਕਾਰ ਉਡੀਕ (ਮਿੰਟ)"
+  },
+  "passCooldownHelp": {
+    "message": "ਦੋ ਪਾਸਾਂ ਵਿਚਕਾਰ ਘੱਟੋ-ਘੱਟ ਸਮਾਂ। 0 ਦਾ ਮਤਲਬ ਕੋਈ ਉਡੀਕ ਨਹੀਂ।"
+  },
+  "passesLeftToday": {
+    "message": "ਅੱਜ ਬਾਕੀ ਪਾਸ: $2 ਵਿੱਚੋਂ $1"
+  },
+  "passLimitReached": {
+    "message": "ਤੁਸੀਂ ਅੱਜ ਦੇ ਪਾਸ ਵਰਤ ਲਏ ਹਨ। ਹੋਰ $1 ਵਜੇ ਉਪਲਬਧ ਹੋਣਗੇ।"
+  },
+  "passCooldownActive": {
+    "message": "ਅਗਲਾ ਪਾਸ $1 ਵਜੇ ਉਪਲਬਧ ਹੋਵੇਗਾ।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ਚਾਲੂ ਹੈ, ਪਰ ਇਹ ਤੁਹਾਡੇ ਨਿਰਧਾਰਤ ਸਮੇਂ ਤੋਂ ਬਾਹਰ ਹੈ। ਅਗਲੇ ਨਿਰਧਾਰਤ ਸਮੇਂ ਵਿੱਚ ਇਹ ਦੁਬਾਰਾ ਬਲਾਕ ਕਰੇਗਾ।"
   }
 }
