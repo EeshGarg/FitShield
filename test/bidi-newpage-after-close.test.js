@@ -33,7 +33,16 @@ test("newPage works after the previous page was closed", { skip: binary ? false 
 });
 
 test("six concurrent sessions never share a Firefox or each other's contexts", { skip: binary ? false : "Firefox not found", timeout: 280000 }, async () => {
-  const sessions = await Promise.all(Array.from({ length: 6 }, () => bidi.launchFirefox({ binary })));
+  const sessions = await Promise.all(Array.from({ length: 6 }, async () => {
+    // A launch can land on a wedged Firefox under load; the harness fails it, a caller retries.
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return await bidi.launchFirefox({ binary });
+      } catch (error) {
+        if (attempt >= 3) throw error;
+      }
+    }
+  }));
   try {
     const pages = await Promise.all(sessions.map((ff) => ff.newPage()));
     const own = pages.map((p) => p.context);

@@ -446,13 +446,35 @@ async function launchFirefox({
   async function topLevel() {
     try {
       const { contexts } = await send("browsingContext.getTree", {});
-      return (contexts || []).map((c) => c.context);
+      // A context without an id is a half-built window; it cannot anchor anything.
+      return (contexts || []).map((c) => c.context).filter((id) => typeof id === "string" && id);
     } catch (_) {
       return [];
     }
   }
 
-  let anchor = (await topLevel())[0] || null;
+  // Anchor on a real, id-bearing top-level context. Right after start-up the
+  // initial window can still be half-built (no id), and an unanchored session
+  // is exactly the one a later close/discard can leave without any window.
+  let anchor = null;
+  for (const until = Date.now() + 15000; !anchor && Date.now() < until; ) {
+    anchor = (await topLevel())[0] || null;
+    if (!anchor) await sleep(250);
+  }
+  if (!anchor) {
+    try {
+      const made = await send("browsingContext.create", { type: "tab" });
+      anchor = typeof made.context === "string" && made.context ? made.context : null;
+    } catch (_) {
+      /* handled just below */
+    }
+  }
+  if (!anchor) {
+    // A Firefox that came up wedged (windows without ids, every create discarded)
+    // never recovers; fail the launch so the caller starts a fresh browser.
+    throw new Error(`Firefox started without a usable top-level browsing context (step: anchor)${await diagnostics()}`);
+  }
+  let windowsOpened = 0;
 
   async function diagnostics() {
     let tree = "unavailable";
@@ -468,9 +490,13 @@ async function launchFirefox({
   async function reanchor(forceWindow) {
     const alive = forceWindow ? [] : await topLevel();
     if (alive.length) return alive[0];
+    // Bounded: a wedged Firefox answers every create with a null context, and an
+    // unbounded loop used to leak a window per retry.
+    if (windowsOpened >= 2) return null;
+    windowsOpened += 1;
     try {
       const { context } = await send("browsingContext.create", { type: "window" });
-      return context;
+      return typeof context === "string" && context ? context : null;
     } catch (_) {
       return null;
     }
@@ -501,6 +527,9 @@ async function launchFirefox({
           const params = { type: "tab" };
           if (anchor) params.referenceContext = anchor;
           ({ context } = await send("browsingContext.create", params));
+          if (typeof context !== "string" || !context) {
+            throw new Error("browsingContext.create: no such frame (Firefox answered without a context id)");
+          }
           break;
         } catch (error) {
           const answered = /^browsingContext\.create: /.test(error.message);
