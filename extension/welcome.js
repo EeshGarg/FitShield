@@ -480,8 +480,8 @@ function announceLoadFailure() {
   if (!note) {
     return;
   }
-  // English only until a message key exists for it (reported to localization).
-  note.textContent = LOAD_FAILED_NOTICE;
+  const translated = t("welcomeLoadFailedNotice");
+  note.textContent = translated && translated !== "welcomeLoadFailedNotice" ? translated : LOAD_FAILED_NOTICE;
 }
 
 async function init() {

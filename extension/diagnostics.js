@@ -292,7 +292,7 @@ function render(d) {
    * individual rows. Silence is never used to mean "fine".
    */
   if (healthy && incomplete) {
-    showBanner("warn", tOr("diagNoResult", "No result."), recoveryAdvice());
+    showBanner("warn", tOr("diagIncomplete", "FitShield answered, but the diagnostics are incomplete, so this page cannot confirm it is working. Press Refresh to try again."), recoveryAdvice());
   } else if (healthy) {
     showBanner(
       "good",
