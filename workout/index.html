@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Lift Log — private workout log (prototype)</title>
+<link rel="stylesheet" href="workout.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip-link">Skip to content</a>
+<header class="bar">
+  <h1 id="app-name">Lift Log</h1>
+  <p class="muted" id="app-tagline">A private workout log that never leaves your device.</p>
+</header>
+<nav aria-label="Sections" id="nav"></nav>
+<div id="status" class="sr-only" role="status" aria-live="polite"></div>
+<div id="banner" hidden></div>
+<main id="main" tabindex="-1"></main>
+<noscript><p class="banner err">This app needs JavaScript. It makes no network requests.</p></noscript>
+<script src="lib/i18n.js"></script>
+<script src="lib/units.js"></script>
+<script src="lib/exercises.js"></script>
+<script src="lib/schema.js"></script>
+<script src="lib/models.js"></script>
+<script src="lib/migrate.js"></script>
+<script src="lib/stats.js"></script>
+<script src="lib/timer.js"></script>
+<script src="lib/portability.js"></script>
+<script src="lib/storage.js"></script>
+<script src="lib/charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

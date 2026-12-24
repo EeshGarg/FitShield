@@ -1,6 +1,6 @@
 /* Storage adapter + state store.
    An adapter is {getItem(key)->string|null, setItem(key,string), removeItem(key), keys()} (localStorage-shaped, synchronous).
-   Later adapters can wrap chrome.storage.local or the Android bridge behind an in-memory cache. */
+   Later adapters can wrap the extension storage API or the Android bridge behind an in-memory cache. */
 (function (root, factory) {
   var deps = (typeof module === 'object' && module.exports) ? { migrate: require('./migrate') } : { migrate: root.WK.migrate };
   var api = factory(deps);

@@ -12,9 +12,10 @@
   // points: [{x:number, y:number, label:string, tick?:string}] sorted by x. opts: {title, desc, width, height, bars}
   function chart(points, opts) {
     opts = opts || {};
+    var pid = opts.idPrefix || '';
     var W = opts.width || 480, H = opts.height || 220, m = { l: 48, r: 12, t: 12, b: 28 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
-    var head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="ct cd" class="chart"><title id="ct">' + esc(opts.title || 'Chart') + '</title><desc id="cd">' + esc(opts.desc || '') + '</desc>';
+    var head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="'+pid+'ct '+pid+'cd" class="chart"><title id="'+pid+'ct">' + esc(opts.title || 'Chart') + '</title><desc id="'+pid+'cd">' + esc(opts.desc || '') + '</desc>';
     if (!points.length) return head + '</svg>';
     var xs = points.map(function (p) { return p.x; }), ys = points.map(function (p) { return p.y; });
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);

@@ -1,0 +1,71 @@
+/* Lift Log prototype styles. Original design: warm paper + ink, one indigo accent.
+   Contrast (WCAG AA): light text #1c1b22 on #f7f5ef = 15:1; accent #2540b8 on #fff = 8.3:1;
+   muted #5a5766 on #f7f5ef = 5.9:1. Dark: text #ecebf2 on #16151b = 15:1; accent #9db4ff on #16151b = 8.6:1. */
+:root {
+  --bg: #f7f5ef; --surface: #ffffff; --ink: #1c1b22; --muted: #5a5766; --line: #d5d1c4;
+  --accent: #2540b8; --on-accent: #ffffff; --ok: #1d6b3a; --warn: #8a4b00; --danger: #a12020; --pr: #7a3e00; --pr-bg: #fff0d6;
+  --radius: 10px; --focus: #b04800;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16151b; --surface: #211f29; --ink: #ecebf2; --muted: #b3b0c0; --line: #3a3745;
+    --accent: #9db4ff; --on-accent: #0d1233; --ok: #7fd49a; --warn: #f0b25d; --danger: #ff9b9b; --pr: #ffd9a0; --pr-bg: #3a2b10; --focus: #ffb36b; }
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.bar { padding: 1rem 1rem 0; max-width: 56rem; margin: 0 auto; }
+.bar h1 { margin: 0; font-size: 1.4rem; letter-spacing: .01em; }
+main { max-width: 56rem; margin: 0 auto; padding: 1rem; outline: none; }
+h2 { font-size: 1.25rem; margin: .5rem 0 1rem; } h3 { font-size: 1.05rem; margin: 0; }
+.muted { color: var(--muted); margin: .25rem 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--on-accent); padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+nav { max-width: 56rem; margin: .5rem auto 0; padding: 0 1rem; display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--line); }
+nav button { background: none; border: 0; border-bottom: 3px solid transparent; padding: .6rem .75rem; min-height: 44px; color: var(--ink); font: inherit; cursor: pointer; }
+nav button[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 650; }
+
+button, select, input, textarea { font: inherit; color: inherit; }
+button.btn { background: var(--surface); border: 1px solid var(--ink); border-radius: var(--radius); padding: .5rem .9rem; min-height: 44px; cursor: pointer; }
+button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 650; }
+button.danger { border-color: var(--danger); color: var(--danger); }
+button.small { min-height: 36px; padding: .25rem .6rem; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+input[type=text], input[type=search], input[type=number], input[type=file], select, textarea { background: var(--surface); border: 1px solid var(--muted); border-radius: 8px; padding: .45rem .6rem; min-height: 44px; max-width: 100%; }
+input[type=number].num { width: 5.5rem; text-align: right; }
+input[type=checkbox] { width: 1.5rem; height: 1.5rem; accent-color: var(--accent); }
+label.field { display: block; margin: .5rem 0; } label.field > span { display: block; font-size: .9rem; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; margin: .75rem 0; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.row.between { justify-content: space-between; }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain > li { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding: .5rem 0; }
+ul.plain > li:first-child { border-top: 0; }
+.tag { display: inline-block; font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; color: var(--muted); }
+.pr { background: var(--pr-bg); color: var(--pr); border-radius: 6px; padding: .1rem .5rem; font-weight: 600; display: inline-block; }
+
+table.sets { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+table.sets th { text-align: left; font-size: .8rem; color: var(--muted); font-weight: 600; padding: .25rem; }
+table.sets td { padding: .25rem; vertical-align: middle; }
+tr.done td { background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.rest { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; padding: .5rem; border: 1px dashed var(--accent); border-radius: var(--radius); margin: .5rem 0; }
+.rest .clock { font-variant-numeric: tabular-nums; font-size: 1.4rem; font-weight: 700; min-width: 4.5ch; }
+.banner { max-width: 56rem; margin: .5rem auto; padding: .75rem 1rem; border-radius: var(--radius); border: 1px solid; }
+.banner.err { color: var(--danger); border-color: var(--danger); background: var(--surface); }
+.banner.ok { color: var(--ok); border-color: var(--ok); background: var(--surface); }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+svg.chart { width: 100%; height: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .axis { fill: var(--muted); font-size: 11px; }
+svg.chart .line { stroke: var(--accent); stroke-width: 2.5; }
+svg.chart .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+svg.chart .bar { fill: var(--accent); }
+dl.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; margin: .5rem 0; }
+dl.stats div { background: var(--bg); border-radius: 8px; padding: .5rem .75rem; } dl.stats dt { font-size: .8rem; color: var(--muted); } dl.stats dd { margin: 0; font-size: 1.15rem; font-weight: 650; }
+.bridge { border-left: 4px solid var(--accent); }
+@media (prefers-reduced-motion: no-preference) { button.btn { transition: background-color .12s; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { button.btn, input, select { border: 1px solid ButtonText; } svg.chart .line { stroke: CanvasText; } }
