@@ -278,7 +278,11 @@ function loadPage(opts) {
     performance: { now: () => clock.now },
     document: doc,
     location: { reload() { sb.__reloaded = true; } },
-    matchMedia: (q) => ({ matches: !!(opts.matches && opts.matches(q)), addEventListener() {}, addListener() {} }),
+    matchMedia: (q) => ({
+      get matches() { return !!(opts.matches && opts.matches(q)); },
+      addEventListener(type, fn) { if (opts.mediaListeners) opts.mediaListeners.push(fn); },
+      addListener(fn) { if (opts.mediaListeners) opts.mediaListeners.push(fn); }
+    }),
     fitshield: opts.fitshield,
     AndroidBlock: opts.androidBlock,
     FitShieldI18n: {
@@ -332,7 +336,7 @@ function appBridge(o = {}) {
       rulesVersion: async () => "1.0.0"
     },
     stats: { get: async () => ({ blockedVisits: 0, blockedByApp: {} }) },
-    theme: { getMode: async () => "dark", setMode: async () => {} },
+    theme: { getMode: async () => o.themeMode || "dark", setMode: async (m) => { o.themeMode = m; } },
     recipes: { loadEntries: o.loadEntries || (async () => [{ id: "a", title: "A", totalMinutes: 5, ingredients: [], steps: [] }, { id: "b", title: "B", totalMinutes: 5, ingredients: [], steps: [] }]) },
     importExport: { export() {}, import() {} },
     tabs: { create() {} },
@@ -355,7 +359,8 @@ async function loadApp(o = {}) {
     html: "index.html",
     scripts: ["languages.js", "theme.js", "app.js"],
     fitshield: bridge.fitshield,
-    matches: o.matches
+    matches: o.matches,
+    mediaListeners: o.mediaListeners
   });
   if (o.preFocus) page.$(o.preFocus).focus();
   await page.settle();
@@ -901,4 +906,69 @@ test("contrast: theme.js has no selectable accent palette; the only accent is th
   const T = sb.FitShieldTheme;
   assert.deepEqual(Object.keys(T.PRESETS).sort(), ["dark", "light"]);
   assert.equal(T.PRESETS.dark.accent, T.PRESETS.light.accent);
+});
+
+// ---------------------------------------------------------------------------
+// "System" theme keeps following the phone
+//
+// Choosing System stored the light or dark preset of that moment as the
+// custom colors, and anything with a stored background reads as a custom
+// palette, so the app and the block screen never followed the phone again.
+// ---------------------------------------------------------------------------
+
+function phone(light) {
+  const state = { light, listeners: [] };
+  state.matches = (q) => /prefers-color-scheme:\s*light/.test(q) && state.light;
+  state.flip = (next) => { state.light = next; state.listeners.slice().forEach((fn) => fn({ matches: next })); };
+  return state;
+}
+
+test("theme: choosing System stores no colors, only the radius", async () => {
+  const dark = phone(false);
+  const page = await loadApp({ themeMode: "dark", matches: dark.matches, mediaListeners: dark.listeners });
+  const select = page.$("themeMode");
+  select.value = "system";
+  select.dispatch("change");
+  await page.settle();
+
+  const stored = page.storage.data.themeColors || {};
+  assert.equal(stored.bg, undefined, "a stored background would pin today's light or dark for good");
+  assert.equal(stored.radius, 16, "the chosen radius is kept");
+});
+
+test("theme: the block screen follows the phone after System was chosen", async () => {
+  const p = phone(true);
+  const page = loadPage({ html: "block.html", scripts: ["theme.js"], matches: p.matches, mediaListeners: p.listeners });
+  const t = page.sb.FitShieldTheme;
+  // What the dashboard now stores for System: the radius alone.
+  const storage = makeStorage({ themeMode: "system", themeColors: { radius: 20 } });
+  await t.applyStored(storage);
+  const bg = () => page.doc.documentElement.style["--bg"];
+  assert.equal(bg(), t.PRESETS.light.bg, "a light phone gets the light colors");
+  assert.equal(page.doc.documentElement.style["--radius"], "20px", "with the chosen radius");
+
+  p.flip(false);
+  await page.settle();
+  assert.equal(bg(), t.PRESETS.dark.bg, "and the dark ones once the phone turns dark");
+});
+
+test("theme: the open dashboard follows the phone switching to dark", async () => {
+  const p = phone(true);
+  const page = await loadApp({ themeMode: "system", matches: p.matches, mediaListeners: p.listeners });
+  assert.equal(page.$("bgColor").value, page.sb.FitShieldTheme.PRESETS.light.bg, "precondition: light phone, light colors");
+
+  p.flip(false);
+  await page.settle();
+  assert.equal(page.$("bgColor").value, page.sb.FitShieldTheme.PRESETS.dark.bg, "the page follows without a reload");
+});
+
+test("theme: colors the user edited are kept when the phone switches", async () => {
+  const p = phone(true);
+  const custom = { bg: "#203040", panel: "#304050", text: "#ffffff", accent: "#ff8800", radius: 12 };
+  const page = await loadApp({ themeMode: "system", matches: p.matches, mediaListeners: p.listeners, stored: { themeColors: custom } });
+  assert.equal(page.$("bgColor").value, "#203040");
+
+  p.flip(false);
+  await page.settle();
+  assert.equal(page.$("bgColor").value, "#203040", "an edited palette is the user's choice, not the phone's");
 });
