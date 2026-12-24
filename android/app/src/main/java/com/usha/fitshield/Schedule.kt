@@ -29,13 +29,15 @@ object Schedule {
 
     /** "18:30" -> 1110 minutes past midnight. Null when it is not a time. */
     fun parseMinutes(hhmm: String): Int? {
+        // core's TIME_PATTERN, so no sign, no padding and no one-digit minutes get through.
+        if (!TIME.matches(hhmm)) return null
         val parts = hhmm.split(":")
-        if (parts.size != 2) return null
         val h = parts[0].toIntOrNull() ?: return null
         val m = parts[1].toIntOrNull() ?: return null
-        if (h !in 0..23 || m !in 0..59) return null
         return h * 60 + m
     }
+
+    private val TIME = Regex("([01]?[0-9]|2[0-3]):([0-5][0-9])")
 
     /**
      * True when blocking should be active at [nowMinutes].

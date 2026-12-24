@@ -18,6 +18,7 @@ kotlin {
         'com/usha/fitshield/UnlockRules.kt',
         'com/usha/fitshield/SettingsRules.kt',
         'com/usha/fitshield/Schedule.kt',
+        'com/usha/fitshield/CountRules.kt',
         'com/usha/fitshield/LogicTests.kt'
     )
 }
