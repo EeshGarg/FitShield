@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "test": "node tools/run-tests.js",
+    "bench:hotpaths": "node tools/bench-hotpaths.js",
     "validate": "node tools/validate-all.js",
     "validate:datasets": "node tools/validate-datasets.js",
     "validate:alternatives": "node tools/alternatives-audit.js",

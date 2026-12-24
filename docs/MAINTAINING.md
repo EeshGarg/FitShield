@@ -66,6 +66,8 @@ session; it is never parked as "deferred" (`CLAUDE.md` sections 1 to 3).
 ```bash
 node --version      # 22 is the floor; CI runs 22 and 24
 npm test            # node --test, zero dependencies, nothing to install
+                    # also fails if the run changed a tracked file (tools/lib/tree-guard.js);
+                    # FS_TEST_NO_TREE_GUARD=1 is only for the guard's own tests
 npm run validate    # every audit in tools/validate-all.js
 ```
 

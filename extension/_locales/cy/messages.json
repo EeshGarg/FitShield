@@ -27,28 +27,28 @@
     "message": "View Rhwystrolist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Hyd yr amserydd"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Parhau appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Eiliadau personol"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long gwefannau stay open after the timer ends."
+    "message": "Dewiswch am ba hyd y mae safleoedd yn aros ar agor ar ôl i'r amserydd orffen."
   },
   "customMinutesLabel": {
-    "message": "Custom munudau"
+    "message": "Munudau personol"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Amser dechrau"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Amser gorffen"
   },
   "scheduleDefaultSummary": {
-    "message": "Rhwystro will follow your daily amserlen when this is enabled."
+    "message": "Bydd rhwystro yn dilyn eich amserlen ddyddiol pan fydd hyn wedi'i alluogi."
   },
   "currentScheduleSummary": {
     "message": "Cyfredol amserlen: $1."
@@ -72,34 +72,34 @@
     "message": "FitShield rhwystrydd"
   },
   "popupMetadataLabel": {
-    "message": "Country & categori rhwystroing"
+    "message": "Rhwystro yn ôl gwlad a chategori"
   },
   "popupMetadataSubtitle": {
-    "message": "Rhwystro whole groups of gwefannau by gwlad or food categori."
+    "message": "Rhwystrwch grwpiau cyfan o safleoedd yn ôl gwlad neu gategori bwyd."
   },
   "popupDeliveryLabel": {
     "message": "Gwefannau danfon"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Parthau archebu danfon."
   },
   "popupFastFoodLabel": {
     "message": "Gwefannau bwyd cyflym"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Parthau archebu'r prif gadwyni."
   },
   "popupCustomLabel": {
-    "message": "URLau personol"
+    "message": "Safleoedd personol"
   },
   "popupCustomSubtitle": {
-    "message": "Ychwanegu your own gwefannau and disable them individually."
+    "message": "Ychwanegwch eich safleoedd eich hun a'u hanalluogi fesul un."
   },
   "popupScheduleLabel": {
     "message": "Rhwystro only during amserlend hours"
   },
   "popupScheduleSubtitle": {
-    "message": "Defnyddioful for meal budgets, late-night ordering, or work hours."
+    "message": "Defnyddiol ar gyfer cyllidebau prydau, archebu hwyr y nos, neu oriau gwaith."
   },
   "statusBypassActive": {
     "message": "Temporary pass is active. Rhwystro resumes in $1."
@@ -126,7 +126,7 @@
     "message": "Customize Rhwystrolist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual gwefannau on or off, and add your own domains."
+    "message": "Dewiswch pa grwpiau adeiledig sy'n weithredol, trowch safleoedd unigol ymlaen neu i ffwrdd, ac ychwanegwch eich parthau eich hun."
   },
   "deliverySitesHeading": {
     "message": "Gwefannau danfon"
@@ -135,67 +135,67 @@
     "message": "Gwefannau bwyd cyflym"
   },
   "customUrlsHeading": {
-    "message": "URLau personol"
+    "message": "Safleoedd personol"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Ychwanegu your own domains and disable them individually."
+    "message": "Ychwanegwch eich parthau eich hun a'u hanalluogi fesul un."
   },
   "showSitesButton": {
-    "message": "Dangos Sites"
+    "message": "Dangos safleoedd"
   },
   "hideSitesButton": {
-    "message": "Cuddio Sites"
+    "message": "Cuddio safleoedd"
   },
   "showUrlsButton": {
-    "message": "Dangos URLs"
+    "message": "Dangos safleoedd"
   },
   "hideUrlsButton": {
-    "message": "Cuddio URLs"
+    "message": "Cuddio safleoedd"
   },
   "deliveryToggleTitle": {
-    "message": "Galluogi delivery gwefan rhwystroing"
+    "message": "Galluogi rhwystro safleoedd danfon"
   },
   "fastFoodToggleTitle": {
-    "message": "Galluogi fast food gwefan rhwystroing"
+    "message": "Galluogi rhwystro safleoedd bwyd cyflym"
   },
   "customToggleTitle": {
-    "message": "Galluogi custom URL rhwystroing"
+    "message": "Galluogi rhwystro safleoedd personol"
   },
   "addCustomUrlLabel": {
-    "message": "Ychwanegu a custom rhwystroed URL"
+    "message": "Ychwanegu safle personol i'w rwystro"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and rhwystroed across all pages."
+    "message": "Mae cofnodion yn cael eu normaleiddio i barthau a'u rhwystro ar bob tudalen."
   },
   "customEmptyDefault": {
     "message": "Dim safleoedd personol wedi'u rhwystro eto. Ychwanegwch barth fel example.com uchod i ddechrau ei rwystro."
   },
   "customNoMatch": {
-    "message": "No URLau personol match this search."
+    "message": "Does dim safleoedd personol yn cyfateb i'r chwiliad hwn."
   },
   "emptyDeliverySearch": {
-    "message": "No gwefannau danfon match this search."
+    "message": "Does dim safleoedd danfon yn cyfateb i'r chwiliad hwn."
   },
   "emptyFastFoodSearch": {
-    "message": "No gwefannau bwyd cyflym match this search."
+    "message": "Does dim safleoedd bwyd cyflym yn cyfateb i'r chwiliad hwn."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "Roedd $1 $2 yn cyfateb i \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the rhwystrolist, so it has been re-enabled."
+    "message": "Mae $1 eisoes yn eich safleoedd personol, felly mae wedi'i ail-alluogi."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom rhwystrolist."
+    "message": "Ychwanegwyd $1 at eich safleoedd personol."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom rhwystrolist."
+    "message": "Tynnwyd $1 o'ch safleoedd personol."
   },
   "metadataHeading": {
-    "message": "Country & Category Rhwystro"
+    "message": "Rhwystro yn ôl gwlad a chategori"
   },
   "metadataIntro": {
-    "message": "Rhwystro whole groups of gwefannau by the gwlad a brand operates in or the kind of food it serves. These rhwystros add to your existing gwefan and custom-URL rhwystros."
+    "message": "Rhwystrwch grwpiau cyfan o safleoedd yn ôl y wlad y mae brand yn gweithredu ynddi neu'r math o fwyd y mae'n ei weini. Mae'r rhwystrau hyn yn ychwanegol at eich rhwystrau safle a safle personol presennol."
   },
   "blockByCountryLabel": {
     "message": "Rhwystro yn ôl gwlad"
@@ -210,7 +210,7 @@
     "message": "Mynediad cyflym — gwledydd"
   },
   "countryQuickEmpty": {
-    "message": "Galluogi a gwlad from search to pin it here."
+    "message": "Galluogwch wlad o'r chwiliad i'w phinio yma."
   },
   "blockByCategoryLabel": {
     "message": "Rhwystro yn ôl categori"
@@ -225,28 +225,28 @@
     "message": "Mynediad cyflym — categorïau"
   },
   "categoryQuickEmpty": {
-    "message": "Galluogi a categori from search to pin it here."
+    "message": "Galluogwch gategori o'r chwiliad i'w binio yma."
   },
   "noCountriesMatch": {
-    "message": "No gwledydd match that search."
+    "message": "Does dim gwledydd yn cyfateb i'r chwiliad hwnnw."
   },
   "noCategoriesMatch": {
-    "message": "No categorïau match that search."
+    "message": "Does dim categorïau yn cyfateb i'r chwiliad hwnnw."
   },
   "languageHeading": {
     "message": "Iaith"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Iaith arddangos"
   },
   "languageHint": {
-    "message": "Chwilio for a language and select it. Choose System default to follow your browser."
+    "message": "Chwiliwch am iaith a'i dewis. Dewiswch Rhagosodiad y system i ddilyn eich porwr."
   },
   "languageSearchPlaceholder": {
     "message": "Chwilio ieithoedd…"
   },
   "currentLanguageHead": {
-    "message": "Cyfredol language"
+    "message": "Iaith gyfredol"
   },
   "languageUseButton": {
     "message": "Defnyddio"
@@ -255,7 +255,7 @@
     "message": "Gweithredol"
   },
   "languageSystem": {
-    "message": "System default"
+    "message": "Rhagosodiad y system"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +270,7 @@
     "message": "Rhwystro"
   },
   "mbChipRemoveAria": {
-    "message": "Tynnu $1 from quick access"
+    "message": "Tynnu $1 o fynediad cyflym"
   },
   "themeHeading": {
     "message": "Thema"
@@ -279,7 +279,7 @@
     "message": "Ailosod Thema"
   },
   "systemThemeLabel": {
-    "message": "System theme"
+    "message": "Thema'r system"
   },
   "themeSystem": {
     "message": "System"
@@ -315,7 +315,7 @@
     "message": "Lled naidlen"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep rhwystrolists and docs moving."
+    "message": "Os helpodd FitShield chi i osgoi archeb danfon diangen, mae cymorth dewisol yn helpu i gadw rhestrau rhwystro a dogfennau i fynd."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -336,7 +336,7 @@
     "message": "Mewnforio data a gosodiadau"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Gosodiadau wedi'u hallforio."
   },
   "blockReasonDomain": {
     "message": "Safle"
@@ -381,7 +381,7 @@
     "message": "Ailosod rhwystro"
   },
   "resetBlockingHint": {
-    "message": "Amseryddion, amserlen, switshys safleoedd, URLau personol, a rhwystrau gwlad/categori."
+    "message": "Amseryddion, amserlen, switshys safleoedd, safleoedd personol, a rhwystrau gwlad/categori."
   },
   "resetAppearanceButton": {
     "message": "Ailosod golwg"
@@ -411,7 +411,7 @@
     "message": "Ailosod FitShield i'r ffatri? Mae hyn yn dileu pob gosodiad, safle personol ac ystadegyn ar y ddyfais hon. Ni ellir ei ddadwneud."
   },
   "confirmRemoveCustomSite": {
-    "message": "Tynnu $1 o'ch rhestr rwystro bersonol?"
+    "message": "Tynnu $1 o'ch safleoedd personol?"
   },
   "resetDoneNotice": {
     "message": "Wedi gorffen. Aillwytho…"
@@ -429,7 +429,7 @@
     "message": "Dewiswch eich iaith"
   },
   "welcomeLangBody": {
-    "message": "Mae hyn yn gosod yr iaith ar gyfer ffenestr naid, gosodiadau a sgrin rwystro FitShield."
+    "message": "Mae hyn yn gosod yr iaith ar gyfer ffenestr naid, gosodiadau a thudalen rwystro FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Dewiswch thema"
@@ -528,7 +528,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Bwyd Corea"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -612,7 +612,7 @@
     "message": "Rydych wedi agor"
   },
   "quickAddEnabledCategory": {
-    "message": "Ychwanegwyd $1, a throwyd URLau personol ymlaen i'w rwystro."
+    "message": "Ychwanegwyd $1, a throwyd safleoedd personol ymlaen i'w rwystro."
   },
   "customSiteSaveFailed": {
     "message": "Doedd dim modd cadw'r wefan honno. Ni newidiwyd eich rhestr rwystro."
