@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Dodajte vlastite stranice i onemogućite ih pojedinačno."
   },
-  "popupScheduleLabel": {
-    "message": "Blokiraj only during rasporedd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Korisno za proračune za obroke, noćne narudžbe ili radno vrijeme."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokiranje resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 stranice dostave enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokiraj po državi"
-  },
-  "blockByCountryHint": {
-    "message": "Pretraži by država name or code, e.g. \"United\" or \"US\". Enabling a država blokirajs every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Pretraži države…"
@@ -619,5 +610,32 @@
   },
   "customSitesLimitReached": {
     "message": "Dosegnuli ste ograničenje od $1 prilagođenih web-mjesta. Uklonite jedno da biste dodali drugo."
+  },
+  "passLimitHeading": {
+    "message": "Ograničenja propusnica"
+  },
+  "passDailyLimitLabel": {
+    "message": "Propusnica dnevno"
+  },
+  "passDailyLimitHelp": {
+    "message": "Koliko privremenih propusnica možete uzeti svaki dan. 0 znači bez ograničenja."
+  },
+  "passCooldownLabel": {
+    "message": "Čekanje između propusnica (minute)"
+  },
+  "passCooldownHelp": {
+    "message": "Najkraće vrijeme između dvije propusnice. 0 znači bez čekanja."
+  },
+  "passesLeftToday": {
+    "message": "Preostalo propusnica danas: $1 od $2"
+  },
+  "passLimitReached": {
+    "message": "Iskoristili ste današnje propusnice. Više ih je dostupno u $1."
+  },
+  "passCooldownActive": {
+    "message": "Sljedeća propusnica dostupna je u $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield je uključen, ali ovo je izvan vaših zakazanih sati. Ponovno će blokirati u vašem sljedećem zakazanom razdoblju."
   }
 }

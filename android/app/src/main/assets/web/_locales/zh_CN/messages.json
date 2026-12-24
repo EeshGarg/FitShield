@@ -697,5 +697,32 @@
   },
   "customSitesLimitReached": {
     "message": "你已达到 $1 个自定义网站的上限。请移除一个后再添加其他网站。"
+  },
+  "passLimitHeading": {
+    "message": "通行证上限"
+  },
+  "passDailyLimitLabel": {
+    "message": "每日通行证数量"
+  },
+  "passDailyLimitHelp": {
+    "message": "每天可获取的临时通行证数量。0 表示不限制。"
+  },
+  "passCooldownLabel": {
+    "message": "通行证之间的等待时间(分钟)"
+  },
+  "passCooldownHelp": {
+    "message": "两个通行证之间的最短间隔。0 表示无需等待。"
+  },
+  "passesLeftToday": {
+    "message": "今日剩余通行证:$1/$2"
+  },
+  "passLimitReached": {
+    "message": "你已用完今天的通行证。$1 将可再获取。"
+  },
+  "passCooldownActive": {
+    "message": "下一个通行证将于 $1 可用。"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield 已开启,但现在不在你设定的时段内。下一个设定时段开始时将再次屏蔽。"
   }
 }

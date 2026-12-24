@@ -95,9 +95,6 @@
   "popupCustomSubtitle": {
     "message": "Żid is-siti tiegħek stess u iddiżattivahom individwalment."
   },
-  "popupScheduleLabel": {
-    "message": "Imblokka only during skedad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Utli għal baġits tal-ikliet, ordnijiet ta' tard bil-lejl, jew sigħat tax-xogħol."
   },
@@ -619,5 +616,32 @@
   },
   "customSitesLimitReached": {
     "message": "Laħaqt il-limitu ta' $1 siti personalizzati. Neħħi wieħed biex iżżid ieħor."
+  },
+  "passLimitHeading": {
+    "message": "Limiti tal-passi"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passi kuljum"
+  },
+  "passDailyLimitHelp": {
+    "message": "Kemm-il passi temporanji tista' tieħu kuljum. 0 tfisser l-ebda limitu."
+  },
+  "passCooldownLabel": {
+    "message": "Stennija bejn il-passi (minuti)"
+  },
+  "passCooldownHelp": {
+    "message": "Il-ħin minimu bejn żewġ passi. 0 tfisser l-ebda stennija."
+  },
+  "passesLeftToday": {
+    "message": "Passi li fadal illum: $1 minn $2"
+  },
+  "passLimitReached": {
+    "message": "Użajt il-passi ta' llum. Aktar ikunu disponibbli fil-$1."
+  },
+  "passCooldownActive": {
+    "message": "Il-pass li jmiss ikun disponibbli fil-$1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield huwa mixgħul, imma dan huwa barra mis-sigħat skedati tiegħek. Se jibblokka mill-ġdid fit-tieqa skedata li jmiss."
   }
 }

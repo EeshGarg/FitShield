@@ -874,5 +874,32 @@
   },
   "customSitesLimitReached": {
     "message": "Maxsus saytlar chegarasi — $1 taga yetdingiz. Boshqasini qo‘shish uchun bittasini olib tashlang."
+  },
+  "passLimitHeading": {
+    "message": "Ruxsatnoma cheklovlari"
+  },
+  "passDailyLimitLabel": {
+    "message": "Kuniga ruxsatnomalar"
+  },
+  "passDailyLimitHelp": {
+    "message": "Har kuni nechta vaqtinchalik ruxsatnoma olishingiz mumkin. 0 cheklov yo‘q degani."
+  },
+  "passCooldownLabel": {
+    "message": "Ruxsatnomalar orasidagi kutish (daqiqa)"
+  },
+  "passCooldownHelp": {
+    "message": "Ikki ruxsatnoma orasidagi eng kam vaqt. 0 kutish yo‘q degani."
+  },
+  "passesLeftToday": {
+    "message": "Bugun qolgan ruxsatnomalar: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Bugungi ruxsatnomalarni ishlatib bo‘ldingiz. Yana $1 da mavjud bo‘ladi."
+  },
+  "passCooldownActive": {
+    "message": "Keyingi ruxsatnoma $1 da mavjud bo‘ladi."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield yoqilgan, lekin hozir siz belgilagan soatlardan tashqarida. Keyingi belgilangan oraliqda yana bloklaydi."
   }
 }

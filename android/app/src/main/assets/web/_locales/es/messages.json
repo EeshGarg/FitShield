@@ -688,5 +688,32 @@
   },
   "customSitesLimitReached": {
     "message": "Has alcanzado el límite de $1 sitios personalizados. Elimina uno para añadir otro."
+  },
+  "passLimitHeading": {
+    "message": "Límites de pases"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pases por día"
+  },
+  "passDailyLimitHelp": {
+    "message": "Cuántos pases temporales puedes usar cada día. 0 significa sin límite."
+  },
+  "passCooldownLabel": {
+    "message": "Espera entre pases (minutos)"
+  },
+  "passCooldownHelp": {
+    "message": "Tiempo mínimo entre dos pases. 0 significa sin espera."
+  },
+  "passesLeftToday": {
+    "message": "Pases restantes hoy: $1 de $2"
+  },
+  "passLimitReached": {
+    "message": "Has usado los pases de hoy. Habrá más disponibles a las $1."
+  },
+  "passCooldownActive": {
+    "message": "El próximo pase estará disponible a las $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield está activado, pero esto queda fuera de tu horario programado. Volverá a bloquear en tu próxima franja programada."
   }
 }

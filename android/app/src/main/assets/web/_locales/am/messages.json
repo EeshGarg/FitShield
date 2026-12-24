@@ -862,5 +862,32 @@
   },
   "customSitesLimitReached": {
     "message": "የ$1 ብጁ ጣቢያዎች ገደብ ላይ ደርሰዋል። ሌላ ለመጨመር አንዱን ያስወግዱ።"
+  },
+  "passLimitHeading": {
+    "message": "የማለፊያ ገደቦች"
+  },
+  "passDailyLimitLabel": {
+    "message": "በቀን የማለፊያዎች ብዛት"
+  },
+  "passDailyLimitHelp": {
+    "message": "በየቀኑ ስንት ጊዜያዊ ማለፊያዎችን መውሰድ እንደሚችሉ። 0 ማለት ገደብ የለም ማለት ነው።"
+  },
+  "passCooldownLabel": {
+    "message": "በማለፊያዎች መካከል የሚቆይበት ጊዜ (ደቂቃዎች)"
+  },
+  "passCooldownHelp": {
+    "message": "በሁለት ማለፊያዎች መካከል ዝቅተኛው ጊዜ። 0 ማለት መጠበቅ የለም ማለት ነው።"
+  },
+  "passesLeftToday": {
+    "message": "ዛሬ የቀሩ ማለፊያዎች፡ ከ$2 ውስጥ $1"
+  },
+  "passLimitReached": {
+    "message": "የዛሬውን ማለፊያዎች ተጠቅመዋል። ተጨማሪ በ$1 ይገኛል።"
+  },
+  "passCooldownActive": {
+    "message": "ቀጣዩ ማለፊያ በ$1 ይገኛል።"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield በርቷል፣ ነገር ግን ይህ ከተያዘለት ሰዓትዎ ውጭ ነው። በሚቀጥለው የተያዘለት ጊዜ እንደገና ያግዳል።"
   }
 }

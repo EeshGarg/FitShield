@@ -886,5 +886,32 @@
   },
   "customSitesLimitReached": {
     "message": "Umefikia kikomo cha tovuti maalum $1. Ondoa moja ili kuongeza nyingine."
+  },
+  "passLimitHeading": {
+    "message": "Vikomo vya pasi"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pasi kwa siku"
+  },
+  "passDailyLimitHelp": {
+    "message": "Idadi ya pasi za muda unazoweza kuchukua kila siku. 0 inamaanisha hakuna kikomo."
+  },
+  "passCooldownLabel": {
+    "message": "Kusubiri kati ya pasi (dakika)"
+  },
+  "passCooldownHelp": {
+    "message": "Muda wa chini kati ya pasi mbili. 0 inamaanisha hakuna kusubiri."
+  },
+  "passesLeftToday": {
+    "message": "Pasi zilizobaki leo: $1 kati ya $2"
+  },
+  "passLimitReached": {
+    "message": "Umetumia pasi za leo. Nyingine zitapatikana saa $1."
+  },
+  "passCooldownActive": {
+    "message": "Pasi inayofuata itapatikana saa $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield imewashwa, lakini hii ni nje ya saa ulizopanga. Itazuia tena katika kipindi chako kijacho kilichopangwa."
   }
 }

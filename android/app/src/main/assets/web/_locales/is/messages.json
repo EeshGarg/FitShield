@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Bættu við þínum eigin síðum og slökktu á þeim hverri fyrir sig."
   },
-  "popupScheduleLabel": {
-    "message": "Loka only during áætlund hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Gagnlegt fyrir matarkostnaðaráætlanir, pantanir seint á kvöldin eða vinnutíma."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Lokun resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 afhendingarsíður enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Loka eftir landi"
-  },
-  "blockByCountryHint": {
-    "message": "Leita by land name or code, e.g. \"United\" or \"US\". Enabling a land lokas every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Leita lönd…"
@@ -619,5 +610,32 @@
   },
   "customSitesLimitReached": {
     "message": "Þú hefur náð hámarkinu, $1 sérsniðnum vefsvæðum. Fjarlægðu eitt til að bæta öðru við."
+  },
+  "passLimitHeading": {
+    "message": "Takmörk á passa"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passar á dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hversu marga tímabundna passa þú getur tekið á hverjum degi. 0 þýðir engin takmörk."
+  },
+  "passCooldownLabel": {
+    "message": "Bið milli passa (mínútur)"
+  },
+  "passCooldownHelp": {
+    "message": "Lágmarkstími milli tveggja passa. 0 þýðir engin bið."
+  },
+  "passesLeftToday": {
+    "message": "Passar eftir í dag: $1 af $2"
+  },
+  "passLimitReached": {
+    "message": "Þú hefur notað passa dagsins. Fleiri verða í boði kl. $1."
+  },
+  "passCooldownActive": {
+    "message": "Næsti passi verður í boði kl. $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield er í gangi, en þetta er utan tímasettra tíma þinna. Það lokar aftur á næsta tímasetta tímabili."
   }
 }

@@ -874,5 +874,32 @@
   },
   "customSitesLimitReached": {
     "message": "הגעת למגבלה של $1 אתרים מותאמים. הסר אתר כדי להוסיף אחר."
+  },
+  "passLimitHeading": {
+    "message": "מגבלות כרטיסים"
+  },
+  "passDailyLimitLabel": {
+    "message": "כרטיסים ליום"
+  },
+  "passDailyLimitHelp": {
+    "message": "כמה כרטיסים זמניים אפשר לקחת בכל יום. 0 פירושו ללא הגבלה."
+  },
+  "passCooldownLabel": {
+    "message": "המתנה בין כרטיסים (בדקות)"
+  },
+  "passCooldownHelp": {
+    "message": "הזמן המינימלי בין שני כרטיסים. 0 פירושו ללא המתנה."
+  },
+  "passesLeftToday": {
+    "message": "כרטיסים שנותרו היום: $1 מתוך $2"
+  },
+  "passLimitReached": {
+    "message": "השתמשת בכרטיסים של היום. עוד יהיו זמינים ב-$1."
+  },
+  "passCooldownActive": {
+    "message": "הכרטיס הבא יהיה זמין ב-$1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield פועל, אך זה מחוץ לשעות המתוזמנות שלך. הוא יחסום שוב בחלון המתוזמן הבא."
   }
 }
