@@ -871,5 +871,38 @@
   },
   "customSitesLimitReached": {
     "message": "به سقف $1 سایت سفارشی رسیده‌اید. برای افزودن سایت دیگر، یکی را حذف کنید."
+  },
+  "passLimitHeading": {
+    "message": "محدودیت مجوزها"
+  },
+  "passDailyLimitLabel": {
+    "message": "تعداد مجوز در روز"
+  },
+  "passDailyLimitHelp": {
+    "message": "هر روز چند مجوز موقت می‌توانید بگیرید. 0 یعنی بدون محدودیت."
+  },
+  "passCooldownLabel": {
+    "message": "انتظار بین مجوزها (دقیقه)"
+  },
+  "passCooldownHelp": {
+    "message": "حداقل زمان بین دو مجوز. 0 یعنی بدون انتظار."
+  },
+  "passesLeftToday": {
+    "message": "مجوزهای باقی‌مانده امروز: $1 از $2"
+  },
+  "passLimitReached": {
+    "message": "مجوزهای امروز را مصرف کرده‌اید. موارد بیشتر در $1 در دسترس است."
+  },
+  "passCooldownActive": {
+    "message": "مجوز بعدی در $1 در دسترس است."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield روشن است، اما این خارج از ساعت‌های برنامه‌ریزی‌شده شماست. در بازه برنامه‌ریزی‌شده بعدی دوباره مسدود می‌کند."
+  },
+  "passLimitLoosenNote": {
+    "message": "افزایش یا خاموش کردن محدودیت از نیمه‌شب اعمال می‌شود. محدودیت‌های سخت‌گیرانه‌تر بلافاصله اعمال می‌شوند."
+  },
+  "passLimitPending": {
+    "message": "محدودیت آسان‌گیرانه‌تر شما در $1 اعمال می‌شود."
   }
 }

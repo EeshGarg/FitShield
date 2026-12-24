@@ -84,6 +84,9 @@
       </div>
 
       <p class="sr-only" id="timerAnnounce" role="status" aria-live="polite"></p>
+      <!-- Opt-in pass limit: why "Open anyway" is unavailable. Announced when it
+           appears, whether known at load or learned from a refused unlock. -->
+      <p class="note" id="passLimitMsg" role="status" aria-live="polite" hidden></p>
 
       <div class="actions">
         <button id="notNow" class="secondary" data-i18n="warningBackButton">Go back</button>
