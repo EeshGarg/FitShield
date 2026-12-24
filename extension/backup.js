@@ -155,6 +155,18 @@
   // normalized result. A symbol so that Object.keys, JSON.stringify and
   // chrome.storage.local.set all step straight over it.
   const SOURCE_COUNT = Symbol("fitshield.backup.sourceCount");
+  // Settings the file carried that this build cannot represent exactly (never written, never counted).
+  const NOT_CARRIED = Symbol("fitshield.backup.notCarried");
+
+  // Android's `themeColors` ({bg, panel, text, accent, radius}) is not a durable key here, but it
+  // is read on import and mapped onto the extension's `theme` object (normalizeImported).
+  const CROSS_PLATFORM_KEYS = ["themeColors"];
+  // Android's untouched light/dark presets: a themeColors equal to one is just "the default look",
+  // which `themeMode` already carries, so it is not written as a custom theme.
+  const ANDROID_THEME_PRESETS = [
+    { bg: "#0d1117", panel: "#161c25" },
+    { bg: "#f5f7fa", panel: "#ffffff" }
+  ];
 
   function isPlainObject(value) {
     return !!value && typeof value === "object" && !Array.isArray(value);
@@ -309,7 +321,7 @@
     }
 
     const known = Object.keys(settings).filter(
-      (key) => DURABLE_KEYS.includes(key) && !EXCLUDED_KEYS.includes(key)
+      (key) => (DURABLE_KEYS.includes(key) || CROSS_PLATFORM_KEYS.includes(key)) && !EXCLUDED_KEYS.includes(key)
     );
 
     if (known.length === 0) {
@@ -437,6 +449,47 @@
     // adopting those would let a two-key backup overwrite the current profile's
     // schedule, passes and statistics.
     const keys = new Set(Object.keys(settings));
+    const notCarried = [];
+    let uncounted = 0;
+
+    // Android writes `theme` as a short text and its colours as `themeColors`; this build stores
+    // an object. A non-object `theme` would normalize to {} and wipe the user's own theme, so it
+    // is left out and reported instead of being counted as restored.
+    if (keys.has("theme") && !isPlainObject(settings.theme)) {
+      keys.delete("theme");
+      notCarried.push("theme");
+      uncounted += 1;
+    }
+
+    let mappedTheme = null;
+
+    if (keys.has("themeColors")) {
+      keys.delete("themeColors");
+      const colors = isPlainObject(settings.themeColors) ? settings.themeColors : {};
+      const hex = (v) => (typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v.trim()) ? v.trim().toLowerCase() : null);
+      const isPreset = ANDROID_THEME_PRESETS.some(
+        (preset) => hex(colors.bg) === preset.bg && (colors.panel === undefined || hex(colors.panel) === preset.panel)
+      );
+      const candidate = core.normalizeTheme({
+        bg: colors.bg,
+        panel: colors.panel,
+        text: colors.text,
+        accent: colors.accent,
+        radius: colors.radius
+      });
+
+      if (isPlainObject(settings.theme)) {
+        notCarried.push("themeColors");
+        uncounted += 1;
+      } else if (isPreset) {
+        uncounted += 1;
+      } else if (candidate.bg) {
+        mappedTheme = candidate;
+      } else {
+        notCarried.push("themeColors");
+        uncounted += 1;
+      }
+    }
 
     // …with one exception per legacy translation: a key the migration DERIVED
     // from something the file carried belongs to that file's data, and dropping
@@ -474,6 +527,10 @@
       out.customAlternatives = withUniqueIds(core.normalizeCustomAlternatives(settings.customAlternatives));
     }
 
+    if (mappedTheme) {
+      out.theme = mappedTheme;
+    }
+
     out[core.SCHEMA_KEY] = core.SCHEMA_VERSION;
 
     // How many of the USER'S settings this file carried. Recorded here because
@@ -485,9 +542,10 @@
     Object.defineProperty(out, SOURCE_COUNT, {
       // The marker is FitShield's bookkeeping even when the file carried one,
       // so it is not one of "your settings" in either direction.
-      value: Object.keys(settings).filter((key) => key !== core.SCHEMA_KEY).length,
+      value: Math.max(0, Object.keys(settings).filter((key) => key !== core.SCHEMA_KEY).length - uncounted),
       enumerable: false
     });
+    Object.defineProperty(out, NOT_CARRIED, { value: notCarried, enumerable: false });
 
     return out;
   }
@@ -639,6 +697,20 @@
     return applyImport(normalizeImported(parseBackup(text)));
   }
 
+  /**
+   * Pure: the settings a validated import could not carry exactly (for example Android's text
+   * `theme`), so a surface can say so instead of implying everything was restored.
+   */
+  function notCarried(settings) {
+    return isPlainObject(settings) && Array.isArray(settings[NOT_CARRIED]) ? settings[NOT_CARRIED].slice() : [];
+  }
+
+  /** importFromText that also says what was not carried: { count, notCarried }. */
+  async function importFromTextDetailed(text) {
+    const settings = normalizeImported(parseBackup(text));
+    return { count: await applyImport(settings), notCarried: notCarried(settings) };
+  }
+
   const api = {
     FILE_NAME,
     BACKUP_TYPE,
@@ -652,6 +724,8 @@
     normalizeImported,
     withUniqueIds,
     restoredCount,
+    notCarried,
+    importFromTextDetailed,
     downloadBackup,
     applyImport,
     resetAll,
