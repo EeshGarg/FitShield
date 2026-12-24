@@ -299,8 +299,15 @@ class MainActivity : AppCompatActivity() {
                 .setTitle(R.string.import_dialog_title)
                 .setMessage(resources.getQuantityString(R.plurals.import_dialog_message, count, count) + skippedNote)
                 .setPositiveButton(R.string.import_dialog_confirm) { _, _ ->
-                    val editor = getSharedPreferences("fitshield", Context.MODE_PRIVATE).edit()
-                    accepted.forEach { (k, v) -> editor.putString(k, v) }
+                    val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+                    val editor = prefs.edit()
+                    // The limit and cooldown take the same tighten-now / loosen-at-midnight
+                    // rule as the settings page: a looser imported value is held.
+                    val limitKeysSeen = accepted.keys.any { it in PassLimitChange.LIMIT_KEYS }
+                    if (limitKeysSeen) {
+                        PassLimitChange.apply(prefs, editor, accepted[PassLimitChange.KEY_LIMIT], accepted[PassLimitChange.KEY_COOLDOWN], System.currentTimeMillis())
+                    }
+                    accepted.forEach { (k, v) -> if (k !in PassLimitChange.LIMIT_KEYS) editor.putString(k, v) }
                     // commit(): the success claim below is only true if it reached disk.
                     val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
                     if (!written) {

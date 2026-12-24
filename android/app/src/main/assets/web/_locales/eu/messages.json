@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Gehitu zure gune propioak eta desgaitu banan-banan."
   },
-  "popupScheduleLabel": {
-    "message": "Blokeatu only during ordutegiad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Janari-aurrekontuetarako, gaueko eskaeretarako edo lan-ordutarako erabilgarria."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokeoa resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 banaketa guneak enabled."
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokeatu herrialdearen arabera"
-  },
-  "blockByCountryHint": {
-    "message": "Bilatu by herrialdea name or code, e.g. \"United\" or \"US\". Enabling a herrialdea blokeatus every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Bilatu herrialdeak…"
@@ -616,5 +607,38 @@
   },
   "customSitesLimitReached": {
     "message": "$1 gune pertsonalizatuen mugara iritsi zara. Kendu bat beste bat gehitzeko."
+  },
+  "passLimitHeading": {
+    "message": "Pase-mugak"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pase kopurua egunean"
+  },
+  "passDailyLimitHelp": {
+    "message": "Egunero zenbat aldi baterako pase har ditzakezun. 0 balioak mugarik ez dagoela esan nahi du."
+  },
+  "passCooldownLabel": {
+    "message": "Pase artean itxaron beharrekoa (minutu)"
+  },
+  "passCooldownHelp": {
+    "message": "Bi paseren arteko gutxieneko denbora. 0 balioak itxaronik ez dagoela esan nahi du."
+  },
+  "passesLeftToday": {
+    "message": "Gaur geratzen diren paseak: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Gaurko paseak erabili dituzu. Gehiago eskuragarri egongo dira: $1."
+  },
+  "passCooldownActive": {
+    "message": "Hurrengo pasea eskuragarri egongo da: $1."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield aktibo dago, baina hau programatutako orduetatik kanpo dago. Hurrengo programatutako tartean berriro blokeatuko du."
+  },
+  "passLimitLoosenNote": {
+    "message": "Muga handitzeak edo desaktibatzeak gauerdian izango du eragina. Muga zorrotzagoak berehala aplikatzen dira."
+  },
+  "passLimitPending": {
+    "message": "Zure muga malguagoa honako ordutik aurrera aplikatuko da: $1."
   }
 }
