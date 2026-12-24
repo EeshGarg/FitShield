@@ -5,11 +5,9 @@
  *
  * The REAL page scripts run on the repo's fake-DOM harnesses
  * (test/helpers/popup-dom.js, lazy-dom.js, android-page.js). Each test asserts
- * the CORRECT behaviour. A confirmed defect is marked
- * `{ todo: "breaker-16: <file:line> <what goes wrong>" }` so the suite stays
- * green until the owning lane fixes it (node:test then reports it as a todo;
- * when the fix lands the todo starts passing and the marker can be removed).
- * Tests without a marker are invariants that held.
+ * the CORRECT behaviour. Every confirmed defect found in this round was fixed in
+ * the same batch, so each one is now a plain regression test beside the
+ * invariants that held.
  *
  * Deterministic: seeded PRNG (mulberry32), captured timers instead of waiting.
  */
@@ -141,9 +139,7 @@ const change = (el) => (el._listeners.change || []).forEach((fn) => fn({}));
 // popup: a worker that never answers
 // ---------------------------------------------------------------------------
 
-test("popup: a worker that never answers getBlockState is eventually reported, not left blank and switched off", {
-  todo: "breaker-16: extension/popup.js:1004-1022 loadState() awaits sendMessage with no timeout; a worker that hangs (not rejects) never reaches renderUnreachable(), so #status stays empty and the master switch reads its HTML default (OFF)"
-}, async () => {
+test("popup: a worker that never answers getBlockState is eventually reported, not left blank and switched off", async () => {
   const page = renderPopup({ enabled: true }, { onMessage: NEVER });
   await settle(100);
   await page.flushTimers();
@@ -151,9 +147,7 @@ test("popup: a worker that never answers getBlockState is eventually reported, n
   assert.ok(page.byId.get("status").textContent.trim().length > 0, "status empty while the worker is hung: user sees an OFF switch and no reason");
 });
 
-test("popup: quick add whose follow-up state read never answers does not leave the Add button disabled forever", {
-  todo: "breaker-16: extension/popup.js:1060-1073,1139-1185 saveSettings() awaits loadState() (no timeout) inside quickAddSite, so quickAddBusy stays true and #quickAddButton stays disabled with no result sentence although the site was saved"
-}, async () => {
+test("popup: quick add whose follow-up state read never answers does not leave the Add button disabled forever", async () => {
   const store = { customSites: [] };
   let hang = false;
   const page = renderPopup(store, { onMessage: async (m) => { if (hang) return NEVER(); return m.type === "getBlockState" ? blockState() : { ok: true }; } });
@@ -182,9 +176,7 @@ test("popup: a bare {ok:true} worker answer renders with defaults and does not t
   assert.deepEqual(rej, []);
 });
 
-test("popup: a worker state with null / wrong-typed lists renders instead of throwing inside loadState", {
-  todo: "breaker-16: extension/popup.js:923-944,978-981 updateUI() destructures defaults only for undefined; deliverySites/fastFoodSites/customSites === null (or a non-array), or a non-string scheduleStart/scheduleEnd with scheduleEnabled (formatScheduleText L228 start.split), make updateUI throw, so loadState() (documented 'Never rejects') rejects, the popup keeps its HTML defaults and nothing is announced"
-}, async () => {
+test("popup: a worker state with null / wrong-typed lists renders instead of throwing inside loadState", async () => {
   const shapes = [
     { deliverySites: null }, { fastFoodSites: null }, { customSites: null },
     { deliverySites: "x" }, { customSites: {} }, { passes: "x" }, { passes: null },
@@ -221,9 +213,7 @@ test("popup: seeded fuzz of scalar fields in the worker state never throws and a
   assert.deepEqual(failures, []);
 });
 
-test("popup: a state response that arrives late does not overwrite a newer one", {
-  todo: "breaker-16: extension/popup.js:1004-1018 loadState() applies every response in arrival order with no sequence check; two quick toggles whose getBlockState answers cross leave the switch showing the OLDER state while storage holds the newer"
-}, async () => {
+test("popup: a state response that arrives late does not overwrite a newer one", async () => {
   const store = { enabled: true };
   const pending = [];
   const page = renderPopup(store, {
@@ -251,14 +241,12 @@ test("popup: a state response that arrives late does not overwrite a newer one",
 // popup: rejected storage reads and writes
 // ---------------------------------------------------------------------------
 
-test("popup: a rejected storage READ on a friction edit is reported, not an unhandled rejection", {
-  todo: "breaker-16: extension/popup.js:1240-1245 saveFrictionValues() calls chrome.storage.local.get with no try/catch (unlike saveSettings/reportSaveFailure); a rejected read makes the timer/pass-duration change handlers reject silently: nothing saved, control keeps the unsaved value, no sentence"
-}, async () => {
+test("popup: a rejected storage READ on a friction edit is reported, not an unhandled rejection", async () => {
   const store = {};
   const page = renderPopup(store, { onMessage: okWorker(blockState()) });
   await settle(120);
   page.hooks.failGets = true;
-  const input = page.byId.get("timerSecondsInput");
+  const input = page.byId.get("timerSeconds");
   input.value = "120";
   const rej = await collectRejections(async () => { change(input); await settle(100); });
   assert.deepEqual(rej, [], "handler rejected");
@@ -446,9 +434,7 @@ async function renderWarning({ search = "?site=doordash.com", context = {}, onMe
   return { $: (id) => document.getElementById(id), finishPause, flushTimeouts, win, sent, listeners };
 }
 
-test("block page: a worker that never answers getBlockContext still shows a countdown (fail toward friction)", {
-  todo: "breaker-16: extension/warning.js:1361 initialize() awaits send('getBlockContext') with no timeout; a worker that hangs (not rejects) never reaches fallbackTimerSeconds()/renderStaticText()/startTimer(), so the page shows no countdown, no copy, and Continue is never offered"
-}, async () => {
+test("block page: a worker that never answers getBlockContext still shows a countdown (fail toward friction)", async () => {
   const p = await renderWarning({ onMessage: (m) => (m.type === "getBlockContext" ? NEVER() : undefined) });
   await p.flushTimeouts();
   await lazySettle();
@@ -461,9 +447,7 @@ test("block page: a worker that rejects getBlockContext counts down from a non-z
   assert.equal(p.$("continue").disabled, true);
 });
 
-test("block page: a negative or non-finite timerSeconds from the worker does not unlock Continue instantly", {
-  todo: "breaker-16: extension/warning.js:1370 state.secondsLeft = Number(context.timerSeconds) || 60 keeps a negative number (only 0/NaN fall back), then startTimer() (L301-304) sees secondsLeft <= 0 and unlock()s at once: a malformed worker answer is zero friction. block.js pauseSeconds() already fails closed for the same input on Android"
-}, async () => {
+test("block page: a negative or non-finite timerSeconds from the worker does not unlock Continue instantly", async () => {
   const bad = [];
   for (const timerSeconds of [-5, -1, "-30"]) {
     const p = await renderWarning({ context: { timerSeconds } });
@@ -534,9 +518,7 @@ test("block page: exhausted daily limit locks every option, keeps Never mind, an
   assert.equal(p.$("continue").disabled, true, "Continue must stay locked while the limit stands");
 });
 
-test("block page: an insane nextPassAt (device clock in the far future) is not rendered as 'Invalid Date'", {
-  todo: "breaker-16: extension/warning.js:330 formatClock() does new Date(Number(ms)).toLocaleTimeString() with no range check; nextPassAt beyond +/-8.64e15 ms (a device clock set to year 275760, plus the cooldown) renders 'Next pass available at Invalid Date.' / 'More are available at Invalid Date.'. popup.js:905 renderPassLimitLine has the same shape"
-}, async () => {
+test("block page: an insane nextPassAt (device clock in the far future) is not rendered as 'Invalid Date'", async () => {
   const p = await renderWarning({
     onMessage: (m) => (m.type === "grantPass" ? { ok: false, reason: "cooldown", passesLeftToday: null, nextPassAt: 8.64e15 + 3600000 } : undefined)
   });
@@ -629,9 +611,7 @@ function loadShim(bridge) {
   return sb.fitshield;
 }
 
-test("android shim: read methods return a promise even when the bridge throws (Promise-based contract)", {
-  todo: "breaker-16: android/web-src/android-shim.js:41-43,101-130,264,290 readKey/storageGet/blocking.isEnabled/appBlocking.packageCount call the bridge outside any try/catch and outside a promise, so a throwing Android method throws SYNCHRONOUSLY out of fitshield.storage.get() etc. (only writes via callNative and a few helpers are guarded). Callers that .catch() a returned promise (app.js renderAppList storage read, theme getMode) never see it"
-}, async () => {
+test("android shim: read methods return a promise even when the bridge throws (Promise-based contract)", async () => {
   const boom = () => { throw new Error("bridge dead"); };
   const fs_ = loadShim(makeBridge({ methods: { storageGet: boom, storageGetMany: undefined, appPackageCount: boom, accessibilityEnabled: boom } }).bridge);
   const calls = {
@@ -659,7 +639,7 @@ test("android shim: garbage bridge payloads read as absent / empty and never thr
       await f.storage.get(null);
       await f.theme.getMode();
       await f.blocking.isEnabled();
-      await f.appBlocking.list(); // wrong-typed answers are covered by the list() todo below
+      await f.appBlocking.list(); // wrong-typed answers are covered by the list() test below
     } catch (e) {
       problems.push(`seed ${SEED + 1} #${i} garbage ${JSON.stringify(String(g)).slice(0, 30)}: ${e.message}`);
     }
@@ -667,9 +647,7 @@ test("android shim: garbage bridge payloads read as absent / empty and never thr
   assert.deepEqual(problems, []);
 });
 
-test("android shim: storageKeys answering valid JSON that is not an array does not reject storage.get(null)", {
-  todo: "breaker-16: android/web-src/android-shim.js:92-98,107-108 allKeys() returns JSON.parse(A.storageKeys()) unchecked; '17', '{}' or '\"x\"' make storage.get(null) throw 'keys.forEach is not a function' (readMany) and a 'null' payload throws on list.forEach, so a misbehaving bridge takes down every caller that reads all keys (export/reset paths)"
-}, async () => {
+test("android shim: storageKeys answering valid JSON that is not an array does not reject storage.get(null)", async () => {
   const bad = [];
   for (const raw of ["17", "{}", "\"x\"", "null", "true"]) {
     const f = loadShim(makeBridge({ methods: { storageKeys: () => raw } }).bridge);
@@ -678,9 +656,7 @@ test("android shim: storageKeys answering valid JSON that is not an array does n
   assert.deepEqual(bad, []);
 });
 
-test("android shim: blockableApps answering valid JSON that is not an array resolves an empty list", {
-  todo: "breaker-16: android/web-src/android-shim.js:265 appBlocking.list() returns JSON.parse(...) unchecked, so valid-but-wrong JSON ('{}', '5', '\"x\"', 'null') resolves a non-array; callers must each re-guard (app.js does, a future caller will not)"
-}, async () => {
+test("android shim: blockableApps answering valid JSON that is not an array resolves an empty list", async () => {
   const bad = [];
   for (const raw of ["{}", "5", "\"x\"", "null", "{\"apps\":[]}"]) {
     const f = loadShim(makeBridge({ methods: { blockableApps: () => raw } }).bridge);
@@ -733,9 +709,7 @@ async function bootApp(methodOver = {}, kv = {}) {
   return { page, bridge };
 }
 
-test("android app: an isEnabled read that throws still leaves the headline saying something", {
-  todo: "breaker-16: android/app/src/main/assets/web/app.js:200 renderStatus() awaits fs.blocking.isEnabled() outside its try/catch (only accessibilityEnabled is guarded); a throwing bridge makes every 2 s poll reject (unhandled) and #statusText is never written, so the dashboard keeps its loading placeholder instead of an error"
-}, async () => {
+test("android app: an isEnabled read that throws still leaves the headline saying something", async () => {
   const child = spawnSync(process.execPath, [__filename], { env: { ...process.env, B16_CHILD: "status" }, encoding: "utf8", timeout: 60000 });
   const out = JSON.parse((child.stdout.match(/B16RESULT (.*)/) || [, "null"])[1]);
   assert.ok(out, "child scenario did not report: " + child.stderr.slice(0, 300));
@@ -752,9 +726,7 @@ test("android app: a huge app list renders 60 rows and a truthful 'Showing 60 of
   assert.equal(rows.filter((r) => r.querySelector && r.querySelector("button")).length, 60);
 });
 
-test("android app: app list entries that are null or lack names do not blank the whole list", {
-  todo: "breaker-16: android/app/src/main/assets/web/app.js:1032-1040 renderAppList() sorts with a.displayName on every entry; one null/primitive entry in the bridge's JSON throws a TypeError outside the try/catch, so the whole list (and its retry affordance) is never drawn"
-}, async () => {
+test("android app: app list entries that are null or lack names do not blank the whole list", async () => {
   const apps = [null, 5, { brandId: "ok", displayName: "Good App" }, "str"];
   const rej = await collectRejections(async () => {
     const { page } = await bootApp({ blockableApps: () => JSON.stringify(apps) });
@@ -826,9 +798,7 @@ test("android block screen: a negative, text or infinite timerSeconds is a 60 s 
   assert.deepEqual(bad, []);
 });
 
-test("android block screen: an empty-string or blank timerSeconds is an unreadable setting, so the pause is the default, not zero", {
-  todo: "breaker-16: android/app/src/main/assets/web/block.js:38-42 pauseSeconds() takes Number(meta.timerSeconds) and accepts n >= 0; Number('') === 0 and Number('  ') === 0 and Number([]) === 0, so a blank value (not null) from getInfo means NO pause although the comment above it says 'friction fails closed, so an unreadable setting never means no pause'. Kotlin sends an Int today, so this is a latent hole, not a live one"
-}, async () => {
+test("android block screen: an empty-string or blank timerSeconds is an unreadable setting, so the pause is the default, not zero", async () => {
   const bad = [];
   for (const timerSeconds of ["", "  ", []]) {
     const p = await bootBlock({ getInfo: () => JSON.stringify({ displayName: "Foodly", category: "delivery", timerSeconds, unlockMinutes: 5 }) });
@@ -837,9 +807,7 @@ test("android block screen: an empty-string or blank timerSeconds is an unreadab
   assert.deepEqual(bad, []);
 });
 
-test("android block screen: a pure cooldown (no daily limit) is not described as 'today's passes are used up'", {
-  todo: "breaker-16: android/app/src/main/assets/web/block.js:311-314 applyInfoLimit() decides the reason with Number(meta.passesLeftToday) === 0, but BlockActivity.kt:205,280-283 sends passesLeftToday = JSONObject.NULL when no daily limit is set, and Number(null) === 0: a cooldown-only user is told 'You've used today's passes. More are available at ...' instead of 'Next pass available at ...'"
-}, async () => {
+test("android block screen: a pure cooldown (no daily limit) is not described as 'today's passes are used up'", async () => {
   const at = Date.now() + 20 * 60000;
   const p = await bootBlock({ getInfo: () => JSON.stringify({ displayName: "Foodly", category: "delivery", timerSeconds: 0, unlockMinutes: 5, passesLeftToday: null, nextPassAt: at }) });
   const msg = p.$("passLimitMsg").textContent;
