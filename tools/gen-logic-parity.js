@@ -72,6 +72,11 @@
  *                repeated interval and +-1 minute around window starts and ends, for
  *                same-day, overnight, in-gap/in-overlap, start == end and unparseable
  *                windows; a seeded shuffle bounds the rows per zone.
+ *  TZ_RULES     zone, generator tzdata version, scan from/to (epoch ms), transitions
+ *                "ms:offsetBeforeMin:offsetAfterMin,..." (east-positive) or "-". One row per
+ *                SCHED_WINDOW_AT zone. The AT rows are only comparable while the JVM's tzdb
+ *                has the same transitions as the generator's ICU, so the Kotlin replay
+ *                compares them first and skips (loudly) a zone whose rules differ.
  *  NEXT_BOUNDARY (deliberately absent) JS nextScheduleBoundary returns the next flip
  *                of EITHER kind (start or end, plus until and all-day midnight);
  *                Kotlin Schedule.nextStartAfter returns only the next START. The
@@ -92,6 +97,10 @@ const SEED = 0x46535031; // "FSP1"
 // not default-zone replays; Havana changes at midnight, Kolkata never changes.
 const AT_ZONES = ["America/New_York", "Europe/London", "Australia/Lord_Howe", "America/Havana", "Asia/Kolkata"];
 const AT_MAX_PER_ZONE = 300;
+// The UTC-offset scan window shared by atLines and the TZ_RULES fingerprint; the Kotlin
+// replay reads both bounds from the row, so this is the only place they are defined.
+const SCAN_FROM = Date.UTC(2025, 11, 31, 0, 0);
+const SCAN_TO = Date.UTC(2027, 0, 2, 0, 0);
 const ZONES = ["UTC", "America/New_York", "Asia/Kolkata", "Pacific/Auckland", "Australia/Lord_Howe"];
 
 function prng(seed) {
@@ -357,18 +366,31 @@ function zoneLines(core, zone) {
 
 const fmtMin = (m) => { const x = ((m % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0"); };
 
+// Minute scan of the process zone (TZ) for changes of its UTC offset over the scan
+// window. t is the first minute carrying the new offset; delta>0 means clocks went forward.
+function offsetTransitions() {
+  const transitions = [];
+  let prev = new Date(SCAN_FROM).getTimezoneOffset();
+  for (let t = SCAN_FROM + MIN; t < SCAN_TO; t += MIN) {
+    const off = new Date(t).getTimezoneOffset();
+    if (off !== prev) { transitions.push({ t, delta: prev - off, before: 0 - prev, after: 0 - off }); prev = off; }
+  }
+  return transitions;
+}
+
+// TZ_RULES fingerprint of the zone: this machine's tzdata version and the zone's offset
+// transitions as "instantMs:offsetBeforeMin:offsetAfterMin" (offsets east of UTC, the
+// java.time sign), "-" when there are none.
+function tzRulesLine(zone) {
+  const tr = offsetTransitions().map((x) => `${x.t}:${x.before}:${x.after}`);
+  return ["TZ_RULES", zone, process.versions.tz || "unknown", String(SCAN_FROM), String(SCAN_TO), tr.length ? tr.join(",") : "-"];
+}
+
 function atLines(core, zone) {
   const rand = prng(SEED ^ 0x41540000 ^ [...zone].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261));
   const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
   // Transitions of 2026: minute scan for a change of the zone's UTC offset.
-  const transitions = [];
-  const t0 = Date.UTC(2025, 11, 31, 0, 0);
-  const t1 = Date.UTC(2027, 0, 2, 0, 0);
-  let prev = new Date(t0).getTimezoneOffset();
-  for (let t = t0 + MIN; t < t1; t += MIN) {
-    const off = new Date(t).getTimezoneOffset();
-    if (off !== prev) { transitions.push({ t, delta: prev - off }); prev = off; } // delta>0: clocks forward (gap)
-  }
+  const transitions = offsetTransitions();
   const wallMin = (t) => { const d = new Date(t); return d.getHours() * 60 + d.getMinutes(); };
   const shapes = [["09:00", "17:00"], ["22:00", "06:00"], ["00:00", "00:00"], ["bogus", "25:00"]];
   const days = []; // local calendar days to probe
@@ -407,7 +429,7 @@ function atLines(core, zone) {
   const all = [...rows.values()];
   // Seeded Fisher-Yates, then keep a bounded sample; sorted for stable output.
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-  return all.slice(0, AT_MAX_PER_ZONE).sort((a, b) => (a[2] + a[3] + a[1]).localeCompare(b[2] + b[3] + b[1]) || Number(a[4]) - Number(b[4]));
+  return [tzRulesLine(zone)].concat(all.slice(0, AT_MAX_PER_ZONE).sort((a, b) => (a[2] + a[3] + a[1]).localeCompare(b[2] + b[3] + b[1]) || Number(a[4]) - Number(b[4])));
 }
 
 function runZone(zone, mode) {
@@ -441,6 +463,26 @@ function build() {
   return header.concat(all.map((f) => f.join("\t"))).join("\n") + "\n";
 }
 
+// --check compares the committed fixture with what this machine generates. The
+// SCHED_WINDOW_AT rows of a zone are this machine's tzdata made visible, so when Node's
+// tzdata differs from the generating machine's for a zone (different TZ_RULES
+// transitions), that zone's AT rows cannot be regenerated here and are left out of the
+// comparison, loudly; every other row and every other zone is still compared exactly.
+// The tzdata version label alone never makes the fixture stale.
+function comparable(current, fresh) {
+  const rulesOf = (text) => new Map(text.split("\n").filter((l) => l.startsWith("TZ_RULES\t")).map((l) => { const f = l.split("\t"); return [f[1], f[5]]; }));
+  const have = rulesOf(current), want = rulesOf(fresh);
+  const drift = [...want].filter(([z, tr]) => have.has(z) && have.get(z) !== tr).map(([z]) => z);
+  const norm = (text) => text.split("\n").filter((l) => {
+    if (!drift.length) return true;
+    if (l.startsWith("# count SCHED_WINDOW_AT ")) return false;
+    if (l.startsWith("SCHED_WINDOW_AT\t") || l.startsWith("TZ_RULES\t")) return !drift.includes(l.split("\t")[1]);
+    return true;
+  }).map((l) => (l.startsWith("TZ_RULES\t") ? l.split("\t").map((x, k) => (k === 2 ? "" : x)).join("\t") : l)).join("\n");
+  const note = drift.length ? `logic parity fixture: Node tzdata ${process.versions.tz} differs from the fixture's for ${drift.join(", ")}; those zones' SCHED_WINDOW_AT rows are not compared on this machine` : "";
+  return [norm(current), norm(fresh), note];
+}
+
 function main() {
   const args = process.argv.slice(2);
   if (args[0] === "--worker-at") {
@@ -459,7 +501,9 @@ function main() {
   const text = build();
   if (args.includes("--check")) {
     const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : "";
-    if (current !== text) {
+    const [a, b, note] = comparable(current, text);
+    if (note) console.log(note);
+    if (a !== b) {
       console.error("logic parity fixture is stale; run `npm run gen:parity`");
       process.exit(1);
     }

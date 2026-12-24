@@ -1,5 +1,9 @@
 package com.usha.fitshield
 
+import java.time.Instant
+import java.time.ZoneId
+import java.time.zone.ZoneOffsetTransition
+import java.time.zone.ZoneRulesProvider
 import java.util.Calendar
 import java.util.TimeZone
 import kotlin.system.exitProcess
@@ -627,6 +631,32 @@ private fun ledgerFrom(field: String): List<Any?> =
         }
     }
 
+// SCHED_WINDOW_AT rows are the JS engine's answers under the GENERATOR's tzdata (Node's ICU),
+// while Kotlin answers under the JVM's tzdb. When the two disagree about a zone's UTC-offset
+// transitions, a row mismatch no longer separates a logic bug from a rules difference, so
+// the TZ_RULES fingerprint row (the generator's transitions for that zone) is compared with
+// the JVM's own first. Equal transitions: every row of the zone must agree, exactly as
+// strict as before. Different transitions: that zone's rows are skipped with a notice and
+// not counted as passes. Only zones listed here may diverge, and at most one of them at a
+// time; anything else fails. Havana is listed because Cuba changes its DST rules often and
+// JDK point releases ship tzdata at different dates (a CI Temurin 17.0.21 run disagreed
+// with the generating JDK's 2026b on 30 Havana rows around the November fall-back). The
+// CI JDK's actual Cuba rules were not determined; the notice printed on a diverging run
+// names the exact transitions. An entry for a zone that is not in the fixture is stale.
+private val PARITY_MAY_DIVERGE = setOf("America/Havana")
+
+/** The JVM's offset transitions of [zone] in (fromMs, toMs), in the TZ_RULES row format. */
+private fun jvmTransitions(zone: String, fromMs: Long, toMs: Long): String {
+    val rules = ZoneId.of(zone).rules
+    val out = ArrayList<String>()
+    var t: ZoneOffsetTransition? = rules.nextTransition(Instant.ofEpochMilli(fromMs))
+    while (t != null && t.instant.toEpochMilli() < toMs) {
+        out.add("${t.instant.toEpochMilli()}:${t.offsetBefore.totalSeconds / 60}:${t.offsetAfter.totalSeconds / 60}")
+        t = rules.nextTransition(t.instant)
+    }
+    return if (out.isEmpty()) "-" else out.joinToString(",")
+}
+
 private fun parityTests() {
     val stream = Schedule::class.java.classLoader.getResourceAsStream("parity-cases.txt")
         ?: run { check("parity: parity-cases.txt is on the :logic classpath") { yes(false, "resource missing; run npm run gen:parity") }; return }
@@ -644,13 +674,16 @@ private fun parityTests() {
     }
 
     // Replays every case of one kind; collects every failure so one run names them all.
-    fun replay(kind: String, body: (List<String>) -> String?) {
+    // `skip` names rows left out of the comparison (never counted as passes).
+    var skippedRows = 0
+    fun replay(kind: String, skip: (List<String>) -> Boolean = { false }, body: (List<String>) -> String?) {
         check("parity $kind: Kotlin matches the JS engine on every fixture case") {
             val list = cases[kind] ?: emptyList()
             eq(list.size, expectedCounts[kind] ?: -1, "fixture case count for $kind")
             yes(list.isNotEmpty(), "no $kind cases")
             val bad = ArrayList<String>()
             for ((lineNo, f) in list) {
+                if (skip(f)) { skippedRows++; continue }
                 val msg = try { body(f) } catch (t: Throwable) { "threw ${t.javaClass.simpleName}: ${t.message}" }
                 if (msg != null) bad.add("line $lineNo [${f.drop(1).take(8).joinToString(" | ")}]: $msg")
             }
@@ -660,6 +693,37 @@ private fun parityTests() {
         }
     }
 
+    // Fingerprints first: which zones' SCHED_WINDOW_AT rows are comparable under this JVM's tzdb.
+    val divergent = LinkedHashMap<String, String>() // zone -> notice
+    val atZones = (cases["SCHED_WINDOW_AT"] ?: emptyList()).map { it.second[1] }.toSortedSet()
+    check("parity TZ_RULES: the JVM's tzdb agrees with the generator's, or only an allowed zone differs") {
+        val rows = cases["TZ_RULES"] ?: emptyList()
+        eq(rows.size, expectedCounts["TZ_RULES"] ?: -1, "fixture case count for TZ_RULES")
+        yes(rows.isNotEmpty(), "TZ_RULES fingerprint rows are missing; run npm run gen:parity")
+        val fingerprinted = rows.map { it.second[1] }.toSortedSet()
+        eq(fingerprinted, atZones, "every SCHED_WINDOW_AT zone has exactly one TZ_RULES row")
+        eq(rows.size, fingerprinted.size, "no zone has two TZ_RULES rows")
+        val stale = PARITY_MAY_DIVERGE.filter { it !in fingerprinted }
+        yes(stale.isEmpty(), "PARITY_MAY_DIVERGE lists $stale, which the fixture does not cover (stale allowance)")
+        for ((_, f) in rows) {
+            val zone = f[1]
+            val mine = jvmTransitions(zone, f[3].toLong(), f[4].toLong())
+            if (mine != f[5]) {
+                val version = try { ZoneRulesProvider.getVersions(zone).lastKey() } catch (t: Exception) { "unknown" }
+                divergent[zone] = "tzdata mismatch for $zone: generator tzdata ${f[2]} has [${f[5]}], JVM tzdb $version has [$mine]"
+            }
+        }
+        divergent.values.forEach { println("  # NOTICE ${it}; this zone's SCHED_WINDOW_AT rows are skipped, not passed") }
+        val jvmVersion = try { ZoneRulesProvider.getVersions("UTC").lastKey() } catch (t: Exception) { "unknown" }
+        println("  # parity tzdata: JVM tzdb $jvmVersion, generator ${rows.map { it.second[2] }.toSortedSet().joinToString("/")}, diverging zones: ${divergent.keys}")
+        val notAllowed = divergent.keys.filter { it !in PARITY_MAY_DIVERGE }
+        yes(notAllowed.isEmpty(), "zones whose tz rules changed without being allowed to: $notAllowed")
+        yes(divergent.size <= 1, "more than one zone diverges (${divergent.keys}); that is a logic or fixture problem, not one rules change")
+    }
+    // Zones that diverge but may not (or more than one) are still compared strictly below.
+    val skippedZones: Set<String> =
+        if (divergent.size <= 1 && divergent.keys.all { it in PARITY_MAY_DIVERGE }) divergent.keys else emptySet()
+
     replay("SCHED_PARSE") { f ->
         val got = Schedule.parseMinutes(unescapeField(f[1]))?.toString() ?: "null"
         if (got == f[2]) null else "Kotlin $got, JS ${f[2]}"
@@ -668,10 +732,11 @@ private fun parityTests() {
         val got = if (Schedule.withinWindow(f[1] == "1", unescapeField(f[2]), unescapeField(f[3]), f[4].toInt())) "1" else "0"
         if (got == f[5]) null else "Kotlin $got, JS ${f[5]}"
     }
-    replay("SCHED_WINDOW_AT") { f ->
+    replay("SCHED_WINDOW_AT", skip = { f -> f[1] in skippedZones }) { f ->
         val got = if (Schedule.withinWindowAt(true, unescapeField(f[2]), unescapeField(f[3]), f[4].toLong(), java.time.ZoneId.of(f[1]))) "1" else "0"
         if (got == f[5]) null else "Kotlin $got, JS ${f[5]}"
     }
+    if (skippedRows > 0) println("  # parity SCHED_WINDOW_AT: $skippedRows rows of $skippedZones skipped (tzdata differs); not counted as passes")
     replay("SETTINGS_TIME") { f ->
         val got = if (SettingsRules.isTime(unescapeField(f[1]))) "1" else "0"
         if (got == f[2]) null else "Kotlin $got, JS ${f[2]}"
