@@ -188,6 +188,8 @@ async function ensureBlocklistsLoaded() {
 // ---------------------------------------------------------------------------
 
 let migrationPromise = null;
+// Migrated keys that could not be written yet (see ensureMigrated); overlaid on reads.
+let migratedFallback = null;
 
 // Bring storage up to the current schema exactly once per worker generation.
 // An MV3 worker can be torn down at any moment, so this must be safe to run
@@ -239,9 +241,31 @@ async function ensureMigrated() {
       }
 
       if (result.changed) {
-        await chrome.storage.local.set(result.state);
-        FS_DIAG.migration = result.notes.join("; ");
-        fsLog(`storage migrated: ${result.notes.join("; ")}`);
+        // Write only the keys the migration changed (plus the schema stamp that
+        // is one of them), never the whole snapshot: a user change made since
+        // `get(null)` must not be overwritten by the stale copy of itself.
+        const changes = {};
+        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        Object.keys(result.state).forEach((key) => {
+          if (!(key in raw) || !same(raw[key], result.state[key])) {
+            changes[key] = result.state[key];
+          }
+        });
+        changes[FitShieldCore.SCHEMA_KEY] = result.state[FitShieldCore.SCHEMA_KEY];
+
+        try {
+          await chrome.storage.local.set(changes);
+          migratedFallback = null;
+          FS_DIAG.migration = result.notes.join("; ");
+          fsLog(`storage migrated: ${result.notes.join("; ")}`);
+        } catch (error) {
+          // A rejected write (quota, disk) must never switch blocking off. Serve
+          // reads from the migrated in-memory state and retry on the next call.
+          migratedFallback = changes;
+          FS_DIAG.migration = "write failed";
+          fsError("Storage migration could not be written — serving the migrated profile from memory", error);
+          migrationPromise = null;
+        }
       } else {
         FS_DIAG.migration = "up to date";
       }
@@ -304,6 +328,13 @@ async function getSettingsAndRaw() {
   await ensureBlocklistsLoaded();
 
   const raw = await chrome.storage.local.get(SETTINGS_KEYS);
+  if (migratedFallback) {
+    SETTINGS_KEYS.forEach((key) => {
+      if (key in migratedFallback) {
+        raw[key] = migratedFallback[key];
+      }
+    });
+  }
   // Tighten-now / loosen-at-midnight (see resolvePassLimits). readSettings
   // already reports the limits in force; this makes storage agree, so a direct
   // write of a looser value is held instead of silently honoured, and a pending
@@ -1635,13 +1666,11 @@ async function writePassLimits(result) {
     }
   };
 
-  if (result.pending) {
-    set[PASS_LIMIT_PENDING_KEY] = result.pending;
-    await chrome.storage.local.set(set);
-  } else {
-    await chrome.storage.local.set(set);
-    await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
-  }
+  // One atomic set. A cleared pending change is written as null in the same
+  // call (every reader treats null as none), so no instant exists where a new,
+  // stricter limit sits next to a stale "off at midnight" change.
+  set[PASS_LIMIT_PENDING_KEY] = result.pending || null;
+  await chrome.storage.local.set(set);
 }
 
 // Make storage agree with the limits in force. `raw` is what the caller just

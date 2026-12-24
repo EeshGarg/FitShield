@@ -556,7 +556,6 @@
     // enforced record itself (neither is a DURABLE key).
     const toWrite = { ...settings };
     let pendingToWrite = null;
-    let clearPending = false;
     const core = getCore();
     const hasLimitKey = "passDailyLimit" in toWrite || "passCooldownMinutes" in toWrite;
 
@@ -592,17 +591,12 @@
       toWrite.passCooldownMinutes = result.effective.passCooldownMinutes;
       toWrite[PASS_LIMIT_ENFORCED_KEY] = { ...result.effective };
       pendingToWrite = result.pending;
-      clearPending = !result.pending;
-      if (pendingToWrite) {
-        toWrite[PASS_LIMIT_PENDING_KEY] = pendingToWrite;
-      }
+      // Same set() as the new limits: null reads as no pending change, so there
+      // is no instant with a tighter limit beside a stale looser pending one.
+      toWrite[PASS_LIMIT_PENDING_KEY] = pendingToWrite || null;
     }
 
     await chrome.storage.local.set(toWrite);
-
-    if (clearPending) {
-      await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
-    }
 
     return restoredCount(settings);
   }
