@@ -1030,5 +1030,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ამ საიდუმლო ფრაზაში არის სიმბოლო, რომლის კოდირებაც შეუძლებელია. გამოიყენეთ სხვა საიდუმლო ფრაზა."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ამ მოწყობილობაზე არ არის ჩაწერილი"
+  },
+  "androidRecapCopy": {
+    "message": "შეჯამების კოპირება"
   }
 }

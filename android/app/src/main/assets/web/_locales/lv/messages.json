@@ -766,5 +766,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Šajā piekļuves frāzē ir rakstzīme, ko nevar kodēt. Izmantojiet citu piekļuves frāzi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Šajā ierīcē nav reģistrēts"
+  },
+  "androidRecapCopy": {
+    "message": "Kopēt kopsavilkumu"
   }
 }

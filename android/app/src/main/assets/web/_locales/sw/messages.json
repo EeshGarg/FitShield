@@ -1045,5 +1045,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Kaulisiri hiyo ina herufi ambayo haiwezi kusimbwa. Tumia kaulisiri tofauti."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Haijarekodiwa kwenye kifaa hiki"
+  },
+  "androidRecapCopy": {
+    "message": "Nakili muhtasari"
   }
 }

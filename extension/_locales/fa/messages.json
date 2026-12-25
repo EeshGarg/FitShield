@@ -1030,5 +1030,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "این عبارت عبور حاوی نویسه‌ای است که قابل کدگذاری نیست. عبارت عبور دیگری استفاده کنید."
+  },
+  "androidRecapNotRecorded": {
+    "message": "در این دستگاه ثبت نشده است"
+  },
+  "androidRecapCopy": {
+    "message": "کپی خلاصه"
   }
 }

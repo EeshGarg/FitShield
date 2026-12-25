@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Tá carachtar sa phasfhrása sin nach féidir a ionchódú. Úsáid pasfhrása eile."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Níor taifeadadh ar an ngléas seo"
+  },
+  "androidRecapCopy": {
+    "message": "Cóipeáil an achoimre"
   }
 }

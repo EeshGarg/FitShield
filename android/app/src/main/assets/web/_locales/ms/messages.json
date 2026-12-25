@@ -1033,5 +1033,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Frasa laluan itu mengandungi aksara yang tidak boleh dikodkan. Gunakan frasa laluan lain."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Tidak direkodkan pada peranti ini"
+  },
+  "androidRecapCopy": {
+    "message": "Salin rumusan"
   }
 }

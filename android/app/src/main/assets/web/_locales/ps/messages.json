@@ -985,5 +985,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "په دې پاسفریز کې یو توری شته چې کوډ نه شي کېدای. بل پاسفریز وکاروئ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "پر دې وسیله ثبت شوی نه دی"
+  },
+  "androidRecapCopy": {
+    "message": "لنډیز کاپي کړئ"
   }
 }

@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Ta fraza hasła zawiera znak, którego nie można zakodować. Użyj innej frazy hasła."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nie zapisano na tym urządzeniu"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiuj podsumowanie"
   }
 }

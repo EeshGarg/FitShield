@@ -853,5 +853,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "そのパスフレーズには、エンコードできない文字が含まれています。別のパスフレーズを使用してください。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "このデバイスには記録されていません"
+  },
+  "androidRecapCopy": {
+    "message": "サマリーをコピー"
   }
 }

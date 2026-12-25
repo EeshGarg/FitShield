@@ -1030,5 +1030,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Бұл құпия сөз тіркесінде кодталмайтын таңба бар. Басқа құпия сөз тіркесін пайдаланыңыз."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Бұл құрылғыда жазылмаған"
+  },
+  "androidRecapCopy": {
+    "message": "Қорытындыны көшіру"
   }
 }

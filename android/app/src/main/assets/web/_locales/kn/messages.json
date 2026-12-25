@@ -1033,5 +1033,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ಆ ಪಾಸ್‌ಫ್ರೇಸ್‌ನಲ್ಲಿ ಎನ್‌ಕೋಡ್ ಮಾಡಲಾಗದ ಅಕ್ಷರವಿದೆ. ಬೇರೆ ಪಾಸ್‌ಫ್ರೇಸ್ ಬಳಸಿ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ಈ ಸಾಧನದಲ್ಲಿ ದಾಖಲಾಗಿಲ್ಲ"
+  },
+  "androidRecapCopy": {
+    "message": "ಸಾರಾಂಶ ನಕಲಿಸಿ"
   }
 }

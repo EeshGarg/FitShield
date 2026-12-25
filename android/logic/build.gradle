@@ -21,6 +21,7 @@ kotlin {
         'com/usha/fitshield/Schedule.kt',
         'com/usha/fitshield/ForegroundRecheck.kt',
         'com/usha/fitshield/CountRules.kt',
+        'com/usha/fitshield/StatsHistoryRules.kt',
         'com/usha/fitshield/CrossPlatformImport.kt',
         'com/usha/fitshield/BackupCrypto.kt',
         'com/usha/fitshield/LogicTests.kt'

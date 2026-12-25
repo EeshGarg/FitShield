@@ -1009,5 +1009,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Ol parol sözlemi kodlanyp bolmaýan nyşan öz içine alýar. Başga parol sözlemini ulanyň."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu enjamda ýazylmady"
+  },
+  "androidRecapCopy": {
+    "message": "Jemlemäni göçür"
   }
 }

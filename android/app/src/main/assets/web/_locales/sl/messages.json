@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "To geslo (fraza) vsebuje znak, ki ga ni mogoče kodirati. Uporabite drugo geslo (frazo)."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Na tej napravi ni zabeleženo"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiraj povzetek"
   }
 }

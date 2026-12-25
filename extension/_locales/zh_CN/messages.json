@@ -856,5 +856,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "该密码短语包含无法编码的字符。请使用其他密码短语。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "未在此设备上记录"
+  },
+  "androidRecapCopy": {
+    "message": "复制摘要"
   }
 }

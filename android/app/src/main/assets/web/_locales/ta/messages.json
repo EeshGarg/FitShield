@@ -841,5 +841,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "அந்த கடவுச்சொற்றொடரில் குறியாக்க முடியாத எழுத்து உள்ளது. வேறு கடவுச்சொற்றொடரைப் பயன்படுத்தவும்."
+  },
+  "androidRecapNotRecorded": {
+    "message": "இந்தச் சாதனத்தில் பதிவாகவில்லை"
+  },
+  "androidRecapCopy": {
+    "message": "சுருக்கத்தை நகலெடு"
   }
 }

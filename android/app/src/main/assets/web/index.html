@@ -173,6 +173,13 @@
     <div class="grid">
       <div class="stat"><div class="v" id="visits">0</div><div class="l" data-i18n="androidStatPaused">Food apps interrupted</div></div>
     </div>
+    <div id="recapWrap" style="margin-top:12px">
+      <div class="l muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.04em" data-i18n="popupRecapTitle">Last 7 days</div>
+      <dl id="recapGrid" class="recap-grid"></dl>
+      <p class="note" id="recapQuiet" aria-live="polite"></p>
+      <button id="recapCopy" class="secondary" data-i18n="androidRecapCopy">Copy recap</button>
+      <p class="note" id="recapNotice" role="status" aria-live="polite"></p>
+    </div>
     <div id="mostBlockedAppsWrap" hidden style="margin-top:12px">
       <div class="l muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.04em" data-i18n="androidMostBlockedApps">Most blocked apps</div>
       <ol class="list" id="mostBlockedApps"></ol>

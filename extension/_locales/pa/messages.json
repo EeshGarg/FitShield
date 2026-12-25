@@ -841,5 +841,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ਉਸ ਪਾਸਫ਼੍ਰੇਜ਼ ਵਿੱਚ ਅਜਿਹਾ ਅੱਖਰ ਹੈ ਜਿਸ ਨੂੰ ਇਨਕੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਕੋਈ ਹੋਰ ਪਾਸਫ਼੍ਰੇਜ਼ ਵਰਤੋ।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ਇਸ ਡੀਵਾਈਸ 'ਤੇ ਦਰਜ ਨਹੀਂ ਹੈ"
+  },
+  "androidRecapCopy": {
+    "message": "ਸਾਰ ਕਾਪੀ ਕਰੋ"
   }
 }

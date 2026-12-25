@@ -1003,5 +1003,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Он ибораи рамзӣ аломатеро дорад, ки рамзгузорӣ намешавад. Ибораи рамзии дигареро истифода баред."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Дар ин дастгоҳ сабт нашудааст"
+  },
+  "androidRecapCopy": {
+    "message": "Нусхабардории хулоса"
   }
 }

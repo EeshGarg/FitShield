@@ -706,5 +706,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Эта парольная фраза содержит символ, который нельзя закодировать. Используйте другую парольную фразу."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не записано на этом устройстве"
+  },
+  "androidRecapCopy": {
+    "message": "Скопировать сводку"
   }
 }

@@ -940,5 +940,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ସେହି ପାସଫ୍ରେଜ୍‌ରେ ଏନକୋଡ୍ କରାଯାଇପାରିବ ନାହିଁ ଏପରି ଏକ ଅକ୍ଷର ଅଛି। ଅନ୍ୟ ଏକ ପାସଫ୍ରେଜ୍ ବ୍ୟବହାର କରନ୍ତୁ।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ଏହି ଡିଭାଇସରେ ରେକର୍ଡ ହୋଇନାହିଁ"
+  },
+  "androidRecapCopy": {
+    "message": "ସାରାଂଶ କପି କରନ୍ତୁ"
   }
 }

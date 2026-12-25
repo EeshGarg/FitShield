@@ -991,5 +991,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Frasa sandi iku ngemot karakter sing ora bisa dienkode. Gunakna frasa sandi liyane."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ora kacathet ing piranti iki"
+  },
+  "androidRecapCopy": {
+    "message": "Salin ringkesan"
   }
 }

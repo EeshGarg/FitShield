@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Táto prístupová fráza obsahuje znak, ktorý sa nedá zakódovať. Použite inú prístupovú frázu."
+  },
+  "androidRecapNotRecorded": {
+    "message": "V tomto zariadení nezaznamenané"
+  },
+  "androidRecapCopy": {
+    "message": "Kopírovať prehľad"
   }
 }

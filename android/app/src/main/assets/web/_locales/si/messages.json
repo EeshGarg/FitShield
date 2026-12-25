@@ -1027,5 +1027,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "එම මුරපද වාක්‍යයේ කේතනය කළ නොහැකි අක්ෂරයක් ඇත. වෙනත් මුරපද වාක්‍යයක් භාවිතා කරන්න."
+  },
+  "androidRecapNotRecorded": {
+    "message": "මෙම උපාංගයේ සටහන් කර නැත"
+  },
+  "androidRecapCopy": {
+    "message": "සාරාංශය පිටපත් කරන්න"
   }
 }

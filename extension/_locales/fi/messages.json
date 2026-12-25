@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Tuo salalause sisältää merkin, jota ei voi koodata. Käytä toista salalausetta."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ei tallennettu tälle laitteelle"
+  },
+  "androidRecapCopy": {
+    "message": "Kopioi yhteenveto"
   }
 }

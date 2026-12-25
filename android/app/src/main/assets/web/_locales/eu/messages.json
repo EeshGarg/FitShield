@@ -766,5 +766,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Pasaesaldi horrek kodetu ezin den karaktere bat dauka. Erabili beste pasaesaldi bat."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ez da gailu honetan erregistratu"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiatu laburpena"
   }
 }

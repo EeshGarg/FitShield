@@ -775,5 +775,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Dik il-passphrase fiha karattru li ma jistax jiġi kodifikat. Uża passphrase differenti."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Mhux irreġistrat fuq dan l-apparat"
+  },
+  "androidRecapCopy": {
+    "message": "Ikkopja s-sommarju"
   }
 }

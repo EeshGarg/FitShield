@@ -1030,5 +1030,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Frasa sandi itu berisi karakter yang tidak dapat dikodekan. Gunakan frasa sandi lain."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Tidak tercatat di perangkat ini"
+  },
+  "androidRecapCopy": {
+    "message": "Salin rekap"
   }
 }

@@ -988,5 +988,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ປະໂຫຍກລະຫັດຜ່ານນັ້ນມີຕົວອັກສອນທີ່ເຂົ້າລະຫັດບໍ່ໄດ້. ກະລຸນາໃຊ້ປະໂຫຍກລະຫັດຜ່ານອື່ນ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ບໍ່ໄດ້ບັນທຶກໃນອຸປະກອນນີ້"
+  },
+  "androidRecapCopy": {
+    "message": "ສຳເນົາສະຫຼຸບ"
   }
 }

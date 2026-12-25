@@ -706,5 +706,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Ця парольна фраза містить символ, який не можна закодувати. Використайте іншу парольну фразу."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не записано на цьому пристрої"
+  },
+  "androidRecapCopy": {
+    "message": "Копіювати підсумок"
   }
 }

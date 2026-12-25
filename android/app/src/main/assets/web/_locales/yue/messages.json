@@ -844,5 +844,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "嗰個密語句有個字元冇辦法編碼。請用另一個密語句。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "呢部裝置冇記錄"
+  },
+  "androidRecapCopy": {
+    "message": "複製摘要"
   }
 }

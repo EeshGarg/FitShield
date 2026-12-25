@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Den adgangssætning indeholder et tegn, der ikke kan kodes. Brug en anden adgangssætning."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ikke registreret på denne enhed"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiér oversigt"
   }
 }

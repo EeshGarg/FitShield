@@ -766,5 +766,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Aquesta frase de contrasenya conté un caràcter que no es pot codificar. Useu una altra frase de contrasenya."
+  },
+  "androidRecapNotRecorded": {
+    "message": "No registrat en aquest dispositiu"
+  },
+  "androidRecapCopy": {
+    "message": "Copia el resum"
   }
 }

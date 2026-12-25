@@ -1036,5 +1036,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Cụm mật khẩu đó chứa một ký tự không thể mã hóa. Hãy dùng cụm mật khẩu khác."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Không được ghi lại trên thiết bị này"
+  },
+  "androidRecapCopy": {
+    "message": "Sao chép bản tóm tắt"
   }
 }

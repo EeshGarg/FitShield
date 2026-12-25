@@ -766,5 +766,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Bu parola ifadesi kodlanamayan bir karakter içeriyor. Farklı bir parola ifadesi kullanın."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu cihazda kaydedilmedi"
+  },
+  "androidRecapCopy": {
+    "message": "Özeti kopyala"
   }
 }

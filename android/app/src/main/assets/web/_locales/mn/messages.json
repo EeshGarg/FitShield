@@ -1030,5 +1030,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Тэр нууц хэллэгт кодлох боломжгүй тэмдэгт байна. Өөр нууц хэллэг ашиглана уу."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Энэ төхөөрөмж дээр бүртгэгдээгүй"
+  },
+  "androidRecapCopy": {
+    "message": "Хураангуйг хуулах"
   }
 }

@@ -706,5 +706,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Та лозинка-фраза садржи знак који се не може кодирати. Користите другу лозинку-фразу."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Није забележено на овом уређају"
+  },
+  "androidRecapCopy": {
+    "message": "Копирај резиме"
   }
 }

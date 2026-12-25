@@ -919,5 +919,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "بۇ مەخپىي ئىبارىدە كودلاشقا بولمايدىغان ھەرپ بار. باشقا مەخپىي ئىبارە ئىشلىتىڭ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "بۇ ئۈسكۈنىدە خاتىرىلەنمىگەن"
+  },
+  "androidRecapCopy": {
+    "message": "ئاخىرقى خۇلاسىنى كۆچۈر"
   }
 }

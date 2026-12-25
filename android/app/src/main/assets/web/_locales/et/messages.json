@@ -766,5 +766,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "See paroolifraas sisaldab märki, mida ei saa kodeerida. Kasutage teist paroolifraasi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Selles seadmes salvestamata"
+  },
+  "androidRecapCopy": {
+    "message": "Kopeeri kokkuvõte"
   }
 }

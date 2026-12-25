@@ -1033,5 +1033,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ביטוי הסיסמה הזה מכיל תו שלא ניתן לקודד. השתמשו בביטוי סיסמה אחר."
+  },
+  "androidRecapNotRecorded": {
+    "message": "לא נרשם במכשיר הזה"
+  },
+  "androidRecapCopy": {
+    "message": "העתקת הסיכום"
   }
 }

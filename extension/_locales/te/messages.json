@@ -1030,5 +1030,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ఆ పాస్‌ఫ్రేజ్‌లో ఎన్‌కోడ్ చేయలేని అక్షరం ఉంది. వేరే పాస్‌ఫ్రేజ్‌ను ఉపయోగించండి."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ఈ పరికరంలో రికార్డ్ కాలేదు"
+  },
+  "androidRecapCopy": {
+    "message": "సారాంశాన్ని కాపీ చేయండి"
   }
 }

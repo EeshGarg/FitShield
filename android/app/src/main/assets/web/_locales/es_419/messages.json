@@ -844,5 +844,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Esa frase de contraseña contiene un carácter que no se puede codificar. Usa otra frase de contraseña."
+  },
+  "androidRecapNotRecorded": {
+    "message": "No registrado en este dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copiar resumen"
   }
 }

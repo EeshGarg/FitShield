@@ -147,3 +147,7 @@ footer { color:var(--muted); font-size:.74rem; text-align:center; margin-top:12p
   border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(0,0,0,.4); font-size: 14px; line-height: 1.4; }
 .native-toast:empty { display: none; }
 .native-toast[data-kind="error"] { border-color: #ff8a80; }
+
+.recap-grid { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 6px 0 8px; font-size: .9rem; }
+.recap-grid dt { color: var(--muted, inherit); margin: 0; }
+.recap-grid dd { margin: 0; font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }

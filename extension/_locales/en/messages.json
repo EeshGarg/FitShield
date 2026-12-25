@@ -2544,5 +2544,13 @@
   "backupError_passphraseInvalid": {
     "message": "That passphrase contains a character that cannot be encoded. Use a different passphrase.",
     "description": "Validation message: the passphrase has a character the encoder rejects (for example an unpaired surrogate). Ask for a different passphrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Not recorded on this device",
+    "description": "Android WebView UI string. Shown in the 'Last 7 days' recap in place of a figure when this phone has no data for it."
+  },
+  "androidRecapCopy": {
+    "message": "Copy recap",
+    "description": "Android WebView UI string. Button that copies the weekly recap to the clipboard as text."
   }
 }

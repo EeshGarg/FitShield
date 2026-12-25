@@ -850,5 +850,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "उस पासफ़्रेज़ में एक ऐसा वर्ण है जिसे एन्कोड नहीं किया जा सकता। कोई दूसरा पासफ़्रेज़ इस्तेमाल करें।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "इस डिवाइस पर दर्ज नहीं है"
+  },
+  "androidRecapCopy": {
+    "message": "सारांश कॉपी करें"
   }
 }

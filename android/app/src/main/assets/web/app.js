@@ -320,12 +320,102 @@
 
     renderMostBlocked("mostBlockedApps", "mostBlockedAppsWrap", data.blockedByApp, (n) => n);
   }
+  // ---- last-7-days recap (parity with the extension popup's recap) -----------
+  //
+  // Same definition as FitShieldCore.weeklyRecap in the extension: a ROLLING
+  // window of the last seven LOCAL days ending today (no Monday or Sunday
+  // reset), summed from per-day history rows { day: "YYYY-MM-DD", <events> }.
+  // The five figures and their labels are the popup's RECAP_FIGURES.
+  //
+  // Android's native side records only lifetime counters (`blockedVisits`,
+  // `blockedByApp`) and no per-day history, so today `stats.history` is absent
+  // and every figure reads "Not recorded on this device" instead of a zero. If
+  // the native side ever writes `stats` in the extension's shape, the same
+  // numbers appear here without another change.
+  const RECAP_FIGURES = [
+    ["interruptions", () => tr("recapInterrupted", "Ordering pages interrupted")],
+    ["left", () => tr("recapLeft", "Times you left")],
+    ["continued", () => tr("recapContinued", "Times you continued")],
+    ["alternativesSelected", () => tr("recapSelected", "Alternatives you chose")],
+    ["alternativesMade", () => tr("recapMade", "Alternatives you marked as made")]
+  ];
+  const RECAP_EVENTS = ["interruptions", "left", "continued", "passesUsed", "alternativesViewed", "alternativesSelected", "alternativesMade"];
+  const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const recapCount = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.min(1e9, Math.floor(n)) : 0; };
+  function androidWeeklyRecap(stats, now) {
+    let source = stats;
+    if (typeof source === "string") { try { source = JSON.parse(source); } catch (e) { source = null; } }
+    // null = this device recorded no per-day history (as opposed to a quiet week).
+    if (!source || typeof source !== "object" || !Array.isArray(source.history)) return null;
+    const at = now instanceof Date ? now : new Date(Number.isFinite(Number(now)) ? Number(now) : Date.now());
+    const days = [];
+    for (let offset = 6; offset >= 0; offset -= 1) { const d = new Date(at); d.setDate(d.getDate() - offset); days.push(dayKey(d)); }
+    const totals = {};
+    // recorded[e]: some row inside the window carries the key. Android rows hold
+    // only interruptions/left/continued/passesUsed, so the alternatives* figures
+    // are never recorded here, and an absent figure is not a zero.
+    const recorded = {};
+    RECAP_EVENTS.forEach((e) => { totals[e] = 0; recorded[e] = false; });
+    days.forEach((day) => {
+      const row = source.history.find((x) => x && typeof x === "object" && typeof x.day === "string" && x.day.slice(0, 10) === day);
+      if (row) RECAP_EVENTS.forEach((e) => { if (Object.prototype.hasOwnProperty.call(row, e)) recorded[e] = true; totals[e] += recapCount(row[e]); });
+    });
+    return { from: days[0], to: days[6], totals, recorded, hasActivity: RECAP_EVENTS.some((e) => totals[e] > 0) };
+  }
+  // The plain-text summary that "Copy recap" puts on the clipboard.
+  const recapValue = (recap, event) => (recap && recap.recorded && recap.recorded[event] ? String(recap.totals[event] || 0) : tr("androidRecapNotRecorded", "Not recorded on this device"));
+  function recapText(recap) {
+    const lines = [tr("popupRecapTitle", "Last 7 days") + (recap ? ` (${recap.from} – ${recap.to})` : "")];
+    RECAP_FIGURES.forEach(([event, labelOf]) => {
+      const label = labelOf();
+      lines.push(label + ": " + recapValue(recap, event));
+    });
+    return lines.join("\n");
+  }
+  self.FitShieldAndroidRecap = { weeklyRecap: androidWeeklyRecap, text: recapText };
+  let currentRecap = null;
+  async function renderRecap() {
+    const wrap = $("recapWrap");
+    if (!wrap) return;
+    let data = {};
+    try { data = (await fs.storage.get(["stats"])) || {}; } catch (e) { data = {}; }
+    currentRecap = androidWeeklyRecap(data.stats, Date.now());
+    setText($("recapCopy"), tr("androidRecapCopy", "Copy recap"));
+    const grid = $("recapGrid");
+    grid.replaceChildren();
+    RECAP_FIGURES.forEach(([event, labelOf]) => {
+      grid.append(el("dt", null, labelOf()),
+        el("dd", null, recapValue(currentRecap, event)));
+    });
+    setText($("recapQuiet"), currentRecap && !currentRecap.hasActivity && RECAP_FIGURES.some(([e]) => currentRecap.recorded[e]) ? tr("recapNoActivity", "Nothing to summarize for the last 7 days.") : "");
+  }
+  async function copyRecap() {
+    const text = recapText(currentRecap);
+    const notice = $("recapNotice");
+    let ok = false;
+    try {
+      if (self.navigator && navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; }
+    } catch (e) { ok = false; }
+    if (!ok) {
+      // Fallback for a WebView that refuses the async clipboard.
+      try {
+        const area = document.createElement("textarea");
+        area.value = text; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+        document.body.appendChild(area); area.select();
+        ok = !!(document.execCommand && document.execCommand("copy"));
+        area.remove();
+      } catch (e) { ok = false; }
+    }
+    setText(notice, ok ? tr("reportCopied", "Copied. Nothing has been sent — paste it wherever you want to.")
+      : tr("reportCopyFailed", "Could not reach the clipboard. The report is shown above; select and copy it."));
+  }
   // Re-render dynamic strings/values (called after language change / reset).
   // renderMostBlocked's signature is built from the rendered labels, so a
   // language change redraws the ranked lists by itself.
   async function refresh() {
     renderStatus();
     renderStats();
+    renderRecap();
   }
 
   // ---- timer / schedule (stored; read by the app-blocking policy) ---------
@@ -1142,6 +1232,8 @@
     safe(renderAppBlocking());
     safe(renderStatus());
     safe(renderStats());
+    safe(renderRecap());
+    if ($("recapCopy")) $("recapCopy").addEventListener("click", copyRecap);
     renderTiming();
     renderRecipes();
     initTilt();

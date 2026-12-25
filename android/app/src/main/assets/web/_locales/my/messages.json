@@ -967,5 +967,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ထိုစကားဝှက်စာပိုဒ်တွင် ကုဒ်သွင်း၍ မရသော စာလုံးပါနေသည်။ အခြားစကားဝှက်စာပိုဒ်တစ်ခု သုံးပါ။"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ဤစက်ပေါ်တွင် မှတ်တမ်းမတင်ထားပါ"
+  },
+  "androidRecapCopy": {
+    "message": "အကျဉ်းချုပ်ကို ကူးယူရန်"
   }
 }

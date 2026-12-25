@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Mae'r cyfrinymadrodd hwnnw'n cynnwys nod na ellir ei amgodio. Defnyddiwch gyfrinymadrodd gwahanol."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Heb ei gofnodi ar y ddyfais hon"
+  },
+  "androidRecapCopy": {
+    "message": "Copïo'r crynodeb"
   }
 }

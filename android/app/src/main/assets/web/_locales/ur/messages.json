@@ -1033,5 +1033,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "اس پاس فریز میں ایسا حرف ہے جسے انکوڈ نہیں کیا جا سکتا۔ کوئی دوسرا پاس فریز استعمال کریں۔"
+  },
+  "androidRecapNotRecorded": {
+    "message": "اس آلے پر ریکارڈ نہیں ہوا"
+  },
+  "androidRecapCopy": {
+    "message": "خلاصہ کاپی کریں"
   }
 }

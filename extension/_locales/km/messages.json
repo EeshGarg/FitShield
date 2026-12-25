@@ -988,5 +988,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ឃ្លាសម្ងាត់នោះមានតួអក្សរដែលមិនអាចអ៊ិនកូដបាន។ សូមប្រើឃ្លាសម្ងាត់ផ្សេង។"
+  },
+  "androidRecapNotRecorded": {
+    "message": "មិនបានកត់ត្រានៅលើឧបករណ៍នេះទេ"
+  },
+  "androidRecapCopy": {
+    "message": "ចម្លងសេចក្តីសង្ខេប"
   }
 }

@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Þessi lykilsetning inniheldur staf sem ekki er hægt að kóða. Notaðu aðra lykilsetningu."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ekki skráð á þessu tæki"
+  },
+  "androidRecapCopy": {
+    "message": "Afrita samantekt"
   }
 }

@@ -1021,5 +1021,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ያ የይለፍ ሐረግ ሊመሰጠር የማይችል ቁምፊ ይዟል። ሌላ የይለፍ ሐረግ ይጠቀሙ።"
+  },
+  "androidRecapNotRecorded": {
+    "message": "በዚህ መሣሪያ ላይ አልተመዘገበም"
+  },
+  "androidRecapCopy": {
+    "message": "ማጠቃለያውን ቅዳ"
   }
 }

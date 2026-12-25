@@ -766,5 +766,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Šioje slaptažodžio frazėje yra simbolis, kurio negalima užkoduoti. Naudokite kitą slaptažodžio frazę."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Šiame įrenginyje neužfiksuota"
+  },
+  "androidRecapCopy": {
+    "message": "Kopijuoti suvestinę"
   }
 }

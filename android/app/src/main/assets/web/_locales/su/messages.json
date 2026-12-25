@@ -985,5 +985,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Frasa sandi éta ngandung karakter anu teu tiasa dikodekeun. Paké frasa sandi anu sanés."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Teu kacatet dina parangkat ieu"
+  },
+  "androidRecapCopy": {
+    "message": "Salin ringkesan"
   }
 }

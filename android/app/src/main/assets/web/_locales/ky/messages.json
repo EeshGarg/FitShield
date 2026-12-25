@@ -1030,5 +1030,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Бул сырсөз айкашында коддоого мүмкүн болбогон белги бар. Башка сырсөз айкашын колдонуңуз."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Бул түзмөктө жазылган эмес"
+  },
+  "androidRecapCopy": {
+    "message": "Жыйынтыкты көчүрүү"
   }
 }

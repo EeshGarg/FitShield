@@ -706,5 +706,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Тази парола-фраза съдържа символ, който не може да бъде кодиран. Използвайте друга парола-фраза."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не е записано на това устройство"
+  },
+  "androidRecapCopy": {
+    "message": "Копиране на обобщението"
   }
 }

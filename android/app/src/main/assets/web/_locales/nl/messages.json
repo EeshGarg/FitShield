@@ -763,5 +763,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Die wachtzin bevat een teken dat niet kan worden gecodeerd. Gebruik een andere wachtzin."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Niet vastgelegd op dit apparaat"
+  },
+  "androidRecapCopy": {
+    "message": "Overzicht kopiëren"
   }
 }

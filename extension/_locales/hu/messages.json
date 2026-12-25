@@ -766,5 +766,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Ez a jelmondat olyan karaktert tartalmaz, amely nem kódolható. Használjon másik jelmondatot."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ezen az eszközön nincs rögzítve"
+  },
+  "androidRecapCopy": {
+    "message": "Összegzés másolása"
   }
 }

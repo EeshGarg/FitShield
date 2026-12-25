@@ -1033,5 +1033,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Bu parol iborasida kodlab bo‘lmaydigan belgi bor. Boshqa parol iborasidan foydalaning."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu qurilmada qayd etilmagan"
+  },
+  "androidRecapCopy": {
+    "message": "Xulosani nusxalash"
   }
 }

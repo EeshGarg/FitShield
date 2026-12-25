@@ -850,5 +850,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "그 암호 문구에는 인코딩할 수 없는 문자가 있습니다. 다른 암호 문구를 사용하세요."
+  },
+  "androidRecapNotRecorded": {
+    "message": "이 기기에 기록되지 않음"
+  },
+  "androidRecapCopy": {
+    "message": "요약 복사"
   }
 }

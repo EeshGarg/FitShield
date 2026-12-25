@@ -772,5 +772,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Fraza secretă conține un caracter care nu poate fi codificat. Folosește altă frază secretă."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Neînregistrat pe acest dispozitiv"
+  },
+  "androidRecapCopy": {
+    "message": "Copiază rezumatul"
   }
 }

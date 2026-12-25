@@ -1021,5 +1021,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "May character ang passphrase na iyon na hindi ma-encode. Gumamit ng ibang passphrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Hindi naitala sa device na ito"
+  },
+  "androidRecapCopy": {
+    "message": "Kopyahin ang recap"
   }
 }

@@ -1030,5 +1030,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ওই পাসফ্রেজে এমন একটি অক্ষর আছে যা এনকোড করা যায় না। অন্য একটি পাসফ্রেজ ব্যবহার করুন।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "এই ডিভাইসে রেকর্ড করা হয়নি"
+  },
+  "androidRecapCopy": {
+    "message": "সারসংক্ষেপ কপি করুন"
   }
 }

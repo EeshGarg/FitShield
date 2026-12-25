@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Ai frazëkalim përmban një karakter që nuk mund të kodohet. Përdor një frazëkalim tjetër."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nuk është regjistruar në këtë pajisje"
+  },
+  "androidRecapCopy": {
+    "message": "Kopjo përmbledhjen"
   }
 }

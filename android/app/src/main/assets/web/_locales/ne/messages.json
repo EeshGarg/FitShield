@@ -1021,5 +1021,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "त्यो पासफ्रेजमा इन्कोड गर्न नमिल्ने अक्षर छ। अर्को पासफ्रेज प्रयोग गर्नुहोस्।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "यो उपकरणमा रेकर्ड गरिएको छैन"
+  },
+  "androidRecapCopy": {
+    "message": "सारांश कपी गर्नुहोस्"
   }
 }

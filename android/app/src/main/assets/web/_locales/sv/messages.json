@@ -775,5 +775,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Den lösenfrasen innehåller ett tecken som inte kan kodas. Använd en annan lösenfras."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Inte registrerat på den här enheten"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiera sammanfattning"
   }
 }

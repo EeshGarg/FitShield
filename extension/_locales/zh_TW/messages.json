@@ -844,5 +844,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "該密碼短語包含無法編碼的字元。請使用其他密碼短語。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "未在此裝置上記錄"
+  },
+  "androidRecapCopy": {
+    "message": "複製摘要"
   }
 }

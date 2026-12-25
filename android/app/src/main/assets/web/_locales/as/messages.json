@@ -1000,5 +1000,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "সেই পাছফ্ৰেজত এনকোড কৰিব নোৱাৰা এটা আখৰ আছে। এটা পৃথক পাছফ্ৰেজ ব্যৱহাৰ কৰক।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "এই ডিভাইচত ৰেকৰ্ড কৰা হোৱা নাই"
+  },
+  "androidRecapCopy": {
+    "message": "সাৰাংশ কপি কৰক"
   }
 }

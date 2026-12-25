@@ -775,5 +775,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Den passfrasen inneholder et tegn som ikke kan kodes. Bruk en annen passfrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ikke registrert på denne enheten"
+  },
+  "androidRecapCopy": {
+    "message": "Kopier oppsummering"
   }
 }

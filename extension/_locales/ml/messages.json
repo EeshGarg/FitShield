@@ -1030,5 +1030,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "ആ പാസ്‌ഫ്രേസിൽ എൻകോഡ് ചെയ്യാനാകാത്ത ഒരു പ്രതീകമുണ്ട്. മറ്റൊരു പാസ്‌ഫ്രേസ് ഉപയോഗിക്കുക."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ഈ ഉപകരണത്തിൽ രേഖപ്പെടുത്തിയിട്ടില്ല"
+  },
+  "androidRecapCopy": {
+    "message": "സംഗ്രഹം പകർത്തുക"
   }
 }

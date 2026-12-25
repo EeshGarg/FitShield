@@ -838,5 +838,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Cette phrase secrète contient un caractère qui ne peut pas être encodé. Utilisez une autre phrase secrète."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Non enregistré sur cet appareil"
+  },
+  "androidRecapCopy": {
+    "message": "Copier le récapitulatif"
   }
 }

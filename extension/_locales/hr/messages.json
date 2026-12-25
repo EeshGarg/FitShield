@@ -769,5 +769,11 @@
   },
   "backupError_passphraseInvalid": {
     "message": "Ta zaporka sadrži znak koji se ne može kodirati. Upotrijebite drugu zaporku."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nije zabilježeno na ovom uređaju"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiraj sažetak"
   }
 }
