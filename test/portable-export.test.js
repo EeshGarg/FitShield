@@ -59,14 +59,14 @@ test("unrecorded figures are empty cells, recorded zero stays 0, rows sort by da
       { day: "2026-03-02", interruptions: 4, left: 0 },
       { day: "2026-03-01", interruptions: 1, continued: 1, passesUsed: 1, alternativesViewed: 2, alternativesSelected: 1, alternativesMade: 1, left: 0 },
       { day: "bad" }, null, { day: 5 },
-      { day: "2026-03-03", interruptions: -3, left: "7", continued: NaN }
+      { day: "2026-03-03", interruptions: -3, left: "7", continued: NaN, passesUsed: "x" }
     ] }
   }, new Date(2026, 5, 1));
   const rows = parseCsv(files["stats-history.csv"]);
   assert.deepEqual(rows[0], HIST_HEADER);
   assert.deepEqual(rows[1], ["2026-03-01", "1", "0", "1", "1", "2", "1", "1"]);
   assert.deepEqual(rows[2], ["2026-03-02", "4", "0", "", "", "", "", ""]);
-  assert.deepEqual(rows[3], ["2026-03-03", "", "", "", "", "", "", ""]);
+  assert.deepEqual(rows[3], ["2026-03-03", "", "7", "", "", "", "", ""], "a numeric string counts like the engine; negative, NaN and non-numeric stay empty");
   assert.equal(rows.length, 4);
 });
 
