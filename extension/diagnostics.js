@@ -180,6 +180,36 @@ function renderError(error) {
   setText("v-sw", tOr("diagValueNotResponding", "Not responding"), "bad");
 }
 
+// Only a page of this extension may be linked from here; anything else in the
+// answer (javascript:, https:, another extension) renders no link.
+function ownPageUrl(value) {
+  try {
+    if (typeof value !== "string" || !value) {
+      return "";
+    }
+    const api = typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getURL
+      ? chrome
+      : (typeof browser !== "undefined" && browser.runtime && browser.runtime.getURL ? browser : null);
+    if (!api) {
+      return "";
+    }
+    // Non-special schemes (chrome-extension:, moz-extension:) have an opaque
+    // origin in URL, so compare the "scheme://id/" prefix the shim hands out.
+    const base = String(api.runtime.getURL(""));
+    if (!/^[a-z][a-z0-9+.-]*:\/\/[^/?#@]+\/$/i.test(base) || /^https?:/i.test(base)) {
+      return "";
+    }
+    return value.startsWith(base) && new URL(value).href.startsWith(base) ? value : "";
+  } catch (error) {
+    return "";
+  }
+}
+
+// Worker text is shown only when it really is text.
+function textOnly(value) {
+  return typeof value === "string" ? value : "";
+}
+
 function render(d) {
   if (!d || !d.ok) {
     // A worker that answered with a failure has something to quote; one that
@@ -194,10 +224,11 @@ function render(d) {
 
   // The worker responded, so it is registered and alive.
   setText("v-sw", tOr("diagValueResponding", "Responding"), "ok");
+  const manifestName = textOnly(d.manifestName);
   const hasVersion = typeof d.manifestVersion === "string" && d.manifestVersion !== "";
   setText(
     "v-manifest",
-    hasVersion ? `${typeof d.manifestName === "string" && d.manifestName ? d.manifestName : "FitShield"} v${d.manifestVersion}` : "—",
+    hasVersion ? `${manifestName || "FitShield"} v${d.manifestVersion}` : "—",
     hasVersion ? "" : "warn"
   );
 
@@ -225,9 +256,10 @@ function render(d) {
   const blockUrlNode = el("v-blockurl");
   blockUrlNode.className = "value";
   blockUrlNode.replaceChildren();
-  if (d.blockPageUrl) {
+  const blockUrl = ownPageUrl(d.blockPageUrl);
+  if (blockUrl) {
     const link = document.createElement("a");
-    link.href = d.blockPageUrl;
+    link.href = blockUrl;
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = tOr("diagOpenBlockPage", "Open the block page");
@@ -250,7 +282,8 @@ function render(d) {
 
   if (d.dynamicRuleError) {
     healthy = false;
-    setText("v-rules", tOr("diagValueError", "Error: $1", [String(d.dynamicRuleError)]), "bad");
+    const ruleError = textOnly(d.dynamicRuleError);
+    setText("v-rules", ruleError ? tOr("diagValueError", "Error: $1", [ruleError]) : "—", "bad");
   } else {
     const rules = typeof d.dynamicRuleCount === "number" ? d.dynamicRuleCount : NaN;
     if (!Number.isFinite(rules)) {
@@ -264,8 +297,10 @@ function render(d) {
 
   if (d.lastError && d.lastError.message) {
     healthy = false;
-    const detail = d.lastError.detail ? ` (${d.lastError.detail})` : "";
-    setText("v-error", d.lastError.message + detail, "bad");
+    const message = textOnly(d.lastError.message);
+    const detailText = textOnly(d.lastError.detail);
+    const detail = detailText ? ` (${detailText})` : "";
+    setText("v-error", message ? message + detail : "—", "bad");
   } else {
     setText("v-error", tOr("diagValueNone", "None"), "ok");
   }
@@ -304,12 +339,20 @@ function render(d) {
   }
 }
 
+let refreshSeq = 0;
+
 async function refresh() {
+  const seq = ++refreshSeq;
   let d;
   try {
     d = await ask({ type: "getDiagnostics" });
   } catch (error) {
-    renderError(error);
+    if (seq === refreshSeq) {
+      renderError(error);
+    }
+    return;
+  }
+  if (seq !== refreshSeq) {
     return;
   }
   // A fault while drawing an answer that DID arrive is a page fault, never a

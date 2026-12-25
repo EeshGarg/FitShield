@@ -81,14 +81,14 @@ test("guard: a worker that never answers ends in the not-responding state, not a
   assert.equal(p.el("banner").hidden, false);
 });
 
-test("block-page link only ever points at an extension page", { todo: "breaker-26: diagnostics.js:~203 link.href = d.blockPageUrl accepts javascript:/https: from the answer" }, async () => {
+test("block-page link only ever points at an extension page", async () => {
   const p = diag({ answer: reply(healthy({ blockPageUrl: "javascript:alert(1)" })) });
   await settle(8);
   const link = p.el("v-blockurl").children[0];
   assert.ok(!link || !/^javascript:/i.test(link.href), "javascript: URL set on the link");
 });
 
-test("a stale Refresh answer cannot overwrite a newer one", { todo: "breaker-26: diagnostics.js refresh() has no sequence guard (testDomain has one)" }, async () => {
+test("a stale Refresh answer cannot overwrite a newer one", async () => {
   let slowCb = null;
   const p = diag({
     answer: (msg, cb, n) => {
@@ -106,7 +106,7 @@ test("a stale Refresh answer cannot overwrite a newer one", { todo: "breaker-26:
   assert.equal(p.el("banner").textContent, newer, "older answer repainted the page");
 });
 
-test("non-string worker fields never print [object Object]", { todo: "breaker-26: diagnostics.js render() concatenates lastError.message/detail, dynamicRuleError without String-checking" }, async () => {
+test("non-string worker fields never print [object Object]", async () => {
   const p = diag({ answer: reply(healthy({ lastError: { message: { a: 1 }, detail: { b: 2 } } })) });
   await settle(8);
   assert.doesNotMatch(p.el("v-error").textContent, /\[object Object\]/);
@@ -155,25 +155,25 @@ test("guard: hostile stored theme values never reach a CSS property as injection
   }
 });
 
-test("entry date/title/version that are not strings print as text, not [object Object]", { todo: "breaker-26: whats-new.js:~143,~151,~129 date/title/version are written without a type check (changes[] has one)" }, async () => {
+test("entry date/title/version that are not strings print as text, not [object Object]", async () => {
   const w = whatsNew({ changelog: { entries: [{ version: { a: 1 }, date: { y: 2026 }, title: { t: 1 }, changes: ["ok"] }] } });
   await settle(10);
   assert.ok(!w.texts().some((t) => /\[object Object\]/.test(t)), JSON.stringify(w.texts()));
 });
 
-test("an entry without a version is not labelled 'vundefined'", { todo: "breaker-26: whats-new.js passes entry.version straight into whatsNewVersion" }, async () => {
+test("an entry without a version is not labelled 'vundefined'", async () => {
   const w = whatsNew({ changelog: { entries: [{ changes: ["x"] }] } });
   await settle(10);
   assert.ok(!w.texts().some((t) => /undefined/.test(t)), JSON.stringify(w.texts()));
 });
 
-test("a changelog response the browser flagged !ok does not consume the update notice", { todo: "breaker-26: whats-new.js init() never checks response.ok; {entries:[]}/error JSON marks the version seen" }, async () => {
+test("a changelog response the browser flagged !ok does not consume the update notice", async () => {
   const w = whatsNew({ changelog: null, store: { lastSeenVersion: "0.9" }, fetchImpl: async () => ({ ok: false, status: 500, json: async () => ({}) }) });
   await settle(10);
   assert.equal(w.store.lastSeenVersion, "0.9");
 });
 
-test("an unreadable manifest never writes an empty lastSeenVersion", { todo: "breaker-26: whats-new.js currentVersion falls back to '' then storage.set({lastSeenVersion:''}); also badges an entry whose version is ''" }, async () => {
+test("an unreadable manifest never writes an empty lastSeenVersion", async () => {
   const w = whatsNew({ changelog: { entries: [{ version: "", changes: ["x"] }] }, store: { lastSeenVersion: "0.9" }, manifestThrows: true });
   await settle(10);
   assert.equal(w.store.lastSeenVersion, "0.9");
@@ -199,7 +199,7 @@ function recapCtx() {
   const ctx = vm.createContext({
     t: (k) => k, popupRecapNotice: notice, popupRecapGrid: grid, popupRecap: { hidden: true },
     document: { createElement: () => ({ textContent: "" }), body: { appendChild() {} } },
-    String, Number, Math
+    String, Number, Math, setTimeout, clearTimeout, Promise, Error
   });
   vm.runInContext(figures + "\nvar currentRecap = null;\n" + render + "\n" + fns.replace("let currentRecap = null;", ""), ctx);
   return { ctx, notice, grid };
@@ -220,16 +220,16 @@ test("guard: missing clipboard / rejecting writeText fall back; both failing rep
   assert.equal(await run(ctx, `writeClipboardText("x", rej, no)`), false);
 });
 
-test("a clipboard write that never settles ends in an error notice", { todo: "breaker-26: popup.js writeClipboardText awaits writeText with no deadline; button silently does nothing, no fallback" }, async () => {
+test("a clipboard write that never settles ends in an error notice", async () => {
   const { ctx, notice } = recapCtx();
   ctx.navigator = { clipboard: { writeText: () => new Promise(() => {}) } };
   run(ctx, `currentRecap = ${JSON.stringify(GOOD)};`);
-  const r = await race(run(ctx, "copyRecap()"), 300);
-  assert.equal(r, "done", "copyRecap still pending after 300ms");
+  const r = await race(run(ctx, "copyRecap()"), 3000);
+  assert.equal(r, "done", "copyRecap still pending after the deadline");
   assert.notEqual(notice.textContent, "");
 });
 
-test("the legacy path removes its textarea even when execCommand throws", { todo: "breaker-26: popup.js writeClipboardText skips area.remove() when execCommand throws, leaking a node per click" }, async () => {
+test("the legacy path removes its textarea even when execCommand throws", async () => {
   const { ctx } = recapCtx();
   const live = new Set();
   ctx.doc = {
@@ -241,7 +241,7 @@ test("the legacy path removes its textarea even when execCommand throws", { todo
   assert.equal(live.size, 0, "textarea left in the document");
 });
 
-test("rapid double click: the last click's outcome is what stays on screen", { todo: "breaker-26: popup.js copyRecap has no latest-wins guard; a slow first failure overwrites a later success" }, async () => {
+test("rapid double click: the last click's outcome is what stays on screen", async () => {
   const { ctx, notice } = recapCtx();
   let n = 0;
   ctx.navigator = {
@@ -259,7 +259,7 @@ test("rapid double click: the last click's outcome is what stays on screen", { t
   assert.doesNotMatch(notice.textContent, /Could not copy/, "success was replaced by the earlier failure");
 });
 
-test("a repeated successful copy is re-announced (the live region is cleared first)", { todo: "breaker-26: popup.js copyRecap writes identical text on the second click, so the polite live region says nothing" }, async () => {
+test("a repeated successful copy is re-announced (the live region is cleared first)", async () => {
   const { ctx, notice } = recapCtx();
   ctx.navigator = { clipboard: { writeText: async () => {} } };
   run(ctx, `currentRecap = ${JSON.stringify(GOOD)};`);
@@ -275,13 +275,13 @@ test("guard: copy text keeps exactly six lines for engine-shaped recaps", () => 
   assert.equal(run(ctx, "buildRecapText(r)").split("\n").length, 6);
 });
 
-test("renderRecap survives an activity recap with no totals object", { todo: "breaker-26: popup.js renderRecap reads recap.totals[event] unguarded; buildRecapText guards the same field" }, () => {
+test("renderRecap survives an activity recap with no totals object", () => {
   const { ctx } = recapCtx();
   ctx.s = { recap: { hasActivity: true }, recapEnabled: true };
   assert.doesNotThrow(() => run(ctx, "renderRecap(s)"));
 });
 
-test("an unrecorded figure is not drawn as 0 on screen while the copy says 'not recorded'", { todo: "breaker-26: popup.js renderRecap uses String(totals[event] || 0); buildRecapText says Not recorded" }, () => {
+test("an unrecorded figure is not drawn as 0 on screen while the copy says 'not recorded'", () => {
   const { ctx, grid } = recapCtx();
   ctx.s = { recap: { hasActivity: true, totals: { interruptions: 2 } }, recapEnabled: true };
   run(ctx, "renderRecap(s)");
