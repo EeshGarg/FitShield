@@ -97,9 +97,7 @@ test("import failure log does not include the exception (org.json messages embed
     assert.doesNotMatch(m[0], /,\s*it\)/);
   });
 
-test("a second tap on Import while the picker is open does not launch a second picker",
-  { todo: "breaker-28: no in-flight guard in app.js importBtn handler (line ~1241), WebAppBridge.importSettings or MainActivity.requestImportSettings; each tap calls importLauncher.launch again" },
-  () => {
+test("a second tap on Import while the picker is open does not launch a second picker", () => {
     const jsGuard = /importBtn[\s\S]{0,300}(disabled|inFlight|pending|busy)/.test(appJs);
     const ktGuard = /importPending|importInFlight|pendingImport|launching/i.test(main);
     assert.ok(jsGuard || ktGuard);
