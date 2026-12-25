@@ -88,10 +88,12 @@
     const known = NATIVE_FAILURES[reason];
     return known ? tr(known[0], known[1]) : tr("androidFailureGeneric", "Something went wrong. Try again.");
   }
+  const PAGE_REPORTED = new Set(["saveTextFile", "setWorkoutActive", "setWorkoutRest", "setWorkoutRestText"]);
   function onNativeResult(detail) {
     if (!detail || typeof detail !== "object") return;
     if (detail.ok === false) {
       if (detail.reason === "cancelled") return;   // the user backed out: not an error
+      if (PAGE_REPORTED.has(detail.action)) return; // workout/save results are shown by workout/fossfit.js
       toast(nativeFailureText(detail.reason, detail.action), "error");
     }
     // Successes (export saved, import done) are shown natively; the page does not

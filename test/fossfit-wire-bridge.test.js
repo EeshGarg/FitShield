@@ -283,3 +283,24 @@ test('Back button: one history entry per tab change, popstate restores the tab, 
   startWith(d, ['barbell-bench-press']);
   const e = boot(ls, { history: h2 }); assert.match(e.main(), /Workout in progress/); assert.equal(JSON.stringify(h2.state), '{"fx":"workout"}');
 });
+
+test('app.js: workout/save failures are not toasted generically (fossfit.js reports them once); other failures still toast', () => {
+  const src = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');
+  const set = src.match(/const PAGE_REPORTED = new Set\([^;]+;/)[0];
+  const fn = src.match(/function onNativeResult\(detail\) \{[\s\S]*?\n  \}\n/)[0];
+  const toasts = [];
+  const ctx = { toast: (m, k) => toasts.push([m, k]), nativeFailureText: (r, a) => a + ':' + r };
+  vm.createContext(ctx);
+  vm.runInContext(set + '\n' + fn + '\nthis.onNativeResult = onNativeResult;', ctx);
+  ['saveTextFile', 'setWorkoutActive', 'setWorkoutRest', 'setWorkoutRestText'].forEach((action) => ctx.onNativeResult({ action, ok: false, reason: 'busy' }));
+  assert.equal(toasts.length, 0, 'page-reported actions: no generic toast');
+  ctx.onNativeResult({ action: 'exportSettings', ok: false, reason: 'no_handler' });
+  ctx.onNativeResult({ action: 'setAppBlock', ok: false, reason: 'x' });
+  assert.equal(toasts.length, 2, 'blocker actions still toast');
+  ctx.onNativeResult({ action: 'exportSettings', ok: false, reason: 'cancelled' });
+  assert.equal(toasts.length, 2);
+  // fossfit side: one failed save, one announcement
+  const a = boot(memLocalStorage(), { bridge: makeBridge({ save: () => JSON.stringify({ action: 'saveTextFile', ok: false, reason: 'too_large' }) }) });
+  a.click('nav', { view: 'settings' }); a.click('export-json'); a.nativeEvent({ action: 'saveTextFile', ok: false, reason: 'too_large' });
+  assert.equal(a.say().filter((m) => /5 MB/.test(m)).length, 1);
+});
