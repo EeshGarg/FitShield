@@ -215,15 +215,17 @@ test("regression: Android import never restores the accessibility-disclosure con
 test("regression: Android import is key-filtered, excludes device-local state and is size/count capped", () => {
   assert.match(importBody, /IMPORT_KEY_PATTERN\.matches\(key\)/);
   assert.match(importBody, /key in IMPORT_EXCLUDED_KEYS/);
-  assert.match(importBody, /readNBytesCompat\(MAX_IMPORT_BYTES \+ 1\)/, "must not read an unbounded file");
-  assert.match(importBody, /require\(bytes\.size <= MAX_IMPORT_BYTES\)/);
+  assert.match(importBody, /readNBytesCompat\(MAX_ENCRYPTED_IMPORT_BYTES \+ 1\)/, "must not read an unbounded file");
+  assert.match(importBody, /require\(bytes\.size <= importByteCap\(encrypted\)\)/);
   assert.match(importBody, /accepted\.size >= MAX_IMPORT_KEYS\) break/);
   assert.match(importBody, /optString\("_type"\) == "fitshield-settings-backup"/);
   // Read as a double: optInt would wrap a huge schema to 1 and let a newer format through.
   assert.match(importBody, /val schema = backup\.optDouble\("schema", 1\.0\)/);
   assert.match(importBody, /require\(schema <= IMPORT_MAX_SCHEMA\)/);
   assert.doesNotMatch(importBody, /optInt\("schema"/);
-  assert.match(mainActivity, /MAX_IMPORT_BYTES = 2 \* 1024 \* 1024/);
+  const sizes = fs.readFileSync(path.join(KT, "BackupSizes.kt"), "utf8");
+  assert.match(sizes, /MAX_IMPORT_BYTES = 2 \* 1024 \* 1024/, "plaintext keeps the 2 MiB cap");
+  assert.match(sizes, /MAX_ENCRYPTED_IMPORT_BYTES = 4 \* 1024 \* 1024/, "an encrypted envelope may be 4 MiB");
   for (const k of ["appUnlocks", "keepAliveEnabled", "passes", "siteBypasses"]) {
     assert.ok(settingsJson.includes(`"${k}"`), `${k} must be device-local`);
   }
