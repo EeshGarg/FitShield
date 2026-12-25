@@ -935,6 +935,30 @@ private fun backupCryptoTests() {
         val code = try { BackupCrypto.decrypt(env, "pw two"); "none" } catch (e: BackupCrypto.CryptoException) { e.code }
         yes(code == "wrongPassphraseOrCorrupt", "wrong passphrase code: $code")
     }
+    check("backup crypto: a leading BOM is stripped once, as the extension does before detecting an envelope") {
+        yes(BackupCrypto.stripBom("\uFEFF{\"format\":1}") == "{\"format\":1}", "BOM stripped")
+        yes(BackupCrypto.stripBom("\uFEFF\uFEFFx") == "\uFEFFx", "only one BOM")
+        yes(BackupCrypto.stripBom("{}") == "{}" && BackupCrypto.stripBom("") == "", "no BOM is unchanged")
+    }
+    check("backup crypto: header rules map an unknown version, KDF or cipher to unsupportedVersion") {
+        yes(BackupCrypto.headerError(1.0, "PBKDF2-SHA256", "AES-GCM-256") == null, "known header")
+        yes(BackupCrypto.headerError(2.0, "PBKDF2-SHA256", "AES-GCM-256") == "unsupportedVersion", "v2")
+        yes(BackupCrypto.headerError(null, "PBKDF2-SHA256", "AES-GCM-256") == "unsupportedVersion", "missing v")
+        yes(BackupCrypto.headerError(1.0, "scrypt", "AES-GCM-256") == "unsupportedVersion", "kdf")
+        yes(BackupCrypto.headerError(1.0, "PBKDF2-SHA256", null) == "unsupportedVersion", "cipher")
+    }
+    check("backup crypto: passphraseError applies the blank then lone-surrogate rule before any derivation") {
+        yes(BackupCrypto.passphraseError("   ") == "passphraseEmpty", "blank")
+        yes(BackupCrypto.passphraseError("a\uD800") == "passphraseInvalid", "lone surrogate")
+        yes(BackupCrypto.passphraseError("correct horse") == null, "fine")
+    }
+    check("backup crypto: an iteration count above the cap is refused before key derivation") {
+        val env = BackupCrypto.Envelope(BackupCrypto.MAX_ITERATIONS + 1, salt, iv, ByteArray(32))
+        val t0 = System.nanoTime()
+        val code = try { BackupCrypto.decrypt(env, "pw"); "none" } catch (e: BackupCrypto.CryptoException) { e.code }
+        yes(code == "invalidEnvelope", "code: $code")
+        yes((System.nanoTime() - t0) < 2_000_000_000L, "must not spend time deriving a key")
+    }
 }
 
 private fun statsHistoryTests() {

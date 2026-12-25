@@ -433,22 +433,51 @@ class WebAppBridge(host: AppCompatActivity) {
      *  "save as" dialog (Storage Access Framework) so the user gets a real file,
      *  falling back to the share sheet when no document provider exists. The
      *  final outcome (saved / shared / cancelled / failed) arrives as a
-     *  `fitshield:native-result` event. Permission-free; nothing is uploaded. */
+     *  `fitshield:native-result` event. Permission-free; nothing is uploaded.
+     *
+     *  [passphrase] empty: plaintext, as before. Non-empty: validated with the same
+     *  rules as [BackupCrypto] (`passphraseEmpty` for blank, `passphraseInvalid` for a lone
+     *  surrogate), then the JSON is encrypted off the main thread (600,000 PBKDF2
+     *  iterations, the extension's envelope) and saved as `*-encrypted.json`. The
+     *  passphrase is never stored or logged. A call while an export is running is ignored. */
     @JavascriptInterface
-    fun exportSettings(): String {
+    fun exportSettings(passphrase: String): String {
         val host = activity as? MainActivity ?: return report("exportSettings", false, "no_activity")
-        host.runOnUiThread { host.requestExportSettings() }
+        val code = if (passphrase.isEmpty()) null else BackupCrypto.passphraseError(passphrase)
+        if (code != null) return report("exportSettings", false, code)
+        host.runOnUiThread { host.requestExportSettings(passphrase) }
         return ok("exportSettings")
     }
 
     /** Import a JSON backup via the system document picker. The Activity handles
      *  the picker result, validates it, asks the user to confirm, merges the user settings into
      *  SharedPreferences, and reloads the UI.
-     *  Permission-free (Storage Access Framework): no storage permission needed. */
+     *  Permission-free (Storage Access Framework): no storage permission needed.
+     *  An encrypted backup is not imported here: the bytes are held in memory only and the
+     *  result `{action:"import",ok:true,status:"needs_passphrase"}` asks the page for a passphrase
+     *  ([importWithPassphrase] or [cancelImport]). A second call while one runs is ignored. */
     @JavascriptInterface
     fun importSettings(): String {
         val host = activity as? MainActivity ?: return report("importSettings", false, "no_activity")
         host.runOnUiThread { host.requestImportSettings() }
+        return ok("importSettings")
+    }
+
+    /** Decrypt the held encrypted backup with [passphrase] (off the main thread) and import it.
+     *  Failure codes are the BackupCrypto codes; `wrongPassphraseOrCorrupt` keeps the held bytes
+     *  so the user can retry, anything else clears them. */
+    @JavascriptInterface
+    fun importWithPassphrase(passphrase: String): String {
+        val host = activity as? MainActivity ?: return report("importSettings", false, "no_activity")
+        host.runOnUiThread { host.importWithPassphrase(passphrase) }
+        return ok("importSettings")
+    }
+
+    /** Drop the held encrypted backup; a decrypt still running will not apply. */
+    @JavascriptInterface
+    fun cancelImport(): String {
+        val host = activity as? MainActivity ?: return ok("importSettings")
+        host.runOnUiThread { host.cancelHeldImport() }
         return ok("importSettings")
     }
 
@@ -511,10 +540,11 @@ class WebAppBridge(host: AppCompatActivity) {
         internal var lastResultJson: String = ""
 
         /** The one JSON shape every result takes; see the contract above. */
-        internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList()): String =
+        internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList(), status: String? = null): String =
             JSONObject().put("action", action).put("ok", ok).apply {
                 if (reason != null) put("reason", reason)
                 if (count != null) put("count", count)
+                if (status != null) put("status", status)
                 // Settings from the other platform that this device could not carry exactly.
                 if (notCarried.isNotEmpty()) put("notCarried", org.json.JSONArray(notCarried))
             }.toString()

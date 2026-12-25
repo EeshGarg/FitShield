@@ -67,20 +67,17 @@ test("guard: no secret-bearing console.log in app.js; Log.d is DEBUG-gated", () 
 // ---- defects --------------------------------------------------------------
 
 test("an encrypted extension backup is recognised on import, not reported as 'not a valid backup'",
-  { todo: "breaker-28: MainActivity.importSettingsFrom has no encrypted-envelope branch; fitshield-backup-encrypted files fall to invalid_backup" },
   () => {
     assert.match(main, /fitshield-backup-encrypted|BackupCrypto/);
   });
 
 test("BackupCrypto is reachable from the shipped app (not test-only dead code)",
-  { todo: "breaker-28: BackupCrypto.kt is referenced only by android/logic LogicTests.kt; no app code, bridge method or passphrase UI calls it, so Android can neither export nor import an encrypted backup" },
   () => {
     const used = fs.readdirSync(JAVA).filter((f) => f !== "BackupCrypto.kt").some((f) => /BackupCrypto/.test(read(path.join(JAVA, f))));
     assert.ok(used);
   });
 
 test("import file read and export write+verify do not run on the UI thread",
-  { todo: "breaker-28: importSettingsFrom (openInputStream up to 2 MB) and onExportDestinationChosen (writeVerified, read-back) run directly in the ActivityResult callback on the main thread; a slow cloud SAF provider can ANR" },
   () => {
     const imp = body(main, /private fun importSettingsFrom/);
     const exp = body(main, /private fun onExportDestinationChosen/);
@@ -90,7 +87,6 @@ test("import file read and export write+verify do not run on the UI thread",
   });
 
 test("import failure log does not include the exception (org.json messages embed file text) in release builds",
-  { todo: "breaker-28: MainActivity.kt Log.w(\"FitShieldWeb\", \"Import failed\", it) is ungated; JSONObject parse errors quote the file's content into logcat" },
   () => {
     const m = /Log\.w\("FitShieldWeb", "Import failed"[^\n]*/.exec(main);
     assert.ok(m);
@@ -98,7 +94,6 @@ test("import failure log does not include the exception (org.json messages embed
   });
 
 test("a second tap on Import while the picker is open does not launch a second picker",
-  { todo: "breaker-28: no in-flight guard in app.js importBtn handler (line ~1241), WebAppBridge.importSettings or MainActivity.requestImportSettings; each tap calls importLauncher.launch again" },
   () => {
     const jsGuard = /importBtn[\s\S]{0,300}(disabled|inFlight|pending|busy)/.test(appJs);
     const ktGuard = /importPending|importInFlight|pendingImport|launching/i.test(main);
