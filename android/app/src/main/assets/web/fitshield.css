@@ -147,3 +147,68 @@ footer { color:var(--muted); font-size:.74rem; text-align:center; margin-top:12p
   border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(0,0,0,.4); font-size: 14px; line-height: 1.4; }
 .native-toast:empty { display: none; }
 .native-toast[data-kind="error"] { border-color: #ff8a80; }
+
+/* ============================================================================
+   FossFit shell (workout tracker). Original layout on the shared tokens above
+   (--bg --panel-soft --text --muted --accent --accent-text --border --radius),
+   so themes, dark/light and the user's accent/contrast all carry over.
+   Every control is at least 48 x 48 CSS px (= 48 dp at the WebView's 1:1 scale).
+   ============================================================================ */
+body.foss { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+body.foss .native-toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+.foss-view[hidden], .fx-banner[hidden], .fx-dialog-wrap[hidden] { display: none; }
+.foss-view { outline: none; }
+.foss-section { margin: 16px 0 8px; font-size: 1.15rem; }
+.foss-view h1 { font-size: 1.4rem; margin: 4px 0 8px; }
+.foss-view h2 { font-size: 1.05rem; margin: 0; }
+.foss-view h3 { font-size: .95rem; margin: 12px 0 6px; }
+.foss-view button, .foss-view input:not([type=checkbox]):not([type=radio]), .foss-view select, .foss-view textarea { min-height: 48px; min-width: 48px; }
+.foss-view textarea { font: inherit; width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border); color: var(--text); background: var(--panel-soft); }
+.foss-view button.danger { color: color-mix(in srgb, #e5484d 55%, var(--text)); }
+.fx-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.fx-row.between { justify-content: space-between; flex-wrap: nowrap; }
+.fx-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin: 12px 0;
+  background: linear-gradient(180deg, var(--glass-bloom), transparent 45%), var(--panel-soft); box-shadow: inset 0 1px 0 var(--glass-hi); }
+.fx-card.fx-ss { border-inline-start: 5px solid var(--accent); }
+.fx-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.fx-list > li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding: 8px 0; }
+.fx-list > li:first-child { border-top: 0; }
+.fx-field { display: block; margin: 8px 0; flex: 1 1 140px; }
+.fx-field > span { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+.fx-field input[type=text], .fx-field input[type=search], .fx-field select, .fx-field input[type=file] { width: 100%; }
+.fx-num { width: 5.2rem; text-align: end; }
+.fx-tag { display: inline-block; font-size: .78rem; border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; color: var(--muted); margin: 0; }
+.fx-pr { display: inline-block; border-radius: 8px; padding: 2px 9px; font-weight: 700; font-size: .85rem; color: var(--accent-text); background: var(--accent-soft); }
+.fx-sets { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.fx-sets th { text-align: start; font-size: .75rem; color: var(--muted); font-weight: 600; padding: 2px 4px; }
+.fx-sets td { padding: 3px 2px; vertical-align: middle; }
+.fx-sets tr.done td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.fx-inputs { display: flex; align-items: center; gap: 4px; }
+.fx-type { padding: 0; width: 48px; font-weight: 800; }
+.fx-check { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: 0; }
+.fx-check input { width: 28px; height: 28px; margin: 0; accent-color: var(--accent); }
+.fx-check-row { display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 0; color: var(--text); font-size: .9rem; }
+.fx-check-row input { width: 24px; height: 24px; accent-color: var(--accent); }
+.fx-rest { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; margin: 8px 0; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--bg); }
+.fx-clock { font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 800; min-width: 4.5ch; }
+.fx-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 8px; margin: 8px 0; }
+.fx-stats > div { border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; background: var(--panel-soft); }
+.fx-stats dt { font-size: .76rem; color: var(--muted); } .fx-stats dd { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.fx-fig { margin: 12px 0; } .fx-fig figcaption { color: var(--muted); font-size: .8rem; }
+svg.chart { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-soft); }
+svg.chart .grid { stroke: var(--border); stroke-width: 1; }
+svg.chart .axis { fill: var(--muted); font-size: 11px; }
+svg.chart .line { stroke: var(--accent); stroke-width: 2.5; }
+svg.chart .dot, svg.chart .bar { fill: var(--accent); }
+progress { accent-color: var(--accent); width: 6rem; vertical-align: middle; }
+.fx-banner { margin: 8px 0; padding: 10px 12px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel-soft); }
+.fx-banner.err { border-color: #ff8a80; }
+.fx-resume { margin: 0 0 8px; }
+.fx-dialog-wrap { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(3,6,10,.6); }
+.fx-dialog { max-width: 420px; width: 100%; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; background: var(--bg); color: var(--text); }
+#fossNav { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; display: flex; justify-content: space-around; gap: 2px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg); border-top: 1px solid var(--border); }
+#fossNav button { position: relative; flex: 1; min-height: 56px; min-width: 48px; padding: 6px 2px; border-radius: 12px; font-size: .78rem; background: transparent; color: var(--muted); box-shadow: none; border: 0; }
+#fossNav button[aria-current="page"] { color: var(--accent-text); background: var(--accent-soft); }
+#fossNav .fx-dot { position: absolute; top: 8px; inset-inline-end: 22%; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+@media (forced-colors: active) { .fx-card, .fx-stats > div, #fossNav button[aria-current="page"] { border: 1px solid CanvasText; } }

@@ -45,7 +45,7 @@
     .disclosure-card .row button { flex:1 1 160px; }
   </style>
 </head>
-<body>
+<body class="foss">
   <!-- Context-aware accent lighting layer (warms up when filtering is On) -->
   <div id="accentGlow" aria-hidden="true"></div>
 
@@ -100,6 +100,18 @@
     </div>
   </div>
 
+  <!--
+    FossFit shell (experiment branch): the workout tracker is the app's front door and the
+    FitShield blocker lives under Settings. Workout views render into #fossMain
+    (workout/fossfit.js); the blocker dashboard below is the original markup, moved inside
+    #settingsView with every id and handler unchanged.
+  -->
+  <div id="fossBanner" class="fx-banner" hidden></div>
+  <main id="fossMain" class="foss-view" tabindex="-1"></main>
+  <div id="fossDialog" class="fx-dialog-wrap" hidden></div>
+  <div id="fossStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <div id="settingsView" class="foss-view" hidden>
   <header>
     <img src="icon-128.png" alt="FitShield" data-i18n-alt="appName">
     <h1 data-i18n="appName">FitShield</h1>
@@ -112,6 +124,11 @@
     extension.
   -->
   <p class="sub" data-i18n="androidAppTagline">Stay mindful of food delivery and fast-food ordering.</p>
+
+  <!-- Workout settings (units, rest, backup) are rendered here by workout/fossfit.js. -->
+  <div id="fossSettings"></div>
+
+  <h2 id="blockerHeading" class="foss-section">FitShield blocker</h2>
 
   <!-- Dashboard / status -->
   <div class="panel" data-tilt>
@@ -359,6 +376,9 @@
   </div>
 
   <footer><span id="footerVersion"></span> · <span data-i18n="androidFooterTail">Local-only · Android preview</span></footer>
+  </div>
+
+  <nav id="fossNav" aria-label="Sections"></nav>
 
   <!-- Feedback for native actions (save, export, import, open settings). Always
        present so assistive tech registers the live region before it is written. -->
@@ -370,5 +390,19 @@
   <!-- currency.js is gone with the estimate it existed to format. -->
   <script src="theme.js"></script>
   <script src="app.js"></script>
+  <!-- FossFit workout UI: local scripts only, no network. -->
+  <script src="workout/lib/i18n.js"></script>
+  <script src="workout/lib/units.js"></script>
+  <script src="workout/lib/exercises.js"></script>
+  <script src="workout/lib/schema.js"></script>
+  <script src="workout/lib/models.js"></script>
+  <script src="workout/lib/migrate.js"></script>
+  <script src="workout/lib/stats.js"></script>
+  <script src="workout/lib/timer.js"></script>
+  <script src="workout/lib/session.js"></script>
+  <script src="workout/lib/portability.js"></script>
+  <script src="workout/lib/storage.js"></script>
+  <script src="workout/lib/charts.js"></script>
+  <script src="workout/fossfit.js"></script>
 </body>
 </html>
