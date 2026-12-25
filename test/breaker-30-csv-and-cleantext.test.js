@@ -106,9 +106,7 @@ test("a 10 MB cell is capped to 4096 characters and a split surrogate pair becom
   assert.equal(/[\ud800-\udfff]/.test(odd.replace(/[\ud800-\udbff][\udc00-\udfff]/g, "")), false);
 });
 
-test("breaker-30: the CSV day table counts a numeric-string statistic the engine counts", {
-  todo: "breaker-30: backup.js:1049-1052 requires typeof value === 'number' while the engine's normalizeStatHistory (which the comment says it mirrors) accepts numeric strings: {day, passesUsed:'5'} is 5 in the recap and an empty cell in stats-history.csv"
-}, () => {
+test("breaker-30: the CSV day table counts a numeric-string statistic the engine counts", () => {
   const history = [{ day: "2026-03-01", passesUsed: "5", interruptions: 2 }];
   const engine = core.normalizeStatHistory(history, NOW)[0];
   const row = parseCsv(backup.exportCsv({ stats: { history } }, NOW).files["stats-history.csv"])[1];

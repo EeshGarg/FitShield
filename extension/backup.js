@@ -1049,8 +1049,11 @@
         const into = byDay.get(day) || {};
         CSV_STAT_COLUMNS.forEach((key) => {
           const value = Object.prototype.hasOwnProperty.call(entry, key) ? entry[key] : undefined;
-          if (typeof value === "number" && Number.isFinite(value) && value >= 0) {
-            into[key] = Math.min(1e9, (into[key] || 0) + Math.floor(value));
+          // Same coercion as the engine's normalizeStatTotals (Number(), so a numeric
+          // string counts); NaN, negative and infinite values are dropped.
+          const count = value === undefined ? NaN : Number(value);
+          if (Number.isFinite(count) && count >= 0) {
+            into[key] = Math.min(1e9, (into[key] || 0) + Math.floor(count));
           }
         });
         byDay.set(day, into);
