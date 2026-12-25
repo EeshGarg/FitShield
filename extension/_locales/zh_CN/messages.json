@@ -820,5 +820,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "无法读取你保存的设置。正在显示默认设置。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "未在此设备上记录"
+  },
+  "androidRecapCopy": {
+    "message": "复制摘要"
   }
 }

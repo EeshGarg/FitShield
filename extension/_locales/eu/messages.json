@@ -730,5 +730,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ezin izan dira gordetako ezarpenak irakurri. Lehenetsiak erakusten ari dira."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ez da gailu honetan erregistratu"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiatu laburpena"
   }
 }

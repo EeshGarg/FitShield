@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "আপনার সংরক্ষিত সেটিংস পড়া যায়নি। ডিফল্ট দেখানো হচ্ছে।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "এই ডিভাইসে রেকর্ড করা হয়নি"
+  },
+  "androidRecapCopy": {
+    "message": "সারসংক্ষেপ কপি করুন"
   }
 }

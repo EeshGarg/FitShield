@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Сакталган орнотууларды окуу мүмкүн болгон жок. Демейки орнотуулар көрсөтүлүүдө."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Бул түзмөктө жазылган эмес"
+  },
+  "androidRecapCopy": {
+    "message": "Жыйынтыкты көчүрүү"
   }
 }

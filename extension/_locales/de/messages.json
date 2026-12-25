@@ -1009,5 +1009,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Deine gespeicherten Einstellungen konnten nicht gelesen werden. Es werden die Standardeinstellungen angezeigt."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Auf diesem Gerät nicht erfasst"
+  },
+  "androidRecapCopy": {
+    "message": "Rückblick kopieren"
   }
 }

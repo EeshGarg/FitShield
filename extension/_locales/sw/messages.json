@@ -1009,5 +1009,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Imeshindwa kusoma mipangilio yako iliyohifadhiwa. Inaonyesha mipangilio chaguomsingi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Haijarekodiwa kwenye kifaa hiki"
+  },
+  "androidRecapCopy": {
+    "message": "Nakili muhtasari"
   }
 }

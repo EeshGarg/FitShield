@@ -805,5 +805,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "சேமித்த அமைப்புகளைப் படிக்க முடியவில்லை. இயல்புநிலை காட்டப்படுகிறது."
+  },
+  "androidRecapNotRecorded": {
+    "message": "இந்தச் சாதனத்தில் பதிவாகவில்லை"
+  },
+  "androidRecapCopy": {
+    "message": "சுருக்கத்தை நகலெடு"
   }
 }

@@ -733,5 +733,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Kunne ikke læse dine gemte indstillinger. Viser standardindstillinger."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ikke registreret på denne enhed"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiér oversigt"
   }
 }

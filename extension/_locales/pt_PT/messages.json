@@ -727,5 +727,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Não foi possível ler as suas definições guardadas. A mostrar as predefinições."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Não registado neste dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copiar resumo"
   }
 }

@@ -736,5 +736,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Setările salvate nu au putut fi citite. Se afișează setările implicite."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Neînregistrat pe acest dispozitiv"
+  },
+  "androidRecapCopy": {
+    "message": "Copiază rezumatul"
   }
 }

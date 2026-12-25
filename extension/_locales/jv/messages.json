@@ -955,5 +955,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ora bisa maca setelan sing disimpen. Nuduhake setelan standar."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ora kacathet ing piranti iki"
+  },
+  "androidRecapCopy": {
+    "message": "Salin ringkesan"
   }
 }

@@ -733,5 +733,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Uložené nastavenia sa nepodarilo načítať. Zobrazujú sa predvolené nastavenia."
+  },
+  "androidRecapNotRecorded": {
+    "message": "V tomto zariadení nezaznamenané"
+  },
+  "androidRecapCopy": {
+    "message": "Kopírovať prehľad"
   }
 }

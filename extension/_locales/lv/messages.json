@@ -730,5 +730,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Neizdevās nolasīt jūsu saglabātos iestatījumus. Tiek rādīti noklusējuma iestatījumi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Šajā ierīcē nav reģistrēts"
+  },
+  "androidRecapCopy": {
+    "message": "Kopēt kopsavilkumu"
   }
 }

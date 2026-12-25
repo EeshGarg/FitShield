@@ -739,5 +739,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Impossibile leggere le impostazioni salvate. Vengono mostrate quelle predefinite."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Non registrato su questo dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copia riepilogo"
   }
 }

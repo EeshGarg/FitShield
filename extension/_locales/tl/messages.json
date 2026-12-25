@@ -985,5 +985,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Hindi mabasa ang iyong mga nai-save na setting. Ipinapakita ang mga default."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Hindi naitala sa device na ito"
+  },
+  "androidRecapCopy": {
+    "message": "Kopyahin ang recap"
   }
 }

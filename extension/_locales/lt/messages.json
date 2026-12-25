@@ -730,5 +730,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Nepavyko nuskaityti jūsų išsaugotų nustatymų. Rodomi numatytieji nustatymai."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Šiame įrenginyje neužfiksuota"
+  },
+  "androidRecapCopy": {
+    "message": "Kopijuoti suvestinę"
   }
 }

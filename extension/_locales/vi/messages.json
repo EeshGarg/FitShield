@@ -1000,5 +1000,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Không thể đọc cài đặt đã lưu của bạn. Đang hiển thị cài đặt mặc định."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Không được ghi lại trên thiết bị này"
+  },
+  "androidRecapCopy": {
+    "message": "Sao chép bản tóm tắt"
   }
 }

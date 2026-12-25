@@ -808,5 +808,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "อ่านการตั้งค่าที่บันทึกไว้ไม่ได้ กำลังแสดงค่าเริ่มต้น"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ไม่ได้บันทึกไว้ในอุปกรณ์นี้"
+  },
+  "androidRecapCopy": {
+    "message": "คัดลอกสรุป"
   }
 }

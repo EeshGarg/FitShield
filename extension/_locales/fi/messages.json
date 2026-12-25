@@ -733,5 +733,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Tallennettuja asetuksia ei voitu lukea. Näytetään oletusasetukset."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ei tallennettu tälle laitteelle"
+  },
+  "androidRecapCopy": {
+    "message": "Kopioi yhteenveto"
   }
 }

@@ -985,5 +985,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "የተቀመጡ ቅንብሮችዎን ማንበብ አልተቻለም። ነባሪዎች እየታዩ ነው።"
+  },
+  "androidRecapNotRecorded": {
+    "message": "በዚህ መሣሪያ ላይ አልተመዘገበም"
+  },
+  "androidRecapCopy": {
+    "message": "ማጠቃለያውን ቅዳ"
   }
 }

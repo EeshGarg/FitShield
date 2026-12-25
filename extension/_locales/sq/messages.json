@@ -733,5 +733,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Cilësimet e ruajtura nuk u lexuan dot. Po shfaqen ato të parazgjedhura."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nuk është regjistruar në këtë pajisje"
+  },
+  "androidRecapCopy": {
+    "message": "Kopjo përmbledhjen"
   }
 }

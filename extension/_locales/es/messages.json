@@ -811,5 +811,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "No se han podido leer tus ajustes guardados. Se muestran los ajustes predeterminados."
+  },
+  "androidRecapNotRecorded": {
+    "message": "No registrado en este dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copiar resumen"
   }
 }

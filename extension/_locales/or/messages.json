@@ -904,5 +904,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ଆପଣଙ୍କ ସଂରକ୍ଷିତ ସେଟିଂସମୂହ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ଡିଫଲ୍ଟ ଦେଖାଯାଉଛି।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ଏହି ଡିଭାଇସରେ ରେକର୍ଡ ହୋଇନାହିଁ"
+  },
+  "androidRecapCopy": {
+    "message": "ସାରାଂଶ କପି କରନ୍ତୁ"
   }
 }

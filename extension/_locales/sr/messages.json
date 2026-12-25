@@ -670,5 +670,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Није могуће прочитати сачувана подешавања. Приказују се подразумевана."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Није забележено на овом уређају"
+  },
+  "androidRecapCopy": {
+    "message": "Копирај резиме"
   }
 }

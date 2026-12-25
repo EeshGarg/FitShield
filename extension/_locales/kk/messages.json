@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Сақталған параметрлерді оқу мүмкін болмады. Әдепкі параметрлер көрсетілуде."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Бұл құрылғыда жазылмаған"
+  },
+  "androidRecapCopy": {
+    "message": "Қорытындыны көшіру"
   }
 }

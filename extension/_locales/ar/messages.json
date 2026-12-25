@@ -1000,5 +1000,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "تعذّرت قراءة إعداداتك المحفوظة. يتم عرض الإعدادات الافتراضية."
+  },
+  "androidRecapNotRecorded": {
+    "message": "غير مسجّل على هذا الجهاز"
+  },
+  "androidRecapCopy": {
+    "message": "نسخ الملخص"
   }
 }

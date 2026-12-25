@@ -883,5 +883,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ساقلانغان تەڭشەكلىرىڭىزنى ئوقۇغىلى بولمىدى. سۈكۈتتىكى تەڭشەكلەر كۆرسىتىلىۋاتىدۇ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "بۇ ئۈسكۈنىدە خاتىرىلەنمىگەن"
+  },
+  "androidRecapCopy": {
+    "message": "ئاخىرقى خۇلاسىنى كۆچۈر"
   }
 }

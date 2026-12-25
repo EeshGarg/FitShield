@@ -670,5 +670,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Зачуваните поставки не можеа да се прочитаат. Се прикажуваат стандардните."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не е забележано на овој уред"
+  },
+  "androidRecapCopy": {
+    "message": "Копирај резиме"
   }
 }

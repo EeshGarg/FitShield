@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "خواندن تنظیمات ذخیره‌شده شما ممکن نشد. تنظیمات پیش‌فرض نمایش داده می‌شود."
+  },
+  "androidRecapNotRecorded": {
+    "message": "در این دستگاه ثبت نشده است"
+  },
+  "androidRecapCopy": {
+    "message": "کپی خلاصه"
   }
 }

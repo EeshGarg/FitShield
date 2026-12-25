@@ -670,5 +670,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Не удалось прочитать сохранённые настройки. Показаны настройки по умолчанию."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не записано на этом устройстве"
+  },
+  "androidRecapCopy": {
+    "message": "Скопировать сводку"
   }
 }

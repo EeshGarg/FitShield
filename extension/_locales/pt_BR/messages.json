@@ -1006,5 +1006,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Não foi possível ler suas configurações salvas. Mostrando as configurações padrão."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Não registrado neste dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copiar resumo"
   }
 }

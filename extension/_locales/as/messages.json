@@ -964,5 +964,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "আপোনাৰ সংৰক্ষিত ছেটিংছ পঢ়িব পৰা নগ'ল। ডিফল্ট দেখুওৱা হৈছে।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "এই ডিভাইচত ৰেকৰ্ড কৰা হোৱা নাই"
+  },
+  "androidRecapCopy": {
+    "message": "সাৰাংশ কপি কৰক"
   }
 }

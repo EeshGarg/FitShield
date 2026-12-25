@@ -997,5 +997,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Tidak dapat membaca tetapan tersimpan anda. Memaparkan tetapan lalai."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Tidak direkodkan pada peranti ini"
+  },
+  "androidRecapCopy": {
+    "message": "Salin rumusan"
   }
 }

@@ -808,5 +808,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "無法讀取你儲存的設定。目前顯示預設值。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "未在此裝置上記錄"
+  },
+  "androidRecapCopy": {
+    "message": "複製摘要"
   }
 }

@@ -733,5 +733,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Níorbh fhéidir do shocruithe sábháilte a léamh. Á dtaispeáint na réamhshocruithe."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Níor taifeadadh ar an ngléas seo"
+  },
+  "androidRecapCopy": {
+    "message": "Cóipeáil an achoimre"
   }
 }

@@ -739,5 +739,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Det gick inte att läsa dina sparade inställningar. Standardinställningar visas."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Inte registrerat på den här enheten"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiera sammanfattning"
   }
 }

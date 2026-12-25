@@ -949,5 +949,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Teu bisa maca setélan nu disimpen. Nembongkeun setélan baku."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Teu kacatet dina parangkat ieu"
+  },
+  "androidRecapCopy": {
+    "message": "Salin ringkesan"
   }
 }

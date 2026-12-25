@@ -733,5 +733,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Shranjenih nastavitev ni bilo mogoče prebrati. Prikazane so privzete nastavitve."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Na tej napravi ni zabeleženo"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiraj povzetek"
   }
 }

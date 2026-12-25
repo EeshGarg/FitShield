@@ -733,5 +733,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ekki tókst að lesa vistaðar stillingar þínar. Sjálfgefnar stillingar eru sýndar."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ekki skráð á þessu tæki"
+  },
+  "androidRecapCopy": {
+    "message": "Afrita samantekt"
   }
 }

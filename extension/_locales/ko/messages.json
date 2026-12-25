@@ -814,5 +814,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "저장된 설정을 읽을 수 없습니다. 기본 설정을 표시합니다."
+  },
+  "androidRecapNotRecorded": {
+    "message": "이 기기에 기록되지 않음"
+  },
+  "androidRecapCopy": {
+    "message": "요약 복사"
   }
 }

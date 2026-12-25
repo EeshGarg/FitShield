@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Չհաջողվեց կարդալ ձեր պահված կարգավորումները։ Ցուցադրվում են լռելյայն արժեքները։"
+  },
+  "androidRecapNotRecorded": {
+    "message": "Այս սարքում գրանցված չէ"
+  },
+  "androidRecapCopy": {
+    "message": "Պատճենել ամփոփումը"
   }
 }

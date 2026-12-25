@@ -997,5 +997,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ನಿಮ್ಮ ಉಳಿಸಿದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಡಿಫಾಲ್ಟ್‌ಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ಈ ಸಾಧನದಲ್ಲಿ ದಾಖಲಾಗಿಲ್ಲ"
+  },
+  "androidRecapCopy": {
+    "message": "ಸಾರಾಂಶ ನಕಲಿಸಿ"
   }
 }

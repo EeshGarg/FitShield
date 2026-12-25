@@ -739,5 +739,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ma setgħux jinqraw l-issettjar maħżun tiegħek. Qed jintwerew l-issettjar awtomatiku."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Mhux irreġistrat fuq dan l-apparat"
+  },
+  "androidRecapCopy": {
+    "message": "Ikkopja s-sommarju"
   }
 }
