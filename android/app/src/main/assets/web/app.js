@@ -905,7 +905,7 @@
     armConfirm($("resetSettings"), async () => { if (!(await saved(fs.storage.remove(SETTINGS)))) { note(tr("androidSettingsNotReset", "Settings were not reset.")); return; } note(tr("resetDoneNotice", "Done. Reloading…")); setTimeout(() => location.reload(), 500); },
       () => tr("androidResetRemovesSettings", "your timer, schedule, blocked categories, per-app choices, unlocks, theme and the most-blocked-apps list; other stats stay"));
     armConfirm($("factoryReset"), async () => { if (!(await saved(fs.storage.clear()))) { note(tr("androidFactoryNotReset", "Factory reset did not complete.")); return; } note(tr("resetDoneNotice", "Done. Reloading…")); setTimeout(() => location.reload(), 500); },
-      () => tr("androidResetRemovesFactory", "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice"));
+      () => tr("androidResetRemovesFactory", "your stats, settings, theme and the welcome screen choice; pass limits stay in force until midnight"));
   }
 
   // ---- tilting tiles (Aero/One-UI press tilt; reduced-motion aware) --------
