@@ -774,7 +774,7 @@
     "message": "Cafodd y copi wrth gefn wedi'i amgryptio hwnnw ei wneud gan fersiwn wahanol o FitShield. Diweddarwch FitShield, yna rhowch gynnig arall arni."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Nid yw amgryptio ar gael yn y porwr hwn."
+    "message": "Nid yw amgryptio ar gael yma."
   },
   "backupEncryptToggle": {
     "message": "Amgryptio'r copi wrth gefn hwn â chyfrinymadrodd"

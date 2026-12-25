@@ -780,7 +780,7 @@
     "message": "Quel backup cifrato è stato creato da una versione diversa di FitShield. Aggiorna FitShield, poi riprova."
   },
   "backupError_cryptoUnavailable": {
-    "message": "La cifratura non è disponibile in questo browser."
+    "message": "La cifratura non è disponibile qui."
   },
   "backupEncryptToggle": {
     "message": "Cifra questo backup con una passphrase"

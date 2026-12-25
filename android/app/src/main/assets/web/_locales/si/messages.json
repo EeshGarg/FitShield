@@ -1032,7 +1032,7 @@
     "message": "එම සංකේතනය කළ උපස්ථය FitShield හි වෙනස් අනුවාදයකින් සාදන ලදී. FitShield යාවත්කාලීන කර නැවත උත්සාහ කරන්න."
   },
   "backupError_cryptoUnavailable": {
-    "message": "මෙම බ්‍රවුසරයේ සංකේතනය නොමැත."
+    "message": "මෙහි සංකේතනය නොමැත."
   },
   "backupEncryptToggle": {
     "message": "මෙම උපස්ථය මුරපද වාක්‍යයකින් සංකේතනය කරන්න"

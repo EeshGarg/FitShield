@@ -771,7 +771,7 @@
     "message": "Ezt a titkosított biztonsági mentést a FitShield egy másik verziója készítette. Frissítse a FitShieldet, majd próbálja újra."
   },
   "backupError_cryptoUnavailable": {
-    "message": "A titkosítás nem érhető el ebben a böngészőben."
+    "message": "A titkosítás itt nem érhető el."
   },
   "backupEncryptToggle": {
     "message": "Biztonsági mentés titkosítása jelmondattal"

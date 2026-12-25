@@ -780,7 +780,7 @@
     "message": "Dak il-backup kriptat saret minn verżjoni differenti ta' FitShield. Aġġorna FitShield, imbagħad erġa' pprova."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Il-kriptaġġ mhuwiex disponibbli f'dan il-browser."
+    "message": "Il-kriptaġġ mhuwiex disponibbli hawn."
   },
   "backupEncryptToggle": {
     "message": "Ikkripta dan il-backup b'passphrase"

@@ -774,7 +774,7 @@
     "message": "Tuto zašifrovanou zálohu vytvořila jiná verze FitShield. Aktualizujte FitShield a zkuste to znovu."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Šifrování není v tomto prohlížeči dostupné."
+    "message": "Šifrování tady není dostupné."
   },
   "backupEncryptToggle": {
     "message": "Zašifrovat tuto zálohu přístupovou frází"

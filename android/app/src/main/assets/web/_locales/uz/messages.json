@@ -1038,7 +1038,7 @@
     "message": "Shifrlangan o‘sha zaxirani FitShield’ning boshqa versiyasi yaratgan. FitShield’ni yangilang va qayta urinib ko‘ring."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Bu brauzerda shifrlash mavjud emas."
+    "message": "Bu yerda shifrlash mavjud emas."
   },
   "backupEncryptToggle": {
     "message": "Bu zaxirani parol iborasi bilan shifrlash"

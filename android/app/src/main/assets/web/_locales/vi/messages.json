@@ -1041,7 +1041,7 @@
     "message": "Bản sao lưu được mã hóa đó do một phiên bản FitShield khác tạo ra. Hãy cập nhật FitShield rồi thử lại."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Trình duyệt này không hỗ trợ mã hóa."
+    "message": "Không hỗ trợ mã hóa ở đây."
   },
   "backupEncryptToggle": {
     "message": "Mã hóa bản sao lưu này bằng cụm mật khẩu"

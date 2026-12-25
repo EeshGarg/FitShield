@@ -1035,7 +1035,7 @@
     "message": "Cadangan terenkripsi itu dibuat oleh versi FitShield yang berbeda. Perbarui FitShield, lalu coba lagi."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Enkripsi tidak tersedia di browser ini."
+    "message": "Enkripsi tidak tersedia di sini."
   },
   "backupEncryptToggle": {
     "message": "Enkripsi cadangan ini dengan frasa sandi"

@@ -1038,7 +1038,7 @@
     "message": "وہ خفیہ کردہ بیک اپ FitShield کے کسی مختلف ورژن نے بنایا تھا۔ FitShield کو اپ ڈیٹ کریں، پھر دوبارہ کوشش کریں۔"
   },
   "backupError_cryptoUnavailable": {
-    "message": "اس براؤزر میں خفیہ کاری دستیاب نہیں ہے۔"
+    "message": "یہاں خفیہ کاری دستیاب نہیں ہے۔"
   },
   "backupEncryptToggle": {
     "message": "اس بیک اپ کو پاس فریز سے خفیہ کریں"

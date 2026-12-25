@@ -849,7 +849,7 @@
     "message": "嗰個加密備份係由另一個版本嘅 FitShield 建立嘅。請更新 FitShield，再試一次。"
   },
   "backupError_cryptoUnavailable": {
-    "message": "呢個瀏覽器用唔到加密功能。"
+    "message": "呢度用唔到加密功能。"
   },
   "backupEncryptToggle": {
     "message": "用密語句加密呢個備份"

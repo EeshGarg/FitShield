@@ -1005,7 +1005,7 @@
     "message": "সেই এনক্ৰিপ্ট কৰা বেকআপ FitShield-ৰ এটা পৃথক সংস্কৰণে বনাইছিল। FitShield আপডেট কৰি পুনৰ চেষ্টা কৰক।"
   },
   "backupError_cryptoUnavailable": {
-    "message": "এই ব্ৰাউজাৰত এনক্ৰিপশ্যন উপলব্ধ নহয়।"
+    "message": "ইয়াত এনক্ৰিপশ্যন উপলব্ধ নহয়।"
   },
   "backupEncryptToggle": {
     "message": "এই বেকআপ এটা পাছফ্ৰেজেৰে এনক্ৰিপ্ট কৰক"

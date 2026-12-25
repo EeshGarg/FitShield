@@ -1050,7 +1050,7 @@
     "message": "Dieses verschlüsselte Backup wurde mit einer anderen Version von FitShield erstellt. Aktualisiere FitShield und versuche es erneut."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Verschlüsselung ist in diesem Browser nicht verfügbar."
+    "message": "Verschlüsselung ist hier nicht verfügbar."
   },
   "backupEncryptToggle": {
     "message": "Dieses Backup mit einer Passphrase verschlüsseln"

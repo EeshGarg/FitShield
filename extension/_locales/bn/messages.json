@@ -1035,7 +1035,7 @@
     "message": "ওই এনক্রিপ্ট করা ব্যাকআপ FitShield-এর ভিন্ন সংস্করণে তৈরি। FitShield আপডেট করে আবার চেষ্টা করুন।"
   },
   "backupError_cryptoUnavailable": {
-    "message": "এই ব্রাউজারে এনক্রিপশন উপলব্ধ নেই।"
+    "message": "এখানে এনক্রিপশন উপলব্ধ নেই।"
   },
   "backupEncryptToggle": {
     "message": "একটি পাসফ্রেজ দিয়ে এই ব্যাকআপ এনক্রিপ্ট করুন"

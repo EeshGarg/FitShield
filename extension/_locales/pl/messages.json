@@ -774,7 +774,7 @@
     "message": "Tę zaszyfrowaną kopię zapasową utworzyła inna wersja FitShield. Zaktualizuj FitShield i spróbuj ponownie."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Szyfrowanie nie jest dostępne w tej przeglądarce."
+    "message": "Szyfrowanie nie jest tutaj dostępne."
   },
   "backupEncryptToggle": {
     "message": "Zaszyfruj tę kopię zapasową frazą hasła"

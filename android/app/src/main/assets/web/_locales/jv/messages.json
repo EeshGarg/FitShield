@@ -996,7 +996,7 @@
     "message": "Serep sing dienkripsi iku digawe dening versi FitShield liyane. Nganyari FitShield, banjur coba maneh."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Enkripsi ora kasedhiya ing browser iki."
+    "message": "Enkripsi ora kasedhiya ing kene."
   },
   "backupEncryptToggle": {
     "message": "Enkripsi serep iki nganggo frasa sandi"

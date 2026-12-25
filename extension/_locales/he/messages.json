@@ -1038,7 +1038,7 @@
     "message": "הגיבוי המוצפן הזה נוצר על ידי גרסה אחרת של FitShield. עדכנו את FitShield ונסו שוב."
   },
   "backupError_cryptoUnavailable": {
-    "message": "ההצפנה אינה זמינה בדפדפן הזה."
+    "message": "ההצפנה אינה זמינה כאן."
   },
   "backupEncryptToggle": {
     "message": "הצפנת הגיבוי הזה באמצעות ביטוי סיסמה"

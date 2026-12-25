@@ -780,7 +780,7 @@
     "message": "Den krypterade säkerhetskopian skapades av en annan version av FitShield. Uppdatera FitShield och försök igen."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Kryptering är inte tillgänglig i den här webbläsaren."
+    "message": "Kryptering är inte tillgänglig här."
   },
   "backupEncryptToggle": {
     "message": "Kryptera den här säkerhetskopian med en lösenfras"

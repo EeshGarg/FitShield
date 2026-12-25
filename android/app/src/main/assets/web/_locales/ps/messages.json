@@ -990,7 +990,7 @@
     "message": "هغه کوډ شوی بیکاپ د FitShield د بل نسخې لخوا جوړ شوی و. FitShield تازه کړئ، بیا یې وازمایئ."
   },
   "backupError_cryptoUnavailable": {
-    "message": "په دې براوزر کې کوډونه شتون نلري."
+    "message": "دلته کوډونه شتون نلري."
   },
   "backupEncryptToggle": {
     "message": "دا بیکاپ د پاسفریز سره کوډ کړئ"

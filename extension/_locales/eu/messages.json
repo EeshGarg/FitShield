@@ -771,7 +771,7 @@
     "message": "Zifratutako babeskopia hori FitShielden beste bertsio batek egin zuen. Eguneratu FitShield eta saiatu berriro."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Zifratzea ez dago erabilgarri nabigatzaile honetan."
+    "message": "Zifratzea ez dago erabilgarri hemen."
   },
   "backupEncryptToggle": {
     "message": "Zifratu babeskopia hau pasaesaldi batekin"

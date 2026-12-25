@@ -849,7 +849,7 @@
     "message": "該加密備份是由其他版本的 FitShield 建立。請更新 FitShield，然後再試一次。"
   },
   "backupError_cryptoUnavailable": {
-    "message": "此瀏覽器不支援加密。"
+    "message": "此處不支援加密。"
   },
   "backupEncryptToggle": {
     "message": "使用密碼短語加密此備份"

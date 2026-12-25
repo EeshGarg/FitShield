@@ -771,7 +771,7 @@
     "message": "Şifrelenmiş o yedek, FitShield'ın farklı bir sürümüyle oluşturulmuş. FitShield'ı güncelleyin, sonra tekrar deneyin."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Şifreleme bu tarayıcıda kullanılamıyor."
+    "message": "Şifreleme burada kullanılamıyor."
   },
   "backupEncryptToggle": {
     "message": "Bu yedeği bir parola ifadesiyle şifrele"

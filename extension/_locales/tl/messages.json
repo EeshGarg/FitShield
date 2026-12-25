@@ -1026,7 +1026,7 @@
     "message": "Ang naka-encrypt na backup na iyon ay ginawa ng ibang bersyon ng FitShield. I-update ang FitShield, pagkatapos ay subukan ulit."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Hindi available ang encryption sa browser na ito."
+    "message": "Hindi available ang encryption dito."
   },
   "backupEncryptToggle": {
     "message": "I-encrypt ang backup na ito gamit ang passphrase"

@@ -1038,7 +1038,7 @@
     "message": "તે એન્ક્રિપ્ટેડ બેકઅપ FitShieldના અલગ વર્ઝન દ્વારા બનાવાયું હતું. FitShield અપડેટ કરો, પછી ફરી પ્રયાસ કરો."
   },
   "backupError_cryptoUnavailable": {
-    "message": "આ બ્રાઉઝરમાં એન્ક્રિપ્શન ઉપલબ્ધ નથી."
+    "message": "અહીં એન્ક્રિપ્શન ઉપલબ્ધ નથી."
   },
   "backupEncryptToggle": {
     "message": "આ બેકઅપને પાસફ્રેઝથી એન્ક્રિપ્ટ કરો"

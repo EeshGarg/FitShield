@@ -777,7 +777,7 @@
     "message": "Acea copie de rezervă criptată a fost creată de altă versiune de FitShield. Actualizează FitShield, apoi încearcă din nou."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Criptarea nu este disponibilă în acest browser."
+    "message": "Criptarea nu este disponibilă aici."
   },
   "backupEncryptToggle": {
     "message": "Criptează această copie de rezervă cu o frază secretă"
