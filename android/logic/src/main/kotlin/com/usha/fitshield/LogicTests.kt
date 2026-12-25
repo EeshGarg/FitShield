@@ -859,6 +859,46 @@ private fun unlockLatchTests() {
     }
 }
 
+private fun round21Tests() {
+    check("boolOf default true fails closed: only a clear false turns it off") {
+        for (raw in listOf<String?>(null, "1", "yes", "banana", "", "null", "true", "\"true\""))
+            yes(boolOf(raw, true), "default true, raw=$raw")
+        for (raw in listOf("false", "\"false\"", " FALSE ", "\" false\""))
+            yes(!boolOf(raw, true), "default true, raw=$raw")
+    }
+    check("boolOf default false is strict: only a clear true turns it on") {
+        for (raw in listOf("true", "\"true\"", " TRUE "))
+            yes(boolOf(raw, false), "default false, raw=$raw")
+        for (raw in listOf<String?>(null, "1", "yes", "false", "", "banana"))
+            yes(!boolOf(raw, false), "default false, raw=$raw")
+    }
+    check("UnlockRules.withinGrant cannot overflow and holds the 240 minute cap") {
+        val now = 1_700_000_000_000L
+        yes(!UnlockRules.withinGrant(Long.MAX_VALUE, -1L), "MAX expiry, now -1")
+        yes(!UnlockRules.withinGrant(Long.MAX_VALUE, Long.MIN_VALUE), "MAX expiry, now MIN")
+        yes(UnlockRules.withinGrant(now + 1, now), "now+1")
+        yes(UnlockRules.withinGrant(now + UnlockRules.MAX_UNLOCK_MS, now), "exactly the cap")
+        yes(!UnlockRules.withinGrant(now + UnlockRules.MAX_UNLOCK_MS + 1, now), "one over the cap")
+        yes(!UnlockRules.withinGrant(now, now), "expiring this instant")
+        yes(!UnlockRules.withinGrant(5L, Long.MAX_VALUE), "now = MAX")
+        yes(!UnlockRules.withinGrant(Long.MAX_VALUE, Long.MAX_VALUE), "both MAX")
+    }
+    check("isUnlocked reads a hostile Long.MAX_VALUE expiry with a negative clock as locked") {
+        yes(!UnlockRules.isUnlocked(Long.MAX_VALUE, -5L, null, "c1", 0L), "hostile record")
+    }
+    check("ForegroundRecheck.nextDelayMs ignores a hostile unlock expiry (both overloads)") {
+        // No schedule: nothing to wait for.
+        eq(ForegroundRecheck.nextDelayMs(Long.MAX_VALUE, -5L, false, "22:00", "06:00", 0, 0L), null, "minutes overload, no schedule")
+        eq(ForegroundRecheck.nextDelayMs(Long.MAX_VALUE, -5L, false, "22:00", "06:00", java.time.ZoneOffset.UTC), null, "instant overload, no schedule")
+        // With a schedule the delay is bounded by the schedule, never by the wrapped expiry.
+        val max = ForegroundRecheck.MAX_DELAY_MS
+        val a = ForegroundRecheck.nextDelayMs(Long.MAX_VALUE, -5L, true, "22:00", "06:00", 12 * 60, 0L)
+        yes(a == null || a in ForegroundRecheck.MIN_DELAY_MS..max, "minutes overload bounded: $a")
+        val b = ForegroundRecheck.nextDelayMs(Long.MAX_VALUE, -5L, true, "22:00", "06:00", java.time.ZoneOffset.UTC)
+        yes(b == null || b in ForegroundRecheck.MIN_DELAY_MS..max, "instant overload bounded: $b")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -870,6 +910,7 @@ fun main() {
     crossPlatformTests()
     foregroundRecheckTests()
     breakerFixTests()
+    round21Tests()
     parityTests()
     println("1..$total")
     println("# tests $total")

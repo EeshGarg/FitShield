@@ -2,7 +2,8 @@
 // Breaker round 21: Android native code. There is no behavioural route from Node into the
 // Kotlin service/activity/bridge, so apart from the blocklist data check every test here
 // READS THE KOTLIN OR MANIFEST SOURCE AS TEXT. Held invariants are plain tests; reproduced
-// defects are `todo` tests that go green when the owning lane fixes them (privacy-security).
+// defects were `todo` tests; all are fixed (round 21) and now plain regression tests. The Long-overflow
+// and default-true switch rules are also executed behaviourally in android/logic LogicTests.kt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -76,10 +77,9 @@ test("the service compares events against the runtime applicationId and ignores 
   assert.match(kt("ForegroundEventFilter.kt"), /pkg == self/);
 });
 
-// ---- reproduced defects (todo until fixed) -------------------------------------------
+// ---- reproduced defects (fixed in round 21) -------------------------------------------
 
 test("BlockActivity.onNewIntent keeps the newest intent (setIntent), so recreation shows the right app",
-  { todo: "breaker-21: onNewIntent calls readExtras(intent) but never setIntent(intent); after a locale/font-scale change or process death onCreate re-reads the FIRST intent and shows/unlocks the wrong brand (BlockActivity.kt onNewIntent)" },
   () => {
     const src = kt("BlockActivity.kt");
     const body = src.match(/override fun onNewIntent[\s\S]*?\n    }\n/)[0];
@@ -87,7 +87,6 @@ test("BlockActivity.onNewIntent keeps the newest intent (setIntent), so recreati
   });
 
 test("service re-reads the shared blocklist when its own matcher is empty",
-  { todo: "breaker-21: onServiceConnected stores PackageBlocklist.shared() once; an empty result (transient asset read failure, deliberately not cached by shared()) stays in the service field until the system reconnects it, so app blocking silently stays off" },
   () => {
     const s = kt("FitShieldAccessibilityService.kt");
     const ev = s.match(/override fun onAccessibilityEvent[\s\S]*?\n    }\n/)[0];
@@ -95,21 +94,18 @@ test("service re-reads the shared blocklist when its own matcher is empty",
   });
 
 test("a debounced event for a blocked app still gets a recheck, so a quick return via recents is not a free pass",
-  { todo: "breaker-21: DEBOUNCED returns with no recheck scheduled. Re-entering a blocked app within 1.5 s of an intervention, with only IGNOREd windows (systemui recents, BlockActivity) between, leaves it usable until the next switch" },
   () => {
     const s = kt("FitShieldAccessibilityService.kt");
     assert.doesNotMatch(s, /IGNORE,\s*ForegroundEventFilter\.Action\.DEBOUNCED\s*->\s*return/);
   });
 
 test("a foreign overlay window (RESET) must not cancel the pending expiry recheck of the unlocked foreground app",
-  { todo: "breaker-21: RESET -> cancelRecheck() fires for ANY non-blocked package window (assistant, autofill, chat bubble, split-screen sibling), so an unlocked app then outlives its unlock indefinitely" },
   () => {
     const s = kt("FitShieldAccessibilityService.kt");
     assert.doesNotMatch(s, /RESET\s*->\s*\{\s*lastPkg = null;\s*cancelRecheck\(\)/);
   });
 
 test("a recheck that lands while the screen is off is kept for the next screen-on, not dropped",
-  { todo: "breaker-21: recheckForeground() clears `watched` and returns when !isInteractive; the comment assumes a new window event on return, but unlocking the keyguard re-shows the same app window with no TYPE_WINDOW_STATE_CHANGED from it. Unverified on a device" },
   () => {
     const s = kt("FitShieldAccessibilityService.kt");
     const body = s.match(/private fun recheckForeground[\s\S]*?\n    }\n/)[0];
@@ -117,7 +113,6 @@ test("a recheck that lands while the screen is off is kept for the next screen-o
   });
 
 test("default-true switches fail closed on an unrecognised stored value",
-  { todo: "breaker-21: AppBlockPolicy.bool() is `raw.trim('\"').equals(\"true\")` for every key, so a stored `null`, `1`, `yes` or ` true` on a default-TRUE key (appBlockingEnabled, appBlock<Category>) reads as FALSE and silently stops blocking. Default-true keys should compare against \"false\"" },
   () => {
     const src = kt("AppBlockPolicy.kt");
     const f = src.match(/private fun bool\([\s\S]*?\n    }\n/)[0];
@@ -126,7 +121,6 @@ test("default-true switches fail closed on an unrecognised stored value",
   });
 
 test("unlock-expiry arithmetic cannot overflow Long",
-  { todo: "breaker-21: `expiry > now && expiry - now <= MAX_UNLOCK_MS` (UnlockRules.isUnlocked, ForegroundRecheck both nextDelayMs) wraps for expiry = Long.MAX_VALUE and now < 0, reading a hostile record as a valid unlock. Analytic: not executed on a JVM here" },
   () => {
     for (const f of ["UnlockRules.kt", "ForegroundRecheck.kt"]) {
       assert.doesNotMatch(kt(f), /expiry\s*-\s*now\s*<=|unlockExpiry\s*-\s*now\s*<=/i, `${f} subtracts before comparing`);
