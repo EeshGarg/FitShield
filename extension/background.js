@@ -2043,6 +2043,19 @@ function openExtensionPage(path) {
   }
 }
 
+// Numeric dotted-version compare: 1 / 0 / -1, or null when either side is not
+// a plain dotted-number version. Trailing ".0" parts and leading zeros are equal.
+function compareVersions(a, b) {
+  const parse = (v) => (typeof v === "string" && /^\d{1,9}(\.\d{1,9}){0,5}$/.test(v) ? v.split(".").map(Number) : null);
+  const x = parse(a), y = parse(b);
+  if (!x || !y) return null;
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d > 0 ? 1 : -1;
+  }
+  return 0;
+}
+
 async function showOnboardingOrWhatsNew(reason) {
   const currentVersion = chrome.runtime.getManifest().version;
 
@@ -2060,7 +2073,12 @@ async function showOnboardingOrWhatsNew(reason) {
   if (reason === "update") {
     const { lastSeenVersion } = await chrome.storage.local.get(["lastSeenVersion"]);
 
-    if (lastSeenVersion !== currentVersion) {
+    // Show only for a strictly newer version (or an unreadable stamp, once).
+    // A downgrade shows nothing and keeps the higher stamp, so the next real
+    // upgrade is judged against the newest version the user has seen.
+    const order = compareVersions(currentVersion, lastSeenVersion);
+
+    if (order === null ? lastSeenVersion !== currentVersion : order > 0) {
       await chrome.storage.local.set({ lastSeenVersion: currentVersion });
       openExtensionPage("whats-new.html");
     }

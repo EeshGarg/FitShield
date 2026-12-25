@@ -1839,7 +1839,95 @@
   // make the settings page and popup fetch a remote resource — a beacon on a
   // product that promises it makes no network requests. Only literal colours and
   // the two numeric layout values survive; anything else falls back.
-  const COLOR_PATTERN = /^(#[0-9a-f]{3,8}|rgba?\([0-9.,\s%]+\)|hsla?\([0-9.,\s%deg]+\))$/i;
+  const MAX_COLOR_LENGTH = 64;
+  const CSS_NUMBER = "[+-]?(?:\\d+\\.?\\d*|\\.\\d+)";
+  const RGB_PATTERN = new RegExp("^rgba?\\(\\s*(" + CSS_NUMBER + "%?)\\s*,\\s*(" + CSS_NUMBER + "%?)\\s*,\\s*(" + CSS_NUMBER + "%?)\\s*(?:,\\s*(" + CSS_NUMBER + "%?)\\s*)?\\)$", "i");
+  const HSL_PATTERN = new RegExp("^hsla?\\(\\s*(" + CSS_NUMBER + ")(?:deg)?\\s*,\\s*(" + CSS_NUMBER + ")%\\s*,\\s*(" + CSS_NUMBER + ")%\\s*(?:,\\s*(" + CSS_NUMBER + "%?)\\s*)?\\)$", "i");
+
+  function channel(token) {
+    const percent = token.endsWith("%");
+    const n = Number.parseFloat(token);
+    if (!Number.isFinite(n)) return null;
+    const v = percent ? (n * 255) / 100 : n;
+    return v >= 0 && v <= 255 ? Math.round(v) : null;
+  }
+
+  function alphaOf(token) {
+    if (token === undefined) return 1;
+    const percent = token.endsWith("%");
+    const n = Number.parseFloat(token);
+    const v = percent ? n / 100 : n;
+    return Number.isFinite(v) && v >= 0 && v <= 1 ? v : null;
+  }
+
+  /**
+   * Parse the colour forms the theme accepts into {r,g,b,a}, or null when CSS
+   * would not parse it: #rgb, #rgba, #rrggbb, #rrggbbaa, and comma-separated
+   * rgb()/rgba()/hsl()/hsla() with every component in range.
+   */
+  function parseColor(value) {
+    if (typeof value !== "string") return null;
+    const text = value.trim();
+    if (!text || text.length > MAX_COLOR_LENGTH) return null;
+    let m = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(text);
+    if (m) {
+      let h = m[1];
+      if (h.length <= 4) h = h.split("").map((c) => c + c).join("");
+      const at = (i) => Number.parseInt(h.slice(i, i + 2), 16);
+      return { r: at(0), g: at(2), b: at(4), a: h.length === 8 ? Math.round((at(6) / 255) * 1000) / 1000 : 1 };
+    }
+    m = RGB_PATTERN.exec(text);
+    if (m) {
+      const r = channel(m[1]), g = channel(m[2]), b = channel(m[3]), a = alphaOf(m[4]);
+      return r === null || g === null || b === null || a === null ? null : { r, g, b, a };
+    }
+    m = HSL_PATTERN.exec(text);
+    if (m) {
+      const hue = ((Number.parseFloat(m[1]) % 360) + 360) % 360;
+      const sat = Number.parseFloat(m[2]), lig = Number.parseFloat(m[3]), a = alphaOf(m[4]);
+      if (sat < 0 || sat > 100 || lig < 0 || lig > 100 || a === null) return null;
+      const s1 = sat / 100, l1 = lig / 100;
+      const k = (n) => (n + hue / 30) % 12;
+      const f = (n) => l1 - s1 * Math.min(l1, 1 - l1) * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+      return { r: Math.round(f(0) * 255), g: Math.round(f(8) * 255), b: Math.round(f(4) * 255), a };
+    }
+    return null;
+  }
+
+  function relLuminance(c) {
+    const lin = (v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+  }
+
+  function contrastRatio(a, b) {
+    const x = relLuminance(a), y = relLuminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+
+  function toHex6(c) {
+    return "#" + [c.r, c.g, c.b].map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0")).join("");
+  }
+
+  const MIN_TEXT_CONTRAST = 4.5;
+
+  // Text equal to its background hides every label. Pull the text toward
+  // black or white in 5% steps until the ROUNDED colour clears 4.5:1 on every
+  // surface; when no colour can (mid-tone surfaces), use the best extreme.
+  function readableTextColor(text, surfaces) {
+    const min = (c) => Math.min(...surfaces.map((s) => contrastRatio(c, s)));
+    if (min(text) >= MIN_TEXT_CONTRAST) return null;
+    const black = { r: 0, g: 0, b: 0 }, white = { r: 255, g: 255, b: 255 };
+    const ext = min(black) >= min(white) ? black : white;
+    for (let w = 0.95; w >= 0; w -= 0.05) {
+      const mixed = {
+        r: Math.round(text.r * w + ext.r * (1 - w)),
+        g: Math.round(text.g * w + ext.g * (1 - w)),
+        b: Math.round(text.b * w + ext.b * (1 - w))
+      };
+      if (min(mixed) >= MIN_TEXT_CONTRAST) return mixed;
+    }
+    return ext;
+  }
 
   function normalizeTheme(value) {
     const source = safeObject(value);
@@ -1868,10 +1956,18 @@
         return;
       }
 
-      if (typeof raw === "string" && COLOR_PATTERN.test(raw.trim())) {
+      if (parseColor(raw)) {
         out[key] = raw.trim();
       }
     });
+
+    // Pages apply the theme verbatim; keep the text readable on its surfaces.
+    const text = parseColor(out.text);
+    const surfaces = [out.bg, out.panel].map(parseColor).filter(Boolean);
+    if (text && surfaces.length) {
+      const lifted = readableTextColor(text, surfaces);
+      if (lifted) out.text = toHex6(lifted);
+    }
 
     return out;
   }
@@ -1904,14 +2000,8 @@
   }
 
   function hexToRgba(hex, alpha) {
-    const normalized = str(hex || "").replace("#", "");
-    const expanded = normalized.length === 3
-      ? normalized.split("").map((char) => char + char).join("")
-      : normalized;
-    const red = Number.parseInt(expanded.slice(0, 2), 16);
-    const green = Number.parseInt(expanded.slice(2, 4), 16);
-    const blue = Number.parseInt(expanded.slice(4, 6), 16);
-    return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+    const c = parseColor(hex);
+    return c ? `rgba(${c.r}, ${c.g}, ${c.b}, ${alpha})` : `rgba(0, 0, 0, ${alpha})`;
   }
 
   // ===========================================================================
@@ -2654,6 +2744,7 @@
     themeMatchesPreset,
     shouldUseResolvedPreset,
     hexToRgba,
+    parseColor,
 
     // custom alternatives
     CUSTOM_LIMITS,
