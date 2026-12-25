@@ -2699,6 +2699,7 @@
     normalizePassLedger,
     evaluatePassLimit,
     resolvePassLimits,
+    isPassLimitPairShape,
     normalizePassLimitPending,
     appendPassLedger,
     isSaneClock,

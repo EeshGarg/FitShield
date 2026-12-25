@@ -731,7 +731,13 @@
     // before the values are removed, or the reset would read as "no limit was ever set".
     const limit = Number(all.passDailyLimit);
     const cooldown = Number(all.passCooldownMinutes);
-    if (all[PASS_LIMIT_ENFORCED_KEY] === undefined && ((limit > 0) || (cooldown > 0))) {
+    // "Recorded" means well-formed: the worker reads a malformed record as absent, so a
+    // corrupt one must be rewritten here too or the reset would release the limits at once.
+    const core = getCore();
+    const recorded = core && typeof core.isPassLimitPairShape === "function"
+      ? core.isPassLimitPairShape(all[PASS_LIMIT_ENFORCED_KEY])
+      : all[PASS_LIMIT_ENFORCED_KEY] !== undefined;
+    if (!recorded && ((limit > 0) || (cooldown > 0))) {
       await chrome.storage.local.set({
         [PASS_LIMIT_ENFORCED_KEY]: {
           passDailyLimit: Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 20) : 0,

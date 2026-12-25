@@ -197,9 +197,7 @@ test("DST: a reset the evening before a spring-forward and a fall-back settles a
   }
 });
 
-test("breaker-30: resetAll on a profile whose passLimitEnforced is corrupt (worker has not repaired it yet) releases the limits at once", {
-  todo: "breaker-30: backup.js:734 treats ANY defined passLimitEnforced as authoritative (=== undefined); a wrong-type/NaN/negative record is read by the worker as absent, so resetAll removes passDailyLimit/passCooldownMinutes and the worker adopts 0/0 immediately instead of holding to midnight"
-}, async () => {
+test("breaker-30: resetAll on a profile whose passLimitEnforced is corrupt (worker has not repaired it yet) still holds the limits until midnight", async () => {
   const { bg } = await boot({ passDailyLimit: 2, passCooldownMinutes: 30, passLimitEnforced: { passDailyLimit: "2", passCooldownMinutes: "30" } }, "UTC", local(2026, 3, 4, 12));
   await backup.resetAll();
   const s = await state(bg);
