@@ -525,6 +525,27 @@
       }
     });
 
+    // Presentation keys core.readSettings does not know are copied raw by the
+    // loop above. Validate each to the type and range the page that writes it
+    // uses; an invalid value is dropped (never stored, never replaced by a
+    // default), so the importing profile keeps whatever it already has.
+    const PASS_THROUGH = {
+      uiLanguage: (v) => typeof v === "string" && /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v),
+      currency: (v) => typeof v === "string" && (v === "" || /^[A-Za-z]{3}$/.test(v)),
+      avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e6,
+      avgMealCalories: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e5,
+      mealStatsCustomized: (v) => typeof v === "boolean",
+      cardOrder: (v) =>
+        Array.isArray(v) && v.length <= 64 &&
+        v.every((id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id))
+    };
+
+    Object.keys(PASS_THROUGH).forEach((key) => {
+      if (Object.prototype.hasOwnProperty.call(out, key) && !PASS_THROUGH[key](out[key])) {
+        delete out[key];
+      }
+    });
+
     // Custom alternatives are re-validated individually: a hostile entry is
     // dropped rather than allowed to reach the renderer, and duplicate ids are
     // re-issued so deleting one entry cannot delete several.

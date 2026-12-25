@@ -2095,6 +2095,13 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     // would make the next migration replay steps against data that is already
     // past them. migrateState deliberately leaves a future profile alone; this
     // keeps the install path from undoing that protection.
+    // A newer-schema profile is not ours to rewrite: readSettings drops fields
+    // this build does not know, so seeding would strip them for good.
+    if (FitShieldCore.storedVersion(raw) > FitShieldCore.SCHEMA_VERSION) {
+      await queueRefreshBlockingState();
+      return;
+    }
+
     const schemaVersion = Math.max(
       FitShieldCore.storedVersion(raw),
       FitShieldCore.SCHEMA_VERSION
