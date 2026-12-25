@@ -47,7 +47,8 @@ object AppBlockPolicy {
 
     private fun bool(p: SharedPreferences, key: String, def: Boolean): Boolean {
         val raw = p.getString(key, null) ?: return def
-        return raw.trim('"').equals("true", ignoreCase = true)
+        // Fail closed: a default-true key is off only for a clear "false" (see boolOf).
+        return boolOf(raw, def)
     }
 
     private fun str(p: SharedPreferences, key: String, def: String): String {
