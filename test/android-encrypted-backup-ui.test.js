@@ -4,7 +4,7 @@
  * import passphrase prompt, failure mapping, in-flight guard.
  *
  * The REAL page and script run in the same vm harness as android-ui-behaviour
- * (its helper section is loaded, not copied) against a fake native bridge that
+ * (helpers/android-ui-harness.js, shared by both) against a fake native bridge that
  * records every call and lets the test fire `fitshield:native-result` events.
  */
 const test = require("node:test");
@@ -17,10 +17,7 @@ const ROOT = path.join(__dirname, "..");
 const WEB = path.join(ROOT, "android", "app", "src", "main", "assets", "web");
 const MESSAGES = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "_locales", "en", "messages.json"), "utf8"));
 
-const harnessSrc = fs.readFileSync(path.join(__dirname, "android-ui-behaviour.test.js"), "utf8");
-const cut = harnessSrc.indexOf("const reduceMotion");
-assert.ok(cut > 0, "harness anchor moved");
-const H = new Function("require", "__dirname", "module", harnessSrc.slice(0, cut) + "\nreturn { loadPage, appBridge, settle };")(require, __dirname, { exports: {} });
+const H = require("./helpers/android-ui-harness");
 
 async function load() {
   const calls = [];
