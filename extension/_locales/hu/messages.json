@@ -757,5 +757,14 @@
   },
   "backupEncryptToggle": {
     "message": "Biztonsági mentés titkosítása jelmondattal"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Jelmondat megerősítése"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "A két jelmondat nem egyezik."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ez a jelmondat olyan karaktert tartalmaz, amely nem kódolható. Használjon másik jelmondatot."
   }
 }

@@ -910,5 +910,14 @@
   },
   "backupEncryptToggle": {
     "message": "بۇ زاپاسنى مەخپىي ئىبارە بىلەن شىفىرلاش"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "مەخپىي ئىبارىنى جەزملەڭ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ئىككى مەخپىي ئىبارە ماس كەلمىدى."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "بۇ مەخپىي ئىبارىدە كودلاشقا بولمايدىغان ھەرپ بار. باشقا مەخپىي ئىبارە ئىشلىتىڭ."
   }
 }

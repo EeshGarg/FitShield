@@ -754,5 +754,14 @@
   },
   "backupEncryptToggle": {
     "message": "Deze back-up versleutelen met een wachtzin"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Wachtzin bevestigen"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "De twee wachtzinnen komen niet overeen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Die wachtzin bevat een teken dat niet kan worden gecodeerd. Gebruik een andere wachtzin."
   }
 }

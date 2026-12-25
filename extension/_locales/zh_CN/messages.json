@@ -847,5 +847,14 @@
   },
   "backupEncryptToggle": {
     "message": "使用密码短语加密此备份"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "确认密码短语"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "两次输入的密码短语不一致。"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "该密码短语包含无法编码的字符。请使用其他密码短语。"
   }
 }

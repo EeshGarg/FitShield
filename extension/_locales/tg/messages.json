@@ -994,5 +994,14 @@
   },
   "backupEncryptToggle": {
     "message": "Ин нусхаи эҳтиётиро бо ибораи рамзӣ рамзгузорӣ кунед"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Ибораи рамзиро тасдиқ кунед"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Ду ибораи рамзӣ мувофиқ нестанд."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Он ибораи рамзӣ аломатеро дорад, ки рамзгузорӣ намешавад. Ибораи рамзии дигареро истифода баред."
   }
 }

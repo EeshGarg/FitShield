@@ -1021,5 +1021,14 @@
   },
   "backupEncryptToggle": {
     "message": "Энэ нөөцлөлтийг нууц хэллэгээр шифрлэх"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Нууц хэллэгийг баталгаажуулах"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Хоёр нууц хэллэг таарахгүй байна."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Тэр нууц хэллэгт кодлох боломжгүй тэмдэгт байна. Өөр нууц хэллэг ашиглана уу."
   }
 }

@@ -832,5 +832,14 @@
   },
   "backupEncryptToggle": {
     "message": "ਇਸ ਬੈਕਅੱਪ ਨੂੰ ਪਾਸਫ਼੍ਰੇਜ਼ ਨਾਲ ਐਨਕ੍ਰਿਪਟ ਕਰੋ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ਪਾਸਫ਼੍ਰੇਜ਼ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ਦੋਵੇਂ ਪਾਸਫ਼੍ਰੇਜ਼ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ਉਸ ਪਾਸਫ਼੍ਰੇਜ਼ ਵਿੱਚ ਅਜਿਹਾ ਅੱਖਰ ਹੈ ਜਿਸ ਨੂੰ ਇਨਕੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਕੋਈ ਹੋਰ ਪਾਸਫ਼੍ਰੇਜ਼ ਵਰਤੋ।"
   }
 }

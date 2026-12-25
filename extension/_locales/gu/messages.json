@@ -1024,5 +1024,14 @@
   },
   "backupEncryptToggle": {
     "message": "આ બેકઅપને પાસફ્રેઝથી એન્ક્રિપ્ટ કરો"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "પાસફ્રેઝની પુષ્ટિ કરો"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "બંને પાસફ્રેઝ મેળ ખાતા નથી."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "તે પાસફ્રેઝમાં એવો અક્ષર છે જેને એન્કોડ કરી શકાતો નથી. અલગ પાસફ્રેઝનો ઉપયોગ કરો."
   }
 }

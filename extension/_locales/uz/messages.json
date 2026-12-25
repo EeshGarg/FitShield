@@ -1024,5 +1024,14 @@
   },
   "backupEncryptToggle": {
     "message": "Bu zaxirani parol iborasi bilan shifrlash"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Parol iborasini tasdiqlang"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Ikkala parol iborasi mos kelmadi."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Bu parol iborasida kodlab bo‘lmaydigan belgi bor. Boshqa parol iborasidan foydalaning."
   }
 }

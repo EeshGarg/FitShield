@@ -757,5 +757,14 @@
   },
   "backupEncryptToggle": {
     "message": "Zifratu babeskopia hau pasaesaldi batekin"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Berretsi pasaesaldia"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Bi pasaesaldiak ez datoz bat."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Pasaesaldi horrek kodetu ezin den karaktere bat dauka. Erabili beste pasaesaldi bat."
   }
 }

@@ -832,5 +832,14 @@
   },
   "backupEncryptToggle": {
     "message": "இந்தக் காப்புப் பிரதியை கடவுச்சொற்றொடரால் குறியாக்கவும்"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "கடவுச்சொற்றொடரை உறுதிப்படுத்தவும்"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "இரண்டு கடவுச்சொற்றொடர்களும் பொருந்தவில்லை."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "அந்த கடவுச்சொற்றொடரில் குறியாக்க முடியாத எழுத்து உள்ளது. வேறு கடவுச்சொற்றொடரைப் பயன்படுத்தவும்."
   }
 }

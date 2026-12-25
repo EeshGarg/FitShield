@@ -1024,5 +1024,14 @@
   },
   "backupEncryptToggle": {
     "message": "اس بیک اپ کو پاس فریز سے خفیہ کریں"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "پاس فریز کی تصدیق کریں"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دونوں پاس فریز مماثل نہیں ہیں۔"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "اس پاس فریز میں ایسا حرف ہے جسے انکوڈ نہیں کیا جا سکتا۔ کوئی دوسرا پاس فریز استعمال کریں۔"
   }
 }

@@ -1024,5 +1024,14 @@
   },
   "backupEncryptToggle": {
     "message": "הצפנת הגיבוי הזה באמצעות ביטוי סיסמה"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "אישור ביטוי הסיסמה"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "שני ביטויי הסיסמה אינם תואמים."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ביטוי הסיסמה הזה מכיל תו שלא ניתן לקודד. השתמשו בביטוי סיסמה אחר."
   }
 }

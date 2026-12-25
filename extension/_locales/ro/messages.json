@@ -763,5 +763,14 @@
   },
   "backupEncryptToggle": {
     "message": "Criptează această copie de rezervă cu o frază secretă"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmă fraza secretă"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Cele două fraze secrete nu se potrivesc."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Fraza secretă conține un caracter care nu poate fi codificat. Folosește altă frază secretă."
   }
 }

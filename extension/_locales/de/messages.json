@@ -1036,5 +1036,14 @@
   },
   "backupEncryptToggle": {
     "message": "Dieses Backup mit einer Passphrase verschlüsseln"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Passphrase bestätigen"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Die beiden Passphrasen stimmen nicht überein."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Diese Passphrase enthält ein Zeichen, das nicht kodiert werden kann. Verwende eine andere Passphrase."
   }
 }

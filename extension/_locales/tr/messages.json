@@ -757,5 +757,14 @@
   },
   "backupEncryptToggle": {
     "message": "Bu yedeği bir parola ifadesiyle şifrele"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Parola ifadesini onaylayın"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "İki parola ifadesi eşleşmiyor."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Bu parola ifadesi kodlanamayan bir karakter içeriyor. Farklı bir parola ifadesi kullanın."
   }
 }

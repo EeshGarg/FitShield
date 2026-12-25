@@ -760,5 +760,14 @@
   },
   "backupEncryptToggle": {
     "message": "Amgryptio'r copi wrth gefn hwn â chyfrinymadrodd"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Cadarnhau'r cyfrinymadrodd"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Nid yw'r ddau gyfrinymadrodd yn cyfateb."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Mae'r cyfrinymadrodd hwnnw'n cynnwys nod na ellir ei amgodio. Defnyddiwch gyfrinymadrodd gwahanol."
   }
 }

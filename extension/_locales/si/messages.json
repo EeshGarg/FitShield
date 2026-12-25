@@ -1018,5 +1018,14 @@
   },
   "backupEncryptToggle": {
     "message": "මෙම උපස්ථය මුරපද වාක්‍යයකින් සංකේතනය කරන්න"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "මුරපද වාක්‍යය තහවුරු කරන්න"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "මුරපද වාක්‍ය දෙක නොගැළපේ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "එම මුරපද වාක්‍යයේ කේතනය කළ නොහැකි අක්ෂරයක් ඇත. වෙනත් මුරපද වාක්‍යයක් භාවිතා කරන්න."
   }
 }

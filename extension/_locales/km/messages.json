@@ -979,5 +979,14 @@
   },
   "backupEncryptToggle": {
     "message": "អ៊ិនគ្រីបការបម្រុងទុកនេះដោយឃ្លាសម្ងាត់"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "បញ្ជាក់ឃ្លាសម្ងាត់"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ឃ្លាសម្ងាត់ទាំងពីរមិនត្រូវគ្នាទេ។"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ឃ្លាសម្ងាត់នោះមានតួអក្សរដែលមិនអាចអ៊ិនកូដបាន។ សូមប្រើឃ្លាសម្ងាត់ផ្សេង។"
   }
 }

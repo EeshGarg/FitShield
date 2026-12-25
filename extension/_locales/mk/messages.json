@@ -697,5 +697,14 @@
   },
   "backupEncryptToggle": {
     "message": "Шифрирај ја оваа резервна копија со лозинка-фраза"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Потврдете ја лозинка-фразата"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Двете лозинки-фрази не се совпаѓаат."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Таа лозинка-фраза содржи знак што не може да се кодира. Користете друга лозинка-фраза."
   }
 }

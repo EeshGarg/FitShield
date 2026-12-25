@@ -841,5 +841,14 @@
   },
   "backupEncryptToggle": {
     "message": "암호 문구로 이 백업 암호화"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "암호 문구 확인"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "두 암호 문구가 일치하지 않습니다."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "그 암호 문구에는 인코딩할 수 없는 문자가 있습니다. 다른 암호 문구를 사용하세요."
   }
 }

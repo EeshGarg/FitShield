@@ -1021,5 +1021,14 @@
   },
   "backupEncryptToggle": {
     "message": "رمزگذاری این پشتیبان با عبارت عبور"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "تأیید عبارت عبور"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دو عبارت عبور مطابقت ندارند."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "این عبارت عبور حاوی نویسه‌ای است که قابل کدگذاری نیست. عبارت عبور دیگری استفاده کنید."
   }
 }

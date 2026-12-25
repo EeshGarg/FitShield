@@ -760,5 +760,14 @@
   },
   "backupEncryptToggle": {
     "message": "Dulkóða þessa afritun með lykilsetningu"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Staðfesta lykilsetningu"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Lykilsetningarnar tvær passa ekki saman."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Þessi lykilsetning inniheldur staf sem ekki er hægt að kóða. Notaðu aðra lykilsetningu."
   }
 }

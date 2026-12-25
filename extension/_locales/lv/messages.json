@@ -757,5 +757,14 @@
   },
   "backupEncryptToggle": {
     "message": "Šifrēt šo dublējumu ar piekļuves frāzi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Apstipriniet piekļuves frāzi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Abas piekļuves frāzes nesakrīt."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Šajā piekļuves frāzē ir rakstzīme, ko nevar kodēt. Izmantojiet citu piekļuves frāzi."
   }
 }

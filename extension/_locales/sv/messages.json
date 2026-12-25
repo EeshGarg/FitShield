@@ -766,5 +766,14 @@
   },
   "backupEncryptToggle": {
     "message": "Kryptera den här säkerhetskopian med en lösenfras"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bekräfta lösenfras"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "De två lösenfraserna matchar inte."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Den lösenfrasen innehåller ett tecken som inte kan kodas. Använd en annan lösenfras."
   }
 }

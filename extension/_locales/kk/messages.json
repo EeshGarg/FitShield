@@ -1021,5 +1021,14 @@
   },
   "backupEncryptToggle": {
     "message": "Бұл сақтық көшірмені құпия сөз тіркесімен шифрлау"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Құпия сөз тіркесін растаңыз"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Екі құпия сөз тіркесі сәйкес келмейді."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Бұл құпия сөз тіркесінде кодталмайтын таңба бар. Басқа құпия сөз тіркесін пайдаланыңыз."
   }
 }

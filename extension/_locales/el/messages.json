@@ -697,5 +697,14 @@
   },
   "backupEncryptToggle": {
     "message": "Κρυπτογράφηση αυτού του αντιγράφου ασφαλείας με φράση πρόσβασης"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Επιβεβαίωση φράσης πρόσβασης"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Οι δύο φράσεις πρόσβασης δεν ταιριάζουν."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Αυτή η φράση πρόσβασης περιέχει έναν χαρακτήρα που δεν μπορεί να κωδικοποιηθεί. Χρησιμοποιήστε διαφορετική φράση πρόσβασης."
   }
 }

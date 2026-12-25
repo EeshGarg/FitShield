@@ -1012,5 +1012,14 @@
   },
   "backupEncryptToggle": {
     "message": "ይህን ምትኬ በይለፍ ሐረግ አመስጥር"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "የይለፍ ሐረጉን ያረጋግጡ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ሁለቱ የይለፍ ሐረጎች አይመሳሰሉም።"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ያ የይለፍ ሐረግ ሊመሰጠር የማይችል ቁምፊ ይዟል። ሌላ የይለፍ ሐረግ ይጠቀሙ።"
   }
 }

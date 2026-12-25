@@ -766,5 +766,14 @@
   },
   "backupEncryptToggle": {
     "message": "Krypter denne sikkerhetskopien med en passfrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bekreft passfrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "De to passfrasene stemmer ikke overens."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Den passfrasen inneholder et tegn som ikke kan kodes. Bruk en annen passfrase."
   }
 }

@@ -835,5 +835,14 @@
   },
   "backupEncryptToggle": {
     "message": "เข้ารหัสข้อมูลสำรองนี้ด้วยวลีรหัสผ่าน"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ยืนยันวลีรหัสผ่าน"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "วลีรหัสผ่านทั้งสองไม่ตรงกัน"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "วลีรหัสผ่านนั้นมีอักขระที่เข้ารหัสไม่ได้ โปรดใช้วลีรหัสผ่านอื่น"
   }
 }

@@ -979,5 +979,14 @@
   },
   "backupEncryptToggle": {
     "message": "ເຂົ້າລະຫັດການສຳຮອງຂໍ້ມູນນີ້ດ້ວຍປະໂຫຍກລະຫັດຜ່ານ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ຢືນຢັນປະໂຫຍກລະຫັດຜ່ານ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານທັງສອງບໍ່ກົງກັນ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານນັ້ນມີຕົວອັກສອນທີ່ເຂົ້າລະຫັດບໍ່ໄດ້. ກະລຸນາໃຊ້ປະໂຫຍກລະຫັດຜ່ານອື່ນ."
   }
 }

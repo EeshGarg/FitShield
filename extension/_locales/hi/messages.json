@@ -841,5 +841,14 @@
   },
   "backupEncryptToggle": {
     "message": "इस बैकअप को पासफ़्रेज़ से एन्क्रिप्ट करें"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "पासफ़्रेज़ की पुष्टि करें"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "दोनों पासफ़्रेज़ मेल नहीं खाते।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "उस पासफ़्रेज़ में एक ऐसा वर्ण है जिसे एन्कोड नहीं किया जा सकता। कोई दूसरा पासफ़्रेज़ इस्तेमाल करें।"
   }
 }
