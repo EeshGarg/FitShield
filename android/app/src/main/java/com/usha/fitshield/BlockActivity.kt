@@ -105,6 +105,7 @@ class BlockActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
+        if (intent != null) setIntent(intent)   // recreation must re-read the NEWEST intent, not the first
         readExtras(intent)
         unlockLatch.reset()   // a new app open is a new block event
         // A reused activity is still a fresh pause over a fresh app open, so the

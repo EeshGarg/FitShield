@@ -47,7 +47,11 @@ object AppBlockPolicy {
 
     private fun bool(p: SharedPreferences, key: String, def: Boolean): Boolean {
         val raw = p.getString(key, null) ?: return def
-        return raw.trim('"').equals("true", ignoreCase = true)
+        val v = raw.trim().trim('"').trim()
+        // A default-true switch fails closed: only a clear "false" turns it off, so a
+        // stored null / 1 / yes / garbage never silently stops blocking. Default-false
+        // switches stay strict: only a clear "true" turns them on.
+        return if (def) !v.equals("false", ignoreCase = true) else v.equals("true", ignoreCase = true)
     }
 
     private fun str(p: SharedPreferences, key: String, def: String): String {

@@ -37,7 +37,7 @@ object ForegroundRecheck {
         msIntoMinute: Long,
     ): Long? {
         var best: Long? = null
-        if (unlockExpiry != null && unlockExpiry > now && unlockExpiry - now <= UnlockRules.MAX_UNLOCK_MS) {
+        if (unlockExpiry != null && UnlockRules.withinGrant(unlockExpiry, now)) {
             best = unlockExpiry - now + SLACK_MS
         }
         // Outside the window nothing is blocked; the window opening is the boundary.
@@ -68,7 +68,7 @@ object ForegroundRecheck {
         zone: ZoneId,
     ): Long? {
         var best: Long? = null
-        if (unlockExpiry != null && unlockExpiry > now && unlockExpiry - now <= UnlockRules.MAX_UNLOCK_MS) {
+        if (unlockExpiry != null && UnlockRules.withinGrant(unlockExpiry, now)) {
             best = unlockExpiry - now + SLACK_MS
         }
         if (scheduleEnabled && !Schedule.withinWindowAt(true, start, end, now, zone)) {
