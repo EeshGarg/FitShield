@@ -353,13 +353,17 @@
   const RECAP_MAX_DAYS = 70;
   const RECAP_DAY = /^\d{4}-\d{2}-\d{2}$/;
   // Same window as StatsHistoryRules.sanitize: valid days only, duplicate days summed,
-  // days after today dropped, newest 70 kept.
+  // days after tomorrow dropped (a skewed clock; tomorrow is kept for a time-zone
+  // change), newest 70 kept.
   function recapRows(history, today) {
+    const next = new Date(`${today}T12:00:00`);
+    next.setDate(next.getDate() + 1);
+    const latest = dayKey(next);
     const byDay = new Map();
     history.forEach((x) => {
       if (!x || typeof x !== "object" || typeof x.day !== "string") return;
       const day = x.day.slice(0, 10);
-      if (!RECAP_DAY.test(day) || day > today) return;
+      if (!RECAP_DAY.test(day) || day > latest) return;
       const into = byDay.get(day) || {};
       RECAP_EVENTS.forEach((e) => {
         if (!Object.prototype.hasOwnProperty.call(x, e)) return;
