@@ -32,9 +32,7 @@ function body(src, startRe) {
 
 // ---- defects ---------------------------------------------------------------
 
-test("a new import while a decrypt runs does not leave `decrypting` stuck true", {
-  todo: "breaker-29: MainActivity.kt clearHeldBackup() (called from requestImportSettings and onImportBytesRead) bumps the generation but never resets `decrypting`; the superseded decrypt then returns at the generation check BEFORE decrypting.set(false), so every later importWithPassphrase() hits compareAndSet(false,true), returns silently, and the dialog stays on 'submitting' forever"
-}, () => {
+test("a new import while a decrypt runs does not leave `decrypting` stuck true", () => {
   const clear = body(main, /private fun clearHeldBackup\(\)/);
   const finish = body(main, /fun importWithPassphrase\(passphrase: String\)/);
   const staleExit = finish.indexOf("generation != importGeneration.get()");

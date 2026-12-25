@@ -186,6 +186,10 @@ class MainActivity : AppCompatActivity() {
         importGeneration.incrementAndGet()
         heldBackup?.fill(0)
         heldBackup = null
+        // A superseded decrypt returns at its generation check without touching this flag,
+        // so the flag is released here. A decrypt that finishes late is stale (its generation
+        // no longer matches) and never resets the flag of a NEWER in-flight decrypt.
+        decrypting.set(false)
     }
 
     /** Bridge cancelImport(): forget the held backup; a running decrypt will not apply. */
