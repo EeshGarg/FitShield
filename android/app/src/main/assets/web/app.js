@@ -333,11 +333,11 @@
   // the native side ever writes `stats` in the extension's shape, the same
   // numbers appear here without another change.
   const RECAP_FIGURES = [
-    ["interruptions", "recapInterrupted", "Ordering pages interrupted"],
-    ["left", "recapLeft", "Times you left"],
-    ["continued", "recapContinued", "Times you continued"],
-    ["alternativesSelected", "recapSelected", "Alternatives you chose"],
-    ["alternativesMade", "recapMade", "Alternatives you marked as made"]
+    ["interruptions", () => tr("recapInterrupted", "Ordering pages interrupted")],
+    ["left", () => tr("recapLeft", "Times you left")],
+    ["continued", () => tr("recapContinued", "Times you continued")],
+    ["alternativesSelected", () => tr("recapSelected", "Alternatives you chose")],
+    ["alternativesMade", () => tr("recapMade", "Alternatives you marked as made")]
   ];
   const RECAP_EVENTS = ["interruptions", "left", "continued", "passesUsed", "alternativesViewed", "alternativesSelected", "alternativesMade"];
   const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -351,18 +351,24 @@
     const days = [];
     for (let offset = 6; offset >= 0; offset -= 1) { const d = new Date(at); d.setDate(d.getDate() - offset); days.push(dayKey(d)); }
     const totals = {};
-    RECAP_EVENTS.forEach((e) => { totals[e] = 0; });
+    // recorded[e]: some row inside the window carries the key. Android rows hold
+    // only interruptions/left/continued/passesUsed, so the alternatives* figures
+    // are never recorded here, and an absent figure is not a zero.
+    const recorded = {};
+    RECAP_EVENTS.forEach((e) => { totals[e] = 0; recorded[e] = false; });
     days.forEach((day) => {
       const row = source.history.find((x) => x && typeof x === "object" && typeof x.day === "string" && x.day.slice(0, 10) === day);
-      if (row) RECAP_EVENTS.forEach((e) => { totals[e] += recapCount(row[e]); });
+      if (row) RECAP_EVENTS.forEach((e) => { if (Object.prototype.hasOwnProperty.call(row, e)) recorded[e] = true; totals[e] += recapCount(row[e]); });
     });
-    return { from: days[0], to: days[6], totals, hasActivity: RECAP_EVENTS.some((e) => totals[e] > 0) };
+    return { from: days[0], to: days[6], totals, recorded, hasActivity: RECAP_EVENTS.some((e) => totals[e] > 0) };
   }
   // The plain-text summary that "Copy recap" puts on the clipboard.
+  const recapValue = (recap, event) => (recap && recap.recorded && recap.recorded[event] ? String(recap.totals[event] || 0) : tr("androidRecapNotRecorded", "Not recorded on this device"));
   function recapText(recap) {
     const lines = [tr("popupRecapTitle", "Last 7 days") + (recap ? ` (${recap.from} – ${recap.to})` : "")];
-    RECAP_FIGURES.forEach(([event, key, fallback]) => {
-      lines.push(`${tr(key, fallback)}: ${recap ? (recap.totals[event] || 0) : tr("androidRecapNotRecorded", "Not recorded on this device")}`);
+    RECAP_FIGURES.forEach(([event, labelOf]) => {
+      const label = labelOf();
+      lines.push(label + ": " + recapValue(recap, event));
     });
     return lines.join("\n");
   }
@@ -377,11 +383,11 @@
     setText($("recapCopy"), tr("androidRecapCopy", "Copy recap"));
     const grid = $("recapGrid");
     grid.replaceChildren();
-    RECAP_FIGURES.forEach(([event, key, fallback]) => {
-      grid.append(el("dt", null, tr(key, fallback)),
-        el("dd", null, currentRecap ? String(currentRecap.totals[event] || 0) : tr("androidRecapNotRecorded", "Not recorded on this device")));
+    RECAP_FIGURES.forEach(([event, labelOf]) => {
+      grid.append(el("dt", null, labelOf()),
+        el("dd", null, recapValue(currentRecap, event)));
     });
-    setText($("recapQuiet"), currentRecap && !currentRecap.hasActivity ? tr("recapNoActivity", "Nothing to summarize for the last 7 days.") : "");
+    setText($("recapQuiet"), currentRecap && !currentRecap.hasActivity && RECAP_FIGURES.some(([e]) => currentRecap.recorded[e]) ? tr("recapNoActivity", "Nothing to summarize for the last 7 days.") : "");
   }
   async function copyRecap() {
     const text = recapText(currentRecap);

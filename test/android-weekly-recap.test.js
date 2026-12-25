@@ -25,7 +25,7 @@ async function recapApi(store = {}) {
   return { page, api: page.context.FitShieldAndroidRecap };
 }
 
-const plain = (v) => JSON.parse(JSON.stringify(v));
+const plain = (v) => { const o = JSON.parse(JSON.stringify(v)); delete o.recorded; return o; };
 const row = (day, o = {}) => ({ day, ...core.emptyStatTotals(), ...o });
 const FIGURES = ["interruptions", "left", "continued", "alternativesSelected", "alternativesMade"];
 
@@ -78,7 +78,7 @@ test("malformed history never throws and matches the extension", async () => {
   process.env.TZ = "UTC";
   const junk = { history: [null, 7, { day: 5 }, { day: "2026-03-09", interruptions: -4, left: "x", continued: 2.9 }] };
   const now = new Date("2026-03-09T10:00:00Z");
-  assert.deepEqual(plain(api.weeklyRecap(junk, now).totals), plain(core.weeklyRecap(junk, now).totals));
+  assert.deepEqual(api.weeklyRecap(junk, now).totals && JSON.parse(JSON.stringify(api.weeklyRecap(junk, now).totals)), JSON.parse(JSON.stringify(core.weeklyRecap(junk, now).totals)));
 });
 
 test("no recorded history reads as 'not recorded', never zero", async () => {
@@ -104,9 +104,30 @@ test("recorded history renders the same five figures as the popup", async () => 
   assert.equal(page.text("recapQuiet"), "");
 });
 
-test("a recorded but quiet week says so, with zeros the device did record", async () => {
-  const { page } = await recapApi({ stats: { history: [] } });
+test("a quiet week with recorded rows says so", async () => {
+  const d = new Date();
+  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const { page } = await recapApi({ stats: { history: [{ day: key, interruptions: 0, left: 0, continued: 0, passesUsed: 0 }] } });
   assert.match(page.text("recapQuiet"), /Nothing to summarize/);
+});
+
+test("Android row shape (four keys): real numbers for four figures, not recorded for the alternatives", async () => {
+  const d = new Date();
+  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const store = { stats: { history: [{ day: key, interruptions: 5, left: 0, continued: 2, passesUsed: 2 }] } };
+  const { page, api } = await recapApi(store);
+  const rec = api.weeklyRecap(store.stats, d);
+  assert.equal(rec.totals.interruptions, 5);
+  assert.equal(rec.recorded.left, true, "a recorded 0 is a real 0");
+  assert.equal(rec.recorded.alternativesSelected, false);
+  const text = api.text(rec);
+  assert.match(text, /: 5\n/);
+  assert.match(text, /Times you left: 0\n/);
+  assert.match(text, /Times you continued: 2\n/);
+  const lines = text.split("\n");
+  assert.equal(lines.filter((l) => /Not recorded on this device/.test(l)).length, 2, "alternativesSelected and alternativesMade only");
+  const grid = page.text("recapGrid");
+  assert.equal((grid.match(/Not recorded on this device/g) || []).length, 2);
 });
 
 test("Copy recap writes plain text to the clipboard and falls back when it is refused", async () => {
