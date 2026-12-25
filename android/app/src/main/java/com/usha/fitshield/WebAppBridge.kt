@@ -191,13 +191,25 @@ class WebAppBridge(host: AppCompatActivity) {
         // ...and today's unlock record is erased only by uninstalling, so no reset
         // is a way past the daily unlock limit.
         if (key == AppBlockPolicy.KEY_UNLOCK_LEDGER) return report("storageRemove", false, "protected_key")
-        // A held pending limit change must not outlive a reset of the limit it would change.
-        val dropPending = key in PassLimitChange.LIMIT_KEYS
-        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) {
-            val e = prefs.edit().remove(key)
-            if (dropPending) e.remove(PassLimitChange.KEY_PENDING)
-            e.apply()
-        } }
+        // Removing a limit key is the reset to its default (0 = off), which LOOSENS the
+        // limit: it is a request like any other write, so a stricter value stays in
+        // force and the loosening is held until the next local midnight. Dropping the
+        // key (and its pending record) outright was a way past the hold.
+        if (key in PassLimitChange.LIMIT_KEYS) {
+            return runCatching { StatsStore.withWrite(false) {
+                val editor = prefs.edit()
+                val applied = PassLimitChange.apply(
+                    prefs, editor,
+                    if (key == PassLimitChange.KEY_LIMIT) "0" else null,
+                    if (key == PassLimitChange.KEY_COOLDOWN) "0" else null,
+                    System.currentTimeMillis()
+                )
+                if (applied) editor.apply()
+                applied
+            } }.fold({ if (it) ok("storageRemove") else report("storageRemove", false, "save_failed") },
+                { report("storageRemove", false, "save_failed") })
+        }
+        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().remove(key).apply() } }
             .fold({ ok("storageRemove") }, { report("storageRemove", false, "save_failed") })
     }
 
