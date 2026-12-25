@@ -910,6 +910,56 @@ private fun round21Tests() {
     }
 }
 
+private fun statsHistoryTests() {
+    val R = StatsHistoryRules
+    fun row(day: String, vararg kv: Pair<String, Any?>) = HashMap<String, Any?>(mapOf(*kv)).also { it["day"] = day }
+    check("history increment creates today's row with the four recorded events, no alternatives") {
+        val h = R.increment(emptyList(), "2026-12-24", "interruptions")
+        eq(h.size, 1, "rows")
+        eq(h[0].counts.keys.toList(), listOf("interruptions", "left", "continued", "passesUsed"), "keys")
+        eq(h[0].counts["interruptions"], 1L, "count")
+        val h2 = R.increment(h, "2026-12-24", "left")
+        eq(h2.size, 1, "same day merges"); eq(h2[0].counts["left"], 1L, "left")
+        yes(!h2[0].counts.containsKey("alternativesViewed"), "alternatives stay absent")
+    }
+    check("history rolls over to a new day and keeps rows sorted") {
+        var h = R.increment(emptyList(), "2026-12-24", "interruptions")
+        h = R.increment(h, "2026-12-23", "interruptions")
+        h = R.increment(h, "2026-12-25", "continued")
+        eq(h.map { it.day }, listOf("2026-12-23", "2026-12-24", "2026-12-25"), "sorted")
+    }
+    check("history is capped at MAX_HISTORY_DAYS (70) and a stale day does not evict a real one") {
+        eq(R.MAX_HISTORY_DAYS, 70, "cap")
+        var h = emptyList<StatsHistoryRules.Row>()
+        for (i in 0 until 80) h = R.increment(h, java.time.LocalDate.of(2026, 1, 1).plusDays(i.toLong()).toString(), "interruptions")
+        eq(h.size, 70, "size"); eq(h.first().day, java.time.LocalDate.of(2026, 1, 1).plusDays(10).toString(), "oldest dropped")
+        eq(R.increment(h, "2025-01-01", "left").map { it.day }, h.map { it.day }, "stale ignored")
+    }
+    check("history sanitize drops junk without wiping good rows") {
+        eq(R.sanitize("nope").size, 0, "non-list")
+        val raw = listOf(
+            row("2026-12-24", "interruptions" to 3, "left" to -2, "continued" to Double.NaN, "passesUsed" to "4"),
+            row("2026-13-45", "interruptions" to 9), row("bad", "left" to 1), "x", null,
+            row("2026-12-24", "interruptions" to 2)
+        )
+        val s = R.sanitize(raw)
+        eq(s.size, 1, "one valid day")
+        eq(s[0].counts["interruptions"], 5L, "duplicates merge")
+        eq(s[0].counts["passesUsed"], 4L, "numeric string")
+        yes(!s[0].counts.containsKey("left") && !s[0].counts.containsKey("continued"), "negative and NaN dropped")
+        eq(R.sanitize(List(100) { row(java.time.LocalDate.of(2026, 1, 1).plusDays(it.toLong()).toString(), "left" to 1) }).size, 70, "cap")
+    }
+    check("history day key follows the device zone across a DST day") {
+        val ny = java.time.ZoneId.of("America/New_York")
+        val start = java.time.LocalDate.of(2026, 3, 8).atStartOfDay(ny)
+        eq(R.dayKey(start.toInstant().toEpochMilli(), ny), "2026-03-08", "midnight")
+        eq(R.dayKey(start.plusHours(23).toInstant().toEpochMilli() - 1, ny), "2026-03-08", "last ms of the 23 hour day")
+        eq(R.dayKey(start.plusHours(23).toInstant().toEpochMilli(), ny), "2026-03-09", "next day")
+        val fall = java.time.LocalDate.of(2026, 11, 1).atStartOfDay(ny)
+        eq(R.dayKey(fall.plusHours(24).toInstant().toEpochMilli(), ny), "2026-11-01", "25 hour day still the 1st")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -922,6 +972,7 @@ fun main() {
     foregroundRecheckTests()
     breakerFixTests()
     round21Tests()
+    statsHistoryTests()
     parityTests()
     println("1..$total")
     println("# tests $total")

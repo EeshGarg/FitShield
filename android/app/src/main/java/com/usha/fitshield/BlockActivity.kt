@@ -142,6 +142,7 @@ class BlockActivity : AppCompatActivity() {
     }
 
     private fun goHome() {
+        recordLeft()
         runCatching {
             startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -176,6 +177,15 @@ class BlockActivity : AppCompatActivity() {
         val prefs = getSharedPreferences("fitshield", MODE_PRIVATE)
         val label = displayName.ifEmpty { brandId }
         StatsStore.recordInterruption(prefs, label, interruptionGeneration)
+        StatsStore.recordHistory(prefs, "interruptions", interruptionGeneration)
+    }
+
+    // The user chose to walk away (Not now, or Back). Once per block screen.
+    private var leftRecorded = false
+    private fun recordLeft() {
+        if (leftRecorded) return
+        leftRecorded = true
+        StatsStore.recordHistory(getSharedPreferences("fitshield", MODE_PRIVATE), "left")
     }
 
     // ---- bridge exposed to block.js as `AndroidBlock` -----------------------
@@ -229,6 +239,11 @@ class BlockActivity : AppCompatActivity() {
                     if (verdict.reason == "daily-limit") result.put("resetsAt", verdict.resetsAt)
                     else result.put("availableAt", verdict.availableAt)
                 } else {
+                    // Mirrors the extension: grantPass is the only writer of both
+                    // counters, so a granted pass is one continued and one passesUsed.
+                    val prefs = getSharedPreferences("fitshield", MODE_PRIVATE)
+                    StatsStore.recordHistory(prefs, "continued")
+                    StatsStore.recordHistory(prefs, "passesUsed")
                     runOnUiThread { reopenBlockedApp() }
                 }
                 result.toString()

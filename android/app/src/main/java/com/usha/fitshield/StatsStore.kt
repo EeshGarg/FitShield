@@ -66,4 +66,41 @@ internal object StatsStore {
                 .apply()
             true
         }
+
+    /**
+     * Add one to [field] in today's row of `stats.history` (device-local day),
+     * preserving every other key under `stats`. Read-modify-write under [LOCK];
+     * dropped when a reset happened after [observedGeneration]. Corrupt stored
+     * history is sanitized, never allowed to wipe the rest of the object.
+     */
+    fun recordHistory(
+        prefs: SharedPreferences,
+        field: String,
+        observedGeneration: Long = generation,
+        zone: java.time.ZoneId = java.time.ZoneId.systemDefault(),
+        nowMs: Long = System.currentTimeMillis()
+    ): Boolean = synchronized(LOCK) {
+        if (observedGeneration != generation) return false
+        val stats = try { JSONObject(prefs.getString("stats", "{}") ?: "{}") } catch (e: Exception) { JSONObject() }
+        val raw = stats.optJSONArray("history")
+        val parsed = ArrayList<Any?>()
+        if (raw != null) for (i in 0 until raw.length()) {
+            val o = raw.optJSONObject(i) ?: continue
+            val m = HashMap<String, Any?>()
+            o.keys().forEach { k -> m[k] = o.opt(k) }
+            parsed.add(m)
+        }
+        val rows = StatsHistoryRules.increment(
+            StatsHistoryRules.sanitize(parsed), StatsHistoryRules.dayKey(nowMs, zone), field
+        )
+        val out = org.json.JSONArray()
+        rows.forEach { r ->
+            val o = JSONObject().put("day", r.day)
+            r.counts.forEach { (k, v) -> o.put(k, v) }
+            out.put(o)
+        }
+        stats.put("history", out)
+        prefs.edit().putString("stats", stats.toString()).apply()
+        true
+    }
 }
