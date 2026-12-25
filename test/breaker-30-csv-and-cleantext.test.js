@@ -148,9 +148,7 @@ test("cleanText output never contains a control, bidi override or isolate, for r
   }
 });
 
-test("breaker-30: truncation in cleanText and redactReportSubject never leaves half of a surrogate pair", {
-  todo: "breaker-30: fitshield-core.js:1738 `.slice(0, max)` cuts UTF-16 units: an emoji straddling the limit (120 in the report subject, 80 in a custom alternative name, 800 in report details) leaves a lone high surrogate that is copied to the clipboard / stored; encodeURIComponent on it throws URIError. Back off one unit when the last kept unit is a high surrogate"
-}, () => {
+test("breaker-30: truncation in cleanText and redactReportSubject never leaves half of a surrogate pair", () => {
   const loneEnd = (s) => /[\ud800-\udbff]$/.test(s);
   assert.equal(loneEnd(core.cleanText("a".repeat(119) + "😀tail", 120)), false);
   assert.equal(loneEnd(core.redactReportSubject("a".repeat(119) + "😀tail")), false);
@@ -177,7 +175,7 @@ test("redactReportSubject for IDN, punycode, trailing dots, userinfo and mixed c
 });
 
 test("breaker-30: cleanText never returns text with a trailing space after truncation", {
-  todo: "breaker-30: fitshield-core.js:1736-1738 trims BEFORE slice(0, max), so a cut that lands just after a word leaves a trailing space (cleanText('ab cd', 3) === 'ab '); stored custom-alternative names and report fields keep it"
+  todo: "trim after truncation"
 }, () => {
   assert.equal(core.cleanText("ab cd", 3), "ab");
 });

@@ -1724,7 +1724,7 @@
   };
 
   function cleanText(value, max) {
-    return str(value == null ? "" : value)
+    const text = str(value == null ? "" : value)
       // Control characters (C0, DEL and C1) have no place in a recipe name and can break logs.
       .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
       // Bidi controls and invisible format characters are removed outright (not
@@ -1738,8 +1738,27 @@
       // England, Scotland and Wales flags); anywhere else they are removed.
       .replace(/(\u{1F3F4}[\u{E0020}-\u{E007E}]+\u{E007F})|[\u{E0000}-\u{E007F}]/gu, (match, sequence) => sequence || "")
       .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, max);
+      .trim();
+
+    return truncateClean(text, max);
+  }
+
+  // Cut to at most `max` UTF-16 units without splitting a surrogate pair or leaving a
+  // dangling joiner or half an emoji tag sequence, then trim again so the cut never
+  // leaves a trailing space.
+  function truncateClean(text, max) {
+    if (!(text.length > max)) {
+      return text;
+    }
+
+    let out = text.slice(0, Math.max(0, max));
+    // A high surrogate left at the end lost its low half to the cut.
+    if (/[\ud800-\udbff]$/.test(out)) {
+      out = out.slice(0, -1);
+    }
+    // A cut inside an emoji tag sequence leaves its tag characters unterminated.
+    out = out.replace(/(?:\u{1F3F4})?[\u{E0020}-\u{E007E}]+$/u, "");
+    return out;
   }
 
   /**
