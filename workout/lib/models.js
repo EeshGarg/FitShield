@@ -56,8 +56,14 @@
     var w = clone(active);
     delete w.restTimer;
     w.endedAt = Math.max(now || Date.now(), w.startedAt);
-    w.entries = w.entries.map(function (e) { return { exerciseId: e.exerciseId, sets: e.sets.filter(function (s) { return s.done; }) }; })
-      .filter(function (e) { return e.sets.length > 0; });
+    w.entries = w.entries.map(function (e) {
+      var out = { exerciseId: e.exerciseId, sets: e.sets.filter(function (s) { return s.done; }) };
+      ['mode', 'note', 'supersetId', 'restSeconds'].forEach(function (k) { if (e[k] != null && e[k] !== '') out[k] = e[k]; });
+      return out;
+    }).filter(function (e) { return e.sets.length > 0; });
+    // A superset needs two members; drop the link when a member had no completed sets.
+    var count = {}; w.entries.forEach(function (e) { if (e.supersetId) count[e.supersetId] = (count[e.supersetId] || 0) + 1; });
+    w.entries.forEach(function (e) { if (e.supersetId && count[e.supersetId] < 2) delete e.supersetId; });
     return w;
   }
 

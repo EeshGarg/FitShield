@@ -25,6 +25,22 @@
       settings: 'Settings', units: 'Weight units', defaultRest: 'Default rest (seconds)', exportJson: 'Export backup (JSON)', exportCsv: 'Export sets (CSV)', importJson: 'Import backup (JSON)', importMerge: 'Merge into my data', importReplace: 'Replace my data', importOk: 'Imported {n} workouts.', importFail: 'Import rejected: {reason}', confirmReplace: 'Replace ALL current data with this file? A copy of your current data is kept for recovery.',
       storageProblem: 'Saved data could not be read ({reason}). Your original data was left untouched; export or contact the maintainer before continuing.', saveFailed: 'Could not save: {reason}', savedLocal: 'Stored only on this device.',
       skipToContent: 'Skip to content', yes: 'Yes', no: 'No', untitled: 'Workout', kg: 'kg', lb: 'lb',
+      minus15Label: 'Subtract 15 seconds from rest', plus15Label: 'Add 15 seconds to rest', timeSecs: 'Time (s)', changeType: 'Tap to change set type', elapsed: 'Elapsed',
+      workoutNote: 'Workout notes', supersetN: 'Superset {g}', exerciseNote: 'Notes', exerciseNoteFor: 'Notes for {name}', restSecondsFor: 'Rest (s)', restFor: 'Rest seconds for {name}',
+      trackBy: 'Track', trackByFor: 'Track {name} by', trackReps: 'Weight and reps', trackTime: 'Time', weightReps: 'Weight ({unit}) x reps', addSetTo: 'Add set to {name}',
+      linkNext: 'Superset with next', unlinkNext: 'Unlink from next', linkNextFor: 'Superset {name} with the next exercise', unlinkNextFor: 'Unlink {name} from the next exercise',
+      linked: 'Exercises linked as a superset', unlinked: 'Superset link removed', superset: 'Superset',
+      workoutComplete: 'Workout complete', newPrs: 'New records', noNewPrs: 'No new records this time.', saveAsRoutine: 'Save as routine',
+      mostReps: 'Most reps', sessions: 'sessions', start: 'Start', edit: 'Edit', duplicate: 'Duplicate', open: 'Open',
+      historyView: 'History view', tab_workouts: 'Workouts', tab_records: 'Records', tab_volume: 'Volume',
+      weekOf: 'Week of {date}', weekSummary: '{n} workouts, {volume}, {sets} sets', weeklyVolumeFor: 'Weekly volume: {muscle}', latestWeekByMuscle: 'Latest week by muscle group',
+      workoutSettings: 'Workout', backup: 'Backup', copyJson: 'Copy backup text', importFile: 'Import backup file', importPaste: 'Or paste backup text', importMode: 'Import mode', importPasteGo: 'Import pasted text',
+      savedCopies: 'Saved copies', restore: 'Restore', downloadRaw: 'Download stored data as-is', retry: 'Try again', restoreLatest: 'Restore latest saved copy', startFresh: 'Start fresh', startFreshNote: 'Start fresh keeps a verbatim copy of the unreadable data under Saved copies first.',
+      restStarted: 'Rest started, {time}', restTenSeconds: 'Ten seconds of rest left', exportStarted: 'Export started', copyUnavailable: 'Copying is not available here. Use the export button instead.', copied: 'Copied to clipboard',
+      workoutStarted: 'Workout started', setRemoved: 'Set removed', confirmRemoveExercise: 'Remove {name} and its sets from this workout?', added: 'Added {name}', restSkipped: 'Rest skipped',
+      workoutFinished: 'Workout finished', routineSaved: 'Routine saved', workoutDiscarded: 'Workout discarded', routineDuplicated: 'Created {name}', routineDeleted: 'Routine deleted',
+      restored: 'Saved copy restored. The data it replaced was kept as another saved copy.', startedFresh: 'Started fresh. Your previous data is kept under Saved copies.',
+      droppedRecords: 'Some old records could not be converted and were left in the backup copy: {n}', migrated: 'Your data was updated to the newest format. A copy of the original is kept.',
       bridgeTitle: 'Before you order', bridgeBody: 'Ten minutes of lifting first? You can still order afterwards.'
     }
   };

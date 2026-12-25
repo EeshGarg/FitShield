@@ -35,7 +35,8 @@
 
   function validateSet(s, w, errs) {
     if (!isObj(s)) return errs.push(w + ': set must be an object');
-    onlyKeys(s, ['type', 'weightKg', 'reps', 'done'], w, errs);
+    onlyKeys(s, ['type', 'weightKg', 'reps', 'seconds', 'done'], w, errs);
+    if (s.seconds != null && !isInt(s.seconds, 0, 86400)) errs.push(w + ': seconds must be an integer 0-86400');
     if (SET_TYPES.indexOf(s.type) === -1) errs.push(w + ': invalid set type');
     if (!isNum(s.weightKg, 0, LIMITS.maxKg)) errs.push(w + ': weightKg out of range');
     if (!isInt(s.reps, 0, LIMITS.maxReps)) errs.push(w + ': reps must be an integer 0-' + LIMITS.maxReps);
@@ -56,7 +57,10 @@
     wk.entries.forEach(function (e, i) {
       var we = w + '.entries[' + i + ']';
       if (!isObj(e)) return errs.push(we + ': must be an object');
-      onlyKeys(e, ['exerciseId', 'sets', 'restSeconds'], we, errs);
+      onlyKeys(e, ['exerciseId', 'sets', 'restSeconds', 'mode', 'note', 'supersetId'], we, errs);
+      if (e.mode != null && e.mode !== 'reps' && e.mode !== 'time') errs.push(we + ': invalid mode');
+      if (e.note != null && !isStr(e.note, LIMITS.note)) errs.push(we + ': invalid note');
+      if (e.supersetId != null && !isId(e.supersetId)) errs.push(we + ': invalid supersetId');
       if (!isId(e.exerciseId) || !exIds[e.exerciseId]) errs.push(we + ': unknown exerciseId');
       if (e.restSeconds != null && !isInt(e.restSeconds, 0, 3600)) errs.push(we + ': invalid restSeconds');
       if (!Array.isArray(e.sets) || e.sets.length > LIMITS.sets) return errs.push(we + ': invalid sets');
