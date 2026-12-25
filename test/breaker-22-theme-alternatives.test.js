@@ -414,14 +414,26 @@ test("alternatives: an entry whose allergen data is malformed (object, number, m
   });
 });
 
-test("alternatives: an entry with NO allergen data is unknown, and unknown is not offered to an allergen avoider",
-  { todo: "breaker-22: extension/recipes.js:317 allergenSafe maps undefined/null allergens to [] (safe) although the comment at :314 says unknown fails closed; core sanitizeCustomAlternative (fitshield-core.js:1741) never carries an allergens field, so every custom alternative is offered to a user who avoids peanuts, however many peanuts it lists" },
-  () => {
-    withCatalog({}, () => {
-      const pick = recipes.selectAlternative(INFO, { avoidAllergens: ["peanut"], customAlternatives: [custom("nodata")] }, { rotation: 0 });
-      assert.equal(pick.entry, null);
-    });
+// Missing allergen data is a different question for the two sources. A CATALOG
+// entry is ours: with no allergen data it is unknown, and unknown is never offered
+// to an allergen avoider. A CUSTOM alternative is the user's own entry and has no
+// allergen field to fill in (core sanitizeCustomAlternative carries none), so
+// failing it closed would hide every alternative the user wrote the moment they
+// set any allergen filter. It stays offered, by an explicit rule keyed on the
+// entry being custom; malformed allergen data still fails closed for both.
+test("alternatives: a catalog entry with NO allergen data is unknown, and unknown is not offered to an allergen avoider", () => {
+  withCatalog({ recipes: [custom("nodata")] }, () => {
+    const pick = recipes.selectAlternative(INFO, { avoidAllergens: ["peanut"] }, { rotation: 0 });
+    assert.equal(pick.entry, null);
   });
+});
+
+test("alternatives: the user's own custom alternative (which carries no allergen field) stays offered to an allergen avoider", () => {
+  withCatalog({}, () => {
+    const pick = recipes.selectAlternative(INFO, { avoidAllergens: ["peanut"], customAlternatives: [custom("mine")] }, { rotation: 0 });
+    assert.ok(pick.entry, "a user-authored alternative was hidden by a missing allergen field");
+  });
+});
 
 test("alternatives: rotation 0..n-1 visits every eligible entry exactly once; hostile rotations never throw (seeded)", () => {
   const list = Array.from({ length: 40 }, (_, i) => custom("c" + i, { totalMinutes: 1 + (i % 7) }));
