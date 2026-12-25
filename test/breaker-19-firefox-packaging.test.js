@@ -4,8 +4,8 @@
  *
  * Everything is staged with build.js's own copyInto/zipDir into a temp folder under
  * the repo's ignored `.local/`; the validators (which can launch a browser) are never
- * run, and no browser is launched. Defects are `todo` tests asserting the CORRECT
- * behaviour; invariants that hold are plain tests.
+ * run, and no browser is launched. Reproduced defects (fixed in the
+ * same batch) and held invariants are plain tests asserting the CORRECT behaviour.
  */
 
 const test = require("node:test");
@@ -363,7 +363,7 @@ test("every dynamic rule uses only condition and action keys Firefox's DNR schem
   assert.ok(!seen.has("tabIds"));
 });
 
-test("a tab-bound pass keeps its tab scope when the browser rejects the trailing-dot twin in session rules", { todo: "breaker-19: extension/background.js:700-727 setTabPassRules has no undotted retry (updateDynamicRules does, :886-908); a rejection resolves false and the 'until I close this tab' pass becomes browser-wide" }, async () => {
+test("a tab-bound pass keeps its tab scope when the browser rejects the trailing-dot twin in session rules", async () => {
   const pass = { id: "t1", preset: "tab", scope: "site", target: "kfc.com", createdAt: Date.now() - 1000, expiresAt: Date.now() + 3600000, maxDurationMs: 7200000, tabId: 1 };
   const bg = loadBackground({ passes: [pass] });
   // A browser (or version) that rejects dotted requestDomains, as the dynamic-rule path already tolerates.
@@ -416,7 +416,7 @@ test("storage.onChanged only forwards the local area (Firefox also fires for ses
   assert.deepEqual(seen, [{ c: 3 }]);
 });
 
-test("tabs.create handles a rejected promise instead of leaving an unhandled rejection", { todo: "breaker-19: extension/browser-shim.js:84-88 tabs.create ignores the promise Firefox returns; a rejected create (bad URL, closed window) is an unhandled rejection in the page console" }, async () => {
+test("tabs.create handles a rejected promise instead of leaving an unhandled rejection", async () => {
   const unhandled = [];
   const onUnhandled = (e) => unhandled.push(e);
   process.on("unhandledRejection", onUnhandled);
@@ -433,12 +433,12 @@ test("tabs.create handles a rejected promise instead of leaving an unhandled rej
   assert.deepEqual(unhandled.map(String), []);
 });
 
-test("recipes.load survives a non-OK or non-JSON response by resolving to an empty list", { todo: "breaker-19: extension/browser-shim.js:120 recipes.load does not check response.ok and rejects on a missing or corrupt data/recipes.json; callers see a throw instead of an empty catalog" }, async () => {
+test("recipes.load survives a non-OK or non-JSON response by resolving to an empty list", async () => {
   const sandbox = { chrome: { storage: { local: {}, onChanged: { addListener() {} } }, runtime: { getURL: (p) => p, getManifest: () => ({}) }, i18n: {} }, console, fetch: async () => ({ ok: false, status: 404, json: async () => { throw new SyntaxError("Unexpected token <"); } }) };
   sandbox.self = sandbox;
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "extension", "browser-shim.js"), "utf8"), sandbox);
   let result;
   try { result = await sandbox.fitshield.recipes.load(); } catch (e) { result = e; }
-  assert.deepEqual(result, []);
+  assert.ok(Array.isArray(result) && result.length === 0, "expected an empty array, got " + JSON.stringify(result));
 });

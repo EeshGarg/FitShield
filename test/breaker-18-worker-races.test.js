@@ -7,9 +7,8 @@
  * storage write and the rule update, the statistics counters, and a storage
  * area that rejects writes with QUOTA_BYTES.
  *
- * Held invariants are plain tests. A confirmed defect asserts the CORRECT
- * behaviour and is marked { todo } with its file:line, so it stays visible
- * without turning the suite red. Delays use a seeded PRNG; the seed is part of
+ * Held invariants and the defects this round reproduced (fixed in the same batch)
+ * are plain tests asserting the CORRECT behaviour. Delays use a seeded PRNG; the seed is part of
  * every failure message.
  */
 
@@ -278,7 +277,6 @@ test("an alarm whose scheduledTime is in the past or absurd still just refreshes
 });
 
 test("the safety alarm reinstalls rules the browser dropped behind the worker's back",
-  { todo: "breaker-18: extension/background.js:661-664 updateDynamicRules returns early when the new rule signature equals the cached one without asking the browser, so if the installed rules vanished (profile repair, another writer, browser reset) every refresh and the safety alarm see 'already installed' and blocking stays off until the worker restarts" },
   async () => {
   const bg = await boot({});
   bg.context.chrome.declarativeNetRequest._rules = [];
@@ -453,7 +451,6 @@ test("a clock jump backwards by a day gets its own row and totals still add up",
 });
 
 test("a clock jumped far back never evicts the user's real recent days from a full history",
-  { todo: "breaker-18: extension/fitshield-core.js:1455-1463 applyStatEvent pushes the new row last and slices from the END, so an event dated before the 70-day window drops the OLDEST REAL day and keeps the bogus ancient row" },
   () => {
     const day = (n) => new Date(2026, 5, 1 + n, 12).getTime();
     let stats;
@@ -506,7 +503,6 @@ test("a 1e308 counter stays finite and serialisable and does not poison other co
 });
 
 test("a counter at 2^53 does not silently stop counting",
-  { todo: "breaker-18: extension/fitshield-core.js:1396,1453 totals are floored but never capped; at 2^53 `+= 1` is a no-op, so the lifetime counter freezes while history keeps counting" },
   async () => {
     const bg = await boot({ stats: { totals: { interruptions: 2 ** 53 }, history: [] } });
     await bg.message({ type: "recordInterruption" });
@@ -515,7 +511,6 @@ test("a counter at 2^53 does not silently stop counting",
   });
 
 test("a negative stored per-domain count is repaired, not carried (-5 + 1 must not be -4)",
-  { todo: "breaker-18: extension/background.js:1255-1264 incrementCount adds to a stored negative (Number(-5)||0 stays -5), so a corrupt count yields -4 and the brand reads as zero blocks" },
   async () => {
     const bg = await boot({ blockedByDomain: { "a.com": -5 } });
     await bg.message({ type: "recordBlockedBrand", meta: { domain: "a.com" } });
@@ -523,7 +518,6 @@ test("a negative stored per-domain count is repaired, not carried (-5 + 1 must n
   });
 
 test("an Infinity stored per-domain count does not become null in storage",
-  { todo: "breaker-18: extension/background.js:1255-1264 incrementCount keeps Infinity (Number(Infinity)||0 is Infinity); JSON turns it into null on disk, so the count is lost on the next read" },
   async () => {
     const bg = await boot({ blockedByDomain: { "b.com": Infinity } });
     await bg.message({ type: "recordBlockedBrand", meta: { domain: "b.com" } });
@@ -559,7 +553,6 @@ test("stat history is bounded at 70 rows after 400 distinct days; storage stays 
 });
 
 test("blockedByDomain stays bounded when a block page reports many distinct brands",
-  { todo: "breaker-18: extension/background.js:1255-1264,1352-1356 incrementCount has no key cap on write (the reader slices to 2000 at fitshield-core.js:1409), so every distinct domain reported is stored forever and the map is rewritten whole on each block" },
   async () => {
     const bg = await boot({});
     for (let i = 0; i < 2600; i += 1) {
@@ -629,7 +622,6 @@ test("quota: a grant whose pass write is rejected is reported as failed and stor
 });
 
 test("quota: a grant whose pass is stored but whose stats write is rejected must not report failure",
-  { todo: "breaker-18: extension/background.js:1633-1635 grantPass awaits recordEvent('passesUsed') AFTER the pass is committed; a quota error there rejects grantPass, so the page shows an error (and the user retries, stacking passes) while the pass is already live and the rules already open" },
   async () => {
     const bg = await boot({});
     const key = siteOf(bg.rules()[0]);
@@ -640,7 +632,6 @@ test("quota: a grant whose pass is stored but whose stats write is rejected must
   });
 
 test("quota: a full disk does not stop rules being installed or cleared (repeat-history prune write fails)",
-  { todo: "breaker-18: extension/background.js:824,777 refreshBlockingState awaits pruneStoredRepeatHistory (a storage.set) BEFORE updateDynamicRules and does not catch it, so with the storage quota exhausted and a stale repeatHistory row on disk every refresh rejects: rules are neither installed at startup nor removed when a schedule window ends" },
   async () => {
   const old = { "old-brand.com": [Date.now() - 365 * 86400000] };
   for (const enabled of [true, false]) {
