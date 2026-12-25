@@ -676,6 +676,7 @@
     input[type="number"],
     input[type="search"],
     input[type="text"],
+    input[type="password"],
     input[type="time"],
     input[type="range"] {
       width: 100%;
@@ -701,6 +702,7 @@
     input[type="number"],
     input[type="search"],
     input[type="text"],
+    input[type="password"],
     input[type="time"],
     select {
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1996,6 +1998,29 @@
         <button id="exportSettings" class="secondary" type="button" data-i18n="exportSettingsButton">Export data &amp; settings</button>
         <button id="importSettings" class="secondary" type="button" data-i18n="importSettingsButton">Import data &amp; settings</button>
       </div>
+
+      <div class="field backup-encrypt">
+        <label class="backup-encrypt-toggle"><input id="backupEncryptToggle" type="checkbox"> <span data-i18n="backupEncryptToggle">Encrypt this backup with a passphrase</span></label>
+        <div id="backupEncryptFields" hidden>
+          <p id="backupEncryptHint" data-i18n="backupPassphraseExportPrompt">Choose a passphrase to encrypt this backup. FitShield cannot recover it. If you lose it, the backup cannot be opened.</p>
+          <label for="backupPassphrase" id="backupPassphraseLabel">Passphrase (1/2)</label>
+          <input id="backupPassphrase" type="password" autocomplete="new-password" aria-describedby="backupEncryptHint backupEncryptError">
+          <label for="backupPassphraseConfirm" id="backupPassphraseConfirmLabel">Passphrase (2/2)</label>
+          <input id="backupPassphraseConfirm" type="password" autocomplete="new-password" aria-describedby="backupEncryptError">
+          <div id="backupEncryptError" class="notice" role="status"></div>
+        </div>
+      </div>
+
+      <form id="importPassphraseForm" class="field backup-import-passphrase" hidden>
+        <p id="importPassphrasePrompt" data-i18n="backupPassphraseImportPrompt">This backup is encrypted. Enter its passphrase.</p>
+        <label for="importPassphrase" id="importPassphraseLabel">Passphrase</label>
+        <input id="importPassphrase" type="password" autocomplete="current-password" aria-describedby="importPassphrasePrompt importPassphraseStatus">
+        <div id="importPassphraseStatus" class="notice" role="status"></div>
+        <div class="search-controls">
+          <button id="importPassphraseSubmit" class="secondary" type="submit" data-i18n="importSettingsButton">Import data &amp; settings</button>
+          <button id="importPassphraseCancel" class="secondary" type="button" data-i18n="confirmCancelButton">Cancel</button>
+        </div>
+      </form>
 
       <input id="importSettingsInput" type="file" accept="application/json,.json" aria-label="Import data &amp; settings" data-i18n-aria-label="importSettingsButton" hidden>
       <div id="backupNotice" class="notice" aria-live="polite"></div>

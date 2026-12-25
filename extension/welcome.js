@@ -371,15 +371,22 @@ importInput.addEventListener("change", async () => {
     return;
   }
 
+  closeImportPassphraseForm();
+
   try {
     const text = await file.text();
-    const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(text);
-    // English fallback, so a catalog that predates the key never shows the identifier.
-    const themeNote = t("importNotCarriedTheme");
-    const carriedNote = notCarried.length
-      ? (themeNote === "importNotCarriedTheme" ? "Your theme colors couldn\u2019t be carried over." : themeNote)
-      : "";
-    importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
+
+    if (FitShieldBackup.isEncrypted(text)) {
+      // Keep the text (never the passphrase) while the inline form is open.
+      pendingEncryptedText = text;
+      importPassphraseForm.hidden = false;
+      importNotice.textContent = "";
+      importPassphraseInput.focus();
+      importInput.value = "";
+      return;
+    }
+
+    await runImport(text);
   } catch (error) {
     console.error("Failed to import settings:", error);
     importNotice.textContent = backupErrorMessage(error);
@@ -388,14 +395,88 @@ importInput.addEventListener("change", async () => {
   }
 
   importInput.value = "";
+  await refreshAfterImport();
+});
 
-  // The import is done. A failure refreshing the controls must not undo that.
+// The import is done. A failure refreshing the controls must not undo that.
+async function refreshAfterImport() {
   try {
     await refreshWizardControls();
   } catch (error) {
     console.error("Imported, but the wizard could not refresh:", error);
   }
+}
+
+async function runImport(text, passphrase) {
+  const { count, notCarried } = await FitShieldBackup.importAny(text, passphrase);
+  // English fallback, so a catalog that predates the key never shows the identifier.
+  const themeNote = t("importNotCarriedTheme");
+  const carriedNote = notCarried.length
+    ? (themeNote === "importNotCarriedTheme" ? "Your theme colors couldn\u2019t be carried over." : themeNote)
+    : "";
+  importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
+}
+
+const importPassphraseForm = document.getElementById("importPassphraseForm");
+const importPassphraseInput = document.getElementById("importPassphrase");
+const importPassphraseCancel = document.getElementById("importPassphraseCancel");
+let pendingEncryptedText = null;
+
+function closeImportPassphraseForm() {
+  pendingEncryptedText = null;
+  importPassphraseInput.value = "";
+  importPassphraseInput.removeAttribute("aria-invalid");
+  importPassphraseForm.hidden = true;
+}
+
+importPassphraseForm.addEventListener("submit", async (event) => {
+  if (event && event.preventDefault) event.preventDefault();
+
+  const text = pendingEncryptedText;
+  const passphrase = importPassphraseInput.value;
+
+  if (!text) {
+    return;
+  }
+
+  importPassphraseInput.removeAttribute("aria-invalid");
+
+  if (!passphrase) {
+    importPassphraseInput.setAttribute("aria-invalid", "true");
+    importNotice.textContent = t("backupError_passphraseEmpty");
+    importPassphraseInput.focus();
+    return;
+  }
+
+  try {
+    await runImport(text, passphrase);
+  } catch (error) {
+    console.error("Failed to import settings:", error);
+    importPassphraseInput.value = "";
+    importNotice.textContent = backupErrorMessage(error);
+
+    if (error && (error.code === "wrongPassphraseOrCorrupt" || error.code === "passphraseEmpty")) {
+      importPassphraseInput.setAttribute("aria-invalid", "true");
+      importPassphraseInput.focus();
+    } else {
+      closeImportPassphraseForm();
+    }
+    return;
+  }
+
+  closeImportPassphraseForm();
+  await refreshAfterImport();
 });
+
+importPassphraseCancel.addEventListener("click", () => {
+  closeImportPassphraseForm();
+  importNotice.textContent = "";
+  importButton.focus();
+});
+
+if (typeof window.addEventListener === "function") {
+  window.addEventListener("pagehide", closeImportPassphraseForm);
+}
 
 // Reflect stored values in the wizard controls.
 async function refreshWizardControls() {
@@ -412,6 +493,7 @@ if (typeof window.addEventListener === "function") window.addEventListener("page
   }
 
   importNotice.textContent = "";
+  closeImportPassphraseForm();
   refreshWizardControls().catch((error) => console.error("Failed to refresh the wizard:", error));
 });
 

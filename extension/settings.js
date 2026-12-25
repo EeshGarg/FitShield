@@ -1784,21 +1784,107 @@ function backupErrorMessage(error) {
   return message || t("importErrorNotice");
 }
 
+// Encrypted backups. Every key is named literally so the locale audit sees each reference.
+const BACKUP_ERROR_KEYS = [
+  "backupError_passphraseEmpty",
+  "backupError_wrongPassphraseOrCorrupt",
+  "backupError_invalidEnvelope",
+  "backupError_unsupportedVersion",
+  "backupError_cryptoUnavailable"
+];
+const ENCRYPTED_BACKUP_FILE_NAME = "fitshield-settings.encrypted.json";
+const PASSPHRASE_MISMATCH_FALLBACK = "The two passphrases do not match.";
+
+const backupEncryptToggle = document.getElementById("backupEncryptToggle");
+const backupEncryptFields = document.getElementById("backupEncryptFields");
+const backupPassphraseInput = document.getElementById("backupPassphrase");
+const backupPassphraseConfirmInput = document.getElementById("backupPassphraseConfirm");
+const backupEncryptError = document.getElementById("backupEncryptError");
+
+// The two export fields share one label key, numbered so each has its own accessible name.
+function labelBackupPassphraseFields() {
+  const base = t("backupPassphraseLabel");
+  const first = document.getElementById("backupPassphraseLabel");
+  const second = document.getElementById("backupPassphraseConfirmLabel");
+  if (first) first.textContent = `${base} (1/2)`;
+  if (second) second.textContent = `${base} (2/2)`;
+  const importLabel = document.getElementById("importPassphraseLabel");
+  if (importLabel) importLabel.textContent = base;
+}
+labelBackupPassphraseFields();
+
+function clearBackupPassphrases() {
+  if (backupPassphraseInput) backupPassphraseInput.value = "";
+  if (backupPassphraseConfirmInput) backupPassphraseConfirmInput.value = "";
+}
+
+function clearBackupEncryptError() {
+  [backupPassphraseInput, backupPassphraseConfirmInput].forEach((el) => el && el.removeAttribute("aria-invalid"));
+  if (backupEncryptError) backupEncryptError.textContent = "";
+}
+
+function failBackupPassphrase(field, message) {
+  field.setAttribute("aria-invalid", "true");
+  if (backupEncryptError) backupEncryptError.textContent = message;
+  field.focus();
+}
+
+if (backupEncryptToggle && backupEncryptFields) {
+  backupEncryptToggle.addEventListener("change", () => {
+    backupEncryptFields.hidden = !backupEncryptToggle.checked;
+    clearBackupPassphrases();
+    clearBackupEncryptError();
+  });
+}
+
+function downloadTextFile(text, fileName) {
+  const blob = new Blob([text]);
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = fileName;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
+}
+
 if (exportSettingsButton && typeof FitShieldBackup !== "undefined") {
   exportSettingsButton.addEventListener("click", async () => {
+    const encrypt = Boolean(backupEncryptToggle && backupEncryptToggle.checked);
+
     try {
-      await FitShieldBackup.downloadBackup();
+      if (encrypt) {
+        clearBackupEncryptError();
+        const passphrase = backupPassphraseInput.value;
+
+        if (!passphrase) {
+          failBackupPassphrase(backupPassphraseInput, t("backupError_passphraseEmpty"));
+          return;
+        }
+
+        if (passphrase !== backupPassphraseConfirmInput.value) {
+          failBackupPassphrase(backupPassphraseConfirmInput, PASSPHRASE_MISMATCH_FALLBACK);
+          return;
+        }
+
+        const text = await FitShieldBackup.exportEncrypted(null, passphrase);
+        downloadTextFile(text, ENCRYPTED_BACKUP_FILE_NAME);
+        clearBackupPassphrases();
+      } else {
+        await FitShieldBackup.downloadBackup();
+      }
       setBackupNotice(t("exportSuccessNotice"));
     } catch (error) {
       console.error("Failed to export settings:", error);
-      // This used to report `importErrorNotice` — "That file isn't a valid
-      // FitShield backup." — for a failure to WRITE one, which is nonsense: at
-      // that point there is no file, and nothing the user chose was at fault.
+      clearBackupPassphrases();
       setBackupNotice(
-        tOr(
-          "exportErrorNotice",
-          "FitShield could not save the backup file. Check that downloads are allowed for this browser, then try again."
-        )
+        error && error.i18nKey
+          ? backupErrorMessage(error)
+          : tOr(
+              "exportErrorNotice",
+              "FitShield could not save the backup file. Check that downloads are allowed for this browser, then try again."
+            )
       );
     }
   });
@@ -1815,6 +1901,59 @@ function importResultNotice(restored, notCarried) {
     : base;
 }
 
+const importPassphraseForm = document.getElementById("importPassphraseForm");
+const importPassphraseInput = document.getElementById("importPassphrase");
+const importPassphraseStatus = document.getElementById("importPassphraseStatus");
+const importPassphraseCancel = document.getElementById("importPassphraseCancel");
+// The encrypted file's text waits here (never the passphrase) while the form is open.
+let pendingEncryptedText = null;
+
+function closeImportPassphraseForm() {
+  pendingEncryptedText = null;
+  if (importPassphraseInput) {
+    importPassphraseInput.value = "";
+    importPassphraseInput.removeAttribute("aria-invalid");
+  }
+  if (importPassphraseStatus) importPassphraseStatus.textContent = "";
+  if (importPassphraseForm) importPassphraseForm.hidden = true;
+}
+
+async function finishImport(text, passphrase) {
+  // Decrypt and validate FIRST; nothing is written until the user confirms.
+  let plain = text;
+
+  if (FitShieldBackup.isEncrypted(text)) {
+    // decryptEnvelope, not importAny: importAny writes at once, and this page confirms first.
+    plain = await FitShieldBackup.decryptEnvelope(text, passphrase);
+  }
+
+  const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(plain));
+  const count = FitShieldBackup.restoredCount(settings);
+
+  // Import is the one destructive action in Settings that never asked. It
+  // overwrites live settings AND clears install-local state nothing warned
+  // about: an active temporary pass, and any unanswered "did you make it?"
+  // prompt (which feeds the "meals actually made" figure). Every reset on
+  // this page confirms; so does this now, and it names what it will clear.
+  const confirmed = await confirmAction(
+    tOr(
+      "confirmImportBackup",
+      `Restore ${count} settings from this file? They replace what is on this profile, and any active temporary pass and unanswered "did you make it?" prompt are cleared. This cannot be undone.`,
+      [String(count)]
+    )
+  );
+
+  if (!confirmed) {
+    setBackupNotice(tOr("importCancelledNotice", "Import cancelled. Nothing was changed."));
+    return;
+  }
+
+  const restored = await FitShieldBackup.applyImport(settings);
+  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)));
+  // Reload so every control reflects the restored values.
+  setTimeout(() => window.location.reload(), 900);
+}
+
 if (importSettingsButton && importSettingsInput) {
   importSettingsButton.addEventListener("click", () => importSettingsInput.click());
 
@@ -1825,43 +1964,81 @@ if (importSettingsButton && importSettingsInput) {
       return;
     }
 
+    closeImportPassphraseForm();
+
     try {
       const text = await file.text();
 
-      // Validate FIRST. Asking someone to confirm a destructive action for a
-      // file that was never going to import is a worse experience than either
-      // half alone, and validation is pure — it touches no storage.
-      const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(text));
-      const count = FitShieldBackup.restoredCount(settings);
-
-      // Import is the one destructive action in Settings that never asked. It
-      // overwrites live settings AND clears install-local state nothing warned
-      // about: an active temporary pass, and any unanswered "did you make it?"
-      // prompt (which feeds the "meals actually made" figure). Every reset on
-      // this page confirms; so does this now, and it names what it will clear.
-      const confirmed = await confirmAction(
-        tOr(
-          "confirmImportBackup",
-          `Restore ${count} settings from this file? They replace what is on this profile, and any active temporary pass and unanswered "did you make it?" prompt are cleared. This cannot be undone.`,
-          [String(count)]
-        )
-      );
-
-      if (!confirmed) {
-        setBackupNotice(tOr("importCancelledNotice", "Import cancelled. Nothing was changed."));
+      if (FitShieldBackup.isEncrypted(text)) {
+        pendingEncryptedText = text;
+        importPassphraseForm.hidden = false;
+        importPassphraseStatus.textContent = "";
+        importPassphraseInput.focus();
         return;
       }
 
-      const restored = await FitShieldBackup.applyImport(settings);
-      setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)));
-      // Reload so every control reflects the restored values.
-      setTimeout(() => window.location.reload(), 900);
+      await finishImport(text);
     } catch (error) {
       console.error("Failed to import settings:", error);
       setBackupNotice(backupErrorMessage(error));
     } finally {
       importSettingsInput.value = "";
     }
+  });
+}
+
+if (importPassphraseForm && importPassphraseInput) {
+  importPassphraseForm.addEventListener("submit", async (event) => {
+    if (event && event.preventDefault) event.preventDefault();
+
+    const text = pendingEncryptedText;
+    const passphrase = importPassphraseInput.value;
+
+    if (!text) {
+      return;
+    }
+
+    importPassphraseInput.removeAttribute("aria-invalid");
+    importPassphraseStatus.textContent = "";
+
+    if (!passphrase) {
+      importPassphraseInput.setAttribute("aria-invalid", "true");
+      importPassphraseStatus.textContent = t("backupError_passphraseEmpty");
+      importPassphraseInput.focus();
+      return;
+    }
+
+    try {
+      await finishImport(text, passphrase);
+      closeImportPassphraseForm();
+    } catch (error) {
+      console.error("Failed to import settings:", error);
+      importPassphraseInput.value = "";
+      if (error && (error.code === "wrongPassphraseOrCorrupt" || error.code === "passphraseEmpty")) {
+        // Keep the form so the person can retry.
+        importPassphraseInput.setAttribute("aria-invalid", "true");
+        importPassphraseStatus.textContent = backupErrorMessage(error);
+        importPassphraseInput.focus();
+      } else {
+        closeImportPassphraseForm();
+        setBackupNotice(backupErrorMessage(error));
+      }
+    }
+  });
+}
+
+if (importPassphraseCancel) {
+  importPassphraseCancel.addEventListener("click", () => {
+    closeImportPassphraseForm();
+    setBackupNotice(tOr("importCancelledNotice", "Import cancelled. Nothing was changed."));
+    if (importSettingsButton) importSettingsButton.focus();
+  });
+}
+
+if (typeof window.addEventListener === "function") {
+  window.addEventListener("pagehide", () => {
+    clearBackupPassphrases();
+    closeImportPassphraseForm();
   });
 }
 
