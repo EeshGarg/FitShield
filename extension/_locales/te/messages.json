@@ -994,5 +994,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "మీ సేవ్ చేసిన సెట్టింగ్‌లను చదవలేకపోయాము. డిఫాల్ట్‌లు చూపబడుతున్నాయి."
+  },
+  "backupPassphraseLabel": {
+    "message": "పాస్‌ఫ్రేజ్"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ఈ బ్యాకప్‌ను ఎన్‌క్రిప్ట్ చేయడానికి పాస్‌ఫ్రేజ్‌ను ఎంచుకోండి. FitShield దాన్ని తిరిగి పొందలేదు. మీరు దాన్ని కోల్పోతే, బ్యాకప్‌ను తెరవలేరు."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ఈ బ్యాకప్ ఎన్‌క్రిప్ట్ చేయబడింది. దాని పాస్‌ఫ్రేజ్‌ను నమోదు చేయండి."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "పాస్‌ఫ్రేజ్‌ను నమోదు చేయండి."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "పాస్‌ఫ్రేజ్ తప్పు, లేదా ఫైల్ పాడైంది. ఏదీ మార్చబడలేదు."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ఆ ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్ పాడైంది. ఏదీ మార్చబడలేదు."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ఆ ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్‌ను FitShield యొక్క వేరే వెర్షన్ రూపొందించింది. FitShieldను అప్‌డేట్ చేసి, మళ్లీ ప్రయత్నించండి."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ఈ బ్రౌజర్‌లో ఎన్‌క్రిప్షన్ అందుబాటులో లేదు."
+  },
+  "backupEncryptToggle": {
+    "message": "ఈ బ్యాకప్‌ను పాస్‌ఫ్రేజ్‌తో ఎన్‌క్రిప్ట్ చేయండి"
   }
 }

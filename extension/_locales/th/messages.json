@@ -808,5 +808,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "อ่านการตั้งค่าที่บันทึกไว้ไม่ได้ กำลังแสดงค่าเริ่มต้น"
+  },
+  "backupPassphraseLabel": {
+    "message": "วลีรหัสผ่าน"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "เลือกวลีรหัสผ่านเพื่อเข้ารหัสข้อมูลสำรองนี้ FitShield กู้คืนวลีรหัสผ่านให้ไม่ได้ หากทำหาย จะเปิดข้อมูลสำรองไม่ได้"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ข้อมูลสำรองนี้ถูกเข้ารหัสไว้ ป้อนวลีรหัสผ่านของข้อมูลสำรอง"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ป้อนวลีรหัสผ่าน"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "วลีรหัสผ่านไม่ถูกต้อง หรือไฟล์เสียหาย ไม่มีอะไรถูกเปลี่ยนแปลง"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ข้อมูลสำรองที่เข้ารหัสนั้นเสียหาย ไม่มีอะไรถูกเปลี่ยนแปลง"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ข้อมูลสำรองที่เข้ารหัสนั้นสร้างโดย FitShield คนละเวอร์ชัน อัปเดต FitShield แล้วลองอีกครั้ง"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "เบราว์เซอร์นี้ไม่รองรับการเข้ารหัส"
+  },
+  "backupEncryptToggle": {
+    "message": "เข้ารหัสข้อมูลสำรองนี้ด้วยวลีรหัสผ่าน"
   }
 }

@@ -733,5 +733,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Kunne ikke læse dine gemte indstillinger. Viser standardindstillinger."
+  },
+  "backupPassphraseLabel": {
+    "message": "Adgangssætning"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Vælg en adgangssætning til at kryptere denne sikkerhedskopi. FitShield kan ikke gendanne den. Hvis du mister den, kan sikkerhedskopien ikke åbnes."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Denne sikkerhedskopi er krypteret. Indtast dens adgangssætning."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Indtast en adgangssætning."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Forkert adgangssætning, eller filen er beskadiget. Intet blev ændret."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Den krypterede sikkerhedskopi er beskadiget. Intet blev ændret."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Den krypterede sikkerhedskopi er lavet af en anden version af FitShield. Opdater FitShield, og prøv igen."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Kryptering er ikke tilgængelig i denne browser."
+  },
+  "backupEncryptToggle": {
+    "message": "Krypter denne sikkerhedskopi med en adgangssætning"
   }
 }

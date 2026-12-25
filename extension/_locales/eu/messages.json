@@ -730,5 +730,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ezin izan dira gordetako ezarpenak irakurri. Lehenetsiak erakusten ari dira."
+  },
+  "backupPassphraseLabel": {
+    "message": "Pasaesaldia"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Aukeratu pasaesaldi bat babeskopia hau zifratzeko. FitShieldek ezin du berreskuratu. Galtzen baduzu, babeskopia ezin izango da ireki."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Babeskopia hau zifratuta dago. Sartu bere pasaesaldia."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sartu pasaesaldi bat."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pasaesaldia okerra da, edo fitxategia hondatuta dago. Ez da ezer aldatu."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Zifratutako babeskopia hori hondatuta dago. Ez da ezer aldatu."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Zifratutako babeskopia hori FitShielden beste bertsio batek egin zuen. Eguneratu FitShield eta saiatu berriro."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Zifratzea ez dago erabilgarri nabigatzaile honetan."
+  },
+  "backupEncryptToggle": {
+    "message": "Zifratu babeskopia hau pasaesaldi batekin"
   }
 }

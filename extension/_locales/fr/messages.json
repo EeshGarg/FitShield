@@ -802,5 +802,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Impossible de lire vos paramètres enregistrés. Les paramètres par défaut sont affichés."
+  },
+  "backupPassphraseLabel": {
+    "message": "Phrase secrète"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Choisissez une phrase secrète pour chiffrer cette sauvegarde. FitShield ne peut pas la récupérer. Si vous la perdez, la sauvegarde ne pourra pas être ouverte."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Cette sauvegarde est chiffrée. Saisissez sa phrase secrète."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Saisissez une phrase secrète."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Phrase secrète incorrecte, ou fichier endommagé. Rien n'a été modifié."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Cette sauvegarde chiffrée est endommagée. Rien n'a été modifié."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Cette sauvegarde chiffrée a été créée par une autre version de FitShield. Mettez FitShield à jour, puis réessayez."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Le chiffrement n'est pas disponible dans ce navigateur."
+  },
+  "backupEncryptToggle": {
+    "message": "Chiffrer cette sauvegarde avec une phrase secrète"
   }
 }

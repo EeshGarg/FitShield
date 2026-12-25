@@ -1000,5 +1000,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Không thể đọc cài đặt đã lưu của bạn. Đang hiển thị cài đặt mặc định."
+  },
+  "backupPassphraseLabel": {
+    "message": "Cụm mật khẩu"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Chọn một cụm mật khẩu để mã hóa bản sao lưu này. FitShield không thể khôi phục nó. Nếu bạn làm mất, bản sao lưu sẽ không thể mở được."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Bản sao lưu này đã được mã hóa. Hãy nhập cụm mật khẩu của nó."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Hãy nhập cụm mật khẩu."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Cụm mật khẩu sai, hoặc tệp bị hỏng. Không có gì bị thay đổi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Bản sao lưu được mã hóa đó bị hỏng. Không có gì bị thay đổi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Bản sao lưu được mã hóa đó do một phiên bản FitShield khác tạo ra. Hãy cập nhật FitShield rồi thử lại."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Trình duyệt này không hỗ trợ mã hóa."
+  },
+  "backupEncryptToggle": {
+    "message": "Mã hóa bản sao lưu này bằng cụm mật khẩu"
   }
 }

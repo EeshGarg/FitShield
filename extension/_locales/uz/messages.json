@@ -997,5 +997,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Saqlangan sozlamalaringizni o'qib bo'lmadi. Standart sozlamalar ko'rsatilmoqda."
+  },
+  "backupPassphraseLabel": {
+    "message": "Parol iborasi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Bu zaxirani shifrlash uchun parol iborasini tanlang. FitShield uni tiklay olmaydi. Uni yo‘qotsangiz, zaxirani ochib bo‘lmaydi."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Bu zaxira shifrlangan. Uning parol iborasini kiriting."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Parol iborasini kiriting."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Parol iborasi noto‘g‘ri yoki fayl shikastlangan. Hech narsa o‘zgartirilmadi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Shifrlangan o‘sha zaxira shikastlangan. Hech narsa o‘zgartirilmadi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Shifrlangan o‘sha zaxirani FitShield’ning boshqa versiyasi yaratgan. FitShield’ni yangilang va qayta urinib ko‘ring."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Bu brauzerda shifrlash mavjud emas."
+  },
+  "backupEncryptToggle": {
+    "message": "Bu zaxirani parol iborasi bilan shifrlash"
   }
 }

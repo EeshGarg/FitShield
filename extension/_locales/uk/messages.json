@@ -670,5 +670,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Не вдалося прочитати збережені налаштування. Показано налаштування за замовчуванням."
+  },
+  "backupPassphraseLabel": {
+    "message": "Парольна фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Виберіть парольну фразу, щоб зашифрувати цю резервну копію. FitShield не може її відновити. Якщо ви її втратите, резервну копію не вдасться відкрити."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Цю резервну копію зашифровано. Введіть її парольну фразу."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Введіть парольну фразу."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Неправильна парольна фраза, або файл пошкоджено. Нічого не змінено."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Цю зашифровану резервну копію пошкоджено. Нічого не змінено."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Цю зашифровану резервну копію створила інша версія FitShield. Оновіть FitShield і повторіть спробу."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шифрування недоступне в цьому браузері."
+  },
+  "backupEncryptToggle": {
+    "message": "Зашифрувати цю резервну копію парольною фразою"
   }
 }

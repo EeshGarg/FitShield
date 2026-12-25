@@ -736,5 +736,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Setările salvate nu au putut fi citite. Se afișează setările implicite."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frază secretă"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Alege o frază secretă pentru a cripta această copie de rezervă. FitShield nu o poate recupera. Dacă o pierzi, copia de rezervă nu poate fi deschisă."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Această copie de rezervă este criptată. Introdu fraza ei secretă."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Introdu o frază secretă."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frază secretă greșită sau fișier deteriorat. Nu s-a modificat nimic."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Acea copie de rezervă criptată este deteriorată. Nu s-a modificat nimic."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Acea copie de rezervă criptată a fost creată de altă versiune de FitShield. Actualizează FitShield, apoi încearcă din nou."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Criptarea nu este disponibilă în acest browser."
+  },
+  "backupEncryptToggle": {
+    "message": "Criptează această copie de rezervă cu o frază secretă"
   }
 }

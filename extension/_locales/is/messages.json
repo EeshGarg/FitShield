@@ -733,5 +733,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ekki tókst að lesa vistaðar stillingar þínar. Sjálfgefnar stillingar eru sýndar."
+  },
+  "backupPassphraseLabel": {
+    "message": "Lykilsetning"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Veldu lykilsetningu til að dulkóða þessa afritun. FitShield getur ekki endurheimt hana. Ef þú týnir henni er ekki hægt að opna afritunina."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Þessi afritun er dulkóðuð. Sláðu inn lykilsetningu hennar."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sláðu inn lykilsetningu."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Röng lykilsetning, eða skráin er skemmd. Engu var breytt."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Þessi dulkóðaða afritun er skemmd. Engu var breytt."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Þessa dulkóðuðu afritun bjó önnur útgáfa af FitShield til. Uppfærðu FitShield og reyndu aftur."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Dulkóðun er ekki í boði í þessum vafra."
+  },
+  "backupEncryptToggle": {
+    "message": "Dulkóða þessa afritun með lykilsetningu"
   }
 }

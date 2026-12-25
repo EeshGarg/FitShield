@@ -820,5 +820,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "无法读取你保存的设置。正在显示默认设置。"
+  },
+  "backupPassphraseLabel": {
+    "message": "密码短语"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "请选择一个密码短语来加密此备份。FitShield 无法找回它。如果丢失，备份将无法打开。"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "此备份已加密。请输入其密码短语。"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "请输入密码短语。"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "密码短语错误，或文件已损坏。未做任何更改。"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "该加密备份已损坏。未做任何更改。"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "该加密备份由其他版本的 FitShield 创建。请更新 FitShield，然后重试。"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "此浏览器不支持加密。"
+  },
+  "backupEncryptToggle": {
+    "message": "使用密码短语加密此备份"
   }
 }

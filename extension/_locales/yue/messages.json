@@ -808,5 +808,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "讀唔到你儲存咗嘅設定，而家顯示預設值。"
+  },
+  "backupPassphraseLabel": {
+    "message": "密語句"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "揀一個密語句嚟加密呢個備份。FitShield 冇辦法還原佢。如果你搞丟咗，個備份就打唔開。"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "呢個備份已經加密。輸入佢嘅密語句。"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "輸入密語句。"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "密語句唔啱，或者檔案已經損壞。冇任何嘢被改動。"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "嗰個加密備份已經損壞。冇任何嘢被改動。"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "嗰個加密備份係由另一個版本嘅 FitShield 建立嘅。請更新 FitShield，再試一次。"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "呢個瀏覽器用唔到加密功能。"
+  },
+  "backupEncryptToggle": {
+    "message": "用密語句加密呢個備份"
   }
 }
