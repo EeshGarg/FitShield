@@ -326,6 +326,27 @@ messages.
   values. The keep-alive service stops only after a reset has committed, and
   export skips keys it cannot parse.
 
+- **An unlocked app is blocked again when its unlock expires.** The expiry
+  recheck is no longer cancelled by an overlay, assistant, bubble or autofill
+  window that appears in the meantime, by re-entering the app right after a
+  block (the recheck runs when the short wait ends), or by the screen being off
+  (it runs again when the screen is unlocked, using the wall clock at that
+  moment). Only a real switch to another app's activity stops the service
+  watching the unlocked app. Unlock-expiry arithmetic is overflow-safe, and an
+  expiry further out than a grant can make is ignored.
+- **Corrupt stored switches never turn blocking off.** A switch that defaults
+  to on (such as app blocking and the category switches) is off only when its
+  stored value is clearly `false`; empty, `1`, `yes` or garbage keeps it on.
+  Switches that default to off are on only for a clear `true`. The dashboard's
+  app-blocking, category and schedule switches use the same rule, so they show
+  what the app enforces.
+- **The block screen follows the latest blocked app after a rotation or font
+  change.** The recreated screen reads the newest block intent, not the first.
+- **An empty blocklist is retried.** If the package list was empty when the
+  accessibility service started, it is fetched again on later events, a bounded
+  number of times and no faster than a fixed interval, instead of staying empty
+  for the life of the service.
+
 ## Languages
 
 - **Regional device languages resolve to a bundled language.** Tags such as
