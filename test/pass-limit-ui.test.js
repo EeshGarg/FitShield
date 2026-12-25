@@ -28,6 +28,7 @@ global.setTimeout = (...args) => {
 
 const { makeLazyDocument, settle } = require("./helpers/lazy-dom.js");
 const web = require("./helpers/android-webview.js");
+const { waitFor } = require("./helpers/wait-for.js");
 const core = require("../extension/fitshield-core.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -345,11 +346,17 @@ test("android block.js: unlock() refusing in a race disables the button and anno
 });
 
 test("android block.js: a refusal from unlock() clears itself when nextPassAt arrives", async () => {
-  const at = Date.now() + 300;
-  const p = await pause({}, () => JSON.stringify({ ok: false, reason: "cooldown", availableAt: at, passesLeftToday: 1, nextPassAt: at }));
+  // nextPassAt is taken when unlock() answers, not before the page loads: on a
+  // loaded runner page setup can outlast a fixed offset, which would hand the page
+  // a refusal that has already expired (a separate defect, see
+  // test/block-refusal-countdown.test.js).
+  const p = await pause({}, () => {
+    const at = Date.now() + 300;
+    return JSON.stringify({ ok: false, reason: "cooldown", availableAt: at, passesLeftToday: 1, nextPassAt: at });
+  });
   await p.btn.dispatch("click");
   assert.equal(p.btn.disabled, true);
-  await new Promise((r) => setTimeout(r, 700));
+  await waitFor(() => p.btn.disabled === false);
   assert.equal(p.btn.disabled, false, "the cooldown ended; the button comes back");
   assert.equal(p.msg.textContent, "");
   assert.equal(p.msg.hidden, true);
