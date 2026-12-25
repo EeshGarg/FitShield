@@ -990,7 +990,7 @@
     "message": "Cadangan anu diénkripsi éta dijieun ku vérsi FitShield anu béda. Paruntun FitShield, teras cobian deui."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Énkripsi teu sayogi dina pangbrowser ieu."
+    "message": "Énkripsi teu sayogi di dieu."
   },
   "backupEncryptToggle": {
     "message": "Énkripsi cadangan ieu nganggo frasa sandi"

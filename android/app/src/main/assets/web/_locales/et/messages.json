@@ -771,7 +771,7 @@
     "message": "Selle krüptitud varukoopia tegi FitShieldi teine versioon. Värskendage FitShieldi ja proovige uuesti."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Krüptimine pole selles brauseris saadaval."
+    "message": "Krüptimine pole siin saadaval."
   },
   "backupEncryptToggle": {
     "message": "Krüpti see varukoopia paroolifraasiga"

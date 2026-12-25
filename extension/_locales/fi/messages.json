@@ -774,7 +774,7 @@
     "message": "Tuon salatun varmuuskopion on tehnyt FitShieldin eri versio. Päivitä FitShield ja yritä uudelleen."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Salaus ei ole käytettävissä tässä selaimessa."
+    "message": "Salaus ei ole käytettävissä täällä."
   },
   "backupEncryptToggle": {
     "message": "Salaa tämä varmuuskopio salalauseella"

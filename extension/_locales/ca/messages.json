@@ -771,7 +771,7 @@
     "message": "Aquesta còpia de seguretat xifrada la va fer una versió diferent de FitShield. Actualitzeu FitShield i torneu-ho a provar."
   },
   "backupError_cryptoUnavailable": {
-    "message": "El xifratge no està disponible en aquest navegador."
+    "message": "El xifratge no està disponible aquí."
   },
   "backupEncryptToggle": {
     "message": "Xifra aquesta còpia de seguretat amb una frase de contrasenya"

@@ -771,7 +771,7 @@
     "message": "Daardie geënkripteerde rugsteun is deur 'n ander weergawe van FitShield gemaak. Werk FitShield op en probeer dan weer."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Enkripsie is nie in hierdie blaaier beskikbaar nie."
+    "message": "Enkripsie is nie hier beskikbaar nie."
   },
   "backupEncryptToggle": {
     "message": "Enkripteer hierdie rugsteun met 'n wagfrase"

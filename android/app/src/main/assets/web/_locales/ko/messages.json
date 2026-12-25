@@ -855,7 +855,7 @@
     "message": "암호화된 백업이 다른 버전의 FitShield에서 만들어졌습니다. FitShield를 업데이트한 다음 다시 시도하세요."
   },
   "backupError_cryptoUnavailable": {
-    "message": "이 브라우저에서는 암호화를 사용할 수 없습니다."
+    "message": "여기서는 암호화를 사용할 수 없습니다."
   },
   "backupEncryptToggle": {
     "message": "암호 문구로 이 백업 암호화"

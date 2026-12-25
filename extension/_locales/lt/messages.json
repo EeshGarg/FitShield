@@ -771,7 +771,7 @@
     "message": "Tą užšifruotą atsarginę kopiją sukūrė kita „FitShield“ versija. Atnaujinkite „FitShield“ ir bandykite dar kartą."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Šifravimas šioje naršyklėje nepasiekiamas."
+    "message": "Šifravimas čia nepasiekiamas."
   },
   "backupEncryptToggle": {
     "message": "Užšifruoti šią atsarginę kopiją slaptažodžio fraze"

@@ -1026,7 +1026,7 @@
     "message": "ያ የተመሰጠረ ምትኬ የተሰራው በተለየ የFitShield ስሪት ነው። FitShieldን ያዘምኑና እንደገና ይሞክሩ።"
   },
   "backupError_cryptoUnavailable": {
-    "message": "ምስጠራ በዚህ አሳሽ ውስጥ አይገኝም።"
+    "message": "ምስጠራ እዚህ አይገኝም።"
   },
   "backupEncryptToggle": {
     "message": "ይህን ምትኬ በይለፍ ሐረግ አመስጥር"

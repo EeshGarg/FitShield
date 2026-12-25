@@ -1041,7 +1041,7 @@
     "message": "أُنشئت هذه النسخة الاحتياطية المشفّرة بإصدار مختلف من FitShield. حدّث FitShield ثم حاول مرة أخرى."
   },
   "backupError_cryptoUnavailable": {
-    "message": "التشفير غير متاح في هذا المتصفح."
+    "message": "التشفير غير متاح هنا."
   },
   "backupEncryptToggle": {
     "message": "تشفير هذه النسخة الاحتياطية بعبارة مرور"

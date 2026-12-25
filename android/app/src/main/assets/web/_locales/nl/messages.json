@@ -768,7 +768,7 @@
     "message": "Die versleutelde back-up is gemaakt door een andere versie van FitShield. Werk FitShield bij en probeer het opnieuw."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Versleuteling is niet beschikbaar in deze browser."
+    "message": "Versleuteling is hier niet beschikbaar."
   },
   "backupEncryptToggle": {
     "message": "Deze back-up versleutelen met een wachtzin"

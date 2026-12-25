@@ -774,7 +774,7 @@
     "message": "Þessa dulkóðuðu afritun bjó önnur útgáfa af FitShield til. Uppfærðu FitShield og reyndu aftur."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Dulkóðun er ekki í boði í þessum vafra."
+    "message": "Dulkóðun er ekki í boði hér."
   },
   "backupEncryptToggle": {
     "message": "Dulkóða þessa afritun með lykilsetningu"

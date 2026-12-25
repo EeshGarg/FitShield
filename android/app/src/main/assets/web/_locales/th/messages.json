@@ -849,7 +849,7 @@
     "message": "ข้อมูลสำรองที่เข้ารหัสนั้นสร้างโดย FitShield คนละเวอร์ชัน อัปเดต FitShield แล้วลองอีกครั้ง"
   },
   "backupError_cryptoUnavailable": {
-    "message": "เบราว์เซอร์นี้ไม่รองรับการเข้ารหัส"
+    "message": "ที่นี่ไม่รองรับการเข้ารหัส"
   },
   "backupEncryptToggle": {
     "message": "เข้ารหัสข้อมูลสำรองนี้ด้วยวลีรหัสผ่าน"

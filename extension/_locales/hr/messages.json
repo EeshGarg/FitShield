@@ -774,7 +774,7 @@
     "message": "Tu je šifriranu sigurnosnu kopiju izradila druga verzija FitShielda. Ažurirajte FitShield pa pokušajte ponovno."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Šifriranje nije dostupno u ovom pregledniku."
+    "message": "Šifriranje ovdje nije dostupno."
   },
   "backupEncryptToggle": {
     "message": "Šifriraj ovu sigurnosnu kopiju zaporkom"

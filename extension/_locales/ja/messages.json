@@ -858,7 +858,7 @@
     "message": "その暗号化バックアップは、別のバージョンの FitShield で作成されました。FitShield を更新してから、もう一度お試しください。"
   },
   "backupError_cryptoUnavailable": {
-    "message": "このブラウザーでは暗号化を利用できません。"
+    "message": "ここでは暗号化を利用できません。"
   },
   "backupEncryptToggle": {
     "message": "パスフレーズでこのバックアップを暗号化する"

@@ -2546,8 +2546,8 @@
     "description": "Import failure: the encrypted backup uses a format from a different FitShield version. The file is valid; tell the user to update FitShield."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Encryption is not available in this browser.",
-    "description": "Shown when the browser provides no encryption support (Web Crypto)."
+    "message": "Encryption is not available here.",
+    "description": "Shown when encryption (Web Crypto) is unavailable. Used by both the browser extension and the Android app, so the text must not name a browser."
   },
   "backupEncryptToggle": {
     "message": "Encrypt this backup with a passphrase",

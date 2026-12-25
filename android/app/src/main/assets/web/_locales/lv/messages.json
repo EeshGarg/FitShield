@@ -771,7 +771,7 @@
     "message": "Šo šifrēto dublējumu izveidoja cita FitShield versija. Atjauniniet FitShield un mēģiniet vēlreiz."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Šifrēšana šajā pārlūkā nav pieejama."
+    "message": "Šifrēšana šeit nav pieejama."
   },
   "backupEncryptToggle": {
     "message": "Šifrēt šo dublējumu ar piekļuves frāzi"

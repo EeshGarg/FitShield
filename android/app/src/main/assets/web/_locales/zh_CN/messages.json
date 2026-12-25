@@ -861,7 +861,7 @@
     "message": "该加密备份由其他版本的 FitShield 创建。请更新 FitShield，然后重试。"
   },
   "backupError_cryptoUnavailable": {
-    "message": "此浏览器不支持加密。"
+    "message": "此处不支持加密。"
   },
   "backupEncryptToggle": {
     "message": "使用密码短语加密此备份"

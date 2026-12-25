@@ -774,7 +774,7 @@
     "message": "Ajo kopje rezervë e enkriptuar u krijua nga një version tjetër i FitShield. Përditëso FitShield, pastaj provo përsëri."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Enkriptimi nuk është i disponueshëm në këtë shfletues."
+    "message": "Enkriptimi nuk është i disponueshëm këtu."
   },
   "backupEncryptToggle": {
     "message": "Enkripto këtë kopje rezervë me një frazëkalim"

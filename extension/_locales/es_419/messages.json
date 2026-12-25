@@ -849,7 +849,7 @@
     "message": "Ese respaldo cifrado lo creó una versión distinta de FitShield. Actualiza FitShield y vuelve a intentarlo."
   },
   "backupError_cryptoUnavailable": {
-    "message": "El cifrado no está disponible en este navegador."
+    "message": "El cifrado no está disponible aquí."
   },
   "backupEncryptToggle": {
     "message": "Cifrar este respaldo con una frase de contraseña"

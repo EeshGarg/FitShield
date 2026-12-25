@@ -192,7 +192,7 @@
     "backupErrorNotBackup": "35a98ae772a8",
     "backupErrorTooLarge": "72924ed8b216",
     "backupErrorValidatorMissing": "d0c6455a142f",
-    "backupError_cryptoUnavailable": "d9b2fb2e59fb",
+    "backupError_cryptoUnavailable": "5cb47e0e1a31",
     "backupError_invalidEnvelope": "756cf1784df6",
     "backupError_passphraseEmpty": "c518bf1155ee",
     "backupError_passphraseInvalid": "7955656adba8",

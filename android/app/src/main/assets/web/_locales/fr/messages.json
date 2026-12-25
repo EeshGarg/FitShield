@@ -843,7 +843,7 @@
     "message": "Cette sauvegarde chiffrée a été créée par une autre version de FitShield. Mettez FitShield à jour, puis réessayez."
   },
   "backupError_cryptoUnavailable": {
-    "message": "Le chiffrement n'est pas disponible dans ce navigateur."
+    "message": "Le chiffrement n'est pas disponible ici."
   },
   "backupEncryptToggle": {
     "message": "Chiffrer cette sauvegarde avec une phrase secrète"
