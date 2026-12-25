@@ -839,6 +839,24 @@
   "exportErrorNotice": {
     "message": "FitShield ବ୍ୟାକଅପ୍ ଫାଇଲ୍ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ଏହି ବ୍ରାଉଜରରେ ଡାଉନଲୋଡ୍ ଅନୁମତି ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
   },
+  "exportCsvLabel": {
+    "message": "ସ୍ପ୍ରେଡସିଟ୍ (CSV) ଭାବେ ରପ୍ତାନି କରନ୍ତୁ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ପରିସଂଖ୍ୟାନ ଇତିହାସ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "କଷ୍ଟମ୍ ସାଇଟ୍ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "କେବଳ ପରିସଂଖ୍ୟାନ ଇତିହାସ ଓ କଷ୍ଟମ୍ ସାଇଟ୍। ସମ୍ପୂର୍ଣ୍ଣ ବ୍ୟାକଅପ୍ ପାଇଁ \"ଡାଟା ଓ ସେଟିଂସ୍ ରପ୍ତାନି କରନ୍ତୁ\" ବ୍ୟବହାର କରନ୍ତୁ।"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ସେଭ୍ ହେଲା।"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ସ୍ପ୍ରେଡସିଟ୍ ଫାଇଲ୍ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ଏହି ବ୍ରାଉଜରରେ ଡାଉନଲୋଡ୍ ଅନୁମତି ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
   "importCancelledNotice": {
     "message": "ଆମଦାନି ବାତିଲ୍ ହେଲା। କିଛି ବଦଳି ନାହିଁ।"
   },

@@ -905,6 +905,24 @@
   "exportErrorNotice": {
     "message": "FitShield ätiýaçlyk faýlyny saklap bilmedi. Bu brauzerde ýüklemelere rugsat berlenligini barlaň we ýene synanyşyň."
   },
+  "exportCsvLabel": {
+    "message": "Elektron jedwel (CSV) hökmünde eksport et"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistika taryhy (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Ýörite sahypalar (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Diňe statistika taryhy we ýörite sahypalar. Doly ätiýaçlyk üçin «Maglumatlary we sazlamalary eksport et» ulanyň."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 saklandy."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield elektron jedwel faýlyny saklap bilmedi. Bu brauzerde ýüklemelere rugsat berlenligini barlaň we ýene synanyşyň."
+  },
   "importCancelledNotice": {
     "message": "Import ýatyryldy. Hiç zat üýtgedilmedi."
   },

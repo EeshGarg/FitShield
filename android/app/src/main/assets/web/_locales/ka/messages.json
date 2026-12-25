@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield-მა ვერ შეინახა სარეზერვო ფაილი. შეამოწმეთ, ნებადართულია თუ არა ჩამოტვირთვები ამ ბრაუზერში, და სცადეთ ხელახლა."
   },
+  "exportCsvLabel": {
+    "message": "ექსპორტი ელცხრილის სახით (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "სტატისტიკის ისტორია (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "მორგებული საიტები (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "მხოლოდ სტატისტიკის ისტორია და მორგებული საიტები. სრული სარეზერვო ასლისთვის გამოიყენეთ „მონაცემებისა და პარამეტრების ექსპორტი“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "შენახულია: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield-მა ვერ შეინახა ელცხრილის ფაილი. შეამოწმეთ, ნებადართულია თუ არა ჩამოტვირთვები ამ ბრაუზერში, და სცადეთ ხელახლა."
+  },
   "importCancelledNotice": {
     "message": "იმპორტი გაუქმდა. არაფერი შეცვლილა."
   },

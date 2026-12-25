@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShield nevarēja saglabāt dublējuma failu. Pārbaudiet, vai šajā pārlūkā ir atļauta lejupielāde, un mēģiniet vēlreiz."
   },
+  "exportCsvLabel": {
+    "message": "Eksportēt kā izklājlapu (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikas vēsture (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Pielāgotas vietnes (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Tikai statistikas vēsture un pielāgotas vietnes. Pilnai dublēšanai izmantojiet “Eksportēt datus un iestatījumus”."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Saglabāts: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nevarēja saglabāt izklājlapas failu. Pārbaudiet, vai šajā pārlūkā ir atļauta lejupielāde, un mēģiniet vēlreiz."
+  },
   "importCancelledNotice": {
     "message": "Imports atcelts. Nekas netika mainīts."
   },

@@ -740,6 +740,24 @@
   "exportErrorNotice": {
     "message": "FitShield ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਸੰਭਾਲ ਨਹੀਂ ਸਕਿਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
   },
+  "exportCsvLabel": {
+    "message": "ਸਪ੍ਰੈਡਸ਼ੀਟ (CSV) ਵਜੋਂ ਨਿਰਯਾਤ ਕਰੋ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ਅੰਕੜਿਆਂ ਦਾ ਇਤਿਹਾਸ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ਕਸਟਮ ਸਾਈਟਾਂ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "ਸਿਰਫ਼ ਅੰਕੜਿਆਂ ਦਾ ਇਤਿਹਾਸ ਅਤੇ ਕਸਟਮ ਸਾਈਟਾਂ। ਪੂਰੇ ਬੈਕਅੱਪ ਲਈ \"ਡਾਟਾ ਅਤੇ ਸੈਟਿੰਗਾਂ ਨਿਰਯਾਤ ਕਰੋ\" ਵਰਤੋ।"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ਸੰਭਾਲੀ ਗਈ।"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ਸਪ੍ਰੈਡਸ਼ੀਟ ਫ਼ਾਈਲ ਸੰਭਾਲ ਨਹੀਂ ਸਕਿਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
   "importCancelledNotice": {
     "message": "ਆਯਾਤ ਰੱਦ ਕੀਤਾ ਗਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।"
   },

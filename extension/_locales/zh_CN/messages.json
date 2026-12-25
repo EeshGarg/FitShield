@@ -755,6 +755,24 @@
   "exportErrorNotice": {
     "message": "FitShield 无法保存备份文件。请检查此浏览器是否允许下载，然后重试。"
   },
+  "exportCsvLabel": {
+    "message": "导出为电子表格 (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "统计历史 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "自定义网站 (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "仅包含统计历史和自定义网站。如需完整备份，请使用“导出数据和设置”。"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "已保存 $1。"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield 无法保存电子表格文件。请检查此浏览器是否允许下载，然后重试。"
+  },
   "importCancelledNotice": {
     "message": "已取消导入。未更改任何内容。"
   },

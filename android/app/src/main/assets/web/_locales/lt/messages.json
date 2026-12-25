@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "„FitShield“ nepavyko išsaugoti atsarginės kopijos failo. Patikrinkite, ar šioje naršyklėje leidžiami atsisiuntimai, ir bandykite dar kartą."
   },
+  "exportCsvLabel": {
+    "message": "Eksportuoti kaip skaičiuoklę (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikos istorija (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Pasirinktinės svetainės (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Tik statistikos istorija ir pasirinktinės svetainės. Visai atsarginei kopijai naudokite „Eksportuoti duomenis ir nustatymus“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Išsaugota: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "„FitShield“ nepavyko išsaugoti skaičiuoklės failo. Patikrinkite, ar šioje naršyklėje leidžiami atsisiuntimai, ir bandykite dar kartą."
+  },
   "importCancelledNotice": {
     "message": "Importas atšauktas. Niekas nepakeista."
   },

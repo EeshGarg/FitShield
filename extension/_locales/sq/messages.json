@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield nuk mundi ta ruante skedarin e kopjes rezervë. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
   },
+  "exportCsvLabel": {
+    "message": "Eksporto si fletë llogaritëse (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historiku i statistikave (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sajte të personalizuara (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Vetëm historiku i statistikave dhe sajtet e personalizuara. Përdor «Eksporto të dhënat dhe cilësimet» për një kopje rezervë të plotë."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "U ruajt $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nuk mundi ta ruante skedarin e fletës llogaritëse. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
+  },
   "importCancelledNotice": {
     "message": "Importimi u anulua. Asgjë nuk u ndryshua."
   },

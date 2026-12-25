@@ -932,6 +932,24 @@
   "exportErrorNotice": {
     "message": "FitShield بیک اپ فائل محفوظ نہیں کر سکا۔ دیکھیں کہ اس براؤزر میں ڈاؤن لوڈز کی اجازت ہے، پھر دوبارہ کوشش کریں۔"
   },
+  "exportCsvLabel": {
+    "message": "اسپریڈشیٹ (CSV) کے طور پر برآمد کریں"
+  },
+  "exportCsvHistoryButton": {
+    "message": "اعدادوشمار کی تاریخ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "حسب ضرورت سائٹس (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "صرف اعدادوشمار کی تاریخ اور حسب ضرورت سائٹس۔ مکمل بیک اپ کے لیے \"ڈیٹا اور ترتیبات برآمد کریں\" استعمال کریں۔"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 محفوظ ہو گئی۔"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield اسپریڈشیٹ فائل محفوظ نہیں کر سکا۔ دیکھیں کہ اس براؤزر میں ڈاؤن لوڈز کی اجازت ہے، پھر دوبارہ کوشش کریں۔"
+  },
   "importCancelledNotice": {
     "message": "درآمد منسوخ کر دی گئی۔ کچھ بھی تبدیل نہیں ہوا۔"
   },

@@ -950,7 +950,123 @@
     return importFromTextDetailed(await decryptEnvelope(text, passphrase, options));
   }
 
+  // ---------------------------------------------------------------------------
+  // Portable export: spreadsheet-readable CSV of the user's own data
+  // ---------------------------------------------------------------------------
+  //
+  // Two files, because the two tables have different shapes (one row per day vs
+  // one row per site); a single CSV would need a type column and mostly-empty
+  // cells. A UTF-8 BOM is prepended because Excel otherwise opens UTF-8 as the
+  // legacy ANSI code page and garbles non-ASCII text. Every other reader strips
+  // or tolerates it. Cell text is capped, lone surrogates become U+FFFD, and a
+  // cell that starts with = + - @ TAB or CR gets a leading apostrophe so a
+  // spreadsheet never evaluates it as a formula. Row order is deterministic
+  // (days ascending, sites in stored order). Never throws: malformed or missing
+  // state yields the header row only.
+
+  const CSV_BOM = "\uFEFF";
+  const CSV_MAX_CELL = 4096;
+  const CSV_STAT_COLUMNS = [
+    "interruptions",
+    "left",
+    "continued",
+    "passesUsed",
+    "alternativesViewed",
+    "alternativesSelected",
+    "alternativesMade"
+  ];
+
+  function csvCell(value) {
+    let text = typeof value === "string" ? value : value == null ? "" : String(value);
+    if (text.length > CSV_MAX_CELL) {
+      text = text.slice(0, CSV_MAX_CELL);
+    }
+    text = text.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "\uFFFD");
+    if (/^[=+\-@\t\r]/.test(text)) {
+      text = "'" + text;
+    }
+    return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  function csvTable(header, rows) {
+    return CSV_BOM + [header].concat(rows).map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+  }
+
+  function exportCsv(state, now) {
+    let source = {};
+    try {
+      source = state && typeof state === "object" ? state : {};
+      if (source.settings && typeof source.settings === "object" && !Array.isArray(source.settings)) {
+        source = source.settings;
+      }
+    } catch (error) {
+      source = {};
+    }
+
+    const historyRows = [];
+    try {
+      const stats = source.stats && typeof source.stats === "object" ? source.stats : {};
+      // Mirrors the engine's normalizeStatHistory and Android's sanitize so the
+      // CSV shows exactly what the recap counts: duplicate days SUM per key
+      // (capped at 1e9), days later than local tomorrow are dropped, and the
+      // newest 70 days are kept. Only valid recorded values are summed; a key no
+      // duplicate recorded stays an empty cell, never 0.
+      const at = now instanceof Date ? now : new Date(Number.isFinite(now) ? now : Date.now());
+      const tomorrow = new Date(at);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const pad = (n) => String(n).padStart(2, "0");
+      const limit = tomorrow.getFullYear() + "-" + pad(tomorrow.getMonth() + 1) + "-" + pad(tomorrow.getDate());
+      const byDay = new Map();
+      (Array.isArray(stats.history) ? stats.history : []).forEach((entry) => {
+        if (!entry || typeof entry !== "object" || typeof entry.day !== "string") {
+          return;
+        }
+        const day = entry.day.slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day > limit) {
+          return;
+        }
+        const into = byDay.get(day) || {};
+        CSV_STAT_COLUMNS.forEach((key) => {
+          const value = Object.prototype.hasOwnProperty.call(entry, key) ? entry[key] : undefined;
+          if (typeof value === "number" && Number.isFinite(value) && value >= 0) {
+            into[key] = Math.min(1e9, (into[key] || 0) + Math.floor(value));
+          }
+        });
+        byDay.set(day, into);
+      });
+      Array.from(byDay.keys()).sort().slice(-70).forEach((day) => {
+        const into = byDay.get(day);
+        historyRows.push([day].concat(CSV_STAT_COLUMNS.map((key) => (key in into ? String(into[key]) : ""))));
+      });
+    } catch (error) {
+      historyRows.length = 0;
+    }
+
+    const siteRows = [];
+    try {
+      (Array.isArray(source.customSites) ? source.customSites : []).forEach((entry) => {
+        const isString = typeof entry === "string";
+        const domain = isString ? entry : entry && typeof entry === "object" ? entry.domain : "";
+        if (typeof domain !== "string" || !domain.trim()) {
+          return;
+        }
+        siteRows.push([domain, !isString && entry.enabled === false ? "false" : "true"]);
+      });
+    } catch (error) {
+      siteRows.length = 0;
+    }
+
+    return {
+      files: {
+        "stats-history.csv": csvTable(["day"].concat(CSV_STAT_COLUMNS), historyRows),
+        "custom-sites.csv": csvTable(["domain", "enabled"], siteRows)
+      }
+    };
+  }
+
   const api = {
+    exportCsv,
+    CSV_STAT_COLUMNS,
     FILE_NAME,
     exportEncrypted,
     decryptEnvelope,

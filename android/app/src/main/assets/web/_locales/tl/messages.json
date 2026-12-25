@@ -920,6 +920,24 @@
   "exportErrorNotice": {
     "message": "Hindi nai-save ng FitShield ang backup file. Tiyaking pinapayagan ang mga download sa browser na ito, pagkatapos ay subukan ulit."
   },
+  "exportCsvLabel": {
+    "message": "I-export bilang spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Kasaysayan ng stats (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Mga custom na site (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Kasaysayan ng stats at mga custom na site lang. Gamitin ang \"I-export ang data at mga setting\" para sa buong backup."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Na-save ang $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "Hindi nai-save ng FitShield ang spreadsheet file. Tiyaking pinapayagan ang mga download sa browser na ito, pagkatapos ay subukan ulit."
+  },
   "importCancelledNotice": {
     "message": "Nakansela ang pag-import. Walang binago."
   },

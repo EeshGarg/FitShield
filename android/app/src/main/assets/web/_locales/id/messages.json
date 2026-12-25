@@ -926,6 +926,24 @@
   "exportErrorNotice": {
     "message": "FitShield tidak dapat menyimpan berkas cadangan. Pastikan unduhan diizinkan di browser ini, lalu coba lagi."
   },
+  "exportCsvLabel": {
+    "message": "Ekspor sebagai spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Riwayat statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Situs khusus (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Hanya riwayat statistik dan situs khusus. Gunakan \"Ekspor data dan pengaturan\" untuk cadangan lengkap."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 disimpan."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield tidak dapat menyimpan berkas spreadsheet. Pastikan unduhan diizinkan di browser ini, lalu coba lagi."
+  },
   "importCancelledNotice": {
     "message": "Impor dibatalkan. Tidak ada yang diubah."
   },

@@ -938,6 +938,24 @@
   "exportErrorNotice": {
     "message": "O FitShield não conseguiu salvar o arquivo de backup. Verifique se os downloads estão permitidos neste navegador e tente de novo."
   },
+  "exportCsvLabel": {
+    "message": "Exportar como planilha (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Histórico de estatísticas (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sites personalizados (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Somente o histórico de estatísticas e os sites personalizados. Use \"Exportar dados e configurações\" para um backup completo."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 salvo."
+  },
+  "exportCsvErrorNotice": {
+    "message": "O FitShield não conseguiu salvar o arquivo da planilha. Verifique se os downloads estão permitidos neste navegador e tente de novo."
+  },
   "importCancelledNotice": {
     "message": "Importação cancelada. Nada foi alterado."
   },

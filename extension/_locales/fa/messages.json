@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield نتوانست فایل پشتیبان را ذخیره کند. بررسی کنید که دانلودها در این مرورگر مجاز باشند، سپس دوباره تلاش کنید."
   },
+  "exportCsvLabel": {
+    "message": "برون‌بری به‌صورت صفحه‌گسترده (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "تاریخچهٔ آمار (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "سایت‌های سفارشی (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "فقط تاریخچهٔ آمار و سایت‌های سفارشی. برای پشتیبان‌گیری کامل از «برون‌بری داده‌ها و تنظیمات» استفاده کنید."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ذخیره شد."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield نتوانست فایل صفحه‌گسترده را ذخیره کند. بررسی کنید که دانلودها در این مرورگر مجاز باشند، سپس دوباره تلاش کنید."
+  },
   "importCancelledNotice": {
     "message": "درون‌ریزی لغو شد. چیزی تغییر نکرد."
   },

@@ -739,6 +739,26 @@
     "message": "FitShield could not save the backup file. Check that downloads are allowed for this browser, then try again.",
     "description": "Shown when WRITING a backup fails. Nothing the user chose was at fault and no file exists yet, so this must not blame the file."
   },
+  "exportCsvLabel": {
+    "message": "Export as spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Stats history (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Custom sites (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Stats history and custom sites only. Use Export data & settings for a full backup."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Saved $1.",
+    "description": "$1 is the file name that was saved."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield could not save the spreadsheet file. Check that downloads are allowed for this browser, then try again.",
+    "description": "Shown when WRITING a spreadsheet (CSV) file fails. Nothing the user chose was at fault, so this must not blame them."
+  },
   "importSuccessNotice": {
     "message": "Restored $1 settings from the backup.",
     "description": "$1 is the number of settings restored."

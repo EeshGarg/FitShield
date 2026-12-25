@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShield no ha pogut desar el fitxer de còpia de seguretat. Comprova que les baixades estiguin permeses en aquest navegador i torna-ho a provar."
   },
+  "exportCsvLabel": {
+    "message": "Exporta com a full de càlcul (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historial d'estadístiques (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Llocs personalitzats (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Només l'historial d'estadístiques i els llocs personalitzats. Utilitza «Exporta dades i configuració» per fer una còpia de seguretat completa."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "S'ha desat $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield no ha pogut desar el fitxer del full de càlcul. Comprova que les baixades estiguin permeses en aquest navegador i torna-ho a provar."
+  },
   "importCancelledNotice": {
     "message": "Importació cancel·lada. No s'ha canviat res."
   },

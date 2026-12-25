@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShield kon nie die rugsteunlêer stoor nie. Kontroleer dat aflaaie in hierdie blaaier toegelaat word en probeer weer."
   },
+  "exportCsvLabel": {
+    "message": "Voer uit as sigblad (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistiekgeskiedenis (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eie werwe (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Net statistiekgeskiedenis en eie werwe. Gebruik Voer data en instellings uit vir 'n volledige rugsteun."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 is gestoor."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kon nie die sigblaanlêer stoor nie. Kontroleer dat aflaaie in hierdie blaaier toegelaat word en probeer weer."
+  },
   "importCancelledNotice": {
     "message": "Invoer gekanselleer. Niks is verander nie."
   },

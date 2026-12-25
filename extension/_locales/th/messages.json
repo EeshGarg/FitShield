@@ -743,6 +743,24 @@
   "exportErrorNotice": {
     "message": "FitShield บันทึกไฟล์สำรองข้อมูลไม่ได้ โปรดตรวจสอบว่าเบราว์เซอร์นี้อนุญาตให้ดาวน์โหลดแล้วลองอีกครั้ง"
   },
+  "exportCsvLabel": {
+    "message": "ส่งออกเป็นสเปรดชีต (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ประวัติสถิติ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ไซต์ที่กำหนดเอง (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "เฉพาะประวัติสถิติและไซต์ที่กำหนดเองเท่านั้น ใช้ \"ส่งออกข้อมูลและการตั้งค่า\" สำหรับการสำรองข้อมูลทั้งหมด"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "บันทึก $1 แล้ว"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield บันทึกไฟล์สเปรดชีตไม่ได้ โปรดตรวจสอบว่าเบราว์เซอร์นี้อนุญาตให้ดาวน์โหลดแล้วลองอีกครั้ง"
+  },
   "importCancelledNotice": {
     "message": "ยกเลิกการนำเข้าแล้ว ไม่มีอะไรเปลี่ยนแปลง"
   },

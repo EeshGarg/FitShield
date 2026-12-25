@@ -932,6 +932,24 @@
   "exportErrorNotice": {
     "message": "FitShield không thể lưu tệp sao lưu. Hãy kiểm tra xem trình duyệt này có cho phép tải xuống không, rồi thử lại."
   },
+  "exportCsvLabel": {
+    "message": "Xuất dưới dạng bảng tính (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Lịch sử thống kê (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Trang web tùy chỉnh (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Chỉ gồm lịch sử thống kê và trang web tùy chỉnh. Hãy dùng \"Xuất dữ liệu và cài đặt\" để sao lưu đầy đủ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Đã lưu $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield không thể lưu tệp bảng tính. Hãy kiểm tra xem trình duyệt này có cho phép tải xuống không, rồi thử lại."
+  },
   "importCancelledNotice": {
     "message": "Đã hủy nhập. Không có gì bị thay đổi."
   },

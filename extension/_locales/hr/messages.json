@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield nije mogao spremiti datoteku sigurnosne kopije. Provjerite jesu li preuzimanja dopuštena u ovom pregledniku i pokušajte ponovno."
   },
+  "exportCsvLabel": {
+    "message": "Izvezi kao proračunsku tablicu (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Povijest statistike (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Prilagođene stranice (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Samo povijest statistike i prilagođene stranice. Za potpunu sigurnosnu kopiju upotrijebite „Izvezi podatke i postavke”."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Spremljeno: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nije mogao spremiti datoteku proračunske tablice. Provjerite jesu li preuzimanja dopuštena u ovom pregledniku i pokušajte ponovno."
+  },
   "importCancelledNotice": {
     "message": "Uvoz je otkazan. Ništa nije promijenjeno."
   },

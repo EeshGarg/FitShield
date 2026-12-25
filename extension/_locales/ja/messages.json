@@ -752,6 +752,24 @@
   "exportErrorNotice": {
     "message": "FitShield はバックアップファイルを保存できませんでした。このブラウザーでダウンロードが許可されているか確認して、もう一度お試しください。"
   },
+  "exportCsvLabel": {
+    "message": "スプレッドシート (CSV) としてエクスポート"
+  },
+  "exportCsvHistoryButton": {
+    "message": "統計の履歴 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "カスタムサイト (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "統計の履歴とカスタムサイトのみです。完全なバックアップには「データと設定をエクスポート」を使用してください。"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 を保存しました。"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield はスプレッドシートファイルを保存できませんでした。このブラウザーでダウンロードが許可されているか確認して、もう一度お試しください。"
+  },
   "importCancelledNotice": {
     "message": "インポートをキャンセルしました。何も変更されていません。"
   },

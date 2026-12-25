@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield ni mogel shraniti datoteke z varnostno kopijo. Preverite, ali so prenosi v tem brskalniku dovoljeni, in poskusite znova."
   },
+  "exportCsvLabel": {
+    "message": "Izvozi kot preglednico (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Zgodovina statistike (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Spletna mesta po meri (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Samo zgodovina statistike in spletna mesta po meri. Za popolno varnostno kopijo uporabite »Izvozi podatke in nastavitve«."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Shranjeno: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ni mogel shraniti datoteke preglednice. Preverite, ali so prenosi v tem brskalniku dovoljeni, in poskusite znova."
+  },
   "importCancelledNotice": {
     "message": "Uvoz je preklican. Nič ni bilo spremenjeno."
   },

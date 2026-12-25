@@ -887,6 +887,24 @@
   "exportErrorNotice": {
     "message": "FitShield ora bisa nyimpen berkas serep. Priksa manawa unduhan diidini ing browser iki, banjur coba maneh."
   },
+  "exportCsvLabel": {
+    "message": "Ekspor minangka spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Riwayat statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Situs khusus (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Mung riwayat statistik lan situs khusus. Gunakake \"Ekspor data lan setelan\" kanggo serep lengkap."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 wis disimpen."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ora bisa nyimpen berkas spreadsheet. Priksa manawa unduhan diidini ing browser iki, banjur coba maneh."
+  },
   "importCancelledNotice": {
     "message": "Impor dibatalake. Ora ana sing diowahi."
   },

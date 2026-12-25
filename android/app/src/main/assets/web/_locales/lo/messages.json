@@ -884,6 +884,24 @@
   "exportErrorNotice": {
     "message": "FitShield ບໍ່ສາມາດບັນທຶກໄຟລ໌ສຳຮອງໄດ້. ກວດເບິ່ງວ່າອະນຸຍາດການດາວໂຫຼດໃນໂປຣແກຣມທ່ອງເວັບນີ້ແລ້ວ ແລ້ວລອງໃໝ່ອີກຄັ້ງ."
   },
+  "exportCsvLabel": {
+    "message": "ສົ່ງອອກເປັນຕາຕະລາງ (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ປະຫວັດສະຖິຕິ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ເວັບໄຊກຳນົດເອງ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "ສະເພາະປະຫວັດສະຖິຕິ ແລະ ເວັບໄຊກຳນົດເອງເທົ່ານັ້ນ. ໃຊ້ «ສົ່ງອອກຂໍ້ມູນ ແລະ ການຕັ້ງຄ່າ» ສຳລັບການສຳຮອງທັງໝົດ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "ບັນທຶກ $1 ແລ້ວ."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ບໍ່ສາມາດບັນທຶກໄຟລ໌ຕາຕະລາງໄດ້. ກວດເບິ່ງວ່າອະນຸຍາດການດາວໂຫຼດໃນໂປຣແກຣມທ່ອງເວັບນີ້ແລ້ວ ແລ້ວລອງໃໝ່ອີກຄັ້ງ."
+  },
   "importCancelledNotice": {
     "message": "ຍົກເລີກການນຳເຂົ້າແລ້ວ. ບໍ່ມີຫຍັງປ່ຽນແປງ."
   },

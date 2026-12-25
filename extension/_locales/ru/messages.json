@@ -605,6 +605,24 @@
   "exportErrorNotice": {
     "message": "FitShield не удалось сохранить файл резервной копии. Проверьте, разрешены ли загрузки в этом браузере, и повторите попытку."
   },
+  "exportCsvLabel": {
+    "message": "Экспорт в виде таблицы (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "История статистики (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Свои сайты (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Только история статистики и свои сайты. Для полной резервной копии используйте «Экспорт данных и настроек»."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Сохранено: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield не удалось сохранить файл таблицы. Проверьте, разрешены ли загрузки в этом браузере, и повторите попытку."
+  },
   "importCancelledNotice": {
     "message": "Импорт отменён. Ничего не изменено."
   },
