@@ -120,7 +120,13 @@ test("extension settings: the import notice names the theme only when something 
 
 test("extension welcome: the wizard import uses the detailed result and names what was not carried", () => {
   const src = read("extension", "welcome.js");
-  assert.match(src, /importFromTextDetailed\(text\)/);
+  // The detailed import receives the DECRYPTED text, and only after the cancel check:
+  // a cancel during decryption must stop before anything is written (breaker 27).
+  assert.match(src, /const plain = passphrase \? await FitShieldBackup\.decryptEnvelope\(text, passphrase\) : text;/);
+  const write = src.indexOf("importFromTextDetailed(plain)");
+  const cancelCheck = src.indexOf("cancelled()) return;");
+  assert.ok(write > 0, "the wizard imports the decrypted text with importFromTextDetailed");
+  assert.ok(cancelCheck > 0 && cancelCheck < write, "the cancel check runs before the import writes");
   assert.doesNotMatch(src, /FitShieldBackup\.importFromText\(/);
   assert.match(src, /importNotCarriedTheme/);
 });
