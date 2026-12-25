@@ -985,6 +985,21 @@ private fun statsHistoryTests() {
         val fall = java.time.LocalDate.of(2026, 11, 1).atStartOfDay(ny)
         eq(R.dayKey(fall.plusHours(24).toInstant().toEpochMilli(), ny), "2026-11-01", "25 hour day still the 1st")
     }
+    check("history drops future rows past tomorrow and they never displace a real day") {
+        val raw = listOf(row("2026-12-24", "left" to 1), row("2026-12-26", "left" to 2), row("2099-01-01", "left" to 9), row("9999-12-31", "left" to 9))
+        eq(R.sanitize(raw, "2026-12-25").map { it.day }, listOf("2026-12-24", "2026-12-26"), "tomorrow kept, far future dropped")
+        eq(R.sanitize(raw).size, 4, "no today given keeps all")
+        var h = emptyList<StatsHistoryRules.Row>()
+        for (i in 0 until 70) h = R.increment(h, java.time.LocalDate.of(2026, 1, 1).plusDays(i.toLong()).toString(), "interruptions")
+        val polluted = h + StatsHistoryRules.Row("2099-01-01", mapOf("left" to 1L))
+        val next = R.increment(polluted, "2026-03-12", "left")
+        yes(next.none { it.day == "2099-01-01" }, "future row removed")
+        eq(next.first().day, "2026-01-01", "oldest real day kept")
+    }
+    check("incrementAll bumps several fields of one row at once") {
+        val h = R.incrementAll(emptyList(), "2026-12-24", listOf("continued", "passesUsed"))
+        eq(h.size, 1, "rows"); eq(h[0].counts["continued"], 1L, "continued"); eq(h[0].counts["passesUsed"], 1L, "passesUsed")
+    }
 }
 
 fun main() {

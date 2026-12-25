@@ -1424,16 +1424,47 @@
     return out;
   }
 
-  function normalizeStatHistory(value) {
-    return (Array.isArray(value) ? value : [])
-      .map((entry) => {
-        if (!isPlainObject(entry) || typeof entry.day !== "string") {
-          return null;
-        }
+  // The latest day a stored row may carry: tomorrow, local. A forward-skewed
+  // clock once wrote rows (2099...) that sorted last, were never pruned and
+  // evicted real days when the list filled. One day of slack covers timezone
+  // travel and a clock that is a little fast.
+  function latestHistoryDay(now) {
+    const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
+    const next = new Date(at);
+    next.setDate(next.getDate() + 1);
+    return localDayKey(next);
+  }
 
-        return { day: entry.day.slice(0, 10), ...normalizeStatTotals(entry) };
-      })
-      .filter(Boolean)
+  // Duplicate day rows SUM (no data loss), matching Android's sanitize. With
+  // `now`, rows later than tomorrow are dropped.
+  function normalizeStatHistory(value, now) {
+    const limit = latestHistoryDay(now);
+    const byDay = new Map();
+
+    (Array.isArray(value) ? value : []).forEach((entry) => {
+      if (!isPlainObject(entry) || typeof entry.day !== "string") {
+        return;
+      }
+
+      const day = entry.day.slice(0, 10);
+
+      if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day > limit) {
+        return;
+      }
+
+      const totals = normalizeStatTotals(entry);
+      const into = byDay.get(day);
+
+      if (into) {
+        STAT_EVENTS.forEach((event) => {
+          into[event] = Math.min(MAX_STAT_TOTAL, into[event] + totals[event]);
+        });
+      } else {
+        byDay.set(day, { day, ...totals });
+      }
+    });
+
+    return Array.from(byDay.values())
       .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
       .slice(-MAX_HISTORY_DAYS);
   }
@@ -1445,7 +1476,7 @@
   function applyStatEvent(stats, event, now, amount) {
     const source = safeObject(stats);
     const totals = normalizeStatTotals(source.totals);
-    const history = normalizeStatHistory(source.history);
+    const history = normalizeStatHistory(source.history, now);
 
     if (!STAT_EVENTS.includes(event)) {
       return { totals, history };
@@ -1490,7 +1521,7 @@
    */
   function weeklyRecap(stats, now) {
     const source = safeObject(stats);
-    const history = normalizeStatHistory(source.history);
+    const history = normalizeStatHistory(source.history, now);
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
 
     const days = [];

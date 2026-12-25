@@ -110,7 +110,8 @@ class BlockActivity : AppCompatActivity() {
         unlockLatch.reset()   // a new app open is a new block event
         // A reused activity is still a fresh pause over a fresh app open, so the
         // once-only latch reopens with the new extras.
-        recorded = false
+        recorded.set(false)
+        leftRecorded.set(false)
         interruptionGeneration = StatsStore.generation
         recordInterruption()
         runCatching { webView.reload() }
@@ -168,24 +169,24 @@ class BlockActivity : AppCompatActivity() {
      * are left untouched; the user's own "Reset statistics & estimates" is the
      * only thing that clears them.
      */
-    @Volatile private var recorded = false
-    // Generation seen when this pause began; a stats reset after it drops the tick.
-    private var interruptionGeneration = StatsStore.generation
+    // compareAndSet: once-only holds even if two callbacks race.
+    private val recorded = java.util.concurrent.atomic.AtomicBoolean(false)
+    // Generation seen when this pause began; a stats reset after it drops every
+    // tick of this pause (interruption, left, continued, passesUsed).
+    @Volatile private var interruptionGeneration = StatsStore.generation
     private fun recordInterruption() {
-        if (recorded) return
-        recorded = true
+        if (!recorded.compareAndSet(false, true)) return
         val prefs = getSharedPreferences("fitshield", MODE_PRIVATE)
         val label = displayName.ifEmpty { brandId }
         StatsStore.recordInterruption(prefs, label, interruptionGeneration)
-        StatsStore.recordHistory(prefs, "interruptions", interruptionGeneration)
+        StatsStore.recordHistory(prefs, listOf("interruptions"), interruptionGeneration)
     }
 
     // The user chose to walk away (Not now, or Back). Once per block screen.
-    private var leftRecorded = false
+    private val leftRecorded = java.util.concurrent.atomic.AtomicBoolean(false)
     private fun recordLeft() {
-        if (leftRecorded) return
-        leftRecorded = true
-        StatsStore.recordHistory(getSharedPreferences("fitshield", MODE_PRIVATE), "left")
+        if (!leftRecorded.compareAndSet(false, true)) return
+        StatsStore.recordHistory(getSharedPreferences("fitshield", MODE_PRIVATE), listOf("left"), interruptionGeneration)
     }
 
     // ---- bridge exposed to block.js as `AndroidBlock` -----------------------
@@ -242,8 +243,7 @@ class BlockActivity : AppCompatActivity() {
                     // Mirrors the extension: grantPass is the only writer of both
                     // counters, so a granted pass is one continued and one passesUsed.
                     val prefs = getSharedPreferences("fitshield", MODE_PRIVATE)
-                    StatsStore.recordHistory(prefs, "continued")
-                    StatsStore.recordHistory(prefs, "passesUsed")
+                    StatsStore.recordHistory(prefs, listOf("continued", "passesUsed"), interruptionGeneration)
                     runOnUiThread { reopenBlockedApp() }
                 }
                 result.toString()
