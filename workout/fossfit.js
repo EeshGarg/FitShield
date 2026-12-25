@@ -294,7 +294,7 @@
     if (!target && fdata && !ui.focus) target = $main.querySelector('[data-k="' + fdata.k + '"][data-ei="' + fdata.ei + '"][data-si="' + fdata.si + '"]');
     if (target && target.focus) { target.focus(); if (target.setSelectionRange && /text|search/.test(target.type || '')) { try { var l = target.value.length; target.setSelectionRange(l, l); } catch (e) { /* not selectable */ } } }
     ui.focus = null;
-    startTicker();
+    startTicker(); syncNative();
   }
 
   // ---------- timers: display from wall-clock timestamps; announce only start, 10 s left, and finish ----------
@@ -322,13 +322,69 @@
     })();
   }
 
+  // ---------- native bridge (window.Android, Android WebView only; every call is feature-detected) ----------
+  // Methods return result JSON {action, ok, reason?}; failures also fire `fitshield:native-result`, which the page
+  // shows itself. The page keeps its own in-page announcements: the native rest alert is inexact and is skipped
+  // while the app is in the foreground.
+  var NATIVE_ACTIONS = ['saveTextFile', 'setWorkoutRest', 'setWorkoutRestText', 'setWorkoutActive'];
+  var MAX_REST_AHEAD_MS = 60 * 60 * 1000, MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+  var nat = { active: null, rest: null };
+  function bridgeHas(method) { var A = window.Android; return !!A && typeof A[method] === 'function'; }
+  function native(method, call) {
+    if (!bridgeHas(method)) return null;
+    var raw, res = null;
+    try { raw = call(window.Android); } catch (e) { res = { action: method, ok: false, reason: 'exception' }; }
+    if (!res) { try { res = JSON.parse(String(raw)); } catch (e) { res = null; } }
+    if (!res || typeof res !== 'object') return null;
+    if (res.ok === false) nativeResult(res);
+    return res;
+  }
+  function nativeResult(d) {
+    if (!d || typeof d !== 'object' || NATIVE_ACTIONS.indexOf(d.action) === -1) return;
+    var kind, msg, key = String(d.reason || '');
+    if (d.action === 'saveTextFile') {
+      if (d.ok) { kind = 'ok'; msg = t('exportSaved'); }
+      else if (d.reason === 'cancelled') { kind = 'ok'; msg = t('exportCancelled'); }
+      else { kind = 'err'; msg = t('saveFail_' + key); if (msg === 'saveFail_' + key) msg = t('saveFail_generic'); }
+    } else if (!d.ok) { kind = 'err'; msg = t('nativeFail_' + d.action); }
+    else return;
+    var cls = 'fx-banner ' + kind;
+    if ($banner.textContent === msg && $banner.className === cls && !$banner.hidden) return;
+    banner(kind, msg); announce(msg);
+  }
+  function syncNative() {
+    if (!S) return;
+    var a = S.active, on = !!a;
+    if (on !== nat.active) { nat.active = on; native('setWorkoutActive', function (A) { return A.setWorkoutActive(on); }); }
+    var rt = a && a.restTimer, end = rt ? timer.endsAt(rt) : 0, now = Date.now();
+    if (rt && end <= now) return; // already rang: leave the native alert alone, the page announces it
+    if (end - now > MAX_REST_AHEAD_MS) end = 0; // native accepts at most 1 hour ahead
+    if (end === nat.rest) return;
+    nat.rest = end;
+    if (end) {
+      var title = t('restNotifTitle'), text = t('restNotifText');
+      native('setWorkoutRestText', function (A) { return A.setWorkoutRestText(title, text); });
+    }
+    native('setWorkoutRest', function (A) { return A.setWorkoutRest(end); });
+  }
+  if (typeof window.addEventListener === 'function') window.addEventListener('fitshield:native-result', function (e) { nativeResult(e && e.detail); });
+
   // ---------- downloads / clipboard ----------
-  function download(name, mime, text) {
+  function blobDownload(name, mime, text) {
     var url = URL.createObjectURL(new Blob([text], { type: mime })), a = document.createElement('a');
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     announce(t('exportStarted'));
   }
-  function stamp() { return new Date().toISOString().slice(0, 10); }
+  // Native "Save as" when the bridge has it; the result (saved, cancelled, failed) arrives as an event.
+  function download(name, mime, text) {
+    if (bridgeHas('saveTextFile')) {
+      var r = native('saveTextFile', function (A) { return A.saveTextFile(name, mime, text); });
+      if (r && r.ok) announce(t('exportStarted'));
+      return;
+    }
+    blobDownload(name, mime, text);
+  }
+  function stamp() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()); }
   function copyText(text) {
     var cb = navigator.clipboard;
     if (!cb || !cb.writeText) { banner('err', t('copyUnavailable')); return; }
@@ -338,6 +394,7 @@
   // ---------- state helpers ----------
   function leaveWorkoutState() { ui.picker = null; ui.routine = null; ui.detailWorkout = null; ui.exerciseDetail = null; }
   function importApply(text, mode) {
+    if (String(text).length > MAX_IMPORT_BYTES) { banner('err', t('importTooLarge')); return; }
     var res = port.parseImport(text);
     if (!res.ok) { banner('err', t('importFail', { reason: res.reason })); return; }
     var run = function () {
@@ -350,15 +407,17 @@
   }
   function importFile(input) {
     var file = input.files && input.files[0]; if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) { banner('err', t('importTooLarge')); announce(t('importTooLarge')); try { input.value = ''; } catch (e) { /* read-only in some hosts */ } return; }
     var mode = (document.querySelector('input[name="imode"]:checked') || {}).value || 'merge', reader = new FileReader();
     reader.onerror = function () { banner('err', t('importFail', { reason: 'could not read file' })); };
-    reader.onload = function () { importApply(String(reader.result), mode); };
+    reader.onload = function () { var txt = String(reader.result); if (txt.length > MAX_IMPORT_BYTES) { banner('err', t('importTooLarge')); return; } importApply(txt, mode); };
     reader.readAsText(file);
   }
 
   // ---------- events ----------
   var hasHistory = typeof history !== 'undefined' && history && typeof history.pushState === 'function';
-  function pushView() { if (hasHistory) { try { history.pushState({ fx: ui.view }, ''); } catch (e) { /* not available */ } } }
+  var histView = null; // the tab the current history entry stands for
+  function pushView() { if (hasHistory) { try { history.pushState({ fx: ui.view }, ''); histView = ui.view; } catch (e) { /* not available */ } } }
 
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-act]'); if (!b) return;
@@ -371,7 +430,7 @@
       case 'confirm-no': ui.confirm = null; break;
       case 'nav':
         ui.view = d.view; leaveWorkoutState(); if (d.view !== 'workout') ui.summary = null;
-        ui.focus = d.view === 'workout' ? (a ? '#h-active' : (ui.summary ? '#h-sum' : '#h-main')) : (d.view === 'settings' ? '#h-wset' : '#h-main'); pushView(); break;
+        ui.focus = d.view === 'workout' ? (a ? '#h-active' : (ui.summary ? '#h-sum' : '#h-main')) : (d.view === 'settings' ? '#h-wset' : '#h-main'); break;
       case 'start':
         if (a) return;
         S.active = models.startWorkout(S, d.id || null, Date.now());
@@ -437,6 +496,7 @@
       case 'start-fresh': { var sf = store.startFresh(); if (!sf.ok) { banner('err', t('saveFailed', { reason: sf.reason })); return; } S = sf.state; loadError = null; banner('ok', t('startedFresh')); break; }
       default: return;
     }
+    if (ui.view !== histView) pushView(); // exactly one entry per tab change
     render();
   });
 
@@ -486,11 +546,13 @@
   });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && ui.confirm) { ui.confirm = null; render(); } });
 
-  // Android hardware back: one history entry per tab change, so Back walks tabs/detail screens before leaving the app.
+  // Android hardware back: native goBack walks history, so each tab change is one entry and popstate restores that tab.
   if (hasHistory && typeof window.addEventListener === 'function') {
-    window.addEventListener('popstate', function () {
+    window.addEventListener('popstate', function (ev) {
       if (!S) return;
-      if (ui.confirm) ui.confirm = null; else if (ui.picker) ui.picker = null; else if (ui.routine) ui.routine = null; else if (ui.detailWorkout) ui.detailWorkout = null; else if (ui.exerciseDetail) ui.exerciseDetail = null; else if (ui.view !== 'workout') ui.view = 'workout';
+      if (ui.confirm) { ui.confirm = null; pushView(); render(); return; } // Back closes the dialog, stays on the tab
+      var v = ev && ev.state && ev.state.fx, ok = VIEWS.some(function (x) { return x[0] === v; });
+      ui.view = ok ? v : 'workout'; histView = ui.view; leaveWorkoutState(); if (ui.view !== 'workout') ui.summary = null;
       render();
     });
   }
@@ -504,7 +566,10 @@
       else if (loaded.migrated) banner('ok', t('migrated'));
     } else { S = null; loadError = loaded; banner('err', t('storageProblem', { reason: loaded.reason })); }
     if (S && S.active && S.active.restTimer && timer.isStale(S.active.restTimer, Date.now())) { delete S.active.restTimer; save(); }
+    var st = hasHistory && history.state && history.state.fx;
+    if (VIEWS.some(function (x) { return x[0] === st; })) ui.view = st; // reload keeps the tab; history is not extended
     if (S && S.active) ui.view = 'workout';
+    if (hasHistory && typeof history.replaceState === 'function') { try { history.replaceState({ fx: ui.view }, ''); histView = ui.view; } catch (e) { /* not available */ } }
     render();
   }
   api.state = function () { return S; };

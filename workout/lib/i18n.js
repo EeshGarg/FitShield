@@ -41,6 +41,11 @@
       workoutFinished: 'Workout finished', routineSaved: 'Routine saved', workoutDiscarded: 'Workout discarded', routineDuplicated: 'Created {name}', routineDeleted: 'Routine deleted',
       restored: 'Saved copy restored. The data it replaced was kept as another saved copy.', startedFresh: 'Started fresh. Your previous data is kept under Saved copies.',
       droppedRecords: 'Some old records could not be converted and were left in the backup copy: {n}', migrated: 'Your data was updated to the newest format. A copy of the original is kept.',
+      restNotifTitle: 'Rest finished', restNotifText: 'Time for your next set.',
+      exportSaved: 'File saved.', exportCancelled: 'Export cancelled. Nothing was saved.', importTooLarge: 'That file is larger than 5 MB, so it was not read. Backups are far smaller; check you chose the right file.',
+      saveFail_invalid_mime: 'This file type cannot be saved. Nothing was saved.', saveFail_invalid_name: 'The file name is not allowed. Nothing was saved.', saveFail_too_large: 'The export is larger than 5 MB and cannot be saved here. Nothing was saved.',
+      saveFail_busy: 'Another save is still open. Finish or cancel it, then try again.', saveFail_write_failed: 'The file could not be written. Nothing was saved; try another location.', saveFail_no_handler: 'This device has no app to save files. Use Copy backup text instead.', saveFail_generic: 'The file could not be saved. Nothing was saved.',
+      nativeFail_setWorkoutRest: 'The rest alert could not be set. The timer on this page still works.', nativeFail_setWorkoutRestText: 'The rest alert text could not be set. The timer on this page still works.', nativeFail_setWorkoutActive: 'Keeping the screen on during a workout is unavailable.',
       bridgeTitle: 'Before you order', bridgeBody: 'Ten minutes of lifting first? You can still order afterwards.'
     }
   };
