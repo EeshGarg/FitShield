@@ -119,6 +119,15 @@
         </service>
 
         <!--
+          FossFit rest alert: fired by an inexact AlarmManager alarm (no
+          SCHEDULE_EXACT_ALARM) to post "rest is over" when the app is backgrounded.
+          Not exported: only this app's own PendingIntent can reach it.
+        -->
+        <receiver
+            android:name=".RestAlarmReceiver"
+            android:exported="false" />
+
+        <!--
           Native block/intervention screen (WebView), launched over a blocked app.
           Own task + excluded from recents so dismissing it never lands the user
           back inside the blocked app (see BlockActivity.goHome()).

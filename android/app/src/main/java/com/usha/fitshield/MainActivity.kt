@@ -54,6 +54,101 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // ---- FossFit native support (see WorkoutRules, WebAppBridge) ----
+    private var pendingSave: Triple<String, String, String>? = null      // name, mime, text
+    private var fileChooserCallback: android.webkit.ValueCallback<Array<Uri>>? = null
+    private var restTitle: String? = null
+    private var restText: String? = null
+
+    private val saveLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { r ->
+        val job = pendingSave
+        pendingSave = null
+        val uri = r.data?.data
+        when {
+            job == null -> Unit
+            r.resultCode != Activity.RESULT_OK || uri == null -> reportResult("saveTextFile", false, "cancelled")
+            else -> {
+                val saved = runCatching { BackupExport.writeVerified(contentResolver, uri, job.third) }.getOrDefault(false)
+                if (saved) reportResult("saveTextFile", true, null, message = getString(R.string.export_saved))
+                else reportResult("saveTextFile", false, "write_failed", message = getString(R.string.export_write_failed))
+            }
+        }
+    }
+    private val fileChooserLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { r ->
+        val cb = fileChooserCallback
+        fileChooserCallback = null
+        cb?.onReceiveValue(
+            if (r.resultCode == Activity.RESULT_OK) WebChromeClient.FileChooserParams.parseResult(r.resultCode, r.data) else null
+        )
+    }
+
+    /** Runs [block] on the UI thread only while the WebView shows a bundled page. */
+    private fun ifAppOrigin(block: () -> Unit) {
+        runOnUiThread {
+            if (!isDestroyed && WebViewSecurity.isAppOrigin(webView.url?.let { Uri.parse(it) })) block()
+        }
+    }
+
+    /** Page says a workout is in progress: keep the screen on (or release it). */
+    fun setWorkoutActive(active: Boolean) = ifAppOrigin {
+        if (active) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    /** Localised text for the rest alert; sanitised, applied to the next [setWorkoutRest]. */
+    fun setWorkoutRestText(title: String, text: String) {
+        restTitle = WorkoutRules.sanitizeNotificationText(title, "")
+        restText = WorkoutRules.sanitizeNotificationText(text, "")
+    }
+
+    /** Returns true if the request was valid (scheduled or cancelled). */
+    fun setWorkoutRest(endsAtEpochMs: Long): Boolean {
+        return when (val r = WorkoutRules.classifyRest(endsAtEpochMs, System.currentTimeMillis())) {
+            WorkoutRules.Rest.Invalid -> false
+            WorkoutRules.Rest.Cancel -> { ifAppOrigin { RestAlarmReceiver.cancel(applicationContext) }; true }
+            is WorkoutRules.Rest.Schedule -> {
+                val t = restTitle; val x = restText
+                ifAppOrigin {
+                    requestNotificationPermission()
+                    runCatching { RestAlarmReceiver.schedule(applicationContext, r.endsAtEpochMs, t, x) }
+                }
+                true
+            }
+        }
+    }
+
+    /** Ask where to save [text]. Inputs were validated by the bridge. Returns false if busy. */
+    fun requestSaveTextFile(name: String, mime: String, text: String): Boolean {
+        if (pendingSave != null) return false
+        pendingSave = Triple(name, mime, text)
+        ifAppOrigin {
+            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType(mime)
+                .putExtra(Intent.EXTRA_TITLE, name)
+            runCatching { saveLauncher.launch(intent) }.onFailure {
+                pendingSave = null
+                reportResult("saveTextFile", false, "no_handler", message = getString(R.string.export_no_handler))
+            }
+        }
+        return true
+    }
+
+    private fun showFileChooser(
+        callback: android.webkit.ValueCallback<Array<Uri>>, params: WebChromeClient.FileChooserParams
+    ): Boolean {
+        if (!WebViewSecurity.isAppOrigin(webView.url?.let { Uri.parse(it) })) { callback.onReceiveValue(null); return true }
+        fileChooserCallback?.onReceiveValue(null)   // a previous chooser the page abandoned
+        fileChooserCallback = callback
+        val launched = runCatching { fileChooserLauncher.launch(params.createIntent()) }.isSuccess
+        if (!launched) { fileChooserCallback = null; callback.onReceiveValue(null) }
+        return true
+    }
+
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)
         WindowInsetsSupport.updateBarContrast(this)   // uiMode is handled here, not by recreation
@@ -81,28 +176,50 @@ class MainActivity : AppCompatActivity() {
         // A new page load (first load, reload, import) has not registered its listener yet.
         webView.webViewClient = WebViewSecurity.client(this, assetLoader) { pageHandlesResults = false }
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(
+                view: WebView, callback: android.webkit.ValueCallback<Array<Uri>>, params: FileChooserParams
+            ): Boolean = showFileChooser(callback, params)
+
             override fun onConsoleMessage(m: ConsoleMessage): Boolean {
                 if (BuildConfig.DEBUG) Log.d("FitShieldWeb", "${m.messageLevel()} ${m.message()} @${m.sourceId()}:${m.lineNumber()}")
                 return true
             }
         }
         webView.addJavascriptInterface(WebAppBridge(this), "Android")
+        // Back walks the page's history (FossFit pushes one entry per tab); at the
+        // root it falls through to the default behaviour.
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (webView.canGoBack()) webView.goBack()
+                else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                    isEnabled = true
+                }
+            }
+        })
         webView.loadUrl(WebViewSecurity.START_URL)
     }
 
     override fun onResume() {
         super.onResume()
+        inForeground = true
         webView.onResume()
         reconcileKeepAlive()
     }
 
     override fun onPause() {
+        inForeground = false
         webView.onPause()
         super.onPause()
     }
 
     override fun onDestroy() {
         pageHandlesResults = false
+        window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        fileChooserCallback?.onReceiveValue(null)
+        fileChooserCallback = null
+        pendingSave = null
         importDialog?.dismiss()
         importDialog = null
         WebViewSecurity.destroy(webView, "Android")
@@ -369,6 +486,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** True between onResume and onPause; the rest alert is skipped while the page is visible. */
+        @Volatile
+        var inForeground: Boolean = false
+
         private const val REQUEST_NOTIFICATIONS = 1003
         private const val MAX_IMPORT_BYTES = 2 * 1024 * 1024   // matches extension/backup.js MAX_BYTES
         private const val MAX_IMPORT_KEYS = 500

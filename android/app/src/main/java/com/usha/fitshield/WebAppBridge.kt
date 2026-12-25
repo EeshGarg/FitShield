@@ -390,6 +390,55 @@ class WebAppBridge(host: AppCompatActivity) {
         return ok("exportSettings")
     }
 
+    // ---- FossFit workout support ----------------------------------------------
+    //
+    // Every method validates its inputs (WorkoutRules) and acts only while the WebView
+    // shows a bundled page (MainActivity.ifAppOrigin; WebViewSecurity pins navigation
+    // and blocks foreign sub-resources). Failures use the standard result contract.
+
+    /** Keep the screen on while a workout is in progress; false releases it. */
+    @JavascriptInterface
+    fun setWorkoutActive(active: Boolean): String {
+        val host = activity as? MainActivity ?: return report("setWorkoutActive", false, "no_activity")
+        host.setWorkoutActive(active)
+        return ok("setWorkoutActive")
+    }
+
+    /** Localised notification text for the next rest alert (control characters dropped, capped). */
+    @JavascriptInterface
+    fun setWorkoutRestText(title: String?, text: String?): String {
+        val host = activity as? MainActivity ?: return report("setWorkoutRestText", false, "no_activity")
+        host.setWorkoutRestText(title ?: "", text ?: "")
+        return ok("setWorkoutRestText")
+    }
+
+    /**
+     * Notify when the rest ends while the app is backgrounded. 0 cancels. A time in the
+     * past or more than 1 hour ahead is rejected (reason `invalid_time`). INEXACT alarm
+     * (no SCHEDULE_EXACT_ALARM): delivery can be minutes late under Doze.
+     */
+    @JavascriptInterface
+    fun setWorkoutRest(endsAtEpochMs: Long): String {
+        val host = activity as? MainActivity ?: return report("setWorkoutRest", false, "no_activity")
+        return if (host.setWorkoutRest(endsAtEpochMs)) ok("setWorkoutRest")
+        else report("setWorkoutRest", false, "invalid_time")
+    }
+
+    /**
+     * Save [text] as a file the user names/places (system Save dialog, no permission).
+     * Reasons: invalid_name, invalid_mime, too_large, busy; the final outcome arrives as
+     * a `fitshield:native-result` event (ok, cancelled, write_failed, no_handler).
+     */
+    @JavascriptInterface
+    fun saveTextFile(name: String?, mime: String?, text: String?): String {
+        val host = activity as? MainActivity ?: return report("saveTextFile", false, "no_activity")
+        if (!WorkoutRules.isAllowedMime(mime)) return report("saveTextFile", false, "invalid_mime")
+        if (!WorkoutRules.isValidFileName(name, mime)) return report("saveTextFile", false, "invalid_name")
+        if (!WorkoutRules.isWithinSaveLimit(text)) return report("saveTextFile", false, "too_large")
+        return if (host.requestSaveTextFile(name!!, mime!!, text!!)) ok("saveTextFile")
+        else report("saveTextFile", false, "busy")
+    }
+
     /** Import a JSON backup via the system document picker. The Activity handles
      *  the picker result, validates it, asks the user to confirm, merges the user settings into
      *  SharedPreferences, and reloads the UI.
