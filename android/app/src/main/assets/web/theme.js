@@ -15,7 +15,10 @@
 
   function hexToRgb(hex) {
     let h = String(hex || "").replace("#", "");
-    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+    // #rgb and #rgba expand to 6/8 digits; alpha is ignored (the panel and
+    // text alphas are applied separately), digits are never misread.
+    if (h.length === 3 || h.length === 4) h = h.split("").map((c) => c + c).join("");
+    h = h.slice(0, 6);
     return { r: parseInt(h.slice(0, 2), 16) || 0, g: parseInt(h.slice(2, 4), 16) || 0, b: parseInt(h.slice(4, 6), 16) || 0 };
   }
   function hexToRgba(hex, a) { const { r, g, b } = hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; }
@@ -55,16 +58,19 @@
   // Pull `from` toward `toward` in 5% steps until it clears `min` on all surfaces.
   // Starts at `startWeight` of `from` (the shipped look); falls back to the
   // best-contrast extreme so the result never fails when any colour could pass.
+  // Candidates are rounded to the emitted hex BEFORE the contrast test, so the
+  // colour that is written is the colour that was measured.
+  function snap(c) { return hexToRgb(rgbToHex(c)); }
   function readableMix(from, toward, startWeight, surf, min) {
     for (let w = startWeight; w > 0; w -= 0.05) {
-      const m = mix(from, toward, Math.max(0, w));
+      const m = snap(mix(from, toward, Math.max(0, w)));
       if (minContrast(m, surf) >= min) return m;
     }
     if (minContrast(toward, surf) >= min) return toward;
     const black = { r: 0, g: 0, b: 0 }, white = { r: 255, g: 255, b: 255 };
     const ext = minContrast(black, surf) >= minContrast(white, surf) ? black : white;
     for (let w = 0.9; w > 0; w -= 0.1) {
-      const m = mix(ext, toward, w);
+      const m = snap(mix(ext, toward, w));
       if (minContrast(m, surf) >= min) return m;
     }
     return ext;
@@ -98,8 +104,24 @@
     return rgbToHex(readableMix(hexToRgb(c.text), ext, 1, surf, TEXT_MIN));
   }
 
-  function applyThemeColors(input) {
+  // Only literal hex colours (what the theme UI's colour inputs write) may
+  // reach a style property; anything else falls back to the preset value.
+  const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+  function sanitizeColors(input) {
+    const src = input && typeof input === "object" ? input : {};
+    const base = PRESETS[resolveMode(null)];
+    const out = {};
+    for (const k of ["bg", "panel", "text", "accent"]) {
+      out[k] = typeof src[k] === "string" && HEX.test(src[k]) ? src[k] : base[k];
+    }
+    const r = Number(src.radius);
+    out.radius = Number.isFinite(r) ? Math.min(1000, Math.max(0, Math.round(r))) : 16;
+    return out;
+  }
+
+  function applyThemeColors(raw) {
     const s = document.documentElement.style;
+    const input = sanitizeColors(raw);
     const c = { ...input, text: readableText(input) };
     const light = isLightColor(c.bg);
     const derived = accentTextColors(c);
@@ -113,7 +135,7 @@
     s.setProperty("--border", hexToRgba(c.text, 0.12));
     s.setProperty("--muted", hexToRgba(c.text, 0.62));
     s.setProperty("--accent-ink", derived.ink);
-    s.setProperty("--radius", (Number(c.radius) || 16) + "px");
+    s.setProperty("--radius", c.radius + "px");
     s.setProperty("--accent-soft", hexToRgba(c.accent, 0.28));
     s.setProperty("--glass-hi", light ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.10)");
     s.setProperty("--glass-bloom", light ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.06)");
