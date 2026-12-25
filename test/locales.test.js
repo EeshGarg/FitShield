@@ -323,6 +323,7 @@ test("headings and buttons are sentence case", () => {
     "URL",
     "URLs",
     "JSON",
+    "CSV",
     "KB",
     "Chrome",
     "FS",
