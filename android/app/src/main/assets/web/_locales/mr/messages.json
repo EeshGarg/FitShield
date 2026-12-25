@@ -653,9 +653,6 @@
   "factoryResetButton": {
     "message": "फॅक्टरी रीसेट"
   },
-  "factoryResetHint": {
-    "message": "सर्व पुसून FitShield नवीन इंस्टॉलसारखे करा."
-  },
   "confirmCancelButton": {
     "message": "रद्द करा"
   },
@@ -667,9 +664,6 @@
   },
   "confirmResetAppearance": {
     "message": "थीम आणि देखावा डीफॉल्ट डार्क मोडवर रीसेट करायचा?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield फॅक्टरी रीसेट करायचे? हे या डिव्हाइसवरील सर्व सेटिंग्ज, सानुकूल साइट्स आणि आकडेवारी पुसून टाकेल. हे पूर्ववत करता येत नाही."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 तुमच्या सानुकूल साइट्समधून काढायचे?"

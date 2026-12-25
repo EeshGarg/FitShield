@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Rūpnīcas atiestatīšana"
   },
-  "factoryResetHint": {
-    "message": "Dzēst visu un atjaunot FitShield uz jaunu instalāciju."
-  },
   "confirmCancelButton": {
     "message": "Atcelt"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Atiestatīt motīvu un izskatu uz noklusējuma tumšo režīmu?"
-  },
-  "confirmFactoryReset": {
-    "message": "Atiestatīt FitShield uz rūpnīcas iestatījumiem? Tas izdzēš visus iestatījumus, pielāgotās vietnes un statistiku šajā ierīcē. To nevar atsaukt."
   },
   "confirmRemoveCustomSite": {
     "message": "Vai noņemt $1 no jūsu pielāgotajām vietnēm?"

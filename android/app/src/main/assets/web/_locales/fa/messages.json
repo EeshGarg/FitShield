@@ -650,9 +650,6 @@
   "factoryResetButton": {
     "message": "بازنشانی کارخانه"
   },
-  "factoryResetHint": {
-    "message": "همه‌چیز را پاک کن و FitShield را به نصب تازه بازگردان."
-  },
   "confirmCancelButton": {
     "message": "لغو"
   },
@@ -664,9 +661,6 @@
   },
   "confirmResetAppearance": {
     "message": "پوسته و ظاهر به حالت تیرهٔ پیش‌فرض بازنشانی شود؟"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield به تنظیمات کارخانه بازنشانی شود؟ این کار همهٔ تنظیمات، سایت‌های سفارشی و آمار این دستگاه را پاک می‌کند. قابل بازگشت نیست."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 از سایت‌های سفارشی شما حذف شود؟"

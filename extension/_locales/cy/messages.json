@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Ailosod ffatri"
   },
-  "factoryResetHint": {
-    "message": "Dileu popeth a dychwelyd FitShield i osodiad newydd."
-  },
   "confirmCancelButton": {
     "message": "Canslo"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Ailosod y thema a'r golwg i'r modd tywyll rhagosodedig?"
-  },
-  "confirmFactoryReset": {
-    "message": "Ailosod FitShield i'r ffatri? Mae hyn yn dileu pob gosodiad, safle personol ac ystadegyn ar y ddyfais hon. Ni ellir ei ddadwneud."
   },
   "confirmRemoveCustomSite": {
     "message": "Tynnu $1 o'ch safleoedd personol?"

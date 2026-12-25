@@ -662,9 +662,6 @@
   "factoryResetButton": {
     "message": "Auf Werkseinstellungen zurücksetzen"
   },
-  "factoryResetHint": {
-    "message": "Alles löschen und FitShield auf eine Neuinstallation zurücksetzen."
-  },
   "confirmCancelButton": {
     "message": "Abbrechen"
   },
@@ -676,9 +673,6 @@
   },
   "confirmResetAppearance": {
     "message": "Design und Darstellung auf den standardmäßigen Dunkelmodus zurücksetzen?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield auf Werkseinstellungen zurücksetzen? Dies löscht alle Einstellungen, eigenen Seiten und Statistiken auf diesem Gerät. Das kann nicht rückgängig gemacht werden."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 aus deinen eigenen Seiten entfernen?"

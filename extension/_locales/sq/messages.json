@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Rivendosje në fabrikë"
   },
-  "factoryResetHint": {
-    "message": "Fshi gjithçka dhe ktheje FitShield në një instalim të ri."
-  },
   "confirmCancelButton": {
     "message": "Anulo"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Të rivendosen tema dhe pamja në modalitetin e errët të parazgjedhur?"
-  },
-  "confirmFactoryReset": {
-    "message": "Të rivendoset FitShield në fabrikë? Kjo fshin të gjitha cilësimet, sajtet e personalizuara dhe statistikat në këtë pajisje. Nuk mund të zhbëhet."
   },
   "confirmRemoveCustomSite": {
     "message": "Të hiqet $1 nga sajtet tuaja të personalizuara?"

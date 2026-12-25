@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Irrisettja għall-fabbrika"
   },
-  "factoryResetHint": {
-    "message": "Ħassar kollox u erġa' poġġi FitShield f'installazzjoni ġdida."
-  },
   "confirmCancelButton": {
     "message": "Ikkanċella"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Tirrisettja t-tema u d-dehra għall-mod skur predefinit?"
-  },
-  "confirmFactoryReset": {
-    "message": "Tirrisettja FitShield għall-fabbrika? Dan iħassar l-issettjar kollu, is-siti personalizzati u l-istatistika fuq dan it-tagħmir. Ma jistax jitreġġa' lura."
   },
   "confirmRemoveCustomSite": {
     "message": "Tneħħi $1 mis-siti personalizzati tiegħek?"

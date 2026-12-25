@@ -377,9 +377,6 @@
   "factoryResetButton": {
     "message": "Restabliment de fàbrica"
   },
-  "factoryResetHint": {
-    "message": "Esborra-ho tot i torna FitShield a una instal·lació nova."
-  },
   "confirmCancelButton": {
     "message": "Cancel·la"
   },
@@ -391,9 +388,6 @@
   },
   "confirmResetAppearance": {
     "message": "Vols restablir el tema i l'aparença al mode fosc per defecte?"
-  },
-  "confirmFactoryReset": {
-    "message": "Vols restablir FitShield de fàbrica? Això esborra tota la configuració, els llocs personalitzats i les estadístiques d'aquest dispositiu. No es pot desfer."
   },
   "confirmRemoveCustomSite": {
     "message": "Vols eliminar $1 dels teus llocs personalitzats?"

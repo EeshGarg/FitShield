@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Fabrika ayarlarına döndür"
   },
-  "factoryResetHint": {
-    "message": "Her şeyi sil ve FitShield'i yeni kurulmuş haline döndür."
-  },
   "confirmCancelButton": {
     "message": "İptal"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Tema ve görünüm varsayılan koyu moda sıfırlansın mı?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield fabrika ayarlarına döndürülsün mü? Bu, bu cihazdaki tüm ayarları, özel siteleri ve istatistikleri siler. Geri alınamaz."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 özel sitelerinizden kaldırılsın mı?"

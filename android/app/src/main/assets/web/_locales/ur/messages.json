@@ -653,9 +653,6 @@
   "factoryResetButton": {
     "message": "فیکٹری ری سیٹ"
   },
-  "factoryResetHint": {
-    "message": "سب کچھ مٹا کر FitShield کو نئی تنصیب کی طرح کر دیں۔"
-  },
   "confirmCancelButton": {
     "message": "منسوخ"
   },
@@ -667,9 +664,6 @@
   },
   "confirmResetAppearance": {
     "message": "تھیم اور ظاہری شکل کو طے شدہ تاریک موڈ پر ری سیٹ کریں؟"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield کو فیکٹری ری سیٹ کریں؟ یہ اس آلے کی تمام ترتیبات، حسب ضرورت سائٹس اور اعدادوشمار مٹا دیتا ہے۔ اسے واپس نہیں کیا جا سکتا۔"
   },
   "confirmRemoveCustomSite": {
     "message": "کیا $1 کو اپنی حسب ضرورت سائٹس سے ہٹانا ہے؟"

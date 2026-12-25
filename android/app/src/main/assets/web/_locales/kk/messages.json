@@ -653,9 +653,6 @@
   "factoryResetButton": {
     "message": "Зауыттық қалпына келтіру"
   },
-  "factoryResetHint": {
-    "message": "Бәрін өшіріп, FitShield-ті жаңа орнатуға қайтарыңыз."
-  },
   "confirmCancelButton": {
     "message": "Бас тарту"
   },
@@ -667,9 +664,6 @@
   },
   "confirmResetAppearance": {
     "message": "Тақырып пен көріністі әдепкі қараңғы режимге қайтару керек пе?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield-ті зауыттық қалпына келтіру керек пе? Бұл осы құрылғыдағы барлық параметрлерді, бапталған сайттарды және статистиканы өшіреді. Қайтару мүмкін емес."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 арнаулы сайттарыңыздан жойылсын ба?"

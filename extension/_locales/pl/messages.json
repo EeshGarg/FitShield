@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Reset do ustawień fabrycznych"
   },
-  "factoryResetHint": {
-    "message": "Usuń wszystko i przywróć FitShield do świeżej instalacji."
-  },
   "confirmCancelButton": {
     "message": "Anuluj"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Zresetować motyw i wygląd do domyślnego trybu ciemnego?"
-  },
-  "confirmFactoryReset": {
-    "message": "Przywrócić FitShield do ustawień fabrycznych? To usunie wszystkie ustawienia, własne witryny i statystyki na tym urządzeniu. Nie można cofnąć."
   },
   "confirmRemoveCustomSite": {
     "message": "Usunąć $1 z Twoich własnych witryn?"

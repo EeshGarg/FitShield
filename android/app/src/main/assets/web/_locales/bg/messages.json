@@ -320,9 +320,6 @@
   "factoryResetButton": {
     "message": "Фабрично нулиране"
   },
-  "factoryResetHint": {
-    "message": "Изтрий всичко и върни FitShield към ново инсталиране."
-  },
   "confirmCancelButton": {
     "message": "Отказ"
   },
@@ -334,9 +331,6 @@
   },
   "confirmResetAppearance": {
     "message": "Да се нулират ли темата и обликът към тъмния режим по подразбиране?"
-  },
-  "confirmFactoryReset": {
-    "message": "Фабрично нулиране на FitShield? Това изтрива всички настройки, персонализирани сайтове и статистика на това устройство. Не може да се отмени."
   },
   "confirmRemoveCustomSite": {
     "message": "Да се премахне ли $1 от вашите собствени сайтове?"

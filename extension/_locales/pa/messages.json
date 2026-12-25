@@ -461,9 +461,6 @@
   "factoryResetButton": {
     "message": "ਫੈਕਟਰੀ ਰੀਸੈਟ"
   },
-  "factoryResetHint": {
-    "message": "ਸਭ ਕੁਝ ਮਿਟਾਓ ਅਤੇ FitShield ਨੂੰ ਨਵੀਂ ਇੰਸਟਾਲ ਵਾਂਗ ਕਰੋ।"
-  },
   "confirmCancelButton": {
     "message": "ਰੱਦ ਕਰੋ"
   },
@@ -475,9 +472,6 @@
   },
   "confirmResetAppearance": {
     "message": "ਥੀਮ ਤੇ ਦਿੱਖ ਨੂੰ ਮੂਲ ਡਾਰਕ ਮੋਡ ਉੱਤੇ ਰੀਸੈਟ ਕਰੀਏ?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield ਨੂੰ ਫੈਕਟਰੀ ਰੀਸੈਟ ਕਰੀਏ? ਇਹ ਇਸ ਡਿਵਾਈਸ ਦੀਆਂ ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ, ਕਸਟਮ ਸਾਈਟਾਂ ਅਤੇ ਅੰਕੜੇ ਮਿਟਾ ਦੇਵੇਗਾ। ਇਸ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ਨੂੰ ਆਪਣੀਆਂ ਕਸਟਮ ਸਾਈਟਾਂ ਵਿੱਚੋਂ ਹਟਾਉਣਾ ਹੈ?"

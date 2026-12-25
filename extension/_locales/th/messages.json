@@ -461,9 +461,6 @@
   "factoryResetButton": {
     "message": "รีเซ็ตเป็นค่าจากโรงงาน"
   },
-  "factoryResetHint": {
-    "message": "ลบทุกอย่างและคืน FitShield เป็นเหมือนเพิ่งติดตั้ง"
-  },
   "confirmCancelButton": {
     "message": "ยกเลิก"
   },
@@ -475,9 +472,6 @@
   },
   "confirmResetAppearance": {
     "message": "รีเซ็ตธีมและรูปลักษณ์เป็นโหมดมืดเริ่มต้นไหม"
-  },
-  "confirmFactoryReset": {
-    "message": "รีเซ็ต FitShield เป็นค่าจากโรงงานไหม การนี้จะลบการตั้งค่า เว็บไซต์ที่กำหนดเอง และสถิติทั้งหมดบนอุปกรณ์นี้ ไม่สามารถเลิกทำได้"
   },
   "confirmRemoveCustomSite": {
     "message": "นำ $1 ออกจากไซต์ที่กำหนดเองของคุณไหม"

@@ -320,9 +320,6 @@
   "factoryResetButton": {
     "message": "Скидання до заводських"
   },
-  "factoryResetHint": {
-    "message": "Стерти все й повернути FitShield до нового встановлення."
-  },
   "confirmCancelButton": {
     "message": "Скасувати"
   },
@@ -334,9 +331,6 @@
   },
   "confirmResetAppearance": {
     "message": "Скинути тему та вигляд до типового темного режиму?"
-  },
-  "confirmFactoryReset": {
-    "message": "Скинути FitShield до заводських налаштувань? Це зітре всі налаштування, власні сайти й статистику на цьому пристрої. Скасувати неможливо."
   },
   "confirmRemoveCustomSite": {
     "message": "Вилучити $1 з ваших власних сайтів?"

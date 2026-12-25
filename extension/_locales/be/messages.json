@@ -320,9 +320,6 @@
   "factoryResetButton": {
     "message": "Заводскі скід"
   },
-  "factoryResetHint": {
-    "message": "Сцерці ўсё і вярнуць FitShield да новай усталёўкі."
-  },
   "confirmCancelButton": {
     "message": "Скасаваць"
   },
@@ -334,9 +331,6 @@
   },
   "confirmResetAppearance": {
     "message": "Скінуць тэму і выгляд да прадвызначанага цёмнага рэжыму?"
-  },
-  "confirmFactoryReset": {
-    "message": "Зрабіць заводскі скід FitShield? Гэта сцірае ўсе налады, уласныя сайты і статыстыку на гэтай прыладзе. Нельга адмяніць."
   },
   "confirmRemoveCustomSite": {
     "message": "Выдаліць $1 з вашых уласных сайтаў?"

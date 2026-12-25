@@ -584,9 +584,6 @@
   "factoryResetButton": {
     "message": "زاۋۇت ئەسلىگە كەلتۈرۈش"
   },
-  "factoryResetHint": {
-    "message": "ھەممىنى ئۆچۈرۈپ FitShield نى يېڭى ئورنىتىشقا قايتۇرۇڭ."
-  },
   "confirmCancelButton": {
     "message": "بىكار قىلىش"
   },
@@ -598,9 +595,6 @@
   },
   "confirmResetAppearance": {
     "message": "ئۆرنەك ۋە كۆرۈنۈشنى كۆڭۈلدىكى قاراڭغۇ ھالەتكە ئەسلىگە كەلتۈرەمسىز؟"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield نى زاۋۇت ئەسلىگە كەلتۈرەمسىز؟ بۇ مۇشۇ ئۈسكۈنىدىكى بارلىق تەڭشەك، ئىختىيارى بېكەت ۋە ستاتىستىكىنى ئۆچۈرىدۇ. قايتۇرغىلى بولمايدۇ."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 نى ئىختىيارى بېكەتلىرىڭىزدىن چىقىرىۋېتەمسىز؟"

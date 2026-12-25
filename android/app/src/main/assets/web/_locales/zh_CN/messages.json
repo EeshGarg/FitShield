@@ -470,9 +470,6 @@
   "factoryResetButton": {
     "message": "恢复出厂"
   },
-  "factoryResetHint": {
-    "message": "清除一切，让 FitShield 回到全新安装状态。"
-  },
   "confirmCancelButton": {
     "message": "取消"
   },
@@ -484,9 +481,6 @@
   },
   "confirmResetAppearance": {
     "message": "将主题和外观重置为默认深色模式？"
-  },
-  "confirmFactoryReset": {
-    "message": "将 FitShield 恢复出厂设置？这会清除本设备上的所有设置、自定义网站和统计。无法撤销。"
   },
   "confirmRemoveCustomSite": {
     "message": "要将 $1 从你的自定义网站中移除吗？"

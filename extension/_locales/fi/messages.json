@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Tehdasasetusten palautus"
   },
-  "factoryResetHint": {
-    "message": "Pyyhi kaikki ja palauta FitShield tuoreeseen asennukseen."
-  },
   "confirmCancelButton": {
     "message": "Peruuta"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Nollataanko teema ja ulkoasu oletustummaan tilaan?"
-  },
-  "confirmFactoryReset": {
-    "message": "Palautetaanko FitShield tehdasasetuksiin? Tämä pyyhkii kaikki asetukset, omat sivustot ja tilastot tältä laitteelta. Ei voi kumota."
   },
   "confirmRemoveCustomSite": {
     "message": "Poistetaanko $1 omista sivustoistasi?"

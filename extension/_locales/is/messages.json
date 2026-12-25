@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Verksmiðjuendurstilling"
   },
-  "factoryResetHint": {
-    "message": "Eyða öllu og setja FitShield aftur í ferska uppsetningu."
-  },
   "confirmCancelButton": {
     "message": "Hætta við"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Endurstilla þema og útlit í sjálfgefna dökka stillingu?"
-  },
-  "confirmFactoryReset": {
-    "message": "Verksmiðjuendurstilla FitShield? Þetta eyðir öllum stillingum, sérsniðnum vefjum og tölfræði í þessu tæki. Ekki er hægt að afturkalla."
   },
   "confirmRemoveCustomSite": {
     "message": "Fjarlægja $1 af sérsniðnu síðunum þínum?"

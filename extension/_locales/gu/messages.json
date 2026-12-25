@@ -653,9 +653,6 @@
   "factoryResetButton": {
     "message": "ફેક્ટરી રીસેટ"
   },
-  "factoryResetHint": {
-    "message": "બધું ભૂંસી FitShield ને નવા ઇન્સ્ટોલ જેવું કરો."
-  },
   "confirmCancelButton": {
     "message": "રદ કરો"
   },
@@ -667,9 +664,6 @@
   },
   "confirmResetAppearance": {
     "message": "થીમ અને દેખાવ ડિફોલ્ટ ડાર્ક મોડ પર રીસેટ કરવો?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield ફેક્ટરી રીસેટ કરવું? આ આ ઉપકરણ પરની બધી સેટિંગ્સ, કસ્ટમ સાઇટ્સ અને આંકડા ભૂંસી નાખશે. આ પૂર્વવત્ કરી શકાતું નથી."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ને તમારી કસ્ટમ સાઇટ્સમાંથી દૂર કરવું?"

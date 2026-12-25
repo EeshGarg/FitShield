@@ -650,9 +650,6 @@
   "factoryResetButton": {
     "message": "កំណត់ដូចចេញពីរោងចក្រ"
   },
-  "factoryResetHint": {
-    "message": "លុបអ្វីៗទាំងអស់ ហើយប្ដូរ FitShield ទៅជាការដំឡើងថ្មី។"
-  },
   "confirmCancelButton": {
     "message": "បោះបង់"
   },
@@ -664,9 +661,6 @@
   },
   "confirmResetAppearance": {
     "message": "កំណត់ស្បែក និងរូបរាងទៅរបៀបងងឹតលំនាំដើមឬ?"
-  },
-  "confirmFactoryReset": {
-    "message": "កំណត់ FitShield ដូចចេញពីរោងចក្រឬ? វាលុបការកំណត់ គេហទំព័រផ្ទាល់ខ្លួន និងស្ថិតិទាំងអស់នៅលើឧបករណ៍នេះ។ មិនអាចត្រឡប់វិញបានទេ។"
   },
   "confirmRemoveCustomSite": {
     "message": "ដក $1 ចេញពីគេហទំព័រផ្ទាល់ខ្លួនរបស់អ្នកឬ?"

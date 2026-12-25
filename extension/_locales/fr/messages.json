@@ -452,9 +452,6 @@
   "factoryResetButton": {
     "message": "Réinitialisation d'usine"
   },
-  "factoryResetHint": {
-    "message": "Tout effacer et remettre FitShield à neuf."
-  },
   "confirmCancelButton": {
     "message": "Annuler"
   },
@@ -462,13 +459,10 @@
     "message": "Confirmer"
   },
   "confirmResetBlocking": {
-    "message": "Réinitialiser tous les réglages de blocage ? Votre thème, langue et stats sont conservés."
+    "message": "Réinitialiser tous les réglages de blocage ? Votre thème, langue et statistiques sont conservés."
   },
   "confirmResetAppearance": {
     "message": "Réinitialiser le thème et l'apparence au mode sombre par défaut ?"
-  },
-  "confirmFactoryReset": {
-    "message": "Réinitialiser FitShield d'usine ? Cela efface tous les réglages, sites personnalisés et stats de cet appareil. Action irréversible."
   },
   "confirmRemoveCustomSite": {
     "message": "Retirer $1 de vos sites personnalisés ?"

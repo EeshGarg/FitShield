@@ -653,9 +653,6 @@
   "factoryResetButton": {
     "message": "Барқарорсозии заводӣ"
   },
-  "factoryResetHint": {
-    "message": "Ҳамаро нест кунед ва FitShield-ро ба насби нав баргардонед."
-  },
   "confirmCancelButton": {
     "message": "Бекор кардан"
   },
@@ -667,9 +664,6 @@
   },
   "confirmResetAppearance": {
     "message": "Мавзӯъ ва намудро ба ҳолати торики нобаёнӣ барқарор кунем?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield-ро ба ҳолати заводӣ барқарор кунем? Ин ҳамаи танзимот, сомонаҳои фармоишӣ ва омори ин дастгоҳро нест мекунад. Бекор кардан мумкин нест."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 аз сайтҳои фармоишии шумо тоза карда шавад?"

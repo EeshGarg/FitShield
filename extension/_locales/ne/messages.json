@@ -647,9 +647,6 @@
   "factoryResetButton": {
     "message": "फ्याक्ट्री रिसेट"
   },
-  "factoryResetHint": {
-    "message": "सबै मेटाएर FitShield लाई नयाँ इन्स्टल जस्तै बनाउनुहोस्।"
-  },
   "confirmCancelButton": {
     "message": "रद्द गर्नुहोस्"
   },
@@ -661,9 +658,6 @@
   },
   "confirmResetAppearance": {
     "message": "थिम र रूप पूर्वनिर्धारित डार्क मोडमा रिसेट गर्ने?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield फ्याक्ट्री रिसेट गर्ने? यसले यो उपकरणका सबै सेटिङ, अनुकूलन साइट र तथ्याङ्क मेटाउँछ। यो उल्टाउन सकिँदैन।"
   },
   "confirmRemoveCustomSite": {
     "message": "$1 तपाईंका आफू अनुकूल साइटहरूबाट हटाउने?"

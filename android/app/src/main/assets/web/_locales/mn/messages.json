@@ -653,9 +653,6 @@
   "factoryResetButton": {
     "message": "Үйлдвэрийн тохиргоо"
   },
-  "factoryResetHint": {
-    "message": "Бүгдийг устгаж FitShield-ийг шинэ суулгацад буцаа."
-  },
   "confirmCancelButton": {
     "message": "Цуцлах"
   },
@@ -667,9 +664,6 @@
   },
   "confirmResetAppearance": {
     "message": "Загвар, харагдацыг анхдагч харанхуй горим руу шинэчлэх үү?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield-ийг үйлдвэрийн тохиргоо руу шинэчлэх үү? Энэ нь энэ төхөөрөмж дээрх бүх тохиргоо, захиалгат сайт, статистикийг устгана. Буцаах боломжгүй."
   },
   "confirmRemoveCustomSite": {
     "message": "$1-г таны тусгай сайтуудаас хасах уу?"

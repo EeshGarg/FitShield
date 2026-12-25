@@ -653,9 +653,6 @@
   "factoryResetButton": {
     "message": "Գործարանային վերակայում"
   },
-  "factoryResetHint": {
-    "message": "Ջնջել ամեն ինչ և վերադարձնել FitShield-ը նոր տեղադրման։"
-  },
   "confirmCancelButton": {
     "message": "Չեղարկել"
   },
@@ -667,9 +664,6 @@
   },
   "confirmResetAppearance": {
     "message": "Վերակայե՞լ թեման և տեսքը կանխադրված մուգ ռեժիմի։"
-  },
-  "confirmFactoryReset": {
-    "message": "Գործարանայի՞ն վերակայել FitShield-ը։ Սա ջնջում է այս սարքի բոլոր կարգավորումները, հատուկ կայքերն ու վիճակագրությունը։ Հնարավոր չէ հետարկել։"
   },
   "confirmRemoveCustomSite": {
     "message": "Հեռացնե՞լ $1-ը ձեր հատուկ կայքերից։"

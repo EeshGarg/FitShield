@@ -647,9 +647,6 @@
   "factoryResetButton": {
     "message": "Reset pabrik"
   },
-  "factoryResetHint": {
-    "message": "Busak kabeh lan balekake FitShield kaya nembe diinstal."
-  },
   "confirmCancelButton": {
     "message": "Batal"
   },
@@ -661,9 +658,6 @@
   },
   "confirmResetAppearance": {
     "message": "Reset tema lan tampilan menyang mode peteng gawan?"
-  },
-  "confirmFactoryReset": {
-    "message": "Reset pabrik FitShield? Iki mbusak kabeh setelan, situs khusus, lan statistik ing piranti iki. Ora bisa dibatalake."
   },
   "confirmRemoveCustomSite": {
     "message": "Busak $1 saka situs khusus sampeyan?"

@@ -650,9 +650,6 @@
   "factoryResetButton": {
     "message": "Đặt lại về mặc định gốc"
   },
-  "factoryResetHint": {
-    "message": "Xóa mọi thứ và đưa FitShield về như mới cài đặt."
-  },
   "confirmCancelButton": {
     "message": "Hủy"
   },
@@ -664,9 +661,6 @@
   },
   "confirmResetAppearance": {
     "message": "Đặt lại chủ đề và giao diện về chế độ tối mặc định?"
-  },
-  "confirmFactoryReset": {
-    "message": "Đặt lại FitShield về mặc định gốc? Thao tác này xóa mọi cài đặt, trang tùy chỉnh và thống kê trên thiết bị này. Không thể hoàn tác."
   },
   "confirmRemoveCustomSite": {
     "message": "Xóa $1 khỏi các trang web tùy chỉnh của bạn?"

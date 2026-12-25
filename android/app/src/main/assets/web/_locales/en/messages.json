@@ -995,7 +995,7 @@
     "message": "Factory reset"
   },
   "factoryResetHint": {
-    "message": "Erase everything and return FitShield to a fresh install."
+    "message": "Erase your settings, stats and theme. Pass limits stay in force until midnight."
   },
   "confirmCancelButton": {
     "message": "Cancel"
@@ -1013,7 +1013,7 @@
     "message": "Reset every statistic, your favorites, and the estimate settings? Your blocklist, schedule, kitchen, and the alternatives you wrote yourself are kept."
   },
   "confirmFactoryReset": {
-    "message": "Factory reset FitShield? This erases all settings, custom sites, and stats on this device. This cannot be undone."
+    "message": "Factory reset FitShield? This erases all settings, custom sites, and stats on this device. Pass limits stay in force until midnight. This cannot be undone."
   },
   "confirmRemoveCustomSite": {
     "message": "Remove $1 from your custom sites?",
@@ -2314,7 +2314,7 @@
     "description": "Android Reset & data section: tap-again confirmation text. $1 is the button label."
   },
   "androidResetRemovesFactory": {
-    "message": "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice",
+    "message": "your stats, settings, theme and the welcome screen choice; pass limits stay in force until midnight",
     "description": "Android Reset & data section: tap-again confirmation text."
   },
   "androidResetRemovesSettings": {

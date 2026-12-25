@@ -650,9 +650,6 @@
   "factoryResetButton": {
     "message": "ഫാക്ടറി പുനഃസജ്ജീകരണം"
   },
-  "factoryResetHint": {
-    "message": "എല്ലാം മായ്ച്ച് FitShield-നെ പുതിയ ഇൻസ്റ്റാളിലേക്ക് മടക്കുക."
-  },
   "confirmCancelButton": {
     "message": "റദ്ദാക്കുക"
   },
@@ -664,9 +661,6 @@
   },
   "confirmResetAppearance": {
     "message": "തീമും രൂപവും സ്ഥിരസ്ഥിതി ഡാർക്ക് മോഡിലേക്ക് പുനഃസജ്ജമാക്കണോ?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield ഫാക്ടറി പുനഃസജ്ജമാക്കണോ? ഇത് ഈ ഉപകരണത്തിലെ എല്ലാ ക്രമീകരണങ്ങളും ഇഷ്ടാനുസൃത സൈറ്റുകളും സ്ഥിതിവിവരവും മായ്ക്കും. ഇത് പഴയപടിയാക്കാനാവില്ല."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 നിങ്ങളുടെ ഇഷ്ടാനുസൃത സൈറ്റുകളിൽ നിന്ന് നീക്കം ചെയ്യണോ?"

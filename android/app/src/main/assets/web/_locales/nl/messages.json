@@ -374,9 +374,6 @@
   "factoryResetButton": {
     "message": "Fabrieksreset"
   },
-  "factoryResetHint": {
-    "message": "Wis alles en zet FitShield terug naar een verse installatie."
-  },
   "confirmCancelButton": {
     "message": "Annuleren"
   },
@@ -384,13 +381,10 @@
     "message": "Bevestigen"
   },
   "confirmResetBlocking": {
-    "message": "Alle blokkeerinstellingen resetten? Je thema, taal en stats blijven behouden."
+    "message": "Alle blokkeerinstellingen resetten? Je thema, taal en statistieken blijven behouden."
   },
   "confirmResetAppearance": {
     "message": "Thema en weergave terugzetten naar de standaard donkere modus?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield fabrieksreset uitvoeren? Dit wist alle instellingen, eigen sites en stats op dit apparaat. Dit kan niet ongedaan worden gemaakt."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 verwijderen uit je eigen sites?"

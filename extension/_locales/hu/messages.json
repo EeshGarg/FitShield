@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Gyári visszaállítás"
   },
-  "factoryResetHint": {
-    "message": "Mindent töröl, és a FitShieldet friss telepítésre állítja vissza."
-  },
   "confirmCancelButton": {
     "message": "Mégse"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Visszaállítod a témát és a megjelenést az alapértelmezett sötét módra?"
-  },
-  "confirmFactoryReset": {
-    "message": "Gyárilag visszaállítod a FitShieldet? Ez töröl minden beállítást, egyéni webhelyet és statisztikát ezen az eszközön. Nem vonható vissza."
   },
   "confirmRemoveCustomSite": {
     "message": "Eltávolítod a(z) $1 webhelyet az egyéni webhelyeid közül?"

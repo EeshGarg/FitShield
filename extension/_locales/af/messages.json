@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Fabriekherstel"
   },
-  "factoryResetHint": {
-    "message": "Vee alles uit en stel FitShield terug na ’n vars installasie."
-  },
   "confirmCancelButton": {
     "message": "Kanselleer"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Herstel die tema en voorkoms na die verstek donker modus?"
-  },
-  "confirmFactoryReset": {
-    "message": "Fabriekherstel FitShield? Dit vee alle instellings, pasgemaakte werwe en statistiek op hierdie toestel uit. Dit kan nie ongedaan gemaak word nie."
   },
   "confirmRemoveCustomSite": {
     "message": "Verwyder $1 van jou eie werwe?"

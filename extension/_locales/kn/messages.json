@@ -653,9 +653,6 @@
   "factoryResetButton": {
     "message": "ಫ್ಯಾಕ್ಟರಿ ರೀಸೆಟ್"
   },
-  "factoryResetHint": {
-    "message": "ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ FitShield ಅನ್ನು ಹೊಸ ಇನ್‌ಸ್ಟಾಲ್‌ಗೆ ಹಿಂತಿರುಗಿಸಿ."
-  },
   "confirmCancelButton": {
     "message": "ರದ್ದುಮಾಡಿ"
   },
@@ -667,9 +664,6 @@
   },
   "confirmResetAppearance": {
     "message": "ಥೀಮ್ ಮತ್ತು ನೋಟವನ್ನು ಡೀಫಾಲ್ಟ್ ಡಾರ್ಕ್ ಮೋಡ್‌ಗೆ ಮರುಹೊಂದಿಸುವುದೇ?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield ಅನ್ನು ಫ್ಯಾಕ್ಟರಿ ರೀಸೆಟ್ ಮಾಡುವುದೇ? ಇದು ಈ ಸಾಧನದ ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಕಸ್ಟಮ್ ಸೈಟ್‌ಗಳು ಮತ್ತು ಅಂಕಿಅಂಶಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗದು."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ಅನ್ನು ನಿಮ್ಮ ಕಸ್ಟಮ್ ಸೈಟ್‌ಗಳಿಂದ ತೆಗೆದುಹಾಕಬೇಕೇ?"

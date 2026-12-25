@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Fabrikktilbakestilling"
   },
-  "factoryResetHint": {
-    "message": "Slett alt og sett FitShield tilbake til en ny installasjon."
-  },
   "confirmCancelButton": {
     "message": "Avbryt"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Tilbakestille tema og utseende til standard mørk modus?"
-  },
-  "confirmFactoryReset": {
-    "message": "Fabrikktilbakestille FitShield? Dette sletter alle innstillinger, egne nettsteder og statistikk på denne enheten. Kan ikke angres."
   },
   "confirmRemoveCustomSite": {
     "message": "Fjerne $1 fra dine egne nettsteder?"

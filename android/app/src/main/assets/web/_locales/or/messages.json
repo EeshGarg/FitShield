@@ -578,9 +578,6 @@
   "factoryResetButton": {
     "message": "ଫ୍ୟାକ୍ଟରୀ ରିସେଟ୍"
   },
-  "factoryResetHint": {
-    "message": "ସବୁକିଛି ବିଲୋପ କରି FitShield କୁ ନୂତନ ସ୍ଥାପନା ପରି କରନ୍ତୁ।"
-  },
   "confirmCancelButton": {
     "message": "ବାତିଲ୍"
   },
@@ -592,9 +589,6 @@
   },
   "confirmResetAppearance": {
     "message": "ଥିମ ଓ ରୂପକୁ ଡିଫଲ୍ଟ ଡାର୍କ ମୋଡକୁ ରିସେଟ୍ କରିବେ?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield କୁ ଫ୍ୟାକ୍ଟରୀ ରିସେଟ୍ କରିବେ? ଏହା ଏହି ଡିଭାଇସର ସମସ୍ତ ସେଟିଂସ, କଷ୍ଟମ୍ ସାଇଟ୍ ଓ ପରିସଂଖ୍ୟାନ ବିଲୋପ କରେ। ଏହାକୁ ପୂର୍ବବତ୍ କରାଯାଇପାରିବ ନାହିଁ।"
   },
   "confirmRemoveCustomSite": {
     "message": "$1 କୁ ଆପଣଙ୍କ କଷ୍ଟମ୍ ସାଇଟ୍ରୁ ହଟାଇବେ?"

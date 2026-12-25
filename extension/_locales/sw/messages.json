@@ -659,9 +659,6 @@
   "factoryResetButton": {
     "message": "Weka upya kiwandani"
   },
-  "factoryResetHint": {
-    "message": "Futa kila kitu na urejeshe FitShield kuwa usakinishaji mpya."
-  },
   "confirmCancelButton": {
     "message": "Ghairi"
   },
@@ -673,9 +670,6 @@
   },
   "confirmResetAppearance": {
     "message": "Uweke upya mandhari na muonekano kwa hali ya giza ya chaguo-msingi?"
-  },
-  "confirmFactoryReset": {
-    "message": "Uweke upya FitShield kiwandani? Hii hufuta mipangilio yote, tovuti maalum, na takwimu kwenye kifaa hiki. Haiwezi kutenduliwa."
   },
   "confirmRemoveCustomSite": {
     "message": "Ondoa $1 kwenye tovuti zako maalum?"

@@ -650,9 +650,6 @@
   "factoryResetButton": {
     "message": "د فابریکې بیا تنظیم"
   },
-  "factoryResetHint": {
-    "message": "هرڅه پاک کړئ او FitShield نوي نصب ته بیرته راولئ."
-  },
   "confirmCancelButton": {
     "message": "لغوه"
   },
@@ -664,9 +661,6 @@
   },
   "confirmResetAppearance": {
     "message": "تیم او بڼه اصلي تیاره حالت ته بیا تنظیم شي؟"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield د فابریکې بیا تنظیم شي؟ دا په دې وسیله کې ټول ترتیبات، دودیز سایټونه او احصایه پاکوي. بیرته نشي راګرځیدلی."
   },
   "confirmRemoveCustomSite": {
     "message": "ایا $1 ستاسو له دودیز سایټونو لرې کړو؟"

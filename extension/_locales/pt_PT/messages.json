@@ -374,9 +374,6 @@
   "factoryResetButton": {
     "message": "Reposição de fábrica"
   },
-  "factoryResetHint": {
-    "message": "Apaga tudo e deixa o FitShield como acabado de instalar."
-  },
   "confirmCancelButton": {
     "message": "Cancelar"
   },
@@ -388,9 +385,6 @@
   },
   "confirmResetAppearance": {
     "message": "Repor o tema e a aparência para o modo escuro predefinido?"
-  },
-  "confirmFactoryReset": {
-    "message": "Restaurar o FitShield de fábrica? Isso apaga todas as configurações, sites personalizados e estatísticas neste dispositivo. Não dá para desfazer."
   },
   "confirmRemoveCustomSite": {
     "message": "Remover $1 dos seus sites personalizados?"

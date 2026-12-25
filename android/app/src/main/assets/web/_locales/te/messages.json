@@ -650,9 +650,6 @@
   "factoryResetButton": {
     "message": "ఫ్యాక్టరీ రీసెట్"
   },
-  "factoryResetHint": {
-    "message": "అన్నీ తొలగించి FitShield‌ను కొత్త ఇన్‌స్టాల్‌కు తిరిగి తీసుకురండి."
-  },
   "confirmCancelButton": {
     "message": "రద్దు"
   },
@@ -664,9 +661,6 @@
   },
   "confirmResetAppearance": {
     "message": "థీమ్ మరియు రూపాన్ని డిఫాల్ట్ డార్క్ మోడ్‌కు రీసెట్ చేయాలా?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield‌ను ఫ్యాక్టరీ రీసెట్ చేయాలా? ఇది ఈ పరికరంలోని అన్ని సెట్టింగ్‌లు, అనుకూల సైట్‌లు, గణాంకాలను తొలగిస్తుంది. దీన్ని తిరిగి తీసుకోలేరు."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ను మీ అనుకూల సైట్‌ల నుండి తీసివేయాలా?"

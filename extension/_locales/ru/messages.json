@@ -320,9 +320,6 @@
   "factoryResetButton": {
     "message": "Сброс к заводским"
   },
-  "factoryResetHint": {
-    "message": "Стереть всё и вернуть FitShield к новой установке."
-  },
   "confirmCancelButton": {
     "message": "Отмена"
   },
@@ -334,9 +331,6 @@
   },
   "confirmResetAppearance": {
     "message": "Сбросить тему и оформление к тёмному режиму по умолчанию?"
-  },
-  "confirmFactoryReset": {
-    "message": "Сбросить FitShield к заводским настройкам? Это сотрёт все настройки, свои сайты и статистику на этом устройстве. Отменить нельзя."
   },
   "confirmRemoveCustomSite": {
     "message": "Удалить $1 из «Свои сайты»?"

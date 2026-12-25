@@ -650,9 +650,6 @@
   "factoryResetButton": {
     "message": "ຣີເຊັດໂຮງງານ"
   },
-  "factoryResetHint": {
-    "message": "ລຶບທຸກຢ່າງ ແລະ ກັບ FitShield ໄປເປັນການຕິດຕັ້ງໃໝ່."
-  },
   "confirmCancelButton": {
     "message": "ຍົກເລີກ"
   },
@@ -664,9 +661,6 @@
   },
   "confirmResetAppearance": {
     "message": "ຣີເຊັດຮູບແບບ ແລະ ຮູບລັກສະນະໄປສູ່ໂໝດມືດເລີ່ມຕົ້ນບໍ?"
-  },
-  "confirmFactoryReset": {
-    "message": "ຣີເຊັດໂຮງງານ FitShield ບໍ? ນີ້ຈະລຶບການຕັ້ງຄ່າ, ເວັບໄຊກຳນົດເອງ ແລະ ສະຖິຕິທັງໝົດໃນອຸປະກອນນີ້. ບໍ່ສາມາດກັບຄືນໄດ້."
   },
   "confirmRemoveCustomSite": {
     "message": "ລຶບ $1 ອອກຈາກເວັບໄຊກຳນົດເອງຂອງທ່ານບໍ?"

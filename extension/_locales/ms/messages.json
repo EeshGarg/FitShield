@@ -647,9 +647,6 @@
   "factoryResetButton": {
     "message": "Set semula kilang"
   },
-  "factoryResetHint": {
-    "message": "Padam semua dan kembalikan FitShield seperti baharu dipasang."
-  },
   "confirmCancelButton": {
     "message": "Batal"
   },
@@ -661,9 +658,6 @@
   },
   "confirmResetAppearance": {
     "message": "Set semula tema dan penampilan kepada mod gelap lalai?"
-  },
-  "confirmFactoryReset": {
-    "message": "Set semula kilang FitShield? Ini memadam semua tetapan, tapak tersuai, dan statistik pada peranti ini. Tidak boleh dibatalkan."
   },
   "confirmRemoveCustomSite": {
     "message": "Alih keluar $1 daripada tapak tersuai anda?"

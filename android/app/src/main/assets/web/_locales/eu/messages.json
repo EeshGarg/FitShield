@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Fabrikako berrezartzea"
   },
-  "factoryResetHint": {
-    "message": "Ezabatu dena eta itzuli FitShield instalazio berri batera."
-  },
   "confirmCancelButton": {
     "message": "Utzi"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Gaia eta itxura modu ilun lehenetsira berrezarri?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield fabrikako balioetara berrezarri? Honek gailu honetako ezarpen, gune pertsonalizatu eta estatistika guztiak ezabatzen ditu. Ezin da desegin."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 zure gune pertsonalizatuetatik kendu nahi duzu?"

@@ -380,9 +380,6 @@
   "factoryResetButton": {
     "message": "Tvorničke postavke"
   },
-  "factoryResetHint": {
-    "message": "Izbriši sve i vrati FitShield na stanje nakon instalacije."
-  },
   "confirmCancelButton": {
     "message": "Odustani"
   },
@@ -394,9 +391,6 @@
   },
   "confirmResetAppearance": {
     "message": "Resetirati temu i izgled na zadani tamni način?"
-  },
-  "confirmFactoryReset": {
-    "message": "Vratiti FitShield na tvorničke postavke? Ovo briše sve postavke, prilagođene stranice i statistiku na ovom uređaju. Ne može se poništiti."
   },
   "confirmRemoveCustomSite": {
     "message": "Ukloniti $1 iz vaših prilagođenih stranica?"

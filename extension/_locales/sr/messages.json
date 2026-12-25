@@ -320,9 +320,6 @@
   "factoryResetButton": {
     "message": "Фабричко ресетовање"
   },
-  "factoryResetHint": {
-    "message": "Обриши све и врати FitShield на стање после инсталације."
-  },
   "confirmCancelButton": {
     "message": "Откажи"
   },
@@ -334,9 +331,6 @@
   },
   "confirmResetAppearance": {
     "message": "Ресетовати тему и изглед на подразумевани тамни режим?"
-  },
-  "confirmFactoryReset": {
-    "message": "Фабрички ресетовати FitShield? Ово брише сва подешавања, прилагођене сајтове и статистику на овом уређају. Не може се опозвати."
   },
   "confirmRemoveCustomSite": {
     "message": "Уклонити $1 из ваших прилагођених сајтова?"

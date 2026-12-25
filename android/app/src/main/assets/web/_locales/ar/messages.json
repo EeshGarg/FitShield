@@ -653,9 +653,6 @@
   "factoryResetButton": {
     "message": "إعادة ضبط المصنع"
   },
-  "factoryResetHint": {
-    "message": "محو كل شيء وإعادة FitShield إلى تثبيت جديد."
-  },
   "confirmCancelButton": {
     "message": "إلغاء"
   },
@@ -667,9 +664,6 @@
   },
   "confirmResetAppearance": {
     "message": "إعادة ضبط السمة والمظهر إلى الوضع الداكن الافتراضي؟"
-  },
-  "confirmFactoryReset": {
-    "message": "إعادة ضبط FitShield إلى إعدادات المصنع؟ يمحو هذا كل الإعدادات والمواقع المخصصة والإحصاءات على هذا الجهاز. لا يمكن التراجع."
   },
   "confirmRemoveCustomSite": {
     "message": "هل تريد إزالة $1 من مواقعك المخصصة؟"

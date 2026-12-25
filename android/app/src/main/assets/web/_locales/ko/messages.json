@@ -470,9 +470,6 @@
   "factoryResetButton": {
     "message": "공장 초기화"
   },
-  "factoryResetHint": {
-    "message": "모두 지우고 FitShield를 새로 설치한 상태로 되돌립니다."
-  },
   "confirmCancelButton": {
     "message": "취소"
   },
@@ -484,9 +481,6 @@
   },
   "confirmResetAppearance": {
     "message": "테마와 외관을 기본 다크 모드로 초기화할까요?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield를 공장 초기화할까요? 이 기기의 모든 설정, 사용자 사이트, 통계가 지워집니다. 되돌릴 수 없습니다."
   },
   "confirmRemoveCustomSite": {
     "message": "$1을(를) 사용자 지정 사이트에서 삭제할까요?"

@@ -650,9 +650,6 @@
   "factoryResetButton": {
     "message": "Zawod täzeden düzmesi"
   },
-  "factoryResetHint": {
-    "message": "Hemmesini öçür we FitShield-i täze gurnama dikelt."
-  },
   "confirmCancelButton": {
     "message": "Goý bolsun"
   },
@@ -664,9 +661,6 @@
   },
   "confirmResetAppearance": {
     "message": "Tema we daşky görnüş başlangyç garaňky režime dikeldilsinmi?"
-  },
-  "confirmFactoryReset": {
-    "message": "FitShield zawod ýagdaýyna dikeldilsinmi? Bu bu enjamdaky ähli sazlamalary, ýörite sahypalary we statistikany öçürýär. Yzyna gaýtaryp bolmaýar."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ýörite sahypalaryňyzdan aýrylsynmy?"
