@@ -3,10 +3,9 @@
  * Breaker round 22: appearance/theme, the block-page alternatives picker and the
  * version / what's-new logic.
  *
- * Every test asserts the CORRECT behaviour. A confirmed defect is marked
- * `{ todo: "breaker-22: <file:line> <what goes wrong>" }` so it is reported but
- * does not fail the run until the owning lane fixes it; held invariants are plain
- * tests. Deterministic: seeded PRNG (mulberry32), no browser, no network.
+ * Every test asserts the CORRECT behaviour. The defects this round reproduced
+ * were fixed in the same batch, so they are plain regression tests beside the
+ * held invariants. Deterministic: seeded PRNG (mulberry32), no browser, no network.
  */
 
 const test = require("node:test");
@@ -95,7 +94,6 @@ test("normalizeTheme: #fff and #ffffff are both accepted and kept as written", (
 });
 
 test("normalizeTheme: only colours CSS would parse are kept (no #12345, #1234567, rgb(.,.,.))",
-  { todo: "breaker-22: extension/fitshield-core.js:1842 COLOR_PATTERN accepts 5- and 7-digit hex and rgb()/rgb(.,.,.) that no CSS parser accepts; the value is stored and every colour derived from it is invalid" },
   () => {
     for (const bad of ["#12345", "#1234567", "rgb()", "rgb(.,.,.)", "rgba(,,,)", "hsl(deg)", "rgb(%%%)"]) {
       assert.deepEqual(core.normalizeTheme({ bg: bad }), {}, `${bad} was stored`);
@@ -103,7 +101,6 @@ test("normalizeTheme: only colours CSS would parse are kept (no #12345, #1234567
   });
 
 test("normalizeTheme: a megabyte colour string is bounded",
-  { todo: "breaker-22: extension/fitshield-core.js:1842 COLOR_PATTERN has no length cap, so a 1 MB rgba(0,0,0,...) string is stored and copied into every page's style" },
   () => {
     const huge = "rgba(" + "0,".repeat(500000) + "0)";
     const out = core.normalizeTheme({ bg: huge });
@@ -111,7 +108,6 @@ test("normalizeTheme: a megabyte colour string is bounded",
   });
 
 test("hexToRgba never emits NaN for any colour normalizeTheme accepts",
-  { todo: "breaker-22: extension/fitshield-core.js:1906 hexToRgba only understands #rgb and #rrggbb; #rgba, rgb(...) and hsl(...) (all accepted by normalizeTheme) give rgba(NaN, ...) which the browser drops, so panelSoft/shadow/accentDim vanish" },
   () => {
     for (const ok of ["#fff8", "rgb(1,2,3)", "rgba(1,2,3,0.5)", "hsl(120,50%,50%)", "#ffffff80"]) {
       assert.equal(core.normalizeTheme({ accent: ok }).accent, ok, "precondition: accepted");
@@ -161,7 +157,7 @@ function lum(h) {
 }
 const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
 
-// whats-new.js is the one page script that loads in a lazy DOM without its siblings.
+// whats-new.js runs in a lazy DOM with the engine loaded first, as in the real page.
 function runWhatsNew({ theme, themeMode, changelog, version = "1.0" }) {
   const html = fs.readFileSync(path.join(EXT, "whats-new.html"), "utf8");
   const document = makeLazyDocument(html, { strict: true });
@@ -184,6 +180,9 @@ function runWhatsNew({ theme, themeMode, changelog, version = "1.0" }) {
   };
   sandbox.self = sandbox;
   vm.createContext(sandbox);
+  // Load the engine first, exactly as whats-new.html does (fitshield-core.js is the
+  // script before whats-new.js), so the page renders through the real normalizeTheme.
+  vm.runInContext(fs.readFileSync(path.join(EXT, "fitshield-core.js"), "utf8"), sandbox, { filename: "fitshield-core.js" });
   vm.runInContext(fs.readFileSync(path.join(EXT, "whats-new.js"), "utf8"), sandbox, { filename: "whats-new.js" });
   return { document, store, done: () => settle(20) };
 }
@@ -196,7 +195,6 @@ test("what's-new page: element ids the script needs exist in whats-new.html", ()
 });
 
 test("what's-new page: a text colour equal to the background is still readable",
-  { todo: "breaker-22: extension/whats-new.js:~100 (and settings.js:190, popup.js, warning.js:252) applyTheme writes --text and --bg verbatim; with text == bg (accepted by normalizeTheme, no readableText guard unlike Android theme.js:90) every label is invisible" },
   async () => {
     const run = runWhatsNew({
       theme: { bg: "#222222", text: "#222222", panel: "#222222", accent: "#7ef0a8", muted: "#222222", border: "#222222" },
@@ -286,7 +284,6 @@ test("android theme.js: text equal or near-equal to the background is lifted to 
 });
 
 test("android theme.js: the emitted --text clears WCAG 4.5:1 after hex rounding",
-  { todo: "breaker-22: android/app/src/main/assets/web/theme.js:73-81 readableText/readableMix test the UNROUNDED mix against 4.5 and then rgbToHex rounds it; bg #e73831 with text #af5c5c emits --text #1a0e0e at 4.499:1, just under the bar the code claims" },
   () => {
     const { T, style } = loadAndroidTheme();
     T.applyThemeColors({ bg: "#e73831", panel: "#e73831", text: "#af5c5c", accent: "#00ff00", radius: 16 });
@@ -321,7 +318,6 @@ test("android theme.js: applyStored with garbage stored values never throws and 
 });
 
 test("android theme.js: only literal colours reach the document style",
-  { todo: "breaker-22: android/app/src/main/assets/web/theme.js:99-113 applyThemeColors writes c.bg, c.text and c.accent into style custom properties unvalidated (the extension normalizes with COLOR_PATTERN); a restored/imported themeColors of url(http://...) or 'red;background:url(x)' lands verbatim" },
   async () => {
     const { T, style } = loadAndroidTheme();
     await T.applyStored({ get: async () => ({ themeMode: "dark", themeColors: { bg: "url(http://evil.example/b)", text: "#ffffff", accent: "red;background:url(x)", panel: "expression(1)" } }) });
@@ -331,7 +327,6 @@ test("android theme.js: only literal colours reach the document style",
   });
 
 test("android theme.js: --radius stays inside 0..1000px",
-  { todo: "breaker-22: android/app/src/main/assets/web/theme.js:111 --radius = (Number(c.radius)||16)+'px' has no clamp (extension clamps 0..1000); -5 and 1e9 are applied as-is" },
   () => {
     for (const radius of [-5, 1e9, 99999]) {
       const { T, style } = loadAndroidTheme();
@@ -342,7 +337,6 @@ test("android theme.js: --radius stays inside 0..1000px",
   });
 
 test("android theme.js: 4-digit hex (#rgba) is read as a colour, not as yellow",
-  { todo: "breaker-22: android/app/src/main/assets/web/theme.js:16-19 hexToRgb only expands 3-digit hex; '#0f08' is parsed as 6 digits (0f,08,NaN->0) giving rgb(15,8,0)" },
   () => {
     const { T } = loadAndroidTheme();
     assert.deepEqual(JSON.parse(JSON.stringify(T.hexToRgb("#0f08"))), { r: 0, g: 255, b: 0 });
@@ -383,7 +377,6 @@ test("alternatives: an empty catalog with no custom entries is an explicit exhau
 });
 
 test("alternatives: a null or primitive entry in the custom list is skipped, not a TypeError",
-  { todo: "breaker-22: extension/recipes.js:566-567 the eligibility filter reads entry.diet on every element of customAlternatives, so one null in the stored list throws and the block page shows no alternative at all" },
   () => {
     withCatalog({}, () => {
       const pick = recipes.selectAlternative(INFO, { customAlternatives: [null, 5, "s", custom("ok")] }, { rotation: 0 });
@@ -459,7 +452,6 @@ test("alternatives: a huge custom list (5000) ranks quickly and every entry is r
 });
 
 test("alternatives: duplicate ids never put the same id on the walk twice",
-  { todo: "breaker-22: extension/recipes.js:562 pool = [...catalog.entries, ...custom] is not de-duplicated by id; two customs (or a custom and a catalog entry) with one id appear twice, so 'show another' repeats a dish and favourites/recents keyed by id act on both" },
   () => {
     const settings = { customAlternatives: [custom("dup"), custom("dup"), custom("other")] };
     withCatalog({}, () => {
@@ -531,7 +523,6 @@ test("onInstalled update: a numerically older stamp shows what's-new and stamps 
 });
 
 test("onInstalled update: a downgrade (stamp newer than the manifest) does not show what's-new",
-  { todo: "breaker-22: extension/background.js:2063 `lastSeenVersion !== currentVersion` is an inequality, not an ordering: installing 0.55 over a stamped 0.56/1.0/0.100 opens what's-new for the LOWER version and re-stamps it, so the next real upgrade is judged against the downgrade" },
   async () => {
     for (const seen of ["0.56", "1.0", "0.100", "1.0.0"]) {
       const bg = await update({ lastSeenVersion: seen });
@@ -540,7 +531,6 @@ test("onInstalled update: a downgrade (stamp newer than the manifest) does not s
   });
 
 test("onInstalled update: '0.55.0' is the same version as '0.55' and shows nothing",
-  { todo: "breaker-22: extension/background.js:2063 string inequality treats '0.55.0' and '0.55' (and '00.55') as different releases, so what's-new re-opens for an identical version" },
   async () => {
     for (const seen of ["0.55.0", "0.55.0.0", "00.55"]) {
       const bg = await update({ lastSeenVersion: seen });
