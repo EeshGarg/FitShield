@@ -323,6 +323,18 @@ private fun passLimitChangeTests() {
             eq(a.limit, 3, "the limit in force is still 3")
             eq(PassLimitChange.applyRaw(a, "3", null, now + MIN)!!, st(3, 0), "back to 3 cancels the pending change")
         }
+        check("PassLimitChange: a Settings reset (both limit keys removed) replaces a held pending loosening with the defaults") {
+            val held = st(5, 30, PassLimitChange.Pending(8, 10, midnight))
+            val a = PassLimitChange.applyRaw(held, "0", null, now)!!
+            val b = PassLimitChange.applyRaw(a, null, "0", now)!!
+            eq(b, st(5, 30, PassLimitChange.Pending(0, 0, midnight)), "in force unchanged, pending is the defaults")
+        }
+        check("PassLimitChange: a reset with in-force 0/0 clears any pending record") {
+            val held = st(0, 0, PassLimitChange.Pending(3, 3, midnight))
+            val a = PassLimitChange.applyRaw(held, "0", null, now)!!
+            val b = PassLimitChange.applyRaw(a, null, "0", now)!!
+            eq(b, st(0, 0), "no pending record")
+        }
         check("PassLimitChange.limitLooser: 0 is the loosest and a first limit is never looser") {
             yes(PassLimitChange.limitLooser(3, 0), "3 -> 0")
             yes(PassLimitChange.limitLooser(3, 4), "3 -> 4")
