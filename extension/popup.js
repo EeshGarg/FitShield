@@ -686,6 +686,8 @@ const markMadeButton = document.getElementById("markMade");
 const dismissMadeButton = document.getElementById("dismissMade");
 const popupRecap = document.getElementById("popupRecap");
 const popupRecapGrid = document.getElementById("popupRecapGrid");
+const popupRecapCopy = document.getElementById("popupRecapCopy");
+const popupRecapNotice = document.getElementById("popupRecapNotice");
 
 // Counts only — no score, no streak, no ranking, no projection.
 const RECAP_FIGURES = [
@@ -720,7 +722,82 @@ function renderRecap(state) {
     popupRecapGrid.append(label, value);
   });
 
+  currentRecap = recap;
+  if (popupRecapNotice) {
+    popupRecapNotice.textContent = "";
+  }
   popupRecap.hidden = false;
+}
+
+// "Copy recap": the same plain text the Android app copies. A figure the engine
+// did not give us is reported as not recorded, never as a zero. The extension
+// records every figure, so in practice each line carries a number.
+let currentRecap = null;
+
+function recapLabel(key, fallback) {
+  const text = t(key);
+  return text && text !== key ? text : fallback;
+}
+
+function buildRecapText(recap, translate) {
+  const say = translate || recapLabel;
+  const lines = [say("popupRecapTitle", "Last 7 days") + (recap && recap.from && recap.to ? ` (${recap.from} \u2013 ${recap.to})` : "")];
+  const fallbacks = {
+    recapInterrupted: "Ordering pages interrupted",
+    recapLeft: "Times you left",
+    recapContinued: "Times you continued",
+    recapSelected: "Alternatives you chose",
+    recapMade: "Alternatives you marked as made"
+  };
+  const totals = recap && recap.totals && typeof recap.totals === "object" ? recap.totals : {};
+  RECAP_FIGURES.forEach(([event, labelKey]) => {
+    const n = totals[event];
+    const value = typeof n === "number" && Number.isFinite(n) && n >= 0
+      ? String(Math.floor(n))
+      : say("androidRecapNotRecorded", "Not recorded on this device");
+    lines.push(say(labelKey, fallbacks[labelKey]) + ": " + value);
+  });
+  return lines.join("\n");
+}
+
+async function writeClipboardText(text, nav, doc) {
+  try {
+    if (nav && nav.clipboard && nav.clipboard.writeText) {
+      await nav.clipboard.writeText(text);
+      return true;
+    }
+  } catch (error) {
+    // fall through to the legacy path
+  }
+  try {
+    const area = doc.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    doc.body.appendChild(area);
+    area.select();
+    const ok = !!(doc.execCommand && doc.execCommand("copy"));
+    area.remove();
+    return ok;
+  } catch (error) {
+    return false;
+  }
+}
+
+async function copyRecap() {
+  if (!currentRecap || !popupRecapNotice) {
+    return;
+  }
+  const ok = await writeClipboardText(buildRecapText(currentRecap), typeof navigator !== "undefined" ? navigator : null, document);
+  popupRecapNotice.textContent = ok
+    ? recapLabel("reportCopied", "Copied. Nothing has been sent \u2014 paste it wherever you want to.")
+    : recapLabel("reportCopyFailed", "Could not reach the clipboard. Select the figures above and copy them.");
+  popupRecapNotice.classList.toggle("is-error", !ok);
+}
+
+if (popupRecapCopy) {
+  popupRecapCopy.addEventListener("click", copyRecap);
 }
 
 /**
