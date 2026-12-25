@@ -1725,40 +1725,23 @@
 
   function cleanText(value, max) {
     const text = str(value == null ? "" : value)
-      // Control characters (C0, DEL and C1) have no place in a recipe name and can break logs.
+      // C0, DEL and C1 controls become spaces.
       .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
-      // Bidi controls and invisible format characters are removed outright (not
-      // turned into spaces): they can reorder or hide text in the report preview
-      // and clipboard. U+200C/U+200D are kept on purpose, they are orthography
-      // in Persian, Indic scripts and emoji sequences; RTL letters keep their
-      // natural direction without explicit controls.
+      // Bidi controls and invisible format characters go; ZWJ/ZWNJ stay (Persian, emoji).
       .replace(/[\u061C\u180E\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\u206A-\u206F\uFEFF]/g, "")
-      // Unicode tag characters can smuggle invisible ASCII. They are kept only inside a
-      // valid emoji tag sequence (U+1F3F4, tags U+E0020-E007E, cancel tag U+E007F: the
-      // England, Scotland and Wales flags); anywhere else they are removed.
-      .replace(/(\u{1F3F4}[\u{E0020}-\u{E007E}]+\u{E007F})|[\u{E0000}-\u{E007F}]/gu, (match, sequence) => sequence || "")
+      // Tag characters smuggle invisible ASCII: kept only in an emoji tag sequence (flags).
+      .replace(/(\u{1F3F4}[\u{E0020}-\u{E007E}]+\u{E007F})|[\u{E0000}-\u{E007F}]/gu, (m, seq) => seq || "")
       .replace(/\s+/g, " ")
       .trim();
 
-    return truncateClean(text, max);
-  }
-
-  // Cut to at most `max` UTF-16 units without splitting a surrogate pair or leaving a
-  // dangling joiner or half an emoji tag sequence, then trim again so the cut never
-  // leaves a trailing space.
-  function truncateClean(text, max) {
     if (!(text.length > max)) {
       return text;
     }
 
-    let out = text.slice(0, Math.max(0, max));
-    // A high surrogate left at the end lost its low half to the cut.
-    if (/[\ud800-\udbff]$/.test(out)) {
-      out = out.slice(0, -1);
-    }
-    // A cut inside an emoji tag sequence leaves its tag characters unterminated.
+    // Cut without a lone surrogate, half a tag sequence or a trailing space.
+    let out = text.slice(0, Math.max(0, max)).replace(/[\ud800-\udbff]$/, "");
     out = out.replace(/(?:\u{1F3F4})?[\u{E0020}-\u{E007E}]+$/u, "");
-    return out;
+    return out.replace(/[\u200C\u200D\s]+$/, "");
   }
 
   /**

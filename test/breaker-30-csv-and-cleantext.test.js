@@ -174,9 +174,7 @@ test("redactReportSubject for IDN, punycode, trailing dots, userinfo and mixed c
   for (const [input, want] of cases) assert.equal(core.redactReportSubject(input), want, input);
 });
 
-test("breaker-30: cleanText never returns text with a trailing space after truncation", {
-  todo: "trim after truncation"
-}, () => {
+test("breaker-30: cleanText never returns text with a trailing space after truncation", () => {
   assert.equal(core.cleanText("ab cd", 3), "ab");
 });
 
