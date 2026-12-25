@@ -775,5 +775,8 @@
   },
   "androidRecapCopy": {
     "message": "Afrita samantekt"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Ekki tókst að afrita yfirlitið. Veldu tölurnar hér að ofan og afritaðu þær."
   }
 }

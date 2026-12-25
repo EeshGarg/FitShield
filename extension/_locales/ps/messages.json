@@ -991,5 +991,8 @@
   },
   "androidRecapCopy": {
     "message": "لنډیز کاپي کړئ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "لنډیز کاپي نه شو. پورتنۍ شمیرې وټاکئ او کاپي یې کړئ."
   }
 }

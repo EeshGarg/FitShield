@@ -772,5 +772,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopijuoti suvestinę"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Nepavyko nukopijuoti suvestinės. Pažymėkite aukščiau esančius skaičius ir nukopijuokite juos."
   }
 }

@@ -772,5 +772,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopieer opsomming"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kon nie die opsomming kopieer nie. Kies die syfers hierbo en kopieer dit."
   }
 }

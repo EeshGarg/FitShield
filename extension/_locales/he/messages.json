@@ -1039,5 +1039,8 @@
   },
   "androidRecapCopy": {
     "message": "העתקת הסיכום"
+  },
+  "popupRecapCopyFailed": {
+    "message": "לא ניתן היה להעתיק את הסיכום. בחרו את המספרים שלמעלה והעתיקו אותם."
   }
 }

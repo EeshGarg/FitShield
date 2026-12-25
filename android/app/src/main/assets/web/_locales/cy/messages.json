@@ -775,5 +775,8 @@
   },
   "androidRecapCopy": {
     "message": "Copïo'r crynodeb"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Methwyd copïo'r crynodeb. Dewiswch y ffigurau uchod a'u copïo."
   }
 }

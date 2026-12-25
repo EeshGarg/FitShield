@@ -844,5 +844,8 @@
   },
   "androidRecapCopy": {
     "message": "Copier le récapitulatif"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Impossible de copier le récapitulatif. Sélectionnez les chiffres ci-dessus et copiez-les."
   }
 }

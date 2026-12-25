@@ -775,5 +775,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopiér oversigt"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Opsummeringen kunne ikke kopieres. Markér tallene ovenfor, og kopiér dem."
   }
 }

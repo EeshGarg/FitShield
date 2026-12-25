@@ -1051,5 +1051,8 @@
   },
   "androidRecapCopy": {
     "message": "Nakili muhtasari"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Imeshindwa kunakili muhtasari. Chagua takwimu zilizo juu na uzinakili."
   }
 }

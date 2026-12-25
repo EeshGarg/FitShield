@@ -1036,5 +1036,8 @@
   },
   "androidRecapCopy": {
     "message": "کپی خلاصه"
+  },
+  "popupRecapCopyFailed": {
+    "message": "کپی خلاصه ممکن نشد. اعداد بالا را انتخاب و کپی کنید."
   }
 }

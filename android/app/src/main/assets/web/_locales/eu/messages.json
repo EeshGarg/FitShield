@@ -772,5 +772,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopiatu laburpena"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Ezin izan da laburpena kopiatu. Hautatu goiko zifrak eta kopiatu itzazu."
   }
 }

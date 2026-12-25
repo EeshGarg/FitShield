@@ -1015,5 +1015,8 @@
   },
   "androidRecapCopy": {
     "message": "Jemlemäni göçür"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Jemlenme göçürilip bilinmedi. Ýokardaky sanlary saýlap, göçüriň."
   }
 }

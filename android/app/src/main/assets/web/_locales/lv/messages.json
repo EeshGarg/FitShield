@@ -772,5 +772,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopēt kopsavilkumu"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kopsavilkumu neizdevās nokopēt. Atlasiet augstāk redzamos skaitļus un nokopējiet tos."
   }
 }

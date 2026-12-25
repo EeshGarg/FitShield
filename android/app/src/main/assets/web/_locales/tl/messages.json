@@ -1027,5 +1027,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopyahin ang recap"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Hindi makopya ang recap. Piliin ang mga numero sa itaas at kopyahin ang mga ito."
   }
 }

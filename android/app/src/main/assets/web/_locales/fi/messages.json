@@ -775,5 +775,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopioi yhteenveto"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Yhteenvetoa ei voitu kopioida. Valitse yllä olevat luvut ja kopioi ne."
   }
 }

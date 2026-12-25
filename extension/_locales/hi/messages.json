@@ -856,5 +856,8 @@
   },
   "androidRecapCopy": {
     "message": "सारांश कॉपी करें"
+  },
+  "popupRecapCopyFailed": {
+    "message": "सारांश कॉपी नहीं हो सका। ऊपर दिए गए आंकड़े चुनें और उन्हें कॉपी करें।"
   }
 }

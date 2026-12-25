@@ -775,5 +775,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopiuj podsumowanie"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Nie udało się skopiować podsumowania. Zaznacz liczby powyżej i skopiuj je."
   }
 }

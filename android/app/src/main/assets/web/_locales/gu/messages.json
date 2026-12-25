@@ -1039,5 +1039,8 @@
   },
   "androidRecapCopy": {
     "message": "સારાંશ કૉપિ કરો"
+  },
+  "popupRecapCopyFailed": {
+    "message": "સારાંશ કોપી કરી શકાયો નથી. ઉપરના આંકડા પસંદ કરો અને કોપી કરો."
   }
 }

@@ -772,5 +772,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopeeri kokkuvõte"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kokkuvõtet ei õnnestunud kopeerida. Valige ülaltoodud arvud ja kopeerige need."
   }
 }

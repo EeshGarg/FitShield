@@ -778,5 +778,8 @@
   },
   "androidRecapCopy": {
     "message": "Copiază rezumatul"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Rezumatul nu a putut fi copiat. Selectați cifrele de mai sus și copiați-le."
   }
 }

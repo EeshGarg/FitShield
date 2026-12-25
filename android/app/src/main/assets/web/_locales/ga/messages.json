@@ -775,5 +775,8 @@
   },
   "androidRecapCopy": {
     "message": "Cóipeáil an achoimre"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Níorbh fhéidir an achoimre a chóipeáil. Roghnaigh na figiúirí thuas agus cóipeáil iad."
   }
 }

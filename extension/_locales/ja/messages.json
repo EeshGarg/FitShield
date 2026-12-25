@@ -859,5 +859,8 @@
   },
   "androidRecapCopy": {
     "message": "サマリーをコピー"
+  },
+  "popupRecapCopyFailed": {
+    "message": "サマリーをコピーできませんでした。上の数値を選択してコピーしてください。"
   }
 }

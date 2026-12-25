@@ -1039,5 +1039,8 @@
   },
   "androidRecapCopy": {
     "message": "Salin rumusan"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Tidak dapat menyalin rekap. Pilih angka di atas dan salinnya."
   }
 }
