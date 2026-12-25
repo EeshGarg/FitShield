@@ -974,7 +974,7 @@
     const redacted = core.redactReportSubject(value);
 
     if (DOMAIN_SHAPE.test(redacted)) {
-      return redacted;
+      return redacted.slice(0, 253);
     }
 
     return core.cleanText(redacted.replace(/[?#][\s\S]*$/, ""), 120);
@@ -1002,6 +1002,9 @@
     return lines.join("\n");
   }
 
+  let copySequence = 0;
+  const COPY_DEADLINE_MS = 2000;
+
   function renderReport() {
     if (!has("reportPreview")) {
       return;
@@ -1009,6 +1012,12 @@
 
     // Shown verbatim, so what the user sees IS what would be sent.
     el("reportPreview").textContent = buildReport();
+
+    // Any earlier "Copied" notice described the old text.
+    copySequence += 1;
+    if (has("reportNotice")) {
+      el("reportNotice").textContent = "";
+    }
   }
 
   function wireReport() {
@@ -1032,15 +1041,27 @@
 
     el("reportCopy").addEventListener("click", async () => {
       const text = buildReport();
+      const mine = ++copySequence;
+      el("reportNotice").textContent = "";
+      let timer;
 
       try {
-        await navigator.clipboard.writeText(text);
-        el("reportNotice").textContent = t("reportCopied");
+        const deadline = new Promise((resolve, reject) => {
+          timer = setTimeout(() => reject(new Error("clipboard timeout")), COPY_DEADLINE_MS);
+        });
+        await Promise.race([Promise.resolve().then(() => navigator.clipboard.writeText(text)), deadline]);
+        if (mine === copySequence) {
+          el("reportNotice").textContent = t("reportCopied");
+        }
       } catch (error) {
-        // Clipboard access can be refused; the text is already on screen and
-        // selectable, so say that rather than failing silently.
-        el("reportNotice").textContent = t("reportCopyFailed");
-        el("reportPreview").focus();
+        // Clipboard access can be refused or hang; the text is already on screen
+        // and selectable, so say that rather than failing silently.
+        if (mine === copySequence) {
+          el("reportNotice").textContent = t("reportCopyFailed");
+          el("reportPreview").focus();
+        }
+      } finally {
+        clearTimeout(timer);
       }
     });
 
