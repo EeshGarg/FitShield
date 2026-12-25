@@ -3,8 +3,7 @@
  * Breaker round 24, part B: FossFit (workout/**) storage, import/export, PRs, supersets, units, clocks.
  * Pure logic against workout/lib/*.js with an in-memory localStorage-shaped adapter (no DOM, no browser).
  *
- * `todo` tests are confirmed defects: they run and are reported without failing the suite.
- * When the owning lane fixes one, drop the todo option.
+ * The five defects found in round 24 are fixed in workout/lib; these tests run as ordinary tests.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -248,14 +247,14 @@ test("validating 100k sets finishes quickly (no quadratic behaviour)", () => {
   assert.ok(schema.validateState({ ...s, workouts: s.workouts.concat([wk("extra", 1, [])]) }).length, "5001 workouts rejected");
 });
 
-test("a large valid history can be exported and re-imported (export must stay under the import size cap)", { todo: "breaker-24: workout/lib/portability.js:13 exportJson pretty-prints with 2-space indent; a valid 100k-set state is ~5.6 MB compact (loadable) but ~16.7 MB exported, over LIMITS.maxJsonBytes (schema.js:12, 8 MB), so parseImport rejects the user's own backup with 'file is too large'. Export compact, or measure the cap against the compact form" }, () => {
+test("a large valid history can be exported and re-imported (export must stay under the import size cap)", () => {
   const s = models.emptyState();
   for (let i = 0; i < 5000; i += 1) s.workouts.push(wk("w" + i, i, [{ exerciseId: "plank", sets: Array.from({ length: 20 }, () => set("normal", 50, 5)) }]));
   assert.ok(JSON.stringify(s).length < schema.LIMITS.maxJsonBytes);
   assert.equal(port.parseImport(port.exportJson(s, 1)).ok, true);
 });
 
-test("merging an import cannot push the stored state past the load limits", { todo: "breaker-24: workout/lib/portability.js:36-46 applyImport(merge) re-validates nothing and fossfit.js:402-403 saves the result; two 3000-workout histories merge to 6000 > LIMITS.workouts (5000), save() succeeds, and the next load() fails 'workouts has too many records', locking the user out of all their history until restore. Check validateState on the merged state and refuse the import with a reason" }, () => {
+test("merging an import cannot push the stored state past the load limits", () => {
   const mk = (p, n) => Array.from({ length: n }, (_, i) => wk(p + i, i, []));
   const a = models.emptyState(), b = models.emptyState();
   a.workouts = mk("a", 3000); b.workouts = mk("b", 3000);
@@ -265,7 +264,7 @@ test("merging an import cannot push the stored state past the load limits", { to
 
 // ---------- two tabs, clocks ----------
 
-test("two tabs sharing one store: the later save must not silently discard the other tab's workout", { todo: "breaker-24: workout/lib/storage.js:48-55 save() is a blind whole-state overwrite and workout/fossfit.js registers no 'storage' event listener, so each tab keeps its boot-time copy; tab B changing the rest default overwrites tab A's just-finished workout with no warning. Add a revision counter or reload-on-storage-event and refuse to save over a newer revision" }, () => {
+test("two tabs sharing one store: the later save must not silently discard the other tab's workout", () => {
   const ad = storage.memoryAdapter();
   const A = storage.createStore(ad), B = storage.createStore(ad);
   A.save(models.emptyState());
@@ -278,7 +277,7 @@ test("two tabs sharing one store: the later save must not silently discard the o
   assert.ok(final.workouts.some((w) => w.id === "from-a"), "tab A's workout was lost");
 });
 
-test("a rest timer never shows more than its own duration after the clock is set back", { todo: "breaker-24: workout/lib/timer.js:14 remainingMs = endsAt - now with no upper clamp; set the clock back an hour mid-rest and a 90 s rest displays 61:30, and isStale (timer.js:21) keeps it because now - endsAt is negative. Clamp remaining to durationMs and treat a start in the future as stale" }, () => {
+test("a rest timer never shows more than its own duration after the clock is set back", () => {
   const t = timer.start(1_000_000, 90_000);
   assert.ok(timer.remainingMs(t, 1_000_000 - 3_600_000) <= 90_000);
 });
@@ -295,7 +294,7 @@ test("a clock set back mid-workout still finishes into a valid, importable worko
   assert.equal(timer.start(0, 1e12).durationMs, timer.MAX_MS);
 });
 
-test("backups taken under a clock set back are not the first thing pruned", { todo: "breaker-24: workout/lib/storage.js:26-31 backup() names keys by clock() and pruneBackups sorts by name, dropping the lowest first; when the clock reads earlier than the three kept backups, the backup just written is the one deleted while backup() still returns true, so load() overwrites the stored data with no verbatim copy left. Reproduced: 3 backups stamped in the future, clock earlier, v0 migrate -> 0 '.v0' backups remain. Prune by write order (a counter) or verify the key still exists before returning true" }, () => {
+test("backups taken under a clock set back are not the first thing pruned", () => {
   const ad = storage.memoryAdapter();
   for (const t of [5e12, 5e12 + 1, 5e12 + 2]) ad.setItem(storage.BACKUP_PREFIX + String(t).padStart(15, "0") + ".x", "{}");
   ad.setItem(storage.KEY, JSON.stringify(v0()));

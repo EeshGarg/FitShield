@@ -26,9 +26,10 @@ function boot(ls, opts) {
   const tasks = []; let seq = 0;
   const els = {};
   ids.forEach((id) => { els[id] = { id, innerHTML: '', textContent: '', hidden: false, className: '', attrs: {}, dataset: {}, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; }, querySelector: () => null, focus() {} }; });
-  const handlers = {};
+  const handlers = {}, winHandlers = {};
   class FakeDate extends Date { constructor(...a) { if (a.length) super(...a); else super(clock.now); } static now() { return clock.now; } }
   const ctx = {
+    addEventListener: (t, f) => { (winHandlers[t] = winHandlers[t] || []).push(f); },
     localStorage: ls, navigator: opts.navigator || {}, console, Date: FakeDate, JSON, Math, Object, Array, String, Number, isFinite, parseFloat, Intl,
     Blob: function (parts) { this.parts = parts; }, URL: { createObjectURL: () => 'blob:x', revokeObjectURL() {} }, FileReader: function () {},
     setTimeout: (fn, ms) => { tasks.push({ id: ++seq, at: clock.now + (ms || 0), fn }); return seq; },
@@ -50,6 +51,7 @@ function boot(ls, opts) {
       }
       clock.now = end;
     },
+    fire(type, ev) { (winHandlers[type] || []).forEach((f) => f(ev || {})); },
     click(act, data) { send('click', { closest() { return this; }, dataset: Object.assign({ act }, data || {}) }); },
     change(k, value, data, extra) { send('change', Object.assign({ dataset: Object.assign({ k }, data || {}), value: String(value), id: '' }, extra || {})); },
     done(ei, si, checked) { api.change('done', '', { ei: String(ei), si: String(si) }, { checked: checked !== false }); },
@@ -363,4 +365,50 @@ test('hostile text is escaped everywhere it is rendered', () => {
   assert.ok(!/<img src=x/.test(a.main())); assert.match(a.main(), /&lt;img/);
   startWith(a, [a.stored().customExercises[0].id]); a.change('wname', '"><script>1</script>'); a.change('enote', '<b>x</b>', { ei: '0' });
   assert.ok(!/<script>1/.test(a.main())); assert.ok(!/<b>x<\/b>/.test(a.main()));
+});
+
+test('two windows: a save in the stale window merges instead of overwriting; the other window\'s live workout is kept in a saved copy', () => {
+  const ls = memLocalStorage(), A = boot(ls), B = boot(ls);
+  startWith(A, ['deadlift']); A.change('weight', '100', { ei: '0', si: '0' }); A.change('reps', '5', { ei: '0', si: '0' }); A.done(0, 0); A.click('finish'); A.click('dismiss-summary');
+  assert.equal(A.stored().workouts.length, 1);
+  startWith(A, ['plank']);                       // A has a live workout
+  const aActiveId = A.stored().active.id;
+  B.click('nav', { view: 'settings' }); B.change('restSeconds', '120');   // B is stale: conflict, merged
+  const st = B.stored();
+  assert.equal(st.workouts.length, 1, 'A\'s finished workout survived B\'s save');
+  assert.equal(st.settings.restSeconds, 120);
+  assert.equal(st.active.id, aActiveId, 'A\'s live workout survived (B had none)');
+  assert.match(B.banner(), /Both sets of changes were combined/);
+  // both sides have a live workout: this window\'s wins, the other is kept verbatim as a saved copy
+  const C = boot(ls); C.click('start', { id: '' });
+  assert.notEqual(C.stored().active, null);
+  A.click('discard'); A.click('confirm-yes');
+  const keys = [...ls._m.keys()].filter((k) => k.startsWith('liftlog.backup.') && k.endsWith('.other-window'));
+  assert.ok(keys.length >= 1);
+  assert.ok(keys.some((k) => ls.getItem(k).includes(aActiveId)), 'the replaced live workout is recoverable');
+});
+
+test('storage event: reloads when idle; with a workout running it only says so and does not touch state', () => {
+  const ls = memLocalStorage(), A = boot(ls), B = boot(ls);
+  startWith(A, ['deadlift']); A.change('weight', '100', { ei: '0', si: '0' }); A.change('reps', '5', { ei: '0', si: '0' }); A.done(0, 0); A.click('finish');
+  B.fire('storage', { key: KEY });
+  assert.equal(B.ctx.FossFit.state().workouts.length, 1); assert.match(B.banner(), /updated in another window/);
+  B.fire('storage', { key: 'themeMode' });
+  startWith(B, ['plank']);
+  const before = JSON.stringify(B.ctx.FossFit.state().active);
+  B.fire('storage', { key: KEY }); assert.equal(JSON.stringify(B.ctx.FossFit.state().active), before); assert.match(B.banner(), /updated in another window/);
+});
+
+test('merge import that would exceed the record limits is refused with a reason and changes nothing', () => {
+  const mk = (p, n) => Array.from({ length: n }, (_, i) => ({ id: p + i, name: 'w', startedAt: i + 1, endedAt: i + 2, entries: [] }));
+  const cur = { schemaVersion: 1, settings: { unit: 'kg', restSeconds: 90 }, customExercises: [], routines: [], workouts: mk('a', 3000), active: null };
+  const ls = memLocalStorage({ [KEY]: JSON.stringify(cur) });
+  const a = boot(ls);
+  const file = JSON.stringify({ format: 'liftlog-backup', exportedAt: 1, state: { ...cur, workouts: mk('b', 3000) } });
+  a.els['import-text'] = { value: file }; const orig = a.ctx.document.getElementById; a.ctx.document.getElementById = (id) => (id === 'import-text' ? a.els['import-text'] : orig(id));
+  const before = ls.getItem(KEY), keysBefore = [...ls._m.keys()].length;
+  a.click('import-text');
+  assert.match(a.banner(), /Import rejected: the combined data would exceed the limits/); assert.equal(ls.getItem(KEY), before); assert.equal([...ls._m.keys()].length, keysBefore);
+  assert.equal(a.ctx.FossFit.state().workouts.length, 3000);
+  assert.equal(boot(ls).ctx.FossFit.state().workouts.length, 3000, 'still loads');
 });
