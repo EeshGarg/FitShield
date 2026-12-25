@@ -62,17 +62,35 @@ test("defect 3: Schedule.parseMinutes rejects the times core's TIME_PATTERN reje
 });
 
 // -- defect 4 ---------------------------------------------------------------
-test("defect 4: Settings reset also drops a held passLimitPending (it would resurrect a reset limit)", () => {
+test("defect 4: Settings reset cannot resurrect a held passLimitPending: limit-key removal is a held request that rewrites it", () => {
   const app = read(path.join(ROOT, "android", "app", "src", "main", "assets", "web", "app.js"));
   const m = /const SETTINGS = \[([^\]]*)\]/.exec(app);
   assert.ok(m, "app.js SETTINGS reset list not found");
   const keys = m[1].match(/"([^"]+)"/g).map((s) => s.slice(1, -1));
-  assert.ok(keys.includes("passDailyLimit") && keys.includes("passCooldownMinutes"), "premise: reset removes the limit keys");
-  const bridge = kt("WebAppBridge.kt");
-  const remove = /fun storageRemove\([\s\S]*?\n    }\n/.exec(bridge)[0];
-  const nativeHandles = /KEY_PENDING/.test(remove);
-  assert.ok(keys.includes("passLimitPending") || nativeHandles,
-    "removing passDailyLimit/passCooldownMinutes leaves passLimitPending behind; it settles at its effectiveAt and re-imposes values the user reset");
+  assert.ok(keys.includes("passDailyLimit") && keys.includes("passCooldownMinutes"), "premise: reset removes both limit keys");
+
+  // A plain remove of the limit keys would leave passLimitPending to settle at its
+  // effectiveAt and re-impose values the user reset. Removing a limit key is instead
+  // a request for its default (0) through PassLimitChange.apply: the loosening is
+  // held until midnight AND the whole pending record is written again from the
+  // request, so no earlier pending value survives for the field that was reset.
+  // (Behaviour of request itself: LogicTests "a tighten cancels the pending
+  // loosening of that field", "stricter replaces the pending value".)
+  const remove = /fun storageRemove\([\s\S]*?\n    }\n/.exec(kt("WebAppBridge.kt"))[0];
+  const limitBranch = /if \(key in PassLimitChange\.LIMIT_KEYS\) \{([\s\S]*?)\n        }\n/.exec(remove);
+  assert.ok(limitBranch, "storageRemove must special-case PassLimitChange.LIMIT_KEYS");
+  const branch = limitBranch[1];
+  assert.match(branch, /PassLimitChange\.apply\(/, "limit-key removal must go through PassLimitChange.apply");
+  assert.match(branch, /KEY_LIMIT\)\s*"0"\s*else null/, "removing passDailyLimit must request limit 0 only");
+  assert.match(branch, /KEY_COOLDOWN\)\s*"0"\s*else null/, "removing passCooldownMinutes must request cooldown 0 only");
+  assert.ok(!/\.remove\(/.test(branch), "the limit branch must not drop the key (or the pending record) directly");
+  assert.ok(remove.indexOf("LIMIT_KEYS") < remove.indexOf("prefs.edit().remove(key)"), "the limit branch must come before the plain remove");
+
+  // apply() writes the pending record from the resulting state (rewrite or clear).
+  const store = kt("PassLimitStore.kt");
+  assert.match(store, /KEY_PENDING, encode\(state\.pending\)\) else editor\.remove\(KEY_PENDING\)/,
+    "PassLimitChange.write must rewrite or clear passLimitPending from the new state");
+  assert.match(store, /fun PassLimitChange\.apply\([\s\S]*?write\(editor, next\)/, "apply must write the resulting state");
 });
 
 // -- defect 5 ---------------------------------------------------------------
