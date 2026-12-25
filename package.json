@@ -37,6 +37,7 @@
     "generate:android-packages": "node tools/generate-android-packages.js",
     "port:android-apps": "node tools/port-android-apps.js",
     "build": "node build.js",
+    "sbom": "node tools/sbom.js",
     "build:android": "node tools/build-android.js",
     "bundle:android": "node tools/build-android.js --bundle",
     "toolchain:android": "node tools/provision-android-toolchain.js",
