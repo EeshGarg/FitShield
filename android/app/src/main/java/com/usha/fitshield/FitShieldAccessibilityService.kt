@@ -2,6 +2,8 @@ package com.usha.fitshield
 
 import android.accessibilityservice.AccessibilityService
 import android.content.BroadcastReceiver
+import android.content.ComponentName
+import android.content.pm.PackageManager
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -97,6 +99,28 @@ class FitShieldAccessibilityService : AccessibilityService() {
     // The matcher is cached for the service's life, but PackageBlocklist.shared() deliberately
     // does not cache an empty (failed) load. So an empty matcher is re-fetched on events, a
     // bounded number of times and no faster than MATCHER_RETRY_MS, never on every event.
+    // Is this window an Activity of its package, as opposed to an overlay, bubble, assistant
+    // panel, autofill popup or a dialog a service shows? canRetrieveWindowContent is false, so
+    // the event's className is all we have: a className that resolves through
+    // PackageManager.getActivityInfo to an Activity of that package is a real foreground
+    // switch (the launcher counts); anything else (no className, a View/Dialog class, an
+    // unresolvable or package-invisible component) is treated as an overlay and must not
+    // cancel enforcement. Cached per component: the lookup is a binder call.
+    private val activityCache = HashMap<String, Boolean>()
+
+    private fun isActivityWindow(pkg: String, cls: String?): Boolean {
+        if (cls.isNullOrEmpty()) return false
+        val key = "$pkg/$cls"
+        activityCache[key]?.let { return it }
+        val isActivity = try {
+            packageManager.getActivityInfo(ComponentName(pkg, cls), 0); true
+        } catch (e: PackageManager.NameNotFoundException) { false }
+        catch (e: Exception) { false }
+        if (activityCache.size >= 256) activityCache.clear()
+        activityCache[key] = isActivity
+        return isActivity
+    }
+
     private var matcherTries = 0
     private var matcherTriedAt = 0L
 
@@ -180,10 +204,13 @@ class FitShieldAccessibilityService : AccessibilityService() {
             }
             ForegroundEventFilter.Action.RESET -> {
                 lastPkg = null
-                // An unrelated window (overlay, assistant, bubble) cannot tell us the unlocked
-                // app was left, so it must not cancel the unlock-expiry recheck; that one
-                // re-verifies at fire time. Only the short debounce recheck ends here.
-                if (debounceWatch) cancelRecheck()
+                // A window of another package that is an Activity is a real foreground switch:
+                // stop watching the unlocked app (no false block over the new app). Anything
+                // else (overlay, assistant, bubble, autofill) says nothing about whether the
+                // unlocked app is still in front, so it must not cancel the unlock-expiry
+                // recheck; that re-verifies the wall clock at fire time. A pending debounce
+                // recheck is about one switch, so any real window ends it.
+                if (debounceWatch || (pkg != null && isActivityWindow(pkg, event.className?.toString()))) cancelRecheck()
                 return
             }
             ForegroundEventFilter.Action.INTERVENE -> {}
