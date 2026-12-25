@@ -469,6 +469,7 @@ function createSiteRow(site, category) {
     removeButton.type = "button";
     removeButton.className = "secondary";
     removeButton.textContent = t("removeButton");
+    removeButton.setAttribute("aria-label", `${t("removeButton")}: ${site.label || site.domain}`);
     removeButton.dataset.removeDomain = site.domain;
     controls.appendChild(removeButton);
   }
@@ -1126,9 +1127,13 @@ addCustomSiteButton.addEventListener("click", async () => {
   const domain = normalizeCustomDomain(customSiteInput.value);
 
   if (!domain) {
+    customSiteInput.setAttribute("aria-invalid", "true");
+    customSiteInput.setAttribute("aria-describedby", "blocklistNotice");
     setNotice(t("invalidUrlNotice"));
+    customSiteInput.focus();
     return;
   }
+  customSiteInput.removeAttribute("aria-invalid");
 
   if (addingCustomSite) {
     return;
@@ -2790,11 +2795,15 @@ if (factoryResetButton) {
     });
 
     handle.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      // Left/Right follow reading direction: in RTL, ArrowRight moves earlier.
+      const rtl = document.dir === "rtl" || document.documentElement?.dir === "rtl";
+      const earlier = event.key === "ArrowUp" || event.key === (rtl ? "ArrowRight" : "ArrowLeft");
+      const later = event.key === "ArrowDown" || event.key === (rtl ? "ArrowLeft" : "ArrowRight");
+      if (earlier) {
         event.preventDefault();
         moveSection(section, -1);
         handle.focus();
-      } else if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      } else if (later) {
         event.preventDefault();
         moveSection(section, 1);
         handle.focus();

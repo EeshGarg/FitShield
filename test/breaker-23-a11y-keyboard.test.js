@@ -159,7 +159,7 @@ test("names (STATIC): every interactive control on the six extension pages and b
   assert.deepEqual(problems, []);
 });
 
-test("names (STATIC): breaker-23: android index.html search inputs are named by a placeholder alone", { todo: "breaker-23: android/app/src/main/assets/web/index.html:252,294,302 #appSearch, #recipeSearch and #langSearch have only a placeholder, no label or aria-label; the placeholder disappears once text is typed and is not a name, so a screen-reader user hears an unnamed edit field" }, () => {
+test("names (STATIC): breaker-23: android index.html search inputs are named by a placeholder alone", () => {
   const page = ANDROID_PAGES.find((p) => p.name === "android index.html");
   assert.deepEqual(accessibleNameProblems(page), []);
 });
@@ -243,7 +243,7 @@ test("names (BEHAVIOUR): settings rows built by the page are named per site (the
   assert.match(box.getAttribute("aria-label") || "", /Pizza Place/);
 });
 
-test("names (BEHAVIOUR): breaker-23: the Remove button on each custom-site row has the same name for every site", { todo: "breaker-23: extension/settings.js:468-472 removeButton gets textContent 'Remove' and no aria-label (compare preferences.js:376 and :610, which name the item); with several custom sites a screen-reader user hears 'Remove, button' N times and cannot tell which site it deletes" }, async () => {
+test("names (BEHAVIOUR): breaker-23: the Remove button on each custom-site row has the same name for every site", async () => {
   const d = renderSettings({ uiLanguage: "en" }, undefined);
   await sleep(30);
   const nameOf = (site) => {
@@ -261,7 +261,7 @@ test("names (BEHAVIOUR): breaker-23: the Remove button on each custom-site row h
   assert.match(a, /pizza\.example/);
 });
 
-test("names (STATIC): breaker-23: popup 'View blocklist' buttons for the three categories are indistinguishable", { todo: "breaker-23: extension/popup.html:529,545,561 #toggleDeliveryList, #toggleFastFoodList and #toggleCustomList all read 'View blocklist' with no aria-describedby/labelledby tying each to its category title (#deliveryTitle, #fastFoodTitle, #customTitle); the title is in a sibling div, so the three buttons announce identically" }, () => {
+test("names (STATIC): breaker-23: popup 'View blocklist' buttons for the three categories are indistinguishable", () => {
   const page = PAGES.find((p) => p.name === "popup.html");
   const names = ["toggleDeliveryList", "toggleFastFoodList", "toggleCustomList"].map((id) => {
     const e = page.doc.els.find((x) => x.attrs.id === id);
@@ -417,7 +417,7 @@ test("live (STATIC): the result areas the pages write save/failed-save/import/re
   assert.deepEqual(problems, []);
 });
 
-test("live (STATIC): breaker-23: welcome.html import result is not a live region", { todo: "breaker-23: extension/welcome.html:262 #importNotice is a bare div; welcome.js:367,382,385 write the import success count and every import error into it, and the file chooser has just taken focus away, so nothing is announced to a screen-reader user (settings.html's #backupNotice does carry aria-live)" }, () => {
+test("live (STATIC): breaker-23: welcome.html import result is not a live region", () => {
   const page = PAGES.find((p) => p.name === "welcome.html");
   const e = byId(page.doc).get("importNotice")[0];
   assert.ok(isLive(e), "#importNotice must be role=status or aria-live=polite");
@@ -473,7 +473,7 @@ test("live (STATIC): warning.js announces from ANNOUNCE_AT milestones only and n
   assert.match(src, /if \(ANNOUNCE_AT\.has\(state\.secondsLeft\)\)\s*\{\s*ui\.timerAnnounce\.textContent/);
 });
 
-test("live (BEHAVIOUR): breaker-23: settings custom-site error is tied to its input", { todo: "breaker-23: extension/settings.js:1126-1129 an invalid entry only calls setNotice(); #customSiteInput (settings.html:1864) has no aria-describedby to #blocklistNotice, never gets aria-invalid and does not take focus back, unlike the popup's quickAddSite (popup.js:1195-1199); a screen-reader user is told something via the live region but the field itself never reports an error" }, async () => {
+test("live (BEHAVIOUR): breaker-23: settings custom-site error is tied to its input", async () => {
   const d = renderSettings({ uiLanguage: "en" }, undefined);
   await sleep(40);
   const input = d.getById("customSiteInput");
@@ -670,7 +670,7 @@ test("landmarks (STATIC): every extension page and android block.html has one <m
   assert.deepEqual(problems, []);
 });
 
-test("landmarks (STATIC): breaker-23: android index.html has no <main> landmark", { todo: "breaker-23: android/app/src/main/assets/web/index.html:48-374 the whole dashboard is <header>, bare <div>/<details> panels and <footer> with no <main> (every extension page and block.html has one); TalkBack's landmark navigation has nothing to jump to and the content is outside any region" }, () => {
+test("landmarks (STATIC): breaker-23: android index.html has no <main> landmark", () => {
   const page = ANDROID_PAGES.find((p) => p.name === "android index.html");
   assert.equal(page.doc.els.filter((e) => e.tag === "main" || e.attrs.role === "main").length, 1);
 });
