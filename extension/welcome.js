@@ -408,7 +408,9 @@ async function refreshAfterImport() {
 }
 
 async function runImport(text, passphrase) {
-  const { count, notCarried } = await FitShieldBackup.importAny(text, passphrase);
+  const { count, notCarried } = passphrase
+    ? await FitShieldBackup.importAny(text, passphrase)
+    : await FitShieldBackup.importFromTextDetailed(text);
   // English fallback, so a catalog that predates the key never shows the identifier.
   const themeNote = t("importNotCarriedTheme");
   const carriedNote = notCarried.length
