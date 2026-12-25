@@ -110,7 +110,8 @@ function applyTheme(theme = {}) {
 
 const currentVersion = (() => {
   try {
-    return chrome.runtime.getManifest().version;
+    const v = chrome.runtime.getManifest().version;
+    return typeof v === "string" ? v : "";
   } catch (error) {
     return "";
   }
@@ -131,6 +132,10 @@ function renderReleases(entries) {
   entries.forEach((entry) => {
     // One malformed entry must not blank the releases around it.
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      return;
+    }
+    // An entry with no usable version cannot be labelled, so it is skipped.
+    if (typeof entry.version !== "string" || entry.version.trim() === "") {
       return;
     }
     const release = document.createElement("section");
@@ -157,12 +162,12 @@ function renderReleases(entries) {
 
     const date = document.createElement("span");
     date.className = "release-date";
-    date.textContent = entry.date || "";
+    date.textContent = typeof entry.date === "string" ? entry.date : "";
 
     head.append(versionWrap, date);
     release.appendChild(head);
 
-    if (entry.title) {
+    if (typeof entry.title === "string" && entry.title) {
       const title = document.createElement("p");
       title.className = "release-title";
       title.textContent = entry.title;
@@ -202,6 +207,9 @@ async function init() {
   let loaded = false;
   try {
     const response = await fetch(chrome.runtime.getURL("changelog.json"));
+    if (!response || !response.ok) {
+      throw new Error("changelog.json request failed");
+    }
     const data = await response.json();
     renderReleases(data && data.entries);
     loaded = true;
@@ -213,7 +221,7 @@ async function init() {
   // Mark this version as seen so it does not re-open on the next launch, but
   // only when the changelog actually loaded: a failed load must not consume the
   // once-per-update notice.
-  if (!loaded) {
+  if (!loaded || !currentVersion) {
     return;
   }
   try {

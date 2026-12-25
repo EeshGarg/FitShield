@@ -712,12 +712,18 @@ function renderRecap(state) {
 
   popupRecapGrid.replaceChildren();
 
+  const totals = recap.totals && typeof recap.totals === "object" ? recap.totals : {};
   RECAP_FIGURES.forEach(([event, labelKey]) => {
     const label = document.createElement("dt");
     label.textContent = t(labelKey);
 
     const value = document.createElement("dd");
-    value.textContent = String(recap.totals[event] || 0);
+    const n = totals[event];
+    value.textContent = typeof n === "number" && Number.isFinite(n) && n >= 0
+      ? String(Math.floor(n))
+      : t("androidRecapNotRecorded") !== "androidRecapNotRecorded" && t("androidRecapNotRecorded")
+        ? t("androidRecapNotRecorded")
+        : "Not recorded on this device";
 
     popupRecapGrid.append(label, value);
   });
@@ -760,36 +766,72 @@ function buildRecapText(recap, translate) {
   return lines.join("\n");
 }
 
+const CLIPBOARD_DEADLINE_MS = 2000;
+
+function clipboardDeadline(promise) {
+  if (typeof setTimeout !== "function") {
+    return promise;
+  }
+  // A clipboard promise that never settles must not hang the button.
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("clipboard timeout")), CLIPBOARD_DEADLINE_MS);
+    promise.then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (error) => { clearTimeout(timer); reject(error); }
+    );
+  });
+}
+
 async function writeClipboardText(text, nav, doc) {
   try {
     if (nav && nav.clipboard && nav.clipboard.writeText) {
-      await nav.clipboard.writeText(text);
+      await clipboardDeadline(Promise.resolve(nav.clipboard.writeText(text)));
       return true;
     }
   } catch (error) {
     // fall through to the legacy path
   }
+  let area = null;
   try {
-    const area = doc.createElement("textarea");
+    area = doc.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
     area.style.position = "fixed";
     area.style.opacity = "0";
     doc.body.appendChild(area);
     area.select();
-    const ok = !!(doc.execCommand && doc.execCommand("copy"));
-    area.remove();
-    return ok;
+    return !!(doc.execCommand && doc.execCommand("copy"));
   } catch (error) {
     return false;
+  } finally {
+    try {
+      if (area) {
+        area.remove();
+      }
+    } catch (error) {
+      // already gone
+    }
   }
 }
+
+let copyRecapSequence = 0;
 
 async function copyRecap() {
   if (!currentRecap || !popupRecapNotice) {
     return;
   }
+  const mine = ++copyRecapSequence;
   const ok = await writeClipboardText(buildRecapText(currentRecap), typeof navigator !== "undefined" ? navigator : null, document);
+  if (mine !== copyRecapSequence) {
+    return; // a newer click owns the notice
+  }
+  // Clear first, then set on the next tick, so the polite live region
+  // announces an identical message again.
+  popupRecapNotice.textContent = "";
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  if (mine !== copyRecapSequence) {
+    return;
+  }
   popupRecapNotice.textContent = ok
     ? recapLabel("reportCopied", "Copied. Nothing has been sent \u2014 paste it wherever you want to.")
     : recapLabel("popupRecapCopyFailed", "Could not copy the recap. Select the figures above and copy them.");
