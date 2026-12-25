@@ -8,10 +8,8 @@
  *   3. index-based deletion against stale renders and other tabs
  *   4. onInstalled on an existing profile (reinstall / update / downgrade)
  *
- * Held invariants are plain tests. A reproduced defect asserts the CORRECT
- * behaviour and is marked { todo: "breaker-20: <file:line> <what goes wrong>" }
- * so the suite stays green until the owning lane fixes it (then the todo flag is
- * removed). Deterministic: a seeded PRNG; the seed is part of every assertion
+ * Held invariants and the defects this round reproduced (fixed in the same batch)
+ * are plain tests asserting the CORRECT behaviour. Deterministic: a seeded PRNG; the seed is part of every assertion
  * message. Override with FS_BREAKER_SEED.
  *
  * Harness notes: the settings page is the real settings.html + scripts on the
@@ -138,7 +136,7 @@ function makeProfile(seed) {
   store.scheduleStart = canon.scheduleStart;
   store.scheduleEnd = canon.scheduleEnd;
   store.schemaVersion = core.SCHEMA_VERSION;
-  store.uiLanguage = pick(["en", "fr", "pt-BR", "ar"]);
+  store.uiLanguage = pick(["en", "fr", "pt-BR", "ar", ""]);
   store.currency = pick(["USD", "EUR", "JPY"]);
   store.avgMealCost = int(1, 60);
   store.avgMealCalories = int(100, 2000);
@@ -204,6 +202,21 @@ test("import into a populated profile: keys the file lacks are kept, passes clea
   assert.equal(J(dest.theme), J({ bg: "#010101" }));
   assert.ok(!("passes" in dest), "an imported profile must not inherit a live pass");
   assert.equal(J(dest.passLedger), J([111]), "an import must not refund today's passes");
+});
+
+test("import restores the sentinel values the real UI writes (browser-default language, no currency, empty card order)", async () => {
+  // "" is what i18n.js stores for "browser default"; a validator that rejects it
+  // would leave the importing profile's old override in place.
+  for (const uiLanguage of ["", "system"]) {
+    const dest = { uiLanguage: "de", currency: "EUR", cardOrder: ["alpha"], avgMealCost: 12, mealStatsCustomized: true };
+    const settings = { uiLanguage, currency: "", cardOrder: [], avgMealCost: 0, mealStatsCustomized: false };
+    await withStorage(dest, () => backup.importFromText(J({ _type: backup.BACKUP_TYPE, schema: 2, settings })));
+    assert.equal(dest.uiLanguage, uiLanguage, `uiLanguage ${J(uiLanguage)} was not restored`);
+    assert.equal(dest.currency, "");
+    assert.equal(J(dest.cardOrder), "[]");
+    assert.equal(dest.avgMealCost, 0);
+    assert.equal(dest.mealStatsCustomized, false);
+  }
 });
 
 test("a looser pass limit in a backup is held, never applied instantly", async () => {
@@ -293,7 +306,6 @@ test("a failed write during import changes nothing (passes and settings intact)"
 });
 
 test("import: free-text and numeric pass-through keys are validated like the rest (not stored raw)",
-  { todo: "breaker-20: extension/backup.js:520-526 uiLanguage, currency, avgMealCost, avgMealCalories, mealStatsCustomized and cardOrder are not in core.readSettings, so normalizeImported copies the raw value (object, array, NaN, string) into storage" },
   () => {
     const hostile = {
       uiLanguage: { a: 1 },
@@ -498,7 +510,6 @@ test("a rejected removal in Reset is not reported as success and erases nothing"
 });
 
 test("a rejected removal in Reset tells the user it failed instead of failing silently",
-  { todo: "breaker-20: extension/settings.js:2580-2583 resetKeys awaits storage.local.remove with no catch; a rejected removal is an unhandled rejection and the user sees nothing at all (same for factoryReset at settings.js:2610-2617)" },
   async () => {
     for (const id of ["resetBlocking", "resetAppearance", "resetPreferences", "factoryReset"]) {
       const store = fullStore(SEED + 5);
@@ -511,7 +522,6 @@ test("a rejected removal in Reset tells the user it failed instead of failing si
   });
 
 test("a second Reset opened while a confirmation is showing must not ride on the first confirmation",
-  { todo: "breaker-20: extension/settings.js:2412-2490 confirmAction does not close an already-open dialog, so one click on Confirm resolves BOTH pending promises; the user confirmed only the last message shown but both resets run" },
   async () => {
     const store = fullStore(SEED + 6);
     const { doc } = await boot(store);
@@ -591,7 +601,6 @@ test("schedule: removing the only window falls back to always-on, never to a win
 });
 
 test("schedule: Remove acts on the window as stored now, so a delete made in another tab is not undone",
-  { todo: "breaker-20: extension/preferences.js:333-336 the Remove handler filters the render-time `settings.schedule.windows` by index and writes the whole list back; it is not serialized through updateWindow's queue and never rereads storage, so a stale tab resurrects windows another tab deleted (and index N may now be a different window)" },
   async () => {
     const store = scheduleStore();
     const { doc } = await boot(store);
@@ -604,7 +613,6 @@ test("schedule: Remove acts on the window as stored now, so a delete made in ano
   });
 
 test("schedule: two quick Removes on different rows delete both, not just the last one",
-  { todo: "breaker-20: extension/preferences.js:333-336 each Remove computes from `settings` as of its click, and `settings` only updates after the write round trip, so the second write overwrites the first and the first deleted window comes back" },
   async () => {
     const store = scheduleStore();
     const { doc } = await boot(store, { setDelay: 40 });
@@ -633,7 +641,6 @@ test("custom recipes: Remove deletes by position, so duplicate ids cannot take s
 });
 
 test("custom recipes: deleting a recipe while editing another must not overwrite a different recipe on Save",
-  { todo: "breaker-20: extension/preferences.js:631,660,693 editingIndex is a bare position that the Remove handler (preferences.js:561-572) never adjusts; after deleting an earlier row, Save writes the edited recipe over whatever now sits at that position (R2 here) with that recipe's id, destroying it" },
   async () => {
     const store = recipeStore(4);
     const { doc } = await boot(store);
@@ -650,7 +657,6 @@ test("custom recipes: deleting a recipe while editing another must not overwrite
   });
 
 test("custom recipes: Remove acts on what is stored now, so another tab's delete is not undone",
-  { todo: "breaker-20: extension/preferences.js:561-572 same stale full-list write-back as the schedule Remove: the recipe list is rebuilt from the render-time `settings` and written whole, resurrecting recipes deleted in another tab" },
   async () => {
     const store = recipeStore(3);
     const { doc } = await boot(store);
@@ -698,7 +704,6 @@ test("brand toggle premise: the delivery brand rows render and carry their keys"
 });
 
 test("brand toggle: switching one brand off keeps a brand another tab switched off",
-  { todo: "breaker-20: extension/settings.js:1066-1100 the delivery and fast-food toggles rebuild the full disabled-keys list from the render-time `latestBlockState` snapshot (the custom-site handlers re-read storage, these do not, and onChanged only refreshes on customSites), so a brand disabled in another tab is silently re-enabled" },
   async () => {
     const store = { uiLanguage: "en" };
     const { doc } = await bootWithBrands(store);
@@ -740,7 +745,6 @@ test("onInstalled with an unreadable profile writes no defaults over it", async 
 });
 
 test("onInstalled on a newer-schema profile (downgrade) keeps the fields this build does not know",
-  { todo: "breaker-20: extension/background.js:2029-2051 onInstalled re-writes customSites, schedule and stats from core.readSettings even when the stored schema is newer (the stamp is protected, the content is not), stripping unknown fields such as a custom site's `note`, a window's `label` and extra stat counters; upgrading again cannot get them back" },
   async () => {
     const store = {
       schemaVersion: core.SCHEMA_VERSION + 1,
