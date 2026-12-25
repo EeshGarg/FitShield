@@ -69,7 +69,12 @@
     tabs: {
       create: (url) => {
         if (c.tabs && c.tabs.create) {
-          c.tabs.create({ url });
+          try {
+            // Firefox returns a promise; a rejected create (bad URL, closed window) is not an error to surface.
+            Promise.resolve(c.tabs.create({ url })).catch(() => {});
+          } catch (error) {
+            // Nothing to open.
+          }
         }
       }
     },
@@ -117,7 +122,10 @@
     // Canonical recipe catalog, fetched from the bundled data file (same path on
     // both platforms via getURL).
     recipes: {
-      load: () => fetch(c.runtime.getURL("data/recipes.json")).then((r) => r.json()).then((d) => d.recipes || [])
+      load: () => fetch(c.runtime.getURL("data/recipes.json"))
+        .then((r) => (r && r.ok ? r.json() : null))
+        .then((d) => (d && Array.isArray(d.recipes) ? d.recipes : []))
+        .catch(() => [])
     },
 
     importExport: {

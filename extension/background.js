@@ -749,38 +749,57 @@ async function updateDynamicRules(addRules) {
 // "Until I close this tab" passes: a session ALLOW rule limited to that tab
 // (condition.tabIds, session rules only; no extra permission) outranks the
 // brand's dynamic redirect. Resolves false when the browser lacks or rejects
-// session rules; the caller then falls back to a browser-wide pass.
+// session rules. Resolves true (installed), false (API absent: the old
+// browser-wide behaviour) or null (rejected: the pass fails CLOSED, see caller).
 let sessionRuleSignature = null;
 
-function setTabPassRules(passes) {
+async function setTabPassRules(passes) {
   const dnr = chrome.declarativeNetRequest;
 
   if (typeof dnr.updateSessionRules !== "function") {
-    return Promise.resolve(false);
+    return false;
   }
 
-  const addRules = passes.map((pass, index) => ({
-    id: index + 1,
-    priority: 10,
-    action: { type: "allow" },
-    condition: { requestDomains: [pass.target, `${pass.target}.`], tabIds: [pass.tabId], resourceTypes: ["main_frame"] }
-  }));
-  const signature = JSON.stringify(addRules);
+  const build = (dotted) =>
+    passes.map((pass, index) => ({
+      id: index + 1,
+      priority: 10,
+      action: { type: "allow" },
+      condition: {
+        requestDomains: dotted ? [pass.target, `${pass.target}.`] : [pass.target],
+        tabIds: [pass.tabId],
+        resourceTypes: ["main_frame"]
+      }
+    }));
+  const removeRuleIds = Array.from({ length: 200 }, (_, i) => i + 1);
+  const write = (addRules) =>
+    new Promise((resolve) => {
+      try {
+        dnr.updateSessionRules({ removeRuleIds, addRules }, () => {
+          resolve(chrome.runtime.lastError ? String(chrome.runtime.lastError.message || "rejected") : null);
+        });
+      } catch (error) {
+        resolve(String((error && error.message) || "rejected"));
+      }
+    });
+  const dotted = build(true);
+  const signature = JSON.stringify(dotted);
 
   if (signature === sessionRuleSignature) {
-    return Promise.resolve(true);
+    return true;
   }
 
-  return new Promise((resolve) => {
-    try {
-      dnr.updateSessionRules({ removeRuleIds: Array.from({ length: 200 }, (_, i) => i + 1), addRules }, () => {
-        sessionRuleSignature = chrome.runtime.lastError ? null : signature;
-        resolve(!chrome.runtime.lastError);
-      });
-    } catch (error) {
-      resolve(false);
-    }
-  });
+  let failure = await write(dotted);
+
+  // Mirror the dynamic-rule path: only a rejected dotted requestDomains entry
+  // (older browsers) is retried without the trailing-dot twin.
+  if (failure && /requestDomains|trailing|dotted|domain/i.test(failure)) {
+    failure = await write(build(false));
+  }
+
+  sessionRuleSignature = failure ? null : signature;
+  // null = the browser refused tab-scoped rules: the caller must fail closed.
+  return failure ? null : true;
 }
 
 async function syncAlarms(settings) {
@@ -846,8 +865,12 @@ async function refreshBlockingState(attempt = 0) {
   // Tab-bound site passes become tab-scoped allow rules when the browser supports
   // them; otherwise they stay browser-wide (the old behaviour).
   const tabBound = activePasses.filter((pass) => pass.tabId !== null && pass.scope === "site");
-  const tabScoped = (await setTabPassRules(tabBound)) ? tabBound : [];
-  const coverPasses = activePasses.filter((pass) => !tabScoped.includes(pass));
+  const tabResult = await setTabPassRules(tabBound);
+  const tabScoped = tabResult ? tabBound : [];
+  // A browser that REJECTS tab-scoped session rules must not widen a one-tab
+  // pass to every tab: those passes grant nothing and the brand stays blocked.
+  const failedClosed = tabResult === null ? tabBound : [];
+  const coverPasses = activePasses.filter((pass) => !tabScoped.includes(pass) && !failedClosed.includes(pass));
 
   // A domain can appear in more than one bucket (doordash.com is listed as both
   // delivery and fast-food). A pass is granted for a domain, so exclude by
