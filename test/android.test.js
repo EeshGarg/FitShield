@@ -5,6 +5,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { stripComments } = require("./helpers/strip-comments");
 
 const androidAudit = require("../tools/android-audit");
 const { apkOutcome } = require("../tools/build-android");
@@ -55,7 +56,7 @@ test("no Android web asset depends on FitShieldCore unless core is bundled", () 
   ];
 
   const dependants = sources
-    .filter((file) => /\bFitShieldCore\b/.test(fs.readFileSync(file, "utf8")))
+    .filter((file) => /\bFitShieldCore\b/.test(stripComments(fs.readFileSync(file, "utf8"))))
     .map((file) => path.basename(file));
 
   if (coreIsBundled) {
