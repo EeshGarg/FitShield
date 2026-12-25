@@ -343,6 +343,11 @@ private fun passLimitChangeTests() {
             eq(PassLimitChange.applyRaw(st(0, 0), "0", "0", now), st(0, 0), "nothing in force: no pending record")
             eq(PassLimitChange.applyRaw(st(3, 30, PassLimitChange.Pending(0, 0, now - HOUR)), "0", "0", now), st(0, 0), "a due change settles first")
         }
+        check("BackupSizes: plaintext keeps 2 MiB, an encrypted envelope may be 4 MiB") {
+            eq(BackupSizes.importByteCap(false), 2 * 1024 * 1024, "plaintext")
+            eq(BackupSizes.importByteCap(true), 4 * 1024 * 1024, "envelope")
+            yes(BackupSizes.importByteCap(true) == 2 * BackupSizes.MAX_IMPORT_BYTES, "envelope cap is twice the plaintext cap")
+        }
         check("PassLimitChange.limitLooser: 0 is the loosest and a first limit is never looser") {
             yes(PassLimitChange.limitLooser(3, 0), "3 -> 0")
             yes(PassLimitChange.limitLooser(3, 4), "3 -> 4")

@@ -3,8 +3,7 @@
  * Breaker round 29: Android encrypted backup state machine, the pass-limit hold on the bridge
  * write paths, and the extension's grantPass with hostile `site` values.
  * Kotlin cannot run here, so Android claims are SOURCE-LEVEL and cite the code read.
- * `todo` tests are reproduced defects (they run and are reported, they do not fail the suite).
- * Drop the todo option when the owning lane fixes one.
+ * The five round-29 defects are fixed and asserted here as real tests.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -20,6 +19,7 @@ const bridge = strip(read(path.join(JAVA, "WebAppBridge.kt")));
 const store = strip(read(path.join(JAVA, "PassLimitStore.kt")));
 const change = strip(read(path.join(JAVA, "PassLimitChange.kt")));
 const schema = strip(read(path.join(JAVA, "SettingsSchema.kt")));
+const sizes = strip(read(path.join(JAVA, "BackupSizes.kt")));
 
 function body(src, startRe) {
   const m = startRe.exec(src);
@@ -54,15 +54,20 @@ test("an encrypted backup held in memory is dropped when the page navigates or t
   assert.ok(covered, "no navigation or stop path calls clearHeldBackup");
 });
 
-test("an extension-encrypted backup the extension accepts is not refused by Android as too large", {
-  todo: "breaker-29: MainActivity.kt MAX_IMPORT_BYTES is 2 MiB of FILE bytes but the extension accepts an envelope of up to 4 Mi characters (backup.js decryptEnvelope MAX_BYTES*2) wrapping a plaintext of up to 2 MiB; base64 inflates ciphertext by 4/3, so a plaintext above ~1.5 MiB exports fine and imports on the extension but Android reports too_large"
-}, async () => {
+test("an extension-encrypted backup the extension accepts is not refused by Android as too large", async () => {
   const backup = require("../extension/backup.js");
   const filler = "x".repeat(1_700_000);
   const plain = JSON.stringify({ _type: "fitshield-settings-backup", schema: 2, pad: filler });
   assert.ok(plain.length <= backup.MAX_BYTES, "the extension accepts this plaintext");
   const env = await backup.exportEncrypted(plain, "pw pw pw", { iterations: 100000, minIterations: 100000 });
-  const cap = Number(/MAX_IMPORT_BYTES = ([\d* ]+)/.exec(main)[1].split("*").reduce((a, b) => a * Number(b), 1));
+  // Behaviour of the cap the importer applies to an encrypted envelope (BackupSizes.kt),
+  // not the old single MAX_IMPORT_BYTES text: plaintext keeps 2 MiB, an envelope gets 4 MiB.
+  const plainCap = Number(/MAX_IMPORT_BYTES = ([\d* ]+)/.exec(sizes)[1].split("*").reduce((a, b) => a * Number(b), 1));
+  const cap = Number(/MAX_ENCRYPTED_IMPORT_BYTES = ([\d* ]+)/.exec(sizes)[1].split("*").reduce((a, b) => a * Number(b), 1));
+  assert.equal(plainCap, backup.MAX_BYTES, "plaintext keeps the extension's plaintext cap");
+  assert.equal(cap, backup.MAX_BYTES * 2, "an envelope gets the extension's envelope cap");
+  assert.match(sizes, /if \(encrypted\) MAX_ENCRYPTED_IMPORT_BYTES else MAX_IMPORT_BYTES/);
+  assert.match(main, /readNBytesCompat\(MAX_ENCRYPTED_IMPORT_BYTES \+ 1\)/, "the bound is applied before the full read");
   assert.ok(Buffer.byteLength(env, "utf8") <= cap, `envelope ${Buffer.byteLength(env, "utf8")} bytes > Android cap ${cap}`);
 });
 

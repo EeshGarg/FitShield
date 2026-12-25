@@ -355,7 +355,7 @@ class MainActivity : AppCompatActivity() {
      * SharedPreferences the web UI and the app-blocking service use, and reload.
      *
      * The file is hostile input (same stance as extension/backup.js):
-     *  - size capped at MAX_IMPORT_BYTES (2 MB, the extension's cap);
+     *  - size capped at MAX_IMPORT_BYTES (2 MB plain, 4 MB for an encrypted envelope: the extension's caps);
      *  - `_type` must match and `schema` must not be newer than IMPORT_MAX_SCHEMA;
      *  - only user settings are written: key names must look like settings keys and
      *    must not be in [IMPORT_EXCLUDED_KEYS] (device-local / native-internal state,
@@ -376,10 +376,11 @@ class MainActivity : AppCompatActivity() {
         ioExecutor.execute {
             val read = runCatching {
                 val bytes = contentResolver.openInputStream(uri)?.use {
-                    // Read at most MAX_IMPORT_BYTES + 1 so an arbitrary file cannot exhaust memory.
-                    it.readNBytesCompat(MAX_IMPORT_BYTES + 1)
+                    // Read at most the largest cap + 1 so an arbitrary file cannot exhaust memory.
+                    it.readNBytesCompat(MAX_ENCRYPTED_IMPORT_BYTES + 1)
                 } ?: throw IllegalStateException("empty")
-                require(bytes.size <= MAX_IMPORT_BYTES) { "backup too large" }
+                val encrypted = BackupEnvelope.isEncrypted(bytes.toString(Charsets.UTF_8))
+                require(bytes.size <= importByteCap(encrypted)) { "backup too large" }
                 bytes
             }
             runOnUiThread { onImportBytesRead(read) }
@@ -582,7 +583,8 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val REQUEST_NOTIFICATIONS = 1003
-        private const val MAX_IMPORT_BYTES = 2 * 1024 * 1024   // matches extension/backup.js MAX_BYTES
+        private const val MAX_ENCRYPTED_IMPORT_BYTES = BackupSizes.MAX_ENCRYPTED_IMPORT_BYTES
+        private fun importByteCap(encrypted: Boolean): Int = BackupSizes.importByteCap(encrypted)
         private const val MAX_IMPORT_KEYS = 500
         private const val IMPORT_MAX_SCHEMA = 2                 // matches extension/backup.js SCHEMA_VERSION
         private val IMPORT_KEY_PATTERN = Regex("^[A-Za-z][A-Za-z0-9_]{0,63}$")
