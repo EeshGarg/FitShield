@@ -134,7 +134,7 @@ test("double click copies the same text twice and announces once-consistent stat
   assert.equal(doc.log.clip[0], doc.log.clip[1]);
 });
 
-test("a copy that never settles must not leave the previous 'Copied' notice standing", { todo: "breaker-27: preferences.js:1033 a hung clipboard write leaves the stale success notice from the earlier copy (no pending state)" }, async () => {
+test("a copy that never settles must not leave the previous 'Copied' notice standing", async () => {
   const doc = await page({});
   await doc.click("reportCopy");
   const copied = doc.getById("reportNotice").textContent;
@@ -145,7 +145,7 @@ test("a copy that never settles must not leave the previous 'Copied' notice stan
   assert.notEqual(doc.getById("reportNotice").textContent, copied);
 });
 
-test("editing the report after a copy clears the 'Copied' notice for the old text", { todo: "breaker-27: preferences.js:1005 renderReport does not reset reportNotice, so 'Copied' stays beside text that was not copied" }, async () => {
+test("editing the report after a copy clears the 'Copied' notice for the old text", async () => {
   const doc = await page({});
   await doc.click("reportCopy");
   assert.ok(doc.getById("reportNotice").textContent);
@@ -153,14 +153,14 @@ test("editing the report after a copy clears the 'Copied' notice for the old tex
   assert.equal(doc.getById("reportNotice").textContent, "");
 });
 
-test("report subject and details carry no bidi override or isolate controls", { todo: "breaker-27: fitshield-core.js:1726 cleanText strips C0 controls only; U+202E and friends reach the preview and the clipboard" }, async () => {
+test("report subject and details carry no bidi override or isolate controls", async () => {
   const doc = await page({});
   doc.fill("reportSubject", "pizza \u202Emoc.live.evil");
   doc.fill("reportDetails", "ok \u202E\u2066 hidden \u200F");
   assert.ok(!/[\u202A-\u202E\u2066-\u2069\u200E\u200F]/.test(doc.report()), JSON.stringify(doc.report()));
 });
 
-test("a 200 KB hostname subject is bounded like every other subject", { todo: "breaker-27: fitshield-core.js:2069 redactReportSubject returns any a-z0-9.- host uncapped; preferences.js:974 passes it through without cleanText" }, async () => {
+test("a 200 KB hostname subject is bounded like every other subject", async () => {
   const doc = await page({});
   doc.fill("reportSubject", "a".repeat(200000) + ".com");
   assert.ok(doc.report().length < 1500, `report is ${doc.report().length} chars`);

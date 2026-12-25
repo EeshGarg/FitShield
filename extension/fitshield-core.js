@@ -1727,6 +1727,12 @@
     return str(value == null ? "" : value)
       // Control characters have no place in a recipe name and can break logs.
       .replace(/[\u0000-\u001f\u007f]/g, " ")
+      // Bidi controls and invisible format characters are removed outright (not
+      // turned into spaces): they can reorder or hide text in the report preview
+      // and clipboard. U+200C/U+200D are kept on purpose, they are orthography
+      // in Persian, Indic scripts and emoji sequences; RTL letters keep their
+      // natural direction without explicit controls.
+      .replace(/[\u061C\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g, "")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, max);
@@ -2067,7 +2073,10 @@
         .toLowerCase();
 
       if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) {
-        return host;
+        // A real hostname is at most 253 characters. Longer is bounded by
+        // truncating the host itself (never falling back to the raw input, which
+        // could still carry a path or token), so the redaction guarantee holds.
+        return host.length > 253 ? cleanText(host, 120) : host;
       }
 
       // Anything carrying a scheme, a path, a query, or a fragment is a URL,
