@@ -100,6 +100,40 @@
     </div>
   </div>
 
+  <!-- Backup passphrase dialogs. Passphrases live only in these inputs and are
+       cleared after every submit or cancel; they are never stored or logged. -->
+  <div id="backupExportDialog" class="backup-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="backupExportTitle">
+    <form class="panel disclosure-card" id="backupExportForm" novalidate>
+      <h2 id="backupExportTitle" data-i18n="exportSettingsButton">Export data &amp; settings</h2>
+      <label class="check" for="backupEncrypt"><input type="checkbox" id="backupEncrypt"><span data-i18n="backupEncryptToggle">Encrypt this backup with a passphrase</span></label>
+      <div id="backupExportFields" hidden>
+        <p class="note" id="backupExportPrompt" data-i18n="backupPassphraseExportPrompt">Choose a passphrase to encrypt this backup. FitShield cannot recover it. If you lose it, the backup cannot be opened.</p>
+        <label for="backupPass" data-i18n="backupPassphraseLabel">Passphrase</label>
+        <input type="password" id="backupPass" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="backupExportPrompt backupExportError">
+        <label for="backupPassConfirm" data-i18n="backupPassphraseConfirmLabel">Confirm passphrase</label>
+        <input type="password" id="backupPassConfirm" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="backupExportError">
+        <p class="field-error" id="backupExportError" role="alert" hidden></p>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" id="backupExportCancel" class="secondary" data-i18n="confirmCancelButton">Cancel</button>
+        <button type="submit" id="backupExportGo" data-i18n="exportSettingsButton">Export data &amp; settings</button>
+      </div>
+    </form>
+  </div>
+  <div id="backupImportDialog" class="backup-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="backupImportTitle">
+    <form class="panel disclosure-card" id="backupImportForm" novalidate>
+      <h2 id="backupImportTitle" data-i18n="importSettingsButton">Import data &amp; settings</h2>
+      <p class="note" id="backupImportPrompt" data-i18n="backupPassphraseImportPrompt">This backup is encrypted. Enter its passphrase.</p>
+      <label for="backupImportPass" data-i18n="backupPassphraseLabel">Passphrase</label>
+      <input type="password" id="backupImportPass" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="backupImportPrompt backupImportError">
+      <p class="field-error" id="backupImportError" role="alert" hidden></p>
+      <div class="row" style="margin-top:14px">
+        <button type="button" id="backupImportCancel" class="secondary" data-i18n="confirmCancelButton">Cancel</button>
+        <button type="submit" id="backupImportGo" data-i18n="importSettingsButton">Import data &amp; settings</button>
+      </div>
+    </form>
+  </div>
+
   <header>
     <img src="icon-128.png" alt="FitShield" data-i18n-alt="appName">
     <h1 data-i18n="appName">FitShield</h1>

@@ -49,7 +49,15 @@
     newer_format: ["androidFailureNewerFormat", "That backup was made by a newer version of FitShield. Update FitShield and try again."],
     no_settings: ["androidFailureNoSettings", "That file has no FitShield settings in it."],
     invalid_backup: ["androidFailureInvalidBackup", "That file isn\u2019t a valid FitShield backup."],
-    bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."]
+    bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."],
+    // Encrypted backup (the codes native reports and the page raises itself).
+    passphraseEmpty: ["backupError_passphraseEmpty", "Enter a passphrase."],
+    passphraseMismatch: ["backupError_passphraseMismatch", "The two passphrases do not match."],
+    passphraseInvalid: ["backupError_passphraseInvalid", "That passphrase contains a character that cannot be encoded. Use a different passphrase."],
+    wrongPassphraseOrCorrupt: ["backupError_wrongPassphraseOrCorrupt", "Wrong passphrase, or the file is damaged. Nothing was changed."],
+    invalidEnvelope: ["backupError_invalidEnvelope", "That encrypted backup is damaged. Nothing was changed."],
+    unsupportedVersion: ["backupError_unsupportedVersion", "That encrypted backup was made by a different version of FitShield. Update FitShield, then try again."],
+    cryptoUnavailable: ["backupError_cryptoUnavailable", "Encryption is not available on this device."]
   };
   let toastTimer;
   // While a modal dialog is open the page behind it (including #nativeToast) is
@@ -88,8 +96,91 @@
     const known = NATIVE_FAILURES[reason];
     return known ? tr(known[0], known[1]) : tr("androidFailureGeneric", "Something went wrong. Try again.");
   }
+  // ---- encrypted backup: in-flight state and passphrase failures ------------
+  // One backup request at a time. `pending` is set when Export/Import is tapped
+  // and cleared by the matching TERMINAL native result (success, failure or
+  // cancel), so a second tap while the picker is open does nothing and a late
+  // result for the other action cannot clear or reopen anything.
+  const PASSPHRASE_FAILURES = ["wrongPassphraseOrCorrupt", "invalidEnvelope", "unsupportedVersion", "passphraseEmpty", "passphraseInvalid", "cryptoUnavailable"];
+  const PASSPHRASE_RETRY = ["wrongPassphraseOrCorrupt", "passphraseEmpty", "passphraseInvalid"];
+  const passphraseText = (code) => nativeFailureText(code);   // codes live in NATIVE_FAILURES
+  const PENDING_FAILSAFE_MS = 5 * 60 * 1000;   // a lost result must not leave the buttons dead
+  let pending = null;   // { kind: "export" | "import", phase: "picker" | "passphrase" | "submitting" }
+  let pendingTimer;
+  const kindOf = (action) => (/^export/i.test(String(action || "")) ? "export" : (/^import/i.test(String(action || "")) ? "import" : ""));
+  function setPending(kind) {
+    pending = kind ? { kind, phase: "picker" } : null;
+    clearTimeout(pendingTimer);
+    if (pending) pendingTimer = setTimeout(() => { pending = null; syncBackupButtons(); }, PENDING_FAILSAFE_MS);
+    syncBackupButtons();
+  }
+  function syncBackupButtons() {
+    ["exportBtn", "importBtn"].forEach((id) => {
+      const b = $(id);
+      if (!b) return;
+      if (pending) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+    });
+  }
+  function clearField(input) { if (input) input.value = ""; }
+  function showFieldError(box, input, text) {
+    if (!box) return;
+    setText(box, text);
+    box.hidden = false;
+    if (input) input.setAttribute("aria-invalid", "true");
+  }
+  function clearFieldError(box, inputs) {
+    if (box) { box.textContent = ""; box.hidden = true; }
+    inputs.forEach((i) => { if (i) i.removeAttribute("aria-invalid"); });
+  }
+  function closeImportDialog() {
+    const dlg = $("backupImportDialog");
+    clearField($("backupImportPass"));
+    clearFieldError($("backupImportError"), [$("backupImportPass")]);
+    if (dlg && !dlg.hidden) closeDialog(dlg);
+  }
+  function onPassphraseResult(detail) {
+    const code = detail.reason;
+    const dlg = $("backupImportDialog");
+    const input = $("backupImportPass");
+    if (!dlg || dlg.hidden) { setPending(null); toast(passphraseText(code), "error"); return; }
+    clearField(input);
+    if (PASSPHRASE_RETRY.includes(code)) {
+      pending.phase = "passphrase";
+      $("backupImportGo").disabled = false;
+      showFieldError($("backupImportError"), input, passphraseText(code));
+      input.focus();
+      return;
+    }
+    closeImportDialog();
+    setPending(null);
+    toast(nativeFailureText(code, detail.action), "error");
+  }
   function onNativeResult(detail) {
     if (!detail || typeof detail !== "object") return;
+    const kind = kindOf(detail.action);
+    // Native needs the passphrase of an encrypted backup. Only meaningful while
+    // an import is waiting; a late or duplicate prompt is ignored.
+    if (detail.status === "needs_passphrase") {
+      if (!pending || pending.kind !== "import" || kind !== "import") return;
+      const dlg = $("backupImportDialog");
+      if (!dlg) return;
+      pending.phase = "passphrase";
+      clearField($("backupImportPass"));
+      clearFieldError($("backupImportError"), [$("backupImportPass")]);
+      $("backupImportGo").disabled = false;
+      if (dlg.hidden) openDialog(dlg, $("backupImportPass"));
+      return;
+    }
+    // A result for the other action is stale: it must not end this request.
+    const mine = pending && kind && kind === pending.kind;
+    if (detail.ok === false && PASSPHRASE_FAILURES.includes(detail.reason) && mine && pending.kind === "import") {
+      onPassphraseResult(detail);
+      return;
+    }
+    if (mine && (detail.ok === true || detail.ok === false)) {
+      closeImportDialog();
+      setPending(null);
+    }
     if (detail.ok === false) {
       if (detail.reason === "cancelled") return;   // the user backed out: not an error
       toast(nativeFailureText(detail.reason, detail.action), "error");
@@ -1228,6 +1319,91 @@
     draw();
   }
 
+  // ---- backup export / import wiring ----------------------------------------
+  function wireBackup() {
+    const exportBtn = $("exportBtn");
+    const importBtn = $("importBtn");
+    const exDlg = $("backupExportDialog");
+    const encrypt = $("backupEncrypt");
+    const pass = $("backupPass");
+    const confirm = $("backupPassConfirm");
+    const exErr = $("backupExportError");
+    const resetExport = () => {
+      clearField(pass); clearField(confirm);
+      clearFieldError(exErr, [pass, confirm]);
+      if (encrypt) encrypt.checked = false;
+      const f = $("backupExportFields"); if (f) f.hidden = true;
+    };
+    function closeExport() { resetExport(); if (exDlg && !exDlg.hidden) closeDialog(exDlg); }
+    if (exportBtn) exportBtn.addEventListener("click", () => {
+      if (pending || !exDlg || !exDlg.hidden) return;
+      resetExport();
+      openDialog(exDlg, encrypt);
+    });
+    if (encrypt) encrypt.addEventListener("change", () => {
+      $("backupExportFields").hidden = !encrypt.checked;
+      clearField(pass); clearField(confirm);
+      clearFieldError(exErr, [pass, confirm]);
+      if (encrypt.checked) pass.focus();
+    });
+    const exCancel = $("backupExportCancel");
+    if (exCancel) exCancel.addEventListener("click", closeExport);
+    const exForm = $("backupExportForm");
+    if (exForm) exForm.addEventListener("submit", (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (pending) return;
+      let passphrase = "";
+      if (encrypt && encrypt.checked) {
+        clearFieldError(exErr, [pass, confirm]);
+        passphrase = pass.value;
+        if (!passphrase) { showFieldError(exErr, pass, passphraseText("passphraseEmpty")); pass.focus(); return; }
+        if (passphrase !== confirm.value) {
+          clearField(confirm);
+          showFieldError(exErr, confirm, passphraseText("passphraseMismatch"));
+          confirm.focus();
+          return;
+        }
+      }
+      closeExport();   // clears both fields before the (async) native hop
+      setPending("export");
+      fs.importExport.export(passphrase).then((r) => {
+        if (r && r.ok === false) { setPending(null); startFailed(r); }
+      }, () => { setPending(null); startFailed({ ok: false, reason: "bridge_error", action: "exportSettings" }); });
+      passphrase = "";
+    });
+
+    if (importBtn) importBtn.addEventListener("click", () => {
+      if (pending) return;
+      setPending("import");
+      fs.importExport.import().then((r) => {
+        if (r && r.ok === false) { setPending(null); startFailed(r); }
+      }, () => { setPending(null); startFailed({ ok: false, reason: "bridge_error", action: "importSettings" }); });
+    });
+    const impForm = $("backupImportForm");
+    const impPass = $("backupImportPass");
+    if (impForm) impForm.addEventListener("submit", (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (!pending || pending.kind !== "import" || pending.phase !== "passphrase") return;
+      const value = impPass.value;
+      clearFieldError($("backupImportError"), [impPass]);
+      if (!value) { showFieldError($("backupImportError"), impPass, passphraseText("passphraseEmpty")); impPass.focus(); return; }
+      clearField(impPass);
+      pending.phase = "submitting";
+      $("backupImportGo").disabled = true;
+      const fail = (r) => { if (pending && pending.kind === "import" && pending.phase === "submitting") onPassphraseResult(r); };
+      fs.importExport.importWithPassphrase(value).then((r) => {
+        if (r && r.ok === false) fail(r);
+      }, () => fail({ ok: false, reason: "bridge_error", action: "importSettings" }));
+    });
+    const impCancel = $("backupImportCancel");
+    if (impCancel) impCancel.addEventListener("click", () => {
+      closeImportDialog();
+      const was = pending;
+      setPending(null);
+      if (was && was.kind === "import") Promise.resolve(fs.importExport.cancelImport && fs.importExport.cancelImport()).catch(() => {});
+    });
+  }
+
   // ---- wiring --------------------------------------------------------------
   function wire() {
     $("toggle").addEventListener("click", async () => {
@@ -1236,9 +1412,7 @@
       await renderStatus();
       refreshPermissionStatuses();
     });
-    $("exportBtn").addEventListener("click", () => fs.importExport.export().then(startFailed));
-    const importBtn = $("importBtn");
-    if (importBtn) importBtn.addEventListener("click", () => fs.importExport.import().then(startFailed));
+    wireBackup();
     const bmc = $("bmcBtn");
     if (bmc) bmc.addEventListener("click", () => { if (fs.tabs && fs.tabs.create) fs.tabs.create("https://buymeacoffee.com/eeshgarg"); });
   }
