@@ -94,7 +94,10 @@
   function readEnabled() {
     const raw = A.storageGet("appBlockingEnabled");
     if (raw === null || raw === undefined) return Promise.resolve(true);
-    return Promise.resolve(String(raw).replace(/^"+|"+$/g, "").toLowerCase() === "true");
+    // AppBlockPolicy.bool(def=true): trim, strip quotes, trim; fail closed, so only
+    // a clear "false" (any case) is OFF. 1 / yes / null / garbage stay ON.
+    const v = String(raw).trim().replace(/^"+|"+$/g, "").trim();
+    return Promise.resolve(v.toLowerCase() !== "false");
   }
 
   function allKeys() {
@@ -300,8 +303,8 @@
     // AppBlockPolicy.isEnabled in Kotlin; only a stored `false` turns it off.
     blocking: {
       // Read RAW and decided exactly as AppBlockPolicy.bool() decides it: absent
-      // means ON; otherwise ON only when the value, with surrounding quotes
-      // trimmed, is "true" (any case). Going through parseValue would read a
+      // means ON; otherwise ON unless the value, with whitespace and
+      // surrounding quotes trimmed, is "false" (any case): it fails closed. Going through parseValue would read a
       // malformed value (e.g. from an imported backup) as absent, i.e. ON, while
       // Kotlin reads it as OFF — the dashboard would claim blocking that is not
       // happening.
