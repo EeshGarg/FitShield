@@ -992,7 +992,7 @@
     return CSV_BOM + [header].concat(rows).map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
   }
 
-  function exportCsv(state) {
+  function exportCsv(state, now) {
     let source = {};
     try {
       source = state && typeof state === "object" ? state : {};
@@ -1006,26 +1006,37 @@
     const historyRows = [];
     try {
       const stats = source.stats && typeof source.stats === "object" ? source.stats : {};
-      const seen = new Set();
-      const days = [];
+      // Mirrors the engine's normalizeStatHistory and Android's sanitize so the
+      // CSV shows exactly what the recap counts: duplicate days SUM per key
+      // (capped at 1e9), days later than local tomorrow are dropped, and the
+      // newest 70 days are kept. Only valid recorded values are summed; a key no
+      // duplicate recorded stays an empty cell, never 0.
+      const at = now instanceof Date ? now : new Date(Number.isFinite(now) ? now : Date.now());
+      const tomorrow = new Date(at);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const pad = (n) => String(n).padStart(2, "0");
+      const limit = tomorrow.getFullYear() + "-" + pad(tomorrow.getMonth() + 1) + "-" + pad(tomorrow.getDate());
+      const byDay = new Map();
       (Array.isArray(stats.history) ? stats.history : []).forEach((entry) => {
         if (!entry || typeof entry !== "object" || typeof entry.day !== "string") {
           return;
         }
         const day = entry.day.slice(0, 10);
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || seen.has(day)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day > limit) {
           return;
         }
-        seen.add(day);
-        days.push({ day, entry });
-      });
-      days.sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0));
-      days.forEach(({ day, entry }) => {
-        historyRows.push([day].concat(CSV_STAT_COLUMNS.map((key) => {
+        const into = byDay.get(day) || {};
+        CSV_STAT_COLUMNS.forEach((key) => {
           const value = Object.prototype.hasOwnProperty.call(entry, key) ? entry[key] : undefined;
-          // Never recorded stays empty; it is not a measured zero.
-          return typeof value === "number" && Number.isFinite(value) && value >= 0 ? String(Math.floor(value)) : "";
-        })));
+          if (typeof value === "number" && Number.isFinite(value) && value >= 0) {
+            into[key] = Math.min(1e9, (into[key] || 0) + Math.floor(value));
+          }
+        });
+        byDay.set(day, into);
+      });
+      Array.from(byDay.keys()).sort().slice(-70).forEach((day) => {
+        const into = byDay.get(day);
+        historyRows.push([day].concat(CSV_STAT_COLUMNS.map((key) => (key in into ? String(into[key]) : ""))));
       });
     } catch (error) {
       historyRows.length = 0;
