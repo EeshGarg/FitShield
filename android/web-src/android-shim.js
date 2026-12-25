@@ -94,7 +94,19 @@
   function readEnabled() {
     const raw = A.storageGet("appBlockingEnabled");
     if (raw === null || raw === undefined) return Promise.resolve(true);
-    return Promise.resolve(String(raw).replace(/^"+|"+$/g, "").toLowerCase() === "true");
+    // AppBlockPolicy.bool(def=true): trim, strip quotes, trim; fail closed, so only
+    // a clear "false" (any case) is OFF. 1 / yes / null / garbage stay ON.
+    const v = String(raw).trim().replace(/^"+|"+$/g, "").trim();
+    return Promise.resolve(v.toLowerCase() !== "false");
+  }
+
+  // AppBlockPolicy.bool(def) over the RAW stored string: trim, strip quotes, trim.
+  // def=true is OFF only for a clear "false"; def=false is ON only for a clear "true".
+  function readFlag(key, def) {
+    const raw = A.storageGet(key);
+    if (raw === null || raw === undefined) return def;
+    const v = String(raw).trim().replace(/^"+|"+$/g, "").trim().toLowerCase();
+    return def ? v !== "false" : v === "true";
   }
 
   function allKeys() {
@@ -300,13 +312,21 @@
     // AppBlockPolicy.isEnabled in Kotlin; only a stored `false` turns it off.
     blocking: {
       // Read RAW and decided exactly as AppBlockPolicy.bool() decides it: absent
-      // means ON; otherwise ON only when the value, with surrounding quotes
-      // trimmed, is "true" (any case). Going through parseValue would read a
+      // means ON; otherwise ON unless the value, with whitespace and
+      // surrounding quotes trimmed, is "false" (any case): it fails closed. Going through parseValue would read a
       // malformed value (e.g. from an imported backup) as absent, i.e. ON, while
       // Kotlin reads it as OFF — the dashboard would claim blocking that is not
       // happening.
       isEnabled: () => {
         try { return readEnabled(); } catch (e) { return Promise.reject(e); }
+      },
+      // Resolves { key: boolean } decided exactly as Kotlin decides each key.
+      flags: (spec) => {
+        try {
+          const out = {};
+          Object.keys(spec).forEach((k) => { out[k] = readFlag(k, !!spec[k]); });
+          return Promise.resolve(out);
+        } catch (e) { return Promise.reject(e); }
       },
       enable: () => storageSet({ appBlockingEnabled: true }),
       disable: () => storageSet({ appBlockingEnabled: false }),
