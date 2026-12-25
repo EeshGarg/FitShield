@@ -2496,5 +2496,41 @@
   "welcomeLoadFailedNotice": {
     "message": "Could not read your saved settings. Showing defaults.",
     "description": "Welcome page. Notice shown when reading saved settings from storage fails and defaults are displayed instead."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase",
+    "description": "Label of the passphrase field for an encrypted backup. A passphrase is a long phrase, not a short password."
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Choose a passphrase to encrypt this backup. FitShield cannot recover it. If you lose it, the backup cannot be opened.",
+    "description": "Shown when exporting with encryption. Must keep the warning that FitShield cannot recover a lost passphrase."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "This backup is encrypted. Enter its passphrase.",
+    "description": "Shown when the chosen backup file is encrypted and needs its passphrase."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Enter a passphrase.",
+    "description": "Validation message: the passphrase field was left empty."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Wrong passphrase, or the file is damaged. Nothing was changed.",
+    "description": "Import failure: decryption failed. Deliberately does not say which of the two causes it is. Nothing was changed."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "That encrypted backup is damaged. Nothing was changed.",
+    "description": "Import failure: the encrypted backup's wrapper is malformed. Nothing was changed."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "That encrypted backup was made by a different version of FitShield. Update FitShield, then try again.",
+    "description": "Import failure: the encrypted backup uses a format from a different FitShield version. The file is valid; tell the user to update FitShield."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Encryption is not available in this browser.",
+    "description": "Shown when the browser provides no encryption support (Web Crypto)."
+  },
+  "backupEncryptToggle": {
+    "message": "Encrypt this backup with a passphrase",
+    "description": "Checkbox label on the export form: encrypt the backup with a passphrase."
   }
 }

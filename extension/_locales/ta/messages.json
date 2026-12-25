@@ -805,5 +805,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "சேமித்த அமைப்புகளைப் படிக்க முடியவில்லை. இயல்புநிலை காட்டப்படுகிறது."
+  },
+  "backupPassphraseLabel": {
+    "message": "கடவுச்சொற்றொடர்"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "இந்தக் காப்புப் பிரதியை குறியாக்க கடவுச்சொற்றொடரைத் தேர்ந்தெடுக்கவும். FitShield அதை மீட்டெடுக்க முடியாது. அதை இழந்தால், காப்புப் பிரதியைத் திறக்க முடியாது."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "இந்தக் காப்புப் பிரதி குறியாக்கம் செய்யப்பட்டுள்ளது. அதன் கடவுச்சொற்றொடரை உள்ளிடவும்."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "கடவுச்சொற்றொடரை உள்ளிடவும்."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "கடவுச்சொற்றொடர் தவறு, அல்லது கோப்பு சேதமடைந்துள்ளது. எதுவும் மாற்றப்படவில்லை."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "அந்த குறியாக்கம் செய்யப்பட்ட காப்புப் பிரதி சேதமடைந்துள்ளது. எதுவும் மாற்றப்படவில்லை."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "அந்த குறியாக்கம் செய்யப்பட்ட காப்புப் பிரதி FitShield-இன் வேறு பதிப்பால் உருவாக்கப்பட்டது. FitShield-ஐப் புதுப்பித்து, மீண்டும் முயலவும்."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "இந்த உலாவியில் குறியாக்கம் கிடைக்காது."
+  },
+  "backupEncryptToggle": {
+    "message": "இந்தக் காப்புப் பிரதியை கடவுச்சொற்றொடரால் குறியாக்கவும்"
   }
 }

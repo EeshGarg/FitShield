@@ -811,5 +811,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "No se han podido leer tus ajustes guardados. Se muestran los ajustes predeterminados."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase de contraseña"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Elige una frase de contraseña para cifrar esta copia de seguridad. FitShield no puede recuperarla. Si la pierdes, la copia de seguridad no se podrá abrir."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Esta copia de seguridad está cifrada. Introduce su frase de contraseña."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Introduce una frase de contraseña."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "La frase de contraseña es incorrecta o el archivo está dañado. No se ha cambiado nada."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Esa copia de seguridad cifrada está dañada. No se ha cambiado nada."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Esa copia de seguridad cifrada la creó una versión distinta de FitShield. Actualiza FitShield y vuelve a intentarlo."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "El cifrado no está disponible en este navegador."
+  },
+  "backupEncryptToggle": {
+    "message": "Cifrar esta copia de seguridad con una frase de contraseña"
   }
 }

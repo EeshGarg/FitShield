@@ -730,5 +730,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Kayıtlı ayarların okunamadı. Varsayılan ayarlar gösteriliyor."
+  },
+  "backupPassphraseLabel": {
+    "message": "Parola ifadesi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Bu yedeği şifrelemek için bir parola ifadesi seçin. FitShield onu kurtaramaz. Kaybederseniz yedek açılamaz."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Bu yedek şifrelenmiş. Parola ifadesini girin."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Bir parola ifadesi girin."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Parola ifadesi yanlış veya dosya hasarlı. Hiçbir şey değiştirilmedi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Şifrelenmiş o yedek hasarlı. Hiçbir şey değiştirilmedi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Şifrelenmiş o yedek, FitShield'ın farklı bir sürümüyle oluşturulmuş. FitShield'ı güncelleyin, sonra tekrar deneyin."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Şifreleme bu tarayıcıda kullanılamıyor."
+  },
+  "backupEncryptToggle": {
+    "message": "Bu yedeği bir parola ifadesiyle şifrele"
   }
 }

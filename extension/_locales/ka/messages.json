@@ -994,5 +994,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "შენახული პარამეტრების წაკითხვა ვერ მოხერხდა. ნაჩვენებია ნაგულისხმევი პარამეტრები."
+  },
+  "backupPassphraseLabel": {
+    "message": "საიდუმლო ფრაზა"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "აირჩიეთ საიდუმლო ფრაზა ამ სარეზერვო ასლის დასაშიფრად. FitShield ვერ აღადგენს მას. თუ დაკარგავთ, სარეზერვო ასლის გახსნა შეუძლებელი იქნება."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ეს სარეზერვო ასლი დაშიფრულია. შეიყვანეთ მისი საიდუმლო ფრაზა."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "შეიყვანეთ საიდუმლო ფრაზა."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "საიდუმლო ფრაზა არასწორია, ან ფაილი დაზიანებულია. არაფერი შეცვლილა."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ეს დაშიფრული სარეზერვო ასლი დაზიანებულია. არაფერი შეცვლილა."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ეს დაშიფრული სარეზერვო ასლი შექმნილია FitShield-ის სხვა ვერსიით. განაახლეთ FitShield და სცადეთ ხელახლა."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "დაშიფვრა ამ ბრაუზერში მიუწვდომელია."
+  },
+  "backupEncryptToggle": {
+    "message": "ამ სარეზერვო ასლის დაშიფვრა საიდუმლო ფრაზით"
   }
 }

@@ -733,5 +733,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Tallennettuja asetuksia ei voitu lukea. Näytetään oletusasetukset."
+  },
+  "backupPassphraseLabel": {
+    "message": "Salalause"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Valitse salalause tämän varmuuskopion salaamiseen. FitShield ei voi palauttaa sitä. Jos menetät sen, varmuuskopiota ei voi avata."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Tämä varmuuskopio on salattu. Anna sen salalause."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Anna salalause."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Väärä salalause tai tiedosto on vioittunut. Mitään ei muutettu."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Tuo salattu varmuuskopio on vioittunut. Mitään ei muutettu."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tuon salatun varmuuskopion on tehnyt FitShieldin eri versio. Päivitä FitShield ja yritä uudelleen."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Salaus ei ole käytettävissä tässä selaimessa."
+  },
+  "backupEncryptToggle": {
+    "message": "Salaa tämä varmuuskopio salalauseella"
   }
 }

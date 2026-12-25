@@ -1009,5 +1009,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Imeshindwa kusoma mipangilio yako iliyohifadhiwa. Inaonyesha mipangilio chaguomsingi."
+  },
+  "backupPassphraseLabel": {
+    "message": "Kaulisiri"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Chagua kaulisiri ili kusimba nakala hii ya akiba kwa njia fiche. FitShield haiwezi kuirejesha. Ukiipoteza, nakala ya akiba haiwezi kufunguliwa."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Nakala hii ya akiba imesimbwa kwa njia fiche. Ingiza kaulisiri yake."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ingiza kaulisiri."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Kaulisiri si sahihi, au faili imeharibika. Hakuna kilichobadilishwa."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Nakala hiyo ya akiba iliyosimbwa imeharibika. Hakuna kilichobadilishwa."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Nakala hiyo ya akiba iliyosimbwa ilitengenezwa na toleo tofauti la FitShield. Sasisha FitShield, kisha ujaribu tena."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Usimbaji fiche haupatikani katika kivinjari hiki."
+  },
+  "backupEncryptToggle": {
+    "message": "Simba nakala hii ya akiba kwa kaulisiri"
   }
 }

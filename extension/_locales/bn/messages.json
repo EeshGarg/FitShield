@@ -994,5 +994,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "আপনার সংরক্ষিত সেটিংস পড়া যায়নি। ডিফল্ট দেখানো হচ্ছে।"
+  },
+  "backupPassphraseLabel": {
+    "message": "পাসফ্রেজ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "এই ব্যাকআপ এনক্রিপ্ট করতে একটি পাসফ্রেজ বেছে নিন। FitShield এটি পুনরুদ্ধার করতে পারে না। হারিয়ে ফেললে ব্যাকআপ খোলা যাবে না।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "এই ব্যাকআপ এনক্রিপ্ট করা। এর পাসফ্রেজ লিখুন।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "একটি পাসফ্রেজ লিখুন।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "পাসফ্রেজ ভুল, অথবা ফাইলটি ক্ষতিগ্রস্ত। কিছুই পরিবর্তন করা হয়নি।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ওই এনক্রিপ্ট করা ব্যাকআপ ক্ষতিগ্রস্ত। কিছুই পরিবর্তন করা হয়নি।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ওই এনক্রিপ্ট করা ব্যাকআপ FitShield-এর ভিন্ন সংস্করণে তৈরি। FitShield আপডেট করে আবার চেষ্টা করুন।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "এই ব্রাউজারে এনক্রিপশন উপলব্ধ নেই।"
+  },
+  "backupEncryptToggle": {
+    "message": "একটি পাসফ্রেজ দিয়ে এই ব্যাকআপ এনক্রিপ্ট করুন"
   }
 }

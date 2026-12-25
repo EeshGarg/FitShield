@@ -733,5 +733,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Níorbh fhéidir do shocruithe sábháilte a léamh. Á dtaispeáint na réamhshocruithe."
+  },
+  "backupPassphraseLabel": {
+    "message": "Pasfhrása"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Roghnaigh pasfhrása chun an cúltaca seo a chriptiú. Ní féidir le FitShield é a aisghabháil. Má chailleann tú é, ní féidir an cúltaca a oscailt."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Tá an cúltaca seo criptithe. Cuir isteach a phasfhrása."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Cuir isteach pasfhrása."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pasfhrása mícheart, nó tá an comhad damáistithe. Níor athraíodh aon rud."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Tá an cúltaca criptithe sin damáistithe. Níor athraíodh aon rud."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Rinne leagan eile de FitShield an cúltaca criptithe sin. Nuashonraigh FitShield, ansin bain triail eile as."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Níl criptiú ar fáil sa bhrabhsálaí seo."
+  },
+  "backupEncryptToggle": {
+    "message": "Criptigh an cúltaca seo le pasfhrása"
   }
 }

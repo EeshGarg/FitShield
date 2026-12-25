@@ -670,5 +670,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Не ўдалося прачытаць захаваныя налады. Паказаны налады па змаўчанні."
+  },
+  "backupPassphraseLabel": {
+    "message": "Парольная фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Выберыце парольную фразу, каб зашыфраваць гэтую рэзервовую копію. FitShield не можа яе аднавіць. Калі вы яе страціце, рэзервовую копію нельга будзе адкрыць."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Гэта рэзервовая копія зашыфравана. Увядзіце яе парольную фразу."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Увядзіце парольную фразу."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Няправільная парольная фраза, або файл пашкоджаны. Нічога не зменена."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Гэта зашыфраваная рэзервовая копія пашкоджана. Нічога не зменена."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Гэта зашыфраваная рэзервовая копія створана іншай версіяй FitShield. Абновіце FitShield і паспрабуйце яшчэ раз."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шыфраванне недаступна ў гэтым браўзеры."
+  },
+  "backupEncryptToggle": {
+    "message": "Зашыфраваць гэту рэзервовую копію парольнай фразай"
   }
 }

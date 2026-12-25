@@ -727,5 +727,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Je opgeslagen instellingen konden niet worden gelezen. De standaardinstellingen worden getoond."
+  },
+  "backupPassphraseLabel": {
+    "message": "Wachtzin"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Kies een wachtzin om deze back-up te versleutelen. FitShield kan die niet herstellen. Als je hem kwijtraakt, kan de back-up niet worden geopend."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Deze back-up is versleuteld. Voer de wachtzin ervan in."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Voer een wachtzin in."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Verkeerde wachtzin, of het bestand is beschadigd. Er is niets gewijzigd."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Die versleutelde back-up is beschadigd. Er is niets gewijzigd."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Die versleutelde back-up is gemaakt door een andere versie van FitShield. Werk FitShield bij en probeer het opnieuw."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Versleuteling is niet beschikbaar in deze browser."
+  },
+  "backupEncryptToggle": {
+    "message": "Deze back-up versleutelen met een wachtzin"
   }
 }
