@@ -322,7 +322,7 @@
   }
   // ---- last-7-days recap (parity with the extension popup's recap) -----------
   //
-  // Same definition as FitShieldCore.weeklyRecap in the extension: a ROLLING
+  // Same definition as the extension engine's weeklyRecap: a ROLLING
   // window of the last seven LOCAL days ending today (no Monday or Sunday
   // reset), summed from per-day history rows { day: "YYYY-MM-DD", <events> }.
   // The five figures and their labels are the popup's RECAP_FIGURES.

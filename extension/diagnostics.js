@@ -181,7 +181,7 @@ function renderError(error) {
 }
 
 // Only a page of this extension may be linked from here; anything else in the
-// answer (javascript:, https:, another extension) renders no link.
+// answer (a script URL, a web page, another extension) renders no link.
 function ownPageUrl(value) {
   try {
     if (typeof value !== "string" || !value) {
