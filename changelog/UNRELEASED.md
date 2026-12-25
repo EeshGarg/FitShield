@@ -223,6 +223,29 @@ messages.
   not carry. Android shows one line per item in its live region, and Settings
   and the welcome wizard name theme colours that were not carried.
 
+- **Importing presentation settings is validated.** The language, currency,
+  average meal cost and calories, "customized" flag and card order in an
+  imported backup are each checked for type and range. An invalid value is
+  dropped and the profile keeps what it already had. A backup that says the
+  language is the browser default (empty or `system`) is kept as such.
+- **Installing an older build over newer data leaves it alone.** If stored data
+  carries a newer schema version, the first-run seeding no longer rewrites it
+  (which would have dropped fields the older build does not know); blocking is
+  just refreshed.
+- **Removing or editing a schedule window or a recipe acts on current
+  storage.** Remove finds the window or recipe in what is stored now, so
+  something deleted in another tab does not come back, a double click removes
+  one entry not two, and Save on an edited recipe can no longer overwrite a
+  different recipe after another row was removed (if the recipe is gone the
+  edit is saved as a new one).
+- **Brand toggles keep brands disabled in another tab.** Turning a brand on or
+  off rebuilds the list from storage and changes only that brand.
+- **A failed reset says so.** If storage refuses the reset, Settings shows the
+  "save failed" notice instead of appearing to succeed.
+- **One confirmation runs only the action it showed.** Opening a second
+  confirmation cancels the first, so one Confirm click cannot also run an
+  earlier action.
+
 ## Android app
 
 - **Layout clear of system bars, cutouts and the keyboard.** The WebView is now
