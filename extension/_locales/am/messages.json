@@ -917,6 +917,24 @@
   "exportErrorNotice": {
     "message": "FitShield የመጠባበቂያ ፋይሉን ማስቀመጥ አልቻለም። በዚህ አሳሽ ውስጥ ውርዶች እንደተፈቀዱ ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።"
   },
+  "exportCsvLabel": {
+    "message": "እንደ ተመን ሉህ (CSV) ላክ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "የስታትስቲክስ ታሪክ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ብጁ ጣቢያዎች (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "የስታትስቲክስ ታሪክ እና ብጁ ጣቢያዎች ብቻ። ሙሉ መጠባበቂያ ለማግኘት ውሂብ እና ቅንብሮችን ላክ ይጠቀሙ።"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ተቀምጧል።"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield የተመን ሉህ ፋይሉን ማስቀመጥ አልቻለም። በዚህ አሳሽ ውስጥ ውርዶች እንደተፈቀዱ ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።"
+  },
   "importCancelledNotice": {
     "message": "ማስመጣት ተሰርዟል። ምንም አልተለወጠም።"
   },

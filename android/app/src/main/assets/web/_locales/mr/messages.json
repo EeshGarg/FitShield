@@ -932,6 +932,24 @@
   "exportErrorNotice": {
     "message": "FitShield बॅकअप फाइल सेव्ह करू शकले नाही. या ब्राउझरमध्ये डाउनलोडला परवानगी आहे का ते तपासा, मग पुन्हा प्रयत्न करा."
   },
+  "exportCsvLabel": {
+    "message": "स्प्रेडशीट (CSV) म्हणून निर्यात करा"
+  },
+  "exportCsvHistoryButton": {
+    "message": "आकडेवारीचा इतिहास (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "सानुकूल साइट्स (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "फक्त आकडेवारीचा इतिहास आणि सानुकूल साइट्स. संपूर्ण बॅकअपसाठी \"डेटा आणि सेटिंग्ज निर्यात करा\" वापरा."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 सेव्ह केली."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield स्प्रेडशीट फाइल सेव्ह करू शकले नाही. या ब्राउझरमध्ये डाउनलोडला परवानगी आहे का ते तपासा, मग पुन्हा प्रयत्न करा."
+  },
   "importCancelledNotice": {
     "message": "आयात रद्द केले. काहीही बदललेले नाही."
   },

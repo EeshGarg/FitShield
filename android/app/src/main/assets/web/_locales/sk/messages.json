@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield nemohol uložiť súbor zálohy. Skontrolujte, či sú v tomto prehliadači povolené sťahovania, a skúste to znova."
   },
+  "exportCsvLabel": {
+    "message": "Exportovať ako tabuľku (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "História štatistík (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Vlastné weby (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Iba história štatistík a vlastné weby. Na úplnú zálohu použite „Exportovať údaje a nastavenia“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Uložené: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nemohol uložiť súbor tabuľky. Skontrolujte, či sú v tomto prehliadači povolené sťahovania, a skúste to znova."
+  },
   "importCancelledNotice": {
     "message": "Importovanie bolo zrušené. Nič sa nezmenilo."
   },

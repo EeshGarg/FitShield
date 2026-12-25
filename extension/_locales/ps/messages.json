@@ -884,6 +884,24 @@
   "exportErrorNotice": {
     "message": "FitShield د بیک اپ فایل ذخیره نه کړای شو. وګورئ چې په دې براوزر کې ډاونلوډونه اجازه لري، بیا بیا هڅه وکړئ."
   },
+  "exportCsvLabel": {
+    "message": "د سپریډشیټ (CSV) په توګه صادر کړئ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "د احصایې تاریخچه (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "دودیز سایټونه (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "یوازې د احصایې تاریخچه او دودیز سایټونه. د بشپړ بیک اپ لپاره \"ډاټا او تنظیمات صادر کړئ\" وکاروئ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ذخیره شو."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield د سپریډشیټ فایل ذخیره نه کړای شو. وګورئ چې په دې براوزر کې ډاونلوډونه اجازه لري، بیا بیا هڅه وکړئ."
+  },
   "importCancelledNotice": {
     "message": "واردول لغوه شو. هیڅ شی بدل نه شو."
   },

@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield tidak dapat menyimpan fail sandaran. Semak bahawa muat turun dibenarkan dalam pelayar ini, kemudian cuba lagi."
   },
+  "exportCsvLabel": {
+    "message": "Eksport sebagai hamparan (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Sejarah statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Tapak tersuai (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Hanya sejarah statistik dan tapak tersuai. Gunakan \"Eksport data dan tetapan\" untuk sandaran penuh."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 disimpan."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield tidak dapat menyimpan fail hamparan. Semak bahawa muat turun dibenarkan dalam pelayar ini, kemudian cuba lagi."
+  },
   "importCancelledNotice": {
     "message": "Import dibatalkan. Tiada apa-apa yang diubah."
   },

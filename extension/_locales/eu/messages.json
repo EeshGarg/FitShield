@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShieldek ezin izan du babeskopia-fitxategia gorde. Egiaztatu deskargak baimenduta daudela nabigatzaile honetan eta saiatu berriro."
   },
+  "exportCsvLabel": {
+    "message": "Esportatu kalkulu-orri gisa (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Estatistiken historia (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Gune pertsonalizatuak (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Estatistiken historia eta gune pertsonalizatuak soilik. Erabili «Esportatu datuak eta ezarpenak» babeskopia osoa egiteko."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 gorde da."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShieldek ezin izan du kalkulu-orriaren fitxategia gorde. Egiaztatu deskargak baimenduta daudela nabigatzaile honetan eta saiatu berriro."
+  },
   "importCancelledNotice": {
     "message": "Inportazioa bertan behera utzi da. Ez da ezer aldatu."
   },

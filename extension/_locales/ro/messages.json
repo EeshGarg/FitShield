@@ -668,6 +668,24 @@
   "exportErrorNotice": {
     "message": "FitShield nu a putut salva fișierul de rezervă. Verifică dacă descărcările sunt permise în acest browser și încearcă din nou."
   },
+  "exportCsvLabel": {
+    "message": "Exportă ca foaie de calcul (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Istoricul statisticilor (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Site-uri personalizate (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Doar istoricul statisticilor și site-urile personalizate. Folosește „Exportă datele și setările” pentru o copie de rezervă completă."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 a fost salvat."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nu a putut salva fișierul foii de calcul. Verifică dacă descărcările sunt permise în acest browser și încearcă din nou."
+  },
   "importCancelledNotice": {
     "message": "Importul a fost anulat. Nu s-a modificat nimic."
   },

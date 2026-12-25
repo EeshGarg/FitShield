@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield kunde inte spara säkerhetskopian. Kontrollera att nedladdningar är tillåtna i den här webbläsaren och försök igen."
   },
+  "exportCsvLabel": {
+    "message": "Exportera som kalkylblad (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikhistorik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Egna webbplatser (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Endast statistikhistorik och egna webbplatser. Använd \"Exportera data och inställningar\" för en fullständig säkerhetskopia."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 sparades."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kunde inte spara kalkylbladsfilen. Kontrollera att nedladdningar är tillåtna i den här webbläsaren och försök igen."
+  },
   "importCancelledNotice": {
     "message": "Importen avbröts. Inget har ändrats."
   },

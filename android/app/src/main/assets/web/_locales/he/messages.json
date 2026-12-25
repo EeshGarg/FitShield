@@ -932,6 +932,24 @@
   "exportErrorNotice": {
     "message": "FitShield לא הצליח לשמור את קובץ הגיבוי. ודאו שההורדות מותרות בדפדפן הזה ונסו שוב."
   },
+  "exportCsvLabel": {
+    "message": "ייצוא כגיליון אלקטרוני (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "היסטוריית סטטיסטיקה (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "אתרים מותאמים אישית (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "היסטוריית הסטטיסטיקה והאתרים המותאמים אישית בלבד. לגיבוי מלא השתמשו ב\"ייצוא נתונים והגדרות\"."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "‏$1 נשמר."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield לא הצליח לשמור את קובץ הגיליון האלקטרוני. ודאו שההורדות מותרות בדפדפן הזה ונסו שוב."
+  },
   "importCancelledNotice": {
     "message": "הייבוא בוטל. דבר לא השתנה."
   },

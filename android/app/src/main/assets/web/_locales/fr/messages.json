@@ -734,6 +734,24 @@
   "exportErrorNotice": {
     "message": "FitShield n'a pas pu enregistrer le fichier de sauvegarde. Vérifiez que les téléchargements sont autorisés dans ce navigateur, puis réessayez."
   },
+  "exportCsvLabel": {
+    "message": "Exporter sous forme de feuille de calcul (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historique des statistiques (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sites personnalisés (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Uniquement l'historique des statistiques et les sites personnalisés. Utilisez « Exporter les données et paramètres » pour une sauvegarde complète."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 enregistré."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield n'a pas pu enregistrer le fichier de la feuille de calcul. Vérifiez que les téléchargements sont autorisés dans ce navigateur, puis réessayez."
+  },
   "importCancelledNotice": {
     "message": "Importation annulée. Rien n'a été modifié."
   },

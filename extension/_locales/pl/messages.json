@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield nie mógł zapisać pliku kopii zapasowej. Sprawdź, czy pobieranie jest dozwolone w tej przeglądarce, i spróbuj ponownie."
   },
+  "exportCsvLabel": {
+    "message": "Eksportuj jako arkusz (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historia statystyk (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Własne witryny (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Tylko historia statystyk i własne witryny. Aby utworzyć pełną kopię zapasową, użyj opcji „Eksportuj dane i ustawienia”."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Zapisano: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nie mógł zapisać pliku arkusza. Sprawdź, czy pobieranie jest dozwolone w tej przeglądarce, i spróbuj ponownie."
+  },
   "importCancelledNotice": {
     "message": "Importowanie anulowane. Nic nie zostało zmienione."
   },

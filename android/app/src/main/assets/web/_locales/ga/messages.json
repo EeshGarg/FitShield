@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "Níorbh fhéidir le FitShield an comhad cúltaca a shábháil. Seiceáil go bhfuil íoslódálacha ceadaithe sa bhrabhsálaí seo, ansin bain triail eile as."
   },
+  "exportCsvLabel": {
+    "message": "Easpórtáil mar scarbhileog (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Stair staitisticí (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Suíomhanna saincheaptha (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Stair staitisticí agus suíomhanna saincheaptha amháin. Úsáid \"Easpórtáil sonraí agus socruithe\" le haghaidh cúltaca iomlán."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Sábháladh $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "Níorbh fhéidir le FitShield comhad na scarbhileoige a shábháil. Seiceáil go bhfuil íoslódálacha ceadaithe sa bhrabhsálaí seo, ansin bain triail eile as."
+  },
   "importCancelledNotice": {
     "message": "Cealaíodh an t-allmhairiú. Níor athraíodh aon rud."
   },

@@ -935,6 +935,24 @@
   "exportErrorNotice": {
     "message": "لم يتمكن FitShield من حفظ ملف النسخة الاحتياطية. تأكد من السماح بالتنزيلات في هذا المتصفح ثم حاول مرة أخرى."
   },
+  "exportCsvLabel": {
+    "message": "التصدير كجدول بيانات (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "سجل الإحصاءات (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "المواقع المخصصة (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "سجل الإحصاءات والمواقع المخصصة فقط. استخدم «تصدير البيانات والإعدادات» للحصول على نسخة احتياطية كاملة."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "تم حفظ $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "لم يتمكن FitShield من حفظ ملف جدول البيانات. تأكد من السماح بالتنزيلات في هذا المتصفح ثم حاول مرة أخرى."
+  },
   "importCancelledNotice": {
     "message": "تم إلغاء الاستيراد. لم يتغير أي شيء."
   },

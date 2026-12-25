@@ -881,6 +881,24 @@
   "exportErrorNotice": {
     "message": "FitShield teu bisa nyimpen koropak cadangan. Pariksa yén undeuran diidinan dina pangotéh ieu, teras cobian deui."
   },
+  "exportCsvLabel": {
+    "message": "Ékspor salaku lembar sebar (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Sajarah statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Loka khusus (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Ngan sajarah statistik jeung loka khusus. Paké \"Ékspor data sareng setélan\" pikeun cadangan lengkep."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 geus disimpen."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield teu bisa nyimpen koropak lembar sebar. Pariksa yén undeuran diidinan dina pangotéh ieu, teras cobian deui."
+  },
   "importCancelledNotice": {
     "message": "Impor dibatalkeun. Teu aya nu robah."
   },

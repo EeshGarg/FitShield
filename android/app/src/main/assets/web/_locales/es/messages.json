@@ -746,6 +746,24 @@
   "exportErrorNotice": {
     "message": "FitShield no pudo guardar el archivo de copia de seguridad. Comprueba que las descargas estén permitidas en este navegador e inténtalo de nuevo."
   },
+  "exportCsvLabel": {
+    "message": "Exportar como hoja de cálculo (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historial de estadísticas (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sitios personalizados (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Solo el historial de estadísticas y los sitios personalizados. Usa «Exportar datos y ajustes» para una copia de seguridad completa."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Se guardó $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield no pudo guardar el archivo de la hoja de cálculo. Comprueba que las descargas estén permitidas en este navegador e inténtalo de nuevo."
+  },
   "importCancelledNotice": {
     "message": "Importación cancelada. No se cambió nada."
   },

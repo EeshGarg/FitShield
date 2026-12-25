@@ -932,6 +932,24 @@
   "exportErrorNotice": {
     "message": "FitShield બેકઅપ ફાઇલ સાચવી શક્યું નહીં. આ બ્રાઉઝરમાં ડાઉનલોડની મંજૂરી છે કે નહીં તે તપાસો, પછી ફરી પ્રયાસ કરો."
   },
+  "exportCsvLabel": {
+    "message": "સ્પ્રેડશીટ (CSV) તરીકે નિકાસ કરો"
+  },
+  "exportCsvHistoryButton": {
+    "message": "આંકડાનો ઇતિહાસ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "કસ્ટમ સાઇટ્સ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "ફક્ત આંકડાનો ઇતિહાસ અને કસ્ટમ સાઇટ્સ. સંપૂર્ણ બેકઅપ માટે \"ડેટા અને સેટિંગ્સ નિકાસ કરો\" વાપરો."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 સાચવ્યું."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield સ્પ્રેડશીટ ફાઇલ સાચવી શક્યું નહીં. આ બ્રાઉઝરમાં ડાઉનલોડની મંજૂરી છે કે નહીં તે તપાસો, પછી ફરી પ્રયાસ કરો."
+  },
   "importCancelledNotice": {
     "message": "આયાત રદ કરી. કંઈ બદલાયું નથી."
   },

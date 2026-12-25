@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShield ei saanud varukoopia faili salvestada. Veendu, et allalaadimised on selles brauseris lubatud, ja proovi uuesti."
   },
+  "exportCsvLabel": {
+    "message": "Ekspordi arvutustabelina (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikaajalugu (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Kohandatud saidid (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Ainult statistikaajalugu ja kohandatud saidid. Täieliku varukoopia jaoks kasuta valikut „Ekspordi andmed ja sätted“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 salvestatud."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ei saanud arvutustabeli faili salvestada. Veendu, et allalaadimised on selles brauseris lubatud, ja proovi uuesti."
+  },
   "importCancelledNotice": {
     "message": "Importimine tühistati. Midagi ei muudetud."
   },

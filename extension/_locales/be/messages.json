@@ -605,6 +605,24 @@
   "exportErrorNotice": {
     "message": "FitShield не змог захаваць файл рэзервовай копіі. Праверце, ці дазволены загрузкі ў гэтым браўзеры, і паспрабуйце яшчэ раз."
   },
+  "exportCsvLabel": {
+    "message": "Экспартаваць як электронную табліцу (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Гісторыя статыстыкі (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Свае сайты (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Толькі гісторыя статыстыкі і свае сайты. Для поўнай рэзервовай копіі выкарыстоўвайце «Экспартаваць даныя і налады»."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Захавана: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield не змог захаваць файл электроннай табліцы. Праверце, ці дазволены загрузкі ў гэтым браўзеры, і паспрабуйце яшчэ раз."
+  },
   "importCancelledNotice": {
     "message": "Імпарт скасаваны. Нічога не змянілася."
   },

@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "A FitShield nem tudta elmenteni a biztonsági mentés fájlját. Ellenőrizd, hogy engedélyezve vannak-e a letöltések ebben a böngészőben, majd próbáld újra."
   },
+  "exportCsvLabel": {
+    "message": "Exportálás táblázatként (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statisztikai előzmények (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Egyéni webhelyek (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Csak a statisztikai előzmények és az egyéni webhelyek. Teljes biztonsági mentéshez használd az „Adatok és beállítások exportálása” lehetőséget."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Mentve: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "A FitShield nem tudta elmenteni a táblázatfájlt. Ellenőrizd, hogy engedélyezve vannak-e a letöltések ebben a böngészőben, majd próbáld újra."
+  },
   "importCancelledNotice": {
     "message": "Az importálás megszakítva. Semmi sem változott."
   },

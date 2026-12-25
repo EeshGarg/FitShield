@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield zaxira faylni saqlay olmadi. Ushbu brauzerda yuklab olishga ruxsat berilganini tekshiring va qayta urinib ko‘ring."
   },
+  "exportCsvLabel": {
+    "message": "Elektron jadval (CSV) sifatida eksport qilish"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistika tarixi (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Maxsus saytlar (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Faqat statistika tarixi va maxsus saytlar. To‘liq zaxira nusxa uchun «Ma'lumotlar va sozlamalarni eksport qilish» dan foydalaning."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 saqlandi."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield elektron jadval faylini saqlay olmadi. Ushbu brauzerda yuklab olishga ruxsat berilganini tekshiring va qayta urinib ko‘ring."
+  },
   "importCancelledNotice": {
     "message": "Import bekor qilindi. Hech narsa o‘zgarmadi."
   },

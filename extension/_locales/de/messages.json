@@ -944,6 +944,24 @@
   "exportErrorNotice": {
     "message": "FitShield konnte die Sicherungsdatei nicht speichern. Prüfe, ob Downloads in diesem Browser erlaubt sind, und versuche es erneut."
   },
+  "exportCsvLabel": {
+    "message": "Als Tabelle exportieren (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikverlauf (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eigene Seiten (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Nur Statistikverlauf und eigene Seiten. Für eine vollständige Sicherung nutze „Daten & Einstellungen exportieren“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 gespeichert."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield konnte die Tabellendatei nicht speichern. Prüfe, ob Downloads in diesem Browser erlaubt sind, und versuche es erneut."
+  },
   "importCancelledNotice": {
     "message": "Importieren abgebrochen. Es wurde nichts geändert."
   },

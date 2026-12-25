@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield нөөцлөх файлыг хадгалж чадсангүй. Энэ хөтөч дээр татаж авахыг зөвшөөрсөн эсэхийг шалгаад дахин оролдоно уу."
   },
+  "exportCsvLabel": {
+    "message": "Хүснэгт (CSV) болгон экспортлох"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Статистикийн түүх (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Тусгай сайтууд (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Зөвхөн статистикийн түүх болон тусгай сайтууд. Бүрэн нөөцлөхийн тулд «Өгөгдөл ба тохиргоог экспортлох»-г ашиглана уу."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 хадгалагдлаа."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield хүснэгтийн файлыг хадгалж чадсангүй. Энэ хөтөч дээр татаж авахыг зөвшөөрсөн эсэхийг шалгаад дахин оролдоно уу."
+  },
   "importCancelledNotice": {
     "message": "Импортыг цуцаллаа. Юу ч өөрчлөгдөөгүй."
   },

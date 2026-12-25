@@ -659,6 +659,24 @@
   "exportErrorNotice": {
     "message": "FitShield kon het back-upbestand niet opslaan. Controleer of downloads zijn toegestaan in deze browser en probeer het opnieuw."
   },
+  "exportCsvLabel": {
+    "message": "Exporteren als spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistiekengeschiedenis (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eigen sites (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Alleen statistiekengeschiedenis en eigen sites. Gebruik \"Gegevens en instellingen exporteren\" voor een volledige back-up."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 opgeslagen."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kon het spreadsheetbestand niet opslaan. Controleer of downloads zijn toegestaan in deze browser en probeer het opnieuw."
+  },
   "importCancelledNotice": {
     "message": "Importeren geannuleerd. Er is niets gewijzigd."
   },

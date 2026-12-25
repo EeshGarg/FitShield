@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield ma setax isalva l-fajl tal-backup. Iċċekkja li t-tniżżil huwa permess f'dan il-brawżer, imbagħad erġa' pprova."
   },
+  "exportCsvLabel": {
+    "message": "Esporta bħala spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Storja tal-istatistika (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Siti personalizzati (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Biss l-istorja tal-istatistika u siti personalizzati. Uża \"Esporta d-data u l-issettjar\" għal backup sħiħ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Issejvjat $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ma setax isalva l-fajl tal-spreadsheet. Iċċekkja li t-tniżżil huwa permess f'dan il-brawżer, imbagħad erġa' pprova."
+  },
   "importCancelledNotice": {
     "message": "L-importazzjoni ġiet ikkanċellata. Ma nbidel xejn."
   },

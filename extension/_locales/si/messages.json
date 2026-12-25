@@ -926,6 +926,24 @@
   "exportErrorNotice": {
     "message": "FitShield හට උපස්ථ ගොනුව සුරැකිය නොහැකි විය. මෙම බ්‍රවුසරයේ බාගැනීම් ඉඩ දී ඇත්දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න."
   },
+  "exportCsvLabel": {
+    "message": "ස්ප්‍රෙඩ්ෂීට් (CSV) ලෙස නිර්යාත කරන්න"
+  },
+  "exportCsvHistoryButton": {
+    "message": "සංඛ්‍යාලේඛන ඉතිහාසය (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "අභිරුචි අඩවි (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "සංඛ්‍යාලේඛන ඉතිහාසය සහ අභිරුචි අඩවි පමණි. සම්පූර්ණ උපස්ථයක් සඳහා \"දත්ත සහ සැකසීම් නිර්යාත කරන්න\" භාවිත කරන්න."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 සුරකින ලදී."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield හට ස්ප්‍රෙඩ්ෂීට් ගොනුව සුරැකිය නොහැකි විය. මෙම බ්‍රවුසරයේ බාගැනීම් ඉඩ දී ඇත්දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න."
+  },
   "importCancelledNotice": {
     "message": "ආනයනය අවලංගු කරන ලදී. කිසිවක් වෙනස් කර නැත."
   },

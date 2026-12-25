@@ -941,6 +941,24 @@
   "exportErrorNotice": {
     "message": "FitShield haikuweza kuhifadhi faili ya nakala rudufu. Hakikisha upakuaji unaruhusiwa kwenye kivinjari hiki, kisha ujaribu tena."
   },
+  "exportCsvLabel": {
+    "message": "Hamisha kama lahajedwali (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historia ya takwimu (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Tovuti maalum (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Historia ya takwimu na tovuti maalum pekee. Tumia \"Hamisha data na mipangilio\" kwa nakala rudufu kamili."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 imehifadhiwa."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield haikuweza kuhifadhi faili ya lahajedwali. Hakikisha upakuaji unaruhusiwa kwenye kivinjari hiki, kisha ujaribu tena."
+  },
   "importCancelledNotice": {
     "message": "Uingizaji umeghairiwa. Hakuna kilichobadilishwa."
   },

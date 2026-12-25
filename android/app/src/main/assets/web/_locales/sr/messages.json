@@ -605,6 +605,24 @@
   "exportErrorNotice": {
     "message": "FitShield није могао да сачува датотеку резервне копије. Проверите да ли су преузимања дозвољена у овом прегледачу и покушајте поново."
   },
+  "exportCsvLabel": {
+    "message": "Извези као табелу (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Историја статистике (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Прилагођени сајтови (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Само историја статистике и прилагођени сајтови. За потпуну резервну копију користите „Извези податке и подешавања“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Сачувано: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield није могао да сачува датотеку табеле. Проверите да ли су преузимања дозвољена у овом прегледачу и покушајте поново."
+  },
   "importCancelledNotice": {
     "message": "Увоз је отказан. Ништа није промењено."
   },

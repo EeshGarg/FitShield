@@ -749,6 +749,24 @@
   "exportErrorNotice": {
     "message": "FitShield가 백업 파일을 저장하지 못했습니다. 이 브라우저에서 다운로드가 허용되어 있는지 확인한 뒤 다시 시도하세요."
   },
+  "exportCsvLabel": {
+    "message": "스프레드시트(CSV)로 내보내기"
+  },
+  "exportCsvHistoryButton": {
+    "message": "통계 기록 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "사용자 지정 사이트 (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "통계 기록과 사용자 지정 사이트만 포함됩니다. 전체 백업에는 '데이터 및 설정 내보내기'를 사용하세요."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1을(를) 저장했습니다."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield가 스프레드시트 파일을 저장하지 못했습니다. 이 브라우저에서 다운로드가 허용되어 있는지 확인한 뒤 다시 시도하세요."
+  },
   "importCancelledNotice": {
     "message": "가져오기를 취소했습니다. 아무것도 변경되지 않았습니다."
   },

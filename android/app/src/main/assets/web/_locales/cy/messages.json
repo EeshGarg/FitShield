@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "Methodd FitShield gadw'r ffeil gopi wrth gefn. Gwiriwch fod lawrlwythiadau wedi'u caniatáu yn y porwr hwn, yna rhowch gynnig arall arni."
   },
+  "exportCsvLabel": {
+    "message": "Allforio fel taenlen (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Hanes ystadegau (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Safleoedd personol (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Hanes ystadegau a safleoedd personol yn unig. Defnyddiwch \"Allforio data a gosodiadau\" ar gyfer copi wrth gefn llawn."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Wedi cadw $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "Methodd FitShield gadw'r ffeil taenlen. Gwiriwch fod lawrlwythiadau wedi'u caniatáu yn y porwr hwn, yna rhowch gynnig arall arni."
+  },
   "importCancelledNotice": {
     "message": "Mewnforio wedi'i ganslo. Ni newidiwyd dim."
   },

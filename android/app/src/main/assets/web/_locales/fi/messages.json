@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield ei voinut tallentaa varmuuskopiotiedostoa. Tarkista, että lataukset on sallittu tässä selaimessa, ja yritä uudelleen."
   },
+  "exportCsvLabel": {
+    "message": "Vie taulukkona (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Tilastohistoria (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Omat sivustot (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Vain tilastohistoria ja omat sivustot. Käytä täyteen varmuuskopioon toimintoa ”Vie tiedot ja asetukset”."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 tallennettu."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ei voinut tallentaa taulukkotiedostoa. Tarkista, että lataukset on sallittu tässä selaimessa, ja yritä uudelleen."
+  },
   "importCancelledNotice": {
     "message": "Tuonti peruttiin. Mitään ei muutettu."
   },

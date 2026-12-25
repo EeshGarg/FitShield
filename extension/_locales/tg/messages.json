@@ -902,6 +902,24 @@
   "exportErrorNotice": {
     "message": "FitShield файли нусхаи эҳтиётиро захира карда натавонист. Санҷед, ки боргирӣ дар ин браузер иҷозат дода шудааст ва бори дигар кӯшиш кунед."
   },
+  "exportCsvLabel": {
+    "message": "Содирот ҳамчун ҷадвал (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Таърихи омор (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Сайтҳои фармоишӣ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Танҳо таърихи омор ва сайтҳои фармоишӣ. Барои нусхаи эҳтиётии пурра «Содироти маълумот ва танзимот»-ро истифода баред."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 захира шуд."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield файли ҷадвалро захира карда натавонист. Санҷед, ки боргирӣ дар ин браузер иҷозат дода шудааст ва бори дигар кӯшиш кунед."
+  },
   "importCancelledNotice": {
     "message": "Воридот бекор карда шуд. Ҳеҷ чиз тағйир наёфт."
   },

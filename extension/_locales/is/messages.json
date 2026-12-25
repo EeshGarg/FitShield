@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield gat ekki vistað afritunarskrána. Athugaðu að niðurhal sé leyft í þessum vafra og reyndu aftur."
   },
+  "exportCsvLabel": {
+    "message": "Flytja út sem töflureikni (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Tölfræðisaga (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sérsniðnar síður (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Aðeins tölfræðisaga og sérsniðnar síður. Notaðu „Flytja út gögn og stillingar“ fyrir fullt afrit."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 vistað."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield gat ekki vistað töflureiknisskrána. Athugaðu að niðurhal sé leyft í þessum vafra og reyndu aftur."
+  },
   "importCancelledNotice": {
     "message": "Hætt var við innflutning. Engu var breytt."
   },

@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield ব্যাকআপ ফাইলটি সংরক্ষণ করতে পারেনি। এই ব্রাউজারে ডাউনলোড অনুমোদিত আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।"
   },
+  "exportCsvLabel": {
+    "message": "স্প্রেডশিট (CSV) হিসেবে এক্সপোর্ট করুন"
+  },
+  "exportCsvHistoryButton": {
+    "message": "পরিসংখ্যানের ইতিহাস (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "কাস্টম সাইট (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "শুধু পরিসংখ্যানের ইতিহাস ও কাস্টম সাইট। সম্পূর্ণ ব্যাকআপের জন্য \"ডেটা ও সেটিংস এক্সপোর্ট করুন\" ব্যবহার করুন।"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 সংরক্ষণ করা হয়েছে।"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield স্প্রেডশিট ফাইলটি সংরক্ষণ করতে পারেনি। এই ব্রাউজারে ডাউনলোড অনুমোদিত আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।"
+  },
   "importCancelledNotice": {
     "message": "ইমপোর্ট বাতিল হয়েছে। কিছুই পরিবর্তন হয়নি।"
   },

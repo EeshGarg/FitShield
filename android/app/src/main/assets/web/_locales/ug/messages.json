@@ -818,6 +818,24 @@
   "exportErrorNotice": {
     "message": "FitShield زاپاس ھۆججەتنى ساقلىيالمىدى. بۇ توركۆرگۈدە چۈشۈرۈشكە يول قويۇلغانلىقىنى تەكشۈرۈپ، قايتا سىناڭ."
   },
+  "exportCsvLabel": {
+    "message": "ئېلېكترونلۇق جەدۋەل (CSV) سۈپىتىدە چىقىرىش"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ستاتىستىكا تارىخى (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ئىختىيارى بېكەتلەر (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "پەقەت ستاتىستىكا تارىخى ۋە ئىختىيارى بېكەتلەر. تولۇق زاپاس ئۈچۈن «سانلىق مەلۇمات ۋە تەڭشەكلەرنى چىقىرىش» نى ئىشلىتىڭ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ساقلاندى."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ئېلېكترونلۇق جەدۋەل ھۆججىتىنى ساقلىيالمىدى. بۇ توركۆرگۈدە چۈشۈرۈشكە يول قويۇلغانلىقىنى تەكشۈرۈپ، قايتا سىناڭ."
+  },
   "importCancelledNotice": {
     "message": "ئەكىرىش ئەمەلدىن قالدۇرۇلدى. ھېچ نەرسە ئۆزگەرمىدى."
   },

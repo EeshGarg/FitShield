@@ -743,6 +743,24 @@
   "exportErrorNotice": {
     "message": "FitShield 無法儲存備份檔案。請檢查此瀏覽器是否允許下載，然後再試一次。"
   },
+  "exportCsvLabel": {
+    "message": "匯出為試算表 (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "統計記錄 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "自訂網站 (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "僅包含統計記錄和自訂網站。如需完整備份，請使用「匯出資料與設定」。"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "已儲存 $1。"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield 無法儲存試算表檔案。請檢查此瀏覽器是否允許下載，然後再試一次。"
+  },
   "importCancelledNotice": {
     "message": "已取消匯入。未變更任何內容。"
   },

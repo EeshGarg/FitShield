@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield kunne ikke lagre sikkerhetskopifilen. Kontroller at nedlastinger er tillatt i denne nettleseren, og prøv igjen."
   },
+  "exportCsvLabel": {
+    "message": "Eksporter som regneark (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikkhistorikk (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Egne nettsteder (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Bare statistikkhistorikk og egne nettsteder. Bruk «Eksporter data og innstillinger» for en full sikkerhetskopi."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 er lagret."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kunne ikke lagre regnearkfilen. Kontroller at nedlastinger er tillatt i denne nettleseren, og prøv igjen."
+  },
   "importCancelledNotice": {
     "message": "Importen ble avbrutt. Ingenting er endret."
   },
