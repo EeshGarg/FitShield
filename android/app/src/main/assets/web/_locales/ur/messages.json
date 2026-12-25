@@ -654,7 +654,7 @@
     "message": "فیکٹری ری سیٹ"
   },
   "factoryResetHint": {
-    "message": "سب کچھ مٹا کر FitShield کو نئی تنصیب کی طرح کر دیں۔"
+    "message": "ترتیبات، اعدادوشمار اور تھیم مٹا دیتا ہے۔ حدیں آدھی رات تک نافذ رہتی ہیں۔"
   },
   "confirmCancelButton": {
     "message": "منسوخ"
@@ -669,7 +669,7 @@
     "message": "تھیم اور ظاہری شکل کو طے شدہ تاریک موڈ پر ری سیٹ کریں؟"
   },
   "confirmFactoryReset": {
-    "message": "FitShield کو فیکٹری ری سیٹ کریں؟ یہ اس آلے کی تمام ترتیبات، حسب ضرورت سائٹس اور اعدادوشمار مٹا دیتا ہے۔ اسے واپس نہیں کیا جا سکتا۔"
+    "message": "FitShield کو فیکٹری ری سیٹ کریں؟ یہ اس آلے کی تمام ترتیبات، حسب ضرورت سائٹس اور اعدادوشمار مٹا دیتا ہے۔ حدیں آدھی رات تک نافذ رہتی ہیں۔ اسے واپس نہیں کیا جا سکتا۔"
   },
   "confirmRemoveCustomSite": {
     "message": "کیا $1 کو اپنی حسب ضرورت سائٹس سے ہٹانا ہے؟"
@@ -932,6 +932,24 @@
   "exportErrorNotice": {
     "message": "FitShield بیک اپ فائل محفوظ نہیں کر سکا۔ دیکھیں کہ اس براؤزر میں ڈاؤن لوڈز کی اجازت ہے، پھر دوبارہ کوشش کریں۔"
   },
+  "exportCsvLabel": {
+    "message": "اسپریڈشیٹ (CSV) کے طور پر برآمد کریں"
+  },
+  "exportCsvHistoryButton": {
+    "message": "اعدادوشمار کی تاریخ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "حسب ضرورت سائٹس (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "صرف اعدادوشمار کی تاریخ اور حسب ضرورت سائٹس۔ مکمل بیک اپ کے لیے \"ڈیٹا اور ترتیبات برآمد کریں\" استعمال کریں۔"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 محفوظ ہو گئی۔"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield اسپریڈشیٹ فائل محفوظ نہیں کر سکا۔ دیکھیں کہ اس براؤزر میں ڈاؤن لوڈز کی اجازت ہے، پھر دوبارہ کوشش کریں۔"
+  },
   "importCancelledNotice": {
     "message": "درآمد منسوخ کر دی گئی۔ کچھ بھی تبدیل نہیں ہوا۔"
   },
@@ -997,5 +1015,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "آپ کی محفوظ کردہ ترتیبات پڑھی نہیں جا سکیں۔ ڈیفالٹ دکھائی جا رہی ہیں۔"
+  },
+  "backupPassphraseLabel": {
+    "message": "پاس فریز"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "اس بیک اپ کو خفیہ کرنے کے لیے پاس فریز منتخب کریں۔ FitShield اسے بازیافت نہیں کر سکتا۔ اگر آپ اسے کھو دیں تو بیک اپ نہیں کھل سکے گا۔"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "یہ بیک اپ خفیہ کردہ ہے۔ اس کا پاس فریز درج کریں۔"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "پاس فریز درج کریں۔"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "پاس فریز غلط ہے، یا فائل خراب ہے۔ کچھ بھی تبدیل نہیں ہوا۔"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "وہ خفیہ کردہ بیک اپ خراب ہے۔ کچھ بھی تبدیل نہیں ہوا۔"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "وہ خفیہ کردہ بیک اپ FitShield کے کسی مختلف ورژن نے بنایا تھا۔ FitShield کو اپ ڈیٹ کریں، پھر دوبارہ کوشش کریں۔"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "یہاں خفیہ کاری دستیاب نہیں ہے۔"
+  },
+  "backupEncryptToggle": {
+    "message": "اس بیک اپ کو پاس فریز سے خفیہ کریں"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "پاس فریز کی تصدیق کریں"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دونوں پاس فریز مماثل نہیں ہیں۔"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "اس پاس فریز میں ایسا حرف ہے جسے انکوڈ نہیں کیا جا سکتا۔ کوئی دوسرا پاس فریز استعمال کریں۔"
+  },
+  "androidRecapNotRecorded": {
+    "message": "اس آلے پر ریکارڈ نہیں ہوا"
+  },
+  "androidRecapCopy": {
+    "message": "خلاصہ کاپی کریں"
+  },
+  "popupRecapCopyFailed": {
+    "message": "خلاصہ کاپی نہیں ہو سکا۔ اوپر دیے گئے اعداد منتخب کریں اور انہیں کاپی کریں۔"
   }
 }

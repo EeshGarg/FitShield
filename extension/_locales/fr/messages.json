@@ -453,7 +453,7 @@
     "message": "Réinitialisation d'usine"
   },
   "factoryResetHint": {
-    "message": "Tout effacer et remettre FitShield à neuf."
+    "message": "Efface vos réglages, statistiques et thème. Les limites restent en vigueur jusqu'à minuit."
   },
   "confirmCancelButton": {
     "message": "Annuler"
@@ -462,13 +462,13 @@
     "message": "Confirmer"
   },
   "confirmResetBlocking": {
-    "message": "Réinitialiser tous les réglages de blocage ? Votre thème, langue et stats sont conservés."
+    "message": "Réinitialiser tous les réglages de blocage ? Votre thème, langue et statistiques sont conservés."
   },
   "confirmResetAppearance": {
     "message": "Réinitialiser le thème et l'apparence au mode sombre par défaut ?"
   },
   "confirmFactoryReset": {
-    "message": "Réinitialiser FitShield d'usine ? Cela efface tous les réglages, sites personnalisés et stats de cet appareil. Action irréversible."
+    "message": "Réinitialiser FitShield d'usine ? Cela efface tous les réglages, sites personnalisés et statistiques de cet appareil. Les limites restent en vigueur jusqu'à minuit. Action irréversible."
   },
   "confirmRemoveCustomSite": {
     "message": "Retirer $1 de vos sites personnalisés ?"
@@ -734,6 +734,24 @@
   "exportErrorNotice": {
     "message": "FitShield n'a pas pu enregistrer le fichier de sauvegarde. Vérifiez que les téléchargements sont autorisés dans ce navigateur, puis réessayez."
   },
+  "exportCsvLabel": {
+    "message": "Exporter sous forme de feuille de calcul (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historique des statistiques (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sites personnalisés (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Uniquement l'historique des statistiques et les sites personnalisés. Utilisez « Exporter les données et paramètres » pour une sauvegarde complète."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 enregistré."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield n'a pas pu enregistrer le fichier de la feuille de calcul. Vérifiez que les téléchargements sont autorisés dans ce navigateur, puis réessayez."
+  },
   "importCancelledNotice": {
     "message": "Importation annulée. Rien n'a été modifié."
   },
@@ -802,5 +820,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Impossible de lire vos paramètres enregistrés. Les paramètres par défaut sont affichés."
+  },
+  "backupPassphraseLabel": {
+    "message": "Phrase secrète"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Choisissez une phrase secrète pour chiffrer cette sauvegarde. FitShield ne peut pas la récupérer. Si vous la perdez, la sauvegarde ne pourra pas être ouverte."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Cette sauvegarde est chiffrée. Saisissez sa phrase secrète."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Saisissez une phrase secrète."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Phrase secrète incorrecte, ou fichier endommagé. Rien n'a été modifié."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Cette sauvegarde chiffrée est endommagée. Rien n'a été modifié."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Cette sauvegarde chiffrée a été créée par une autre version de FitShield. Mettez FitShield à jour, puis réessayez."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Le chiffrement n'est pas disponible ici."
+  },
+  "backupEncryptToggle": {
+    "message": "Chiffrer cette sauvegarde avec une phrase secrète"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmer la phrase secrète"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Les deux phrases secrètes ne correspondent pas."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Cette phrase secrète contient un caractère qui ne peut pas être encodé. Utilisez une autre phrase secrète."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Non enregistré sur cet appareil"
+  },
+  "androidRecapCopy": {
+    "message": "Copier le récapitulatif"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Impossible de copier le récapitulatif. Sélectionnez les chiffres ci-dessus et copiez-les."
   }
 }

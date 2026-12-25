@@ -66,4 +66,66 @@ internal object StatsStore {
                 .apply()
             true
         }
+
+    /**
+     * Add one to [field] in today's row of `stats.history` (device-local day),
+     * preserving every other key under `stats`. Read-modify-write under [LOCK];
+     * dropped when a reset happened after [observedGeneration]. Corrupt stored
+     * history is sanitized, never allowed to wipe the rest of the object.
+     */
+    fun recordHistory(
+        prefs: SharedPreferences,
+        field: String,
+        observedGeneration: Long = generation,
+        zone: java.time.ZoneId = java.time.ZoneId.systemDefault(),
+        nowMs: Long = System.currentTimeMillis()
+    ): Boolean = recordHistory(prefs, listOf(field), observedGeneration, zone, nowMs)
+
+    /** Largest unparseable `stats` string kept as `stats.corrupt`; bigger is not overwritten at all. */
+    const val MAX_CORRUPT_BACKUP_CHARS = 262_144
+
+    /**
+     * Add one to each of [fields] in today's row in a single locked write, so a
+     * reset can never land between them. If the stored `stats` value cannot be
+     * parsed, its exact bytes are kept under `stats.corrupt` (newest only) before
+     * the fresh object replaces it; a value too large to keep is left untouched
+     * and the tick is dropped (refusing to write is safer than discarding data).
+     */
+    fun recordHistory(
+        prefs: SharedPreferences,
+        fields: List<String>,
+        observedGeneration: Long = generation,
+        zone: java.time.ZoneId = java.time.ZoneId.systemDefault(),
+        nowMs: Long = System.currentTimeMillis()
+    ): Boolean = synchronized(LOCK) {
+        if (observedGeneration != generation) return false
+        val stored = prefs.getString("stats", null)
+        var preserve: String? = null
+        val stats = if (stored.isNullOrEmpty()) JSONObject() else try { JSONObject(stored) } catch (e: Exception) {
+            if (stored.length > MAX_CORRUPT_BACKUP_CHARS) return false
+            preserve = stored
+            JSONObject()
+        }
+        val raw = stats.optJSONArray("history")
+        val parsed = ArrayList<Any?>()
+        if (raw != null) for (i in 0 until raw.length()) {
+            val o = raw.optJSONObject(i) ?: continue
+            val m = HashMap<String, Any?>()
+            o.keys().forEach { k -> m[k] = o.opt(k) }
+            parsed.add(m)
+        }
+        val today = StatsHistoryRules.dayKey(nowMs, zone)
+        val rows = StatsHistoryRules.incrementAll(StatsHistoryRules.sanitize(parsed), today, fields)
+        val out = org.json.JSONArray()
+        rows.forEach { r ->
+            val o = JSONObject().put("day", r.day)
+            r.counts.forEach { (k, v) -> o.put(k, v) }
+            out.put(o)
+        }
+        stats.put("history", out)
+        val edit = prefs.edit()
+        if (preserve != null) edit.putString("stats.corrupt", preserve)
+        edit.putString("stats", stats.toString()).apply()
+        true
+    }
 }

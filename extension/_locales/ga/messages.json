@@ -381,7 +381,7 @@
     "message": "Athshocrú monarchan"
   },
   "factoryResetHint": {
-    "message": "Scrios gach rud agus cuir FitShield ar ais go suiteáil úr."
+    "message": "Scriosann sé do shocruithe, staitisticí agus téama. Fanann teorainneacha i bhfeidhm go meán oíche."
   },
   "confirmCancelButton": {
     "message": "Cealaigh"
@@ -396,7 +396,7 @@
     "message": "Athshocraigh an téama agus an chuma go dtí an mód dorcha réamhshocraithe?"
   },
   "confirmFactoryReset": {
-    "message": "Athshocrú monarchan FitShield? Scriosann sé seo gach socrú, suíomh saincheaptha agus staitistic ar an ngléas seo. Ní féidir é a chealú."
+    "message": "Athshocrú monarchan FitShield? Scriosann sé seo gach socrú, suíomh saincheaptha agus staitistic ar an ngléas seo. Fanann teorainneacha i bhfeidhm go meán oíche. Ní féidir é a chealú."
   },
   "confirmRemoveCustomSite": {
     "message": "Bain $1 de do shuíomhanna saincheaptha?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "Níorbh fhéidir le FitShield an comhad cúltaca a shábháil. Seiceáil go bhfuil íoslódálacha ceadaithe sa bhrabhsálaí seo, ansin bain triail eile as."
   },
+  "exportCsvLabel": {
+    "message": "Easpórtáil mar scarbhileog (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Stair staitisticí (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Suíomhanna saincheaptha (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Stair staitisticí agus suíomhanna saincheaptha amháin. Úsáid \"Easpórtáil sonraí agus socruithe\" le haghaidh cúltaca iomlán."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Sábháladh $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "Níorbh fhéidir le FitShield comhad na scarbhileoige a shábháil. Seiceáil go bhfuil íoslódálacha ceadaithe sa bhrabhsálaí seo, ansin bain triail eile as."
+  },
   "importCancelledNotice": {
     "message": "Cealaíodh an t-allmhairiú. Níor athraíodh aon rud."
   },
@@ -733,5 +751,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Níorbh fhéidir do shocruithe sábháilte a léamh. Á dtaispeáint na réamhshocruithe."
+  },
+  "backupPassphraseLabel": {
+    "message": "Pasfhrása"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Roghnaigh pasfhrása chun an cúltaca seo a chriptiú. Ní féidir le FitShield é a aisghabháil. Má chailleann tú é, ní féidir an cúltaca a oscailt."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Tá an cúltaca seo criptithe. Cuir isteach a phasfhrása."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Cuir isteach pasfhrása."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pasfhrása mícheart, nó tá an comhad damáistithe. Níor athraíodh aon rud."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Tá an cúltaca criptithe sin damáistithe. Níor athraíodh aon rud."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Rinne leagan eile de FitShield an cúltaca criptithe sin. Nuashonraigh FitShield, ansin bain triail eile as."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Níl criptiú ar fáil anseo."
+  },
+  "backupEncryptToggle": {
+    "message": "Criptigh an cúltaca seo le pasfhrása"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Deimhnigh an pasfhrása"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Ní hionann an dá phasfhrása."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Tá carachtar sa phasfhrása sin nach féidir a ionchódú. Úsáid pasfhrása eile."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Níor taifeadadh ar an ngléas seo"
+  },
+  "androidRecapCopy": {
+    "message": "Cóipeáil an achoimre"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Níorbh fhéidir an achoimre a chóipeáil. Roghnaigh na figiúirí thuas agus cóipeáil iad."
   }
 }

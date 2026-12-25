@@ -1424,16 +1424,49 @@
     return out;
   }
 
-  function normalizeStatHistory(value) {
-    return (Array.isArray(value) ? value : [])
-      .map((entry) => {
-        if (!isPlainObject(entry) || typeof entry.day !== "string") {
-          return null;
-        }
+  // The latest day a stored row may carry: tomorrow, local. A forward-skewed
+  // clock once wrote rows (2099...) that sorted last, were never pruned and
+  // evicted real days when the list filled. One day of slack covers timezone
+  // travel and a clock that is a little fast.
+  function latestHistoryDay(now) {
+    const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
+    const next = new Date(at);
+    next.setDate(next.getDate() + 1);
+    return localDayKey(next);
+  }
 
-        return { day: entry.day.slice(0, 10), ...normalizeStatTotals(entry) };
-      })
-      .filter(Boolean)
+  // Duplicate day rows SUM (no data loss), matching Android's sanitize. When
+  // `now` is given (READ paths: recap, display), rows later than tomorrow are
+  // excluded. Write paths omit it: a backward clock jump makes the user's real
+  // rows look "future", and a write must never delete rows based on the clock.
+  function normalizeStatHistory(value, now) {
+    const limit = now === undefined ? null : latestHistoryDay(now);
+    const byDay = new Map();
+
+    (Array.isArray(value) ? value : []).forEach((entry) => {
+      if (!isPlainObject(entry) || typeof entry.day !== "string") {
+        return;
+      }
+
+      const day = entry.day.slice(0, 10);
+
+      if (limit !== null && /^\d{4}-\d{2}-\d{2}$/.test(day) && day > limit) {
+        return;
+      }
+
+      const totals = normalizeStatTotals(entry);
+      const into = byDay.get(day);
+
+      if (into) {
+        STAT_EVENTS.forEach((event) => {
+          into[event] = Math.min(MAX_STAT_TOTAL, into[event] + totals[event]);
+        });
+      } else {
+        byDay.set(day, { day, ...totals });
+      }
+    });
+
+    return Array.from(byDay.values())
       .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
       .slice(-MAX_HISTORY_DAYS);
   }
@@ -1490,7 +1523,7 @@
    */
   function weeklyRecap(stats, now) {
     const source = safeObject(stats);
-    const history = normalizeStatHistory(source.history);
+    const history = normalizeStatHistory(source.history, now === undefined ? Date.now() : now);
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
 
     const days = [];
@@ -1691,12 +1724,24 @@
   };
 
   function cleanText(value, max) {
-    return str(value == null ? "" : value)
-      // Control characters have no place in a recipe name and can break logs.
-      .replace(/[\u0000-\u001f\u007f]/g, " ")
+    const text = str(value == null ? "" : value)
+      // C0, DEL and C1 controls become spaces.
+      .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+      // Bidi controls and invisible format characters go; ZWJ/ZWNJ stay (Persian, emoji).
+      .replace(/[\u061C\u180E\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\u206A-\u206F\uFEFF]/g, "")
+      // Tag characters smuggle invisible ASCII: kept only in an emoji tag sequence (flags).
+      .replace(/(\u{1F3F4}[\u{E0020}-\u{E007E}]+\u{E007F})|[\u{E0000}-\u{E007F}]/gu, (m, seq) => seq || "")
       .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, max);
+      .trim();
+
+    if (!(text.length > max)) {
+      return text;
+    }
+
+    // Cut without a lone surrogate, half a tag sequence or a trailing space.
+    let out = text.slice(0, Math.max(0, max)).replace(/[\ud800-\udbff]$/, "");
+    out = out.replace(/(?:\u{1F3F4})?[\u{E0020}-\u{E007E}]+$/u, "");
+    return out.replace(/[\u200C\u200D\s]+$/, "");
   }
 
   /**
@@ -2034,7 +2079,10 @@
         .toLowerCase();
 
       if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) {
-        return host;
+        // A real hostname is at most 253 characters. Longer is bounded by
+        // truncating the host itself (never falling back to the raw input, which
+        // could still carry a path or token), so the redaction guarantee holds.
+        return host.length > 253 ? cleanText(host, 120) : host;
       }
 
       // Anything carrying a scheme, a path, a query, or a fragment is a URL,
@@ -2657,6 +2705,7 @@
     normalizePassLedger,
     evaluatePassLimit,
     resolvePassLimits,
+    isPassLimitPairShape,
     normalizePassLimitPending,
     appendPassLedger,
     isSaneClock,

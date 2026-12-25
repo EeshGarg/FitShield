@@ -651,7 +651,7 @@
     "message": "ফ্যাক্টরি রিসেট"
   },
   "factoryResetHint": {
-    "message": "সব মুছে FitShield-কে নতুন ইনস্টলের মতো করুন।"
+    "message": "আপনার সেটিংস, পরিসংখ্যান ও থিম মুছুন। সীমা মধ্যরাত পর্যন্ত কার্যকর থাকবে।"
   },
   "confirmCancelButton": {
     "message": "বাতিল"
@@ -666,7 +666,7 @@
     "message": "থিম ও চেহারা ডিফল্ট ডার্ক মোডে রিসেট করবেন?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield ফ্যাক্টরি রিসেট করবেন? এটি এই ডিভাইসের সব সেটিংস, কাস্টম সাইট ও পরিসংখ্যান মুছে দেবে। এটি পূর্বাবস্থায় ফেরানো যায় না।"
+    "message": "FitShield ফ্যাক্টরি রিসেট করবেন? এটি এই ডিভাইসের সব সেটিংস, কাস্টম সাইট ও পরিসংখ্যান মুছে দেবে। সীমা মধ্যরাত পর্যন্ত কার্যকর থাকবে। এটি পূর্বাবস্থায় ফেরানো যায় না।"
   },
   "confirmRemoveCustomSite": {
     "message": "আপনার কাস্টম সাইট থেকে $1 সরাবেন?"
@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield ব্যাকআপ ফাইলটি সংরক্ষণ করতে পারেনি। এই ব্রাউজারে ডাউনলোড অনুমোদিত আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।"
   },
+  "exportCsvLabel": {
+    "message": "স্প্রেডশিট (CSV) হিসেবে এক্সপোর্ট করুন"
+  },
+  "exportCsvHistoryButton": {
+    "message": "পরিসংখ্যানের ইতিহাস (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "কাস্টম সাইট (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "শুধু পরিসংখ্যানের ইতিহাস ও কাস্টম সাইট। সম্পূর্ণ ব্যাকআপের জন্য \"ডেটা ও সেটিংস এক্সপোর্ট করুন\" ব্যবহার করুন।"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 সংরক্ষণ করা হয়েছে।"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield স্প্রেডশিট ফাইলটি সংরক্ষণ করতে পারেনি। এই ব্রাউজারে ডাউনলোড অনুমোদিত আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।"
+  },
   "importCancelledNotice": {
     "message": "ইমপোর্ট বাতিল হয়েছে। কিছুই পরিবর্তন হয়নি।"
   },
@@ -994,5 +1012,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "আপনার সংরক্ষিত সেটিংস পড়া যায়নি। ডিফল্ট দেখানো হচ্ছে।"
+  },
+  "backupPassphraseLabel": {
+    "message": "পাসফ্রেজ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "এই ব্যাকআপ এনক্রিপ্ট করতে একটি পাসফ্রেজ বেছে নিন। FitShield এটি পুনরুদ্ধার করতে পারে না। হারিয়ে ফেললে ব্যাকআপ খোলা যাবে না।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "এই ব্যাকআপ এনক্রিপ্ট করা। এর পাসফ্রেজ লিখুন।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "একটি পাসফ্রেজ লিখুন।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "পাসফ্রেজ ভুল, অথবা ফাইলটি ক্ষতিগ্রস্ত। কিছুই পরিবর্তন করা হয়নি।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ওই এনক্রিপ্ট করা ব্যাকআপ ক্ষতিগ্রস্ত। কিছুই পরিবর্তন করা হয়নি।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ওই এনক্রিপ্ট করা ব্যাকআপ FitShield-এর ভিন্ন সংস্করণে তৈরি। FitShield আপডেট করে আবার চেষ্টা করুন।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "এখানে এনক্রিপশন উপলব্ধ নেই।"
+  },
+  "backupEncryptToggle": {
+    "message": "একটি পাসফ্রেজ দিয়ে এই ব্যাকআপ এনক্রিপ্ট করুন"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "পাসফ্রেজ নিশ্চিত করুন"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "দুটি পাসফ্রেজ মেলেনি।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ওই পাসফ্রেজে এমন একটি অক্ষর আছে যা এনকোড করা যায় না। অন্য একটি পাসফ্রেজ ব্যবহার করুন।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "এই ডিভাইসে রেকর্ড করা হয়নি"
+  },
+  "androidRecapCopy": {
+    "message": "সারসংক্ষেপ কপি করুন"
+  },
+  "popupRecapCopyFailed": {
+    "message": "সারসংক্ষেপ কপি করা যায়নি। উপরের সংখ্যাগুলো নির্বাচন করে কপি করুন।"
   }
 }

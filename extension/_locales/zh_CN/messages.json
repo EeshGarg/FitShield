@@ -471,7 +471,7 @@
     "message": "恢复出厂"
   },
   "factoryResetHint": {
-    "message": "清除一切，让 FitShield 回到全新安装状态。"
+    "message": "清除设置、统计和主题。上限会保持有效直到午夜。"
   },
   "confirmCancelButton": {
     "message": "取消"
@@ -486,7 +486,7 @@
     "message": "将主题和外观重置为默认深色模式？"
   },
   "confirmFactoryReset": {
-    "message": "将 FitShield 恢复出厂设置？这会清除本设备上的所有设置、自定义网站和统计。无法撤销。"
+    "message": "将 FitShield 恢复出厂设置？这会清除本设备上的所有设置、自定义网站和统计。上限会保持有效直到午夜。无法撤销。"
   },
   "confirmRemoveCustomSite": {
     "message": "要将 $1 从你的自定义网站中移除吗？"
@@ -755,6 +755,24 @@
   "exportErrorNotice": {
     "message": "FitShield 无法保存备份文件。请检查此浏览器是否允许下载，然后重试。"
   },
+  "exportCsvLabel": {
+    "message": "导出为电子表格 (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "统计历史 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "自定义网站 (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "仅包含统计历史和自定义网站。如需完整备份，请使用“导出数据和设置”。"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "已保存 $1。"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield 无法保存电子表格文件。请检查此浏览器是否允许下载，然后重试。"
+  },
   "importCancelledNotice": {
     "message": "已取消导入。未更改任何内容。"
   },
@@ -820,5 +838,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "无法读取你保存的设置。正在显示默认设置。"
+  },
+  "backupPassphraseLabel": {
+    "message": "密码短语"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "请选择一个密码短语来加密此备份。FitShield 无法找回它。如果丢失，备份将无法打开。"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "此备份已加密。请输入其密码短语。"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "请输入密码短语。"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "密码短语错误，或文件已损坏。未做任何更改。"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "该加密备份已损坏。未做任何更改。"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "该加密备份由其他版本的 FitShield 创建。请更新 FitShield，然后重试。"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "此处不支持加密。"
+  },
+  "backupEncryptToggle": {
+    "message": "使用密码短语加密此备份"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "确认密码短语"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "两次输入的密码短语不一致。"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "该密码短语包含无法编码的字符。请使用其他密码短语。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "未在此设备上记录"
+  },
+  "androidRecapCopy": {
+    "message": "复制摘要"
+  },
+  "popupRecapCopyFailed": {
+    "message": "无法复制摘要。请选中上方的数字后自行复制。"
   }
 }

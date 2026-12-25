@@ -375,7 +375,7 @@
     "message": "Fabrieksreset"
   },
   "factoryResetHint": {
-    "message": "Wis alles en zet FitShield terug naar een verse installatie."
+    "message": "Wist je instellingen, statistieken en thema. Limieten blijven gelden tot middernacht."
   },
   "confirmCancelButton": {
     "message": "Annuleren"
@@ -384,13 +384,13 @@
     "message": "Bevestigen"
   },
   "confirmResetBlocking": {
-    "message": "Alle blokkeerinstellingen resetten? Je thema, taal en stats blijven behouden."
+    "message": "Alle blokkeerinstellingen resetten? Je thema, taal en statistieken blijven behouden."
   },
   "confirmResetAppearance": {
     "message": "Thema en weergave terugzetten naar de standaard donkere modus?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield fabrieksreset uitvoeren? Dit wist alle instellingen, eigen sites en stats op dit apparaat. Dit kan niet ongedaan worden gemaakt."
+    "message": "FitShield fabrieksreset uitvoeren? Dit wist alle instellingen, eigen sites en statistieken op dit apparaat. Limieten blijven gelden tot middernacht. Dit kan niet ongedaan worden gemaakt."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 verwijderen uit je eigen sites?"
@@ -659,6 +659,24 @@
   "exportErrorNotice": {
     "message": "FitShield kon het back-upbestand niet opslaan. Controleer of downloads zijn toegestaan in deze browser en probeer het opnieuw."
   },
+  "exportCsvLabel": {
+    "message": "Exporteren als spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistiekengeschiedenis (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eigen sites (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Alleen statistiekengeschiedenis en eigen sites. Gebruik \"Gegevens en instellingen exporteren\" voor een volledige back-up."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 opgeslagen."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kon het spreadsheetbestand niet opslaan. Controleer of downloads zijn toegestaan in deze browser en probeer het opnieuw."
+  },
   "importCancelledNotice": {
     "message": "Importeren geannuleerd. Er is niets gewijzigd."
   },
@@ -727,5 +745,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Je opgeslagen instellingen konden niet worden gelezen. De standaardinstellingen worden getoond."
+  },
+  "backupPassphraseLabel": {
+    "message": "Wachtzin"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Kies een wachtzin om deze back-up te versleutelen. FitShield kan die niet herstellen. Als je hem kwijtraakt, kan de back-up niet worden geopend."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Deze back-up is versleuteld. Voer de wachtzin ervan in."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Voer een wachtzin in."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Verkeerde wachtzin, of het bestand is beschadigd. Er is niets gewijzigd."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Die versleutelde back-up is beschadigd. Er is niets gewijzigd."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Die versleutelde back-up is gemaakt door een andere versie van FitShield. Werk FitShield bij en probeer het opnieuw."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Versleuteling is hier niet beschikbaar."
+  },
+  "backupEncryptToggle": {
+    "message": "Deze back-up versleutelen met een wachtzin"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Wachtzin bevestigen"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "De twee wachtzinnen komen niet overeen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Die wachtzin bevat een teken dat niet kan worden gecodeerd. Gebruik een andere wachtzin."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Niet vastgelegd op dit apparaat"
+  },
+  "androidRecapCopy": {
+    "message": "Overzicht kopiëren"
+  },
+  "popupRecapCopyFailed": {
+    "message": "De samenvatting kon niet worden gekopieerd. Selecteer de cijfers hierboven en kopieer ze."
   }
 }

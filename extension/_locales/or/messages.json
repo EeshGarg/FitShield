@@ -579,7 +579,7 @@
     "message": "ଫ୍ୟାକ୍ଟରୀ ରିସେଟ୍"
   },
   "factoryResetHint": {
-    "message": "ସବୁକିଛି ବିଲୋପ କରି FitShield କୁ ନୂତନ ସ୍ଥାପନା ପରି କରନ୍ତୁ।"
+    "message": "ସେଟିଂସ, ପରିସଂଖ୍ୟାନ ଓ ଥିମ ବିଲୋପ କରେ। ସୀମା ମଧ୍ୟରାତ୍ରି ପର୍ଯ୍ୟନ୍ତ ଲାଗୁ ରହେ।"
   },
   "confirmCancelButton": {
     "message": "ବାତିଲ୍"
@@ -594,7 +594,7 @@
     "message": "ଥିମ ଓ ରୂପକୁ ଡିଫଲ୍ଟ ଡାର୍କ ମୋଡକୁ ରିସେଟ୍ କରିବେ?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield କୁ ଫ୍ୟାକ୍ଟରୀ ରିସେଟ୍ କରିବେ? ଏହା ଏହି ଡିଭାଇସର ସମସ୍ତ ସେଟିଂସ, କଷ୍ଟମ୍ ସାଇଟ୍ ଓ ପରିସଂଖ୍ୟାନ ବିଲୋପ କରେ। ଏହାକୁ ପୂର୍ବବତ୍ କରାଯାଇପାରିବ ନାହିଁ।"
+    "message": "FitShield କୁ ଫ୍ୟାକ୍ଟରୀ ରିସେଟ୍ କରିବେ? ଏହା ଏହି ଡିଭାଇସର ସମସ୍ତ ସେଟିଂସ, କଷ୍ଟମ୍ ସାଇଟ୍ ଓ ପରିସଂଖ୍ୟାନ ବିଲୋପ କରେ। ସୀମା ମଧ୍ୟରାତ୍ରି ପର୍ଯ୍ୟନ୍ତ ଲାଗୁ ରହେ। ଏହାକୁ ପୂର୍ବବତ୍ କରାଯାଇପାରିବ ନାହିଁ।"
   },
   "confirmRemoveCustomSite": {
     "message": "$1 କୁ ଆପଣଙ୍କ କଷ୍ଟମ୍ ସାଇଟ୍ରୁ ହଟାଇବେ?"
@@ -839,6 +839,24 @@
   "exportErrorNotice": {
     "message": "FitShield ବ୍ୟାକଅପ୍ ଫାଇଲ୍ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ଏହି ବ୍ରାଉଜରରେ ଡାଉନଲୋଡ୍ ଅନୁମତି ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
   },
+  "exportCsvLabel": {
+    "message": "ସ୍ପ୍ରେଡସିଟ୍ (CSV) ଭାବେ ରପ୍ତାନି କରନ୍ତୁ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ପରିସଂଖ୍ୟାନ ଇତିହାସ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "କଷ୍ଟମ୍ ସାଇଟ୍ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "କେବଳ ପରିସଂଖ୍ୟାନ ଇତିହାସ ଓ କଷ୍ଟମ୍ ସାଇଟ୍। ସମ୍ପୂର୍ଣ୍ଣ ବ୍ୟାକଅପ୍ ପାଇଁ \"ଡାଟା ଓ ସେଟିଂସ୍ ରପ୍ତାନି କରନ୍ତୁ\" ବ୍ୟବହାର କରନ୍ତୁ।"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ସେଭ୍ ହେଲା।"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ସ୍ପ୍ରେଡସିଟ୍ ଫାଇଲ୍ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ଏହି ବ୍ରାଉଜରରେ ଡାଉନଲୋଡ୍ ଅନୁମତି ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
   "importCancelledNotice": {
     "message": "ଆମଦାନି ବାତିଲ୍ ହେଲା। କିଛି ବଦଳି ନାହିଁ।"
   },
@@ -904,5 +922,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ଆପଣଙ୍କ ସଂରକ୍ଷିତ ସେଟିଂସମୂହ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ଡିଫଲ୍ଟ ଦେଖାଯାଉଛି।"
+  },
+  "backupPassphraseLabel": {
+    "message": "ପାସଫ୍ରେଜ୍"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ଏହି ବ୍ୟାକଅପ୍‌କୁ ଏନକ୍ରିପ୍ଟ କରିବାକୁ ଏକ ପାସଫ୍ରେଜ୍ ବାଛନ୍ତୁ। FitShield ଏହାକୁ ପୁନରୁଦ୍ଧାର କରିପାରିବ ନାହିଁ। ହରାଇଲେ ବ୍ୟାକଅପ୍ ଖୋଲିହେବ ନାହିଁ।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ଏହି ବ୍ୟାକଅପ୍ ଏନକ୍ରିପ୍ଟ ହୋଇଛି। ଏହାର ପାସଫ୍ରେଜ୍ ଲେଖନ୍ତୁ।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ଏକ ପାସଫ୍ରେଜ୍ ଲେଖନ୍ତୁ।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ପାସଫ୍ରେଜ୍ ଭୁଲ, କିମ୍ବା ଫାଇଲ୍ କ୍ଷତିଗ୍ରସ୍ତ। କିଛି ବଦଳିନାହିଁ।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ସେହି ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ବ୍ୟାକଅପ୍ କ୍ଷତିଗ୍ରସ୍ତ। କିଛି ବଦଳିନାହିଁ।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ସେହି ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ବ୍ୟାକଅପ୍ FitShield ର ଅନ୍ୟ ଏକ ସଂସ୍କରଣ ଦ୍ୱାରା ତିଆରି ହୋଇଥିଲା। FitShield ଅପଡେଟ୍ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ଏଠାରେ ଏନକ୍ରିପ୍ସନ୍ ଉପଲବ୍ଧ ନାହିଁ।"
+  },
+  "backupEncryptToggle": {
+    "message": "ଏହି ବ୍ୟାକଅପ୍‌କୁ ପାସଫ୍ରେଜ୍ ସହିତ ଏନକ୍ରିପ୍ଟ କରନ୍ତୁ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ପାସଫ୍ରେଜ୍ ନିଶ୍ଚିତ କରନ୍ତୁ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ଦୁଇଟି ପାସଫ୍ରେଜ୍ ମେଳ ଖାଉନାହିଁ।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ସେହି ପାସଫ୍ରେଜ୍‌ରେ ଏନକୋଡ୍ କରାଯାଇପାରିବ ନାହିଁ ଏପରି ଏକ ଅକ୍ଷର ଅଛି। ଅନ୍ୟ ଏକ ପାସଫ୍ରେଜ୍ ବ୍ୟବହାର କରନ୍ତୁ।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ଏହି ଡିଭାଇସରେ ରେକର୍ଡ ହୋଇନାହିଁ"
+  },
+  "androidRecapCopy": {
+    "message": "ସାରାଂଶ କପି କରନ୍ତୁ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "ସାରାଂଶ କପି କରାଯାଇପାରିଲା ନାହିଁ। ଉପରର ସଂଖ୍ୟାଗୁଡ଼ିକୁ ଚୟନ କରି କପି କରନ୍ତୁ।"
   }
 }

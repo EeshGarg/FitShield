@@ -381,7 +381,7 @@
     "message": "Fabriekherstel"
   },
   "factoryResetHint": {
-    "message": "Vee alles uit en stel FitShield terug na ’n vars installasie."
+    "message": "Vee jou instellings, statistiek en tema uit. Beperkings bly tot middernag van krag."
   },
   "confirmCancelButton": {
     "message": "Kanselleer"
@@ -396,7 +396,7 @@
     "message": "Herstel die tema en voorkoms na die verstek donker modus?"
   },
   "confirmFactoryReset": {
-    "message": "Fabriekherstel FitShield? Dit vee alle instellings, pasgemaakte werwe en statistiek op hierdie toestel uit. Dit kan nie ongedaan gemaak word nie."
+    "message": "Fabriekherstel FitShield? Dit vee alle instellings, pasgemaakte werwe en statistiek op hierdie toestel uit. Beperkings bly tot middernag van krag. Dit kan nie ongedaan gemaak word nie."
   },
   "confirmRemoveCustomSite": {
     "message": "Verwyder $1 van jou eie werwe?"
@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShield kon nie die rugsteunlêer stoor nie. Kontroleer dat aflaaie in hierdie blaaier toegelaat word en probeer weer."
   },
+  "exportCsvLabel": {
+    "message": "Voer uit as sigblad (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistiekgeskiedenis (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eie werwe (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Net statistiekgeskiedenis en eie werwe. Gebruik Voer data en instellings uit vir 'n volledige rugsteun."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 is gestoor."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kon nie die sigblaanlêer stoor nie. Kontroleer dat aflaaie in hierdie blaaier toegelaat word en probeer weer."
+  },
   "importCancelledNotice": {
     "message": "Invoer gekanselleer. Niks is verander nie."
   },
@@ -730,5 +748,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Kon nie jou gestoorde instellings lees nie. Verstekwaardes word gewys."
+  },
+  "backupPassphraseLabel": {
+    "message": "Wagfrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Kies 'n wagfrase om hierdie rugsteun te enkripteer. FitShield kan dit nie herstel nie. As jy dit verloor, kan die rugsteun nie oopgemaak word nie."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Hierdie rugsteun is geënkripteer. Voer sy wagfrase in."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Voer 'n wagfrase in."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Verkeerde wagfrase, of die lêer is beskadig. Niks is verander nie."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Daardie geënkripteerde rugsteun is beskadig. Niks is verander nie."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Daardie geënkripteerde rugsteun is deur 'n ander weergawe van FitShield gemaak. Werk FitShield op en probeer dan weer."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkripsie is nie hier beskikbaar nie."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripteer hierdie rugsteun met 'n wagfrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bevestig wagfrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Die twee wagfrases stem nie ooreen nie."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Daardie wagfrase bevat 'n karakter wat nie gekodeer kan word nie. Gebruik 'n ander wagfrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nie op hierdie toestel aangeteken nie"
+  },
+  "androidRecapCopy": {
+    "message": "Kopieer opsomming"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kon nie die opsomming kopieer nie. Kies die syfers hierbo en kopieer dit."
   }
 }

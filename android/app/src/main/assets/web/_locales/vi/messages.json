@@ -651,7 +651,7 @@
     "message": "Đặt lại về mặc định gốc"
   },
   "factoryResetHint": {
-    "message": "Xóa mọi thứ và đưa FitShield về như mới cài đặt."
+    "message": "Xóa cài đặt, thống kê và chủ đề. Giới hạn vẫn có hiệu lực đến nửa đêm."
   },
   "confirmCancelButton": {
     "message": "Hủy"
@@ -666,7 +666,7 @@
     "message": "Đặt lại chủ đề và giao diện về chế độ tối mặc định?"
   },
   "confirmFactoryReset": {
-    "message": "Đặt lại FitShield về mặc định gốc? Thao tác này xóa mọi cài đặt, trang tùy chỉnh và thống kê trên thiết bị này. Không thể hoàn tác."
+    "message": "Đặt lại FitShield về mặc định gốc? Thao tác này xóa mọi cài đặt, trang tùy chỉnh và thống kê trên thiết bị này. Giới hạn vẫn có hiệu lực đến nửa đêm. Không thể hoàn tác."
   },
   "confirmRemoveCustomSite": {
     "message": "Xóa $1 khỏi các trang web tùy chỉnh của bạn?"
@@ -932,6 +932,24 @@
   "exportErrorNotice": {
     "message": "FitShield không thể lưu tệp sao lưu. Hãy kiểm tra xem trình duyệt này có cho phép tải xuống không, rồi thử lại."
   },
+  "exportCsvLabel": {
+    "message": "Xuất dưới dạng bảng tính (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Lịch sử thống kê (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Trang web tùy chỉnh (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Chỉ gồm lịch sử thống kê và trang web tùy chỉnh. Hãy dùng \"Xuất dữ liệu và cài đặt\" để sao lưu đầy đủ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Đã lưu $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield không thể lưu tệp bảng tính. Hãy kiểm tra xem trình duyệt này có cho phép tải xuống không, rồi thử lại."
+  },
   "importCancelledNotice": {
     "message": "Đã hủy nhập. Không có gì bị thay đổi."
   },
@@ -1000,5 +1018,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Không thể đọc cài đặt đã lưu của bạn. Đang hiển thị cài đặt mặc định."
+  },
+  "backupPassphraseLabel": {
+    "message": "Cụm mật khẩu"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Chọn một cụm mật khẩu để mã hóa bản sao lưu này. FitShield không thể khôi phục nó. Nếu bạn làm mất, bản sao lưu sẽ không thể mở được."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Bản sao lưu này đã được mã hóa. Hãy nhập cụm mật khẩu của nó."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Hãy nhập cụm mật khẩu."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Cụm mật khẩu sai, hoặc tệp bị hỏng. Không có gì bị thay đổi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Bản sao lưu được mã hóa đó bị hỏng. Không có gì bị thay đổi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Bản sao lưu được mã hóa đó do một phiên bản FitShield khác tạo ra. Hãy cập nhật FitShield rồi thử lại."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Không hỗ trợ mã hóa ở đây."
+  },
+  "backupEncryptToggle": {
+    "message": "Mã hóa bản sao lưu này bằng cụm mật khẩu"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Xác nhận cụm mật khẩu"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Hai cụm mật khẩu không khớp."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Cụm mật khẩu đó chứa một ký tự không thể mã hóa. Hãy dùng cụm mật khẩu khác."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Không được ghi lại trên thiết bị này"
+  },
+  "androidRecapCopy": {
+    "message": "Sao chép bản tóm tắt"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Không thể sao chép bản tóm tắt. Hãy chọn các số liệu ở trên rồi sao chép."
   }
 }

@@ -212,3 +212,20 @@ progress { accent-color: var(--accent); width: 6rem; vertical-align: middle; }
 #fossNav button[aria-current="page"] { color: var(--accent-text); background: var(--accent-soft); }
 #fossNav .fx-dot { position: absolute; top: 8px; inset-inline-end: 22%; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 @media (forced-colors: active) { .fx-card, .fx-stats > div, #fossNav button[aria-current="page"] { border: 1px solid CanvasText; } }
+
+.recap-grid { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 6px 0 8px; font-size: .9rem; }
+.recap-grid dt { color: var(--muted, inherit); margin: 0; }
+.recap-grid dd { margin: 0; font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
+
+/* Backup passphrase dialogs: same glass overlay as the disclosure; no backdrop dismissal. */
+.backup-dialog { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(3,6,10,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); overflow-y: auto; }
+.backup-dialog[hidden] { display: none; }
+.backup-dialog form { max-width: 460px; width: 100%; margin: 0; }
+.backup-dialog h2 { margin: 0 0 8px; }
+.backup-dialog input[type=password] { width: 100%; min-height: 44px; box-sizing: border-box; }
+.backup-dialog .row { flex-wrap: wrap; }
+.backup-dialog .row button { flex: 1 1 140px; }
+.field-error { margin: 6px 0 0; padding-inline-start: 10px; border-inline-start: 3px solid #ff8a80; color: var(--text); font-size: .88rem; }
+.field-error[hidden] { display: none; }
+.backup-dialog input[aria-invalid="true"] { border-color: #ff8a80; }

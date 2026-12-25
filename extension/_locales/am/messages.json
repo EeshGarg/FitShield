@@ -660,7 +660,7 @@
     "message": "የፋብሪካ ዳግም አስጀምር"
   },
   "factoryResetHint": {
-    "message": "ሁሉንም ሰርዝ እና FitShield ወደ አዲስ ጭነት መልስ።"
+    "message": "ቅንብሮችዎን፣ ስታትስቲክስዎን እና ገጽታዎን ይሰርዙ። ገደቦች እስከ እኩለ ሌሊት ድረስ ተግባራዊ ሆነው ይቆያሉ።"
   },
   "confirmCancelButton": {
     "message": "ሰርዝ"
@@ -675,7 +675,7 @@
     "message": "ገጽታውን እና መልክን ወደ ነባሪ ጨለማ ሁነታ ዳግም ይጀምሩ?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield የፋብሪካ ዳግም ይጀምሩ? ይህ በዚህ መሣሪያ ላይ ያሉትን ሁሉንም ቅንብሮች፣ ብጁ ጣቢያዎች እና ስታትስቲክስ ይሰርዛል። መቀልበስ አይቻልም።"
+    "message": "FitShield የፋብሪካ ዳግም ይጀምሩ? ይህ በዚህ መሣሪያ ላይ ያሉትን ሁሉንም ቅንብሮች፣ ብጁ ጣቢያዎች እና ስታትስቲክስ ይሰርዛል። ገደቦች እስከ እኩለ ሌሊት ድረስ ተግባራዊ ሆነው ይቆያሉ። መቀልበስ አይቻልም።"
   },
   "confirmRemoveCustomSite": {
     "message": "$1ን ከብጁ ጣቢያዎችዎ ይወገድ?"
@@ -917,6 +917,24 @@
   "exportErrorNotice": {
     "message": "FitShield የመጠባበቂያ ፋይሉን ማስቀመጥ አልቻለም። በዚህ አሳሽ ውስጥ ውርዶች እንደተፈቀዱ ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።"
   },
+  "exportCsvLabel": {
+    "message": "እንደ ተመን ሉህ (CSV) ላክ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "የስታትስቲክስ ታሪክ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ብጁ ጣቢያዎች (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "የስታትስቲክስ ታሪክ እና ብጁ ጣቢያዎች ብቻ። ሙሉ መጠባበቂያ ለማግኘት ውሂብ እና ቅንብሮችን ላክ ይጠቀሙ።"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ተቀምጧል።"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield የተመን ሉህ ፋይሉን ማስቀመጥ አልቻለም። በዚህ አሳሽ ውስጥ ውርዶች እንደተፈቀዱ ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።"
+  },
   "importCancelledNotice": {
     "message": "ማስመጣት ተሰርዟል። ምንም አልተለወጠም።"
   },
@@ -985,5 +1003,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "የተቀመጡ ቅንብሮችዎን ማንበብ አልተቻለም። ነባሪዎች እየታዩ ነው።"
+  },
+  "backupPassphraseLabel": {
+    "message": "የይለፍ ሐረግ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ይህን ምትኬ ለማመስጠር የይለፍ ሐረግ ይምረጡ። FitShield መልሶ ማግኘት አይችልም። ካጡት ምትኬው ሊከፈት አይችልም።"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ይህ ምትኬ የተመሰጠረ ነው። የይለፍ ሐረጉን ያስገቡ።"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "የይለፍ ሐረግ ያስገቡ።"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "የይለፍ ሐረጉ ትክክል አይደለም፣ ወይም ፋይሉ ተጎድቷል። ምንም አልተቀየረም።"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ያ የተመሰጠረ ምትኬ ተጎድቷል። ምንም አልተቀየረም።"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ያ የተመሰጠረ ምትኬ የተሰራው በተለየ የFitShield ስሪት ነው። FitShieldን ያዘምኑና እንደገና ይሞክሩ።"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ምስጠራ እዚህ አይገኝም።"
+  },
+  "backupEncryptToggle": {
+    "message": "ይህን ምትኬ በይለፍ ሐረግ አመስጥር"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "የይለፍ ሐረጉን ያረጋግጡ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ሁለቱ የይለፍ ሐረጎች አይመሳሰሉም።"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ያ የይለፍ ሐረግ ሊመሰጠር የማይችል ቁምፊ ይዟል። ሌላ የይለፍ ሐረግ ይጠቀሙ።"
+  },
+  "androidRecapNotRecorded": {
+    "message": "በዚህ መሣሪያ ላይ አልተመዘገበም"
+  },
+  "androidRecapCopy": {
+    "message": "ማጠቃለያውን ቅዳ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "ማጠቃለያውን መቅዳት አልተቻለም። ከላይ ያሉትን አሃዞች ይምረጡና ይቅዱ።"
   }
 }

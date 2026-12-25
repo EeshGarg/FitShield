@@ -381,7 +381,7 @@
     "message": "Rūpnīcas atiestatīšana"
   },
   "factoryResetHint": {
-    "message": "Dzēst visu un atjaunot FitShield uz jaunu instalāciju."
+    "message": "Izdzēš iestatījumus, statistiku un motīvu. Ierobežojumi paliek spēkā līdz pusnaktij."
   },
   "confirmCancelButton": {
     "message": "Atcelt"
@@ -396,7 +396,7 @@
     "message": "Atiestatīt motīvu un izskatu uz noklusējuma tumšo režīmu?"
   },
   "confirmFactoryReset": {
-    "message": "Atiestatīt FitShield uz rūpnīcas iestatījumiem? Tas izdzēš visus iestatījumus, pielāgotās vietnes un statistiku šajā ierīcē. To nevar atsaukt."
+    "message": "Atiestatīt FitShield uz rūpnīcas iestatījumiem? Tas izdzēš visus iestatījumus, pielāgotās vietnes un statistiku šajā ierīcē. Ierobežojumi paliek spēkā līdz pusnaktij. To nevar atsaukt."
   },
   "confirmRemoveCustomSite": {
     "message": "Vai noņemt $1 no jūsu pielāgotajām vietnēm?"
@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShield nevarēja saglabāt dublējuma failu. Pārbaudiet, vai šajā pārlūkā ir atļauta lejupielāde, un mēģiniet vēlreiz."
   },
+  "exportCsvLabel": {
+    "message": "Eksportēt kā izklājlapu (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikas vēsture (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Pielāgotas vietnes (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Tikai statistikas vēsture un pielāgotas vietnes. Pilnai dublēšanai izmantojiet “Eksportēt datus un iestatījumus”."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Saglabāts: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nevarēja saglabāt izklājlapas failu. Pārbaudiet, vai šajā pārlūkā ir atļauta lejupielāde, un mēģiniet vēlreiz."
+  },
   "importCancelledNotice": {
     "message": "Imports atcelts. Nekas netika mainīts."
   },
@@ -730,5 +748,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Neizdevās nolasīt jūsu saglabātos iestatījumus. Tiek rādīti noklusējuma iestatījumi."
+  },
+  "backupPassphraseLabel": {
+    "message": "Piekļuves frāze"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Izvēlieties piekļuves frāzi, lai šifrētu šo dublējumu. FitShield to nevar atgūt. Ja to pazaudēsiet, dublējumu nevarēs atvērt."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Šis dublējums ir šifrēts. Ievadiet tā piekļuves frāzi."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ievadiet piekļuves frāzi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Nepareiza piekļuves frāze, vai fails ir bojāts. Nekas netika mainīts."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Šis šifrētais dublējums ir bojāts. Nekas netika mainīts."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Šo šifrēto dublējumu izveidoja cita FitShield versija. Atjauniniet FitShield un mēģiniet vēlreiz."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifrēšana šeit nav pieejama."
+  },
+  "backupEncryptToggle": {
+    "message": "Šifrēt šo dublējumu ar piekļuves frāzi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Apstipriniet piekļuves frāzi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Abas piekļuves frāzes nesakrīt."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Šajā piekļuves frāzē ir rakstzīme, ko nevar kodēt. Izmantojiet citu piekļuves frāzi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Šajā ierīcē nav reģistrēts"
+  },
+  "androidRecapCopy": {
+    "message": "Kopēt kopsavilkumu"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kopsavilkumu neizdevās nokopēt. Atlasiet augstāk redzamos skaitļus un nokopējiet tos."
   }
 }

@@ -462,7 +462,7 @@
     "message": "รีเซ็ตเป็นค่าจากโรงงาน"
   },
   "factoryResetHint": {
-    "message": "ลบทุกอย่างและคืน FitShield เป็นเหมือนเพิ่งติดตั้ง"
+    "message": "ลบการตั้งค่า สถิติ และธีม ขีดจำกัดยังมีผลจนถึงเที่ยงคืน"
   },
   "confirmCancelButton": {
     "message": "ยกเลิก"
@@ -477,7 +477,7 @@
     "message": "รีเซ็ตธีมและรูปลักษณ์เป็นโหมดมืดเริ่มต้นไหม"
   },
   "confirmFactoryReset": {
-    "message": "รีเซ็ต FitShield เป็นค่าจากโรงงานไหม การนี้จะลบการตั้งค่า เว็บไซต์ที่กำหนดเอง และสถิติทั้งหมดบนอุปกรณ์นี้ ไม่สามารถเลิกทำได้"
+    "message": "รีเซ็ต FitShield เป็นค่าจากโรงงานไหม การนี้จะลบการตั้งค่า เว็บไซต์ที่กำหนดเอง และสถิติทั้งหมดบนอุปกรณ์นี้ ขีดจำกัดยังมีผลจนถึงเที่ยงคืน ไม่สามารถเลิกทำได้"
   },
   "confirmRemoveCustomSite": {
     "message": "นำ $1 ออกจากไซต์ที่กำหนดเองของคุณไหม"
@@ -743,6 +743,24 @@
   "exportErrorNotice": {
     "message": "FitShield บันทึกไฟล์สำรองข้อมูลไม่ได้ โปรดตรวจสอบว่าเบราว์เซอร์นี้อนุญาตให้ดาวน์โหลดแล้วลองอีกครั้ง"
   },
+  "exportCsvLabel": {
+    "message": "ส่งออกเป็นสเปรดชีต (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ประวัติสถิติ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ไซต์ที่กำหนดเอง (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "เฉพาะประวัติสถิติและไซต์ที่กำหนดเองเท่านั้น ใช้ \"ส่งออกข้อมูลและการตั้งค่า\" สำหรับการสำรองข้อมูลทั้งหมด"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "บันทึก $1 แล้ว"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield บันทึกไฟล์สเปรดชีตไม่ได้ โปรดตรวจสอบว่าเบราว์เซอร์นี้อนุญาตให้ดาวน์โหลดแล้วลองอีกครั้ง"
+  },
   "importCancelledNotice": {
     "message": "ยกเลิกการนำเข้าแล้ว ไม่มีอะไรเปลี่ยนแปลง"
   },
@@ -808,5 +826,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "อ่านการตั้งค่าที่บันทึกไว้ไม่ได้ กำลังแสดงค่าเริ่มต้น"
+  },
+  "backupPassphraseLabel": {
+    "message": "วลีรหัสผ่าน"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "เลือกวลีรหัสผ่านเพื่อเข้ารหัสข้อมูลสำรองนี้ FitShield กู้คืนวลีรหัสผ่านให้ไม่ได้ หากทำหาย จะเปิดข้อมูลสำรองไม่ได้"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ข้อมูลสำรองนี้ถูกเข้ารหัสไว้ ป้อนวลีรหัสผ่านของข้อมูลสำรอง"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ป้อนวลีรหัสผ่าน"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "วลีรหัสผ่านไม่ถูกต้อง หรือไฟล์เสียหาย ไม่มีอะไรถูกเปลี่ยนแปลง"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ข้อมูลสำรองที่เข้ารหัสนั้นเสียหาย ไม่มีอะไรถูกเปลี่ยนแปลง"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ข้อมูลสำรองที่เข้ารหัสนั้นสร้างโดย FitShield คนละเวอร์ชัน อัปเดต FitShield แล้วลองอีกครั้ง"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ที่นี่ไม่รองรับการเข้ารหัส"
+  },
+  "backupEncryptToggle": {
+    "message": "เข้ารหัสข้อมูลสำรองนี้ด้วยวลีรหัสผ่าน"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ยืนยันวลีรหัสผ่าน"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "วลีรหัสผ่านทั้งสองไม่ตรงกัน"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "วลีรหัสผ่านนั้นมีอักขระที่เข้ารหัสไม่ได้ โปรดใช้วลีรหัสผ่านอื่น"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ไม่ได้บันทึกไว้ในอุปกรณ์นี้"
+  },
+  "androidRecapCopy": {
+    "message": "คัดลอกสรุป"
+  },
+  "popupRecapCopyFailed": {
+    "message": "คัดลอกสรุปไม่ได้ เลือกตัวเลขด้านบนแล้วคัดลอกด้วยตนเอง"
   }
 }

@@ -648,7 +648,7 @@
     "message": "फ्याक्ट्री रिसेट"
   },
   "factoryResetHint": {
-    "message": "सबै मेटाएर FitShield लाई नयाँ इन्स्टल जस्तै बनाउनुहोस्।"
+    "message": "सेटिङ, तथ्याङ्क र थिम मेट्छ। सीमा मध्यरातसम्म लागू रहन्छ।"
   },
   "confirmCancelButton": {
     "message": "रद्द गर्नुहोस्"
@@ -663,7 +663,7 @@
     "message": "थिम र रूप पूर्वनिर्धारित डार्क मोडमा रिसेट गर्ने?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield फ्याक्ट्री रिसेट गर्ने? यसले यो उपकरणका सबै सेटिङ, अनुकूलन साइट र तथ्याङ्क मेटाउँछ। यो उल्टाउन सकिँदैन।"
+    "message": "FitShield फ्याक्ट्री रिसेट गर्ने? यसले यो उपकरणका सबै सेटिङ, अनुकूलन साइट र तथ्याङ्क मेटाउँछ। सीमा मध्यरातसम्म लागू रहन्छ। यो उल्टाउन सकिँदैन।"
   },
   "confirmRemoveCustomSite": {
     "message": "$1 तपाईंका आफू अनुकूल साइटहरूबाट हटाउने?"
@@ -920,6 +920,24 @@
   "exportErrorNotice": {
     "message": "FitShield ले ब्याकअप फाइल सुरक्षित गर्न सकेन। यस ब्राउजरमा डाउनलोडलाई अनुमति छ कि छैन जाँच गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।"
   },
+  "exportCsvLabel": {
+    "message": "स्प्रेडसिट (CSV) को रूपमा निर्यात गर्नुहोस्"
+  },
+  "exportCsvHistoryButton": {
+    "message": "तथ्याङ्कको इतिहास (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "आफू अनुकूल साइटहरू (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "तथ्याङ्कको इतिहास र आफू अनुकूल साइटहरू मात्र। पूर्ण ब्याकअपका लागि \"डेटा र सेटिङहरू निर्यात गर्नुहोस्\" प्रयोग गर्नुहोस्।"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 सुरक्षित गरियो।"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ले स्प्रेडसिट फाइल सुरक्षित गर्न सकेन। यस ब्राउजरमा डाउनलोडलाई अनुमति छ कि छैन जाँच गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।"
+  },
   "importCancelledNotice": {
     "message": "आयात रद्द गरियो। केही पनि परिवर्तन भएन।"
   },
@@ -985,5 +1003,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "तपाईंका सुरक्षित गरिएका सेटिङहरू पढ्न सकिएन। पूर्वनिर्धारित देखाइँदै छ।"
+  },
+  "backupPassphraseLabel": {
+    "message": "पासफ्रेज"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "यो ब्याकअप इन्क्रिप्ट गर्न पासफ्रेज छान्नुहोस्। FitShield ले यसलाई पुनः प्राप्त गर्न सक्दैन। हराएमा ब्याकअप खोल्न सकिँदैन।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "यो ब्याकअप इन्क्रिप्ट गरिएको छ। यसको पासफ्रेज हाल्नुहोस्।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "पासफ्रेज हाल्नुहोस्।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "पासफ्रेज गलत छ, वा फाइल बिग्रिएको छ। केही पनि परिवर्तन गरिएन।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "त्यो इन्क्रिप्ट गरिएको ब्याकअप बिग्रिएको छ। केही पनि परिवर्तन गरिएन।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "त्यो इन्क्रिप्ट गरिएको ब्याकअप FitShield को फरक संस्करणले बनाएको थियो। FitShield अपडेट गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "यहाँ इन्क्रिप्सन उपलब्ध छैन।"
+  },
+  "backupEncryptToggle": {
+    "message": "यो ब्याकअप पासफ्रेजले इन्क्रिप्ट गर्नुहोस्"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "पासफ्रेज पुष्टि गर्नुहोस्"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "दुईवटा पासफ्रेज मिलेनन्।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "त्यो पासफ्रेजमा इन्कोड गर्न नमिल्ने अक्षर छ। अर्को पासफ्रेज प्रयोग गर्नुहोस्।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "यो उपकरणमा रेकर्ड गरिएको छैन"
+  },
+  "androidRecapCopy": {
+    "message": "सारांश कपी गर्नुहोस्"
+  },
+  "popupRecapCopyFailed": {
+    "message": "सारांश कपी गर्न सकिएन। माथिका अङ्कहरू छनोट गरी कपी गर्नुहोस्।"
   }
 }

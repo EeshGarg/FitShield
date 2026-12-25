@@ -323,6 +323,31 @@ private fun passLimitChangeTests() {
             eq(a.limit, 3, "the limit in force is still 3")
             eq(PassLimitChange.applyRaw(a, "3", null, now + MIN)!!, st(3, 0), "back to 3 cancels the pending change")
         }
+        check("PassLimitChange: a Settings reset (both limit keys removed) replaces a held pending loosening with the defaults") {
+            val held = st(5, 30, PassLimitChange.Pending(8, 10, midnight))
+            val a = PassLimitChange.applyRaw(held, "0", null, now)!!
+            val b = PassLimitChange.applyRaw(a, null, "0", now)!!
+            eq(b, st(5, 30, PassLimitChange.Pending(0, 0, midnight)), "in force unchanged, pending is the defaults")
+        }
+        check("PassLimitChange: a reset with in-force 0/0 clears any pending record") {
+            val held = st(0, 0, PassLimitChange.Pending(3, 3, midnight))
+            val a = PassLimitChange.applyRaw(held, "0", null, now)!!
+            val b = PassLimitChange.applyRaw(a, null, "0", now)!!
+            eq(b, st(0, 0), "no pending record")
+        }
+        check("PassLimitChange: a factory reset (limit and cooldown 0/0 in one write) keeps the limits and holds the defaults until midnight") {
+            val a = PassLimitChange.applyRaw(st(3, 30), "0", "0", now)!!
+            eq(a, st(3, 30, PassLimitChange.Pending(0, 0, midnight)), "in force unchanged, defaults pending")
+            eq(PassLimitChange.applyRaw(a, "0", "0", now), a, "a second reset keeps the one pending record")
+            eq(PassLimitChange.settle(a, midnight), st(0, 0), "the defaults take effect at midnight")
+            eq(PassLimitChange.applyRaw(st(0, 0), "0", "0", now), st(0, 0), "nothing in force: no pending record")
+            eq(PassLimitChange.applyRaw(st(3, 30, PassLimitChange.Pending(0, 0, now - HOUR)), "0", "0", now), st(0, 0), "a due change settles first")
+        }
+        check("BackupSizes: plaintext keeps 2 MiB, an encrypted envelope may be 4 MiB") {
+            eq(BackupSizes.importByteCap(false), 2 * 1024 * 1024, "plaintext")
+            eq(BackupSizes.importByteCap(true), 4 * 1024 * 1024, "envelope")
+            yes(BackupSizes.importByteCap(true) == 2 * BackupSizes.MAX_IMPORT_BYTES, "envelope cap is twice the plaintext cap")
+        }
         check("PassLimitChange.limitLooser: 0 is the loosest and a first limit is never looser") {
             yes(PassLimitChange.limitLooser(3, 0), "3 -> 0")
             yes(PassLimitChange.limitLooser(3, 4), "3 -> 4")
@@ -910,6 +935,121 @@ private fun round21Tests() {
     }
 }
 
+private fun backupCryptoTests() {
+    // Vector produced by extension/backup.js exportEncrypted (see test/backup-encrypted.test.js).
+    val fixture = "{\"format\":\"fitshield-backup-encrypted\",\"v\":1,\"kdf\":{\"name\":\"PBKDF2-SHA256\",\"iterations\":100000,\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"},\"cipher\":{\"name\":\"AES-GCM-256\",\"iv\":\"ZGVmZ2hpamtsbW5v\"},\"data\":\"L3zyIwwxmwhWxBz+iufjnvXB9BH4tCs=\"}"
+    val salt = ByteArray(16) { it.toByte() }
+    val iv = ByteArray(12) { (100 + it).toByte() }
+    check("backup crypto: same inputs reproduce the extension envelope byte for byte") {
+        yes(BackupCrypto.encrypt("{\"a\":1}", "correct horse", 100_000, salt, iv) == fixture, "envelope differs from the JS vector")
+    }
+    check("backup crypto: blank and lone-surrogate passphrases match the JS lists") {
+        val blank = listOf(0x9, 0xD, 0x1C, 0x1F, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2007, 0x200A, 0x2028, 0x202F, 0x205F, 0x3000, 0xFEFF)
+        val notBlank = listOf(0x0, 0x1B, 0x21, 0x180E, 0x200B, 0x2060, 0x3001, 0xFFFE)
+        blank.forEach { yes(BackupCrypto.isBlankPassphrase(it.toChar().toString()), "U+" + it.toString(16) + " blank") }
+        notBlank.forEach { yes(!BackupCrypto.isBlankPassphrase(it.toChar().toString()), "U+" + it.toString(16) + " not blank") }
+        yes(BackupCrypto.hasLoneSurrogate("a\uD800b") && BackupCrypto.hasLoneSurrogate("\uDFFF") && BackupCrypto.hasLoneSurrogate("\uD800"), "lone")
+        yes(!BackupCrypto.hasLoneSurrogate("a\uD83D\uDD10b"), "valid pair is fine")
+    }
+    check("backup crypto: round trip and wrong passphrase") {
+        val enc = BackupCrypto.encrypt("{\"a\":1}", "pw one", 100_000, salt, iv)
+        val b64 = java.util.Base64.getDecoder()
+        val data = b64.decode(Regex("\"data\":\"([^\"]+)\"").find(enc)!!.groupValues[1])
+        val env = BackupCrypto.Envelope(100_000, salt, iv, data)
+        yes(BackupCrypto.decrypt(env, "pw one") == "{\"a\":1}", "round trip")
+        val code = try { BackupCrypto.decrypt(env, "pw two"); "none" } catch (e: BackupCrypto.CryptoException) { e.code }
+        yes(code == "wrongPassphraseOrCorrupt", "wrong passphrase code: $code")
+    }
+    check("backup crypto: a leading BOM is stripped once, as the extension does before detecting an envelope") {
+        yes(BackupCrypto.stripBom("\uFEFF{\"format\":1}") == "{\"format\":1}", "BOM stripped")
+        yes(BackupCrypto.stripBom("\uFEFF\uFEFFx") == "\uFEFFx", "only one BOM")
+        yes(BackupCrypto.stripBom("{}") == "{}" && BackupCrypto.stripBom("") == "", "no BOM is unchanged")
+    }
+    check("backup crypto: header rules map an unknown version, KDF or cipher to unsupportedVersion") {
+        yes(BackupCrypto.headerError(1.0, "PBKDF2-SHA256", "AES-GCM-256") == null, "known header")
+        yes(BackupCrypto.headerError(2.0, "PBKDF2-SHA256", "AES-GCM-256") == "unsupportedVersion", "v2")
+        yes(BackupCrypto.headerError(null, "PBKDF2-SHA256", "AES-GCM-256") == "unsupportedVersion", "missing v")
+        yes(BackupCrypto.headerError(1.0, "scrypt", "AES-GCM-256") == "unsupportedVersion", "kdf")
+        yes(BackupCrypto.headerError(1.0, "PBKDF2-SHA256", null) == "unsupportedVersion", "cipher")
+    }
+    check("backup crypto: passphraseError applies the blank then lone-surrogate rule before any derivation") {
+        yes(BackupCrypto.passphraseError("   ") == "passphraseEmpty", "blank")
+        yes(BackupCrypto.passphraseError("a\uD800") == "passphraseInvalid", "lone surrogate")
+        yes(BackupCrypto.passphraseError("correct horse") == null, "fine")
+    }
+    check("backup crypto: an iteration count above the cap is refused before key derivation") {
+        val env = BackupCrypto.Envelope(BackupCrypto.MAX_ITERATIONS + 1, salt, iv, ByteArray(32))
+        val t0 = System.nanoTime()
+        val code = try { BackupCrypto.decrypt(env, "pw"); "none" } catch (e: BackupCrypto.CryptoException) { e.code }
+        yes(code == "invalidEnvelope", "code: $code")
+        yes((System.nanoTime() - t0) < 2_000_000_000L, "must not spend time deriving a key")
+    }
+}
+
+private fun statsHistoryTests() {
+    val R = StatsHistoryRules
+    fun row(day: String, vararg kv: Pair<String, Any?>) = HashMap<String, Any?>(mapOf(*kv)).also { it["day"] = day }
+    check("history increment creates today's row with the four recorded events, no alternatives") {
+        val h = R.increment(emptyList(), "2026-12-24", "interruptions")
+        eq(h.size, 1, "rows")
+        eq(h[0].counts.keys.toList(), listOf("interruptions", "left", "continued", "passesUsed"), "keys")
+        eq(h[0].counts["interruptions"], 1L, "count")
+        val h2 = R.increment(h, "2026-12-24", "left")
+        eq(h2.size, 1, "same day merges"); eq(h2[0].counts["left"], 1L, "left")
+        yes(!h2[0].counts.containsKey("alternativesViewed"), "alternatives stay absent")
+    }
+    check("history rolls over to a new day and keeps rows sorted") {
+        var h = R.increment(emptyList(), "2026-12-24", "interruptions")
+        h = R.increment(h, "2026-12-23", "interruptions")
+        h = R.increment(h, "2026-12-25", "continued")
+        eq(h.map { it.day }, listOf("2026-12-23", "2026-12-24", "2026-12-25"), "sorted")
+    }
+    check("history is capped at MAX_HISTORY_DAYS (70) and a stale day does not evict a real one") {
+        eq(R.MAX_HISTORY_DAYS, 70, "cap")
+        var h = emptyList<StatsHistoryRules.Row>()
+        for (i in 0 until 80) h = R.increment(h, java.time.LocalDate.of(2026, 1, 1).plusDays(i.toLong()).toString(), "interruptions")
+        eq(h.size, 70, "size"); eq(h.first().day, java.time.LocalDate.of(2026, 1, 1).plusDays(10).toString(), "oldest dropped")
+        eq(R.increment(h, "2025-01-01", "left").map { it.day }, h.map { it.day }, "stale ignored")
+    }
+    check("history sanitize drops junk without wiping good rows") {
+        eq(R.sanitize("nope").size, 0, "non-list")
+        val raw = listOf(
+            row("2026-12-24", "interruptions" to 3, "left" to -2, "continued" to Double.NaN, "passesUsed" to "4"),
+            row("2026-13-45", "interruptions" to 9), row("bad", "left" to 1), "x", null,
+            row("2026-12-24", "interruptions" to 2)
+        )
+        val s = R.sanitize(raw)
+        eq(s.size, 1, "one valid day")
+        eq(s[0].counts["interruptions"], 5L, "duplicates merge")
+        eq(s[0].counts["passesUsed"], 4L, "numeric string")
+        yes(!s[0].counts.containsKey("left") && !s[0].counts.containsKey("continued"), "negative and NaN dropped")
+        eq(R.sanitize(List(100) { row(java.time.LocalDate.of(2026, 1, 1).plusDays(it.toLong()).toString(), "left" to 1) }).size, 70, "cap")
+    }
+    check("history day key follows the device zone across a DST day") {
+        val ny = java.time.ZoneId.of("America/New_York")
+        val start = java.time.LocalDate.of(2026, 3, 8).atStartOfDay(ny)
+        eq(R.dayKey(start.toInstant().toEpochMilli(), ny), "2026-03-08", "midnight")
+        eq(R.dayKey(start.plusHours(23).toInstant().toEpochMilli() - 1, ny), "2026-03-08", "last ms of the 23 hour day")
+        eq(R.dayKey(start.plusHours(23).toInstant().toEpochMilli(), ny), "2026-03-09", "next day")
+        val fall = java.time.LocalDate.of(2026, 11, 1).atStartOfDay(ny)
+        eq(R.dayKey(fall.plusHours(24).toInstant().toEpochMilli(), ny), "2026-11-01", "25 hour day still the 1st")
+    }
+    check("history keeps future rows on write; only the read filter excludes them") {
+        val raw = listOf(row("2026-12-24", "left" to 1), row("2026-12-26", "left" to 2), row("2099-01-01", "left" to 9))
+        eq(R.sanitize(raw, "2026-12-25").map { it.day }, listOf("2026-12-24", "2026-12-26"), "read filter drops far future")
+        eq(R.sanitize(raw).size, 3, "write-side sanitize keeps all")
+        var h = emptyList<StatsHistoryRules.Row>()
+        for (i in 0 until 5) h = R.increment(h, java.time.LocalDate.of(2026, 6, 1).plusDays(i.toLong()).toString(), "interruptions")
+        val back = R.increment(h, "2025-06-01", "left")
+        yes(h.all { r -> back.any { it.day == r.day } }, "backward clock jump deletes nothing")
+        eq(back.size, 6, "new row added")
+    }
+    check("incrementAll bumps several fields of one row at once") {
+        val h = R.incrementAll(emptyList(), "2026-12-24", listOf("continued", "passesUsed"))
+        eq(h.size, 1, "rows"); eq(h[0].counts["continued"], 1L, "continued"); eq(h[0].counts["passesUsed"], 1L, "passesUsed")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -922,6 +1062,8 @@ fun main() {
     foregroundRecheckTests()
     breakerFixTests()
     round21Tests()
+    backupCryptoTests()
+    statsHistoryTests()
     parityTests()
     println("1..$total")
     println("# tests $total")

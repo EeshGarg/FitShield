@@ -381,7 +381,7 @@
     "message": "Tovarniška ponastavitev"
   },
   "factoryResetHint": {
-    "message": "Izbriši vse in vrni FitShield na stanje po namestitvi."
+    "message": "Izbriše nastavitve, statistiko in temo. Omejitve veljajo do polnoči."
   },
   "confirmCancelButton": {
     "message": "Prekliči"
@@ -396,7 +396,7 @@
     "message": "Ponastavim temo in videz na privzeti temni način?"
   },
   "confirmFactoryReset": {
-    "message": "Tovarniško ponastavim FitShield? To izbriše vse nastavitve, spletna mesta po meri in statistiko v tej napravi. Tega ni mogoče razveljaviti."
+    "message": "Tovarniško ponastavim FitShield? To izbriše vse nastavitve, spletna mesta po meri in statistiko v tej napravi. Omejitve veljajo do polnoči. Tega ni mogoče razveljaviti."
   },
   "confirmRemoveCustomSite": {
     "message": "Odstranim $1 iz vaših spletnih mest po meri?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield ni mogel shraniti datoteke z varnostno kopijo. Preverite, ali so prenosi v tem brskalniku dovoljeni, in poskusite znova."
   },
+  "exportCsvLabel": {
+    "message": "Izvozi kot preglednico (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Zgodovina statistike (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Spletna mesta po meri (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Samo zgodovina statistike in spletna mesta po meri. Za popolno varnostno kopijo uporabite »Izvozi podatke in nastavitve«."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Shranjeno: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ni mogel shraniti datoteke preglednice. Preverite, ali so prenosi v tem brskalniku dovoljeni, in poskusite znova."
+  },
   "importCancelledNotice": {
     "message": "Uvoz je preklican. Nič ni bilo spremenjeno."
   },
@@ -733,5 +751,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Shranjenih nastavitev ni bilo mogoče prebrati. Prikazane so privzete nastavitve."
+  },
+  "backupPassphraseLabel": {
+    "message": "Geslo (fraza)"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Izberite geslo (frazo) za šifriranje te varnostne kopije. FitShield je ne more obnoviti. Če jo izgubite, varnostne kopije ni mogoče odpreti."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ta varnostna kopija je šifrirana. Vnesite njeno geslo (frazo)."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Vnesite geslo (frazo)."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Napačno geslo (fraza) ali pa je datoteka poškodovana. Nič ni bilo spremenjeno."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ta šifrirana varnostna kopija je poškodovana. Nič ni bilo spremenjeno."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "To šifrirano varnostno kopijo je ustvarila druga različica FitShield. Posodobite FitShield in poskusite znova."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifriranje tukaj ni na voljo."
+  },
+  "backupEncryptToggle": {
+    "message": "Šifriraj to varnostno kopijo z geslom (frazo)"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potrdite geslo (frazo)"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obe gesli (frazi) se ne ujemata."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "To geslo (fraza) vsebuje znak, ki ga ni mogoče kodirati. Uporabite drugo geslo (frazo)."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Na tej napravi ni zabeleženo"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiraj povzetek"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Povzetka ni bilo mogoče kopirati. Izberite številke zgoraj in jih kopirajte."
   }
 }

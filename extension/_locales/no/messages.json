@@ -381,7 +381,7 @@
     "message": "Fabrikktilbakestilling"
   },
   "factoryResetHint": {
-    "message": "Slett alt og sett FitShield tilbake til en ny installasjon."
+    "message": "Sletter innstillinger, statistikk og tema. Grenser gjelder fortsatt til midnatt."
   },
   "confirmCancelButton": {
     "message": "Avbryt"
@@ -396,7 +396,7 @@
     "message": "Tilbakestille tema og utseende til standard mørk modus?"
   },
   "confirmFactoryReset": {
-    "message": "Fabrikktilbakestille FitShield? Dette sletter alle innstillinger, egne nettsteder og statistikk på denne enheten. Kan ikke angres."
+    "message": "Fabrikktilbakestille FitShield? Dette sletter alle innstillinger, egne nettsteder og statistikk på denne enheten. Grenser gjelder fortsatt til midnatt. Kan ikke angres."
   },
   "confirmRemoveCustomSite": {
     "message": "Fjerne $1 fra dine egne nettsteder?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield kunne ikke lagre sikkerhetskopifilen. Kontroller at nedlastinger er tillatt i denne nettleseren, og prøv igjen."
   },
+  "exportCsvLabel": {
+    "message": "Eksporter som regneark (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikkhistorikk (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Egne nettsteder (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Bare statistikkhistorikk og egne nettsteder. Bruk «Eksporter data og innstillinger» for en full sikkerhetskopi."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 er lagret."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kunne ikke lagre regnearkfilen. Kontroller at nedlastinger er tillatt i denne nettleseren, og prøv igjen."
+  },
   "importCancelledNotice": {
     "message": "Importen ble avbrutt. Ingenting er endret."
   },
@@ -739,5 +757,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Kunne ikke lese de lagrede innstillingene dine. Viser standardinnstillinger."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passfrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Velg en passfrase for å kryptere denne sikkerhetskopien. FitShield kan ikke gjenopprette den. Hvis du mister den, kan ikke sikkerhetskopien åpnes."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Denne sikkerhetskopien er kryptert. Skriv inn passfrasen."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Skriv inn en passfrase."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Feil passfrase, eller filen er skadet. Ingenting ble endret."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Den krypterte sikkerhetskopien er skadet. Ingenting ble endret."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Den krypterte sikkerhetskopien ble laget av en annen versjon av FitShield. Oppdater FitShield og prøv igjen."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Kryptering er ikke tilgjengelig her."
+  },
+  "backupEncryptToggle": {
+    "message": "Krypter denne sikkerhetskopien med en passfrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bekreft passfrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "De to passfrasene stemmer ikke overens."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Den passfrasen inneholder et tegn som ikke kan kodes. Bruk en annen passfrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ikke registrert på denne enheten"
+  },
+  "androidRecapCopy": {
+    "message": "Kopier oppsummering"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kunne ikke kopiere oppsummeringen. Marker tallene ovenfor og kopier dem."
   }
 }

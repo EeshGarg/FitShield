@@ -651,7 +651,7 @@
     "message": "ຣີເຊັດໂຮງງານ"
   },
   "factoryResetHint": {
-    "message": "ລຶບທຸກຢ່າງ ແລະ ກັບ FitShield ໄປເປັນການຕິດຕັ້ງໃໝ່."
+    "message": "ລຶບການຕັ້ງຄ່າ, ສະຖິຕິ ແລະ ຮູບແບບ. ຂີດຈຳກັດຍັງມີຜົນຈົນເຖິງທ່ຽງຄືນ."
   },
   "confirmCancelButton": {
     "message": "ຍົກເລີກ"
@@ -666,7 +666,7 @@
     "message": "ຣີເຊັດຮູບແບບ ແລະ ຮູບລັກສະນະໄປສູ່ໂໝດມືດເລີ່ມຕົ້ນບໍ?"
   },
   "confirmFactoryReset": {
-    "message": "ຣີເຊັດໂຮງງານ FitShield ບໍ? ນີ້ຈະລຶບການຕັ້ງຄ່າ, ເວັບໄຊກຳນົດເອງ ແລະ ສະຖິຕິທັງໝົດໃນອຸປະກອນນີ້. ບໍ່ສາມາດກັບຄືນໄດ້."
+    "message": "ຣີເຊັດໂຮງງານ FitShield ບໍ? ນີ້ຈະລຶບການຕັ້ງຄ່າ, ເວັບໄຊກຳນົດເອງ ແລະ ສະຖິຕິທັງໝົດໃນອຸປະກອນນີ້. ຂີດຈຳກັດຍັງມີຜົນຈົນເຖິງທ່ຽງຄືນ. ບໍ່ສາມາດກັບຄືນໄດ້."
   },
   "confirmRemoveCustomSite": {
     "message": "ລຶບ $1 ອອກຈາກເວັບໄຊກຳນົດເອງຂອງທ່ານບໍ?"
@@ -884,6 +884,24 @@
   "exportErrorNotice": {
     "message": "FitShield ບໍ່ສາມາດບັນທຶກໄຟລ໌ສຳຮອງໄດ້. ກວດເບິ່ງວ່າອະນຸຍາດການດາວໂຫຼດໃນໂປຣແກຣມທ່ອງເວັບນີ້ແລ້ວ ແລ້ວລອງໃໝ່ອີກຄັ້ງ."
   },
+  "exportCsvLabel": {
+    "message": "ສົ່ງອອກເປັນຕາຕະລາງ (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ປະຫວັດສະຖິຕິ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ເວັບໄຊກຳນົດເອງ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "ສະເພາະປະຫວັດສະຖິຕິ ແລະ ເວັບໄຊກຳນົດເອງເທົ່ານັ້ນ. ໃຊ້ «ສົ່ງອອກຂໍ້ມູນ ແລະ ການຕັ້ງຄ່າ» ສຳລັບການສຳຮອງທັງໝົດ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "ບັນທຶກ $1 ແລ້ວ."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ບໍ່ສາມາດບັນທຶກໄຟລ໌ຕາຕະລາງໄດ້. ກວດເບິ່ງວ່າອະນຸຍາດການດາວໂຫຼດໃນໂປຣແກຣມທ່ອງເວັບນີ້ແລ້ວ ແລ້ວລອງໃໝ່ອີກຄັ້ງ."
+  },
   "importCancelledNotice": {
     "message": "ຍົກເລີກການນຳເຂົ້າແລ້ວ. ບໍ່ມີຫຍັງປ່ຽນແປງ."
   },
@@ -952,5 +970,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ບໍ່ສາມາດອ່ານການຕັ້ງຄ່າທີ່ບັນທຶກໄວ້ຂອງທ່ານໄດ້. ກຳລັງສະແດງຄ່າເລີ່ມຕົ້ນ."
+  },
+  "backupPassphraseLabel": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ເລືອກປະໂຫຍກລະຫັດຜ່ານເພື່ອເຂົ້າລະຫັດການສຳຮອງຂໍ້ມູນນີ້. FitShield ບໍ່ສາມາດກູ້ຄືນໄດ້. ຖ້າທ່ານເຮັດຫາຍ, ຈະບໍ່ສາມາດເປີດການສຳຮອງຂໍ້ມູນໄດ້."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ການສຳຮອງຂໍ້ມູນນີ້ຖືກເຂົ້າລະຫັດ. ໃສ່ປະໂຫຍກລະຫັດຜ່ານຂອງມັນ."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ໃສ່ປະໂຫຍກລະຫັດຜ່ານ."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ ຫຼື ໄຟລ໌ເສຍຫາຍ. ບໍ່ມີຫຍັງຖືກປ່ຽນແປງ."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ການສຳຮອງຂໍ້ມູນທີ່ເຂົ້າລະຫັດນັ້ນເສຍຫາຍ. ບໍ່ມີຫຍັງຖືກປ່ຽນແປງ."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ການສຳຮອງຂໍ້ມູນທີ່ເຂົ້າລະຫັດນັ້ນສ້າງໂດຍ FitShield ເວີຊັນອື່ນ. ອັບເດດ FitShield ແລ້ວລອງໃໝ່."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ການເຂົ້າລະຫັດບໍ່ມີຢູ່ທີ່ນີ້."
+  },
+  "backupEncryptToggle": {
+    "message": "ເຂົ້າລະຫັດການສຳຮອງຂໍ້ມູນນີ້ດ້ວຍປະໂຫຍກລະຫັດຜ່ານ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ຢືນຢັນປະໂຫຍກລະຫັດຜ່ານ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານທັງສອງບໍ່ກົງກັນ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານນັ້ນມີຕົວອັກສອນທີ່ເຂົ້າລະຫັດບໍ່ໄດ້. ກະລຸນາໃຊ້ປະໂຫຍກລະຫັດຜ່ານອື່ນ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ບໍ່ໄດ້ບັນທຶກໃນອຸປະກອນນີ້"
+  },
+  "androidRecapCopy": {
+    "message": "ສຳເນົາສະຫຼຸບ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "ບໍ່ສາມາດສຳເນົາບົດສະຫຼຸບໄດ້. ເລືອກຕົວເລກຂ້າງເທິງ ແລ້ວສຳເນົາ."
   }
 }

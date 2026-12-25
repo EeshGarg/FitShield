@@ -215,6 +215,9 @@ PAGES.forEach((page) => {
 // trip over prose, CSS tokens, or locale keys that happen to be upper-case.
 function stripLiterals(source) {
   return source
+    // Escape sequences inside regex literals (/[\u{E0020}-\u{E007E}]/u) would
+    // otherwise leave "E0020"-style tokens that look like upper-case constants.
+    .replace(/\\u\{[0-9A-Fa-f]+\}|\\u[0-9A-Fa-f]{4}|\\x[0-9A-Fa-f]{2}/g, " ")
     .replace(/\/\*[\s\S]*?\*\//g, " ")
     .replace(/(^|[^:\\])\/\/[^\n]*/g, "$1 ")
     .replace(/`(?:\\.|[^`\\])*`/g, '""')

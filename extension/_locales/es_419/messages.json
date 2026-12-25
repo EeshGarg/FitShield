@@ -462,7 +462,7 @@
     "message": "Restablecer de fábrica"
   },
   "factoryResetHint": {
-    "message": "Borra todo y deja FitShield como recién instalado."
+    "message": "Borra tus ajustes, estadísticas y tema. Los límites siguen vigentes hasta la medianoche."
   },
   "confirmCancelButton": {
     "message": "Cancelar"
@@ -477,7 +477,7 @@
     "message": "¿Restablecer el tema y la apariencia al modo oscuro predeterminado?"
   },
   "confirmFactoryReset": {
-    "message": "¿Restablecer FitShield de fábrica? Esto borra todos los ajustes, sitios personalizados y estadísticas de este dispositivo. No se puede deshacer."
+    "message": "¿Restablecer FitShield de fábrica? Esto borra todos los ajustes, sitios personalizados y estadísticas de este dispositivo. Los límites siguen vigentes hasta la medianoche. No se puede deshacer."
   },
   "confirmRemoveCustomSite": {
     "message": "¿Quitar $1 de tus sitios personalizados?"
@@ -743,6 +743,24 @@
   "exportErrorNotice": {
     "message": "FitShield no pudo guardar el archivo de copia de seguridad. Verifica que las descargas estén permitidas en este navegador e inténtalo de nuevo."
   },
+  "exportCsvLabel": {
+    "message": "Exportar como hoja de cálculo (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historial de estadísticas (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sitios personalizados (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Solo el historial de estadísticas y los sitios personalizados. Usa «Exportar datos y configuración» para una copia de seguridad completa."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Se guardó $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield no pudo guardar el archivo de la hoja de cálculo. Verifica que las descargas estén permitidas en este navegador e inténtalo de nuevo."
+  },
   "importCancelledNotice": {
     "message": "Importación cancelada. No se cambió nada."
   },
@@ -808,5 +826,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "No se pudo leer tu configuración guardada. Se muestra la configuración predeterminada."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase de contraseña"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Elige una frase de contraseña para cifrar este respaldo. FitShield no puede recuperarla. Si la pierdes, el respaldo no se podrá abrir."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Este respaldo está cifrado. Ingresa su frase de contraseña."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ingresa una frase de contraseña."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "La frase de contraseña es incorrecta o el archivo está dañado. No se cambió nada."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ese respaldo cifrado está dañado. No se cambió nada."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ese respaldo cifrado lo creó una versión distinta de FitShield. Actualiza FitShield y vuelve a intentarlo."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "El cifrado no está disponible aquí."
+  },
+  "backupEncryptToggle": {
+    "message": "Cifrar este respaldo con una frase de contraseña"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmar frase de contraseña"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Las dos frases de contraseña no coinciden."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Esa frase de contraseña contiene un carácter que no se puede codificar. Usa otra frase de contraseña."
+  },
+  "androidRecapNotRecorded": {
+    "message": "No registrado en este dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copiar resumen"
+  },
+  "popupRecapCopyFailed": {
+    "message": "No se pudo copiar el resumen. Selecciona las cifras de arriba y cópialas."
   }
 }

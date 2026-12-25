@@ -648,7 +648,7 @@
     "message": "Set semula kilang"
   },
   "factoryResetHint": {
-    "message": "Padam semua dan kembalikan FitShield seperti baharu dipasang."
+    "message": "Memadam tetapan, statistik dan tema anda. Had kekal berkuat kuasa sehingga tengah malam."
   },
   "confirmCancelButton": {
     "message": "Batal"
@@ -663,7 +663,7 @@
     "message": "Set semula tema dan penampilan kepada mod gelap lalai?"
   },
   "confirmFactoryReset": {
-    "message": "Set semula kilang FitShield? Ini memadam semua tetapan, tapak tersuai, dan statistik pada peranti ini. Tidak boleh dibatalkan."
+    "message": "Set semula kilang FitShield? Ini memadam semua tetapan, tapak tersuai, dan statistik pada peranti ini. Had kekal berkuat kuasa sehingga tengah malam. Tidak boleh dibatalkan."
   },
   "confirmRemoveCustomSite": {
     "message": "Alih keluar $1 daripada tapak tersuai anda?"
@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield tidak dapat menyimpan fail sandaran. Semak bahawa muat turun dibenarkan dalam pelayar ini, kemudian cuba lagi."
   },
+  "exportCsvLabel": {
+    "message": "Eksport sebagai hamparan (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Sejarah statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Tapak tersuai (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Hanya sejarah statistik dan tapak tersuai. Gunakan \"Eksport data dan tetapan\" untuk sandaran penuh."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 disimpan."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield tidak dapat menyimpan fail hamparan. Semak bahawa muat turun dibenarkan dalam pelayar ini, kemudian cuba lagi."
+  },
   "importCancelledNotice": {
     "message": "Import dibatalkan. Tiada apa-apa yang diubah."
   },
@@ -997,5 +1015,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Tidak dapat membaca tetapan tersimpan anda. Memaparkan tetapan lalai."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frasa laluan"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pilih frasa laluan untuk menyulitkan sandaran ini. FitShield tidak dapat memulihkannya. Jika hilang, sandaran tidak boleh dibuka."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Sandaran ini disulitkan. Masukkan frasa laluannya."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Masukkan frasa laluan."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frasa laluan salah, atau fail rosak. Tiada apa-apa yang diubah."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Sandaran tersulit itu rosak. Tiada apa-apa yang diubah."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Sandaran tersulit itu dibuat oleh versi FitShield yang berbeza. Kemas kini FitShield, kemudian cuba lagi."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Penyulitan tidak tersedia di sini."
+  },
+  "backupEncryptToggle": {
+    "message": "Sulitkan sandaran ini dengan frasa laluan"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Sahkan frasa laluan"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kedua-dua frasa laluan tidak sepadan."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa laluan itu mengandungi aksara yang tidak boleh dikodkan. Gunakan frasa laluan lain."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Tidak direkodkan pada peranti ini"
+  },
+  "androidRecapCopy": {
+    "message": "Salin rumusan"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Tidak dapat menyalin rekap. Pilih angka di atas dan salinnya."
   }
 }

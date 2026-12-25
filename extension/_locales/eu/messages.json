@@ -381,7 +381,7 @@
     "message": "Fabrikako berrezartzea"
   },
   "factoryResetHint": {
-    "message": "Ezabatu dena eta itzuli FitShield instalazio berri batera."
+    "message": "Ezarpenak, estatistikak eta gaia ezabatzen ditu. Mugek gauerdira arte jarraituko dute indarrean."
   },
   "confirmCancelButton": {
     "message": "Utzi"
@@ -396,7 +396,7 @@
     "message": "Gaia eta itxura modu ilun lehenetsira berrezarri?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield fabrikako balioetara berrezarri? Honek gailu honetako ezarpen, gune pertsonalizatu eta estatistika guztiak ezabatzen ditu. Ezin da desegin."
+    "message": "FitShield fabrikako balioetara berrezarri? Honek gailu honetako ezarpen, gune pertsonalizatu eta estatistika guztiak ezabatzen ditu. Mugek gauerdira arte jarraituko dute indarrean. Ezin da desegin."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 zure gune pertsonalizatuetatik kendu nahi duzu?"
@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShieldek ezin izan du babeskopia-fitxategia gorde. Egiaztatu deskargak baimenduta daudela nabigatzaile honetan eta saiatu berriro."
   },
+  "exportCsvLabel": {
+    "message": "Esportatu kalkulu-orri gisa (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Estatistiken historia (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Gune pertsonalizatuak (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Estatistiken historia eta gune pertsonalizatuak soilik. Erabili «Esportatu datuak eta ezarpenak» babeskopia osoa egiteko."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 gorde da."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShieldek ezin izan du kalkulu-orriaren fitxategia gorde. Egiaztatu deskargak baimenduta daudela nabigatzaile honetan eta saiatu berriro."
+  },
   "importCancelledNotice": {
     "message": "Inportazioa bertan behera utzi da. Ez da ezer aldatu."
   },
@@ -730,5 +748,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ezin izan dira gordetako ezarpenak irakurri. Lehenetsiak erakusten ari dira."
+  },
+  "backupPassphraseLabel": {
+    "message": "Pasaesaldia"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Aukeratu pasaesaldi bat babeskopia hau zifratzeko. FitShieldek ezin du berreskuratu. Galtzen baduzu, babeskopia ezin izango da ireki."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Babeskopia hau zifratuta dago. Sartu bere pasaesaldia."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sartu pasaesaldi bat."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pasaesaldia okerra da, edo fitxategia hondatuta dago. Ez da ezer aldatu."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Zifratutako babeskopia hori hondatuta dago. Ez da ezer aldatu."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Zifratutako babeskopia hori FitShielden beste bertsio batek egin zuen. Eguneratu FitShield eta saiatu berriro."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Zifratzea ez dago erabilgarri hemen."
+  },
+  "backupEncryptToggle": {
+    "message": "Zifratu babeskopia hau pasaesaldi batekin"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Berretsi pasaesaldia"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Bi pasaesaldiak ez datoz bat."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Pasaesaldi horrek kodetu ezin den karaktere bat dauka. Erabili beste pasaesaldi bat."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ez da gailu honetan erregistratu"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiatu laburpena"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Ezin izan da laburpena kopiatu. Hautatu goiko zifrak eta kopiatu itzazu."
   }
 }

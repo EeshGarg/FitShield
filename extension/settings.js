@@ -1784,21 +1784,33 @@ function backupErrorMessage(error) {
   return message || t("importErrorNotice");
 }
 
+let backupPassphraseExport;
+
 if (exportSettingsButton && typeof FitShieldBackup !== "undefined") {
   exportSettingsButton.addEventListener("click", async () => {
     try {
-      await FitShieldBackup.downloadBackup();
+      const passphrase = backupPassphraseExport?.passphrase();
+
+      if (passphrase === false) return;
+
+      if (passphrase) {
+        const text = await FitShieldBackup.exportEncrypted(null, passphrase);
+        FitShieldBackupPassphrase.downloadText(text);
+        backupPassphraseExport.clear();
+      } else {
+        await FitShieldBackup.downloadBackup();
+      }
       setBackupNotice(t("exportSuccessNotice"));
     } catch (error) {
       console.error("Failed to export settings:", error);
-      // This used to report `importErrorNotice` — "That file isn't a valid
-      // FitShield backup." — for a failure to WRITE one, which is nonsense: at
-      // that point there is no file, and nothing the user chose was at fault.
+      backupPassphraseExport?.clear();
       setBackupNotice(
-        tOr(
-          "exportErrorNotice",
-          "FitShield could not save the backup file. Check that downloads are allowed for this browser, then try again."
-        )
+        error && error.i18nKey
+          ? backupErrorMessage(error)
+          : tOr(
+              "exportErrorNotice",
+              "FitShield could not save the backup file. Check that downloads are allowed for this browser, then try again."
+            )
       );
     }
   });
@@ -1815,6 +1827,54 @@ function importResultNotice(restored, notCarried) {
     : base;
 }
 
+let importPassphraseForm;
+
+const importCancelledText = () => tOr("importCancelledNotice", "Import cancelled. Nothing was changed.");
+
+async function finishImport(text, passphrase, cancelled) {
+  // Decrypt and validate first; nothing is written until the user confirms.
+  // decryptEnvelope, not importAny: importAny writes at once, and this page confirms first.
+  const plain = passphrase ? await FitShieldBackup.decryptEnvelope(text, passphrase) : text;
+  if (cancelled?.()) return;
+  const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(plain));
+  const count = FitShieldBackup.restoredCount(settings);
+
+  // Import overwrites settings and clears install-local state, so it confirms first.
+  const confirmed = await confirmAction(
+    tOr(
+      "confirmImportBackup",
+      `Restore ${count} settings from this file? They replace what is on this profile, and any active temporary pass and unanswered "did you make it?" prompt are cleared. This cannot be undone.`,
+      [String(count)]
+    )
+  );
+  if (!confirmed) {
+    setBackupNotice(importCancelledText());
+    return;
+  }
+
+  const restored = await FitShieldBackup.applyImport(settings);
+  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)));
+  setTimeout(() => window.location.reload(), 900);
+}
+
+function wireBackupPassphrase() {
+  const ui = typeof FitShieldBackupPassphrase !== "undefined" ? FitShieldBackupPassphrase : null;
+
+  if (!ui) return;
+
+  ui.labelFields(t);
+  backupPassphraseExport = ui.initExport(t);
+  importPassphraseForm = ui.initImport({
+    t,
+    submit: finishImport,
+    errorMessage: backupErrorMessage,
+    report: setBackupNotice,
+    afterCancel: () => { setBackupNotice(importCancelledText()); importSettingsButton.focus(); }
+  });
+}
+
+wireBackupPassphrase();
+
 if (importSettingsButton && importSettingsInput) {
   importSettingsButton.addEventListener("click", () => importSettingsInput.click());
 
@@ -1825,37 +1885,17 @@ if (importSettingsButton && importSettingsInput) {
       return;
     }
 
+    importPassphraseForm?.close();
+
     try {
       const text = await file.text();
 
-      // Validate FIRST. Asking someone to confirm a destructive action for a
-      // file that was never going to import is a worse experience than either
-      // half alone, and validation is pure — it touches no storage.
-      const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(text));
-      const count = FitShieldBackup.restoredCount(settings);
-
-      // Import is the one destructive action in Settings that never asked. It
-      // overwrites live settings AND clears install-local state nothing warned
-      // about: an active temporary pass, and any unanswered "did you make it?"
-      // prompt (which feeds the "meals actually made" figure). Every reset on
-      // this page confirms; so does this now, and it names what it will clear.
-      const confirmed = await confirmAction(
-        tOr(
-          "confirmImportBackup",
-          `Restore ${count} settings from this file? They replace what is on this profile, and any active temporary pass and unanswered "did you make it?" prompt are cleared. This cannot be undone.`,
-          [String(count)]
-        )
-      );
-
-      if (!confirmed) {
-        setBackupNotice(tOr("importCancelledNotice", "Import cancelled. Nothing was changed."));
+      if (importPassphraseForm && FitShieldBackup.isEncrypted(text)) {
+        importPassphraseForm.open(text);
         return;
       }
 
-      const restored = await FitShieldBackup.applyImport(settings);
-      setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)));
-      // Reload so every control reflects the restored values.
-      setTimeout(() => window.location.reload(), 900);
+      await finishImport(text);
     } catch (error) {
       console.error("Failed to import settings:", error);
       setBackupNotice(backupErrorMessage(error));

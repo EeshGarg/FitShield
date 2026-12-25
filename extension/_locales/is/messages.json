@@ -381,7 +381,7 @@
     "message": "Verksmiðjuendurstilling"
   },
   "factoryResetHint": {
-    "message": "Eyða öllu og setja FitShield aftur í ferska uppsetningu."
+    "message": "Eyðir stillingum, tölfræði og þema. Takmörk gilda áfram til miðnættis."
   },
   "confirmCancelButton": {
     "message": "Hætta við"
@@ -396,7 +396,7 @@
     "message": "Endurstilla þema og útlit í sjálfgefna dökka stillingu?"
   },
   "confirmFactoryReset": {
-    "message": "Verksmiðjuendurstilla FitShield? Þetta eyðir öllum stillingum, sérsniðnum vefjum og tölfræði í þessu tæki. Ekki er hægt að afturkalla."
+    "message": "Verksmiðjuendurstilla FitShield? Þetta eyðir öllum stillingum, sérsniðnum vefjum og tölfræði í þessu tæki. Takmörk gilda áfram til miðnættis. Ekki er hægt að afturkalla."
   },
   "confirmRemoveCustomSite": {
     "message": "Fjarlægja $1 af sérsniðnu síðunum þínum?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield gat ekki vistað afritunarskrána. Athugaðu að niðurhal sé leyft í þessum vafra og reyndu aftur."
   },
+  "exportCsvLabel": {
+    "message": "Flytja út sem töflureikni (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Tölfræðisaga (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sérsniðnar síður (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Aðeins tölfræðisaga og sérsniðnar síður. Notaðu „Flytja út gögn og stillingar“ fyrir fullt afrit."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 vistað."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield gat ekki vistað töflureiknisskrána. Athugaðu að niðurhal sé leyft í þessum vafra og reyndu aftur."
+  },
   "importCancelledNotice": {
     "message": "Hætt var við innflutning. Engu var breytt."
   },
@@ -733,5 +751,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ekki tókst að lesa vistaðar stillingar þínar. Sjálfgefnar stillingar eru sýndar."
+  },
+  "backupPassphraseLabel": {
+    "message": "Lykilsetning"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Veldu lykilsetningu til að dulkóða þessa afritun. FitShield getur ekki endurheimt hana. Ef þú týnir henni er ekki hægt að opna afritunina."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Þessi afritun er dulkóðuð. Sláðu inn lykilsetningu hennar."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sláðu inn lykilsetningu."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Röng lykilsetning, eða skráin er skemmd. Engu var breytt."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Þessi dulkóðaða afritun er skemmd. Engu var breytt."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Þessa dulkóðuðu afritun bjó önnur útgáfa af FitShield til. Uppfærðu FitShield og reyndu aftur."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Dulkóðun er ekki í boði hér."
+  },
+  "backupEncryptToggle": {
+    "message": "Dulkóða þessa afritun með lykilsetningu"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Staðfesta lykilsetningu"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Lykilsetningarnar tvær passa ekki saman."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Þessi lykilsetning inniheldur staf sem ekki er hægt að kóða. Notaðu aðra lykilsetningu."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ekki skráð á þessu tæki"
+  },
+  "androidRecapCopy": {
+    "message": "Afrita samantekt"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Ekki tókst að afrita yfirlitið. Veldu tölurnar hér að ofan og afritaðu þær."
   }
 }

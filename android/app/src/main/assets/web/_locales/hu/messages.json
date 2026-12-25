@@ -381,7 +381,7 @@
     "message": "Gyári visszaállítás"
   },
   "factoryResetHint": {
-    "message": "Mindent töröl, és a FitShieldet friss telepítésre állítja vissza."
+    "message": "Törli a beállításokat, a statisztikákat és a témát. A korlátok éjfélig érvényben maradnak."
   },
   "confirmCancelButton": {
     "message": "Mégse"
@@ -396,7 +396,7 @@
     "message": "Visszaállítod a témát és a megjelenést az alapértelmezett sötét módra?"
   },
   "confirmFactoryReset": {
-    "message": "Gyárilag visszaállítod a FitShieldet? Ez töröl minden beállítást, egyéni webhelyet és statisztikát ezen az eszközön. Nem vonható vissza."
+    "message": "Gyárilag visszaállítod a FitShieldet? Ez töröl minden beállítást, egyéni webhelyet és statisztikát ezen az eszközön. A korlátok éjfélig érvényben maradnak. Nem vonható vissza."
   },
   "confirmRemoveCustomSite": {
     "message": "Eltávolítod a(z) $1 webhelyet az egyéni webhelyeid közül?"
@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "A FitShield nem tudta elmenteni a biztonsági mentés fájlját. Ellenőrizd, hogy engedélyezve vannak-e a letöltések ebben a böngészőben, majd próbáld újra."
   },
+  "exportCsvLabel": {
+    "message": "Exportálás táblázatként (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statisztikai előzmények (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Egyéni webhelyek (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Csak a statisztikai előzmények és az egyéni webhelyek. Teljes biztonsági mentéshez használd az „Adatok és beállítások exportálása” lehetőséget."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Mentve: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "A FitShield nem tudta elmenteni a táblázatfájlt. Ellenőrizd, hogy engedélyezve vannak-e a letöltések ebben a böngészőben, majd próbáld újra."
+  },
   "importCancelledNotice": {
     "message": "Az importálás megszakítva. Semmi sem változott."
   },
@@ -730,5 +748,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Nem sikerült beolvasni a mentett beállításaidat. Az alapértelmezett beállítások láthatók."
+  },
+  "backupPassphraseLabel": {
+    "message": "Jelmondat"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Válasszon jelmondatot a biztonsági mentés titkosításához. A FitShield nem tudja visszaállítani. Ha elveszti, a biztonsági mentés nem nyitható meg."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ez a biztonsági mentés titkosított. Adja meg a jelmondatát."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Adjon meg egy jelmondatot."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Hibás jelmondat, vagy a fájl sérült. Semmi sem változott."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ez a titkosított biztonsági mentés sérült. Semmi sem változott."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ezt a titkosított biztonsági mentést a FitShield egy másik verziója készítette. Frissítse a FitShieldet, majd próbálja újra."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "A titkosítás itt nem érhető el."
+  },
+  "backupEncryptToggle": {
+    "message": "Biztonsági mentés titkosítása jelmondattal"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Jelmondat megerősítése"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "A két jelmondat nem egyezik."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ez a jelmondat olyan karaktert tartalmaz, amely nem kódolható. Használjon másik jelmondatot."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ezen az eszközön nincs rögzítve"
+  },
+  "androidRecapCopy": {
+    "message": "Összegzés másolása"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Az összesítést nem sikerült másolni. Jelölje ki a fenti számokat, és másolja ki őket."
   }
 }

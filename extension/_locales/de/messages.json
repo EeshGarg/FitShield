@@ -663,7 +663,7 @@
     "message": "Auf Werkseinstellungen zurücksetzen"
   },
   "factoryResetHint": {
-    "message": "Alles löschen und FitShield auf eine Neuinstallation zurücksetzen."
+    "message": "Löscht Einstellungen, Statistiken und Design. Limits gelten weiter bis Mitternacht."
   },
   "confirmCancelButton": {
     "message": "Abbrechen"
@@ -678,7 +678,7 @@
     "message": "Design und Darstellung auf den standardmäßigen Dunkelmodus zurücksetzen?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield auf Werkseinstellungen zurücksetzen? Dies löscht alle Einstellungen, eigenen Seiten und Statistiken auf diesem Gerät. Das kann nicht rückgängig gemacht werden."
+    "message": "FitShield auf Werkseinstellungen zurücksetzen? Dies löscht alle Einstellungen, eigenen Seiten und Statistiken auf diesem Gerät. Limits gelten weiter bis Mitternacht. Das kann nicht rückgängig gemacht werden."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 aus deinen eigenen Seiten entfernen?"
@@ -944,6 +944,24 @@
   "exportErrorNotice": {
     "message": "FitShield konnte die Sicherungsdatei nicht speichern. Prüfe, ob Downloads in diesem Browser erlaubt sind, und versuche es erneut."
   },
+  "exportCsvLabel": {
+    "message": "Als Tabelle exportieren (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikverlauf (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eigene Seiten (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Nur Statistikverlauf und eigene Seiten. Für eine vollständige Sicherung nutze „Daten & Einstellungen exportieren“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 gespeichert."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield konnte die Tabellendatei nicht speichern. Prüfe, ob Downloads in diesem Browser erlaubt sind, und versuche es erneut."
+  },
   "importCancelledNotice": {
     "message": "Importieren abgebrochen. Es wurde nichts geändert."
   },
@@ -1009,5 +1027,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Deine gespeicherten Einstellungen konnten nicht gelesen werden. Es werden die Standardeinstellungen angezeigt."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Wähle eine Passphrase, um dieses Backup zu verschlüsseln. FitShield kann sie nicht wiederherstellen. Wenn du sie verlierst, lässt sich das Backup nicht mehr öffnen."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Dieses Backup ist verschlüsselt. Gib seine Passphrase ein."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Gib eine Passphrase ein."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Falsche Passphrase oder die Datei ist beschädigt. Es wurde nichts geändert."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Dieses verschlüsselte Backup ist beschädigt. Es wurde nichts geändert."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Dieses verschlüsselte Backup wurde mit einer anderen Version von FitShield erstellt. Aktualisiere FitShield und versuche es erneut."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Verschlüsselung ist hier nicht verfügbar."
+  },
+  "backupEncryptToggle": {
+    "message": "Dieses Backup mit einer Passphrase verschlüsseln"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Passphrase bestätigen"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Die beiden Passphrasen stimmen nicht überein."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Diese Passphrase enthält ein Zeichen, das nicht kodiert werden kann. Verwende eine andere Passphrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Auf diesem Gerät nicht erfasst"
+  },
+  "androidRecapCopy": {
+    "message": "Rückblick kopieren"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Die Zusammenfassung konnte nicht kopiert werden. Markiere die Zahlen oben und kopiere sie."
   }
 }

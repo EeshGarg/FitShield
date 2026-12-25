@@ -294,9 +294,16 @@ test("passes (real Firefox): grant from the block page, end all, grant again at 
   });
   await waitFor(async () => rulesMention(await dynamicRules(admin), "fs-pass.test"), { what: "pass-site rule" });
 
+  // The key the block page itself sends as `site` (warning.js: the `site` query
+  // parameter the redirect rule carries). The worker resolves it with findSite;
+  // a bare hostname is not a key, so it is read from the real block page.
+  let blockPageSiteKey = "";
+
   async function grantFromBlockPage() {
     const { tab } = await visit("https://fs-pass.test/", { expectBlock: true });
     try {
+      blockPageSiteKey = String(await tab.evaluate(`new URLSearchParams(location.search).get("site") || ""`) || "");
+      assert.ok(blockPageSiteKey, "the block page URL carries a site key");
       await waitFor(() => tab.evaluate(`!document.getElementById("continue").disabled`), {
         timeoutMs: 40000,
         what: "countdown to unlock"
@@ -314,6 +321,23 @@ test("passes (real Firefox): grant from the block page, end all, grant again at 
     }
   }
 
+  // The 10 s Continue countdown is the product behaviour under test in the first
+  // sub-test only. Later sub-tests are about the generation counter, so they send
+  // the same worker message the block page sends (warning.js grantPass) and skip
+  // the second and third real countdown. Same outcome: the pass is stored.
+  async function grantViaWorker() {
+    assert.ok(blockPageSiteKey, "the first sub-test must have visited the block page to learn its site key");
+    const granted = await pageJson(
+      admin,
+      `chrome.runtime.sendMessage({ type: "grantPass", site: ${JSON.stringify(blockPageSiteKey)}, presetId: "site10" })`
+    );
+    assert.ok(granted && granted.ok === true, `grantPass refused: ${JSON.stringify(granted)}`);
+    await waitFor(
+      async () => (await storageGet(admin, ["passes"])).passes.some((p) => /fs-pass\.test/.test(JSON.stringify(p))),
+      { what: "pass written to storage" }
+    );
+  }
+
   await t.test("a granted pass takes the site off the block list and it is not blocked", async () => {
     await grantFromBlockPage();
     await waitFor(async () => !rulesMention(await dynamicRules(admin), "fs-pass.test"), { what: "rule removed by pass" });
@@ -328,15 +352,7 @@ test("passes (real Firefox): grant from the block page, end all, grant again at 
     assert.deepEqual((await storageGet(admin, ["passes"])).passes, []);
     await waitFor(async () => rulesMention(await dynamicRules(admin), "fs-pass.test"), { what: "rule restored after revoke" });
     // Re-grant with no delay.
-    const granted = await pageJson(
-      admin,
-      `chrome.runtime.sendMessage({ type: "grantPass", site: "fs-pass.test", presetId: "site10" })`
-    );
-    assert.ok(granted, "no response to grantPass");
-    if (granted.ok !== true) {
-      // The block-page path is the real one; fall back to it so the failure is about the generation counter, not the message shape.
-      await grantFromBlockPage();
-    }
+    await grantViaWorker();
     await waitFor(
       async () => (await storageGet(admin, ["passes"])).passes.length === 1,
       { what: "second grant stored" }
@@ -346,9 +362,9 @@ test("passes (real Firefox): grant from the block page, end all, grant again at 
     });
   });
 
-  await t.test("grant immediately after End all via the block page path (no wait between)", async () => {
+  await t.test("grant immediately after End all via the worker grant message (no wait between)", async () => {
     await pageJson(admin, `chrome.runtime.sendMessage({ type: "revokeAllPasses" })`);
-    await grantFromBlockPage();
+    await grantViaWorker();
     const { passes } = await storageGet(admin, ["passes"]);
     assert.equal(passes.length, 1);
   });

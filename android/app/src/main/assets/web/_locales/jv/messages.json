@@ -648,7 +648,7 @@
     "message": "Reset pabrik"
   },
   "factoryResetHint": {
-    "message": "Busak kabeh lan balekake FitShield kaya nembe diinstal."
+    "message": "Mbusak setelan, statistik, lan tema. Wates tetep ditrapake nganti tengah wengi."
   },
   "confirmCancelButton": {
     "message": "Batal"
@@ -663,7 +663,7 @@
     "message": "Reset tema lan tampilan menyang mode peteng gawan?"
   },
   "confirmFactoryReset": {
-    "message": "Reset pabrik FitShield? Iki mbusak kabeh setelan, situs khusus, lan statistik ing piranti iki. Ora bisa dibatalake."
+    "message": "Reset pabrik FitShield? Iki mbusak kabeh setelan, situs khusus, lan statistik ing piranti iki. Wates tetep ditrapake nganti tengah wengi. Ora bisa dibatalake."
   },
   "confirmRemoveCustomSite": {
     "message": "Busak $1 saka situs khusus sampeyan?"
@@ -693,10 +693,10 @@
     "message": "Sampeyan bisa nyetel werna mengko ing Setelan."
   },
   "welcomeImportBody": {
-    "message": "Pindhah saka piranti liya? Impor file setelan FitShield kanggo nggawa kabeh. Yen ora, terusake wae."
+    "message": "Pindhah saka piranti liya? Impor berkas setelan FitShield kanggo nggawa kabeh. Yen ora, terusake wae."
   },
   "welcomeImportButton": {
-    "message": "Impor file setelan"
+    "message": "Impor berkas setelan"
   },
   "welcomeBack": {
     "message": "Bali"
@@ -887,6 +887,24 @@
   "exportErrorNotice": {
     "message": "FitShield ora bisa nyimpen berkas serep. Priksa manawa unduhan diidini ing browser iki, banjur coba maneh."
   },
+  "exportCsvLabel": {
+    "message": "Ekspor minangka spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Riwayat statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Situs khusus (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Mung riwayat statistik lan situs khusus. Gunakake \"Ekspor data lan setelan\" kanggo serep lengkap."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 wis disimpen."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ora bisa nyimpen berkas spreadsheet. Priksa manawa unduhan diidini ing browser iki, banjur coba maneh."
+  },
   "importCancelledNotice": {
     "message": "Impor dibatalake. Ora ana sing diowahi."
   },
@@ -955,5 +973,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ora bisa maca setelan sing disimpen. Nuduhake setelan standar."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frasa sandi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pilih frasa sandi kanggo ngenkripsi serep iki. FitShield ora bisa mulihake. Yen ilang, serep ora bisa dibukak."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Serep iki wis dienkripsi. Lebokna frasa sandine."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Lebokna frasa sandi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frasa sandi salah, utawa berkas rusak. Ora ana sing diowahi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Serep sing dienkripsi iku rusak. Ora ana sing diowahi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Serep sing dienkripsi iku digawe dening versi FitShield liyane. Nganyari FitShield, banjur coba maneh."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkripsi ora kasedhiya ing kene."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripsi serep iki nganggo frasa sandi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmasi frasa sandi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Rong frasa sandi ora padha."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa sandi iku ngemot karakter sing ora bisa dienkode. Gunakna frasa sandi liyane."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ora kacathet ing piranti iki"
+  },
+  "androidRecapCopy": {
+    "message": "Salin ringkesan"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Rekap ora bisa disalin. Pilih angka ing ndhuwur terus salinen."
   }
 }

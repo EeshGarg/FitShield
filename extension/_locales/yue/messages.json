@@ -459,7 +459,7 @@
     "message": "還原原廠"
   },
   "factoryResetHint": {
-    "message": "清除晒所有嘢，令 FitShield 返到全新安裝狀態。"
+    "message": "清除設定、統計同主題。上限會維持到午夜。"
   },
   "confirmCancelButton": {
     "message": "取消"
@@ -474,7 +474,7 @@
     "message": "將主題同外觀重設做預設深色模式？"
   },
   "confirmFactoryReset": {
-    "message": "將 FitShield 還原原廠設定？呢個會清除本機所有設定、自訂網站同統計。冇得復原。"
+    "message": "將 FitShield 還原原廠設定？呢個會清除本機所有設定、自訂網站同統計。上限會維持到午夜。冇得復原。"
   },
   "confirmRemoveCustomSite": {
     "message": "要將 $1 從你嘅自訂網站移除嗎？"
@@ -743,6 +743,24 @@
   "exportErrorNotice": {
     "message": "FitShield 儲存唔到備份檔案。請檢查呢個瀏覽器有冇允許下載，然後再試一次。"
   },
+  "exportCsvLabel": {
+    "message": "匯出做試算表 (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "統計記錄 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "自訂網站 (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "只包括統計記錄同自訂網站。要完整備份，請用「匯出資料同設定」。"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "已儲存 $1。"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield 儲存唔到試算表檔案。請檢查呢個瀏覽器有冇允許下載，然後再試一次。"
+  },
   "importCancelledNotice": {
     "message": "已取消匯入。冇任何嘢被更改。"
   },
@@ -808,5 +826,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "讀唔到你儲存咗嘅設定，而家顯示預設值。"
+  },
+  "backupPassphraseLabel": {
+    "message": "密語句"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "揀一個密語句嚟加密呢個備份。FitShield 冇辦法還原佢。如果你搞丟咗，個備份就打唔開。"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "呢個備份已經加密。輸入佢嘅密語句。"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "輸入密語句。"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "密語句唔啱，或者檔案已經損壞。冇任何嘢被改動。"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "嗰個加密備份已經損壞。冇任何嘢被改動。"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "嗰個加密備份係由另一個版本嘅 FitShield 建立嘅。請更新 FitShield，再試一次。"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "呢度用唔到加密功能。"
+  },
+  "backupEncryptToggle": {
+    "message": "用密語句加密呢個備份"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "確認密語句"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "兩個密語句唔一致。"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "嗰個密語句有個字元冇辦法編碼。請用另一個密語句。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "呢部裝置冇記錄"
+  },
+  "androidRecapCopy": {
+    "message": "複製摘要"
+  },
+  "popupRecapCopyFailed": {
+    "message": "複製唔到摘要。請揀選上面嘅數字再自行複製。"
   }
 }

@@ -381,7 +381,7 @@
     "message": "Fabrika ayarlarına döndür"
   },
   "factoryResetHint": {
-    "message": "Her şeyi sil ve FitShield'i yeni kurulmuş haline döndür."
+    "message": "Ayarları, istatistikleri ve temayı siler. Sınırlar gece yarısına kadar geçerli kalır."
   },
   "confirmCancelButton": {
     "message": "İptal"
@@ -396,7 +396,7 @@
     "message": "Tema ve görünüm varsayılan koyu moda sıfırlansın mı?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield fabrika ayarlarına döndürülsün mü? Bu, bu cihazdaki tüm ayarları, özel siteleri ve istatistikleri siler. Geri alınamaz."
+    "message": "FitShield fabrika ayarlarına döndürülsün mü? Bu, bu cihazdaki tüm ayarları, özel siteleri ve istatistikleri siler. Sınırlar gece yarısına kadar geçerli kalır. Geri alınamaz."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 özel sitelerinizden kaldırılsın mı?"
@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShield yedek dosyasını kaydedemedi. Bu tarayıcıda indirmelere izin verildiğini kontrol edip tekrar deneyin."
   },
+  "exportCsvLabel": {
+    "message": "Elektronik tablo (CSV) olarak dışa aktar"
+  },
+  "exportCsvHistoryButton": {
+    "message": "İstatistik geçmişi (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Özel siteler (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Yalnızca istatistik geçmişi ve özel siteler. Tam yedek için \"Verileri ve ayarları dışa aktar\" seçeneğini kullanın."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 kaydedildi."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield elektronik tablo dosyasını kaydedemedi. Bu tarayıcıda indirmelere izin verildiğini kontrol edip tekrar deneyin."
+  },
   "importCancelledNotice": {
     "message": "İçe aktarma iptal edildi. Hiçbir şey değiştirilmedi."
   },
@@ -730,5 +748,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Kayıtlı ayarların okunamadı. Varsayılan ayarlar gösteriliyor."
+  },
+  "backupPassphraseLabel": {
+    "message": "Parola ifadesi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Bu yedeği şifrelemek için bir parola ifadesi seçin. FitShield onu kurtaramaz. Kaybederseniz yedek açılamaz."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Bu yedek şifrelenmiş. Parola ifadesini girin."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Bir parola ifadesi girin."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Parola ifadesi yanlış veya dosya hasarlı. Hiçbir şey değiştirilmedi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Şifrelenmiş o yedek hasarlı. Hiçbir şey değiştirilmedi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Şifrelenmiş o yedek, FitShield'ın farklı bir sürümüyle oluşturulmuş. FitShield'ı güncelleyin, sonra tekrar deneyin."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Şifreleme burada kullanılamıyor."
+  },
+  "backupEncryptToggle": {
+    "message": "Bu yedeği bir parola ifadesiyle şifrele"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Parola ifadesini onaylayın"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "İki parola ifadesi eşleşmiyor."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Bu parola ifadesi kodlanamayan bir karakter içeriyor. Farklı bir parola ifadesi kullanın."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu cihazda kaydedilmedi"
+  },
+  "androidRecapCopy": {
+    "message": "Özeti kopyala"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Özet kopyalanamadı. Yukarıdaki rakamları seçip kopyalayın."
   }
 }

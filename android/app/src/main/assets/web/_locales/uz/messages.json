@@ -651,7 +651,7 @@
     "message": "Zavod sozlamalari"
   },
   "factoryResetHint": {
-    "message": "Hammasini o'chirib FitShield'ni yangi o'rnatishga qaytaring."
+    "message": "Sozlamalar, statistika va mavzuni o‘chiradi. Cheklovlar yarim tungacha kuchda qoladi."
   },
   "confirmCancelButton": {
     "message": "Bekor qilish"
@@ -666,7 +666,7 @@
     "message": "Mavzu va ko'rinishni standart qorong'i rejimga tiklaymizmi?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield'ni zavod sozlamalariga tiklaymizmi? Bu qurilmadagi barcha sozlamalar, maxsus saytlar va statistikani o'chiradi. Buni qaytarib bo'lmaydi."
+    "message": "FitShield'ni zavod sozlamalariga tiklaymizmi? Bu qurilmadagi barcha sozlamalar, maxsus saytlar va statistikani o'chiradi. Cheklovlar yarim tungacha kuchda qoladi. Buni qaytarib bo'lmaydi."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 maxsus saytlaringizdan olib tashlansinmi?"
@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield zaxira faylni saqlay olmadi. Ushbu brauzerda yuklab olishga ruxsat berilganini tekshiring va qayta urinib ko‘ring."
   },
+  "exportCsvLabel": {
+    "message": "Elektron jadval (CSV) sifatida eksport qilish"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistika tarixi (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Maxsus saytlar (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Faqat statistika tarixi va maxsus saytlar. To‘liq zaxira nusxa uchun «Ma'lumotlar va sozlamalarni eksport qilish» dan foydalaning."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 saqlandi."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield elektron jadval faylini saqlay olmadi. Ushbu brauzerda yuklab olishga ruxsat berilganini tekshiring va qayta urinib ko‘ring."
+  },
   "importCancelledNotice": {
     "message": "Import bekor qilindi. Hech narsa o‘zgarmadi."
   },
@@ -997,5 +1015,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Saqlangan sozlamalaringizni o'qib bo'lmadi. Standart sozlamalar ko'rsatilmoqda."
+  },
+  "backupPassphraseLabel": {
+    "message": "Parol iborasi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Bu zaxirani shifrlash uchun parol iborasini tanlang. FitShield uni tiklay olmaydi. Uni yo‘qotsangiz, zaxirani ochib bo‘lmaydi."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Bu zaxira shifrlangan. Uning parol iborasini kiriting."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Parol iborasini kiriting."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Parol iborasi noto‘g‘ri yoki fayl shikastlangan. Hech narsa o‘zgartirilmadi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Shifrlangan o‘sha zaxira shikastlangan. Hech narsa o‘zgartirilmadi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Shifrlangan o‘sha zaxirani FitShield’ning boshqa versiyasi yaratgan. FitShield’ni yangilang va qayta urinib ko‘ring."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Bu yerda shifrlash mavjud emas."
+  },
+  "backupEncryptToggle": {
+    "message": "Bu zaxirani parol iborasi bilan shifrlash"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Parol iborasini tasdiqlang"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Ikkala parol iborasi mos kelmadi."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Bu parol iborasida kodlab bo‘lmaydigan belgi bor. Boshqa parol iborasidan foydalaning."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu qurilmada qayd etilmagan"
+  },
+  "androidRecapCopy": {
+    "message": "Xulosani nusxalash"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Xulosani nusxalab bo‘lmadi. Yuqoridagi raqamlarni belgilab, nusxalang."
   }
 }

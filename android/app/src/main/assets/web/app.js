@@ -49,7 +49,15 @@
     newer_format: ["androidFailureNewerFormat", "That backup was made by a newer version of FitShield. Update FitShield and try again."],
     no_settings: ["androidFailureNoSettings", "That file has no FitShield settings in it."],
     invalid_backup: ["androidFailureInvalidBackup", "That file isn\u2019t a valid FitShield backup."],
-    bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."]
+    bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."],
+    // Encrypted backup (the codes native reports and the page raises itself).
+    passphraseEmpty: ["backupError_passphraseEmpty", "Enter a passphrase."],
+    passphraseMismatch: ["backupError_passphraseMismatch", "The two passphrases do not match."],
+    passphraseInvalid: ["backupError_passphraseInvalid", "That passphrase contains a character that cannot be encoded. Use a different passphrase."],
+    wrongPassphraseOrCorrupt: ["backupError_wrongPassphraseOrCorrupt", "Wrong passphrase, or the file is damaged. Nothing was changed."],
+    invalidEnvelope: ["backupError_invalidEnvelope", "That encrypted backup is damaged. Nothing was changed."],
+    unsupportedVersion: ["backupError_unsupportedVersion", "That encrypted backup was made by a different version of FitShield. Update FitShield, then try again."],
+    cryptoUnavailable: ["backupError_cryptoUnavailable", "Encryption is not available on this device."]
   };
   let toastTimer;
   // While a modal dialog is open the page behind it (including #nativeToast) is
@@ -89,8 +97,91 @@
     return known ? tr(known[0], known[1]) : tr("androidFailureGeneric", "Something went wrong. Try again.");
   }
   const PAGE_REPORTED = new Set(["saveTextFile", "setWorkoutActive", "setWorkoutRest", "setWorkoutRestText"]);
+  // ---- encrypted backup: in-flight state and passphrase failures ------------
+  // One backup request at a time. `pending` is set when Export/Import is tapped
+  // and cleared by the matching TERMINAL native result (success, failure or
+  // cancel), so a second tap while the picker is open does nothing and a late
+  // result for the other action cannot clear or reopen anything.
+  const PASSPHRASE_FAILURES = ["wrongPassphraseOrCorrupt", "invalidEnvelope", "unsupportedVersion", "passphraseEmpty", "passphraseInvalid", "cryptoUnavailable"];
+  const PASSPHRASE_RETRY = ["wrongPassphraseOrCorrupt", "passphraseEmpty", "passphraseInvalid"];
+  const passphraseText = (code) => nativeFailureText(code);   // codes live in NATIVE_FAILURES
+  const PENDING_FAILSAFE_MS = 5 * 60 * 1000;   // a lost result must not leave the buttons dead
+  let pending = null;   // { kind: "export" | "import", phase: "picker" | "passphrase" | "submitting" }
+  let pendingTimer;
+  const kindOf = (action) => (/^export/i.test(String(action || "")) ? "export" : (/^import/i.test(String(action || "")) ? "import" : ""));
+  function setPending(kind) {
+    pending = kind ? { kind, phase: "picker" } : null;
+    clearTimeout(pendingTimer);
+    if (pending) pendingTimer = setTimeout(() => { pending = null; syncBackupButtons(); }, PENDING_FAILSAFE_MS);
+    syncBackupButtons();
+  }
+  function syncBackupButtons() {
+    ["exportBtn", "importBtn"].forEach((id) => {
+      const b = $(id);
+      if (!b) return;
+      if (pending) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+    });
+  }
+  function clearField(input) { if (input) input.value = ""; }
+  function showFieldError(box, input, text) {
+    if (!box) return;
+    setText(box, text);
+    box.hidden = false;
+    if (input) input.setAttribute("aria-invalid", "true");
+  }
+  function clearFieldError(box, inputs) {
+    if (box) { box.textContent = ""; box.hidden = true; }
+    inputs.forEach((i) => { if (i) i.removeAttribute("aria-invalid"); });
+  }
+  function closeImportDialog() {
+    const dlg = $("backupImportDialog");
+    clearField($("backupImportPass"));
+    clearFieldError($("backupImportError"), [$("backupImportPass")]);
+    if (dlg && !dlg.hidden) closeDialog(dlg);
+  }
+  function onPassphraseResult(detail) {
+    const code = detail.reason;
+    const dlg = $("backupImportDialog");
+    const input = $("backupImportPass");
+    if (!dlg || dlg.hidden) { setPending(null); toast(passphraseText(code), "error"); return; }
+    clearField(input);
+    if (PASSPHRASE_RETRY.includes(code)) {
+      pending.phase = "passphrase";
+      $("backupImportGo").disabled = false;
+      showFieldError($("backupImportError"), input, passphraseText(code));
+      input.focus();
+      return;
+    }
+    closeImportDialog();
+    setPending(null);
+    toast(nativeFailureText(code, detail.action), "error");
+  }
   function onNativeResult(detail) {
     if (!detail || typeof detail !== "object") return;
+    const kind = kindOf(detail.action);
+    // Native needs the passphrase of an encrypted backup. Only meaningful while
+    // an import is waiting; a late or duplicate prompt is ignored.
+    if (detail.status === "needs_passphrase") {
+      if (!pending || pending.kind !== "import" || kind !== "import") return;
+      const dlg = $("backupImportDialog");
+      if (!dlg) return;
+      pending.phase = "passphrase";
+      clearField($("backupImportPass"));
+      clearFieldError($("backupImportError"), [$("backupImportPass")]);
+      $("backupImportGo").disabled = false;
+      if (dlg.hidden) openDialog(dlg, $("backupImportPass"));
+      return;
+    }
+    // A result for the other action is stale: it must not end this request.
+    const mine = pending && kind && kind === pending.kind;
+    if (detail.ok === false && PASSPHRASE_FAILURES.includes(detail.reason) && mine && pending.kind === "import") {
+      onPassphraseResult(detail);
+      return;
+    }
+    if (mine && (detail.ok === true || detail.ok === false)) {
+      closeImportDialog();
+      setPending(null);
+    }
     if (detail.ok === false) {
       if (detail.reason === "cancelled") return;   // the user backed out: not an error
       if (PAGE_REPORTED.has(detail.action)) return; // workout/save results are shown by workout/fossfit.js
@@ -322,12 +413,135 @@
 
     renderMostBlocked("mostBlockedApps", "mostBlockedAppsWrap", data.blockedByApp, (n) => n);
   }
+  // ---- last-7-days recap (parity with the extension popup's recap) -----------
+  //
+  // Same definition as the extension engine's weeklyRecap: a ROLLING
+  // window of the last seven LOCAL days ending today (no Monday or Sunday
+  // reset), summed from per-day history rows { day: "YYYY-MM-DD", <events> }.
+  // The five figures and their labels are the popup's RECAP_FIGURES.
+  //
+  // Android's native side records only lifetime counters (`blockedVisits`,
+  // `blockedByApp`) and no per-day history, so today `stats.history` is absent
+  // and every figure reads "Not recorded on this device" instead of a zero. If
+  // the native side ever writes `stats` in the extension's shape, the same
+  // numbers appear here without another change.
+  const RECAP_FIGURES = [
+    ["interruptions", () => tr("recapInterrupted", "Ordering pages interrupted")],
+    ["left", () => tr("recapLeft", "Times you left")],
+    ["continued", () => tr("recapContinued", "Times you continued")],
+    ["alternativesSelected", () => tr("recapSelected", "Alternatives you chose")],
+    ["alternativesMade", () => tr("recapMade", "Alternatives you marked as made")]
+  ];
+  const RECAP_EVENTS = ["interruptions", "left", "continued", "passesUsed", "alternativesViewed", "alternativesSelected", "alternativesMade"];
+  const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  // Mirrors StatsHistoryRules.count: only a finite, non-negative number (or numeric
+  // string) is a recorded figure; anything else is null (not recorded). Clamped at 1e9.
+  const NUMERIC = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+  const recapCount = (v) => {
+    let n = null;
+    if (typeof v === "number") n = v;
+    else if (typeof v === "string" && NUMERIC.test(v.trim())) n = Number(v.trim());
+    return n !== null && Number.isFinite(n) && n >= 0 ? Math.min(1e9, Math.floor(n)) : null;
+  };
+  const RECAP_MAX_DAYS = 70;
+  const RECAP_DAY = /^\d{4}-\d{2}-\d{2}$/;
+  // Same window as StatsHistoryRules.sanitize: valid days only, duplicate days summed,
+  // days after tomorrow dropped (a skewed clock; tomorrow is kept for a time-zone
+  // change), newest 70 kept.
+  function recapRows(history, today) {
+    const next = new Date(`${today}T12:00:00`);
+    next.setDate(next.getDate() + 1);
+    const latest = dayKey(next);
+    const byDay = new Map();
+    history.forEach((x) => {
+      if (!x || typeof x !== "object" || typeof x.day !== "string") return;
+      const day = x.day.slice(0, 10);
+      if (!RECAP_DAY.test(day) || day > latest) return;
+      const into = byDay.get(day) || {};
+      RECAP_EVENTS.forEach((e) => {
+        if (!Object.prototype.hasOwnProperty.call(x, e)) return;
+        const c = recapCount(x[e]);
+        if (c !== null) into[e] = Math.min(1e9, (into[e] || 0) + c);
+      });
+      byDay.set(day, into);
+    });
+    return new Map([...byDay.entries()].sort((p, q) => (p[0] < q[0] ? -1 : 1)).slice(-RECAP_MAX_DAYS));
+  }
+  function androidWeeklyRecap(stats, now) {
+    let source = stats;
+    if (typeof source === "string") { try { source = JSON.parse(source); } catch (e) { source = null; } }
+    // null = this device recorded no per-day history (as opposed to a quiet week).
+    if (!source || typeof source !== "object" || !Array.isArray(source.history)) return null;
+    const at = now instanceof Date ? now : new Date(Number.isFinite(Number(now)) ? Number(now) : Date.now());
+    const days = [];
+    for (let offset = 6; offset >= 0; offset -= 1) { const d = new Date(at); d.setDate(d.getDate() - offset); days.push(dayKey(d)); }
+    const totals = {};
+    // recorded[e]: some row inside the window carries a valid count for the key. Android rows hold
+    // only interruptions/left/continued/passesUsed, so the alternatives* figures
+    // are never recorded here, and an absent figure is not a zero.
+    const recorded = {};
+    RECAP_EVENTS.forEach((e) => { totals[e] = 0; recorded[e] = false; });
+    const rows = recapRows(source.history, dayKey(at));
+    days.forEach((day) => {
+      const row = rows.get(day);
+      if (row) RECAP_EVENTS.forEach((e) => { if (Object.prototype.hasOwnProperty.call(row, e)) { recorded[e] = true; totals[e] += row[e]; } });
+    });
+    return { from: days[0], to: days[6], totals, recorded, hasActivity: RECAP_EVENTS.some((e) => totals[e] > 0) };
+  }
+  // The plain-text summary that "Copy recap" puts on the clipboard.
+  const recapValue = (recap, event) => (recap && recap.recorded && recap.recorded[event] ? String(recap.totals[event] || 0) : tr("androidRecapNotRecorded", "Not recorded on this device"));
+  function recapText(recap) {
+    const lines = [tr("popupRecapTitle", "Last 7 days") + (recap ? ` (${recap.from} – ${recap.to})` : "")];
+    RECAP_FIGURES.forEach(([event, labelOf]) => {
+      const label = labelOf();
+      lines.push(label + ": " + recapValue(recap, event));
+    });
+    return lines.join("\n");
+  }
+  self.FitShieldAndroidRecap = { weeklyRecap: androidWeeklyRecap, text: recapText };
+  let currentRecap = null;
+  async function renderRecap() {
+    const wrap = $("recapWrap");
+    if (!wrap) return;
+    let data = {};
+    try { data = (await fs.storage.get(["stats"])) || {}; } catch (e) { data = {}; }
+    currentRecap = androidWeeklyRecap(data.stats, Date.now());
+    setText($("recapCopy"), tr("androidRecapCopy", "Copy recap"));
+    const grid = $("recapGrid");
+    grid.replaceChildren();
+    RECAP_FIGURES.forEach(([event, labelOf]) => {
+      grid.append(el("dt", null, labelOf()),
+        el("dd", null, recapValue(currentRecap, event)));
+    });
+    setText($("recapQuiet"), currentRecap && !currentRecap.hasActivity && RECAP_FIGURES.some(([e]) => currentRecap.recorded[e]) ? tr("recapNoActivity", "Nothing to summarize for the last 7 days.") : "");
+  }
+  async function copyRecap() {
+    const text = recapText(currentRecap);
+    const notice = $("recapNotice");
+    let ok = false;
+    try {
+      if (self.navigator && navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; }
+    } catch (e) { ok = false; }
+    if (!ok) {
+      // Fallback for a WebView that refuses the async clipboard.
+      try {
+        const area = document.createElement("textarea");
+        area.value = text; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+        document.body.appendChild(area); area.select();
+        ok = !!(document.execCommand && document.execCommand("copy"));
+        area.remove();
+      } catch (e) { ok = false; }
+    }
+    setText(notice, ok ? tr("reportCopied", "Copied. Nothing has been sent — paste it wherever you want to.")
+      : tr("reportCopyFailed", "Could not reach the clipboard. The report is shown above; select and copy it."));
+  }
   // Re-render dynamic strings/values (called after language change / reset).
   // renderMostBlocked's signature is built from the rendered labels, so a
   // language change redraws the ranked lists by itself.
   async function refresh() {
     renderStatus();
     renderStats();
+    renderRecap();
   }
 
   // ---- timer / schedule (stored; read by the app-blocking policy) ---------
@@ -693,7 +907,7 @@
     armConfirm($("resetSettings"), async () => { if (!(await saved(fs.storage.remove(SETTINGS)))) { note(tr("androidSettingsNotReset", "Settings were not reset.")); return; } note(tr("resetDoneNotice", "Done. Reloading…")); setTimeout(() => location.reload(), 500); },
       () => tr("androidResetRemovesSettings", "your timer, schedule, blocked categories, per-app choices, unlocks, theme and the most-blocked-apps list; other stats stay"));
     armConfirm($("factoryReset"), async () => { if (!(await saved(fs.storage.clear()))) { note(tr("androidFactoryNotReset", "Factory reset did not complete.")); return; } note(tr("resetDoneNotice", "Done. Reloading…")); setTimeout(() => location.reload(), 500); },
-      () => tr("androidResetRemovesFactory", "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice"));
+      () => tr("androidResetRemovesFactory", "your stats, settings, theme and the welcome screen choice; pass limits stay in force until midnight"));
   }
 
   // ---- tilting tiles (Aero/One-UI press tilt; reduced-motion aware) --------
@@ -1107,6 +1321,91 @@
     draw();
   }
 
+  // ---- backup export / import wiring ----------------------------------------
+  function wireBackup() {
+    const exportBtn = $("exportBtn");
+    const importBtn = $("importBtn");
+    const exDlg = $("backupExportDialog");
+    const encrypt = $("backupEncrypt");
+    const pass = $("backupPass");
+    const confirm = $("backupPassConfirm");
+    const exErr = $("backupExportError");
+    const resetExport = () => {
+      clearField(pass); clearField(confirm);
+      clearFieldError(exErr, [pass, confirm]);
+      if (encrypt) encrypt.checked = false;
+      const f = $("backupExportFields"); if (f) f.hidden = true;
+    };
+    function closeExport() { resetExport(); if (exDlg && !exDlg.hidden) closeDialog(exDlg); }
+    if (exportBtn) exportBtn.addEventListener("click", () => {
+      if (pending || !exDlg || !exDlg.hidden) return;
+      resetExport();
+      openDialog(exDlg, encrypt);
+    });
+    if (encrypt) encrypt.addEventListener("change", () => {
+      $("backupExportFields").hidden = !encrypt.checked;
+      clearField(pass); clearField(confirm);
+      clearFieldError(exErr, [pass, confirm]);
+      if (encrypt.checked) pass.focus();
+    });
+    const exCancel = $("backupExportCancel");
+    if (exCancel) exCancel.addEventListener("click", closeExport);
+    const exForm = $("backupExportForm");
+    if (exForm) exForm.addEventListener("submit", (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (pending) return;
+      let passphrase = "";
+      if (encrypt && encrypt.checked) {
+        clearFieldError(exErr, [pass, confirm]);
+        passphrase = pass.value;
+        if (!passphrase) { showFieldError(exErr, pass, passphraseText("passphraseEmpty")); pass.focus(); return; }
+        if (passphrase !== confirm.value) {
+          clearField(confirm);
+          showFieldError(exErr, confirm, passphraseText("passphraseMismatch"));
+          confirm.focus();
+          return;
+        }
+      }
+      closeExport();   // clears both fields before the (async) native hop
+      setPending("export");
+      fs.importExport.export(passphrase).then((r) => {
+        if (r && r.ok === false) { setPending(null); startFailed(r); }
+      }, () => { setPending(null); startFailed({ ok: false, reason: "bridge_error", action: "exportSettings" }); });
+      passphrase = "";
+    });
+
+    if (importBtn) importBtn.addEventListener("click", () => {
+      if (pending) return;
+      setPending("import");
+      fs.importExport.import().then((r) => {
+        if (r && r.ok === false) { setPending(null); startFailed(r); }
+      }, () => { setPending(null); startFailed({ ok: false, reason: "bridge_error", action: "importSettings" }); });
+    });
+    const impForm = $("backupImportForm");
+    const impPass = $("backupImportPass");
+    if (impForm) impForm.addEventListener("submit", (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (!pending || pending.kind !== "import" || pending.phase !== "passphrase") return;
+      const value = impPass.value;
+      clearFieldError($("backupImportError"), [impPass]);
+      if (!value) { showFieldError($("backupImportError"), impPass, passphraseText("passphraseEmpty")); impPass.focus(); return; }
+      clearField(impPass);
+      pending.phase = "submitting";
+      $("backupImportGo").disabled = true;
+      const fail = (r) => { if (pending && pending.kind === "import" && pending.phase === "submitting") onPassphraseResult(r); };
+      fs.importExport.importWithPassphrase(value).then((r) => {
+        if (r && r.ok === false) fail(r);
+      }, () => fail({ ok: false, reason: "bridge_error", action: "importSettings" }));
+    });
+    const impCancel = $("backupImportCancel");
+    if (impCancel) impCancel.addEventListener("click", () => {
+      closeImportDialog();
+      const was = pending;
+      setPending(null);
+      if (was && was.kind === "import") Promise.resolve(fs.importExport.cancelImport && fs.importExport.cancelImport()).catch(() => {});
+    });
+  }
+
   // ---- wiring --------------------------------------------------------------
   function wire() {
     $("toggle").addEventListener("click", async () => {
@@ -1115,9 +1414,7 @@
       await renderStatus();
       refreshPermissionStatuses();
     });
-    $("exportBtn").addEventListener("click", () => fs.importExport.export().then(startFailed));
-    const importBtn = $("importBtn");
-    if (importBtn) importBtn.addEventListener("click", () => fs.importExport.import().then(startFailed));
+    wireBackup();
     const bmc = $("bmcBtn");
     if (bmc) bmc.addEventListener("click", () => { if (fs.tabs && fs.tabs.create) fs.tabs.create("https://buymeacoffee.com/eeshgarg"); });
   }
@@ -1144,6 +1441,8 @@
     safe(renderAppBlocking());
     safe(renderStatus());
     safe(renderStats());
+    safe(renderRecap());
+    if ($("recapCopy")) $("recapCopy").addEventListener("click", copyRecap);
     renderTiming();
     renderRecipes();
     initTilt();

@@ -371,15 +371,20 @@ importInput.addEventListener("change", async () => {
     return;
   }
 
+  if (importPassphraseForm) importPassphraseForm.close();
+
   try {
     const text = await file.text();
-    const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(text);
-    // English fallback, so a catalog that predates the key never shows the identifier.
-    const themeNote = t("importNotCarriedTheme");
-    const carriedNote = notCarried.length
-      ? (themeNote === "importNotCarriedTheme" ? "Your theme colors couldn\u2019t be carried over." : themeNote)
-      : "";
-    importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
+
+    if (importPassphraseForm && FitShieldBackup.isEncrypted(text)) {
+      // The text waits in the shared form (never the passphrase) while it is open.
+      importNotice.textContent = "";
+      importPassphraseForm.open(text);
+      importInput.value = "";
+      return;
+    }
+
+    await runImport(text);
   } catch (error) {
     console.error("Failed to import settings:", error);
     importNotice.textContent = backupErrorMessage(error);
@@ -388,14 +393,45 @@ importInput.addEventListener("change", async () => {
   }
 
   importInput.value = "";
+  await refreshAfterImport();
+});
 
-  // The import is done. A failure refreshing the controls must not undo that.
+// The import is done. A failure refreshing the controls must not undo that.
+async function refreshAfterImport() {
   try {
     await refreshWizardControls();
   } catch (error) {
     console.error("Imported, but the wizard could not refresh:", error);
   }
-});
+}
+
+async function runImport(text, passphrase, cancelled) {
+  // Decrypt first; a cancel during decryption must stop before anything is written.
+  const plain = passphrase ? await FitShieldBackup.decryptEnvelope(text, passphrase) : text;
+  if (cancelled && cancelled()) return;
+  const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(plain);
+  // English fallback, so a catalog that predates the key never shows the identifier.
+  const themeNote = t("importNotCarriedTheme");
+  const carriedNote = notCarried.length
+    ? (themeNote === "importNotCarriedTheme" ? "Your theme colors couldn\u2019t be carried over." : themeNote)
+    : "";
+  importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
+}
+
+const importPassphraseForm = typeof FitShieldBackupPassphrase !== "undefined"
+  ? FitShieldBackupPassphrase.initImport({
+    t,
+    submit: async (text, passphrase, cancelled) => {
+      await runImport(text, passphrase, cancelled);
+      if (cancelled && cancelled()) return;
+      await refreshAfterImport();
+    },
+    errorMessage: backupErrorMessage,
+    report: (message) => { importNotice.textContent = message; },
+    afterCancel: () => { importNotice.textContent = ""; importButton.focus(); }
+  })
+  : null;
+if (typeof FitShieldBackupPassphrase !== "undefined") FitShieldBackupPassphrase.labelFields(t);
 
 // Reflect stored values in the wizard controls.
 async function refreshWizardControls() {
@@ -412,6 +448,7 @@ if (typeof window.addEventListener === "function") window.addEventListener("page
   }
 
   importNotice.textContent = "";
+  if (importPassphraseForm) importPassphraseForm.close();
   refreshWizardControls().catch((error) => console.error("Failed to refresh the wizard:", error));
 });
 

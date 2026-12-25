@@ -381,7 +381,7 @@
     "message": "Tehaseseadete taastamine"
   },
   "factoryResetHint": {
-    "message": "Kustuta kõik ja taasta FitShield värske paigaldusena."
+    "message": "Kustutab seaded, statistika ja teema. Piirangud kehtivad keskööni."
   },
   "confirmCancelButton": {
     "message": "Tühista"
@@ -396,7 +396,7 @@
     "message": "Kas lähtestada teema ja välimus vaikimisi tumedale režiimile?"
   },
   "confirmFactoryReset": {
-    "message": "Kas taastada FitShieldi tehaseseaded? See kustutab kõik seaded, kohandatud saidid ja statistika selles seadmes. Seda ei saa tagasi võtta."
+    "message": "Kas taastada FitShieldi tehaseseaded? See kustutab kõik seaded, kohandatud saidid ja statistika selles seadmes. Piirangud kehtivad keskööni. Seda ei saa tagasi võtta."
   },
   "confirmRemoveCustomSite": {
     "message": "Kas eemaldada $1 sinu kohandatud saitidelt?"
@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShield ei saanud varukoopia faili salvestada. Veendu, et allalaadimised on selles brauseris lubatud, ja proovi uuesti."
   },
+  "exportCsvLabel": {
+    "message": "Ekspordi arvutustabelina (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikaajalugu (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Kohandatud saidid (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Ainult statistikaajalugu ja kohandatud saidid. Täieliku varukoopia jaoks kasuta valikut „Ekspordi andmed ja sätted“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 salvestatud."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ei saanud arvutustabeli faili salvestada. Veendu, et allalaadimised on selles brauseris lubatud, ja proovi uuesti."
+  },
   "importCancelledNotice": {
     "message": "Importimine tühistati. Midagi ei muudetud."
   },
@@ -730,5 +748,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Salvestatud seadeid ei õnnestunud lugeda. Kuvatakse vaikeseaded."
+  },
+  "backupPassphraseLabel": {
+    "message": "Paroolifraas"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Valige paroolifraas selle varukoopia krüptimiseks. FitShield ei saa seda taastada. Kui kaotate selle, ei saa varukoopiat avada."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "See varukoopia on krüptitud. Sisestage selle paroolifraas."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sisestage paroolifraas."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Vale paroolifraas või fail on rikutud. Midagi ei muudetud."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "See krüptitud varukoopia on rikutud. Midagi ei muudetud."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Selle krüptitud varukoopia tegi FitShieldi teine versioon. Värskendage FitShieldi ja proovige uuesti."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Krüptimine pole siin saadaval."
+  },
+  "backupEncryptToggle": {
+    "message": "Krüpti see varukoopia paroolifraasiga"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Kinnitage paroolifraas"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kaks paroolifraasi ei ühti."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "See paroolifraas sisaldab märki, mida ei saa kodeerida. Kasutage teist paroolifraasi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Selles seadmes salvestamata"
+  },
+  "androidRecapCopy": {
+    "message": "Kopeeri kokkuvõte"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kokkuvõtet ei õnnestunud kopeerida. Valige ülaltoodud arvud ja kopeerige need."
   }
 }

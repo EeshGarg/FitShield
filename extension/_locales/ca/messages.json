@@ -378,7 +378,7 @@
     "message": "Restabliment de fàbrica"
   },
   "factoryResetHint": {
-    "message": "Esborra-ho tot i torna FitShield a una instal·lació nova."
+    "message": "Esborra la configuració, les estadístiques i el tema. Els límits continuen en vigor fins a mitjanit."
   },
   "confirmCancelButton": {
     "message": "Cancel·la"
@@ -393,7 +393,7 @@
     "message": "Vols restablir el tema i l'aparença al mode fosc per defecte?"
   },
   "confirmFactoryReset": {
-    "message": "Vols restablir FitShield de fàbrica? Això esborra tota la configuració, els llocs personalitzats i les estadístiques d'aquest dispositiu. No es pot desfer."
+    "message": "Vols restablir FitShield de fàbrica? Això esborra tota la configuració, els llocs personalitzats i les estadístiques d'aquest dispositiu. Els límits continuen en vigor fins a mitjanit. No es pot desfer."
   },
   "confirmRemoveCustomSite": {
     "message": "Vols eliminar $1 dels teus llocs personalitzats?"
@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "FitShield no ha pogut desar el fitxer de còpia de seguretat. Comprova que les baixades estiguin permeses en aquest navegador i torna-ho a provar."
   },
+  "exportCsvLabel": {
+    "message": "Exporta com a full de càlcul (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historial d'estadístiques (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Llocs personalitzats (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Només l'historial d'estadístiques i els llocs personalitzats. Utilitza «Exporta dades i configuració» per fer una còpia de seguretat completa."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "S'ha desat $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield no ha pogut desar el fitxer del full de càlcul. Comprova que les baixades estiguin permeses en aquest navegador i torna-ho a provar."
+  },
   "importCancelledNotice": {
     "message": "Importació cancel·lada. No s'ha canviat res."
   },
@@ -730,5 +748,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "No s'han pogut llegir els teus paràmetres desats. Es mostren els valors per defecte."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase de contrasenya"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Trieu una frase de contrasenya per xifrar aquesta còpia de seguretat. FitShield no la pot recuperar. Si la perdeu, la còpia de seguretat no es podrà obrir."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Aquesta còpia de seguretat està xifrada. Introduïu-ne la frase de contrasenya."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Introduïu una frase de contrasenya."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "La frase de contrasenya no és correcta, o el fitxer està malmès. No s'ha canviat res."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Aquesta còpia de seguretat xifrada està malmesa. No s'ha canviat res."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Aquesta còpia de seguretat xifrada la va fer una versió diferent de FitShield. Actualitzeu FitShield i torneu-ho a provar."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "El xifratge no està disponible aquí."
+  },
+  "backupEncryptToggle": {
+    "message": "Xifra aquesta còpia de seguretat amb una frase de contrasenya"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmeu la frase de contrasenya"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Les dues frases de contrasenya no coincideixen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Aquesta frase de contrasenya conté un caràcter que no es pot codificar. Useu una altra frase de contrasenya."
+  },
+  "androidRecapNotRecorded": {
+    "message": "No registrat en aquest dispositiu"
+  },
+  "androidRecapCopy": {
+    "message": "Copia el resum"
+  },
+  "popupRecapCopyFailed": {
+    "message": "No s'ha pogut copiar el resum. Seleccioneu les xifres de dalt i copieu-les."
   }
 }

@@ -651,7 +651,7 @@
     "message": "Zawod täzeden düzmesi"
   },
   "factoryResetHint": {
-    "message": "Hemmesini öçür we FitShield-i täze gurnama dikelt."
+    "message": "Sazlamalary, statistikany we temany öçürýär. Çäklendirmeler ýarym gijä çenli güýçde galýar."
   },
   "confirmCancelButton": {
     "message": "Goý bolsun"
@@ -666,7 +666,7 @@
     "message": "Tema we daşky görnüş başlangyç garaňky režime dikeldilsinmi?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield zawod ýagdaýyna dikeldilsinmi? Bu bu enjamdaky ähli sazlamalary, ýörite sahypalary we statistikany öçürýär. Yzyna gaýtaryp bolmaýar."
+    "message": "FitShield zawod ýagdaýyna dikeldilsinmi? Bu bu enjamdaky ähli sazlamalary, ýörite sahypalary we statistikany öçürýär. Çäklendirmeler ýarym gijä çenli güýçde galýar. Yzyna gaýtaryp bolmaýar."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ýörite sahypalaryňyzdan aýrylsynmy?"
@@ -905,6 +905,24 @@
   "exportErrorNotice": {
     "message": "FitShield ätiýaçlyk faýlyny saklap bilmedi. Bu brauzerde ýüklemelere rugsat berlenligini barlaň we ýene synanyşyň."
   },
+  "exportCsvLabel": {
+    "message": "Elektron jedwel (CSV) hökmünde eksport et"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistika taryhy (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Ýörite sahypalar (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Diňe statistika taryhy we ýörite sahypalar. Doly ätiýaçlyk üçin «Maglumatlary we sazlamalary eksport et» ulanyň."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 saklandy."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield elektron jedwel faýlyny saklap bilmedi. Bu brauzerde ýüklemelere rugsat berlenligini barlaň we ýene synanyşyň."
+  },
   "importCancelledNotice": {
     "message": "Import ýatyryldy. Hiç zat üýtgedilmedi."
   },
@@ -973,5 +991,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ýatda saklanan sazlamalaryňyz okalmady. Adaty sazlamalar görkezilýär."
+  },
+  "backupPassphraseLabel": {
+    "message": "Parol sözlemi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Bu ätiýaçlyk nusgany şifrlemek üçin parol sözlemini saýlaň. FitShield ony dikeldip bilmeýär. Ony ýitirseňiz, ätiýaçlyk nusgany açyp bolmaz."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Bu ätiýaçlyk nusga şifrlenen. Onuň parol sözlemini giriziň."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Parol sözlemini giriziň."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Parol sözlemi nädogry ýa-da faýl zaýalanan. Hiç zat üýtgedilmedi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Şol şifrlenen ätiýaçlyk nusga zaýalanan. Hiç zat üýtgedilmedi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Şol şifrlenen ätiýaçlyk nusgany FitShield-iň başga wersiýasy döreden. FitShield-i täzeläň-de, gaýtadan synanyşyň."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Şifrleme bu ýerde elýeterli däl."
+  },
+  "backupEncryptToggle": {
+    "message": "Bu ätiýaçlyk nusgany parol sözlemi bilen şifrle"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Parol sözlemini tassyklaň"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Iki parol sözlemi gabat gelmeýär."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ol parol sözlemi kodlanyp bolmaýan nyşan öz içine alýar. Başga parol sözlemini ulanyň."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu enjamda ýazylmady"
+  },
+  "androidRecapCopy": {
+    "message": "Jemlemäni göçür"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Jemlenme göçürilip bilinmedi. Ýokardaky sanlary saýlap, göçüriň."
   }
 }

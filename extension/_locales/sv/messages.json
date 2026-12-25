@@ -381,7 +381,7 @@
     "message": "Fabriksåterställning"
   },
   "factoryResetHint": {
-    "message": "Radera allt och återställ FitShield till en ny installation."
+    "message": "Raderar inställningar, statistik och tema. Gränser gäller kvar till midnatt."
   },
   "confirmCancelButton": {
     "message": "Avbryt"
@@ -396,7 +396,7 @@
     "message": "Återställa tema och utseende till standardmörkt läge?"
   },
   "confirmFactoryReset": {
-    "message": "Fabriksåterställa FitShield? Detta raderar alla inställningar, egna webbplatser och statistik på den här enheten. Kan inte ångras."
+    "message": "Fabriksåterställa FitShield? Detta raderar alla inställningar, egna webbplatser och statistik på den här enheten. Gränser gäller kvar till midnatt. Kan inte ångras."
   },
   "confirmRemoveCustomSite": {
     "message": "Ta bort $1 från dina egna webbplatser?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield kunde inte spara säkerhetskopian. Kontrollera att nedladdningar är tillåtna i den här webbläsaren och försök igen."
   },
+  "exportCsvLabel": {
+    "message": "Exportera som kalkylblad (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikhistorik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Egna webbplatser (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Endast statistikhistorik och egna webbplatser. Använd \"Exportera data och inställningar\" för en fullständig säkerhetskopia."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 sparades."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kunde inte spara kalkylbladsfilen. Kontrollera att nedladdningar är tillåtna i den här webbläsaren och försök igen."
+  },
   "importCancelledNotice": {
     "message": "Importen avbröts. Inget har ändrats."
   },
@@ -739,5 +757,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Det gick inte att läsa dina sparade inställningar. Standardinställningar visas."
+  },
+  "backupPassphraseLabel": {
+    "message": "Lösenfras"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Välj en lösenfras för att kryptera den här säkerhetskopian. FitShield kan inte återställa den. Om du tappar bort den går det inte att öppna säkerhetskopian."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Den här säkerhetskopian är krypterad. Ange dess lösenfras."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ange en lösenfras."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Fel lösenfras, eller så är filen skadad. Inget ändrades."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Den krypterade säkerhetskopian är skadad. Inget ändrades."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Den krypterade säkerhetskopian skapades av en annan version av FitShield. Uppdatera FitShield och försök igen."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Kryptering är inte tillgänglig här."
+  },
+  "backupEncryptToggle": {
+    "message": "Kryptera den här säkerhetskopian med en lösenfras"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bekräfta lösenfras"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "De två lösenfraserna matchar inte."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Den lösenfrasen innehåller ett tecken som inte kan kodas. Använd en annan lösenfras."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Inte registrerat på den här enheten"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiera sammanfattning"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Sammanfattningen kunde inte kopieras. Markera siffrorna ovan och kopiera dem."
   }
 }

@@ -321,7 +321,7 @@
     "message": "Заводскі скід"
   },
   "factoryResetHint": {
-    "message": "Сцерці ўсё і вярнуць FitShield да новай усталёўкі."
+    "message": "Сцерці налады, статыстыку і тэму. Ліміты дзейнічаюць да поўначы."
   },
   "confirmCancelButton": {
     "message": "Скасаваць"
@@ -336,7 +336,7 @@
     "message": "Скінуць тэму і выгляд да прадвызначанага цёмнага рэжыму?"
   },
   "confirmFactoryReset": {
-    "message": "Зрабіць заводскі скід FitShield? Гэта сцірае ўсе налады, уласныя сайты і статыстыку на гэтай прыладзе. Нельга адмяніць."
+    "message": "Зрабіць заводскі скід FitShield? Гэта сцірае ўсе налады, уласныя сайты і статыстыку на гэтай прыладзе. Ліміты дзейнічаюць да поўначы. Нельга адмяніць."
   },
   "confirmRemoveCustomSite": {
     "message": "Выдаліць $1 з вашых уласных сайтаў?"
@@ -605,6 +605,24 @@
   "exportErrorNotice": {
     "message": "FitShield не змог захаваць файл рэзервовай копіі. Праверце, ці дазволены загрузкі ў гэтым браўзеры, і паспрабуйце яшчэ раз."
   },
+  "exportCsvLabel": {
+    "message": "Экспартаваць як электронную табліцу (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Гісторыя статыстыкі (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Свае сайты (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Толькі гісторыя статыстыкі і свае сайты. Для поўнай рэзервовай копіі выкарыстоўвайце «Экспартаваць даныя і налады»."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Захавана: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield не змог захаваць файл электроннай табліцы. Праверце, ці дазволены загрузкі ў гэтым браўзеры, і паспрабуйце яшчэ раз."
+  },
   "importCancelledNotice": {
     "message": "Імпарт скасаваны. Нічога не змянілася."
   },
@@ -670,5 +688,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Не ўдалося прачытаць захаваныя налады. Паказаны налады па змаўчанні."
+  },
+  "backupPassphraseLabel": {
+    "message": "Парольная фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Выберыце парольную фразу, каб зашыфраваць гэтую рэзервовую копію. FitShield не можа яе аднавіць. Калі вы яе страціце, рэзервовую копію нельга будзе адкрыць."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Гэта рэзервовая копія зашыфравана. Увядзіце яе парольную фразу."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Увядзіце парольную фразу."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Няправільная парольная фраза, або файл пашкоджаны. Нічога не зменена."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Гэта зашыфраваная рэзервовая копія пашкоджана. Нічога не зменена."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Гэта зашыфраваная рэзервовая копія створана іншай версіяй FitShield. Абновіце FitShield і паспрабуйце яшчэ раз."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шыфраванне тут недаступна."
+  },
+  "backupEncryptToggle": {
+    "message": "Зашыфраваць гэту рэзервовую копію парольнай фразай"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Пацвердзіце парольную фразу"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Дзве парольныя фразы не супадаюць."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Гэтая парольная фраза змяшчае сімвал, які нельга закадзіраваць. Выкарыстайце іншую парольную фразу."
+  },
+  "androidRecapNotRecorded": {
+    "message": "На гэтай прыладзе не запісана"
+  },
+  "androidRecapCopy": {
+    "message": "Скапіраваць зводку"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Не ўдалося скапіраваць зводку. Вылучыце лічбы вышэй і скапіруйце іх."
   }
 }

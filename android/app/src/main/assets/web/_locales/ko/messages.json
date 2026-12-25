@@ -471,7 +471,7 @@
     "message": "공장 초기화"
   },
   "factoryResetHint": {
-    "message": "모두 지우고 FitShield를 새로 설치한 상태로 되돌립니다."
+    "message": "설정, 통계, 테마를 지웁니다. 한도는 자정까지 유지됩니다."
   },
   "confirmCancelButton": {
     "message": "취소"
@@ -486,7 +486,7 @@
     "message": "테마와 외관을 기본 다크 모드로 초기화할까요?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield를 공장 초기화할까요? 이 기기의 모든 설정, 사용자 사이트, 통계가 지워집니다. 되돌릴 수 없습니다."
+    "message": "FitShield를 공장 초기화할까요? 이 기기의 모든 설정, 사용자 사이트, 통계가 지워집니다. 한도는 자정까지 유지됩니다. 되돌릴 수 없습니다."
   },
   "confirmRemoveCustomSite": {
     "message": "$1을(를) 사용자 지정 사이트에서 삭제할까요?"
@@ -749,6 +749,24 @@
   "exportErrorNotice": {
     "message": "FitShield가 백업 파일을 저장하지 못했습니다. 이 브라우저에서 다운로드가 허용되어 있는지 확인한 뒤 다시 시도하세요."
   },
+  "exportCsvLabel": {
+    "message": "스프레드시트(CSV)로 내보내기"
+  },
+  "exportCsvHistoryButton": {
+    "message": "통계 기록 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "사용자 지정 사이트 (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "통계 기록과 사용자 지정 사이트만 포함됩니다. 전체 백업에는 '데이터 및 설정 내보내기'를 사용하세요."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1을(를) 저장했습니다."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield가 스프레드시트 파일을 저장하지 못했습니다. 이 브라우저에서 다운로드가 허용되어 있는지 확인한 뒤 다시 시도하세요."
+  },
   "importCancelledNotice": {
     "message": "가져오기를 취소했습니다. 아무것도 변경되지 않았습니다."
   },
@@ -814,5 +832,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "저장된 설정을 읽을 수 없습니다. 기본 설정을 표시합니다."
+  },
+  "backupPassphraseLabel": {
+    "message": "암호 문구"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "이 백업을 암호화할 암호 문구를 정하세요. FitShield는 이를 복구할 수 없습니다. 잃어버리면 백업을 열 수 없습니다."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "이 백업은 암호화되어 있습니다. 암호 문구를 입력하세요."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "암호 문구를 입력하세요."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "암호 문구가 틀렸거나 파일이 손상되었습니다. 변경된 것은 없습니다."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "암호화된 백업이 손상되었습니다. 변경된 것은 없습니다."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "암호화된 백업이 다른 버전의 FitShield에서 만들어졌습니다. FitShield를 업데이트한 다음 다시 시도하세요."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "여기서는 암호화를 사용할 수 없습니다."
+  },
+  "backupEncryptToggle": {
+    "message": "암호 문구로 이 백업 암호화"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "암호 문구 확인"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "두 암호 문구가 일치하지 않습니다."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "그 암호 문구에는 인코딩할 수 없는 문자가 있습니다. 다른 암호 문구를 사용하세요."
+  },
+  "androidRecapNotRecorded": {
+    "message": "이 기기에 기록되지 않음"
+  },
+  "androidRecapCopy": {
+    "message": "요약 복사"
+  },
+  "popupRecapCopyFailed": {
+    "message": "요약을 복사하지 못했습니다. 위의 수치를 선택해 복사하세요."
   }
 }

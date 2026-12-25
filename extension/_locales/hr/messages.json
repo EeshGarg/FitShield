@@ -381,7 +381,7 @@
     "message": "Tvorničke postavke"
   },
   "factoryResetHint": {
-    "message": "Izbriši sve i vrati FitShield na stanje nakon instalacije."
+    "message": "Briše postavke, statistiku i temu. Ograničenja ostaju na snazi do ponoći."
   },
   "confirmCancelButton": {
     "message": "Odustani"
@@ -396,7 +396,7 @@
     "message": "Resetirati temu i izgled na zadani tamni način?"
   },
   "confirmFactoryReset": {
-    "message": "Vratiti FitShield na tvorničke postavke? Ovo briše sve postavke, prilagođene stranice i statistiku na ovom uređaju. Ne može se poništiti."
+    "message": "Vratiti FitShield na tvorničke postavke? Ovo briše sve postavke, prilagođene stranice i statistiku na ovom uređaju. Ograničenja ostaju na snazi do ponoći. Ne može se poništiti."
   },
   "confirmRemoveCustomSite": {
     "message": "Ukloniti $1 iz vaših prilagođenih stranica?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield nije mogao spremiti datoteku sigurnosne kopije. Provjerite jesu li preuzimanja dopuštena u ovom pregledniku i pokušajte ponovno."
   },
+  "exportCsvLabel": {
+    "message": "Izvezi kao proračunsku tablicu (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Povijest statistike (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Prilagođene stranice (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Samo povijest statistike i prilagođene stranice. Za potpunu sigurnosnu kopiju upotrijebite „Izvezi podatke i postavke”."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Spremljeno: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nije mogao spremiti datoteku proračunske tablice. Provjerite jesu li preuzimanja dopuštena u ovom pregledniku i pokušajte ponovno."
+  },
   "importCancelledNotice": {
     "message": "Uvoz je otkazan. Ništa nije promijenjeno."
   },
@@ -733,5 +751,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Spremljene postavke nije bilo moguće pročitati. Prikazuju se zadane postavke."
+  },
+  "backupPassphraseLabel": {
+    "message": "Zaporka"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Odaberite zaporku za šifriranje ove sigurnosne kopije. FitShield je ne može povratiti. Ako je izgubite, sigurnosna kopija neće se moći otvoriti."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ova je sigurnosna kopija šifrirana. Unesite njezinu zaporku."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Unesite zaporku."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pogrešna zaporka ili je datoteka oštećena. Ništa nije promijenjeno."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ta je šifrirana sigurnosna kopija oštećena. Ništa nije promijenjeno."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tu je šifriranu sigurnosnu kopiju izradila druga verzija FitShielda. Ažurirajte FitShield pa pokušajte ponovno."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifriranje ovdje nije dostupno."
+  },
+  "backupEncryptToggle": {
+    "message": "Šifriraj ovu sigurnosnu kopiju zaporkom"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potvrdite zaporku"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dvije zaporke se ne podudaraju."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ta zaporka sadrži znak koji se ne može kodirati. Upotrijebite drugu zaporku."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nije zabilježeno na ovom uređaju"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiraj sažetak"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Sažetak nije moguće kopirati. Odaberite brojke iznad i kopirajte ih."
   }
 }

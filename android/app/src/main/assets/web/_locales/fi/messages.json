@@ -381,7 +381,7 @@
     "message": "Tehdasasetusten palautus"
   },
   "factoryResetHint": {
-    "message": "Pyyhi kaikki ja palauta FitShield tuoreeseen asennukseen."
+    "message": "Poistaa asetukset, tilastot ja teeman. Rajat pysyvät voimassa keskiyöhön asti."
   },
   "confirmCancelButton": {
     "message": "Peruuta"
@@ -396,7 +396,7 @@
     "message": "Nollataanko teema ja ulkoasu oletustummaan tilaan?"
   },
   "confirmFactoryReset": {
-    "message": "Palautetaanko FitShield tehdasasetuksiin? Tämä pyyhkii kaikki asetukset, omat sivustot ja tilastot tältä laitteelta. Ei voi kumota."
+    "message": "Palautetaanko FitShield tehdasasetuksiin? Tämä pyyhkii kaikki asetukset, omat sivustot ja tilastot tältä laitteelta. Rajat pysyvät voimassa keskiyöhön asti. Ei voi kumota."
   },
   "confirmRemoveCustomSite": {
     "message": "Poistetaanko $1 omista sivustoistasi?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield ei voinut tallentaa varmuuskopiotiedostoa. Tarkista, että lataukset on sallittu tässä selaimessa, ja yritä uudelleen."
   },
+  "exportCsvLabel": {
+    "message": "Vie taulukkona (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Tilastohistoria (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Omat sivustot (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Vain tilastohistoria ja omat sivustot. Käytä täyteen varmuuskopioon toimintoa ”Vie tiedot ja asetukset”."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 tallennettu."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ei voinut tallentaa taulukkotiedostoa. Tarkista, että lataukset on sallittu tässä selaimessa, ja yritä uudelleen."
+  },
   "importCancelledNotice": {
     "message": "Tuonti peruttiin. Mitään ei muutettu."
   },
@@ -733,5 +751,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Tallennettuja asetuksia ei voitu lukea. Näytetään oletusasetukset."
+  },
+  "backupPassphraseLabel": {
+    "message": "Salalause"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Valitse salalause tämän varmuuskopion salaamiseen. FitShield ei voi palauttaa sitä. Jos menetät sen, varmuuskopiota ei voi avata."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Tämä varmuuskopio on salattu. Anna sen salalause."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Anna salalause."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Väärä salalause tai tiedosto on vioittunut. Mitään ei muutettu."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Tuo salattu varmuuskopio on vioittunut. Mitään ei muutettu."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tuon salatun varmuuskopion on tehnyt FitShieldin eri versio. Päivitä FitShield ja yritä uudelleen."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Salaus ei ole käytettävissä täällä."
+  },
+  "backupEncryptToggle": {
+    "message": "Salaa tämä varmuuskopio salalauseella"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Vahvista salalause"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kaksi salalausetta eivät täsmää."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Tuo salalause sisältää merkin, jota ei voi koodata. Käytä toista salalausetta."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ei tallennettu tälle laitteelle"
+  },
+  "androidRecapCopy": {
+    "message": "Kopioi yhteenveto"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Yhteenvetoa ei voitu kopioida. Valitse yllä olevat luvut ja kopioi ne."
   }
 }

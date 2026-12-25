@@ -381,7 +381,7 @@
     "message": "Tovární nastavení"
   },
   "factoryResetHint": {
-    "message": "Smazat vše a vrátit FitShield do stavu po instalaci."
+    "message": "Smaže nastavení, statistiky a motiv. Limity zůstanou v platnosti do půlnoci."
   },
   "confirmCancelButton": {
     "message": "Zrušit"
@@ -396,7 +396,7 @@
     "message": "Obnovit motiv a vzhled na výchozí tmavý režim?"
   },
   "confirmFactoryReset": {
-    "message": "Obnovit FitShield do továrního nastavení? Smaže to všechna nastavení, vlastní weby a statistiky v tomto zařízení. Nelze vrátit zpět."
+    "message": "Obnovit FitShield do továrního nastavení? Smaže to všechna nastavení, vlastní weby a statistiky v tomto zařízení. Limity zůstanou v platnosti do půlnoci. Nelze vrátit zpět."
   },
   "confirmRemoveCustomSite": {
     "message": "Odebrat $1 z vašich vlastních webů?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield nemohl uložit soubor zálohy. Zkontrolujte, zda jsou v tomto prohlížeči povolena stahování, a zkuste to znovu."
   },
+  "exportCsvLabel": {
+    "message": "Exportovat jako tabulku (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historie statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Vlastní weby (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Pouze historie statistik a vlastní weby. Pro úplnou zálohu použijte „Exportovat data a nastavení“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Uloženo: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nemohl uložit soubor tabulky. Zkontrolujte, zda jsou v tomto prohlížeči povolena stahování, a zkuste to znovu."
+  },
   "importCancelledNotice": {
     "message": "Importování bylo zrušeno. Nic se nezměnilo."
   },
@@ -733,5 +751,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Uložené nastavení se nepodařilo načíst. Zobrazuje se výchozí nastavení."
+  },
+  "backupPassphraseLabel": {
+    "message": "Přístupová fráze"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Zvolte přístupovou frázi pro zašifrování této zálohy. FitShield ji nemůže obnovit. Pokud ji ztratíte, zálohu nelze otevřít."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Tato záloha je zašifrovaná. Zadejte její přístupovou frázi."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Zadejte přístupovou frázi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Nesprávná přístupová fráze, nebo je soubor poškozený. Nic se nezměnilo."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Tato zašifrovaná záloha je poškozená. Nic se nezměnilo."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tuto zašifrovanou zálohu vytvořila jiná verze FitShield. Aktualizujte FitShield a zkuste to znovu."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifrování tady není dostupné."
+  },
+  "backupEncryptToggle": {
+    "message": "Zašifrovat tuto zálohu přístupovou frází"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potvrďte přístupovou frázi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obě přístupové fráze se neshodují."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Tato přístupová fráze obsahuje znak, který nelze zakódovat. Použijte jinou přístupovou frázi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "V tomto zařízení nezaznamenáno"
+  },
+  "androidRecapCopy": {
+    "message": "Kopírovat přehled"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Souhrn se nepodařilo zkopírovat. Vyberte čísla výše a zkopírujte je."
   }
 }

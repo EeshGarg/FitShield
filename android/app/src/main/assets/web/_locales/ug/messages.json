@@ -585,7 +585,7 @@
     "message": "زاۋۇت ئەسلىگە كەلتۈرۈش"
   },
   "factoryResetHint": {
-    "message": "ھەممىنى ئۆچۈرۈپ FitShield نى يېڭى ئورنىتىشقا قايتۇرۇڭ."
+    "message": "تەڭشەك، ستاتىستىكا ۋە ئۆرنىكىنى ئۆچۈرىدۇ. چەكلىمىلەر يېرىم كېچىگىچە ئىجرا بولۇپ تۇرىدۇ."
   },
   "confirmCancelButton": {
     "message": "بىكار قىلىش"
@@ -600,7 +600,7 @@
     "message": "ئۆرنەك ۋە كۆرۈنۈشنى كۆڭۈلدىكى قاراڭغۇ ھالەتكە ئەسلىگە كەلتۈرەمسىز؟"
   },
   "confirmFactoryReset": {
-    "message": "FitShield نى زاۋۇت ئەسلىگە كەلتۈرەمسىز؟ بۇ مۇشۇ ئۈسكۈنىدىكى بارلىق تەڭشەك، ئىختىيارى بېكەت ۋە ستاتىستىكىنى ئۆچۈرىدۇ. قايتۇرغىلى بولمايدۇ."
+    "message": "FitShield نى زاۋۇت ئەسلىگە كەلتۈرەمسىز؟ بۇ مۇشۇ ئۈسكۈنىدىكى بارلىق تەڭشەك، ئىختىيارى بېكەت ۋە ستاتىستىكىنى ئۆچۈرىدۇ. چەكلىمىلەر يېرىم كېچىگىچە ئىجرا بولۇپ تۇرىدۇ. قايتۇرغىلى بولمايدۇ."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 نى ئىختىيارى بېكەتلىرىڭىزدىن چىقىرىۋېتەمسىز؟"
@@ -818,6 +818,24 @@
   "exportErrorNotice": {
     "message": "FitShield زاپاس ھۆججەتنى ساقلىيالمىدى. بۇ توركۆرگۈدە چۈشۈرۈشكە يول قويۇلغانلىقىنى تەكشۈرۈپ، قايتا سىناڭ."
   },
+  "exportCsvLabel": {
+    "message": "ئېلېكترونلۇق جەدۋەل (CSV) سۈپىتىدە چىقىرىش"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ستاتىستىكا تارىخى (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ئىختىيارى بېكەتلەر (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "پەقەت ستاتىستىكا تارىخى ۋە ئىختىيارى بېكەتلەر. تولۇق زاپاس ئۈچۈن «سانلىق مەلۇمات ۋە تەڭشەكلەرنى چىقىرىش» نى ئىشلىتىڭ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ساقلاندى."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ئېلېكترونلۇق جەدۋەل ھۆججىتىنى ساقلىيالمىدى. بۇ توركۆرگۈدە چۈشۈرۈشكە يول قويۇلغانلىقىنى تەكشۈرۈپ، قايتا سىناڭ."
+  },
   "importCancelledNotice": {
     "message": "ئەكىرىش ئەمەلدىن قالدۇرۇلدى. ھېچ نەرسە ئۆزگەرمىدى."
   },
@@ -883,5 +901,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ساقلانغان تەڭشەكلىرىڭىزنى ئوقۇغىلى بولمىدى. سۈكۈتتىكى تەڭشەكلەر كۆرسىتىلىۋاتىدۇ."
+  },
+  "backupPassphraseLabel": {
+    "message": "مەخپىي ئىبارە"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "بۇ زاپاسنى شىفىرلاش ئۈچۈن مەخپىي ئىبارە تاللاڭ. FitShield ئۇنى ئەسلىگە كەلتۈرەلمەيدۇ. ئۇنى يوقىتىپ قويسىڭىز، زاپاسنى ئاچقىلى بولمايدۇ."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "بۇ زاپاس شىفىرلانغان. ئۇنىڭ مەخپىي ئىبارىسىنى كىرگۈزۈڭ."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "مەخپىي ئىبارە كىرگۈزۈڭ."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "مەخپىي ئىبارە خاتا، ياكى ھۆججەت بۇزۇلغان. ھېچنېمە ئۆزگەرمىدى."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ئۇ شىفىرلانغان زاپاس بۇزۇلغان. ھېچنېمە ئۆزگەرمىدى."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ئۇ شىفىرلانغان زاپاسنى FitShield نىڭ باشقا نەشرى ياسىغان. FitShield نى يېڭىلاڭ، ئاندىن قايتا سىناڭ."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "بۇ يەردە شىفىرلاش ئىشلەتكىلى بولمايدۇ."
+  },
+  "backupEncryptToggle": {
+    "message": "بۇ زاپاسنى مەخپىي ئىبارە بىلەن شىفىرلاش"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "مەخپىي ئىبارىنى جەزملەڭ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ئىككى مەخپىي ئىبارە ماس كەلمىدى."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "بۇ مەخپىي ئىبارىدە كودلاشقا بولمايدىغان ھەرپ بار. باشقا مەخپىي ئىبارە ئىشلىتىڭ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "بۇ ئۈسكۈنىدە خاتىرىلەنمىگەن"
+  },
+  "androidRecapCopy": {
+    "message": "ئاخىرقى خۇلاسىنى كۆچۈر"
+  },
+  "popupRecapCopyFailed": {
+    "message": "يەكۈننى كۆچۈرگىلى بولمىدى. يۇقىرىدىكى سانلارنى تاللاپ كۆچۈرۈڭ."
   }
 }

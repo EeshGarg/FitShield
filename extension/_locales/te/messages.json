@@ -651,7 +651,7 @@
     "message": "ఫ్యాక్టరీ రీసెట్"
   },
   "factoryResetHint": {
-    "message": "అన్నీ తొలగించి FitShield‌ను కొత్త ఇన్‌స్టాల్‌కు తిరిగి తీసుకురండి."
+    "message": "సెట్టింగ్‌లు, గణాంకాలు, థీమ్‌ను తొలగిస్తుంది. పరిమితులు అర్ధరాత్రి వరకు అమలులో ఉంటాయి."
   },
   "confirmCancelButton": {
     "message": "రద్దు"
@@ -666,7 +666,7 @@
     "message": "థీమ్ మరియు రూపాన్ని డిఫాల్ట్ డార్క్ మోడ్‌కు రీసెట్ చేయాలా?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield‌ను ఫ్యాక్టరీ రీసెట్ చేయాలా? ఇది ఈ పరికరంలోని అన్ని సెట్టింగ్‌లు, అనుకూల సైట్‌లు, గణాంకాలను తొలగిస్తుంది. దీన్ని తిరిగి తీసుకోలేరు."
+    "message": "FitShield‌ను ఫ్యాక్టరీ రీసెట్ చేయాలా? ఇది ఈ పరికరంలోని అన్ని సెట్టింగ్‌లు, అనుకూల సైట్‌లు, గణాంకాలను తొలగిస్తుంది. పరిమితులు అర్ధరాత్రి వరకు అమలులో ఉంటాయి. దీన్ని తిరిగి తీసుకోలేరు."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ను మీ అనుకూల సైట్‌ల నుండి తీసివేయాలా?"
@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield బ్యాకప్ ఫైల్‌ను సేవ్ చేయలేకపోయింది. ఈ బ్రౌజర్‌లో డౌన్‌లోడ్‌లకు అనుమతి ఉందో లేదో తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి."
   },
+  "exportCsvLabel": {
+    "message": "స్ప్రెడ్‌షీట్ (CSV) గా ఎగుమతి చేయండి"
+  },
+  "exportCsvHistoryButton": {
+    "message": "గణాంకాల చరిత్ర (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "అనుకూల సైట్‌లు (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "గణాంకాల చరిత్ర మరియు అనుకూల సైట్‌లు మాత్రమే. పూర్తి బ్యాకప్ కోసం \"డేటా & సెట్టింగ్‌లను ఎగుమతి చేయండి\" ఉపయోగించండి."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 సేవ్ చేయబడింది."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield స్ప్రెడ్‌షీట్ ఫైల్‌ను సేవ్ చేయలేకపోయింది. ఈ బ్రౌజర్‌లో డౌన్‌లోడ్‌లకు అనుమతి ఉందో లేదో తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి."
+  },
   "importCancelledNotice": {
     "message": "దిగుమతి రద్దు చేయబడింది. ఏదీ మార్చబడలేదు."
   },
@@ -994,5 +1012,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "మీ సేవ్ చేసిన సెట్టింగ్‌లను చదవలేకపోయాము. డిఫాల్ట్‌లు చూపబడుతున్నాయి."
+  },
+  "backupPassphraseLabel": {
+    "message": "పాస్‌ఫ్రేజ్"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ఈ బ్యాకప్‌ను ఎన్‌క్రిప్ట్ చేయడానికి పాస్‌ఫ్రేజ్‌ను ఎంచుకోండి. FitShield దాన్ని తిరిగి పొందలేదు. మీరు దాన్ని కోల్పోతే, బ్యాకప్‌ను తెరవలేరు."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ఈ బ్యాకప్ ఎన్‌క్రిప్ట్ చేయబడింది. దాని పాస్‌ఫ్రేజ్‌ను నమోదు చేయండి."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "పాస్‌ఫ్రేజ్‌ను నమోదు చేయండి."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "పాస్‌ఫ్రేజ్ తప్పు, లేదా ఫైల్ పాడైంది. ఏదీ మార్చబడలేదు."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ఆ ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్ పాడైంది. ఏదీ మార్చబడలేదు."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ఆ ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్‌ను FitShield యొక్క వేరే వెర్షన్ రూపొందించింది. FitShieldను అప్‌డేట్ చేసి, మళ్లీ ప్రయత్నించండి."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ఇక్కడ ఎన్‌క్రిప్షన్ అందుబాటులో లేదు."
+  },
+  "backupEncryptToggle": {
+    "message": "ఈ బ్యాకప్‌ను పాస్‌ఫ్రేజ్‌తో ఎన్‌క్రిప్ట్ చేయండి"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "పాస్‌ఫ్రేజ్‌ను నిర్ధారించండి"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "రెండు పాస్‌ఫ్రేజ్‌లు సరిపోలడం లేదు."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ఆ పాస్‌ఫ్రేజ్‌లో ఎన్‌కోడ్ చేయలేని అక్షరం ఉంది. వేరే పాస్‌ఫ్రేజ్‌ను ఉపయోగించండి."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ఈ పరికరంలో రికార్డ్ కాలేదు"
+  },
+  "androidRecapCopy": {
+    "message": "సారాంశాన్ని కాపీ చేయండి"
+  },
+  "popupRecapCopyFailed": {
+    "message": "సారాంశాన్ని కాపీ చేయలేకపోయాము. పై గణాంకాలను ఎంచుకుని కాపీ చేయండి."
   }
 }

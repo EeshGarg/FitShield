@@ -381,7 +381,7 @@
     "message": "Ailosod ffatri"
   },
   "factoryResetHint": {
-    "message": "Dileu popeth a dychwelyd FitShield i osodiad newydd."
+    "message": "Dileu eich gosodiadau, ystadegau a thema. Mae terfynau'n aros mewn grym tan hanner nos."
   },
   "confirmCancelButton": {
     "message": "Canslo"
@@ -396,7 +396,7 @@
     "message": "Ailosod y thema a'r golwg i'r modd tywyll rhagosodedig?"
   },
   "confirmFactoryReset": {
-    "message": "Ailosod FitShield i'r ffatri? Mae hyn yn dileu pob gosodiad, safle personol ac ystadegyn ar y ddyfais hon. Ni ellir ei ddadwneud."
+    "message": "Ailosod FitShield i'r ffatri? Mae hyn yn dileu pob gosodiad, safle personol ac ystadegyn ar y ddyfais hon. Mae terfynau'n aros mewn grym tan hanner nos. Ni ellir ei ddadwneud."
   },
   "confirmRemoveCustomSite": {
     "message": "Tynnu $1 o'ch safleoedd personol?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "Methodd FitShield gadw'r ffeil gopi wrth gefn. Gwiriwch fod lawrlwythiadau wedi'u caniatáu yn y porwr hwn, yna rhowch gynnig arall arni."
   },
+  "exportCsvLabel": {
+    "message": "Allforio fel taenlen (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Hanes ystadegau (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Safleoedd personol (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Hanes ystadegau a safleoedd personol yn unig. Defnyddiwch \"Allforio data a gosodiadau\" ar gyfer copi wrth gefn llawn."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Wedi cadw $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "Methodd FitShield gadw'r ffeil taenlen. Gwiriwch fod lawrlwythiadau wedi'u caniatáu yn y porwr hwn, yna rhowch gynnig arall arni."
+  },
   "importCancelledNotice": {
     "message": "Mewnforio wedi'i ganslo. Ni newidiwyd dim."
   },
@@ -733,5 +751,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Methu darllen eich gosodiadau wedi'u cadw. Dangosir y rhagosodiadau."
+  },
+  "backupPassphraseLabel": {
+    "message": "Cyfrinymadrodd"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Dewiswch gyfrinymadrodd i amgryptio'r copi wrth gefn hwn. Ni all FitShield ei adfer. Os byddwch yn ei golli, ni ellir agor y copi wrth gefn."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Mae'r copi wrth gefn hwn wedi'i amgryptio. Rhowch ei gyfrinymadrodd."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Rhowch gyfrinymadrodd."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Cyfrinymadrodd anghywir, neu mae'r ffeil wedi'i difrodi. Ni newidiwyd dim."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Mae'r copi wrth gefn wedi'i amgryptio hwnnw wedi'i ddifrodi. Ni newidiwyd dim."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Cafodd y copi wrth gefn wedi'i amgryptio hwnnw ei wneud gan fersiwn wahanol o FitShield. Diweddarwch FitShield, yna rhowch gynnig arall arni."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Nid yw amgryptio ar gael yma."
+  },
+  "backupEncryptToggle": {
+    "message": "Amgryptio'r copi wrth gefn hwn â chyfrinymadrodd"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Cadarnhau'r cyfrinymadrodd"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Nid yw'r ddau gyfrinymadrodd yn cyfateb."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Mae'r cyfrinymadrodd hwnnw'n cynnwys nod na ellir ei amgodio. Defnyddiwch gyfrinymadrodd gwahanol."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Heb ei gofnodi ar y ddyfais hon"
+  },
+  "androidRecapCopy": {
+    "message": "Copïo'r crynodeb"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Methwyd copïo'r crynodeb. Dewiswch y ffigurau uchod a'u copïo."
   }
 }

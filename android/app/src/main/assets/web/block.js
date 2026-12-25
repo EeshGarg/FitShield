@@ -279,28 +279,50 @@
   let counting = false; // the pause countdown is still running
   let refusalTimer = 0;
   const MAX_WAIT_MS = 6 * 60 * 60 * 1000; // setTimeout caps near 24.8 days; re-armed when it fires early
+  const REQUERY_MS = 60 * 1000; // a refusal with no known end time is re-checked this often
+  // Ends the refusal: message gone, button usable unless the pause still counts.
+  function clearRefusal() {
+    clearTimeout(refusalTimer);
+    refused = false;
+    const msg = $("passLimitMsg");
+    if (msg) { msg.textContent = ""; msg.hidden = true; }
+    const btn = $("openAnyway");
+    if (!counting) btn.disabled = false;
+  }
   // Clears the refusal once nextPassAt has passed, so a user who waited out the
-  // cooldown on this screen is not stuck until they reopen it.
+  // cooldown on this screen is not stuck until they reopen it. With no usable end
+  // time it asks the bridge again after REQUERY_MS instead, so it cannot stick.
   function armRefusalTimer(at) {
     clearTimeout(refusalTimer);
     const left = Number(at) - Date.now();
-    if (!(left > 0)) return;
+    if (!(Number(at) > 0)) {
+      refusalTimer = setTimeout(() => {
+        const next = Number(info().nextPassAt) || 0;
+        if (next > Date.now()) showRefusal(refusalReason, next);
+        else clearRefusal();
+      }, REQUERY_MS);
+      return;
+    }
+    if (!(left > 0)) { clearRefusal(); return; }
     refusalTimer = setTimeout(() => {
       if (Number(at) > Date.now()) { armRefusalTimer(at); return; }
-      refused = false;
-      const msg = $("passLimitMsg");
-      if (msg) { msg.textContent = ""; msg.hidden = true; }
-      const btn = $("openAnyway");
-      if (!counting) btn.disabled = false;
+      clearRefusal();
     }, Math.min(left, MAX_WAIT_MS));
   }
   const clock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit" });
+  let refusalReason = "cooldown";
   function showRefusal(reason, at) {
+    // A time that has already passed means the refusal is over: nothing to show.
+    if (Number(at) > 0 && Number(at) <= Date.now()) { clearRefusal(); return; }
     refused = true;
+    refusalReason = reason;
+    const known = Number(at) > 0;
     const time = clock(at);
     const text = reason === "daily-limit"
-      ? tr("passLimitReached", "You've used today's passes. More are available at $1.", [time])
-      : tr("passCooldownActive", "Next pass available at $1.", [time]);
+      ? (known ? tr("passLimitReached", "You've used today's passes. More are available at $1.", [time])
+               : tr("passLimitReachedNoTime", "You've used today's passes."))
+      : (known ? tr("passCooldownActive", "Next pass available at $1.", [time])
+               : tr("passCooldownActiveNoTime", "The next pass is not available yet."));
     const msg = $("passLimitMsg");
     if (msg) { msg.hidden = false; msg.textContent = ""; msg.textContent = text; }
     const btn = $("openAnyway");

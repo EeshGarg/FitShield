@@ -651,7 +651,7 @@
     "message": "بازنشانی کارخانه"
   },
   "factoryResetHint": {
-    "message": "همه‌چیز را پاک کن و FitShield را به نصب تازه بازگردان."
+    "message": "تنظیمات، آمار و پوسته را پاک می‌کند. محدودیت‌ها تا نیمه‌شب در اجرا می‌مانند."
   },
   "confirmCancelButton": {
     "message": "لغو"
@@ -666,7 +666,7 @@
     "message": "پوسته و ظاهر به حالت تیرهٔ پیش‌فرض بازنشانی شود؟"
   },
   "confirmFactoryReset": {
-    "message": "FitShield به تنظیمات کارخانه بازنشانی شود؟ این کار همهٔ تنظیمات، سایت‌های سفارشی و آمار این دستگاه را پاک می‌کند. قابل بازگشت نیست."
+    "message": "FitShield به تنظیمات کارخانه بازنشانی شود؟ این کار همهٔ تنظیمات، سایت‌های سفارشی و آمار این دستگاه را پاک می‌کند. محدودیت‌ها تا نیمه‌شب در اجرا می‌مانند. قابل بازگشت نیست."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 از سایت‌های سفارشی شما حذف شود؟"
@@ -929,6 +929,24 @@
   "exportErrorNotice": {
     "message": "FitShield نتوانست فایل پشتیبان را ذخیره کند. بررسی کنید که دانلودها در این مرورگر مجاز باشند، سپس دوباره تلاش کنید."
   },
+  "exportCsvLabel": {
+    "message": "برون‌بری به‌صورت صفحه‌گسترده (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "تاریخچهٔ آمار (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "سایت‌های سفارشی (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "فقط تاریخچهٔ آمار و سایت‌های سفارشی. برای پشتیبان‌گیری کامل از «برون‌بری داده‌ها و تنظیمات» استفاده کنید."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ذخیره شد."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield نتوانست فایل صفحه‌گسترده را ذخیره کند. بررسی کنید که دانلودها در این مرورگر مجاز باشند، سپس دوباره تلاش کنید."
+  },
   "importCancelledNotice": {
     "message": "درون‌ریزی لغو شد. چیزی تغییر نکرد."
   },
@@ -994,5 +1012,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "خواندن تنظیمات ذخیره‌شده شما ممکن نشد. تنظیمات پیش‌فرض نمایش داده می‌شود."
+  },
+  "backupPassphraseLabel": {
+    "message": "عبارت عبور"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "یک عبارت عبور برای رمزگذاری این پشتیبان انتخاب کنید. FitShield نمی‌تواند آن را بازیابی کند. اگر آن را گم کنید، پشتیبان باز نخواهد شد."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "این پشتیبان رمزگذاری شده است. عبارت عبور آن را وارد کنید."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "یک عبارت عبور وارد کنید."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "عبارت عبور نادرست است یا فایل آسیب دیده است. چیزی تغییر نکرد."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "آن پشتیبان رمزگذاری‌شده آسیب دیده است. چیزی تغییر نکرد."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "آن پشتیبان رمزگذاری‌شده با نسخه‌ی دیگری از FitShield ساخته شده است. FitShield را به‌روزرسانی کنید و دوباره تلاش کنید."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "رمزگذاری در اینجا در دسترس نیست."
+  },
+  "backupEncryptToggle": {
+    "message": "رمزگذاری این پشتیبان با عبارت عبور"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "تأیید عبارت عبور"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دو عبارت عبور مطابقت ندارند."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "این عبارت عبور حاوی نویسه‌ای است که قابل کدگذاری نیست. عبارت عبور دیگری استفاده کنید."
+  },
+  "androidRecapNotRecorded": {
+    "message": "در این دستگاه ثبت نشده است"
+  },
+  "androidRecapCopy": {
+    "message": "کپی خلاصه"
+  },
+  "popupRecapCopyFailed": {
+    "message": "کپی خلاصه ممکن نشد. اعداد بالا را انتخاب و کپی کنید."
   }
 }

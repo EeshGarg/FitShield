@@ -51,7 +51,8 @@ test("resetAll erases everything except the ledger, and works with no ledger", a
   global.chrome = { storage };
   try {
     await backup.resetAll();
-    assert.deepEqual(Object.keys(storage.store), ["passLedger"]);
+    assert.deepEqual(Object.keys(storage.store), ["passLedger", "passLimitEnforced"], "the limit is kept in force as a hold record");
+    assert.deepEqual(storage.store.passLimitEnforced, { passDailyLimit: 3, passCooldownMinutes: 0 });
     assert.deepEqual(storage.store.passLedger, [5]);
     const empty = fakeStorage({ stats: { a: 1 } });
     global.chrome = { storage: empty };

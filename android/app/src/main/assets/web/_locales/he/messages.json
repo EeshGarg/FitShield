@@ -654,7 +654,7 @@
     "message": "איפוס להגדרות יצרן"
   },
   "factoryResetHint": {
-    "message": "מחיקת הכול והחזרת FitShield להתקנה חדשה."
+    "message": "מוחק את ההגדרות, הסטטיסטיקה והערכה. המגבלות נשארות בתוקף עד חצות."
   },
   "confirmCancelButton": {
     "message": "ביטול"
@@ -669,7 +669,7 @@
     "message": "לאפס את הערכה והמראה למצב הכהה כברירת מחדל?"
   },
   "confirmFactoryReset": {
-    "message": "לאפס את FitShield להגדרות יצרן? פעולה זו מוחקת את כל ההגדרות, האתרים המותאמים והסטטיסטיקה במכשיר הזה. אי אפשר לבטל."
+    "message": "לאפס את FitShield להגדרות יצרן? פעולה זו מוחקת את כל ההגדרות, האתרים המותאמים והסטטיסטיקה במכשיר הזה. המגבלות נשארות בתוקף עד חצות. אי אפשר לבטל."
   },
   "confirmRemoveCustomSite": {
     "message": "להסיר את ‏$1 מהאתרים המותאמים אישית שלך?"
@@ -932,6 +932,24 @@
   "exportErrorNotice": {
     "message": "FitShield לא הצליח לשמור את קובץ הגיבוי. ודאו שההורדות מותרות בדפדפן הזה ונסו שוב."
   },
+  "exportCsvLabel": {
+    "message": "ייצוא כגיליון אלקטרוני (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "היסטוריית סטטיסטיקה (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "אתרים מותאמים אישית (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "היסטוריית הסטטיסטיקה והאתרים המותאמים אישית בלבד. לגיבוי מלא השתמשו ב\"ייצוא נתונים והגדרות\"."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "‏$1 נשמר."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield לא הצליח לשמור את קובץ הגיליון האלקטרוני. ודאו שההורדות מותרות בדפדפן הזה ונסו שוב."
+  },
   "importCancelledNotice": {
     "message": "הייבוא בוטל. דבר לא השתנה."
   },
@@ -997,5 +1015,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "לא ניתן היה לקרוא את ההגדרות השמורות שלך. מוצגות הגדרות ברירת המחדל."
+  },
+  "backupPassphraseLabel": {
+    "message": "ביטוי סיסמה"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "בחרו ביטוי סיסמה להצפנת הגיבוי הזה. FitShield לא יכול לשחזר אותו. אם תאבדו אותו, אי אפשר יהיה לפתוח את הגיבוי."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "הגיבוי הזה מוצפן. הזינו את ביטוי הסיסמה שלו."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "הזינו ביטוי סיסמה."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ביטוי הסיסמה שגוי, או שהקובץ פגום. דבר לא שונה."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "הגיבוי המוצפן הזה פגום. דבר לא שונה."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "הגיבוי המוצפן הזה נוצר על ידי גרסה אחרת של FitShield. עדכנו את FitShield ונסו שוב."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ההצפנה אינה זמינה כאן."
+  },
+  "backupEncryptToggle": {
+    "message": "הצפנת הגיבוי הזה באמצעות ביטוי סיסמה"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "אישור ביטוי הסיסמה"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "שני ביטויי הסיסמה אינם תואמים."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ביטוי הסיסמה הזה מכיל תו שלא ניתן לקודד. השתמשו בביטוי סיסמה אחר."
+  },
+  "androidRecapNotRecorded": {
+    "message": "לא נרשם במכשיר הזה"
+  },
+  "androidRecapCopy": {
+    "message": "העתקת הסיכום"
+  },
+  "popupRecapCopyFailed": {
+    "message": "לא ניתן היה להעתיק את הסיכום. בחרו את המספרים שלמעלה והעתיקו אותם."
   }
 }

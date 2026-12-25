@@ -17,6 +17,10 @@ const { normalizeHostname, domainMatches } = require("./hostnames.js");
  * list so callers can match a request against all of a brand's domains.
  */
 function getEntryDomains(entry) {
+  return computeEntryDomains(entry);
+}
+
+function computeEntryDomains(entry) {
   if (!entry || typeof entry !== "object") {
     return [];
   }
@@ -32,12 +36,73 @@ function getEntryDomains(entry) {
   return [...new Set(domains.filter((domain) => domain && domain.includes(".")))];
 }
 
+// Normalising a domain is the expensive part of matching (a fixed-point loop
+// of regexes and a URL parse), and the same ~2,500 entry objects are matched
+// over and over. Memoise the normalised domain list PER ENTRY OBJECT. The memo
+// is validated against the entry's current `domain` and `aliases` values on
+// every use, so an entry mutated in place is recomputed: results are always
+// identical to computeEntryDomains(entry), never stale.
+const domainMemo = new WeakMap();
+
+function memoDomains(entry) {
+  if (!entry || typeof entry !== "object") {
+    return [];
+  }
+
+  const aliases = Array.isArray(entry.aliases) ? entry.aliases : null;
+  const memo = domainMemo.get(entry);
+
+  if (memo && memo.domain === entry.domain && sameAliases(memo.aliases, aliases)) {
+    return memo.dotted;
+  }
+
+  const domains = computeEntryDomains(entry);
+  // Each domain is kept beside its ".domain" suffix so matching allocates nothing.
+  const dotted = domains.map((domain) => ({ domain, suffix: `.${domain}` }));
+  domainMemo.set(entry, { domain: entry.domain, aliases: aliases ? aliases.slice() : null, dotted });
+  return dotted;
+}
+
+function sameAliases(saved, aliases) {
+  if (saved === null || aliases === null) {
+    return saved === aliases;
+  }
+
+  if (saved.length !== aliases.length) {
+    return false;
+  }
+
+  for (let i = 0; i < saved.length; i += 1) {
+    if (saved[i] !== aliases[i]) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 /**
  * True when `hostname` is the entry's apex domain, one of its alias domains,
  * or a subdomain of any of those.
  */
 function entryMatchesHost(entry, hostname) {
-  return getEntryDomains(entry).some((domain) => domainMatches(hostname, domain));
+  return hostMatchesDomains(normalizeHostname(hostname), memoDomains(entry));
+}
+
+// `host` is already normalised and every domain is a normalised fixed point,
+// so this is domainMatches(hostname, domain) without re-normalising either.
+function hostMatchesDomains(host, domains) {
+  if (!host) {
+    return false;
+  }
+
+  for (let i = 0; i < domains.length; i += 1) {
+    if (host === domains[i].domain || host.endsWith(domains[i].suffix)) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 /** Entries not explicitly disabled (`enabled: false`). */
@@ -99,7 +164,9 @@ function isBlockedHost(hostname, options) {
   const pool = onlyEnabled ? getEnabledEntries(source) : source;
   const candidates = filterEntries(filters, pool);
 
-  return candidates.some((entry) => entryMatchesHost(entry, hostname));
+  const host = normalizeHostname(hostname);
+
+  return candidates.some((entry) => hostMatchesDomains(host, memoDomains(entry)));
 }
 
 module.exports = { getEntryDomains, entryMatchesHost, getEnabledEntries, filterEntries, isBlockedHost };

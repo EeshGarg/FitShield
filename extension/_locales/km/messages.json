@@ -651,7 +651,7 @@
     "message": "កំណត់ដូចចេញពីរោងចក្រ"
   },
   "factoryResetHint": {
-    "message": "លុបអ្វីៗទាំងអស់ ហើយប្ដូរ FitShield ទៅជាការដំឡើងថ្មី។"
+    "message": "លុបការកំណត់ ស្ថិតិ និងស្បែក។ ដែនកំណត់នៅតែមានប្រសិទ្ធភាពរហូតដល់ពាក់កណ្ដាលអធ្រាត្រ។"
   },
   "confirmCancelButton": {
     "message": "បោះបង់"
@@ -666,7 +666,7 @@
     "message": "កំណត់ស្បែក និងរូបរាងទៅរបៀបងងឹតលំនាំដើមឬ?"
   },
   "confirmFactoryReset": {
-    "message": "កំណត់ FitShield ដូចចេញពីរោងចក្រឬ? វាលុបការកំណត់ គេហទំព័រផ្ទាល់ខ្លួន និងស្ថិតិទាំងអស់នៅលើឧបករណ៍នេះ។ មិនអាចត្រឡប់វិញបានទេ។"
+    "message": "កំណត់ FitShield ដូចចេញពីរោងចក្រឬ? វាលុបការកំណត់ គេហទំព័រផ្ទាល់ខ្លួន និងស្ថិតិទាំងអស់នៅលើឧបករណ៍នេះ។ ដែនកំណត់នៅតែមានប្រសិទ្ធភាពរហូតដល់ពាក់កណ្ដាលអធ្រាត្រ។ មិនអាចត្រឡប់វិញបានទេ។"
   },
   "confirmRemoveCustomSite": {
     "message": "ដក $1 ចេញពីគេហទំព័រផ្ទាល់ខ្លួនរបស់អ្នកឬ?"
@@ -884,6 +884,24 @@
   "exportErrorNotice": {
     "message": "FitShield មិនអាចរក្សាទុកឯកសារបម្រុងទុកបានទេ។ សូមពិនិត្យថាការទាញយកត្រូវបានអនុញ្ញាតក្នុងកម្មវិធីរុករកនេះ រួចព្យាយាមម្តងទៀត។"
   },
+  "exportCsvLabel": {
+    "message": "នាំចេញជាសៀវភៅបញ្ជី (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ប្រវត្តិស្ថិតិ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "គេហទំព័រផ្ទាល់ខ្លួន (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "តែប្រវត្តិស្ថិតិ និងគេហទំព័រផ្ទាល់ខ្លួនប៉ុណ្ណោះ។ ប្រើ «នាំចេញទិន្នន័យ និងការកំណត់» សម្រាប់ការបម្រុងទុកពេញលេញ។"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "បានរក្សាទុក $1។"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield មិនអាចរក្សាទុកឯកសារសៀវភៅបញ្ជីបានទេ។ សូមពិនិត្យថាការទាញយកត្រូវបានអនុញ្ញាតក្នុងកម្មវិធីរុករកនេះ រួចព្យាយាមម្តងទៀត។"
+  },
   "importCancelledNotice": {
     "message": "បានបោះបង់ការនាំចូល។ គ្មានអ្វីត្រូវបានផ្លាស់ប្តូរទេ។"
   },
@@ -952,5 +970,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "មិនអាចអានការកំណត់ដែលបានរក្សាទុករបស់អ្នកបានទេ។ កំពុងបង្ហាញលំនាំដើម។"
+  },
+  "backupPassphraseLabel": {
+    "message": "ឃ្លាសម្ងាត់"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ជ្រើសរើសឃ្លាសម្ងាត់ដើម្បីអ៊ិនគ្រីបការបម្រុងទុកនេះ។ FitShield មិនអាចស្ដារវាបានទេ។ ប្រសិនបើអ្នកបាត់វា នឹងមិនអាចបើកការបម្រុងទុកបានឡើយ។"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ការបម្រុងទុកនេះត្រូវបានអ៊ិនគ្រីប។ បញ្ចូលឃ្លាសម្ងាត់របស់វា។"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "បញ្ចូលឃ្លាសម្ងាត់។"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ឃ្លាសម្ងាត់ខុស ឬឯកសារខូច។ មិនមានអ្វីត្រូវបានផ្លាស់ប្ដូរទេ។"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ការបម្រុងទុកដែលបានអ៊ិនគ្រីបនោះខូច។ មិនមានអ្វីត្រូវបានផ្លាស់ប្ដូរទេ។"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ការបម្រុងទុកដែលបានអ៊ិនគ្រីបនោះត្រូវបានបង្កើតដោយ FitShield កំណែផ្សេង។ សូមធ្វើបច្ចុប្បន្នភាព FitShield រួចព្យាយាមម្ដងទៀត។"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ការអ៊ិនគ្រីបមិនមាននៅទីនេះទេ។"
+  },
+  "backupEncryptToggle": {
+    "message": "អ៊ិនគ្រីបការបម្រុងទុកនេះដោយឃ្លាសម្ងាត់"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "បញ្ជាក់ឃ្លាសម្ងាត់"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ឃ្លាសម្ងាត់ទាំងពីរមិនត្រូវគ្នាទេ។"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ឃ្លាសម្ងាត់នោះមានតួអក្សរដែលមិនអាចអ៊ិនកូដបាន។ សូមប្រើឃ្លាសម្ងាត់ផ្សេង។"
+  },
+  "androidRecapNotRecorded": {
+    "message": "មិនបានកត់ត្រានៅលើឧបករណ៍នេះទេ"
+  },
+  "androidRecapCopy": {
+    "message": "ចម្លងសេចក្តីសង្ខេប"
+  },
+  "popupRecapCopyFailed": {
+    "message": "មិនអាចចម្លងសេចក្ដីសង្ខេបបានទេ។ ជ្រើសរើសតួលេខខាងលើ ហើយចម្លងវា។"
   }
 }

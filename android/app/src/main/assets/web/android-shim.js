@@ -374,10 +374,21 @@
       // native side merges the backup and reloads the UI when the user confirms.
       // Resolve with the start result ({ok:false, reason} when it could not start).
       // The final outcome arrives later as the `fitshield:native-result` event.
-      export: () => Promise.resolve(callNative(() => A.exportSettings()) || { ok: true }),
+      // An empty/absent passphrase means a plaintext backup (the historic call).
+      export: (passphrase) => Promise.resolve(callNative(() => A.exportSettings(typeof passphrase === "string" ? passphrase : "")) || { ok: true }),
       import: () => {
         const r = A.importSettings ? callNative(() => A.importSettings()) : null;
         return Promise.resolve(Object.assign({ supported: true }, r || {}));
+      },
+      // Encrypted import: native asks for a passphrase with a native-result
+      // {action:"import", status:"needs_passphrase"}; the page then calls these.
+      importWithPassphrase: (passphrase) => {
+        const r = A.importWithPassphrase ? callNative(() => A.importWithPassphrase(String(passphrase == null ? "" : passphrase))) : { ok: false, reason: "cryptoUnavailable" };
+        return Promise.resolve(r || { ok: true });
+      },
+      cancelImport: () => {
+        if (A.cancelImport) callNative(() => A.cancelImport());
+        return Promise.resolve({ ok: true });
       }
     },
 

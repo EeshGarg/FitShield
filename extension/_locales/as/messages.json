@@ -651,7 +651,7 @@
     "message": "ফেক্টৰী ৰিছেট"
   },
   "factoryResetHint": {
-    "message": "সকলো মচি FitShield-ক নতুন ইনষ্টলৰ দৰে কৰক।"
+    "message": "আপোনাৰ ছেটিং, পৰিসংখ্যা আৰু থীম মচি পেলাওক। সীমা মধ্যৰাতিলৈকে প্ৰযোজ্য হৈ থাকিব।"
   },
   "confirmCancelButton": {
     "message": "বাতিল"
@@ -666,7 +666,7 @@
     "message": "থীম আৰু ৰূপ ডিফল্ট আন্ধাৰ ম’ডলৈ ৰিছেট কৰিবনে?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield ফেক্টৰী ৰিছেট কৰিবনে? ই এই ডিভাইচৰ সকলো ছেটিং, কাষ্টম ছাইট আৰু পৰিসংখ্যা মচি পেলায়। ইয়াক পূৰ্বাৱস্থালৈ নিব নোৱাৰি।"
+    "message": "FitShield ফেক্টৰী ৰিছেট কৰিবনে? ই এই ডিভাইচৰ সকলো ছেটিং, কাষ্টম ছাইট আৰু পৰিসংখ্যা মচি পেলায়। সীমা মধ্যৰাতিলৈকে প্ৰযোজ্য হৈ থাকিব। ইয়াক পূৰ্বাৱস্থালৈ নিব নোৱাৰি।"
   },
   "confirmRemoveCustomSite": {
     "message": "আপোনাৰ স্বনিৰ্বাচিত চাইটসমূহৰ পৰা $1 আঁতৰাব নে?"
@@ -899,6 +899,24 @@
   "exportErrorNotice": {
     "message": "FitShield-এ বেকআপ ফাইলটো সংৰক্ষণ কৰিব নোৱাৰিলে। এই ব্ৰাউজাৰত ডাউনলোডৰ অনুমতি আছে নেকি পৰীক্ষা কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।"
   },
+  "exportCsvLabel": {
+    "message": "স্প্ৰেডশ্বীট (CSV) হিচাপে ৰপ্তানি কৰক"
+  },
+  "exportCsvHistoryButton": {
+    "message": "পৰিসংখ্যাৰ ইতিহাস (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "স্বনিৰ্বাচিত চাইটসমূহ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "কেৱল পৰিসংখ্যাৰ ইতিহাস আৰু স্বনিৰ্বাচিত চাইটসমূহ। সম্পূৰ্ণ বেকআপৰ বাবে ডেটা আৰু ছেটিংছ ৰপ্তানি কৰক ব্যৱহাৰ কৰক।"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 সংৰক্ষণ কৰা হ'ল।"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield-এ স্প্ৰেডশ্বীট ফাইলটো সংৰক্ষণ কৰিব নোৱাৰিলে। এই ব্ৰাউজাৰত ডাউনলোডৰ অনুমতি আছে নেকি পৰীক্ষা কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।"
+  },
   "importCancelledNotice": {
     "message": "আমদানি বাতিল কৰা হ'ল। একোৱেই সলনি কৰা হোৱা নাই।"
   },
@@ -964,5 +982,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "আপোনাৰ সংৰক্ষিত ছেটিংছ পঢ়িব পৰা নগ'ল। ডিফল্ট দেখুওৱা হৈছে।"
+  },
+  "backupPassphraseLabel": {
+    "message": "পাছফ্ৰেজ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "এই বেকআপ এনক্ৰিপ্ট কৰিবলৈ এটা পাছফ্ৰেজ বাছনি কৰক। FitShield-এ ইয়াক পুনৰুদ্ধাৰ কৰিব নোৱাৰে। হেৰুৱালে বেকআপ খুলিব নোৱাৰি।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "এই বেকআপ এনক্ৰিপ্ট কৰা। ইয়াৰ পাছফ্ৰেজ লিখক।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "এটা পাছফ্ৰেজ লিখক।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "পাছফ্ৰেজ ভুল, বা ফাইলটো ক্ষতিগ্ৰস্ত। একো সলনি কৰা হোৱা নাই।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "সেই এনক্ৰিপ্ট কৰা বেকআপ ক্ষতিগ্ৰস্ত। একো সলনি কৰা হোৱা নাই।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "সেই এনক্ৰিপ্ট কৰা বেকআপ FitShield-ৰ এটা পৃথক সংস্কৰণে বনাইছিল। FitShield আপডেট কৰি পুনৰ চেষ্টা কৰক।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ইয়াত এনক্ৰিপশ্যন উপলব্ধ নহয়।"
+  },
+  "backupEncryptToggle": {
+    "message": "এই বেকআপ এটা পাছফ্ৰেজেৰে এনক্ৰিপ্ট কৰক"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "পাছফ্ৰেজ নিশ্চিত কৰক"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "দুটা পাছফ্ৰেজ মিলা নাই।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "সেই পাছফ্ৰেজত এনকোড কৰিব নোৱাৰা এটা আখৰ আছে। এটা পৃথক পাছফ্ৰেজ ব্যৱহাৰ কৰক।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "এই ডিভাইচত ৰেকৰ্ড কৰা হোৱা নাই"
+  },
+  "androidRecapCopy": {
+    "message": "সাৰাংশ কপি কৰক"
+  },
+  "popupRecapCopyFailed": {
+    "message": "সারাংশ কপি কৰিব নোৱাৰিলোঁ। ওপৰৰ সংখ্যাবোৰ বাছনি কৰি কপি কৰক।"
   }
 }

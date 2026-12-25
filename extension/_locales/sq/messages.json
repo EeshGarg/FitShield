@@ -381,7 +381,7 @@
     "message": "Rivendosje në fabrikë"
   },
   "factoryResetHint": {
-    "message": "Fshi gjithçka dhe ktheje FitShield në një instalim të ri."
+    "message": "Fshin cilësimet, statistikat dhe temën. Kufijtë mbeten në fuqi deri në mesnatë."
   },
   "confirmCancelButton": {
     "message": "Anulo"
@@ -396,7 +396,7 @@
     "message": "Të rivendosen tema dhe pamja në modalitetin e errët të parazgjedhur?"
   },
   "confirmFactoryReset": {
-    "message": "Të rivendoset FitShield në fabrikë? Kjo fshin të gjitha cilësimet, sajtet e personalizuara dhe statistikat në këtë pajisje. Nuk mund të zhbëhet."
+    "message": "Të rivendoset FitShield në fabrikë? Kjo fshin të gjitha cilësimet, sajtet e personalizuara dhe statistikat në këtë pajisje. Kufijtë mbeten në fuqi deri në mesnatë. Nuk mund të zhbëhet."
   },
   "confirmRemoveCustomSite": {
     "message": "Të hiqet $1 nga sajtet tuaja të personalizuara?"
@@ -665,6 +665,24 @@
   "exportErrorNotice": {
     "message": "FitShield nuk mundi ta ruante skedarin e kopjes rezervë. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
   },
+  "exportCsvLabel": {
+    "message": "Eksporto si fletë llogaritëse (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historiku i statistikave (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sajte të personalizuara (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Vetëm historiku i statistikave dhe sajtet e personalizuara. Përdor «Eksporto të dhënat dhe cilësimet» për një kopje rezervë të plotë."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "U ruajt $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nuk mundi ta ruante skedarin e fletës llogaritëse. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
+  },
   "importCancelledNotice": {
     "message": "Importimi u anulua. Asgjë nuk u ndryshua."
   },
@@ -733,5 +751,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Cilësimet e ruajtura nuk u lexuan dot. Po shfaqen ato të parazgjedhura."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frazëkalim"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Zgjidh një frazëkalim për ta enkriptuar këtë kopje rezervë. FitShield nuk mund ta rikuperojë. Nëse e humb, kopja rezervë nuk mund të hapet."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Kjo kopje rezervë është e enkriptuar. Fut frazëkalimin e saj."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Fut një frazëkalim."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frazëkalim i gabuar, ose skedari është i dëmtuar. Asgjë nuk u ndryshua."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ajo kopje rezervë e enkriptuar është e dëmtuar. Asgjë nuk u ndryshua."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ajo kopje rezervë e enkriptuar u krijua nga një version tjetër i FitShield. Përditëso FitShield, pastaj provo përsëri."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkriptimi nuk është i disponueshëm këtu."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripto këtë kopje rezervë me një frazëkalim"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmo frazëkalimin"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dy frazëkalimet nuk përputhen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ai frazëkalim përmban një karakter që nuk mund të kodohet. Përdor një frazëkalim tjetër."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nuk është regjistruar në këtë pajisje"
+  },
+  "androidRecapCopy": {
+    "message": "Kopjo përmbledhjen"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Përmbledhja nuk u kopjua dot. Zgjidhni shifrat më sipër dhe kopjojini."
   }
 }

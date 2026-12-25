@@ -381,7 +381,7 @@
     "message": "Gamyklinis atstatymas"
   },
   "factoryResetHint": {
-    "message": "Ištrinti viską ir grąžinti FitShield į naują įdiegimą."
+    "message": "Ištrina nustatymus, statistiką ir temą. Apribojimai galioja iki vidurnakčio."
   },
   "confirmCancelButton": {
     "message": "Atšaukti"
@@ -396,7 +396,7 @@
     "message": "Atstatyti temą ir išvaizdą į numatytąjį tamsų režimą?"
   },
   "confirmFactoryReset": {
-    "message": "Gamykliškai atstatyti FitShield? Tai ištrins visus nustatymus, pasirinktines svetaines ir statistiką šiame įrenginyje. Negalima atšaukti."
+    "message": "Gamykliškai atstatyti FitShield? Tai ištrins visus nustatymus, pasirinktines svetaines ir statistiką šiame įrenginyje. Apribojimai galioja iki vidurnakčio. Negalima atšaukti."
   },
   "confirmRemoveCustomSite": {
     "message": "Pašalinti $1 iš jūsų pasirinktinių svetainių?"
@@ -662,6 +662,24 @@
   "exportErrorNotice": {
     "message": "„FitShield“ nepavyko išsaugoti atsarginės kopijos failo. Patikrinkite, ar šioje naršyklėje leidžiami atsisiuntimai, ir bandykite dar kartą."
   },
+  "exportCsvLabel": {
+    "message": "Eksportuoti kaip skaičiuoklę (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikos istorija (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Pasirinktinės svetainės (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Tik statistikos istorija ir pasirinktinės svetainės. Visai atsarginei kopijai naudokite „Eksportuoti duomenis ir nustatymus“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Išsaugota: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "„FitShield“ nepavyko išsaugoti skaičiuoklės failo. Patikrinkite, ar šioje naršyklėje leidžiami atsisiuntimai, ir bandykite dar kartą."
+  },
   "importCancelledNotice": {
     "message": "Importas atšauktas. Niekas nepakeista."
   },
@@ -730,5 +748,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Nepavyko nuskaityti jūsų išsaugotų nustatymų. Rodomi numatytieji nustatymai."
+  },
+  "backupPassphraseLabel": {
+    "message": "Slaptažodžio frazė"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pasirinkite slaptažodžio frazę šiai atsarginei kopijai užšifruoti. „FitShield“ negali jos atkurti. Jei ją prarasite, atsarginės kopijos nebus galima atidaryti."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ši atsarginė kopija užšifruota. Įveskite jos slaptažodžio frazę."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Įveskite slaptažodžio frazę."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Neteisinga slaptažodžio frazė arba failas sugadintas. Niekas nepakeista."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ta užšifruota atsarginė kopija sugadinta. Niekas nepakeista."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tą užšifruotą atsarginę kopiją sukūrė kita „FitShield“ versija. Atnaujinkite „FitShield“ ir bandykite dar kartą."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifravimas čia nepasiekiamas."
+  },
+  "backupEncryptToggle": {
+    "message": "Užšifruoti šią atsarginę kopiją slaptažodžio fraze"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Patvirtinkite slaptažodžio frazę"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dvi slaptažodžio frazės nesutampa."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Šioje slaptažodžio frazėje yra simbolis, kurio negalima užkoduoti. Naudokite kitą slaptažodžio frazę."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Šiame įrenginyje neužfiksuota"
+  },
+  "androidRecapCopy": {
+    "message": "Kopijuoti suvestinę"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Nepavyko nukopijuoti suvestinės. Pažymėkite aukščiau esančius skaičius ir nukopijuokite juos."
   }
 }

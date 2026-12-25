@@ -651,7 +651,7 @@
     "message": "د فابریکې بیا تنظیم"
   },
   "factoryResetHint": {
-    "message": "هرڅه پاک کړئ او FitShield نوي نصب ته بیرته راولئ."
+    "message": "ترتیبات، احصایه او تیم پاکوي. محدودیتونه تر نیمې شپې پورې پلی پاتې کېږي."
   },
   "confirmCancelButton": {
     "message": "لغوه"
@@ -666,7 +666,7 @@
     "message": "تیم او بڼه اصلي تیاره حالت ته بیا تنظیم شي؟"
   },
   "confirmFactoryReset": {
-    "message": "FitShield د فابریکې بیا تنظیم شي؟ دا په دې وسیله کې ټول ترتیبات، دودیز سایټونه او احصایه پاکوي. بیرته نشي راګرځیدلی."
+    "message": "FitShield د فابریکې بیا تنظیم شي؟ دا په دې وسیله کې ټول ترتیبات، دودیز سایټونه او احصایه پاکوي. محدودیتونه تر نیمې شپې پورې پلی پاتې کېږي. بیرته نشي راګرځیدلی."
   },
   "confirmRemoveCustomSite": {
     "message": "ایا $1 ستاسو له دودیز سایټونو لرې کړو؟"
@@ -884,6 +884,24 @@
   "exportErrorNotice": {
     "message": "FitShield د بیک اپ فایل ذخیره نه کړای شو. وګورئ چې په دې براوزر کې ډاونلوډونه اجازه لري، بیا بیا هڅه وکړئ."
   },
+  "exportCsvLabel": {
+    "message": "د سپریډشیټ (CSV) په توګه صادر کړئ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "د احصایې تاریخچه (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "دودیز سایټونه (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "یوازې د احصایې تاریخچه او دودیز سایټونه. د بشپړ بیک اپ لپاره \"ډاټا او تنظیمات صادر کړئ\" وکاروئ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ذخیره شو."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield د سپریډشیټ فایل ذخیره نه کړای شو. وګورئ چې په دې براوزر کې ډاونلوډونه اجازه لري، بیا بیا هڅه وکړئ."
+  },
   "importCancelledNotice": {
     "message": "واردول لغوه شو. هیڅ شی بدل نه شو."
   },
@@ -949,5 +967,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ستاسو خوندي شوي ترتیبات ولوستل نشول. ډیفالټ ښودل کیږي."
+  },
+  "backupPassphraseLabel": {
+    "message": "پاسفریز"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "د دې بیکاپ د کوډولو لپاره یو پاسفریز غوره کړئ. FitShield یې نه شي ترلاسه کولای. که یې ورک کړئ، بیکاپ نه شي پرانستل کېدای."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "دا بیکاپ کوډ شوی دی. خپل پاسفریز ولیکئ."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "یو پاسفریز ولیکئ."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "پاسفریز ناسم دی، یا فایل زیانمن دی. هېڅ شی نه دی بدل شوی."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "هغه کوډ شوی بیکاپ زیانمن دی. هېڅ شی نه دی بدل شوی."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "هغه کوډ شوی بیکاپ د FitShield د بل نسخې لخوا جوړ شوی و. FitShield تازه کړئ، بیا یې وازمایئ."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "دلته کوډونه شتون نلري."
+  },
+  "backupEncryptToggle": {
+    "message": "دا بیکاپ د پاسفریز سره کوډ کړئ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "پاسفریز تایید کړئ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دوه پاسفریزونه سره نه برابرېږي."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "په دې پاسفریز کې یو توری شته چې کوډ نه شي کېدای. بل پاسفریز وکاروئ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "پر دې وسیله ثبت شوی نه دی"
+  },
+  "androidRecapCopy": {
+    "message": "لنډیز کاپي کړئ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "لنډیز کاپي نه شو. پورتنۍ شمیرې وټاکئ او کاپي یې کړئ."
   }
 }

@@ -471,7 +471,7 @@
     "message": "初期化（工場出荷時に戻す）"
   },
   "factoryResetHint": {
-    "message": "すべてを消去し、FitShield をインストール直後の状態に戻します。"
+    "message": "設定、統計、テーマを消去します。上限は午前0時まで有効なままです。"
   },
   "confirmCancelButton": {
     "message": "キャンセル"
@@ -486,7 +486,7 @@
     "message": "テーマと外観を既定のダークモードに戻しますか？"
   },
   "confirmFactoryReset": {
-    "message": "FitShield を初期化しますか？この端末上のすべての設定、カスタムサイト、統計が消去されます。元に戻せません。"
+    "message": "FitShield を初期化しますか？この端末上のすべての設定、カスタムサイト、統計が消去されます。上限は午前0時まで有効なままです。元に戻せません。"
   },
   "confirmRemoveCustomSite": {
     "message": "$1 をカスタムサイトから削除しますか？"
@@ -752,6 +752,24 @@
   "exportErrorNotice": {
     "message": "FitShield はバックアップファイルを保存できませんでした。このブラウザーでダウンロードが許可されているか確認して、もう一度お試しください。"
   },
+  "exportCsvLabel": {
+    "message": "スプレッドシート (CSV) としてエクスポート"
+  },
+  "exportCsvHistoryButton": {
+    "message": "統計の履歴 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "カスタムサイト (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "統計の履歴とカスタムサイトのみです。完全なバックアップには「データと設定をエクスポート」を使用してください。"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 を保存しました。"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield はスプレッドシートファイルを保存できませんでした。このブラウザーでダウンロードが許可されているか確認して、もう一度お試しください。"
+  },
   "importCancelledNotice": {
     "message": "インポートをキャンセルしました。何も変更されていません。"
   },
@@ -817,5 +835,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "保存された設定を読み込めませんでした。初期設定を表示しています。"
+  },
+  "backupPassphraseLabel": {
+    "message": "パスフレーズ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "このバックアップを暗号化するパスフレーズを決めてください。FitShield では復元できません。紛失するとバックアップを開けなくなります。"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "このバックアップは暗号化されています。パスフレーズを入力してください。"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "パスフレーズを入力してください。"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "パスフレーズが違うか、ファイルが破損しています。何も変更されていません。"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "その暗号化バックアップは破損しています。何も変更されていません。"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "その暗号化バックアップは、別のバージョンの FitShield で作成されました。FitShield を更新してから、もう一度お試しください。"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ここでは暗号化を利用できません。"
+  },
+  "backupEncryptToggle": {
+    "message": "パスフレーズでこのバックアップを暗号化する"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "パスフレーズの確認"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "2 つのパスフレーズが一致しません。"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "そのパスフレーズには、エンコードできない文字が含まれています。別のパスフレーズを使用してください。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "このデバイスには記録されていません"
+  },
+  "androidRecapCopy": {
+    "message": "サマリーをコピー"
+  },
+  "popupRecapCopyFailed": {
+    "message": "サマリーをコピーできませんでした。上の数値を選択してコピーしてください。"
   }
 }

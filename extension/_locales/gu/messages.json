@@ -654,7 +654,7 @@
     "message": "ફેક્ટરી રીસેટ"
   },
   "factoryResetHint": {
-    "message": "બધું ભૂંસી FitShield ને નવા ઇન્સ્ટોલ જેવું કરો."
+    "message": "તમારી સેટિંગ્સ, આંકડા અને થીમ ભૂંસે છે. મર્યાદા મધ્યરાત્રિ સુધી અમલમાં રહે છે."
   },
   "confirmCancelButton": {
     "message": "રદ કરો"
@@ -669,7 +669,7 @@
     "message": "થીમ અને દેખાવ ડિફોલ્ટ ડાર્ક મોડ પર રીસેટ કરવો?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield ફેક્ટરી રીસેટ કરવું? આ આ ઉપકરણ પરની બધી સેટિંગ્સ, કસ્ટમ સાઇટ્સ અને આંકડા ભૂંસી નાખશે. આ પૂર્વવત્ કરી શકાતું નથી."
+    "message": "FitShield ફેક્ટરી રીસેટ કરવું? આ આ ઉપકરણ પરની બધી સેટિંગ્સ, કસ્ટમ સાઇટ્સ અને આંકડા ભૂંસી નાખશે. મર્યાદા મધ્યરાત્રિ સુધી અમલમાં રહે છે. આ પૂર્વવત્ કરી શકાતું નથી."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ને તમારી કસ્ટમ સાઇટ્સમાંથી દૂર કરવું?"
@@ -932,6 +932,24 @@
   "exportErrorNotice": {
     "message": "FitShield બેકઅપ ફાઇલ સાચવી શક્યું નહીં. આ બ્રાઉઝરમાં ડાઉનલોડની મંજૂરી છે કે નહીં તે તપાસો, પછી ફરી પ્રયાસ કરો."
   },
+  "exportCsvLabel": {
+    "message": "સ્પ્રેડશીટ (CSV) તરીકે નિકાસ કરો"
+  },
+  "exportCsvHistoryButton": {
+    "message": "આંકડાનો ઇતિહાસ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "કસ્ટમ સાઇટ્સ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "ફક્ત આંકડાનો ઇતિહાસ અને કસ્ટમ સાઇટ્સ. સંપૂર્ણ બેકઅપ માટે \"ડેટા અને સેટિંગ્સ નિકાસ કરો\" વાપરો."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 સાચવ્યું."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield સ્પ્રેડશીટ ફાઇલ સાચવી શક્યું નહીં. આ બ્રાઉઝરમાં ડાઉનલોડની મંજૂરી છે કે નહીં તે તપાસો, પછી ફરી પ્રયાસ કરો."
+  },
   "importCancelledNotice": {
     "message": "આયાત રદ કરી. કંઈ બદલાયું નથી."
   },
@@ -997,5 +1015,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "તમારા સાચવેલા સેટિંગ્સ વાંચી શકાયા નથી. ડિફોલ્ટ બતાવાઈ રહ્યા છે."
+  },
+  "backupPassphraseLabel": {
+    "message": "પાસફ્રેઝ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "આ બેકઅપને એન્ક્રિપ્ટ કરવા માટે પાસફ્રેઝ પસંદ કરો. FitShield તેને પુનઃપ્રાપ્ત કરી શકતું નથી. જો તમે તે ગુમાવો, તો બેકઅપ ખોલી શકાશે નહીં."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "આ બેકઅપ એન્ક્રિપ્ટેડ છે. તેનો પાસફ્રેઝ દાખલ કરો."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "પાસફ્રેઝ દાખલ કરો."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "પાસફ્રેઝ ખોટો છે, અથવા ફાઇલ બગડેલી છે. કંઈ બદલાયું નથી."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "તે એન્ક્રિપ્ટેડ બેકઅપ બગડેલું છે. કંઈ બદલાયું નથી."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "તે એન્ક્રિપ્ટેડ બેકઅપ FitShieldના અલગ વર્ઝન દ્વારા બનાવાયું હતું. FitShield અપડેટ કરો, પછી ફરી પ્રયાસ કરો."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "અહીં એન્ક્રિપ્શન ઉપલબ્ધ નથી."
+  },
+  "backupEncryptToggle": {
+    "message": "આ બેકઅપને પાસફ્રેઝથી એન્ક્રિપ્ટ કરો"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "પાસફ્રેઝની પુષ્ટિ કરો"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "બંને પાસફ્રેઝ મેળ ખાતા નથી."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "તે પાસફ્રેઝમાં એવો અક્ષર છે જેને એન્કોડ કરી શકાતો નથી. અલગ પાસફ્રેઝનો ઉપયોગ કરો."
+  },
+  "androidRecapNotRecorded": {
+    "message": "આ ઉપકરણ પર નોંધાયેલ નથી"
+  },
+  "androidRecapCopy": {
+    "message": "સારાંશ કૉપિ કરો"
+  },
+  "popupRecapCopyFailed": {
+    "message": "સારાંશ કોપી કરી શકાયો નથી. ઉપરના આંકડા પસંદ કરો અને કોપી કરો."
   }
 }

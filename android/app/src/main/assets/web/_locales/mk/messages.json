@@ -321,7 +321,7 @@
     "message": "Фабричко ресетирање"
   },
   "factoryResetHint": {
-    "message": "Избриши сѐ и врати го FitShield на нова инсталација."
+    "message": "Ги брише поставките, статистиката и темата. Ограничувањата остануваат на сила до полноќ."
   },
   "confirmCancelButton": {
     "message": "Откажи"
@@ -336,7 +336,7 @@
     "message": "Да се ресетираат темата и изгледот на стандардниот темен режим?"
   },
   "confirmFactoryReset": {
-    "message": "Фабричко ресетирање на FitShield? Ова брише сите поставки, прилагодени сајтови и статистика на овој уред. Не може да се врати."
+    "message": "Фабричко ресетирање на FitShield? Ова брише сите поставки, прилагодени сајтови и статистика на овој уред. Ограничувањата остануваат на сила до полноќ. Не може да се врати."
   },
   "confirmRemoveCustomSite": {
     "message": "Да се отстрани ли $1 од вашите сопствени сајтови?"
@@ -605,6 +605,24 @@
   "exportErrorNotice": {
     "message": "FitShield не можеше да ја зачува датотеката за резервна копија. Проверете дали преземањата се дозволени во овој прелистувач и обидете се повторно."
   },
+  "exportCsvLabel": {
+    "message": "Извези како табела (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Историја на статистиката (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Сопствени сајтови (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Само историјата на статистиката и сопствените сајтови. За целосна резервна копија користете „Извези податоци и поставки“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Зачувано: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield не можеше да ја зачува датотеката со табелата. Проверете дали преземањата се дозволени во овој прелистувач и обидете се повторно."
+  },
   "importCancelledNotice": {
     "message": "Увозот е откажан. Ништо не е променето."
   },
@@ -670,5 +688,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Зачуваните поставки не можеа да се прочитаат. Се прикажуваат стандардните."
+  },
+  "backupPassphraseLabel": {
+    "message": "Лозинка-фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Изберете лозинка-фраза за шифрирање на оваа резервна копија. FitShield не може да ја врати. Ако ја изгубите, резервната копија не може да се отвори."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Оваа резервна копија е шифрирана. Внесете ја нејзината лозинка-фраза."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Внесете лозинка-фраза."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Погрешна лозинка-фраза или датотеката е оштетена. Ништо не е променето."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Таа шифрирана резервна копија е оштетена. Ништо не е променето."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Таа шифрирана резервна копија е направена од друга верзија на FitShield. Ажурирајте го FitShield и обидете се повторно."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шифрирањето не е достапно тука."
+  },
+  "backupEncryptToggle": {
+    "message": "Шифрирај ја оваа резервна копија со лозинка-фраза"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Потврдете ја лозинка-фразата"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Двете лозинки-фрази не се совпаѓаат."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Таа лозинка-фраза содржи знак што не може да се кодира. Користете друга лозинка-фраза."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не е забележано на овој уред"
+  },
+  "androidRecapCopy": {
+    "message": "Копирај резиме"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Не успеа копирањето на прегледот. Означете ги бројките погоре и копирајте ги."
   }
 }

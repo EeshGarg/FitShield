@@ -739,6 +739,26 @@
     "message": "FitShield could not save the backup file. Check that downloads are allowed for this browser, then try again.",
     "description": "Shown when WRITING a backup fails. Nothing the user chose was at fault and no file exists yet, so this must not blame the file."
   },
+  "exportCsvLabel": {
+    "message": "Export as spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Stats history (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Custom sites (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Stats history and custom sites only. Use Export data & settings for a full backup."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Saved $1.",
+    "description": "$1 is the file name that was saved."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield could not save the spreadsheet file. Check that downloads are allowed for this browser, then try again.",
+    "description": "Shown when WRITING a spreadsheet (CSV) file fails. Nothing the user chose was at fault, so this must not blame them."
+  },
   "importSuccessNotice": {
     "message": "Restored $1 settings from the backup.",
     "description": "$1 is the number of settings restored."
@@ -975,7 +995,7 @@
     "message": "Factory reset"
   },
   "factoryResetHint": {
-    "message": "Erase everything and return FitShield to a fresh install."
+    "message": "Erase your settings, stats and theme. Pass limits stay in force until midnight."
   },
   "confirmCancelButton": {
     "message": "Cancel"
@@ -993,7 +1013,7 @@
     "message": "Reset every statistic, your favorites, and the estimate settings? Your blocklist, schedule, kitchen, and the alternatives you wrote yourself are kept."
   },
   "confirmFactoryReset": {
-    "message": "Factory reset FitShield? This erases all settings, custom sites, and stats on this device. This cannot be undone."
+    "message": "Factory reset FitShield? This erases all settings, custom sites, and stats on this device. Pass limits stay in force until midnight. This cannot be undone."
   },
   "confirmRemoveCustomSite": {
     "message": "Remove $1 from your custom sites?",
@@ -2294,7 +2314,7 @@
     "description": "Android Reset & data section: tap-again confirmation text. $1 is the button label."
   },
   "androidResetRemovesFactory": {
-    "message": "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice",
+    "message": "your stats, settings, theme and the welcome screen choice; pass limits stay in force until midnight",
     "description": "Android Reset & data section: tap-again confirmation text."
   },
   "androidResetRemovesSettings": {
@@ -2496,5 +2516,64 @@
   "welcomeLoadFailedNotice": {
     "message": "Could not read your saved settings. Showing defaults.",
     "description": "Welcome page. Notice shown when reading saved settings from storage fails and defaults are displayed instead."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase",
+    "description": "Label of the passphrase field for an encrypted backup. A passphrase is a long phrase, not a short password."
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Choose a passphrase to encrypt this backup. FitShield cannot recover it. If you lose it, the backup cannot be opened.",
+    "description": "Shown when exporting with encryption. Must keep the warning that FitShield cannot recover a lost passphrase."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "This backup is encrypted. Enter its passphrase.",
+    "description": "Shown when the chosen backup file is encrypted and needs its passphrase."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Enter a passphrase.",
+    "description": "Validation message: the passphrase field was left empty."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Wrong passphrase, or the file is damaged. Nothing was changed.",
+    "description": "Import failure: decryption failed. Deliberately does not say which of the two causes it is. Nothing was changed."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "That encrypted backup is damaged. Nothing was changed.",
+    "description": "Import failure: the encrypted backup's wrapper is malformed. Nothing was changed."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "That encrypted backup was made by a different version of FitShield. Update FitShield, then try again.",
+    "description": "Import failure: the encrypted backup uses a format from a different FitShield version. The file is valid; tell the user to update FitShield."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Encryption is not available here.",
+    "description": "Shown when encryption (Web Crypto) is unavailable. Used by both the browser extension and the Android app, so the text must not name a browser."
+  },
+  "backupEncryptToggle": {
+    "message": "Encrypt this backup with a passphrase",
+    "description": "Checkbox label on the export form: encrypt the backup with a passphrase."
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirm passphrase",
+    "description": "Label of the second passphrase field on export, used to catch typos. Same word for passphrase as backupPassphraseLabel."
+  },
+  "backupError_passphraseMismatch": {
+    "message": "The two passphrases do not match.",
+    "description": "Validation message: the passphrase and its confirmation differ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "That passphrase contains a character that cannot be encoded. Use a different passphrase.",
+    "description": "Validation message: the passphrase has a character the encoder rejects (for example an unpaired surrogate). Ask for a different passphrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Not recorded on this device",
+    "description": "Android WebView UI string. Shown in the 'Last 7 days' recap in place of a figure when this phone has no data for it."
+  },
+  "androidRecapCopy": {
+    "message": "Copy recap",
+    "description": "Android WebView UI string. Button that copies the weekly recap to the clipboard as text."
+  },
+  "popupRecapCopyFailed": {
+    "message": "Could not copy the recap. Select the figures above and copy them."
   }
 }

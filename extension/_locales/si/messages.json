@@ -654,7 +654,7 @@
     "message": "කර්මාන්තශාලා යළි සැකසීම"
   },
   "factoryResetHint": {
-    "message": "සියල්ල මකා FitShield නැවුම් ස්ථාපනයකට ගෙන එන්න."
+    "message": "සැකසීම්, සංඛ්‍යාලේඛන සහ තේමාව මකයි. සීමා මැදියම් රැය දක්වා බලපැවැත්වේ."
   },
   "confirmCancelButton": {
     "message": "අවලංගු"
@@ -669,7 +669,7 @@
     "message": "තේමාව සහ පෙනුම පෙරනිමි අඳුරු ආකාරයට යළි සකසනවාද?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield කර්මාන්තශාලා යළි සකසනවාද? මෙය මෙම උපාංගයේ සියලුම සැකසීම්, අභිරුචි අඩවි සහ සංඛ්‍යාලේඛන මකයි. මෙය පෙරළිය නොහැක."
+    "message": "FitShield කර්මාන්තශාලා යළි සකසනවාද? මෙය මෙම උපාංගයේ සියලුම සැකසීම්, අභිරුචි අඩවි සහ සංඛ්‍යාලේඛන මකයි. සීමා මැදියම් රැය දක්වා බලපැවැත්වේ. මෙය පෙරළිය නොහැක."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ඔබගේ අභිරුචි අඩවිවලින් ඉවත් කරන්නද?"
@@ -926,6 +926,24 @@
   "exportErrorNotice": {
     "message": "FitShield හට උපස්ථ ගොනුව සුරැකිය නොහැකි විය. මෙම බ්‍රවුසරයේ බාගැනීම් ඉඩ දී ඇත්දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න."
   },
+  "exportCsvLabel": {
+    "message": "ස්ප්‍රෙඩ්ෂීට් (CSV) ලෙස නිර්යාත කරන්න"
+  },
+  "exportCsvHistoryButton": {
+    "message": "සංඛ්‍යාලේඛන ඉතිහාසය (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "අභිරුචි අඩවි (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "සංඛ්‍යාලේඛන ඉතිහාසය සහ අභිරුචි අඩවි පමණි. සම්පූර්ණ උපස්ථයක් සඳහා \"දත්ත සහ සැකසීම් නිර්යාත කරන්න\" භාවිත කරන්න."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 සුරකින ලදී."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield හට ස්ප්‍රෙඩ්ෂීට් ගොනුව සුරැකිය නොහැකි විය. මෙම බ්‍රවුසරයේ බාගැනීම් ඉඩ දී ඇත්දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න."
+  },
   "importCancelledNotice": {
     "message": "ආනයනය අවලංගු කරන ලදී. කිසිවක් වෙනස් කර නැත."
   },
@@ -991,5 +1009,50 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ඔබේ සුරැකි සැකසුම් කියවිය නොහැකි විය. පෙරනිමි පෙන්වමින්."
+  },
+  "backupPassphraseLabel": {
+    "message": "මුරපද වාක්‍යය"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "මෙම උපස්ථය සංකේතනය කිරීමට මුරපද වාක්‍යයක් තෝරන්න. FitShield හට එය ප්‍රතිසාධනය කළ නොහැක. එය නැති වුවහොත් උපස්ථය විවෘත කළ නොහැක."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "මෙම උපස්ථය සංකේතනය කර ඇත. එහි මුරපද වාක්‍යය ඇතුළු කරන්න."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "මුරපද වාක්‍යයක් ඇතුළු කරන්න."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "මුරපද වාක්‍යය වැරදියි, නැතහොත් ගොනුව හානි වී ඇත. කිසිවක් වෙනස් කර නැත."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "එම සංකේතනය කළ උපස්ථය හානි වී ඇත. කිසිවක් වෙනස් කර නැත."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "එම සංකේතනය කළ උපස්ථය FitShield හි වෙනස් අනුවාදයකින් සාදන ලදී. FitShield යාවත්කාලීන කර නැවත උත්සාහ කරන්න."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "මෙහි සංකේතනය නොමැත."
+  },
+  "backupEncryptToggle": {
+    "message": "මෙම උපස්ථය මුරපද වාක්‍යයකින් සංකේතනය කරන්න"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "මුරපද වාක්‍යය තහවුරු කරන්න"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "මුරපද වාක්‍ය දෙක නොගැළපේ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "එම මුරපද වාක්‍යයේ කේතනය කළ නොහැකි අක්ෂරයක් ඇත. වෙනත් මුරපද වාක්‍යයක් භාවිතා කරන්න."
+  },
+  "androidRecapNotRecorded": {
+    "message": "මෙම උපාංගයේ සටහන් කර නැත"
+  },
+  "androidRecapCopy": {
+    "message": "සාරාංශය පිටපත් කරන්න"
+  },
+  "popupRecapCopyFailed": {
+    "message": "සාරාංශය පිටපත් කළ නොහැකි විය. ඉහත සංඛ්‍යා තෝරා පිටපත් කරන්න."
   }
 }

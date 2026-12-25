@@ -288,10 +288,13 @@ test('app.js: workout/save failures are not toasted generically (fossfit.js repo
   const src = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');
   const set = src.match(/const PAGE_REPORTED = new Set\([^;]+;/)[0];
   const fn = src.match(/function onNativeResult\(detail\) \{[\s\S]*?\n  \}\n/)[0];
+  // onNativeResult also drives the encrypted-backup state; no backup is in flight here.
+  const kindOf = src.match(/const kindOf = [^\n]+/)[0];
+  const failures = src.match(/const PASSPHRASE_FAILURES = [^\n]+/)[0];
   const toasts = [];
-  const ctx = { toast: (m, k) => toasts.push([m, k]), nativeFailureText: (r, a) => a + ':' + r };
+  const ctx = { toast: (m, k) => toasts.push([m, k]), nativeFailureText: (r, a) => a + ':' + r, closeImportDialog() {}, setPending() {}, announceNotCarried() {} };
   vm.createContext(ctx);
-  vm.runInContext(set + '\n' + fn + '\nthis.onNativeResult = onNativeResult;', ctx);
+  vm.runInContext('let pending = null;\n' + failures + '\n' + kindOf + '\n' + set + '\n' + fn + '\nthis.onNativeResult = onNativeResult;', ctx);
   ['saveTextFile', 'setWorkoutActive', 'setWorkoutRest', 'setWorkoutRestText'].forEach((action) => ctx.onNativeResult({ action, ok: false, reason: 'busy' }));
   assert.equal(toasts.length, 0, 'page-reported actions: no generic toast');
   ctx.onNativeResult({ action: 'exportSettings', ok: false, reason: 'no_handler' });
