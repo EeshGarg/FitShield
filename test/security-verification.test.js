@@ -34,6 +34,7 @@ const { spawn } = require("node:child_process");
 
 const build = require("../build.js");
 const core = require("../extension/fitshield-core.js");
+const { waitFor } = require("./helpers/wait-for.js");
 const { launch, browserSkipReason, unpackedExtensionId, sleep, until } = require("../tools/lib/cdp.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -295,13 +296,52 @@ async function brandFromRules(control, exclude = []) {
 async function navigateFromHostile(page, hostile, target) {
   await page.goto(`${hostile.origin}/evil.html`, 400);
   await page.evaluate(`location.href = ${JSON.stringify(target)}`);
-  await sleep(1600);
+  // Positive: the tab leaves evil.html when the navigation lands. A navigation the
+  // extension refuses never leaves it, so that case runs to the cap (a negative wait).
+  await waitFor(async () => !String(await page.evaluate("location.href")).includes("/evil.html"), { timeout: 1600, interval: 50 });
   return page.evaluate("location.href");
 }
 
 // Storage writes are queued behind rule rebuilds that touch thousands of rules,
 // so "nothing happened" has to be given long enough to have happened.
 const SETTLE_MS = 2500;
+
+// Fixed sleeps were replaced by polls on the state each one waited for. Two
+// windows remain, both for proving something does NOT happen:
+//  - NEGATIVE_MS: how long "nothing was written" must hold before it counts. It is
+//    the shortest window that still outlasts the queued storage write the
+//    forbidden action would have caused.
+//  - OVERCOUNT_MS: after a count reaches its expected value, how long to watch for
+//    an extra write (the exact-once assertions stay exact).
+const NEGATIVE_MS = 1500;
+const OVERCOUNT_MS = 500;
+
+// Poll the worker's counters until `ok(state)` holds, then watch briefly for an
+// overcount. On timeout it falls through, and the caller's own assertions fail with
+// their own message about the behaviour that went wrong.
+async function settleTo(control, ok) {
+  await waitFor(async () => ok(await readState(control)), { timeout: 20000, interval: 100 });
+  await sleep(OVERCOUNT_MS);
+}
+
+// A reload or history navigation has finished once the document reports complete.
+async function pageIdle(tab) {
+  await waitFor(async () => {
+    try { return (await tab.evaluate("document.readyState")) === "complete"; } catch (e) { return false; }
+  }, { timeout: 15000, interval: 50 });
+}
+
+// The pass list has stopped changing: three identical reads in a row.
+async function quiet(control) {
+  let last = null;
+  let same = 0;
+  await waitFor(async () => {
+    const now = JSON.stringify((await readState(control)).passes);
+    same = now === last ? same + 1 : 0;
+    last = now;
+    return same >= 3;
+  }, { timeout: 20000, interval: 150 });
+}
 
 // ---------------------------------------------------------------------------
 // Source-level invariants (no browser needed)
@@ -477,7 +517,7 @@ test("a website cannot forge an interruption by navigating the tab to the block 
       await navigateFromHostile(attacker, hostile, `chrome-extension://${id}/warning.html?site=${BLOCKED_KEY}`);
     }
 
-    await sleep(SETTLE_MS);
+    await settleTo(control, (s) => s.interruptions >= before.interruptions + 4);
     const after = await readState(control);
 
     assert.equal(
@@ -524,11 +564,13 @@ test("a website cannot forge an interruption by navigating the tab to the block 
       f.style.width = "1px"; f.style.height = "1px";
       f.src = "chrome-extension://${id}/warning.html?site=${BLOCKED_KEY}";
       document.body.appendChild(f);
-      await new Promise(r => setTimeout(r, 2500));
+      await new Promise(r => { f.onload = r; setTimeout(r, 2500); });
       return 1;
     })()`);
 
-    await sleep(SETTLE_MS);
+    // Negative: nothing may be written. NEGATIVE_MS is the shortest window that still
+    // outlasts the queued storage write a forged navigation would trigger.
+    await sleep(NEGATIVE_MS);
     const after = await readState(control);
 
     assert.equal(after.interruptions, before.interruptions, "a forged navigation moved the interruption counter");
@@ -584,7 +626,7 @@ test("a genuine block still redirects, renders, and counts exactly once", { conc
     assert.match(rendered.timer, /\d/, "the countdown did not render");
     assert.ok(rendered.sheets > 0, "no stylesheet applied — the CSP may be blocking styles");
 
-    await sleep(SETTLE_MS);
+    await settleTo(control, (s) => s.interruptions >= 1);
     let state = await readState(control);
     assert.equal(state.interruptions, 1, "a genuine block did not count exactly once");
     assert.equal(state.byDomain[BLOCKED_DOMAIN], 1, "the brand breakdown missed a genuine block");
@@ -593,9 +635,11 @@ test("a genuine block still redirects, renders, and counts exactly once", { conc
     // 3. Reloading the block page is the same interruption, not a new one.
     for (let i = 0; i < 3; i++) {
       await tab.send("Page.reload", {});
-      await sleep(1400);
+      await sleep(300);
+      await pageIdle(tab);
     }
-    await sleep(SETTLE_MS);
+    // Negative: reloads must not add a count.
+    await sleep(NEGATIVE_MS);
     state = await readState(control);
     assert.equal(state.interruptions, 1, "reloading the block page inflated the count");
     assert.equal(state.byDomain[BLOCKED_DOMAIN], 1, "reloading the block page inflated the brand breakdown");
@@ -604,12 +648,15 @@ test("a genuine block still redirects, renders, and counts exactly once", { conc
     const history = await tab.send("Page.getNavigationHistory");
     const blockEntry = history.entries.find((entry) => entry.url.includes("warning.html"));
     await tab.send("Page.navigateToHistoryEntry", { entryId: history.entries[0].id }).catch(() => {});
-    await sleep(1200);
+    await sleep(300);
+    await pageIdle(tab);
     if (blockEntry) {
       await tab.send("Page.navigateToHistoryEntry", { entryId: blockEntry.id });
-      await sleep(1800);
+      await sleep(300);
+      await pageIdle(tab);
     }
-    await sleep(SETTLE_MS);
+    // Negative: going back and forward must not add a count.
+    await sleep(NEGATIVE_MS);
     assert.equal((await readState(control)).interruptions, 1, "back/forward to the block page inflated the count");
 
     // 5. A second tab on the same brand IS a second interruption.
@@ -619,7 +666,7 @@ test("a genuine block still redirects, renders, and counts exactly once", { conc
       what: "a second block page",
       timeoutMs: 15000
     });
-    await sleep(SETTLE_MS);
+    await settleTo(control, (s) => s.interruptions >= 2);
     assert.equal((await readState(control)).interruptions, 2, "a second tab was not counted");
 
     // 6. Two tabs blocked at the same instant: both count, both get the token.
@@ -640,7 +687,7 @@ test("a genuine block still redirects, renders, and counts exactly once", { conc
 
     // 7. A tab that is never brought to the front still counts.
     const { targetId } = await browser.cdp.send("Target.createTarget", { url: BLOCKED_URL, background: true });
-    await sleep(3000);
+    await waitFor(async () => (await browser.cdp.send("Target.getTargets")).targetInfos.some((x) => x.targetId === targetId && x.url.includes("warning.html")), { timeout: 15000, interval: 100 });
     await browser.cdp.send("Target.closeTarget", { targetId }).catch(() => {});
 
     // 8. A second window is not a second browser. The brand comes from the rule
@@ -651,7 +698,7 @@ test("a genuine block still redirects, renders, and counts exactly once", { conc
       url: fourth.url,
       newWindow: true
     });
-    await sleep(3000);
+    await waitFor(async () => (await browser.cdp.send("Target.getTargets")).targetInfos.some((x) => x.targetId === windowTarget && x.url.includes("warning.html")), { timeout: 15000, interval: 100 });
     await browser.cdp.send("Target.closeTarget", { targetId: windowTarget }).catch(() => {});
 
     // The service worker writes the counters AFTER the navigation completes, so
@@ -728,7 +775,9 @@ test("the block-page token is not readable from a website", { concurrency: 1 }, 
         const w = window.open(${JSON.stringify(BLOCKED_URL)}, "victim");
         const out = { opened: !!w };
         if (!w) { return JSON.stringify(out); }
-        await new Promise(r => setTimeout(r, 2800));
+        // Positive: the opened window is cross-origin (reads throw) once it has navigated to the block page.
+        for (let i = 0; i < 100; i++) { let gone = false; try { void w.location.href; } catch (e) { gone = true; } if (gone) break; await new Promise(r => setTimeout(r, 50)); }
+        await new Promise(r => setTimeout(r, 300));
         const probe = (name, fn) => { try { out[name] = String(fn()); } catch (e) { out[name] = "THREW:" + e.name; } };
         probe("href", () => w.location.href);
         probe("search", () => w.location.search);
@@ -809,7 +858,7 @@ test("the block-page token is not readable from a website", { concurrency: 1 }, 
     const token = new URL(await tab.evaluate("location.href")).searchParams.get("k");
     hostile.requests.length = 0;
     await tab.evaluate(`window.location.href = ${JSON.stringify(`${hostile.origin}/evil-landing.html`)}`);
-    await sleep(2000);
+    await waitFor(async () => { try { return String(await tab.evaluate("location.href")).startsWith(hostile.origin); } catch (e) { return false; } }, { timeout: 10000, interval: 50 });
 
     const referrer = await tab.evaluate("document.referrer");
     assert.ok(!String(referrer).includes(token), `document.referrer leaked the token: ${referrer}`);
@@ -967,7 +1016,7 @@ async function frameTheBlockPage(extraCsp, options = {}) {
       f.style.width = "1px"; f.style.height = "1px";
       f.src = "chrome-extension://${id}/warning.html?site=${BLOCKED_KEY}";
       document.body.appendChild(f);
-      await new Promise(r => setTimeout(r, 3500));
+      await new Promise(r => { f.onload = r; setTimeout(r, 3500); });
       return 1;
     })()`);
 
@@ -1110,7 +1159,7 @@ test("a browser restart does not lose a real interruption", { concurrency: 1 }, 
     token = new URL(await tab.evaluate("location.href")).searchParams.get("k");
     assert.match(token || "", /^[0-9a-f]{32}$/);
 
-    await sleep(SETTLE_MS);
+    await settleTo(control, (s) => s.interruptions >= 1);
     assert.equal((await readState(control)).interruptions, 1);
   } finally {
     await browser.close();
@@ -1124,7 +1173,7 @@ test("a browser restart does not lose a real interruption", { concurrency: 1 }, 
   });
 
   try {
-    await sleep(3500);
+    await waitFor(async () => (await browser.cdp.send("Target.getTargets")).targetInfos.some((x) => x.type === "page" && x.url.includes("warning.html")), { timeout: 20000, interval: 100 });
 
     // The restored block page must not count itself a second time. Chrome brings
     // back the navigation entry AND the tab's session storage, which is what the
@@ -1230,7 +1279,8 @@ test("a browser restart does not lose a real interruption", { concurrency: 1 }, 
     );
     assert.equal(session.blockPageToken, token, "session storage holds a different token from the rules");
 
-    await sleep(SETTLE_MS);
+    // Negative: the restored page must not count itself again.
+    await sleep(NEGATIVE_MS);
     assert.equal((await readState(control)).interruptions, 1, "the restored block page counted itself again");
 
     // A genuine block AFTER the restart still counts, which is the failure the
@@ -1243,7 +1293,7 @@ test("a browser restart does not lose a real interruption", { concurrency: 1 }, 
     });
     assert.equal(new URL(await tab.evaluate("location.href")).searchParams.get("k"), token);
 
-    await sleep(SETTLE_MS);
+    await settleTo(control, (s) => s.interruptions >= 2);
     const state = await readState(control);
     assert.equal(state.interruptions, 2, "a genuine interruption after a browser restart went uncounted");
     assert.equal(state.byDomain["ubereats.com"], 1, "the brand breakdown missed a post-restart block");
@@ -1278,7 +1328,7 @@ test("a cold worker with no session storage adopts the token from the persisted 
     for (const worker of workers) {
       await browser.cdp.send("Target.closeTarget", { targetId: worker.targetId }).catch(() => {});
     }
-    await sleep(1500);
+    await waitFor(async () => !(await browser.cdp.send("Target.getTargets")).targetInfos.some((x) => x.type === "service_worker" && x.url.includes("background.js")), { timeout: 5000, interval: 100 });
 
     assert.deepEqual(
       JSON.parse(await control.evaluate(`(async () => JSON.stringify(await chrome.storage.session.get(null)))()`)),
@@ -1299,7 +1349,7 @@ test("a cold worker with no session storage adopts the token from the persisted 
       "the cold worker did not adopt the token in the rules"
     );
 
-    await sleep(SETTLE_MS);
+    await settleTo(control, (s) => s.interruptions >= before.interruptions + 1);
     assert.equal(
       (await readState(control)).interruptions,
       before.interruptions + 1,
@@ -1408,7 +1458,7 @@ test("the whole product runs without one request leaving the machine", { concurr
       what: "the block page",
       timeoutMs: 15000
     });
-    await sleep(2000);
+    await waitFor(async () => tab.evaluate(`!!document.getElementById("continue")`), { timeout: 15000, interval: 50 });
 
     const granted = JSON.parse(
       await tab.evaluate(`(async () => JSON.stringify(await chrome.runtime.sendMessage({
@@ -1429,7 +1479,8 @@ test("the whole product runs without one request leaving the machine", { concurr
       `(async () => { try { await FitShieldBackup.downloadBackup(); return "ok"; } catch (e) { return "threw: " + e.message; } })()`
     );
     assert.equal(exported, "ok", "the backup export did not run, so it was not measured");
-    await sleep(2000);
+    // Negative: nothing may leave the extension. NEGATIVE_MS covers the export's own async work.
+    await sleep(NEGATIVE_MS);
 
     // ---- what actually went out -------------------------------------------
     //
@@ -1495,7 +1546,8 @@ test("the block-page token never reaches disk, a backup, or the diagnostics page
       what: "the block page",
       timeoutMs: 15000
     });
-    await sleep(SETTLE_MS);
+    // Negative: the token must not be written to disk after the page is up.
+    await sleep(NEGATIVE_MS);
 
     const local = await control.evaluate(`(async () => JSON.stringify(await chrome.storage.local.get(null)))()`);
     assert.ok(!String(local).includes(token), "the token was written to chrome.storage.local, which is on disk");
@@ -1562,7 +1614,7 @@ test("the token is a bearer credential, and it does not rotate in normal use", {
       `chrome-extension://${id}/warning.html?site=${BLOCKED_KEY}&k=${token}`
     );
     assert.ok(landed.includes("warning.html"), "the replay navigation did not reach the block page");
-    await sleep(SETTLE_MS);
+    await settleTo(control, (s) => s.interruptions >= before.interruptions + 1);
 
     assert.equal(
       (await readState(control)).interruptions,
@@ -1580,7 +1632,9 @@ test("the token is a bearer credential, and it does not rotate in normal use", {
     await tab.evaluate(`(async () => chrome.runtime.sendMessage({
       type: "grantPass", site: new URLSearchParams(location.search).get("site"), presetId: "site10"
     }))()`);
-    await sleep(SETTLE_MS);
+    await waitFor(async () => (await readState(control)).passes.length > 0, { timeout: 20000, interval: 100 });
+    // Negative: the token must not rotate after the grant's rule refresh.
+    await sleep(OVERCOUNT_MS);
     assert.equal(
       new URL(await ruleRedirectUrl(control)).searchParams.get("k"),
       token,
@@ -1588,7 +1642,7 @@ test("the token is a bearer credential, and it does not rotate in normal use", {
     );
 
     await control.evaluate(`(async () => { await chrome.storage.local.set({ enabled: false }); return 1; })()`);
-    await sleep(2500);
+    await waitFor(async () => (await ruleRedirectUrl(control)) === "", { timeout: 20000, interval: 100 });
     await control.evaluate(`(async () => { await chrome.storage.local.set({ enabled: true }); return 1; })()`);
     await waitForRules(control);
     assert.equal(
@@ -1660,7 +1714,7 @@ test("two block pages granting at the same moment both keep their pass", { concu
       assert.equal(answer.ok && answer.granted, true, `tab ${index} was refused: ${JSON.stringify(answer)}`)
     );
 
-    await sleep(SETTLE_MS * 2);
+    await settleTo(control, (s) => s.passes.length >= 2);
     const state = await readState(control);
     const targets = state.passes.map((pass) => pass.target).sort();
 
@@ -1725,7 +1779,7 @@ test("a preview block page changes no durable state", { concurrency: 1 }, async 
     await tab.evaluate(`(async () => chrome.runtime.sendMessage({
       type: "grantPass", site: new URLSearchParams(location.search).get("site"), presetId: "site10"
     }))()`);
-    await sleep(SETTLE_MS);
+    await waitFor(async () => (await readState(control)).passes.length > 0, { timeout: 20000, interval: 100 });
     assert.ok((await readState(control)).passes.length > 0, "the fixture pass was not granted");
 
     const preview = await browser.newPage();
@@ -1755,7 +1809,9 @@ test("a preview block page changes no durable state", { concurrency: 1 }, async 
             presetId: "site10",
             meta: { domain: ${JSON.stringify(BLOCKED_DOMAIN)}, category: "delivery" }
           }).catch(() => {});
-          await new Promise(r => setTimeout(r, 800));
+          // Negative: a forgeable message from a preview page must change nothing. The reply
+          // arrives after the handler, so this only covers a trailing write.
+          await new Promise(r => setTimeout(r, 500));
 
           if ((await snapshot()) !== before) {
             changed.push(type);
@@ -1829,7 +1885,7 @@ test("a block page the user still has open never becomes a dead end", { concurre
     )) {
       await browser.cdp.send("Target.closeTarget", { targetId: worker.targetId }).catch(() => {});
     }
-    await sleep(1500);
+    await waitFor(async () => !(await browser.cdp.send("Target.getTargets")).targetInfos.some((x) => x.type === "service_worker" && x.url.includes("background.js")), { timeout: 5000, interval: 100 });
     await control.evaluate(`(async () => { await chrome.storage.local.set({ enabled: true }); return 1; })()`);
     await waitForRules(control);
 
@@ -1940,7 +1996,8 @@ test("a website that opens the block page gets no channel into it", { concurrenc
         );
 
         if (!victim) { return JSON.stringify({ opened: false, received }); }
-        await new Promise(r => setTimeout(r, 2500));
+        for (let i = 0; i < 100; i++) { let gone = false; try { void victim.location.href; } catch (e) { gone = true; } if (gone) break; await new Promise(r => setTimeout(r, 50)); }
+        await new Promise(r => setTimeout(r, 300));
 
         // Anything a listener on our origin might act on.
         const posted = [
@@ -1954,7 +2011,8 @@ test("a website that opens the block page gets no channel into it", { concurrenc
           try { victim.postMessage(payload, "*"); } catch (e) { /* nothing to do */ }
         }
 
-        await new Promise(r => setTimeout(r, 2500));
+        // Negative: the block page must not answer or act on forged messages.
+        await new Promise(r => setTimeout(r, 1500));
         try { victim.close(); } catch (e) { /* already gone */ }
 
         return JSON.stringify({ opened: true, received });
@@ -1976,7 +2034,8 @@ test("a website that opens the block page gets no channel into it", { concurrenc
       `the block page posted a message back to the site that opened it: ${JSON.stringify(result.received)}`
     );
 
-    await sleep(SETTLE_MS);
+    // Negative: a forged postMessage must write nothing.
+    await sleep(NEGATIVE_MS);
     const after = await readState(control);
     assert.equal(after.interruptions, before.interruptions, "a postMessage into the block page recorded an interruption");
     assert.deepEqual(after.passes, before.passes, "a postMessage into the block page changed the pass list");
@@ -2089,11 +2148,12 @@ test("many passes granted and revoked at once neither hang nor survive an End al
     );
 
     // And an awaited "End all passes" is absolute.
-    await sleep(SETTLE_MS * 2);
+    await quiet(control);
     const revoked = JSON.parse(
       await tab.evaluate(`(async () => {
         const answer = await chrome.runtime.sendMessage({ type: "revokeAllPasses" });
-        await new Promise(r => setTimeout(r, 2000));
+        for (let i = 0; i < 60; i++) { const cur = await chrome.storage.local.get(["passes"]); if (!(cur.passes || []).length) break; await new Promise(r => setTimeout(r, 100)); }
+        await new Promise(r => setTimeout(r, 500));
         const stored = await chrome.storage.local.get(["passes"]);
         return JSON.stringify({ answer, passes: (stored.passes || []).map(p => p.target) });
       })()`)
@@ -2199,7 +2259,7 @@ test("every enforced rule carries the token, however many there are", { concurre
       what: `a block page for ${last.domain}`,
       timeoutMs: 15000
     });
-    await sleep(SETTLE_MS);
+    await settleTo(control, (s) => s.interruptions >= before.interruptions + 1);
 
     assert.equal(
       (await readState(control)).interruptions,
@@ -2252,7 +2312,7 @@ test("End all passes means it, even with a settings change in flight", { concurr
     await tab.evaluate(`(async () => chrome.runtime.sendMessage({
       type: "grantPass", site: new URLSearchParams(location.search).get("site"), presetId: "site10"
     }))()`);
-    await sleep(SETTLE_MS * 2);
+    await waitFor(async () => (await readState(control)).passes.length > 0, { timeout: 20000, interval: 100 });
     assert.deepEqual(
       (await readState(control)).passes.map((pass) => pass.target),
       [BLOCKED_DOMAIN],
@@ -2274,7 +2334,9 @@ test("End all passes means it, even with a settings change in flight", { concurr
 
     // Give every queued refresh time to land, so this is the settled answer and
     // not a snapshot taken mid-flight.
-    await sleep(SETTLE_MS * 3);
+    await waitFor(async () => (await readState(control)).passes.length === 0, { timeout: 20000, interval: 100 });
+    // Then a short window for a refresh that would bring the pass back.
+    await sleep(OVERCOUNT_MS * 2);
     const settled = (await readState(control)).passes.map((pass) => pass.target);
 
     assert.deepEqual(

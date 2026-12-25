@@ -19,11 +19,15 @@
  * and printed at start. FS_TEST_CONCURRENCY=<n> overrides it, as does an explicit
  * --test-concurrency in the arguments. `--dry-run` prints the choice and exits.
  *
+ * After the run it prints the 15 slowest files (from file-durations.json,
+ * written by tools/lib/file-durations-reporter.js).
+ *
  * FS_TEST_RESULTS_DIR overrides the results directory (used by the tests).
  */
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
+const { pathToFileURL } = require("url");
 const history = require("./lib/failure-history");
 const treeGuard = require("./lib/tree-guard");
 const os = require("os");
@@ -34,6 +38,27 @@ const RESULTS_DIR = process.env.FS_TEST_RESULTS_DIR
   ? path.resolve(process.env.FS_TEST_RESULTS_DIR)
   : path.join(ROOT, history.RESULTS_DIR_NAME);
 const TAP_PATH = path.join(RESULTS_DIR, history.LAST_FILE);
+const DURATIONS_PATH = path.join(RESULTS_DIR, "file-durations.json");
+const SLOWEST_COUNT = 15;
+
+/**
+ * The slowest files as "ms  path" lines, longest first. Ties break by path so
+ * the shape is deterministic. Returns [] when the record is missing or unreadable.
+ */
+function slowestFiles(durationsPath, count = SLOWEST_COUNT) {
+  let files;
+  try {
+    files = JSON.parse(fs.readFileSync(durationsPath, "utf8")).files || {};
+  } catch {
+    return [];
+  }
+  const rows = Object.entries(files)
+    .map(([file, ms]) => [file, Math.round(ms)])
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+    .slice(0, count);
+  const width = rows.reduce((w, [, ms]) => Math.max(w, String(ms).length), 0);
+  return rows.map(([file, ms]) => `  ${String(ms).padStart(width)} ms  ${file}`);
+}
 
 /**
  * The console reporter this Node would have chosen with no reporter flags.
@@ -71,6 +96,7 @@ function run(extraArgs) {
   // A run that dies before writing its TAP must not leave the previous run's
   // record behind to be read as its own.
   fs.rmSync(TAP_PATH, { force: true });
+  fs.rmSync(DURATIONS_PATH, { force: true });
 
   const args = [
     "--test",
@@ -78,6 +104,8 @@ function run(extraArgs) {
     "--test-reporter-destination=stdout",
     "--test-reporter=tap",
     `--test-reporter-destination=${TAP_PATH}`,
+    `--test-reporter=${pathToFileURL(path.join(__dirname, "lib", "file-durations-reporter.js")).href}`,
+    `--test-reporter-destination=${DURATIONS_PATH}`,
     ...chosen.args,
     ...extraArgs
   ];
@@ -93,6 +121,12 @@ function run(extraArgs) {
   const before = guarded ? treeGuard.snapshot(ROOT) : null;
   const child = spawnSync(process.execPath, args, { cwd: ROOT, env, stdio: "inherit" });
   let exitCode = child.status === null ? 1 : child.status;
+
+  const slow = slowestFiles(DURATIONS_PATH);
+  if (slow.length) {
+    console.error(`test-run: slowest ${slow.length} files (sum of top-level test durations)`);
+    console.error(slow.join("\n"));
+  }
 
   if (before) {
     const changed = treeGuard.diff(before, treeGuard.snapshot(ROOT));
@@ -118,4 +152,4 @@ if (require.main === module) {
   else process.exitCode = run(argv);
 }
 
-module.exports = { run, plan, consoleReporter, RESULTS_DIR, TAP_PATH };
+module.exports = { run, plan, slowestFiles, consoleReporter, RESULTS_DIR, TAP_PATH };
