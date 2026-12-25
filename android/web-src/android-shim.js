@@ -100,6 +100,15 @@
     return Promise.resolve(v.toLowerCase() !== "false");
   }
 
+  // AppBlockPolicy.bool(def) over the RAW stored string: trim, strip quotes, trim.
+  // def=true is OFF only for a clear "false"; def=false is ON only for a clear "true".
+  function readFlag(key, def) {
+    const raw = A.storageGet(key);
+    if (raw === null || raw === undefined) return def;
+    const v = String(raw).trim().replace(/^"+|"+$/g, "").trim().toLowerCase();
+    return def ? v !== "false" : v === "true";
+  }
+
   function allKeys() {
     try {
       const keys = JSON.parse(A.storageKeys() || "[]");
@@ -310,6 +319,14 @@
       // happening.
       isEnabled: () => {
         try { return readEnabled(); } catch (e) { return Promise.reject(e); }
+      },
+      // Resolves { key: boolean } decided exactly as Kotlin decides each key.
+      flags: (spec) => {
+        try {
+          const out = {};
+          Object.keys(spec).forEach((k) => { out[k] = readFlag(k, !!spec[k]); });
+          return Promise.resolve(out);
+        } catch (e) { return Promise.reject(e); }
       },
       enable: () => storageSet({ appBlockingEnabled: true }),
       disable: () => storageSet({ appBlockingEnabled: false }),

@@ -372,9 +372,10 @@
   };
 
   async function renderTiming() {
-    const s = await fs.storage.get(["timerSeconds", "scheduleEnabled", "scheduleStart", "scheduleEnd"]);
+    const s = await fs.storage.get(["timerSeconds", "scheduleStart", "scheduleEnd"]);
     $("timerSeconds").value = Number(s.timerSeconds) || 60;
-    $("scheduleEnabled").checked = !!s.scheduleEnabled;
+    // AppBlockPolicy.bool(def=false): ON only for a clear "true".
+    $("scheduleEnabled").checked = (await fs.blocking.flags({ scheduleEnabled: false })).scheduleEnabled;
     $("scheduleStart").value = s.scheduleStart || "18:00";
     $("scheduleEnd").value = s.scheduleEnd || "23:00";
     const save = () => {
@@ -391,7 +392,8 @@
       return saved(fs.storage.set(next)).then(async (ok) => {
         if (ok) return true;
         // Rejected: show what storage holds, not what was typed.
-        const now = await fs.storage.get(["timerSeconds", "scheduleEnabled", "scheduleStart", "scheduleEnd"]);
+        const now = await fs.storage.get(["timerSeconds", "scheduleStart", "scheduleEnd"]);
+        now.scheduleEnabled = (await fs.blocking.flags({ scheduleEnabled: false })).scheduleEnabled;
         $("timerSeconds").value = String(Number(now.timerSeconds) || 60);
         $("scheduleEnabled").checked = !!now.scheduleEnabled;
         $("scheduleStart").value = now.scheduleStart || "18:00";
@@ -967,11 +969,16 @@
     // control here. Defaults ON when absent, matching AppBlockPolicy.isEnabled.
     let s = {};
     try { s = await fs.storage.get(["appUnlockMinutes", ...Object.values(CATS)]); } catch (e) { /* defaults apply; the pills stay usable */ }
+    // Decided like AppBlockPolicy.bool(def=true): ON unless clearly "false".
+    const catFlags = {};
+    Object.values(CATS).forEach((k) => { catFlags[k] = true; });
+    let catOn = {};
+    try { catOn = await fs.blocking.flags(catFlags); } catch (e) { /* all ON, like an absent key */ }
     try { appBlockingOn = await fs.blocking.isEnabled(); } catch (e) { /* keep the last known state */ }
 
     document.querySelectorAll("#appBlockPanel .pill[data-cat]").forEach((pill) => {
       const key = CATS[pill.dataset.cat];
-      const on = s[key] === undefined ? true : !!s[key];   // categories default ON
+      const on = catOn[key] !== false;   // categories default ON, fail closed
       pill.classList.toggle("on", on);
       pill.setAttribute("aria-pressed", String(on));
       pill.addEventListener("click", async () => {
