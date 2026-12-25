@@ -31,6 +31,7 @@
  */
 
 const test = require("node:test");
+const { stripComments: stripJsComments } = require("./helpers/strip-comments");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -1325,13 +1326,9 @@ test("every class a page's stylesheet styles is a class the page can actually pr
     "settings.html", "diagnostics.html"
   ];
 
-  // Comments first. An apostrophe inside prose ("the popup's timer") reads as
-  // the start of a string literal and swallows everything up to the next one,
-  // which silently hid four whole families of class name on the first attempt at
-  // this scan. `://` is spared so a URL inside a real string survives.
-  const stripComments = (js) => js
-    .replace(/\/\*[\s\S]*?\*\//g, " ")
-    .replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+  // Comments are stripped by a real tokenizer (test/helpers/strip-comments.js):
+  // an apostrophe in prose must not open a string, and `//` inside a string or
+  // regex must not truncate real code.
 
   PAGES.forEach((page) => {
     const html = read(page);
@@ -1358,7 +1355,7 @@ test("every class a page's stylesheet styles is a class the page can actually pr
     assert.ok(scripts.length > 0, `${page} declares no local scripts — the scan is reading the wrong thing`);
 
     scripts.forEach((script) => {
-      const js = stripComments(read(script));
+      const js = stripJsComments(read(script));
       for (const match of js.matchAll(/(["'`])((?:\\.|(?!\1)[^\\])*)\1/g)) {
         // Split on anything a class name cannot contain, so a nested ternary
         // inside a template (`mb-pill ${on ? "on" : "off"}`) yields both arms.
