@@ -1835,7 +1835,7 @@ async function finishImport(text, passphrase, cancelled) {
   // Decrypt and validate first; nothing is written until the user confirms.
   // decryptEnvelope, not importAny: importAny writes at once, and this page confirms first.
   const plain = passphrase ? await FitShieldBackup.decryptEnvelope(text, passphrase) : text;
-  if (cancelled && cancelled()) return;
+  if (cancelled?.()) return;
   const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(plain));
   const count = FitShieldBackup.restoredCount(settings);
 
