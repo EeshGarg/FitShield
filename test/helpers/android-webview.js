@@ -303,6 +303,8 @@ function recipeDocument() {
   return recipeDocumentCache;
 }
 
+const { boolOf } = require("./bool-of-table");
+
 function makeShim(store, recipeEntries, appBlockingStub) {
   const pick = (keys) => {
     const out = {};
@@ -335,6 +337,15 @@ function makeShim(store, recipeEntries, appBlockingStub) {
     i18n: { getUILanguage: () => "en" },
     blocking: {
       isEnabled: () => Promise.resolve(true),
+      // Same rule as the real shim's flags(): Kotlin boolOf over the stored value.
+      flags: (spec) => {
+        const out = {};
+        Object.keys(spec).forEach((key) => {
+          const v = store[key];
+          out[key] = v === undefined ? !!spec[key] : boolOf(typeof v === "string" ? v : JSON.stringify(v), !!spec[key]);
+        });
+        return Promise.resolve(out);
+      },
       enable: () => Promise.resolve(),
       disable: () => Promise.resolve(),
       rulesVersion: () => Promise.resolve("0.55"),

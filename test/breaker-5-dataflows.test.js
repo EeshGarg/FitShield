@@ -250,7 +250,7 @@ function androidApp(stored) {
   const storage = makeStorage(stored);
   const fitshield = {
     storage,
-    blocking: { isEnabled: async () => true, enable: async () => {}, disable: async () => {}, rulesVersion: async () => "1.0" },
+    blocking: { isEnabled: async () => true, flags: async (spec) => ({ ...spec }), enable: async () => {}, disable: async () => {}, rulesVersion: async () => "1.0" },
     stats: { get: async () => ({ blockedVisits: 0, blockedByApp: {} }) },
     theme: { getMode: async () => "dark", setMode: async () => {} },
     recipes: { loadEntries: async () => [] },

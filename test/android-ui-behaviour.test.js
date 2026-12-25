@@ -320,6 +320,8 @@ function loadPage(opts) {
 // Bridge stubs
 // ---------------------------------------------------------------------------
 
+const { boolOf } = require("./helpers/bool-of-table");
+
 function appBridge(o = {}) {
   const storage = o.storage || makeStorage(o.stored);
   const state = { enabled: o.enabled !== false, a11y: !!o.a11y };
@@ -327,6 +329,14 @@ function appBridge(o = {}) {
     storage,
     blocking: {
       isEnabled: async () => state.enabled,
+      flags: async (spec) => { // the shim's rule: Kotlin boolOf over the stored value
+        const out = {};
+        for (const k of Object.keys(spec)) {
+          const v = (await storage.get(k))[k];
+          out[k] = v === undefined ? !!spec[k] : boolOf(typeof v === "string" ? v : JSON.stringify(v), !!spec[k]);
+        }
+        return out;
+      },
       enable: async () => { state.enabled = true; },
       disable: async () => { state.enabled = false; },
       rulesVersion: async () => "1.0.0"
