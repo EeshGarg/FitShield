@@ -120,8 +120,14 @@ This stages `dist/chrome/` and `dist/firefox/` and writes
 (see [`MAINTAINING.md`](MAINTAINING.md)). Note the repository root and
 `extension/` are not loadable in Firefox; load `dist/firefox`.
 
-There is **no `tools/dist-checksum.js`** in this repository. To record and
-check integrity, hash the archives yourself, as `MAINTAINING.md` describes:
+The checksum helper is `.github/ci/dist-checksum.js` (there is no
+`tools/dist-checksum.js`). After `npm run build`,
+`node .github/ci/dist-checksum.js write` records a sha256 of every file in
+`dist/chrome` and `dist/firefox` in `dist/dist.sha256`, and
+`node .github/ci/dist-checksum.js verify` exits 1 on any changed, missing or
+extra file, so you can verify the staged folders after copying them to another
+machine. It covers the staged folders, not the zip archives. For the zips, hash
+them yourself as `MAINTAINING.md` describes:
 
 ```
 sha256sum dist/FitShield-1.0-chrome.zip
@@ -178,7 +184,7 @@ person's settings.
 ## Verification
 
 This page was written against `extension/manifest.json` (no `managed_schema`),
-`tools/` (no checksum tool), `extension/backup.js` and
+`.github/ci/dist-checksum.js`, `extension/backup.js` and
 `android/app/src/main/AndroidManifest.xml`. The policy snippets for Chrome, Edge
 and Firefox are the browsers' documented formats, not tested by FitShield's
 suite.
