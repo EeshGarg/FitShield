@@ -18,14 +18,55 @@ const manifest = read(path.join(MAIN, "AndroidManifest.xml")).replace(/<!--[\s\S
 
 // ---- held invariants ----------------------------------------------------------------
 
-test("manifest: only the launcher activity is exported; services and BlockActivity are not", () => {
+// Every component the manifest may declare. Adding another one fails this test until it is reviewed and listed here.
+const ALLOWED_COMPONENTS = [
+  ".MainActivity", ".FitShieldAccessibilityService", ".AppBlockKeepAliveService", ".RestAlarmReceiver", ".BlockActivity",
+].sort();
+const componentName = (c) => c.match(/android:name="([^"]+)"/)[1];
+
+/** Shared by the real manifest and the mutation self-check below. */
+function auditComponents(xml) {
+  const comps = xml.split(/(?=<(?:activity|service|receiver|provider)\b)/).slice(1);
+  const problems = [];
+  const names = comps.map(componentName).sort();
+  if (JSON.stringify(names) !== JSON.stringify(ALLOWED_COMPONENTS)) problems.push(`component set changed: ${names.join(", ")}`);
+  for (const c of comps) {
+    const name = componentName(c);
+    if (!/android:exported="(true|false)"/.test(c)) problems.push(`${name} does not state exported`);
+    const exported = /android:exported="true"/.test(c);
+    if (name === ".MainActivity") {
+      if (!exported || !/android\.intent\.category\.LAUNCHER/.test(c)) problems.push("MainActivity must be the exported launcher");
+    } else if (exported) problems.push(`${name} must not be exported`);
+    if (name === ".RestAlarmReceiver" && /<intent-filter\b/.test(c)) problems.push("RestAlarmReceiver must have no intent-filter");
+  }
+  return { comps, problems };
+}
+
+test("manifest: only the launcher activity is exported; every other component is on an explicit allowlist and unexported", () => {
+  const { comps, problems } = auditComponents(manifest);
+  assert.deepEqual(problems, []);
+  assert.equal(comps.filter((c) => /android:exported="true"/.test(c)).length, 1);
+  // The rest alarm is reached only by an explicit, package-scoped PendingIntent (class target), never by action broadcast.
+  const rx = kt("RestAlarmReceiver.kt");
+  assert.match(rx, /PendingIntent\.getBroadcast\([\s\S]*?Intent\(context, RestAlarmReceiver::class\.java\)/);
+  const r = comps.find((c) => c.includes(".RestAlarmReceiver"));
+  assert.match(r, /android:exported="false"/);
+});
+
+test("manifest component audit rejects an added exported receiver, a filtered rest receiver and an unlisted component", () => {
+  assert.deepEqual(auditComponents(manifest).problems, []);
+  const extra = manifest.replace("</application>", '<receiver android:name=".EvilReceiver" android:exported="true" /></application>');
+  assert.ok(auditComponents(extra).problems.length >= 2, "exported + unlisted must both be flagged");
+  const quiet = manifest.replace("</application>", '<receiver android:name=".Other" android:exported="false" /></application>');
+  assert.ok(auditComponents(quiet).problems.some((p) => /component set changed/.test(p)));
+  const filtered = manifest.replace(/(<receiver\s+android:name="\.RestAlarmReceiver"\s+android:exported="false")\s*\/>/, '$1><intent-filter><action android:name="x"/></intent-filter></receiver>');
+  assert.ok(auditComponents(filtered).problems.some((p) => /intent-filter/.test(p)));
+  const exp = manifest.replace(/(\.RestAlarmReceiver"\s+android:exported=)"false"/, '$1"true"');
+  assert.ok(auditComponents(exp).problems.some((p) => /must not be exported/.test(p)));
+});
+
+test("manifest: accessibility service keeps its bind permission", () => {
   const comps = manifest.split(/(?=<(?:activity|service|receiver|provider)\b)/).slice(1);
-  assert.equal(comps.length, 4, "unexpected component count (receiver/provider added?)");
-  const exported = comps.filter((c) => /android:exported="true"/.test(c));
-  assert.equal(exported.length, 1);
-  assert.match(exported[0], /\.MainActivity/);
-  assert.match(exported[0], /android\.intent\.category\.LAUNCHER/);
-  for (const c of comps) assert.match(c, /android:exported="(true|false)"/, "every component states exported");
   const a11y = comps.find((c) => c.includes("FitShieldAccessibilityService"));
   assert.match(a11y, /android:permission="android\.permission\.BIND_ACCESSIBILITY_SERVICE"/);
 });

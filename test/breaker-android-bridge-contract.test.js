@@ -86,14 +86,73 @@ test("every bridge method the shim names (even guarded ones) exists natively: no
   assert.deepEqual(missing, []);
 });
 
-test("the one boolean parameter is only ever handed a real boolean", () => {
-  const boolFns = [...main].filter(([, v]) => v.types.includes("Boolean")).map(([k]) => k);
-  assert.deepEqual(boolFns, ["setKeepAlive"]);
-  for (const c of callSites(shim, "\\bA")) {
-    if (c.name === "setKeepAlive") {
-      assert.match(shim, /A\.setKeepAlive\(!!on\)/, "setKeepAlive must be passed !!on, not a string");
+/** First-argument source text of every `<recv>.<name>(...)` call (balanced), or null when it has none. */
+function firstArgs(src, receiverRe, name) {
+  const out = [];
+  const re = new RegExp(`${receiverRe}\\.${name}\\(`, "g");
+  let m;
+  while ((m = re.exec(src))) {
+    let depth = 1, i = re.lastIndex, quote = null;
+    const start = i;
+    for (; i < src.length && depth > 0; i += 1) {
+      const c = src[i];
+      if (quote) { if (c === "\\") i += 1; else if (c === quote) quote = null; continue; }
+      if (c === '"' || c === "'" || c === "`") quote = c;
+      else if (c === "(" || c === "[" || c === "{") depth += 1;
+      else if (c === ")" || c === "]" || c === "}") depth -= 1;
+      else if (c === "," && depth === 1) break;
+    }
+    out.push({ arg: src.slice(start, depth === 0 ? i - 1 : i).trim(), before: src.slice(0, m.index) });
+  }
+  return out;
+}
+
+/** True when `arg` is certainly a boolean: a literal, !!x, Boolean(x), or an identifier declared as one earlier in the same source. */
+function isRealBoolean(arg, before) {
+  if (/^(true|false)$/.test(arg)) return true;
+  if (/^!!\S/.test(arg) || /^Boolean\(.+\)$/.test(arg)) return true;
+  if (/^[A-Za-z_$][\w$]*$/.test(arg)) {
+    return new RegExp(`(?:var|let|const)\\s+(?:[^;]*,\\s*)?${arg.replace(/\$/g, "\\$")}\\s*=\\s*(?:!!|Boolean\\(|true\\b|false\\b)`).test(before);
+  }
+  return false;
+}
+
+const BOOLEAN_BRIDGE_METHODS = ["setKeepAlive", "setWorkoutActive"];
+
+test("the boolean-parameter bridge methods (setKeepAlive, setWorkoutActive) are only ever handed a real boolean", () => {
+  const boolFns = [...main].filter(([, v]) => v.types.includes("Boolean")).map(([k]) => k).sort();
+  assert.deepEqual(boolFns, [...BOOLEAN_BRIDGE_METHODS].sort(), "a new Boolean bridge method needs coverage here");
+  const files = [path.join(WEB, "android-shim.js"), path.join(WEB, "app.js")];
+  for (const dir of [path.join(WEB, "workout"), path.join(ROOT, "workout")]) {
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.js$/.test(e.name) ? [path.join(d, e.name)] : []));
+    if (fs.existsSync(dir)) files.push(...walk(dir));
+  }
+  assert.ok(files.some((f) => f.endsWith("fossfit.js")), "workout/fossfit.js must be scanned");
+  let seen = 0;
+  const bad = [];
+  for (const f of files) {
+    const src = stripComments(read(f));
+    for (const name of BOOLEAN_BRIDGE_METHODS) {
+      // Raw native receivers only (A / Android). Page code calling the shim wrapper is covered by the shim's own !!on.
+      for (const c of firstArgs(src, "\\b(?:A|Android)", name)) {
+        seen += 1;
+        if (!isRealBoolean(c.arg, c.before)) bad.push(`${path.relative(ROOT, f)}: ${name}(${c.arg}) is not a real boolean`);
+      }
     }
   }
+  assert.ok(seen >= 2, "expected the shim's setKeepAlive and fossfit's setWorkoutActive call sites");
+  assert.deepEqual(bad, []);
+  assert.match(shim, /A\.setKeepAlive\(!!on\)/, "setKeepAlive must be passed !!on, not a string");
+});
+
+test("boolean-argument guard rejects strings and unproven identifiers (self-check)", () => {
+  const bad = (code) => firstArgs(code, "\\bA", "setWorkoutActive").some((c) => !isRealBoolean(c.arg, c.before));
+  assert.equal(bad("A.setWorkoutActive(\"true\")"), true);
+  assert.equal(bad("A.setWorkoutActive(x)"), true);
+  assert.equal(bad("A.setWorkoutActive(String(on))"), true);
+  assert.equal(bad("var on = !!a; A.setWorkoutActive(on)"), false);
+  assert.equal(bad("A.setWorkoutActive(!!a)"), false);
+  assert.equal(bad("A.setWorkoutActive(false)"), false);
 });
 
 test("the block screen only reaches natives its reduced bridge exports (or guards the call)", () => {
