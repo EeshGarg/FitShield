@@ -650,6 +650,9 @@
   "factoryResetButton": {
     "message": "بازنشانی کارخانه"
   },
+  "factoryResetHint": {
+    "message": "تنظیمات، آمار و پوسته را پاک می‌کند. محدودیت‌ها تا نیمه‌شب در اجرا می‌مانند."
+  },
   "confirmCancelButton": {
     "message": "لغو"
   },
@@ -661,6 +664,9 @@
   },
   "confirmResetAppearance": {
     "message": "پوسته و ظاهر به حالت تیرهٔ پیش‌فرض بازنشانی شود؟"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield به تنظیمات کارخانه بازنشانی شود؟ این کار همهٔ تنظیمات، سایت‌های سفارشی و آمار این دستگاه را پاک می‌کند. محدودیت‌ها تا نیمه‌شب در اجرا می‌مانند. قابل بازگشت نیست."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 از سایت‌های سفارشی شما حذف شود؟"

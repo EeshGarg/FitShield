@@ -659,6 +659,9 @@
   "factoryResetButton": {
     "message": "የፋብሪካ ዳግም አስጀምር"
   },
+  "factoryResetHint": {
+    "message": "ቅንብሮችዎን፣ ስታትስቲክስዎን እና ገጽታዎን ይሰርዙ። ገደቦች እስከ እኩለ ሌሊት ድረስ ተግባራዊ ሆነው ይቆያሉ።"
+  },
   "confirmCancelButton": {
     "message": "ሰርዝ"
   },
@@ -670,6 +673,9 @@
   },
   "confirmResetAppearance": {
     "message": "ገጽታውን እና መልክን ወደ ነባሪ ጨለማ ሁነታ ዳግም ይጀምሩ?"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield የፋብሪካ ዳግም ይጀምሩ? ይህ በዚህ መሣሪያ ላይ ያሉትን ሁሉንም ቅንብሮች፣ ብጁ ጣቢያዎች እና ስታትስቲክስ ይሰርዛል። ገደቦች እስከ እኩለ ሌሊት ድረስ ተግባራዊ ሆነው ይቆያሉ። መቀልበስ አይቻልም።"
   },
   "confirmRemoveCustomSite": {
     "message": "$1ን ከብጁ ጣቢያዎችዎ ይወገድ?"

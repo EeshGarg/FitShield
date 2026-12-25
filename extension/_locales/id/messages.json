@@ -647,6 +647,9 @@
   "factoryResetButton": {
     "message": "Reset pabrik"
   },
+  "factoryResetHint": {
+    "message": "Menghapus setelan, statistik, dan tema. Batas tetap berlaku hingga tengah malam."
+  },
   "confirmCancelButton": {
     "message": "Batal"
   },
@@ -658,6 +661,9 @@
   },
   "confirmResetAppearance": {
     "message": "Reset tema dan tampilan ke mode gelap bawaan?"
+  },
+  "confirmFactoryReset": {
+    "message": "Reset pabrik FitShield? Ini menghapus semua setelan, situs khusus, dan statistik di perangkat ini. Batas tetap berlaku hingga tengah malam. Tidak bisa dibatalkan."
   },
   "confirmRemoveCustomSite": {
     "message": "Hapus $1 dari situs khusus Anda?"

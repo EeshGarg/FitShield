@@ -470,6 +470,9 @@
   "factoryResetButton": {
     "message": "初期化（工場出荷時に戻す）"
   },
+  "factoryResetHint": {
+    "message": "設定、統計、テーマを消去します。上限は午前0時まで有効なままです。"
+  },
   "confirmCancelButton": {
     "message": "キャンセル"
   },
@@ -481,6 +484,9 @@
   },
   "confirmResetAppearance": {
     "message": "テーマと外観を既定のダークモードに戻しますか？"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield を初期化しますか？この端末上のすべての設定、カスタムサイト、統計が消去されます。上限は午前0時まで有効なままです。元に戻せません。"
   },
   "confirmRemoveCustomSite": {
     "message": "$1 をカスタムサイトから削除しますか？"

@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Gamyklinis atstatymas"
   },
+  "factoryResetHint": {
+    "message": "Ištrina nustatymus, statistiką ir temą. Apribojimai galioja iki vidurnakčio."
+  },
   "confirmCancelButton": {
     "message": "Atšaukti"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Atstatyti temą ir išvaizdą į numatytąjį tamsų režimą?"
+  },
+  "confirmFactoryReset": {
+    "message": "Gamykliškai atstatyti FitShield? Tai ištrins visus nustatymus, pasirinktines svetaines ir statistiką šiame įrenginyje. Apribojimai galioja iki vidurnakčio. Negalima atšaukti."
   },
   "confirmRemoveCustomSite": {
     "message": "Pašalinti $1 iš jūsų pasirinktinių svetainių?"

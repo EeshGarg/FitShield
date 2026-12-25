@@ -374,6 +374,9 @@
   "factoryResetButton": {
     "message": "Fabrieksreset"
   },
+  "factoryResetHint": {
+    "message": "Wist je instellingen, statistieken en thema. Limieten blijven gelden tot middernacht."
+  },
   "confirmCancelButton": {
     "message": "Annuleren"
   },
@@ -385,6 +388,9 @@
   },
   "confirmResetAppearance": {
     "message": "Thema en weergave terugzetten naar de standaard donkere modus?"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield fabrieksreset uitvoeren? Dit wist alle instellingen, eigen sites en statistieken op dit apparaat. Limieten blijven gelden tot middernacht. Dit kan niet ongedaan worden gemaakt."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 verwijderen uit je eigen sites?"

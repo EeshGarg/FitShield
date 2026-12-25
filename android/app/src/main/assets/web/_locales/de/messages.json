@@ -662,6 +662,9 @@
   "factoryResetButton": {
     "message": "Auf Werkseinstellungen zurücksetzen"
   },
+  "factoryResetHint": {
+    "message": "Löscht Einstellungen, Statistiken und Design. Limits gelten weiter bis Mitternacht."
+  },
   "confirmCancelButton": {
     "message": "Abbrechen"
   },
@@ -673,6 +676,9 @@
   },
   "confirmResetAppearance": {
     "message": "Design und Darstellung auf den standardmäßigen Dunkelmodus zurücksetzen?"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield auf Werkseinstellungen zurücksetzen? Dies löscht alle Einstellungen, eigenen Seiten und Statistiken auf diesem Gerät. Limits gelten weiter bis Mitternacht. Das kann nicht rückgängig gemacht werden."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 aus deinen eigenen Seiten entfernen?"

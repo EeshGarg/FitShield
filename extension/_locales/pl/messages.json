@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Reset do ustawień fabrycznych"
   },
+  "factoryResetHint": {
+    "message": "Usuwa ustawienia, statystyki i motyw. Limity obowiązują do północy."
+  },
   "confirmCancelButton": {
     "message": "Anuluj"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Zresetować motyw i wygląd do domyślnego trybu ciemnego?"
+  },
+  "confirmFactoryReset": {
+    "message": "Przywrócić FitShield do ustawień fabrycznych? To usunie wszystkie ustawienia, własne witryny i statystyki na tym urządzeniu. Limity obowiązują do północy. Nie można cofnąć."
   },
   "confirmRemoveCustomSite": {
     "message": "Usunąć $1 z Twoich własnych witryn?"

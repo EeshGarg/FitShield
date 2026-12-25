@@ -320,6 +320,9 @@
   "factoryResetButton": {
     "message": "Сброс к заводским"
   },
+  "factoryResetHint": {
+    "message": "Стирает настройки, статистику и тему. Лимиты действуют до полуночи."
+  },
   "confirmCancelButton": {
     "message": "Отмена"
   },
@@ -331,6 +334,9 @@
   },
   "confirmResetAppearance": {
     "message": "Сбросить тему и оформление к тёмному режиму по умолчанию?"
+  },
+  "confirmFactoryReset": {
+    "message": "Сбросить FitShield к заводским настройкам? Это сотрёт все настройки, свои сайты и статистику на этом устройстве. Лимиты действуют до полуночи. Отменить нельзя."
   },
   "confirmRemoveCustomSite": {
     "message": "Удалить $1 из «Свои сайты»?"

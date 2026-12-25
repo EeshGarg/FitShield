@@ -653,6 +653,9 @@
   "factoryResetButton": {
     "message": "איפוס להגדרות יצרן"
   },
+  "factoryResetHint": {
+    "message": "מוחק את ההגדרות, הסטטיסטיקה והערכה. המגבלות נשארות בתוקף עד חצות."
+  },
   "confirmCancelButton": {
     "message": "ביטול"
   },
@@ -664,6 +667,9 @@
   },
   "confirmResetAppearance": {
     "message": "לאפס את הערכה והמראה למצב הכהה כברירת מחדל?"
+  },
+  "confirmFactoryReset": {
+    "message": "לאפס את FitShield להגדרות יצרן? פעולה זו מוחקת את כל ההגדרות, האתרים המותאמים והסטטיסטיקה במכשיר הזה. המגבלות נשארות בתוקף עד חצות. אי אפשר לבטל."
   },
   "confirmRemoveCustomSite": {
     "message": "להסיר את ‏$1 מהאתרים המותאמים אישית שלך?"

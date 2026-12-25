@@ -647,6 +647,9 @@
   "factoryResetButton": {
     "message": "Reset pabrik"
   },
+  "factoryResetHint": {
+    "message": "Mbusak setelan, statistik, lan tema. Wates tetep ditrapake nganti tengah wengi."
+  },
   "confirmCancelButton": {
     "message": "Batal"
   },
@@ -658,6 +661,9 @@
   },
   "confirmResetAppearance": {
     "message": "Reset tema lan tampilan menyang mode peteng gawan?"
+  },
+  "confirmFactoryReset": {
+    "message": "Reset pabrik FitShield? Iki mbusak kabeh setelan, situs khusus, lan statistik ing piranti iki. Wates tetep ditrapake nganti tengah wengi. Ora bisa dibatalake."
   },
   "confirmRemoveCustomSite": {
     "message": "Busak $1 saka situs khusus sampeyan?"

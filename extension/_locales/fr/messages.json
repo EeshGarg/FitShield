@@ -452,6 +452,9 @@
   "factoryResetButton": {
     "message": "Réinitialisation d'usine"
   },
+  "factoryResetHint": {
+    "message": "Efface vos réglages, statistiques et thème. Les limites restent en vigueur jusqu'à minuit."
+  },
   "confirmCancelButton": {
     "message": "Annuler"
   },
@@ -463,6 +466,9 @@
   },
   "confirmResetAppearance": {
     "message": "Réinitialiser le thème et l'apparence au mode sombre par défaut ?"
+  },
+  "confirmFactoryReset": {
+    "message": "Réinitialiser FitShield d'usine ? Cela efface tous les réglages, sites personnalisés et statistiques de cet appareil. Les limites restent en vigueur jusqu'à minuit. Action irréversible."
   },
   "confirmRemoveCustomSite": {
     "message": "Retirer $1 de vos sites personnalisés ?"

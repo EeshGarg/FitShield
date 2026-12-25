@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Tovární nastavení"
   },
+  "factoryResetHint": {
+    "message": "Smaže nastavení, statistiky a motiv. Limity zůstanou v platnosti do půlnoci."
+  },
   "confirmCancelButton": {
     "message": "Zrušit"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Obnovit motiv a vzhled na výchozí tmavý režim?"
+  },
+  "confirmFactoryReset": {
+    "message": "Obnovit FitShield do továrního nastavení? Smaže to všechna nastavení, vlastní weby a statistiky v tomto zařízení. Limity zůstanou v platnosti do půlnoci. Nelze vrátit zpět."
   },
   "confirmRemoveCustomSite": {
     "message": "Odebrat $1 z vašich vlastních webů?"

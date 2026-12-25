@@ -653,6 +653,9 @@
   "factoryResetButton": {
     "message": "ફેક્ટરી રીસેટ"
   },
+  "factoryResetHint": {
+    "message": "તમારી સેટિંગ્સ, આંકડા અને થીમ ભૂંસે છે. મર્યાદા મધ્યરાત્રિ સુધી અમલમાં રહે છે."
+  },
   "confirmCancelButton": {
     "message": "રદ કરો"
   },
@@ -664,6 +667,9 @@
   },
   "confirmResetAppearance": {
     "message": "થીમ અને દેખાવ ડિફોલ્ટ ડાર્ક મોડ પર રીસેટ કરવો?"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield ફેક્ટરી રીસેટ કરવું? આ આ ઉપકરણ પરની બધી સેટિંગ્સ, કસ્ટમ સાઇટ્સ અને આંકડા ભૂંસી નાખશે. મર્યાદા મધ્યરાત્રિ સુધી અમલમાં રહે છે. આ પૂર્વવત્ કરી શકાતું નથી."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ને તમારી કસ્ટમ સાઇટ્સમાંથી દૂર કરવું?"

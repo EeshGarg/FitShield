@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Ripristino di fabbrica"
   },
+  "factoryResetHint": {
+    "message": "Cancella impostazioni, statistiche e tema. I limiti restano in vigore fino a mezzanotte."
+  },
   "confirmCancelButton": {
     "message": "Annulla"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Reimpostare tema e aspetto alla modalità scura predefinita?"
+  },
+  "confirmFactoryReset": {
+    "message": "Ripristino di fabbrica di FitShield? Cancella tutte le impostazioni, i siti personalizzati e le statistiche su questo dispositivo. I limiti restano in vigore fino a mezzanotte. Non è reversibile."
   },
   "confirmRemoveCustomSite": {
     "message": "Rimuovere $1 dai tuoi siti personalizzati?"

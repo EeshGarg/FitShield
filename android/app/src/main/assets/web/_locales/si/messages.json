@@ -653,6 +653,9 @@
   "factoryResetButton": {
     "message": "කර්මාන්තශාලා යළි සැකසීම"
   },
+  "factoryResetHint": {
+    "message": "සැකසීම්, සංඛ්‍යාලේඛන සහ තේමාව මකයි. සීමා මැදියම් රැය දක්වා බලපැවැත්වේ."
+  },
   "confirmCancelButton": {
     "message": "අවලංගු"
   },
@@ -664,6 +667,9 @@
   },
   "confirmResetAppearance": {
     "message": "තේමාව සහ පෙනුම පෙරනිමි අඳුරු ආකාරයට යළි සකසනවාද?"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield කර්මාන්තශාලා යළි සකසනවාද? මෙය මෙම උපාංගයේ සියලුම සැකසීම්, අභිරුචි අඩවි සහ සංඛ්‍යාලේඛන මකයි. සීමා මැදියම් රැය දක්වා බලපැවැත්වේ. මෙය පෙරළිය නොහැක."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ඔබගේ අභිරුචි අඩවිවලින් ඉවත් කරන්නද?"

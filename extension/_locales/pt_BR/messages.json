@@ -656,6 +656,9 @@
   "factoryResetButton": {
     "message": "Restauração de fábrica"
   },
+  "factoryResetHint": {
+    "message": "Apaga configurações, estatísticas e tema. Os limites continuam valendo até a meia-noite."
+  },
   "confirmCancelButton": {
     "message": "Cancelar"
   },
@@ -667,6 +670,9 @@
   },
   "confirmResetAppearance": {
     "message": "Redefinir o tema e a aparência para o modo escuro padrão?"
+  },
+  "confirmFactoryReset": {
+    "message": "Restaurar o FitShield de fábrica? Isso apaga todas as configurações, sites personalizados e estatísticas neste dispositivo. Os limites continuam valendo até a meia-noite. Não dá para desfazer."
   },
   "confirmRemoveCustomSite": {
     "message": "Remover $1 dos seus sites personalizados?"

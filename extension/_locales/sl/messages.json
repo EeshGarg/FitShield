@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Tovarniška ponastavitev"
   },
+  "factoryResetHint": {
+    "message": "Izbriše nastavitve, statistiko in temo. Omejitve veljajo do polnoči."
+  },
   "confirmCancelButton": {
     "message": "Prekliči"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Ponastavim temo in videz na privzeti temni način?"
+  },
+  "confirmFactoryReset": {
+    "message": "Tovarniško ponastavim FitShield? To izbriše vse nastavitve, spletna mesta po meri in statistiko v tej napravi. Omejitve veljajo do polnoči. Tega ni mogoče razveljaviti."
   },
   "confirmRemoveCustomSite": {
     "message": "Odstranim $1 iz vaših spletnih mest po meri?"

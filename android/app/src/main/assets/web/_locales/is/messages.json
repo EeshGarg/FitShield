@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Verksmiðjuendurstilling"
   },
+  "factoryResetHint": {
+    "message": "Eyðir stillingum, tölfræði og þema. Takmörk gilda áfram til miðnættis."
+  },
   "confirmCancelButton": {
     "message": "Hætta við"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Endurstilla þema og útlit í sjálfgefna dökka stillingu?"
+  },
+  "confirmFactoryReset": {
+    "message": "Verksmiðjuendurstilla FitShield? Þetta eyðir öllum stillingum, sérsniðnum vefjum og tölfræði í þessu tæki. Takmörk gilda áfram til miðnættis. Ekki er hægt að afturkalla."
   },
   "confirmRemoveCustomSite": {
     "message": "Fjarlægja $1 af sérsniðnu síðunum þínum?"

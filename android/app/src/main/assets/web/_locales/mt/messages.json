@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Irrisettja għall-fabbrika"
   },
+  "factoryResetHint": {
+    "message": "Iħassar l-issettjar, l-istatistika u t-tema. Il-limiti jibqgħu fis-seħħ sa nofs il-lejl."
+  },
   "confirmCancelButton": {
     "message": "Ikkanċella"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Tirrisettja t-tema u d-dehra għall-mod skur predefinit?"
+  },
+  "confirmFactoryReset": {
+    "message": "Tirrisettja FitShield għall-fabbrika? Dan iħassar l-issettjar kollu, is-siti personalizzati u l-istatistika fuq dan it-tagħmir. Il-limiti jibqgħu fis-seħħ sa nofs il-lejl. Ma jistax jitreġġa' lura."
   },
   "confirmRemoveCustomSite": {
     "message": "Tneħħi $1 mis-siti personalizzati tiegħek?"

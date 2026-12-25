@@ -650,6 +650,9 @@
   "factoryResetButton": {
     "message": "د فابریکې بیا تنظیم"
   },
+  "factoryResetHint": {
+    "message": "ترتیبات، احصایه او تیم پاکوي. محدودیتونه تر نیمې شپې پورې پلی پاتې کېږي."
+  },
   "confirmCancelButton": {
     "message": "لغوه"
   },
@@ -661,6 +664,9 @@
   },
   "confirmResetAppearance": {
     "message": "تیم او بڼه اصلي تیاره حالت ته بیا تنظیم شي؟"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield د فابریکې بیا تنظیم شي؟ دا په دې وسیله کې ټول ترتیبات، دودیز سایټونه او احصایه پاکوي. محدودیتونه تر نیمې شپې پورې پلی پاتې کېږي. بیرته نشي راګرځیدلی."
   },
   "confirmRemoveCustomSite": {
     "message": "ایا $1 ستاسو له دودیز سایټونو لرې کړو؟"

@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Rivendosje në fabrikë"
   },
+  "factoryResetHint": {
+    "message": "Fshin cilësimet, statistikat dhe temën. Kufijtë mbeten në fuqi deri në mesnatë."
+  },
   "confirmCancelButton": {
     "message": "Anulo"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Të rivendosen tema dhe pamja në modalitetin e errët të parazgjedhur?"
+  },
+  "confirmFactoryReset": {
+    "message": "Të rivendoset FitShield në fabrikë? Kjo fshin të gjitha cilësimet, sajtet e personalizuara dhe statistikat në këtë pajisje. Kufijtë mbeten në fuqi deri në mesnatë. Nuk mund të zhbëhet."
   },
   "confirmRemoveCustomSite": {
     "message": "Të hiqet $1 nga sajtet tuaja të personalizuara?"

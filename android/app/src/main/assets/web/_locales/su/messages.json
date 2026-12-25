@@ -647,6 +647,9 @@
   "factoryResetButton": {
     "message": "Reset pabrik"
   },
+  "factoryResetHint": {
+    "message": "Mupus setélan, statistik, jeung téma. Wates tetep berlaku nepi ka tengah peuting."
+  },
   "confirmCancelButton": {
     "message": "Batal"
   },
@@ -658,6 +661,9 @@
   },
   "confirmResetAppearance": {
     "message": "Reset téma jeung tampilan ka mode poék standar?"
+  },
+  "confirmFactoryReset": {
+    "message": "Reset pabrik FitShield? Ieu mupus sadaya setélan, situs khusus, jeung statistik dina alat ieu. Wates tetep berlaku nepi ka tengah peuting. Teu bisa dibatalkeun."
   },
   "confirmRemoveCustomSite": {
     "message": "Piceun $1 tina loka khusus anjeun?"

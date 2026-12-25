@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Fabrikktilbakestilling"
   },
+  "factoryResetHint": {
+    "message": "Sletter innstillinger, statistikk og tema. Grenser gjelder fortsatt til midnatt."
+  },
   "confirmCancelButton": {
     "message": "Avbryt"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Tilbakestille tema og utseende til standard mørk modus?"
+  },
+  "confirmFactoryReset": {
+    "message": "Fabrikktilbakestille FitShield? Dette sletter alle innstillinger, egne nettsteder og statistikk på denne enheten. Grenser gjelder fortsatt til midnatt. Kan ikke angres."
   },
   "confirmRemoveCustomSite": {
     "message": "Fjerne $1 fra dine egne nettsteder?"

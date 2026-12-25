@@ -383,6 +383,9 @@
   "factoryResetButton": {
     "message": "Resetare din fabrică"
   },
+  "factoryResetHint": {
+    "message": "Șterge setările, statisticile și tema. Limitele rămân în vigoare până la miezul nopții."
+  },
   "confirmCancelButton": {
     "message": "Anulează"
   },
@@ -394,6 +397,9 @@
   },
   "confirmResetAppearance": {
     "message": "Resetezi tema și aspectul la modul întunecat implicit?"
+  },
+  "confirmFactoryReset": {
+    "message": "Resetezi FitShield din fabrică? Aceasta șterge toate setările, site-urile personalizate și statisticile de pe acest dispozitiv. Limitele rămân în vigoare până la miezul nopții. Nu poate fi anulată."
   },
   "confirmRemoveCustomSite": {
     "message": "Elimini $1 din site-urile tale personalizate?"

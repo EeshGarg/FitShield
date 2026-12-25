@@ -650,6 +650,9 @@
   "factoryResetButton": {
     "message": "ফ্যাক্টরি রিসেট"
   },
+  "factoryResetHint": {
+    "message": "আপনার সেটিংস, পরিসংখ্যান ও থিম মুছুন। সীমা মধ্যরাত পর্যন্ত কার্যকর থাকবে।"
+  },
   "confirmCancelButton": {
     "message": "বাতিল"
   },
@@ -661,6 +664,9 @@
   },
   "confirmResetAppearance": {
     "message": "থিম ও চেহারা ডিফল্ট ডার্ক মোডে রিসেট করবেন?"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield ফ্যাক্টরি রিসেট করবেন? এটি এই ডিভাইসের সব সেটিংস, কাস্টম সাইট ও পরিসংখ্যান মুছে দেবে। সীমা মধ্যরাত পর্যন্ত কার্যকর থাকবে। এটি পূর্বাবস্থায় ফেরানো যায় না।"
   },
   "confirmRemoveCustomSite": {
     "message": "আপনার কাস্টম সাইট থেকে $1 সরাবেন?"

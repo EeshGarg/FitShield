@@ -377,6 +377,9 @@
   "factoryResetButton": {
     "message": "Restabliment de fàbrica"
   },
+  "factoryResetHint": {
+    "message": "Esborra la configuració, les estadístiques i el tema. Els límits continuen en vigor fins a mitjanit."
+  },
   "confirmCancelButton": {
     "message": "Cancel·la"
   },
@@ -388,6 +391,9 @@
   },
   "confirmResetAppearance": {
     "message": "Vols restablir el tema i l'aparença al mode fosc per defecte?"
+  },
+  "confirmFactoryReset": {
+    "message": "Vols restablir FitShield de fàbrica? Això esborra tota la configuració, els llocs personalitzats i les estadístiques d'aquest dispositiu. Els límits continuen en vigor fins a mitjanit. No es pot desfer."
   },
   "confirmRemoveCustomSite": {
     "message": "Vols eliminar $1 dels teus llocs personalitzats?"

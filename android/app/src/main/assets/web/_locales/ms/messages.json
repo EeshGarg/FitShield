@@ -647,6 +647,9 @@
   "factoryResetButton": {
     "message": "Set semula kilang"
   },
+  "factoryResetHint": {
+    "message": "Memadam tetapan, statistik dan tema anda. Had kekal berkuat kuasa sehingga tengah malam."
+  },
   "confirmCancelButton": {
     "message": "Batal"
   },
@@ -658,6 +661,9 @@
   },
   "confirmResetAppearance": {
     "message": "Set semula tema dan penampilan kepada mod gelap lalai?"
+  },
+  "confirmFactoryReset": {
+    "message": "Set semula kilang FitShield? Ini memadam semua tetapan, tapak tersuai, dan statistik pada peranti ini. Had kekal berkuat kuasa sehingga tengah malam. Tidak boleh dibatalkan."
   },
   "confirmRemoveCustomSite": {
     "message": "Alih keluar $1 daripada tapak tersuai anda?"

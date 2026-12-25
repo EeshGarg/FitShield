@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Fabriekherstel"
   },
+  "factoryResetHint": {
+    "message": "Vee jou instellings, statistiek en tema uit. Beperkings bly tot middernag van krag."
+  },
   "confirmCancelButton": {
     "message": "Kanselleer"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Herstel die tema en voorkoms na die verstek donker modus?"
+  },
+  "confirmFactoryReset": {
+    "message": "Fabriekherstel FitShield? Dit vee alle instellings, pasgemaakte werwe en statistiek op hierdie toestel uit. Beperkings bly tot middernag van krag. Dit kan nie ongedaan gemaak word nie."
   },
   "confirmRemoveCustomSite": {
     "message": "Verwyder $1 van jou eie werwe?"

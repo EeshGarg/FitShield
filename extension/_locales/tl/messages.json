@@ -650,6 +650,9 @@
   "factoryResetButton": {
     "message": "I-reset sa factory settings"
   },
+  "factoryResetHint": {
+    "message": "Buburahin ang mga setting, stats, at tema. Mananatiling may bisa ang mga limitasyon hanggang hatinggabi."
+  },
   "confirmCancelButton": {
     "message": "Kanselahin"
   },
@@ -661,6 +664,9 @@
   },
   "confirmResetAppearance": {
     "message": "I-reset ang tema at itsura sa default na dark mode?"
+  },
+  "confirmFactoryReset": {
+    "message": "Factory reset ang FitShield? Buburahin nito ang lahat ng setting, custom na site, at stats sa device na ito. Mananatiling may bisa ang mga limitasyon hanggang hatinggabi. Hindi ito maibabalik."
   },
   "confirmRemoveCustomSite": {
     "message": "Alisin ang $1 sa iyong mga custom na site?"

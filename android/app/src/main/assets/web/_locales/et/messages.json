@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Tehaseseadete taastamine"
   },
+  "factoryResetHint": {
+    "message": "Kustutab seaded, statistika ja teema. Piirangud kehtivad keskööni."
+  },
   "confirmCancelButton": {
     "message": "Tühista"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Kas lähtestada teema ja välimus vaikimisi tumedale režiimile?"
+  },
+  "confirmFactoryReset": {
+    "message": "Kas taastada FitShieldi tehaseseaded? See kustutab kõik seaded, kohandatud saidid ja statistika selles seadmes. Piirangud kehtivad keskööni. Seda ei saa tagasi võtta."
   },
   "confirmRemoveCustomSite": {
     "message": "Kas eemaldada $1 sinu kohandatud saitidelt?"

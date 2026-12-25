@@ -458,6 +458,9 @@
   "factoryResetButton": {
     "message": "還原原廠"
   },
+  "factoryResetHint": {
+    "message": "清除設定、統計和主題。上限會維持有效直到午夜。"
+  },
   "confirmCancelButton": {
     "message": "取消"
   },
@@ -469,6 +472,9 @@
   },
   "confirmResetAppearance": {
     "message": "將主題和外觀重設為預設深色模式？"
+  },
+  "confirmFactoryReset": {
+    "message": "將 FitShield 還原原廠設定？這會清除本裝置上的所有設定、自訂網站和統計。上限會維持有效直到午夜。無法復原。"
   },
   "confirmRemoveCustomSite": {
     "message": "要將 $1 從你的自訂網站移除嗎？"

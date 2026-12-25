@@ -320,6 +320,9 @@
   "factoryResetButton": {
     "message": "Заводскі скід"
   },
+  "factoryResetHint": {
+    "message": "Сцерці налады, статыстыку і тэму. Ліміты дзейнічаюць да поўначы."
+  },
   "confirmCancelButton": {
     "message": "Скасаваць"
   },
@@ -331,6 +334,9 @@
   },
   "confirmResetAppearance": {
     "message": "Скінуць тэму і выгляд да прадвызначанага цёмнага рэжыму?"
+  },
+  "confirmFactoryReset": {
+    "message": "Зрабіць заводскі скід FitShield? Гэта сцірае ўсе налады, уласныя сайты і статыстыку на гэтай прыладзе. Ліміты дзейнічаюць да поўначы. Нельга адмяніць."
   },
   "confirmRemoveCustomSite": {
     "message": "Выдаліць $1 з вашых уласных сайтаў?"

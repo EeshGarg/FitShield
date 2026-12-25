@@ -653,6 +653,9 @@
   "factoryResetButton": {
     "message": "إعادة ضبط المصنع"
   },
+  "factoryResetHint": {
+    "message": "امحُ إعداداتك وإحصاءاتك والسمة. تظل الحدود سارية حتى منتصف الليل."
+  },
   "confirmCancelButton": {
     "message": "إلغاء"
   },
@@ -664,6 +667,9 @@
   },
   "confirmResetAppearance": {
     "message": "إعادة ضبط السمة والمظهر إلى الوضع الداكن الافتراضي؟"
+  },
+  "confirmFactoryReset": {
+    "message": "إعادة ضبط FitShield إلى إعدادات المصنع؟ يمحو هذا كل الإعدادات والمواقع المخصصة والإحصاءات على هذا الجهاز. تظل الحدود سارية حتى منتصف الليل. لا يمكن التراجع."
   },
   "confirmRemoveCustomSite": {
     "message": "هل تريد إزالة $1 من مواقعك المخصصة؟"

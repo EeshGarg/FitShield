@@ -650,6 +650,9 @@
   "factoryResetButton": {
     "message": "Zavod sozlamalari"
   },
+  "factoryResetHint": {
+    "message": "Sozlamalar, statistika va mavzuni o‘chiradi. Cheklovlar yarim tungacha kuchda qoladi."
+  },
   "confirmCancelButton": {
     "message": "Bekor qilish"
   },
@@ -661,6 +664,9 @@
   },
   "confirmResetAppearance": {
     "message": "Mavzu va ko'rinishni standart qorong'i rejimga tiklaymizmi?"
+  },
+  "confirmFactoryReset": {
+    "message": "FitShield'ni zavod sozlamalariga tiklaymizmi? Bu qurilmadagi barcha sozlamalar, maxsus saytlar va statistikani o'chiradi. Cheklovlar yarim tungacha kuchda qoladi. Buni qaytarib bo'lmaydi."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 maxsus saytlaringizdan olib tashlansinmi?"

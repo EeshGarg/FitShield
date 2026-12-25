@@ -380,6 +380,9 @@
   "factoryResetButton": {
     "message": "Athshocrú monarchan"
   },
+  "factoryResetHint": {
+    "message": "Scriosann sé do shocruithe, staitisticí agus téama. Fanann teorainneacha i bhfeidhm go meán oíche."
+  },
   "confirmCancelButton": {
     "message": "Cealaigh"
   },
@@ -391,6 +394,9 @@
   },
   "confirmResetAppearance": {
     "message": "Athshocraigh an téama agus an chuma go dtí an mód dorcha réamhshocraithe?"
+  },
+  "confirmFactoryReset": {
+    "message": "Athshocrú monarchan FitShield? Scriosann sé seo gach socrú, suíomh saincheaptha agus staitistic ar an ngléas seo. Fanann teorainneacha i bhfeidhm go meán oíche. Ní féidir é a chealú."
   },
   "confirmRemoveCustomSite": {
     "message": "Bain $1 de do shuíomhanna saincheaptha?"
