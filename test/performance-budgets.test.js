@@ -69,7 +69,10 @@ const PACKAGE_BUDGET = {
   // Measured 2,830,673 bytes (Firefox, the larger) -> +12%. Raised 2026-12-24: the settings and
   // diagnostics page-script strings were translated in all 82 locales (+~160 KB of message text,
   // previously English-only); measured 3,248,176 (Chrome) -> +10%.
-  totalBytes: 3580000,
+  // Raised 2026-12-25: encrypted-backup, weekly-recap and CSV-export strings translated in
+  // all 83 locales (packaged locales 1,825,701 -> 2,102,197) plus backup-passphrase.js and
+  // backup-csv.js; measured 3,604,351 (Firefox) -> +10%.
+  totalBytes: 3965000,
   // Measured 117 files -> +11%.
   fileCount: 130,
   // Measured 349,989 (blocklists/fast-food.json) -> +15%.
@@ -143,7 +146,9 @@ test("locale files stay inside their size budget", () => {
 // notes and the android* keys that only the Android WebView reads (the Android
 // build copies extension/_locales as-is). Measured 83,881 bytes (en, indented)
 // -> +12%. The packaged copy drops both, so the browser user never downloads them.
-const SOURCE_EN_BUDGET = 94000;
+// Raised 2026-12-25 for the same encrypted-backup, recap and CSV-export strings:
+// measured 94,973 bytes -> +10%.
+const SOURCE_EN_BUDGET = 104500;
 
 test("source en catalog stays inside its own ceiling", () => {
   const size = fs.statSync(path.join(ROOT, "extension", "_locales", "en", "messages.json")).size;
