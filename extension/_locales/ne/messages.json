@@ -985,5 +985,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "तपाईंका सुरक्षित गरिएका सेटिङहरू पढ्न सकिएन। पूर्वनिर्धारित देखाइँदै छ।"
+  },
+  "backupPassphraseLabel": {
+    "message": "पासफ्रेज"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "यो ब्याकअप इन्क्रिप्ट गर्न पासफ्रेज छान्नुहोस्। FitShield ले यसलाई पुनः प्राप्त गर्न सक्दैन। हराएमा ब्याकअप खोल्न सकिँदैन।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "यो ब्याकअप इन्क्रिप्ट गरिएको छ। यसको पासफ्रेज हाल्नुहोस्।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "पासफ्रेज हाल्नुहोस्।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "पासफ्रेज गलत छ, वा फाइल बिग्रिएको छ। केही पनि परिवर्तन गरिएन।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "त्यो इन्क्रिप्ट गरिएको ब्याकअप बिग्रिएको छ। केही पनि परिवर्तन गरिएन।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "त्यो इन्क्रिप्ट गरिएको ब्याकअप FitShield को फरक संस्करणले बनाएको थियो। FitShield अपडेट गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "यो ब्राउजरमा इन्क्रिप्सन उपलब्ध छैन।"
+  },
+  "backupEncryptToggle": {
+    "message": "यो ब्याकअप पासफ्रेजले इन्क्रिप्ट गर्नुहोस्"
   }
 }

@@ -883,5 +883,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ساقلانغان تەڭشەكلىرىڭىزنى ئوقۇغىلى بولمىدى. سۈكۈتتىكى تەڭشەكلەر كۆرسىتىلىۋاتىدۇ."
+  },
+  "backupPassphraseLabel": {
+    "message": "مەخپىي ئىبارە"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "بۇ زاپاسنى شىفىرلاش ئۈچۈن مەخپىي ئىبارە تاللاڭ. FitShield ئۇنى ئەسلىگە كەلتۈرەلمەيدۇ. ئۇنى يوقىتىپ قويسىڭىز، زاپاسنى ئاچقىلى بولمايدۇ."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "بۇ زاپاس شىفىرلانغان. ئۇنىڭ مەخپىي ئىبارىسىنى كىرگۈزۈڭ."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "مەخپىي ئىبارە كىرگۈزۈڭ."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "مەخپىي ئىبارە خاتا، ياكى ھۆججەت بۇزۇلغان. ھېچنېمە ئۆزگەرمىدى."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ئۇ شىفىرلانغان زاپاس بۇزۇلغان. ھېچنېمە ئۆزگەرمىدى."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ئۇ شىفىرلانغان زاپاسنى FitShield نىڭ باشقا نەشرى ياسىغان. FitShield نى يېڭىلاڭ، ئاندىن قايتا سىناڭ."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "بۇ توركۆرگۈدە شىفىرلاش ئىشلەتكىلى بولمايدۇ."
+  },
+  "backupEncryptToggle": {
+    "message": "بۇ زاپاسنى مەخپىي ئىبارە بىلەن شىفىرلاش"
   }
 }

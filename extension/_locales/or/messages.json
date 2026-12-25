@@ -904,5 +904,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ଆପଣଙ୍କ ସଂରକ୍ଷିତ ସେଟିଂସମୂହ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ଡିଫଲ୍ଟ ଦେଖାଯାଉଛି।"
+  },
+  "backupPassphraseLabel": {
+    "message": "ପାସଫ୍ରେଜ୍"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ଏହି ବ୍ୟାକଅପ୍‌କୁ ଏନକ୍ରିପ୍ଟ କରିବାକୁ ଏକ ପାସଫ୍ରେଜ୍ ବାଛନ୍ତୁ। FitShield ଏହାକୁ ପୁନରୁଦ୍ଧାର କରିପାରିବ ନାହିଁ। ହରାଇଲେ ବ୍ୟାକଅପ୍ ଖୋଲିହେବ ନାହିଁ।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ଏହି ବ୍ୟାକଅପ୍ ଏନକ୍ରିପ୍ଟ ହୋଇଛି। ଏହାର ପାସଫ୍ରେଜ୍ ଲେଖନ୍ତୁ।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ଏକ ପାସଫ୍ରେଜ୍ ଲେଖନ୍ତୁ।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ପାସଫ୍ରେଜ୍ ଭୁଲ, କିମ୍ବା ଫାଇଲ୍ କ୍ଷତିଗ୍ରସ୍ତ। କିଛି ବଦଳିନାହିଁ।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ସେହି ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ବ୍ୟାକଅପ୍ କ୍ଷତିଗ୍ରସ୍ତ। କିଛି ବଦଳିନାହିଁ।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ସେହି ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ବ୍ୟାକଅପ୍ FitShield ର ଅନ୍ୟ ଏକ ସଂସ୍କରଣ ଦ୍ୱାରା ତିଆରି ହୋଇଥିଲା। FitShield ଅପଡେଟ୍ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ଏହି ବ୍ରାଉଜରରେ ଏନକ୍ରିପ୍ସନ୍ ଉପଲବ୍ଧ ନାହିଁ।"
+  },
+  "backupEncryptToggle": {
+    "message": "ଏହି ବ୍ୟାକଅପ୍‌କୁ ପାସଫ୍ରେଜ୍ ସହିତ ଏନକ୍ରିପ୍ଟ କରନ୍ତୁ"
   }
 }

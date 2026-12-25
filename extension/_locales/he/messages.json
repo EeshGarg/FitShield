@@ -997,5 +997,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "לא ניתן היה לקרוא את ההגדרות השמורות שלך. מוצגות הגדרות ברירת המחדל."
+  },
+  "backupPassphraseLabel": {
+    "message": "ביטוי סיסמה"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "בחרו ביטוי סיסמה להצפנת הגיבוי הזה. FitShield לא יכול לשחזר אותו. אם תאבדו אותו, אי אפשר יהיה לפתוח את הגיבוי."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "הגיבוי הזה מוצפן. הזינו את ביטוי הסיסמה שלו."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "הזינו ביטוי סיסמה."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ביטוי הסיסמה שגוי, או שהקובץ פגום. דבר לא שונה."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "הגיבוי המוצפן הזה פגום. דבר לא שונה."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "הגיבוי המוצפן הזה נוצר על ידי גרסה אחרת של FitShield. עדכנו את FitShield ונסו שוב."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ההצפנה אינה זמינה בדפדפן הזה."
+  },
+  "backupEncryptToggle": {
+    "message": "הצפנת הגיבוי הזה באמצעות ביטוי סיסמה"
   }
 }

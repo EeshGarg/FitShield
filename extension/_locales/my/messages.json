@@ -931,5 +931,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "သင်သိမ်းထားသော ဆက်တင်များကို ဖတ်၍မရပါ။ မူလဆက်တင်များကို ပြထားသည်။"
+  },
+  "backupPassphraseLabel": {
+    "message": "စကားဝှက်စာပိုဒ်"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ဤအရန်ကူးမှုကို ကုဒ်ဝှက်ရန် စကားဝှက်စာပိုဒ်တစ်ခု ရွေးပါ။ FitShield က ပြန်လည်ရယူ၍ မရပါ။ ပျောက်သွားပါက အရန်ကူးမှုကို ဖွင့်၍ မရတော့ပါ။"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ဤအရန်ကူးမှုကို ကုဒ်ဝှက်ထားသည်။ ၎င်း၏ စကားဝှက်စာပိုဒ်ကို ထည့်ပါ။"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "စကားဝှက်စာပိုဒ်ကို ထည့်ပါ။"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "စကားဝှက်စာပိုဒ် မှားနေသည် သို့မဟုတ် ဖိုင်ပျက်စီးနေသည်။ ဘာမျှ မပြောင်းလဲပါ။"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ထိုကုဒ်ဝှက်ထားသော အရန်ကူးမှု ပျက်စီးနေသည်။ ဘာမျှ မပြောင်းလဲပါ။"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ထိုကုဒ်ဝှက်ထားသော အရန်ကူးမှုကို FitShield ၏ အခြားဗားရှင်းက ပြုလုပ်ခဲ့ခြင်းဖြစ်သည်။ FitShield ကို အပ်ဒိတ်လုပ်ပြီး ထပ်စမ်းကြည့်ပါ။"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ဤဘရောက်ဇာတွင် ကုဒ်ဝှက်ခြင်း မရနိုင်ပါ။"
+  },
+  "backupEncryptToggle": {
+    "message": "ဤအရန်ကူးမှုကို စကားဝှက်စာပိုဒ်ဖြင့် ကုဒ်ဝှက်ရန်"
   }
 }

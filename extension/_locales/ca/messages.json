@@ -730,5 +730,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "No s'han pogut llegir els teus paràmetres desats. Es mostren els valors per defecte."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase de contrasenya"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Trieu una frase de contrasenya per xifrar aquesta còpia de seguretat. FitShield no la pot recuperar. Si la perdeu, la còpia de seguretat no es podrà obrir."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Aquesta còpia de seguretat està xifrada. Introduïu-ne la frase de contrasenya."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Introduïu una frase de contrasenya."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "La frase de contrasenya no és correcta, o el fitxer està malmès. No s'ha canviat res."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Aquesta còpia de seguretat xifrada està malmesa. No s'ha canviat res."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Aquesta còpia de seguretat xifrada la va fer una versió diferent de FitShield. Actualitzeu FitShield i torneu-ho a provar."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "El xifratge no està disponible en aquest navegador."
+  },
+  "backupEncryptToggle": {
+    "message": "Xifra aquesta còpia de seguretat amb una frase de contrasenya"
   }
 }

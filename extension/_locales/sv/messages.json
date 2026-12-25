@@ -739,5 +739,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Det gick inte att läsa dina sparade inställningar. Standardinställningar visas."
+  },
+  "backupPassphraseLabel": {
+    "message": "Lösenfras"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Välj en lösenfras för att kryptera den här säkerhetskopian. FitShield kan inte återställa den. Om du tappar bort den går det inte att öppna säkerhetskopian."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Den här säkerhetskopian är krypterad. Ange dess lösenfras."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ange en lösenfras."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Fel lösenfras, eller så är filen skadad. Inget ändrades."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Den krypterade säkerhetskopian är skadad. Inget ändrades."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Den krypterade säkerhetskopian skapades av en annan version av FitShield. Uppdatera FitShield och försök igen."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Kryptering är inte tillgänglig i den här webbläsaren."
+  },
+  "backupEncryptToggle": {
+    "message": "Kryptera den här säkerhetskopian med en lösenfras"
   }
 }

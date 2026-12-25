@@ -994,5 +994,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Сакталган орнотууларды окуу мүмкүн болгон жок. Демейки орнотуулар көрсөтүлүүдө."
+  },
+  "backupPassphraseLabel": {
+    "message": "Сырсөз айкашы"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Бул резервдик көчүрмөнү шифрлөө үчүн сырсөз айкашын тандаңыз. FitShield аны калыбына келтире албайт. Жоготуп алсаңыз, резервдик көчүрмөнү ачууга болбойт."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Бул резервдик көчүрмө шифрленген. Анын сырсөз айкашын киргизиңиз."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Сырсөз айкашын киргизиңиз."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Сырсөз айкашы туура эмес же файл бузулган. Эч нерсе өзгөргөн жок."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Бул шифрленген резервдик көчүрмө бузулган. Эч нерсе өзгөргөн жок."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Бул шифрленген резервдик көчүрмөнү FitShield'дин башка версиясы жасаган. FitShield'ди жаңыртып, кайра аракет кылыңыз."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Бул серепчиде шифрлөө жеткиликсиз."
+  },
+  "backupEncryptToggle": {
+    "message": "Бул резервдик көчүрмөнү сырсөз айкашы менен шифрлөө"
   }
 }

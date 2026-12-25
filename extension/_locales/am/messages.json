@@ -985,5 +985,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "የተቀመጡ ቅንብሮችዎን ማንበብ አልተቻለም። ነባሪዎች እየታዩ ነው።"
+  },
+  "backupPassphraseLabel": {
+    "message": "የይለፍ ሐረግ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ይህን ምትኬ ለማመስጠር የይለፍ ሐረግ ይምረጡ። FitShield መልሶ ማግኘት አይችልም። ካጡት ምትኬው ሊከፈት አይችልም።"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ይህ ምትኬ የተመሰጠረ ነው። የይለፍ ሐረጉን ያስገቡ።"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "የይለፍ ሐረግ ያስገቡ።"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "የይለፍ ሐረጉ ትክክል አይደለም፣ ወይም ፋይሉ ተጎድቷል። ምንም አልተቀየረም።"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ያ የተመሰጠረ ምትኬ ተጎድቷል። ምንም አልተቀየረም።"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ያ የተመሰጠረ ምትኬ የተሰራው በተለየ የFitShield ስሪት ነው። FitShieldን ያዘምኑና እንደገና ይሞክሩ።"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ምስጠራ በዚህ አሳሽ ውስጥ አይገኝም።"
+  },
+  "backupEncryptToggle": {
+    "message": "ይህን ምትኬ በይለፍ ሐረግ አመስጥር"
   }
 }

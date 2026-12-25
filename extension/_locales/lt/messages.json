@@ -730,5 +730,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Nepavyko nuskaityti jūsų išsaugotų nustatymų. Rodomi numatytieji nustatymai."
+  },
+  "backupPassphraseLabel": {
+    "message": "Slaptažodžio frazė"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pasirinkite slaptažodžio frazę šiai atsarginei kopijai užšifruoti. „FitShield“ negali jos atkurti. Jei ją prarasite, atsarginės kopijos nebus galima atidaryti."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ši atsarginė kopija užšifruota. Įveskite jos slaptažodžio frazę."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Įveskite slaptažodžio frazę."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Neteisinga slaptažodžio frazė arba failas sugadintas. Niekas nepakeista."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ta užšifruota atsarginė kopija sugadinta. Niekas nepakeista."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tą užšifruotą atsarginę kopiją sukūrė kita „FitShield“ versija. Atnaujinkite „FitShield“ ir bandykite dar kartą."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifravimas šioje naršyklėje nepasiekiamas."
+  },
+  "backupEncryptToggle": {
+    "message": "Užšifruoti šią atsarginę kopiją slaptažodžio fraze"
   }
 }

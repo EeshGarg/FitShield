@@ -727,5 +727,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Não foi possível ler as suas definições guardadas. A mostrar as predefinições."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase secreta"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Escolha uma frase secreta para cifrar esta cópia de segurança. O FitShield não a consegue recuperar. Se a perder, a cópia de segurança não poderá ser aberta."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Esta cópia de segurança está cifrada. Introduza a respetiva frase secreta."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Introduza uma frase secreta."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frase secreta incorreta ou ficheiro danificado. Nada foi alterado."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Essa cópia de segurança cifrada está danificada. Nada foi alterado."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Essa cópia de segurança cifrada foi criada por outra versão do FitShield. Atualize o FitShield e tente novamente."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "A cifragem não está disponível neste navegador."
+  },
+  "backupEncryptToggle": {
+    "message": "Cifrar esta cópia de segurança com uma frase secreta"
   }
 }

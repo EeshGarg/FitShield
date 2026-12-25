@@ -994,5 +994,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Хадгалсан тохиргоог уншиж чадсангүй. Үндсэн тохиргоог харуулж байна."
+  },
+  "backupPassphraseLabel": {
+    "message": "Нууц хэллэг"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Энэ нөөцлөлтийг шифрлэх нууц хэллэг сонгоно уу. FitShield үүнийг сэргээж чадахгүй. Хэрэв алдвал нөөцлөлтийг нээх боломжгүй."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Энэ нөөцлөлт шифрлэгдсэн. Түүний нууц хэллэгийг оруулна уу."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Нууц хэллэг оруулна уу."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Нууц хэллэг буруу, эсвэл файл гэмтсэн. Юу ч өөрчлөгдөөгүй."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Тэр шифрлэгдсэн нөөцлөлт гэмтсэн. Юу ч өөрчлөгдөөгүй."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Тэр шифрлэгдсэн нөөцлөлтийг FitShield-ийн өөр хувилбар үүсгэсэн. FitShield-ийг шинэчлээд дахин оролдоно уу."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Энэ хөтөч дээр шифрлэлт боломжгүй."
+  },
+  "backupEncryptToggle": {
+    "message": "Энэ нөөцлөлтийг нууц хэллэгээр шифрлэх"
   }
 }

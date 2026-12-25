@@ -952,5 +952,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "មិនអាចអានការកំណត់ដែលបានរក្សាទុករបស់អ្នកបានទេ។ កំពុងបង្ហាញលំនាំដើម។"
+  },
+  "backupPassphraseLabel": {
+    "message": "ឃ្លាសម្ងាត់"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ជ្រើសរើសឃ្លាសម្ងាត់ដើម្បីអ៊ិនគ្រីបការបម្រុងទុកនេះ។ FitShield មិនអាចស្ដារវាបានទេ។ ប្រសិនបើអ្នកបាត់វា នឹងមិនអាចបើកការបម្រុងទុកបានឡើយ។"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ការបម្រុងទុកនេះត្រូវបានអ៊ិនគ្រីប។ បញ្ចូលឃ្លាសម្ងាត់របស់វា។"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "បញ្ចូលឃ្លាសម្ងាត់។"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ឃ្លាសម្ងាត់ខុស ឬឯកសារខូច។ មិនមានអ្វីត្រូវបានផ្លាស់ប្ដូរទេ។"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ការបម្រុងទុកដែលបានអ៊ិនគ្រីបនោះខូច។ មិនមានអ្វីត្រូវបានផ្លាស់ប្ដូរទេ។"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ការបម្រុងទុកដែលបានអ៊ិនគ្រីបនោះត្រូវបានបង្កើតដោយ FitShield កំណែផ្សេង។ សូមធ្វើបច្ចុប្បន្នភាព FitShield រួចព្យាយាមម្ដងទៀត។"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ការអ៊ិនគ្រីបមិនមានក្នុងកម្មវិធីរុករកនេះទេ។"
+  },
+  "backupEncryptToggle": {
+    "message": "អ៊ិនគ្រីបការបម្រុងទុកនេះដោយឃ្លាសម្ងាត់"
   }
 }

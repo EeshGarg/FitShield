@@ -670,5 +670,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Зачуваните поставки не можеа да се прочитаат. Се прикажуваат стандардните."
+  },
+  "backupPassphraseLabel": {
+    "message": "Лозинка-фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Изберете лозинка-фраза за шифрирање на оваа резервна копија. FitShield не може да ја врати. Ако ја изгубите, резервната копија не може да се отвори."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Оваа резервна копија е шифрирана. Внесете ја нејзината лозинка-фраза."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Внесете лозинка-фраза."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Погрешна лозинка-фраза или датотеката е оштетена. Ништо не е променето."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Таа шифрирана резервна копија е оштетена. Ништо не е променето."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Таа шифрирана резервна копија е направена од друга верзија на FitShield. Ажурирајте го FitShield и обидете се повторно."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шифрирањето не е достапно во овој прелистувач."
+  },
+  "backupEncryptToggle": {
+    "message": "Шифрирај ја оваа резервна копија со лозинка-фраза"
   }
 }

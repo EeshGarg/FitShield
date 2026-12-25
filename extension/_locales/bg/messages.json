@@ -670,5 +670,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Запазените ви настройки не можаха да бъдат прочетени. Показват се настройките по подразбиране."
+  },
+  "backupPassphraseLabel": {
+    "message": "Парола-фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Изберете парола-фраза, за да шифровате това архивно копие. FitShield не може да я възстанови. Ако я загубите, архивът не може да бъде отворен."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Това архивно копие е шифровано. Въведете неговата парола-фраза."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Въведете парола-фраза."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Грешна парола-фраза или файлът е повреден. Нищо не е променено."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Това шифровано архивно копие е повредено. Нищо не е променено."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Това шифровано архивно копие е създадено от друга версия на FitShield. Актуализирайте FitShield и опитайте отново."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шифроването не е налично в този браузър."
+  },
+  "backupEncryptToggle": {
+    "message": "Шифровай това архивно копие с парола-фраза"
   }
 }

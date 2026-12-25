@@ -997,5 +997,32 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "آپ کی محفوظ کردہ ترتیبات پڑھی نہیں جا سکیں۔ ڈیفالٹ دکھائی جا رہی ہیں۔"
+  },
+  "backupPassphraseLabel": {
+    "message": "پاس فریز"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "اس بیک اپ کو خفیہ کرنے کے لیے پاس فریز منتخب کریں۔ FitShield اسے بازیافت نہیں کر سکتا۔ اگر آپ اسے کھو دیں تو بیک اپ نہیں کھل سکے گا۔"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "یہ بیک اپ خفیہ کردہ ہے۔ اس کا پاس فریز درج کریں۔"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "پاس فریز درج کریں۔"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "پاس فریز غلط ہے، یا فائل خراب ہے۔ کچھ بھی تبدیل نہیں ہوا۔"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "وہ خفیہ کردہ بیک اپ خراب ہے۔ کچھ بھی تبدیل نہیں ہوا۔"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "وہ خفیہ کردہ بیک اپ FitShield کے کسی مختلف ورژن نے بنایا تھا۔ FitShield کو اپ ڈیٹ کریں، پھر دوبارہ کوشش کریں۔"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "اس براؤزر میں خفیہ کاری دستیاب نہیں ہے۔"
+  },
+  "backupEncryptToggle": {
+    "message": "اس بیک اپ کو پاس فریز سے خفیہ کریں"
   }
 }
