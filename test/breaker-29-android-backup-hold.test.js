@@ -47,9 +47,7 @@ test("factory reset (storageClear) does not drop the pass limit and its pending 
   assert.ok(clear.indexOf("PassLimitChange.apply(") < clear.indexOf("editor.commit()"), "one commit carries both");
 });
 
-test("an encrypted backup held in memory is dropped when the page navigates or the app stops", {
-  todo: "breaker-29: MainActivity.kt keeps heldBackup (the whole encrypted file) until the next import or onDestroy; the WebViewClient page-start callback only resets pageHandlesResults and there is no onStop clear, so a reload or leaving the app strands the bytes while the page has forgotten the dialog"
-}, () => {
+test("an encrypted backup held in memory is dropped when the page navigates or the app stops", () => {
   const client = /WebViewSecurity\.client\([^)]*\)\s*\{([^}]*)\}/.exec(main);
   const onStop = /override fun onStop\(\)\s*\{([\s\S]*?)\n    \}/.exec(main);
   const covered = (client && /clearHeldBackup/.test(client[1])) || (onStop && /clearHeldBackup/.test(onStop[1]));

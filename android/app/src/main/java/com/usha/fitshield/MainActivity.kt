@@ -100,7 +100,11 @@ class MainActivity : AppCompatActivity() {
 
         WebViewSecurity.harden(webView)
         // A new page load (first load, reload, import) has not registered its listener yet.
-        webView.webViewClient = WebViewSecurity.client(this, assetLoader) { pageHandlesResults = false }
+        webView.webViewClient = WebViewSecurity.client(this, assetLoader) {
+            pageHandlesResults = false
+            // The page that asked for the passphrase is gone, so the held bytes have no owner.
+            clearHeldBackup()
+        }
         webView.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(m: ConsoleMessage): Boolean {
                 if (BuildConfig.DEBUG) Log.d("FitShieldWeb", "${m.messageLevel()} ${m.message()} @${m.sourceId()}:${m.lineNumber()}")
@@ -120,6 +124,13 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         webView.onPause()
         super.onPause()
+    }
+
+    override fun onStop() {
+        // Leaving the app strands an encrypted backup the page can no longer finish.
+        // (An export in flight is unaffected: it uses pendingExportText, not heldBackup.)
+        clearHeldBackup()
+        super.onStop()
     }
 
     override fun onDestroy() {
