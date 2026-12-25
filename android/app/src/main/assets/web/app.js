@@ -341,7 +341,35 @@
   ];
   const RECAP_EVENTS = ["interruptions", "left", "continued", "passesUsed", "alternativesViewed", "alternativesSelected", "alternativesMade"];
   const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const recapCount = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.min(1e9, Math.floor(n)) : 0; };
+  // Mirrors StatsHistoryRules.count: only a finite, non-negative number (or numeric
+  // string) is a recorded figure; anything else is null (not recorded). Clamped at 1e9.
+  const NUMERIC = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+  const recapCount = (v) => {
+    let n = null;
+    if (typeof v === "number") n = v;
+    else if (typeof v === "string" && NUMERIC.test(v.trim())) n = Number(v.trim());
+    return n !== null && Number.isFinite(n) && n >= 0 ? Math.min(1e9, Math.floor(n)) : null;
+  };
+  const RECAP_MAX_DAYS = 70;
+  const RECAP_DAY = /^\d{4}-\d{2}-\d{2}$/;
+  // Same window as StatsHistoryRules.sanitize: valid days only, duplicate days summed,
+  // days after today dropped, newest 70 kept.
+  function recapRows(history, today) {
+    const byDay = new Map();
+    history.forEach((x) => {
+      if (!x || typeof x !== "object" || typeof x.day !== "string") return;
+      const day = x.day.slice(0, 10);
+      if (!RECAP_DAY.test(day) || day > today) return;
+      const into = byDay.get(day) || {};
+      RECAP_EVENTS.forEach((e) => {
+        if (!Object.prototype.hasOwnProperty.call(x, e)) return;
+        const c = recapCount(x[e]);
+        if (c !== null) into[e] = Math.min(1e9, (into[e] || 0) + c);
+      });
+      byDay.set(day, into);
+    });
+    return new Map([...byDay.entries()].sort((p, q) => (p[0] < q[0] ? -1 : 1)).slice(-RECAP_MAX_DAYS));
+  }
   function androidWeeklyRecap(stats, now) {
     let source = stats;
     if (typeof source === "string") { try { source = JSON.parse(source); } catch (e) { source = null; } }
@@ -351,14 +379,15 @@
     const days = [];
     for (let offset = 6; offset >= 0; offset -= 1) { const d = new Date(at); d.setDate(d.getDate() - offset); days.push(dayKey(d)); }
     const totals = {};
-    // recorded[e]: some row inside the window carries the key. Android rows hold
+    // recorded[e]: some row inside the window carries a valid count for the key. Android rows hold
     // only interruptions/left/continued/passesUsed, so the alternatives* figures
     // are never recorded here, and an absent figure is not a zero.
     const recorded = {};
     RECAP_EVENTS.forEach((e) => { totals[e] = 0; recorded[e] = false; });
+    const rows = recapRows(source.history, dayKey(at));
     days.forEach((day) => {
-      const row = source.history.find((x) => x && typeof x === "object" && typeof x.day === "string" && x.day.slice(0, 10) === day);
-      if (row) RECAP_EVENTS.forEach((e) => { if (Object.prototype.hasOwnProperty.call(row, e)) recorded[e] = true; totals[e] += recapCount(row[e]); });
+      const row = rows.get(day);
+      if (row) RECAP_EVENTS.forEach((e) => { if (Object.prototype.hasOwnProperty.call(row, e)) { recorded[e] = true; totals[e] += row[e]; } });
     });
     return { from: days[0], to: days[6], totals, recorded, hasActivity: RECAP_EVENTS.some((e) => totals[e] > 0) };
   }
