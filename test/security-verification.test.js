@@ -515,6 +515,11 @@ test("a website cannot forge an interruption by navigating the tab to the block 
 
     for (let i = 0; i < 4; i++) {
       await navigateFromHostile(attacker, hostile, `chrome-extension://${id}/warning.html?site=${BLOCKED_KEY}`);
+      // Positive control: the page records its block AFTER it loads, and the next
+      // forged navigation replaces this page in the same tab. Moving on before the
+      // count lands abandons it, so wait for each count (this build is un-gated, so
+      // it must arrive) before forging the next.
+      await waitFor(async () => (await readState(control)).interruptions >= before.interruptions + i + 1, { timeout: 20000, interval: 100 });
     }
 
     await settleTo(control, (s) => s.interruptions >= before.interruptions + 4);
@@ -684,10 +689,16 @@ test("a genuine block still redirects, renders, and counts exactly once", { conc
     );
     assert.equal(new URL(await a.evaluate("location.href")).searchParams.get("k"), token);
     assert.equal(new URL(await b.evaluate("location.href")).searchParams.get("k"), token);
+    // The count is written after the page loads; every step below closes a tab, and
+    // a tab closed before its page recorded loses that count. So each step waits for
+    // its own count (positive), never a fixed sleep.
+    const counted = (n) => waitFor(async () => (await readState(control)).interruptions >= n, { timeout: 20000, interval: 100 });
+    await counted(4);
 
     // 7. A tab that is never brought to the front still counts.
     const { targetId } = await browser.cdp.send("Target.createTarget", { url: BLOCKED_URL, background: true });
     await waitFor(async () => (await browser.cdp.send("Target.getTargets")).targetInfos.some((x) => x.targetId === targetId && x.url.includes("warning.html")), { timeout: 15000, interval: 100 });
+    await counted(5);
     await browser.cdp.send("Target.closeTarget", { targetId }).catch(() => {});
 
     // 8. A second window is not a second browser. The brand comes from the rule
@@ -699,6 +710,7 @@ test("a genuine block still redirects, renders, and counts exactly once", { conc
       newWindow: true
     });
     await waitFor(async () => (await browser.cdp.send("Target.getTargets")).targetInfos.some((x) => x.targetId === windowTarget && x.url.includes("warning.html")), { timeout: 15000, interval: 100 });
+    await counted(6);
     await browser.cdp.send("Target.closeTarget", { targetId: windowTarget }).catch(() => {});
 
     // The service worker writes the counters AFTER the navigation completes, so
