@@ -872,6 +872,17 @@ private fun round21Tests() {
         for (raw in listOf<String?>(null, "1", "yes", "false", "", "banana"))
             yes(!boolOf(raw, false), "default false, raw=$raw")
     }
+    check("boolOf agrees with the shared JS table (test/helpers/bool-of-table.js) for both defaults") {
+        val raws = listOf<String?>("1", "yes", "", "null", "banana", "0", "\"false\"", " FALSE ", "false", "\" false\"",
+            "true", "\"true\"", " TRUE ", null)
+        // expected: default true -> not "false"; default false -> only "true" (quotes/space/case ignored)
+        val onTrue = listOf(true, true, true, true, true, true, false, false, false, false, true, true, true, true)
+        val onFalse = listOf(false, false, false, false, false, false, false, false, false, false, true, true, true, false)
+        raws.forEachIndexed { i, r ->
+            eq(boolOf(r, true), onTrue[i], "default true, raw=$r")
+            eq(boolOf(r, false), onFalse[i], "default false, raw=$r")
+        }
+    }
     check("UnlockRules.withinGrant cannot overflow and holds the 240 minute cap") {
         val now = 1_700_000_000_000L
         yes(!UnlockRules.withinGrant(Long.MAX_VALUE, -1L), "MAX expiry, now -1")
