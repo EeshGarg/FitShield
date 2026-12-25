@@ -136,3 +136,87 @@ test("the package cache key covers every repository path build.js reads", () => 
     assert.ok(globs.includes(own), `${own} shapes the package and must be in the key`);
   }
 });
+
+// ---------------------------------------------------------------------------
+// Report-only commits: docs-only pushes run one light job, everything else the
+// full matrix. Fail safe: any doubt runs everything.
+// ---------------------------------------------------------------------------
+
+const classifier = require("../.github/ci/classify-changes.js");
+
+test("classifier: a table of changed-file sets", () => {
+  const table = [
+    [["docs/MAINTAINING.md"], true],
+    [["README.md", "DevOps.md", "changelog/1.0.md", "brand/README.md"], true],
+    [["competitors/x.md", "reports/2026-12-24T10Z.md", ".claude/agents/qa-engineer.md"], true],
+    [["docs\\history\\LESSONS.md"], true],
+    [["docs/a.md", "tools/lint.js"], false],
+    [["extension/README.md"], false],
+    [["android/README.md"], false],
+    [["FS Engine/README.md"], false],
+    [["data/brands/notes.md"], false],
+    [["brand/fitshield-f-128.png"], false],
+    [["package.json"], false],
+    [[".github/workflows/verify.yml"], false],
+    [["test/doc-links.test.js"], false],
+    [["../outside.md"], false],
+    [["/etc/x.md"], false],
+    [["a\nb.md"], false],
+    [[""], false],
+    [[], false],
+    [null, false],
+    [undefined, false],
+    ["README.md", false],
+    [[42], false]
+  ];
+  for (const [files, expected] of table) {
+    assert.equal(classifier.classify(files).docsOnly, expected, JSON.stringify(files));
+  }
+});
+
+test("classifier CLI fails safe: no diff can be computed means run everything", () => {
+  const { spawnSync } = require("node:child_process");
+  const script = path.join(ROOT, ".github", "ci", "classify-changes.js");
+  const run = (args) => spawnSync(process.execPath, [script, ...args], { cwd: ROOT, encoding: "utf8" });
+  // all-zero before, no base
+  assert.equal(run(["--before", "0000000000000000000000000000000000000000"]).stdout.trim(), "docs_only=false");
+  // no arguments at all
+  assert.equal(run([]).stdout.trim(), "docs_only=false");
+  // a before sha that does not exist (force-push)
+  assert.equal(run(["--before", "1234567890123456789012345678901234567890"]).stdout.trim(), "docs_only=false");
+  // an unresolvable base
+  assert.equal(run(["--base", "no-such-ref-xyz"]).stdout.trim(), "docs_only=false");
+});
+
+test("the workflow gates the full jobs on the classifier and keeps an always-reporting aggregate", () => {
+  const jobs = workflow.jobs;
+  assert.ok(jobs.changes && jobs.docs && jobs.verified, "changes, docs and verified jobs must exist");
+
+  // Only pushes may be classified docs-only; pull_request and dispatch run everything.
+  const classify = jobs.changes.steps.find((s) => s.id === "classify");
+  assert.ok(classify && /\[ "\$EVENT_NAME" = "push" \]/.test(classify.run), "only push events may be classified");
+  assert.match(classify.run, /docs_only=false/, "the default must be to run everything");
+  assert.match(classify.run, /classify-changes\.js --before "\$BEFORE_SHA" --base origin\/main/);
+  const checkout = jobs.changes.steps.find((s) => /actions\/checkout/.test(s.uses || ""));
+  assert.equal(String(checkout.with["fetch-depth"]), "0", "the diff needs history");
+
+  for (const name of ["gate", "real-browsers", "android"]) {
+    assert.ok([].concat(jobs[name].needs).includes("changes"), `${name} must wait for the classifier`);
+    assert.equal(jobs[name].if, "needs.changes.outputs.docs_only != 'true'", `${name} must be skipped only on a docs-only push`);
+  }
+  assert.equal(jobs.docs.if, "needs.changes.outputs.docs_only == 'true'");
+
+  // The light job runs the tests that read docs, and they exist.
+  const light = jobs.docs.steps.find((s) => /--test /.test(s.run || ""));
+  const files = light.run.match(/test\/[\w.-]+\.test\.js/g);
+  for (const required of ["docs-claims", "doc-links", "doc-counts", "governance"]) {
+    assert.ok(files.includes(`test/${required}.test.js`), `light job must run ${required}`);
+  }
+  for (const f of files) assert.ok(fs.existsSync(path.join(ROOT, f)), `${f} does not exist`);
+
+  // The aggregate always runs and waits for every job.
+  assert.equal(jobs.verified.if, "always()");
+  for (const name of ["changes", "docs", "gate", "real-browsers", "android"]) {
+    assert.ok(jobs.verified.needs.includes(name), `verified must need ${name}`);
+  }
+});
