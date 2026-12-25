@@ -55,8 +55,9 @@ internal object StatsHistoryRules {
      */
     fun sanitize(raw: Any?, today: String? = null): List<Row> {
         val list = raw as? List<*> ?: return emptyList()
-        // A forward-skewed clock must not leave rows that sort last, never prune
-        // and evict real days: anything later than tomorrow is dropped.
+        // READ paths only (recap, display) pass [today] to exclude rows later than
+        // tomorrow. Write paths never do: a backward clock jump makes real rows look
+        // future, and a write must not delete history based on the clock.
         val latest = if (today != null && validDay(today)) LocalDate.parse(today).plusDays(1).toString() else null
         val byDay = sortedMapOf<String, MutableMap<String, Long>>()
         for (entry in list) {
@@ -81,10 +82,7 @@ internal object StatsHistoryRules {
 
     /** Add one to [field] for [dayKey]. Unknown fields and bad day keys change nothing. */
     fun increment(history: List<Row>, dayKey: String, field: String): List<Row> {
-        val rows = sanitize(
-            history.map { r -> HashMap<String, Any?>(r.counts).also { it["day"] = r.day } },
-            if (validDay(dayKey)) dayKey else null
-        )
+        val rows = sanitize(history.map { r -> HashMap<String, Any?>(r.counts).also { it["day"] = r.day } })
         if (field !in FIELDS || !validDay(dayKey)) return rows
         val at = rows.indexOfFirst { it.day == dayKey }
         if (at >= 0) {

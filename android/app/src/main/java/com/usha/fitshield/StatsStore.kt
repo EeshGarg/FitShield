@@ -115,7 +115,7 @@ internal object StatsStore {
             parsed.add(m)
         }
         val today = StatsHistoryRules.dayKey(nowMs, zone)
-        val rows = StatsHistoryRules.incrementAll(StatsHistoryRules.sanitize(parsed, today), today, fields)
+        val rows = StatsHistoryRules.incrementAll(StatsHistoryRules.sanitize(parsed), today, fields)
         val out = org.json.JSONArray()
         rows.forEach { r ->
             val o = JSONObject().put("day", r.day)
