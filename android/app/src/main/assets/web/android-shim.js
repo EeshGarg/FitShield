@@ -89,16 +89,47 @@
     return out;
   }
 
+  // Decided as described at blocking.isEnabled below; a throwing bridge
+  // propagates to the caller, which turns it into a rejection.
+  function readEnabled() {
+    const raw = A.storageGet("appBlockingEnabled");
+    if (raw === null || raw === undefined) return Promise.resolve(true);
+    // AppBlockPolicy.bool(def=true): trim, strip quotes, trim; fail closed, so only
+    // a clear "false" (any case) is OFF. 1 / yes / null / garbage stay ON.
+    const v = String(raw).trim().replace(/^"+|"+$/g, "").trim();
+    return Promise.resolve(v.toLowerCase() !== "false");
+  }
+
+  // AppBlockPolicy.bool(def) over the RAW stored string: trim, strip quotes, trim.
+  // def=true is OFF only for a clear "false"; def=false is ON only for a clear "true".
+  function readFlag(key, def) {
+    const raw = A.storageGet(key);
+    if (raw === null || raw === undefined) return def;
+    const v = String(raw).trim().replace(/^"+|"+$/g, "").trim().toLowerCase();
+    return def ? v !== "false" : v === "true";
+  }
+
   function allKeys() {
     try {
-      return JSON.parse(A.storageKeys() || "[]");
+      const keys = JSON.parse(A.storageKeys() || "[]");
+      return Array.isArray(keys) ? keys.filter((k) => typeof k === "string") : [];
     } catch (e) {
       return [];
     }
   }
 
   // Mirror chrome.storage.local.get(keys): string | string[] | object | null.
+  // A throwing bridge REJECTS (never throws synchronously): callers that
+  // .catch() the promise see the failure instead of an absent-looking value.
   function storageGet(keys) {
+    try {
+      return Promise.resolve(storageGetNow(keys));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  function storageGetNow(keys) {
     const out = {};
     let list;
     let defaults = null;
@@ -127,7 +158,7 @@
       }
     });
 
-    return Promise.resolve(out);
+    return out;
   }
 
   // Native action methods return {"action","ok","reason"?} as JSON (see the RESULT
@@ -261,15 +292,15 @@
       // notification is the one that needs it).
       notificationsEnabled: () => Promise.resolve(A.notificationsEnabled ? !!A.notificationsEnabled() : true),
       openNotificationSettings: () => { if (A.openNotificationSettings) A.openNotificationSettings(); return Promise.resolve(); },
-      packageCount: () => Promise.resolve(A.appPackageCount ? A.appPackageCount() : 0),
-      list: () => { try { return Promise.resolve(JSON.parse(A.blockableApps ? A.blockableApps() : "[]")); } catch (e) { return Promise.resolve([]); } },
+      packageCount: () => { try { return Promise.resolve(A.appPackageCount ? A.appPackageCount() : 0); } catch (e) { return Promise.resolve(0); } },
+      list: () => { try { const apps = JSON.parse(A.blockableApps ? A.blockableApps() : "[]"); return Promise.resolve(Array.isArray(apps) ? apps : []); } catch (e) { return Promise.resolve([]); } },
       // "Display over other apps" — makes the block screen launch reliably.
       overlayEnabled: () => Promise.resolve(!!(A.overlayEnabled && A.overlayEnabled())),
       openOverlaySettings: () => { if (A.openOverlaySettings) A.openOverlaySettings(); return Promise.resolve(); },
       // Optional "background protection": an opt-in keep-alive foreground service
       // + battery-optimization exemption, for devices that freeze idle apps.
       keepAliveEnabled: () => Promise.resolve(!!(A.keepAliveEnabled && A.keepAliveEnabled())),
-      setKeepAlive: (on) => { if (A.setKeepAlive) A.setKeepAlive(!!on); return Promise.resolve(); },
+      setKeepAlive: (on) => (A.setKeepAlive ? settle([callNative(() => A.setKeepAlive(!!on))]) : Promise.resolve()),
       batteryUnrestricted: () => Promise.resolve(!!(A.batteryUnrestricted && A.batteryUnrestricted())),
       openBatterySettings: () => { if (A.openBatterySettings) A.openBatterySettings(); return Promise.resolve(); }
     },
@@ -281,15 +312,21 @@
     // AppBlockPolicy.isEnabled in Kotlin; only a stored `false` turns it off.
     blocking: {
       // Read RAW and decided exactly as AppBlockPolicy.bool() decides it: absent
-      // means ON; otherwise ON only when the value, with surrounding quotes
-      // trimmed, is "true" (any case). Going through parseValue would read a
+      // means ON; otherwise ON unless the value, with whitespace and
+      // surrounding quotes trimmed, is "false" (any case): it fails closed. Going through parseValue would read a
       // malformed value (e.g. from an imported backup) as absent, i.e. ON, while
       // Kotlin reads it as OFF — the dashboard would claim blocking that is not
       // happening.
       isEnabled: () => {
-        const raw = A.storageGet("appBlockingEnabled");
-        if (raw === null || raw === undefined) return Promise.resolve(true);
-        return Promise.resolve(String(raw).replace(/^"+|"+$/g, "").toLowerCase() === "true");
+        try { return readEnabled(); } catch (e) { return Promise.reject(e); }
+      },
+      // Resolves { key: boolean } decided exactly as Kotlin decides each key.
+      flags: (spec) => {
+        try {
+          const out = {};
+          Object.keys(spec).forEach((k) => { out[k] = readFlag(k, !!spec[k]); });
+          return Promise.resolve(out);
+        } catch (e) { return Promise.reject(e); }
       },
       enable: () => storageSet({ appBlockingEnabled: true }),
       disable: () => storageSet({ appBlockingEnabled: false }),
@@ -353,4 +390,26 @@
       get: () => Promise.resolve(appVersion())
     }
   };
+
+  // Every promise-returning appBlocking method returns a promise even when the
+  // bridge throws synchronously. State readers resolve a safe default (the
+  // permission is reported as not held; notifications as not blocked, matching
+  // an absent method); openers reject so the caller can say the action failed.
+  (function guardAppBlocking(ab) {
+    const fallbacks = {
+      accessibilityEnabled: false, consentGiven: false, overlayEnabled: false,
+      keepAliveEnabled: false, batteryUnrestricted: false, notificationsEnabled: true
+    };
+    Object.keys(ab).forEach((name) => {
+      const fn = ab[name];
+      if (typeof fn !== "function") return;
+      ab[name] = function () {
+        try {
+          return fn.apply(ab, arguments);
+        } catch (e) {
+          return name in fallbacks ? Promise.resolve(fallbacks[name]) : Promise.reject(e);
+        }
+      };
+    });
+  })(global.fitshield.appBlocking);
 })(typeof self !== "undefined" ? self : globalThis);

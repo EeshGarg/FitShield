@@ -24,6 +24,10 @@ class BlockActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
 
+    // One block event grants at most one unlock (see UnlockLatch). Survives
+    // recreation through onSaveInstanceState, reopens in onNewIntent.
+    private val unlockLatch = UnlockLatch()
+
     @Volatile private var brandId: String = ""
     @Volatile private var displayName: String = ""
     @Volatile private var category: String = ""
@@ -45,6 +49,7 @@ class BlockActivity : AppCompatActivity() {
         // bars and make both transparent (One UI weather style). Content clears
         // the bars via container padding (WindowInsetsSupport).
         readExtras(intent)
+        unlockLatch.restore(savedInstanceState?.getString(STATE_UNLOCK_RESULT))
 
         val assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -93,9 +98,16 @@ class BlockActivity : AppCompatActivity() {
         webView.loadUrl(WebViewSecurity.BLOCK_URL)
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        unlockLatch.snapshot()?.let { outState.putString(STATE_UNLOCK_RESULT, it) }
+    }
+
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
+        if (intent != null) setIntent(intent)   // recreation must re-read the NEWEST intent, not the first
         readExtras(intent)
+        unlockLatch.reset()   // a new app open is a new block event
         // A reused activity is still a fresh pause over a fresh app open, so the
         // once-only latch reopens with the new extras.
         recorded = false
@@ -191,13 +203,40 @@ class BlockActivity : AppCompatActivity() {
             .put("packageId", packageId)
             .put("unlockMinutes", AppBlockPolicy.unlockMinutes(this@BlockActivity))
             .put("timerSeconds", timerSeconds())
+            .put("passesLeftToday", gateLeft())
+            .put("nextPassAt", AppBlockPolicy.unlockGate(this@BlockActivity).nextAt)
             .toString()
 
-        /** "Open anyway": grant a temporary unlock and open the app. */
+        /**
+         * "Open anyway": grant a temporary unlock and open the app. Answers with
+         * JSON: {"ok":true,"passesLeftToday":n|null,"nextPassAt":ms}, or when the
+         * opt-in daily limit or cooldown refuses it, {"ok":false,"reason":
+         * "daily-limit"|"cooldown","resetsAt"|"availableAt":ms,...} and nothing is
+         * unlocked or reopened, so the block screen stays up.
+         */
         @JavascriptInterface
-        fun unlock(minutes: Int) {
-            AppBlockPolicy.unlock(this@BlockActivity, brandId, minutes)
-            runOnUiThread {
+        fun unlock(minutes: Int): String {
+            // Idempotent per block event: a double tap (or a retry) returns the
+            // first grant's answer and spends no further pass or ledger entry.
+            return unlockLatch.once({ JSONObject(it).optBoolean("ok", false) }) {
+                val verdict = AppBlockPolicy.unlock(this@BlockActivity, brandId, minutes)
+                val result = JSONObject()
+                    .put("ok", verdict.ok)
+                    .put("passesLeftToday", if (verdict.left < 0) JSONObject.NULL else verdict.left)
+                    .put("nextPassAt", verdict.nextAt)
+                if (!verdict.ok) {
+                    result.put("reason", verdict.reason)
+                    if (verdict.reason == "daily-limit") result.put("resetsAt", verdict.resetsAt)
+                    else result.put("availableAt", verdict.availableAt)
+                } else {
+                    runOnUiThread { reopenBlockedApp() }
+                }
+                result.toString()
+            }
+        }
+
+        private fun reopenBlockedApp() {
+            run {
                 // The blocked app was sent to the background before this screen
                 // was shown, so re-open it explicitly rather than relying on it
                 // sitting behind us. The temporary unlock keeps the service from
@@ -238,6 +277,12 @@ class BlockActivity : AppCompatActivity() {
         }
     }
 
+    /** Unlocks left today, or null (JSON null) when no daily limit is set. */
+    private fun gateLeft(): Any {
+        val left = AppBlockPolicy.unlockGate(this).left
+        return if (left < 0) JSONObject.NULL else left
+    }
+
     private fun timerSeconds(): Int {
         val raw = getSharedPreferences("fitshield", MODE_PRIVATE)
             .getString("timerSeconds", null)?.trim('"')
@@ -264,6 +309,7 @@ class BlockActivity : AppCompatActivity() {
     }
 
     companion object {
+        private const val STATE_UNLOCK_RESULT = "unlockResult"
         const val EXTRA_BRAND_ID = "brandId"
         const val EXTRA_DISPLAY_NAME = "displayName"
         const val EXTRA_CATEGORY = "category"

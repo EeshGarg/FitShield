@@ -77,6 +77,9 @@
   "warningBackButton": {
     "message": "Назад"
   },
+  "warningErrorHint": {
+    "message": "Нешто је пошло наопако при отварању сајта. Покушајте поново."
+  },
   "settingsTitle": {
     "message": "FitShield Подешавања"
   },
@@ -252,7 +255,7 @@
     "message": "Кораци"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "Резервна копија и враћање"
   },
   "exportSettingsButton": {
     "message": "Извези податке и подешавања"
@@ -544,5 +547,128 @@
   },
   "customSitesLimitReached": {
     "message": "Достигли сте ограничење од $1 сопствених сајтова. Уклоните један да бисте додали други."
+  },
+  "passLimitHeading": {
+    "message": "Ограничења пропусница"
+  },
+  "passDailyLimitLabel": {
+    "message": "Пропусница дневно"
+  },
+  "passDailyLimitHelp": {
+    "message": "Колико привремених пропусница можете узети сваког дана. 0 значи без ограничења."
+  },
+  "passCooldownLabel": {
+    "message": "Чекање између пропусница (минути)"
+  },
+  "passCooldownHelp": {
+    "message": "Минимално време између две пропуснице. 0 значи без чекања."
+  },
+  "passesLeftToday": {
+    "message": "Преостало пропусница данас: $1 од $2"
+  },
+  "passLimitReached": {
+    "message": "Искористили сте данашње пропуснице. Више их је доступно у $1."
+  },
+  "passCooldownActive": {
+    "message": "Следећа пропусница биће доступна у $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Искористили сте данашње пропуснице."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Следећа пропусница још није доступна."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield је укључен, али ово је ван ваших заказаних сати. Поново ће блокирати у следећем заказаном периоду."
+  },
+  "passLimitLoosenNote": {
+    "message": "Подизање или искључивање ограничења ступа на снагу у поноћ. Строжа ограничења важе одмах."
+  },
+  "passLimitPending": {
+    "message": "Ваше блаже ограничење ступа на снагу у $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ta promena nije mogla da se sačuva. Prikazuje se ono što je sačuvano."
+  },
+  "importNotCarriedTheme": {
+    "message": "Боје ваше теме нису могле да се пренесу."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Ваш распоред има више од једног прозора или само неке дане, што ова апликација не може да прати, па је блокирање укључено цео дан. Дневни прозор можете подесити у Распореду."
+  },
+  "androidUnlockFailed": {
+    "message": "Није могуће отворити апликацију. Покушајте поново."
+  },
+  "androidAppListShowing": {
+    "message": "Приказано $1 од $2. Претражите да бисте сузили листу."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield није могао да сачува датотеку резервне копије. Проверите да ли су преузимања дозвољена у овом прегледачу и покушајте поново."
+  },
+  "importCancelledNotice": {
+    "message": "Увоз је отказан. Ништа није промењено."
+  },
+  "confirmImportBackup": {
+    "message": "Вратити $1 подешавања из ове датотеке? Она замењују оно што је у овом профилу, а свака активна привремена пропусница и неодговорено питање „Да ли сте то припремили?“ биће обрисани. Ово се не може опозвати."
+  },
+  "diagValueResponding": {
+    "message": "Одговара"
+  },
+  "diagValueNotResponding": {
+    "message": "Не одговара"
+  },
+  "diagValueLoaded": {
+    "message": "Учитано"
+  },
+  "diagValueMissing": {
+    "message": "Недостаје"
+  },
+  "diagValueNone": {
+    "message": "Нема"
+  },
+  "diagValueError": {
+    "message": "Грешка: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Отвори страницу блокирања"
+  },
+  "diagWorkerDown": {
+    "message": "Позадинска услуга FitShield-а не одговара, па се ништа не блокира."
+  },
+  "diagAllGood": {
+    "message": "FitShield је инсталиран и ради. Редови испод показују шта тренутно ради."
+  },
+  "diagWorkerDownFix": {
+    "message": "Искључите FitShield и поново га укључите на страници проширења у прегледачу. Ако то не помогне, поново покрените прегледач."
+  },
+  "diagEngineDown": {
+    "message": "Део FitShield-а није учитан, па се ништа неће блокирати."
+  },
+  "diagDetails": {
+    "message": "Детаљи: $1"
+  },
+  "diagChecking": {
+    "message": "Провера…"
+  },
+  "diagNoResult": {
+    "message": "Нема резултата."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ би био прекинут — FitShield би уместо њега приказао страницу блокирања."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ није на листи блокирања — отворио би се нормално."
+  },
+  "diagCheckFailed": {
+    "message": "Није могуће проверити „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Позадинска услуга FitShield-а није одговорила: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield је одговорио, али је дијагностика непотпуна, па ова страница не може да потврди да ради. Притисните Освежи да бисте покушали поново."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Није могуће прочитати сачувана подешавања. Приказују се подразумевана."
   }
 }

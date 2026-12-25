@@ -16,12 +16,21 @@ How FitShield is built, verified and kept efficient. Governance lives in
 | Real-browser checks | `npm run validate:a11y`, `npm run validate:firefox` | CI always; locally where the browser is allowed to run |
 
 CI is [`.github/workflows/verify.yml`](.github/workflows/verify.yml) and runs on
-every push. In CI a skipped or suspended check counts as a failure, so a green
-CI run means every gate really ran. The Gate job (Node 22) saves the built
+every push. In CI a skipped or suspended check counts as a failure (the one
+exception is the docs-only path below), so a green CI run means every gate
+really ran. The Gate job (Node 22) saves the built
 `dist/chrome` and `dist/firefox` with a sha256 manifest, keyed on the inputs that
 determine the package; the real-browsers job restores them only if
 `.github/ci/dist-checksum.js verify` passes byte for byte, and otherwise rebuilds.
 `npm test` fails if a run changes a tracked file (`tools/lib/tree-guard.js`).
+
+### Docs-only pushes
+
+The Verify workflow starts with a cheap `Classify changes` job (plain git, `actions/checkout` only). If a push changed only documentation or reporting files (`docs/**`, `changelog/**`, `brand/**` text, `competitors/**`, `reports/**`, and any `*.md` outside `extension/`, `android/`, `FS Engine/` and `data/`), the full matrix is skipped. Only the `Docs and governance (docs-only change)` job runs, with the docs-claims, doc-links, doc-counts, governance, test-isolation and extension-synced tests plus the workflow self-check. In that case Gate (Node 22 and 24), Real browsers and Android debug APK show as skipped. That is expected. Do not read it as a missing run.
+
+The `Verified` job always reports and is the single check to merge on. It passes when `Classify changes` succeeded and either the docs job passed with the three full jobs skipped, or all three full jobs passed with the docs job skipped.
+
+Pull requests, manual dispatches and any push where the diff cannot be computed (force-push, all-zero or missing `before` sha, empty diff, shallow history) always run everything. A `*.md` under `extension/` or `android/` counts as code. The classifier is `.github/ci/classify-changes.js`, and its table test is in `test/ci-workflow.test.js`.
 
 ## The working loop
 
@@ -81,10 +90,43 @@ install. Every spawned browser is killed when its test process exits.
 - Put the time saved back into more verification and product improvement.
   Never trade away coverage or a release gate for speed.
 
+## Machine health and concurrency
+
+- Check free RAM against the machine's ceiling before a heavy run (full test
+  suite, browsers, Gradle); when it is exceeded, run single targeted tests and
+  let CI run the rest.
+- Concurrency is bounded and adaptive. Adding parallelism needs a measured
+  baseline, before/after numbers, cancellation and error handling and regression
+  tests; keep it sequential when that is faster or more reliable. Results are
+  recorded in [`docs/PARALLELISM.md`](docs/PARALLELISM.md).
+- Leave no idle daemons behind (Gradle, Kotlin, browsers, watchers); Gradle
+  residency is bounded in `android/gradle.properties`.
+- Scratch output stays inside the repo's ignored folders, never beside the
+  working copy. `/reports/` and `/competitors/` are ignored, local working notes.
+
+## Native Linux
+
+The toolchain (`npm test`, `npm run validate`, `npm run build`,
+`npm run build:android`) must run natively on Linux. CI's Linux jobs are the
+verification; where a Linux environment is available locally, run the same
+commands there. Path, line-ending and case-sensitivity assumptions that only
+hold on Windows are defects.
+
+## Experiments and automation surfaces
+
+- Alternative architectures are explored on isolated branches with reproducible
+  benchmarks. A finished experiment is archived by pushing the branch, verifying
+  it on the remote, then deleting the local copies.
+- Safe CLI, API and MCP automation surfaces may be added where they are
+  local-only. They never add network access, telemetry or permissions to the
+  product.
+- Architectural debt that blocks more advanced work is prioritised.
+
 ## Roles
 
 The operational roles are defined in [`.claude/agents/`](.claude/agents/):
-`efficiency-engineer` (cost of builds, tests and agent work), `storage-engineer`
+`breaker-engineer` (proactive adversarial testing),
+`efficiency-engineer` (cost of builds, tests, agent work and machine health), `storage-engineer`
 (repository and working-copy size), `git-historian` and `repository-historian`
 (prior art and institutional memory), alongside the engineering lanes in
 `CLAUDE.md` §4.

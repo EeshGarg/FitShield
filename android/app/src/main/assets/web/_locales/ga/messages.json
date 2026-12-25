@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Cuir do shuíomhanna féin leis agus díchumasaigh iad ina n-aonar."
   },
-  "popupScheduleLabel": {
-    "message": "Blocáil only during sceideald hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Úsáideach le haghaidh buiséid béilí, ordú déanach san oíche, nó uaireanta oibre."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blocáil resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 suíomhanna seachadta enabled."
@@ -114,7 +108,7 @@
     "message": "Téigh siar"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the suíomh. Please try again."
+    "message": "Chuaigh rud éigin cearr agus an suíomh á oscailt. Bain triail eile as le do thoil."
   },
   "settingsTitle": {
     "message": "FitShield Socruithe"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blocáil de réir tíre"
-  },
-  "blockByCountryHint": {
-    "message": "Cuardaigh by tír name or code, e.g. \"United\" or \"US\". Enabling a tír blocáils every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Cuardaigh tíortha…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Easpórtáil sonraí agus socruithe"
@@ -619,5 +607,131 @@
   },
   "customSitesLimitReached": {
     "message": "Tá teorainn $1 suíomh saincheaptha sroichte agat. Bain ceann amach chun ceann eile a chur leis."
+  },
+  "passLimitHeading": {
+    "message": "Teorainneacha pas"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pasanna in aghaidh an lae"
+  },
+  "passDailyLimitHelp": {
+    "message": "Cé mhéad pas sealadach is féidir leat a ghlacadh gach lá. Ciallaíonn 0 gan teorainn."
+  },
+  "passCooldownLabel": {
+    "message": "Fanacht idir pasanna (nóiméad)"
+  },
+  "passCooldownHelp": {
+    "message": "An t-am íosta idir dhá phas. Ciallaíonn 0 gan fanacht."
+  },
+  "passesLeftToday": {
+    "message": "Pasanna fágtha inniu: $1 as $2"
+  },
+  "passLimitReached": {
+    "message": "D'úsáid tú pasanna an lae inniu. Beidh tuilleadh ar fáil ag $1."
+  },
+  "passCooldownActive": {
+    "message": "Beidh an chéad phas eile ar fáil ag $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "D'úsáid tú pasanna an lae inniu."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Níl an chéad phas eile ar fáil go fóill."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "Tá FitShield ar siúl, ach tá sé seo lasmuigh de do chuid uaireanta sceidealta. Blocálfaidh sé arís i do chéad fhuinneog sceidealta eile."
+  },
+  "passLimitLoosenNote": {
+    "message": "Tagann méadú teorann nó múchadh teorann i bhfeidhm ag meán oíche. Baineann teorainneacha níos déine i bhfeidhm láithreach."
+  },
+  "passLimitPending": {
+    "message": "Tiocfaidh do theorainn níos scaoilte i bhfeidhm ag $1."
+  },
+  "saveFailedNotice": {
+    "message": "Níorbh fhéidir an t-athrú sin a shábháil. Á thaispeáint an méid atá sábháilte."
+  },
+  "importNotCarriedTheme": {
+    "message": "Níorbh fhéidir dathanna do théama a aistriú."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Tá níos mó ná fuinneog amháin nó laethanta áirithe amháin i d’sceideal, rud nach féidir leis an aip seo a leanúint, mar sin tá blocáil ar siúl an lá ar fad. Is féidir leat fuinneog laethúil a shocrú in Sceideal."
+  },
+  "androidUnlockFailed": {
+    "message": "Níorbh fhéidir an aip a oscailt. Bain triail eile as."
+  },
+  "androidAppListShowing": {
+    "message": "Ag taispeáint $1 as $2. Cuardaigh chun an liosta a chúngú."
+  },
+  "exportErrorNotice": {
+    "message": "Níorbh fhéidir le FitShield an comhad cúltaca a shábháil. Seiceáil go bhfuil íoslódálacha ceadaithe sa bhrabhsálaí seo, ansin bain triail eile as."
+  },
+  "importCancelledNotice": {
+    "message": "Cealaíodh an t-allmhairiú. Níor athraíodh aon rud."
+  },
+  "confirmImportBackup": {
+    "message": "An bhfuil tú ag iarraidh $1 socruithe a athchóiriú ón gcomhad seo? Cuireann siad ionad an méid atá ar an bpróifíl seo, agus glanfar aon phas sealadach gníomhach agus aon cheist «ar chócaráil tú é?» gan freagra. Ní féidir é seo a chur ar ceal."
+  },
+  "diagValueResponding": {
+    "message": "Ag freagairt"
+  },
+  "diagValueNotResponding": {
+    "message": "Gan freagairt"
+  },
+  "diagValueLoaded": {
+    "message": "Luchtaithe"
+  },
+  "diagValueMissing": {
+    "message": "Ar iarraidh"
+  },
+  "diagValueNone": {
+    "message": "Aon cheann"
+  },
+  "diagValueError": {
+    "message": "Earráid: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Oscail an leathanach blocála"
+  },
+  "diagWorkerDown": {
+    "message": "Níl seirbhís chúlra FitShield ag freagairt, mar sin níl aon rud á bhlocáil."
+  },
+  "diagAllGood": {
+    "message": "Tá FitShield suiteáilte agus ag rith. Taispeánann na sraitheanna thíos cad atá á dhéanamh aige anois."
+  },
+  "diagWorkerDownFix": {
+    "message": "Casadh FitShield as agus ar ais air ó leathanach eisínteachtaí do bhrabhsálaí. Mura gcabhraíonn sin, atosaigh do bhrabhsálaí."
+  },
+  "diagEngineDown": {
+    "message": "Níor luchtaíodh cuid de FitShield, mar sin ní bhlocálfar aon rud."
+  },
+  "diagDetails": {
+    "message": "Mionsonraí: $1"
+  },
+  "diagChecking": {
+    "message": "Á sheiceáil…"
+  },
+  "diagNoResult": {
+    "message": "Gan toradh."
+  },
+  "diagTestBlocked": {
+    "message": "Bheadh “$1” idirbhriste — thaispeánfadh FitShield an leathanach blocála ina ionad."
+  },
+  "diagTestOpen": {
+    "message": "Níl “$1” ar an liosta blocála — d'osclódh sé go hiondúil."
+  },
+  "diagCheckFailed": {
+    "message": "Níorbh fhéidir “$1” a sheiceáil: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Níor fhreagair seirbhís chúlra FitShield: $1"
+  },
+  "backupHeading": {
+    "message": "Cúltaca agus athchóiriú"
+  },
+  "diagIncomplete": {
+    "message": "D'fhreagair FitShield, ach tá an diagnóisic neamhiomlán, mar sin ní féidir leis an leathanach seo a dheimhniú go bhfuil sé ag obair. Brúigh Athnuaigh chun triail eile a bhaint as."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Níorbh fhéidir do shocruithe sábháilte a léamh. Á dtaispeáint na réamhshocruithe."
   }
 }

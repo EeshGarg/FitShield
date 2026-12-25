@@ -52,6 +52,11 @@
   // either corrupt or hostile, and parsing it would be the first thing to hurt.
   const MAX_BYTES = 2 * 1024 * 1024;
 
+  /** Pure: true when a file of `size` bytes is within the import limit (check BEFORE reading it). */
+  function checkFileSize(size) {
+    return Number.isFinite(size) && size >= 0 && size <= MAX_BYTES;
+  }
+
   // Everything FitShield owns and is worth carrying between installs. An
   // allowlist rather than a blocklist: a key nobody here recognises is dropped
   // instead of being written into the store the worker reads.
@@ -62,6 +67,8 @@
     "enabled",
     "timerSeconds",
     "passDurationMinutes",
+    "passDailyLimit",
+    "passCooldownMinutes",
     "frictionProfile",
     "askIntent",
     "repeatFrictionEnabled",
@@ -127,6 +134,11 @@
   //   repeatHistory     — a short-lived, device-local behavioural window.
   //   recentAlternatives / dismissedAlternatives — rotation state, not settings.
   //   pendingAlternatives, lastSeenVersion, recapDismissedFor — install-local.
+  //
+  // `passLedger` (when passes were granted today, for the opt-in daily limit) is
+  // in neither list. It is not DURABLE, so a file can never carry or inject it,
+  // and it is not EXCLUDED, so applyImport does not remove it: an import must not
+  // wipe today's count, or Replace would be a one-click bypass of the limit.
   const EXCLUDED_KEYS = [
     "passes",
     "siteBypasses",
@@ -138,12 +150,28 @@
     "recapDismissedFor"
   ];
 
+  const PASS_LEDGER_KEY = "passLedger";
+  const PASS_LIMIT_ENFORCED_KEY = "passLimitEnforced";
+  const PASS_LIMIT_PENDING_KEY = "passLimitPending";
+
   const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
   // How many settings the imported FILE carried, carried alongside the
   // normalized result. A symbol so that Object.keys, JSON.stringify and
   // chrome.storage.local.set all step straight over it.
   const SOURCE_COUNT = Symbol("fitshield.backup.sourceCount");
+  // Settings the file carried that this build cannot represent exactly (never written, never counted).
+  const NOT_CARRIED = Symbol("fitshield.backup.notCarried");
+
+  // Android's `themeColors` ({bg, panel, text, accent, radius}) is not a durable key here, but it
+  // is read on import and mapped onto the extension's `theme` object (normalizeImported).
+  const CROSS_PLATFORM_KEYS = ["themeColors"];
+  // Android's untouched light/dark presets: a themeColors equal to one is just "the default look",
+  // which `themeMode` already carries, so it is not written as a custom theme.
+  const ANDROID_THEME_PRESETS = [
+    { bg: "#0d1117", panel: "#161c25" },
+    { bg: "#f5f7fa", panel: "#ffffff" }
+  ];
 
   function isPlainObject(value) {
     return !!value && typeof value === "object" && !Array.isArray(value);
@@ -298,7 +326,7 @@
     }
 
     const known = Object.keys(settings).filter(
-      (key) => DURABLE_KEYS.includes(key) && !EXCLUDED_KEYS.includes(key)
+      (key) => (DURABLE_KEYS.includes(key) || CROSS_PLATFORM_KEYS.includes(key)) && !EXCLUDED_KEYS.includes(key)
     );
 
     if (known.length === 0) {
@@ -426,6 +454,47 @@
     // adopting those would let a two-key backup overwrite the current profile's
     // schedule, passes and statistics.
     const keys = new Set(Object.keys(settings));
+    const notCarried = [];
+    let uncounted = 0;
+
+    // Android writes `theme` as a short text and its colours as `themeColors`; this build stores
+    // an object. A non-object `theme` would normalize to {} and wipe the user's own theme, so it
+    // is left out and reported instead of being counted as restored.
+    if (keys.has("theme") && !isPlainObject(settings.theme)) {
+      keys.delete("theme");
+      notCarried.push("theme");
+      uncounted += 1;
+    }
+
+    let mappedTheme = null;
+
+    if (keys.has("themeColors")) {
+      keys.delete("themeColors");
+      const colors = isPlainObject(settings.themeColors) ? settings.themeColors : {};
+      const hex = (v) => (typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v.trim()) ? v.trim().toLowerCase() : null);
+      const isPreset = ANDROID_THEME_PRESETS.some(
+        (preset) => hex(colors.bg) === preset.bg && (colors.panel === undefined || hex(colors.panel) === preset.panel)
+      );
+      const candidate = core.normalizeTheme({
+        bg: colors.bg,
+        panel: colors.panel,
+        text: colors.text,
+        accent: colors.accent,
+        radius: colors.radius
+      });
+
+      if (isPlainObject(settings.theme)) {
+        notCarried.push("themeColors");
+        uncounted += 1;
+      } else if (isPreset) {
+        uncounted += 1;
+      } else if (candidate.bg) {
+        mappedTheme = candidate;
+      } else {
+        notCarried.push("themeColors");
+        uncounted += 1;
+      }
+    }
 
     // …with one exception per legacy translation: a key the migration DERIVED
     // from something the file carried belongs to that file's data, and dropping
@@ -456,11 +525,36 @@
       }
     });
 
+    // Presentation keys core.readSettings does not know are copied raw by the
+    // loop above. Validate each to the type and range the page that writes it
+    // uses; an invalid value is dropped (never stored, never replaced by a
+    // default), so the importing profile keeps whatever it already has.
+    const PASS_THROUGH = {
+      uiLanguage: (v) => typeof v === "string" && (v === "" || v === "system" || /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v)),
+      currency: (v) => typeof v === "string" && (v === "" || /^[A-Za-z]{3}$/.test(v)),
+      avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e6,
+      avgMealCalories: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e5,
+      mealStatsCustomized: (v) => typeof v === "boolean",
+      cardOrder: (v) =>
+        Array.isArray(v) && v.length <= 64 &&
+        v.every((id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id))
+    };
+
+    Object.keys(PASS_THROUGH).forEach((key) => {
+      if (Object.prototype.hasOwnProperty.call(out, key) && !PASS_THROUGH[key](out[key])) {
+        delete out[key];
+      }
+    });
+
     // Custom alternatives are re-validated individually: a hostile entry is
     // dropped rather than allowed to reach the renderer, and duplicate ids are
     // re-issued so deleting one entry cannot delete several.
     if (Object.prototype.hasOwnProperty.call(settings, "customAlternatives")) {
       out.customAlternatives = withUniqueIds(core.normalizeCustomAlternatives(settings.customAlternatives));
+    }
+
+    if (mappedTheme) {
+      out.theme = mappedTheme;
     }
 
     out[core.SCHEMA_KEY] = core.SCHEMA_VERSION;
@@ -474,9 +568,10 @@
     Object.defineProperty(out, SOURCE_COUNT, {
       // The marker is FitShield's bookkeeping even when the file carried one,
       // so it is not one of "your settings" in either direction.
-      value: Object.keys(settings).filter((key) => key !== core.SCHEMA_KEY).length,
+      value: Math.max(0, Object.keys(settings).filter((key) => key !== core.SCHEMA_KEY).length - uncounted),
       enumerable: false
     });
+    Object.defineProperty(out, NOT_CARRIED, { value: notCarried, enumerable: false });
 
     return out;
   }
@@ -534,13 +629,105 @@
    * Returns the count of the user's settings restored.
    */
   async function applyImport(settings) {
-    // Clear the install-local keys a restore should not inherit — most
+    // An imported limit or cooldown goes through the same rule as any other
+    // change: stricter values apply now, looser ones are held until the next
+    // local midnight (passLimitPending). A file can never carry the pending or
+    // enforced record itself (neither is a DURABLE key).
+    const toWrite = { ...settings };
+    let pendingToWrite = null;
+    const core = getCore();
+    const hasLimitKey = "passDailyLimit" in toWrite || "passCooldownMinutes" in toWrite;
+
+    if (hasLimitKey && core && typeof core.resolvePassLimits === "function") {
+      const current = await chrome.storage.local.get([
+        "passDailyLimit",
+        "passCooldownMinutes",
+        PASS_LIMIT_ENFORCED_KEY,
+        PASS_LIMIT_PENDING_KEY
+      ]);
+      const now = Date.now();
+      const settled = core.resolvePassLimits({
+        stored: current,
+        enforced: current[PASS_LIMIT_ENFORCED_KEY],
+        pending: current[PASS_LIMIT_PENDING_KEY],
+        now
+      });
+      const given = (value) => typeof value === "number" && Number.isFinite(value);
+      const result = core.resolvePassLimits({
+        stored: {
+          passDailyLimit: given(toWrite.passDailyLimit) ? toWrite.passDailyLimit : settled.effective.passDailyLimit,
+          passCooldownMinutes: given(toWrite.passCooldownMinutes)
+            ? toWrite.passCooldownMinutes
+            : settled.effective.passCooldownMinutes
+        },
+        enforced: settled.effective,
+        pending: settled.pending,
+        now,
+        explicit: { limit: given(toWrite.passDailyLimit), cooldown: given(toWrite.passCooldownMinutes) }
+      });
+
+      toWrite.passDailyLimit = result.effective.passDailyLimit;
+      toWrite.passCooldownMinutes = result.effective.passCooldownMinutes;
+      toWrite[PASS_LIMIT_ENFORCED_KEY] = { ...result.effective };
+      pendingToWrite = result.pending;
+      if (pendingToWrite) {
+        toWrite[PASS_LIMIT_PENDING_KEY] = pendingToWrite;
+      }
+    }
+
+    // A stale pending change is dropped BEFORE the new limits are written: a crash
+    // between the two leaves the old limit, never a new limit beside a stale
+    // loosening that would win at midnight. It is derived limit state, not user
+    // data, so losing it on a rejected write only means the loosening is re-asked.
+    if (!toWrite[PASS_LIMIT_PENDING_KEY] && toWrite[PASS_LIMIT_ENFORCED_KEY]) {
+      await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
+    }
+
+    // WRITE FIRST for everything else. Nothing is removed until the new settings are safely stored,
+    // so a rejected write (quota, storage fault) leaves the user's passes and
+    // every existing setting exactly as they were.
+    await chrome.storage.local.set(toWrite);
+
+    // Only now clear the install-local keys a restore should not inherit (most
     // importantly any active pass, which would otherwise unblock a site the user
-    // is not currently looking at. The caller is expected to have said so.
-    await chrome.storage.local.remove(EXCLUDED_KEYS);
-    await chrome.storage.local.set(settings);
+    // is not looking at) in one removal call.
+    const doomed = EXCLUDED_KEYS.filter((key) => !(key in toWrite));
+    if (doomed.length > 0) {
+      try {
+        await chrome.storage.local.remove(doomed);
+      } catch (error) {
+        const detail = error && error.message ? error.message : String(error);
+        const failure = new Error(
+          "Your settings were restored, but the old passes and temporary state could not be cleared (" + detail + "). Import again to finish."
+        );
+        failure.settingsWritten = true;
+        failure.restored = restoredCount(settings);
+        throw failure;
+      }
+    }
 
     return restoredCount(settings);
+  }
+
+  /**
+   * Erase every FitShield key EXCEPT the pass ledger ("Reset everything").
+   * `storage.local.clear()` would take today's grant record with it, and a reset
+   * would then be a one-click way past the daily pass limit. Only uninstalling
+   * clears the ledger. The limit and cooldown SETTINGS are ordinary settings and
+   * do reset. A failed removal leaves what it could not erase, never half a ledger.
+   */
+  async function resetAll() {
+    // Remove every key except the ledger, rather than clear() then restore it:
+    // there is no instant at which the ledger is absent from storage, so a
+    // failed write or a worker killed midway cannot refund the day's passes.
+    // Resetting also turns the limit and cooldown off (and drops any pending
+    // change): an explicit, separately confirmed, destructive action.
+    const all = await chrome.storage.local.get(null);
+    const doomed = Object.keys(all || {}).filter((key) => key !== PASS_LEDGER_KEY);
+
+    if (doomed.length > 0) {
+      await chrome.storage.local.remove(doomed);
+    }
   }
 
   /**
@@ -554,11 +741,26 @@
     return applyImport(normalizeImported(parseBackup(text)));
   }
 
+  /**
+   * Pure: the settings a validated import could not carry exactly (for example Android's text
+   * `theme`), so a surface can say so instead of implying everything was restored.
+   */
+  function notCarried(settings) {
+    return isPlainObject(settings) && Array.isArray(settings[NOT_CARRIED]) ? settings[NOT_CARRIED].slice() : [];
+  }
+
+  /** importFromText that also says what was not carried: { count, notCarried }. */
+  async function importFromTextDetailed(text) {
+    const settings = normalizeImported(parseBackup(text));
+    return { count: await applyImport(settings), notCarried: notCarried(settings) };
+  }
+
   const api = {
     FILE_NAME,
     BACKUP_TYPE,
     SCHEMA_VERSION,
     MAX_BYTES,
+    checkFileSize,
     DURABLE_KEYS,
     EXCLUDED_KEYS,
     collectBackup,
@@ -567,8 +769,11 @@
     normalizeImported,
     withUniqueIds,
     restoredCount,
+    notCarried,
+    importFromTextDetailed,
     downloadBackup,
     applyImport,
+    resetAll,
     importFromText
   };
 

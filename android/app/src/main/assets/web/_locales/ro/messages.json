@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Adaugă propriile site-uri și dezactivează-le individual."
   },
-  "popupScheduleLabel": {
-    "message": "Blochează only during programd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Util pentru bugete de mese, comenzi târzii noaptea sau program de lucru."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blocare resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 site-uri de livrare enabled."
@@ -112,6 +106,9 @@
   },
   "warningBackButton": {
     "message": "Înapoi"
+  },
+  "warningErrorHint": {
+    "message": "A apărut o problemă la deschiderea site-ului. Încercați din nou."
   },
   "settingsTitle": {
     "message": "FitShield Setări"
@@ -322,9 +319,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Exportă datele și setările"
@@ -616,5 +610,131 @@
   },
   "customSitesLimitReached": {
     "message": "Ai atins limita de $1 site-uri personalizate. Elimină unul pentru a adăuga altul."
+  },
+  "passLimitHeading": {
+    "message": "Limite pentru permise"
+  },
+  "passDailyLimitLabel": {
+    "message": "Permise pe zi"
+  },
+  "passDailyLimitHelp": {
+    "message": "Câte permise temporare poți lua în fiecare zi. 0 înseamnă fără limită."
+  },
+  "passCooldownLabel": {
+    "message": "Așteptare între permise (minute)"
+  },
+  "passCooldownHelp": {
+    "message": "Timpul minim între două permise. 0 înseamnă fără așteptare."
+  },
+  "passesLeftToday": {
+    "message": "Permise rămase azi: $1 din $2"
+  },
+  "passLimitReached": {
+    "message": "Ai folosit permisele de azi. Mai multe vor fi disponibile la $1."
+  },
+  "passCooldownActive": {
+    "message": "Următorul permis va fi disponibil la $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Ai folosit permisele de azi."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Următorul permis nu este încă disponibil."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield este pornit, dar acesta este în afara orelor tale programate. Va bloca din nou în următoarea fereastră programată."
+  },
+  "passLimitLoosenNote": {
+    "message": "Creșterea sau dezactivarea unei limite se aplică de la miezul nopții. Limitele mai stricte se aplică imediat."
+  },
+  "passLimitPending": {
+    "message": "Limita ta mai relaxată se va aplica la $1."
+  },
+  "saveFailedNotice": {
+    "message": "Nu s-a putut salva modificarea. Se afișează ce este salvat."
+  },
+  "importNotCarriedTheme": {
+    "message": "Culorile temei tale nu au putut fi transferate."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Programul tău are mai multe intervale sau doar anumite zile, ceea ce această aplicație nu poate urma, așa că blocarea este activă toată ziua. Poți seta un interval zilnic în Program."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplicația nu a putut fi deschisă. Încearcă din nou."
+  },
+  "androidAppListShowing": {
+    "message": "Se afișează $1 din $2. Caută pentru a restrânge lista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nu a putut salva fișierul de rezervă. Verifică dacă descărcările sunt permise în acest browser și încearcă din nou."
+  },
+  "importCancelledNotice": {
+    "message": "Importul a fost anulat. Nu s-a modificat nimic."
+  },
+  "confirmImportBackup": {
+    "message": "Restaurezi $1 setări din acest fișier? Ele înlocuiesc ce există în acest profil, iar orice permisiune temporară activă și orice întrebare „Ai făcut-o?” fără răspuns vor fi șterse. Acțiunea nu poate fi anulată."
+  },
+  "diagValueResponding": {
+    "message": "Răspunde"
+  },
+  "diagValueNotResponding": {
+    "message": "Nu răspunde"
+  },
+  "diagValueLoaded": {
+    "message": "Încărcat"
+  },
+  "diagValueMissing": {
+    "message": "Lipsă"
+  },
+  "diagValueNone": {
+    "message": "Niciuna"
+  },
+  "diagValueError": {
+    "message": "Eroare: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Deschide pagina de blocare"
+  },
+  "diagWorkerDown": {
+    "message": "Serviciul de fundal al FitShield nu răspunde, așa că nu se blochează nimic."
+  },
+  "diagAllGood": {
+    "message": "FitShield este instalat și rulează. Rândurile de mai jos arată ce face acum."
+  },
+  "diagWorkerDownFix": {
+    "message": "Dezactivează FitShield și activează-l din nou din pagina de extensii a browserului. Dacă nu ajută, repornește browserul."
+  },
+  "diagEngineDown": {
+    "message": "O parte din FitShield nu s-a încărcat, așa că nu se va bloca nimic."
+  },
+  "diagDetails": {
+    "message": "Detalii: $1"
+  },
+  "diagChecking": {
+    "message": "Se verifică…"
+  },
+  "diagNoResult": {
+    "message": "Niciun rezultat."
+  },
+  "diagTestBlocked": {
+    "message": "„$1” ar fi întrerupt — FitShield ar afișa în schimb pagina de blocare."
+  },
+  "diagTestOpen": {
+    "message": "„$1” nu este în lista de blocare — s-ar deschide normal."
+  },
+  "diagCheckFailed": {
+    "message": "Nu s-a putut verifica „$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Serviciul de fundal al FitShield nu a răspuns: $1"
+  },
+  "backupHeading": {
+    "message": "Copiere de rezervă și restaurare"
+  },
+  "diagIncomplete": {
+    "message": "FitShield a răspuns, dar diagnosticarea este incompletă, așa că această pagină nu poate confirma că funcționează. Apasă Reîmprospătează pentru a încerca din nou."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Setările salvate nu au putut fi citite. Se afișează setările implicite."
   }
 }

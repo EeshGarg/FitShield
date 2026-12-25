@@ -77,6 +77,9 @@
   "warningBackButton": {
     "message": "Назад"
   },
+  "warningErrorHint": {
+    "message": "Під час відкриття сайта сталася помилка. Спробуйте ще раз."
+  },
   "settingsTitle": {
     "message": "FitShield Налаштування"
   },
@@ -252,7 +255,7 @@
     "message": "Кроки"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "Резервне копіювання та відновлення"
   },
   "exportSettingsButton": {
     "message": "Експортувати дані та налаштування"
@@ -544,5 +547,128 @@
   },
   "customSitesLimitReached": {
     "message": "Ви досягли ліміту в $1 власних сайтів. Видаліть один, щоб додати інший."
+  },
+  "passLimitHeading": {
+    "message": "Ліміти пропусків"
+  },
+  "passDailyLimitLabel": {
+    "message": "Пропусків на день"
+  },
+  "passDailyLimitHelp": {
+    "message": "Скільки тимчасових пропусків можна брати щодня. 0 означає без обмежень."
+  },
+  "passCooldownLabel": {
+    "message": "Очікування між пропусками (хвилини)"
+  },
+  "passCooldownHelp": {
+    "message": "Мінімальний час між двома пропусками. 0 означає без очікування."
+  },
+  "passesLeftToday": {
+    "message": "Залишилось пропусків сьогодні: $1 з $2"
+  },
+  "passLimitReached": {
+    "message": "Ви використали сьогоднішні пропуски. Більше буде доступно о $1."
+  },
+  "passCooldownActive": {
+    "message": "Наступний пропуск буде доступний о $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Ви використали сьогоднішні пропуски."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Наступний пропуск ще недоступний."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield увімкнено, але зараз поза вашими запланованими годинами. Він знову блокуватиме в наступному запланованому проміжку."
+  },
+  "passLimitLoosenNote": {
+    "message": "Підвищення або вимкнення ліміту набуває чинності опівночі. Суворіші ліміти діють одразу."
+  },
+  "passLimitPending": {
+    "message": "Ваш м’якший ліміт набуде чинності о $1."
+  },
+  "saveFailedNotice": {
+    "message": "Не вдалося зберегти цю зміну. Показано те, що збережено."
+  },
+  "importNotCarriedTheme": {
+    "message": "Не вдалося перенести кольори вашої теми."
+  },
+  "importNotCarriedSchedule": {
+    "message": "У вашому розкладі більше одного вікна або лише деякі дні, а цей застосунок так не вміє, тому блокування ввімкнено на весь день. Щоденне вікно можна задати в розділі «Розклад»."
+  },
+  "androidUnlockFailed": {
+    "message": "Не вдалося відкрити застосунок. Спробуйте ще раз."
+  },
+  "androidAppListShowing": {
+    "message": "Показано $1 з $2. Скористайтеся пошуком, щоб звузити список."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield не зміг зберегти файл резервної копії. Перевірте, чи дозволено завантаження в цьому браузері, і спробуйте ще раз."
+  },
+  "importCancelledNotice": {
+    "message": "Імпорт скасовано. Нічого не змінено."
+  },
+  "confirmImportBackup": {
+    "message": "Відновити налаштування ($1) із цього файлу? Вони замінять те, що є в цьому профілі, а будь-який активний тимчасовий пропуск і запитання «Ви це приготували?», що залишилося без відповіді, буде очищено. Цю дію неможливо скасувати."
+  },
+  "diagValueResponding": {
+    "message": "Відповідає"
+  },
+  "diagValueNotResponding": {
+    "message": "Не відповідає"
+  },
+  "diagValueLoaded": {
+    "message": "Завантажено"
+  },
+  "diagValueMissing": {
+    "message": "Відсутній"
+  },
+  "diagValueNone": {
+    "message": "Немає"
+  },
+  "diagValueError": {
+    "message": "Помилка: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Відкрити сторінку блокування"
+  },
+  "diagWorkerDown": {
+    "message": "Фонова служба FitShield не відповідає, тому нічого не блокується."
+  },
+  "diagAllGood": {
+    "message": "FitShield установлено й запущено. Рядки нижче показують, що він робить зараз."
+  },
+  "diagWorkerDownFix": {
+    "message": "Вимкніть FitShield і знову ввімкніть його на сторінці розширень браузера. Якщо це не допоможе, перезапустіть браузер."
+  },
+  "diagEngineDown": {
+    "message": "Частина FitShield не завантажилась, тому нічого не буде блокуватися."
+  },
+  "diagDetails": {
+    "message": "Докладніше: $1"
+  },
+  "diagChecking": {
+    "message": "Перевірка…"
+  },
+  "diagNoResult": {
+    "message": "Немає результату."
+  },
+  "diagTestBlocked": {
+    "message": "Сайт «$1» було б перервано — натомість FitShield показав би сторінку блокування."
+  },
+  "diagTestOpen": {
+    "message": "Сайту «$1» немає у списку блокування — він відкрився б як звичайно."
+  },
+  "diagCheckFailed": {
+    "message": "Не вдалося перевірити «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Фонова служба FitShield не відповіла: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield відповів, але діагностика неповна, тому ця сторінка не може підтвердити, що він працює. Натисніть «Оновити», щоб спробувати ще раз."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Не вдалося прочитати збережені налаштування. Показано налаштування за замовчуванням."
   }
 }

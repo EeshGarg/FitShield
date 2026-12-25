@@ -91,6 +91,9 @@ const timerSecondsInput = document.getElementById("timerSeconds");
 const passDurationSlider = document.getElementById("passDurationSlider");
 const passDurationDisplay = document.getElementById("passDurationDisplay");
 const passDurationMinutesInput = document.getElementById("passDurationMinutes");
+const passDailyLimitInput = document.getElementById("passDailyLimit");
+const passCooldownMinutesInput = document.getElementById("passCooldownMinutes");
+const passLimitPendingNote = document.getElementById("passLimitPendingNote");
 const allBlocklistsEnabledInput = document.getElementById("allBlocklistsEnabled");
 const deliverySitesEnabledInput = document.getElementById("deliverySitesEnabled");
 const fastFoodSitesEnabledInput = document.getElementById("fastFoodSitesEnabled");
@@ -185,7 +188,9 @@ function applyAccentContrast(root, theme) {
 }
 
 function applyTheme(theme) {
-  const mergedTheme = buildTheme(theme);
+  // Render the validated, readable theme. The colour inputs and storage keep the
+  // user's own values: this result is never written back.
+  const mergedTheme = buildTheme(core.normalizeTheme(theme));
   const root = document.documentElement;
 
   root.style.setProperty("--bg", mergedTheme.bg);
@@ -240,10 +245,28 @@ function buildThemeForMode(mode, baseTheme = {}) {
   });
 }
 
+// A theme write that fails must not leave the page wearing colours the next
+// open will not have: put the stored theme back and say so.
+async function persistTheme(partial) {
+  try {
+    await chrome.storage.local.set(partial);
+    return true;
+  } catch (error) {
+    console.error("Failed to save the theme:", error);
+    try {
+      await loadTheme();
+    } catch (reloadError) {
+      // Storage is unreadable too; the notice below is still true.
+    }
+    setRepeatableNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    return false;
+  }
+}
+
 async function saveTheme() {
   const theme = readThemeFromInputs();
   applyTheme(theme);
-  await chrome.storage.local.set({ theme });
+  await persistTheme({ theme });
 }
 
 function applyThemeMode(mode) {
@@ -269,7 +292,7 @@ async function setThemeMode(mode) {
   populateInputs(theme);
   applyTheme(theme);
   applyThemeMode(normalizedMode);
-  await chrome.storage.local.set({ theme, themeMode: normalizedMode });
+  await persistTheme({ theme, themeMode: normalizedMode });
 }
 
 async function loadTheme() {
@@ -369,6 +392,16 @@ function setNotice(message) {
   blocklistNotice.textContent = message;
 }
 
+// A live region only speaks when its text changes, so the same failure twice in
+// a row (two colour drags, then a mode button) would be silent the second time.
+// Alternating a trailing no-break space makes every failure a fresh announcement.
+let repeatNoticeFlip = false;
+
+function setRepeatableNotice(message) {
+  repeatNoticeFlip = !repeatNoticeFlip;
+  blocklistNotice.textContent = repeatNoticeFlip ? message : message + "\u00a0";
+}
+
 function getSearchableText(site) {
   return [
     site.label,
@@ -438,6 +471,7 @@ function createSiteRow(site, category) {
     removeButton.type = "button";
     removeButton.className = "secondary";
     removeButton.textContent = t("removeButton");
+    removeButton.setAttribute("aria-label", `${t("removeButton")}: ${site.label || site.domain}`);
     removeButton.dataset.removeDomain = site.domain;
     controls.appendChild(removeButton);
   }
@@ -524,6 +558,42 @@ function updateBlockingControls(state) {
   passDurationSlider.value = normalizePassDurationMinutes(passDurationMinutes);
   passDurationMinutesInput.value = normalizePassDurationMinutes(passDurationMinutes);
   setPassDisplay(normalizePassDurationMinutes(passDurationMinutes));
+  // Opt-in pass limits. Both read as 0 (off) when the state predates them.
+  // Never overwrite a field the user is typing in: a refresh triggered by
+  // another save would otherwise replace half-typed digits.
+  if (document.activeElement !== passDailyLimitInput) {
+    passDailyLimitInput.value = core.normalizePassDailyLimit(state.passDailyLimit);
+  }
+  if (document.activeElement !== passCooldownMinutesInput) {
+    passCooldownMinutesInput.value = core.normalizePassCooldownMinutes(state.passCooldownMinutes);
+  }
+  renderPassLimitPending(state.passLimitPending);
+}
+
+// A looser limit is stored by the worker and applied at the next local midnight;
+// until then the inputs show the limit that is really in force and this note
+// says when the new one starts.
+function formatPassLimitTime(ms) {
+  const options = { hour: "numeric", minute: "2-digit" };
+  const language = typeof getActiveLanguage === "function" ? getActiveLanguage() : "";
+
+  try {
+    return new Date(Number(ms) || 0).toLocaleTimeString(language || [], options);
+  } catch (error) {
+    return new Date(Number(ms) || 0).toLocaleTimeString([], options);
+  }
+}
+
+function renderPassLimitPending(pending) {
+  if (!passLimitPendingNote) {
+    return;
+  }
+
+  const live = pending && typeof pending === "object" && Number(pending.effectiveAt) > 0;
+  passLimitPendingNote.hidden = !live;
+  passLimitPendingNote.textContent = live
+    ? tOr("passLimitPending", "Your looser limit takes effect at $1.", [formatPassLimitTime(pending.effectiveAt)])
+    : "";
 }
 
 // Keep the "All Blocklists" master toggle in sync with the three group toggles:
@@ -647,6 +717,9 @@ async function buildLocalBlockState() {
     "enabled",
     "timerSeconds",
     "passDurationMinutes",
+    "passDailyLimit",
+    "passCooldownMinutes",
+    "passLimitPending",
     "scheduleEnabled",
     "scheduleStart",
     "scheduleEnd",
@@ -689,6 +762,9 @@ async function buildLocalBlockState() {
     enabled: stored.enabled ?? true,
     timerSeconds: normalizeTimerSeconds(stored.timerSeconds),
     passDurationMinutes: normalizePassDurationMinutes(stored.passDurationMinutes),
+    passDailyLimit: core.normalizePassDailyLimit(stored.passDailyLimit),
+    passCooldownMinutes: core.normalizePassCooldownMinutes(stored.passCooldownMinutes),
+    passLimitPending: stored.passLimitPending || null,
     scheduleEnabled: stored.scheduleEnabled ?? false,
     scheduleStart: stored.scheduleStart ?? DEFAULT_SCHEDULE_START,
     scheduleEnd: stored.scheduleEnd ?? DEFAULT_SCHEDULE_END,
@@ -724,9 +800,34 @@ async function loadBlocklist() {
   }
 }
 
+// English until localization adds a "saveFailedNotice" message (no locale key yet).
+const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
+
+// A rejected write (quota, a closing profile) must not leave the control showing
+// a state storage does not hold: re-render from what is really stored and say so.
 async function saveSettings(partialState) {
-  await chrome.storage.local.set(partialState);
+  try {
+    await chrome.storage.local.set(partialState);
+  } catch (error) {
+    console.error("Failed to save settings:", error);
+    await loadBlocklist();
+    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    return false;
+  }
+
   await loadBlocklist();
+  return true;
+}
+
+// Single-key live writes from the sliders: on failure show the stored values.
+function saveLiveValue(partialState) {
+  Promise.resolve()
+    .then(() => chrome.storage.local.set(partialState))
+    .catch(async (error) => {
+      console.error("Failed to save settings:", error);
+      await loadBlocklist();
+      setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    });
 }
 
 function applyBlocklistSearch(value) {
@@ -768,7 +869,7 @@ resetThemeButton.addEventListener("click", async () => {
   populateInputs(theme);
   applyTheme(theme);
   applyThemeMode(DEFAULT_THEME_MODE);
-  await chrome.storage.local.set({ theme, themeMode: DEFAULT_THEME_MODE });
+  await persistTheme({ theme, themeMode: DEFAULT_THEME_MODE });
 });
 
 // ---------------------------------------------------------------------------
@@ -806,7 +907,7 @@ timerSlider.addEventListener("input", () => {
   const timerSeconds = normalizeTimerSeconds(timerSlider.value);
   timerSecondsInput.value = timerSeconds;
   setTimerDisplay(timerSeconds);
-  chrome.storage.local.set({ timerSeconds });
+  saveLiveValue({ timerSeconds });
 });
 
 // Dragging fires `input` per pixel and `change` once, on release — so the live
@@ -827,7 +928,7 @@ passDurationSlider.addEventListener("input", () => {
   const passDurationMinutes = normalizePassDurationMinutes(passDurationSlider.value);
   passDurationMinutesInput.value = passDurationMinutes;
   setPassDisplay(passDurationMinutes);
-  chrome.storage.local.set({ passDurationMinutes });
+  saveLiveValue({ passDurationMinutes });
 });
 
 passDurationSlider.addEventListener("change", async () => {
@@ -843,6 +944,50 @@ passDurationMinutesInput.addEventListener("change", async () => {
   setPassDisplay(passDurationMinutes);
   await saveFrictionValues({ passDurationMinutes });
 });
+
+// Pass limits: clamp with the engine's own normalizers (empty or junk reads as
+// 0 = off, anything above the maximum is held at it), show the clamped value
+// back so what is stored is what is displayed, then save.
+// Both limits go to the worker in one message. A stricter value applies at once;
+// a looser one (higher, off, shorter wait) is held until local midnight, so the
+// reply carries the limits in force and, when something is waiting, `pending`.
+// What the reply says is what the inputs show, so the page never displays a
+// limit that is not being enforced.
+// Only the field the user changed is sent: the worker treats a resent, unchanged
+// field as "cancel its pending change", so sending both would silently undo a
+// looser daily limit that is waiting for midnight whenever the cooldown is edited.
+async function savePassLimits(changed) {
+  const passDailyLimit = core.normalizePassDailyLimit(passDailyLimitInput.value);
+  const passCooldownMinutes = core.normalizePassCooldownMinutes(passCooldownMinutesInput.value);
+  passDailyLimitInput.value = passDailyLimit;
+  passCooldownMinutesInput.value = passCooldownMinutes;
+
+  let reply = null;
+
+  try {
+    // A literal call shape, so the shipped-sender audit can see this handler is used.
+    reply = await chrome.runtime.sendMessage({
+      type: "setPassLimits",
+      ...(changed !== "passCooldownMinutes" ? { passDailyLimit } : {}),
+      ...(changed !== "passDailyLimit" ? { passCooldownMinutes } : {})
+    });
+  } catch (error) {
+    reply = null;
+  }
+
+  if (reply && reply.ok && reply.effective) {
+    passDailyLimitInput.value = core.normalizePassDailyLimit(reply.effective.passDailyLimit);
+    passCooldownMinutesInput.value = core.normalizePassCooldownMinutes(reply.effective.passCooldownMinutes);
+    renderPassLimitPending(reply.pending);
+    return;
+  }
+
+  // The worker did not take it: show what is really stored, not what was typed.
+  await loadBlocklist();
+}
+
+passDailyLimitInput.addEventListener("change", () => savePassLimits("passDailyLimit"));
+passCooldownMinutesInput.addEventListener("change", () => savePassLimits("passCooldownMinutes"));
 
 if (allBlocklistsEnabledInput) {
   allBlocklistsEnabledInput.addEventListener("change", async () => {
@@ -922,6 +1067,30 @@ clearBlocklistSearchButton.addEventListener("click", () => {
   }
 });
 
+// Brand toggles rebuild the disabled list from STORAGE at click time and change
+// only this brand, so a brand disabled in another tab is not re-enabled.
+async function saveBrandToggle(storageKey, siteKey, enabled) {
+  let current;
+  try {
+    const stored = await chrome.storage.local.get([storageKey]);
+    current = Array.isArray(stored[storageKey]) ? stored[storageKey].filter((k) => typeof k === "string") : [];
+  } catch (error) {
+    console.error("Failed to read settings:", error);
+    await loadBlocklist();
+    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    return;
+  }
+
+  const disabled = new Set(current);
+  if (enabled) {
+    disabled.delete(siteKey);
+  } else {
+    disabled.add(siteKey);
+  }
+
+  await saveSettings({ [storageKey]: Array.from(disabled) });
+}
+
 deliveryList.addEventListener("change", async (event) => {
   const input = event.target.closest("input[data-category='delivery']");
 
@@ -929,13 +1098,7 @@ deliveryList.addEventListener("change", async (event) => {
     return;
   }
 
-  const deliverySites = latestBlockState.deliverySites.map((site) =>
-    site.key === input.dataset.key ? { ...site, enabled: input.checked } : site
-  );
-
-  await saveSettings({
-    disabledDeliverySiteKeys: getDisabledKeys(deliverySites)
-  });
+  await saveBrandToggle("disabledDeliverySiteKeys", input.dataset.key, input.checked);
 });
 
 fastFoodList.addEventListener("change", async (event) => {
@@ -945,14 +1108,20 @@ fastFoodList.addEventListener("change", async (event) => {
     return;
   }
 
-  const fastFoodSites = latestBlockState.fastFoodSites.map((site) =>
-    site.key === input.dataset.key ? { ...site, enabled: input.checked } : site
-  );
-
-  await saveSettings({
-    disabledFastFoodSiteKeys: getDisabledKeys(fastFoodSites)
-  });
+  await saveBrandToggle("disabledFastFoodSiteKeys", input.dataset.key, input.checked);
 });
+
+// The custom list is rebuilt from STORAGE inside each handler, never from the
+// snapshot of the last render: the popup's quick add (or a second Settings tab)
+// writes it directly, and building from a stale snapshot would erase that site.
+async function readStoredCustomSites() {
+  try {
+    const stored = await chrome.storage.local.get(["customSites"]);
+    return core.normalizeCustomSites(stored.customSites);
+  } catch (error) {
+    return latestBlockState?.customSites || [];
+  }
+}
 
 let addingCustomSite = false;
 
@@ -960,15 +1129,19 @@ addCustomSiteButton.addEventListener("click", async () => {
   const domain = normalizeCustomDomain(customSiteInput.value);
 
   if (!domain) {
+    customSiteInput.setAttribute("aria-invalid", "true");
+    customSiteInput.setAttribute("aria-describedby", "blocklistNotice");
     setNotice(t("invalidUrlNotice"));
+    customSiteInput.focus();
     return;
   }
+  customSiteInput.removeAttribute("aria-invalid");
 
   if (addingCustomSite) {
     return;
   }
 
-  const currentSites = (latestBlockState?.customSites || []).map((site) => ({ ...site }));
+  const currentSites = (await readStoredCustomSites()).map((site) => ({ ...site }));
   const updatedSites = [...currentSites];
   const existingSite = updatedSites.find((site) => site.domain === domain);
 
@@ -997,7 +1170,9 @@ addCustomSiteButton.addEventListener("click", async () => {
       updatedSites.push({ domain, enabled: true });
     }
 
-    await saveSettings({ customSites: updatedSites });
+    if (!(await saveSettings({ customSites: updatedSites }))) {
+      return;
+    }
     customSiteInput.value = "";
     setNotice(t(existingSite ? "alreadyOnBlocklist" : "addedToBlocklist", [domain]));
   } catch (error) {
@@ -1022,7 +1197,7 @@ customSiteList.addEventListener("change", async (event) => {
     return;
   }
 
-  const customSites = latestBlockState.customSites.map((site) =>
+  const customSites = (await readStoredCustomSites()).map((site) =>
     site.domain === input.dataset.key ? { ...site, enabled: input.checked } : site
   );
 
@@ -1042,9 +1217,11 @@ customSiteList.addEventListener("click", async (event) => {
     return;
   }
 
-  const customSites = latestBlockState.customSites.filter((site) => site.domain !== domain);
-  setNotice(t("removedFromBlocklist", [domain]));
-  await saveSettings({ customSites });
+  const customSites = (await readStoredCustomSites()).filter((site) => site.domain !== domain);
+
+  if (await saveSettings({ customSites })) {
+    setNotice(t("removedFromBlocklist", [domain]));
+  }
 });
 
 const initialSearch = new URLSearchParams(window.location.search).get("q");
@@ -1062,6 +1239,15 @@ const i18nReady = (typeof FitShieldI18n !== "undefined" && FitShieldI18n.ready)
 
 loadTheme();
 i18nReady.then(loadBlocklist);
+
+// A site added from the popup (or another Settings tab) appears here without a reload.
+if (chrome.storage && chrome.storage.onChanged) {
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && (changes.customSites || changes.disabledDeliverySiteKeys || changes.disabledFastFoodSiteKeys)) {
+      loadBlocklist();
+    }
+  });
+}
 
 // ===========================================================================
 // Country & category blocking (metadata-driven).
@@ -1183,7 +1369,28 @@ function buildQuickChip(label, enabled, onToggle, onRemove) {
 }
 
 async function persistMetadataBlocking(partial) {
-  await chrome.storage.local.set(partial);
+  try {
+    await chrome.storage.local.set(partial);
+    return true;
+  } catch (error) {
+    console.error("Failed to save settings:", error);
+    try {
+      const stored = await chrome.storage.local.get([
+        "enabledCountries",
+        "enabledCategories",
+        "quickAccessCountries",
+        "quickAccessCategories"
+      ]);
+      metadataBlocking.enabledCountries = asStringArray(stored.enabledCountries);
+      metadataBlocking.enabledCategories = asStringArray(stored.enabledCategories);
+      metadataBlocking.quickAccessCountries = asStringArray(stored.quickAccessCountries);
+      metadataBlocking.quickAccessCategories = asStringArray(stored.quickAccessCategories);
+    } catch (reloadError) {
+      // Storage unreadable; keep what is shown and say the save failed.
+    }
+    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    return false;
+  }
 }
 
 // --- Country actions ---
@@ -1421,7 +1628,12 @@ function getActiveLanguage() {
 
 async function selectLanguage(value) {
   if (typeof FitShieldI18n !== "undefined" && FitShieldI18n.setLanguage) {
-    await FitShieldI18n.setLanguage(value, { persist: true });
+    try {
+      await FitShieldI18n.setLanguage(value, { persist: true });
+    } catch (error) {
+      // Not saved: i18n.js restored the previous language and re-rendered.
+      setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    }
   }
   // i18n.js fires its change listeners after applying, which re-renders the
   // localized views (including this list), so no extra render is needed here.
@@ -1592,6 +1804,17 @@ if (exportSettingsButton && typeof FitShieldBackup !== "undefined") {
   });
 }
 
+/**
+ * The success line for an import, plus one honest sentence when the file held settings this
+ * build could not carry (Android's theme colors). Without it the import would read as complete.
+ */
+function importResultNotice(restored, notCarried) {
+  const base = t("importSuccessNotice", [String(restored)]);
+  return Array.isArray(notCarried) && notCarried.length
+    ? `${base} ${tOr("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")}`
+    : base;
+}
+
 if (importSettingsButton && importSettingsInput) {
   importSettingsButton.addEventListener("click", () => importSettingsInput.click());
 
@@ -1629,7 +1852,8 @@ if (importSettingsButton && importSettingsInput) {
         return;
       }
 
-      setBackupNotice(t("importSuccessNotice", [String(await FitShieldBackup.applyImport(settings))]));
+      const restored = await FitShieldBackup.applyImport(settings);
+      setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)));
       // Reload so every control reflects the restored values.
       setTimeout(() => window.location.reload(), 900);
     } catch (error) {
@@ -1716,7 +1940,8 @@ function statsLocale() {
   const ui = (typeof FitShieldI18n !== "undefined" && FitShieldI18n.getLanguage)
     ? FitShieldI18n.getLanguage()
     : "";
-  return ui || (typeof navigator !== "undefined" && navigator.language) || "en";
+  // The i18n id is the extension's underscore form (pt_BR); Intl wants pt-BR.
+  return String(ui || (typeof navigator !== "undefined" && navigator.language) || "en").replace(/_/g, "-");
 }
 
 function resolvedCurrency() {
@@ -2071,31 +2296,55 @@ async function initProtectionStatus() {
   await refreshStats({ persist: true });
 }
 
+// A rejected write must not leave the cost, currency or estimates control
+// showing a value storage does not hold: re-read what is stored and announce it.
+async function persistProtection(partial) {
+  try {
+    await chrome.storage.local.set(partial);
+    return true;
+  } catch (error) {
+    console.error("Failed to save settings:", error);
+    try {
+      await initProtectionStatus();
+    } catch (reloadError) {
+      // Storage unreadable; the notice below is still true.
+    }
+    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    return false;
+  }
+}
+
 if (currencySelect) {
   currencySelect.addEventListener("change", async () => {
-    protectionData.currencyChoice = currencySelect.value || "";
-    await chrome.storage.local.set({ currency: protectionData.currencyChoice });
+    const chosen = currencySelect.value || "";
+    if (!(await persistProtection({ currency: chosen }))) {
+      return;
+    }
+    protectionData.currencyChoice = chosen;
     await applyCurrencyDefaults({ persist: true });
   });
 }
 
 if (avgMealCostInput) {
   avgMealCostInput.addEventListener("change", async () => {
-    protectionData.avgMealCost = normalizeMealCost(avgMealCostInput.value);
-    avgMealCostInput.value = protectionData.avgMealCost;
+    const cost = normalizeMealCost(avgMealCostInput.value);
+    if (!(await persistProtection({ avgMealCost: cost, mealStatsCustomized: true }))) {
+      return;
+    }
+    protectionData.avgMealCost = cost;
+    avgMealCostInput.value = cost;
     protectionData.customized = true;
-    await chrome.storage.local.set({
-      avgMealCost: protectionData.avgMealCost,
-      mealStatsCustomized: true
-    });
     renderProtectionStatus();
   });
 }
 
 if (showEstimatesToggle) {
   showEstimatesToggle.addEventListener("change", async () => {
-    protectionData.showEstimates = showEstimatesToggle.checked;
-    await chrome.storage.local.set({ showEstimates: protectionData.showEstimates });
+    const wanted = showEstimatesToggle.checked;
+    if (!(await persistProtection({ showEstimates: wanted }))) {
+      return;
+    }
+    protectionData.showEstimates = wanted;
     renderEstimate();
   });
 }
@@ -2147,6 +2396,20 @@ if (chrome.storage && chrome.storage.onChanged) {
 
 i18nReady.then(initProtectionStatus);
 
+// A page restored from the back/forward cache shows what it was frozen with.
+// Re-run the same storage-backed loaders the first load uses.
+if (typeof window.addEventListener === "function") {
+  window.addEventListener("pageshow", (event) => {
+    if (!event || !event.persisted) {
+      return;
+    }
+
+    [loadTheme, loadBlocklist, initMetadataBlocking, initProtectionStatus].forEach((load) => {
+      Promise.resolve().then(load).catch((error) => console.error("Failed to refresh after restore:", error));
+    });
+  });
+}
+
 // ===========================================================================
 // Confirmation dialog + Reset & Data.
 // A single reusable modal guards every destructive action so an accidental
@@ -2165,9 +2428,17 @@ const factoryResetButton = document.getElementById("factoryReset");
 const resetNotice = document.getElementById("resetNotice");
 
 // Show the modal and resolve true (confirm) or false (cancel / Escape / backdrop).
+let cancelOpenConfirm = null;
+
 function confirmAction(message) {
   if (!confirmOverlay || !confirmMessageEl) {
     return Promise.resolve(false);
+  }
+
+  // A dialog already open is cancelled first, so one Confirm click can only run
+  // the action whose message is on screen, never a stale earlier one too.
+  if (cancelOpenConfirm) {
+    cancelOpenConfirm();
   }
 
   return new Promise((resolve) => {
@@ -2185,6 +2456,7 @@ function confirmAction(message) {
     confirmCancelButton.focus();
 
     const cleanup = (result) => {
+      cancelOpenConfirm = null;
       confirmOverlay.hidden = true;
       confirmOkButton.removeEventListener("click", onOk);
       confirmCancelButton.removeEventListener("click", onCancel);
@@ -2241,6 +2513,7 @@ function confirmAction(message) {
       }
     };
 
+    cancelOpenConfirm = onCancel;
     confirmOkButton.addEventListener("click", onOk);
     confirmCancelButton.addEventListener("click", onCancel);
     confirmOverlay.addEventListener("click", onBackdrop);
@@ -2253,6 +2526,8 @@ const BLOCKING_KEYS = [
   "enabled",
   "timerSeconds",
   "passDurationMinutes",
+  "passDailyLimit",
+  "passCooldownMinutes",
   "scheduleEnabled",
   "scheduleStart",
   "scheduleEnd",
@@ -2331,8 +2606,20 @@ function reloadSoon() {
   setTimeout(() => window.location.reload(), 700);
 }
 
+function resetFailed(error) {
+  console.error("Failed to reset settings:", error);
+  if (resetNotice) {
+    resetNotice.textContent = tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
+  }
+}
+
 async function resetKeys(keys) {
-  await chrome.storage.local.remove(keys);
+  try {
+    await chrome.storage.local.remove(keys);
+  } catch (error) {
+    resetFailed(error);
+    return;
+  }
   reloadSoon();
 }
 
@@ -2363,7 +2650,14 @@ if (resetPreferencesButton) {
 if (factoryResetButton) {
   factoryResetButton.addEventListener("click", async () => {
     if (await confirmAction(t("confirmFactoryReset"))) {
-      await chrome.storage.local.clear();
+      // Not storage.local.clear(): resetAll keeps today's pass ledger so a reset
+      // is not a one-click way past the daily limit. The limit settings reset.
+      try {
+        await FitShieldBackup.resetAll();
+      } catch (error) {
+        resetFailed(error);
+        return;
+      }
       reloadSoon();
     }
   });
@@ -2427,7 +2721,18 @@ if (factoryResetButton) {
 
   function persistOrder() {
     const order = getSections().map((section) => section.id).filter(Boolean);
-    chrome.storage.local.set({ [CARD_ORDER_KEY]: order });
+    Promise.resolve()
+      .then(() => chrome.storage.local.set({ [CARD_ORDER_KEY]: order }))
+      .catch(async (error) => {
+        console.error("Failed to save the card order:", error);
+        try {
+          const stored = await chrome.storage.local.get([CARD_ORDER_KEY]);
+          applyStoredOrder(stored[CARD_ORDER_KEY]);
+        } catch (reloadError) {
+          // Storage unreadable; the order stays as shown.
+        }
+        setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+      });
   }
 
   // Re-order the cards to match a saved id list. Cards not named in the saved
@@ -2492,11 +2797,15 @@ if (factoryResetButton) {
     });
 
     handle.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      // Left/Right follow reading direction: in RTL, ArrowRight moves earlier.
+      const rtl = document.dir === "rtl" || document.documentElement?.dir === "rtl";
+      const earlier = event.key === "ArrowUp" || event.key === (rtl ? "ArrowRight" : "ArrowLeft");
+      const later = event.key === "ArrowDown" || event.key === (rtl ? "ArrowLeft" : "ArrowRight");
+      if (earlier) {
         event.preventDefault();
         moveSection(section, -1);
         handle.focus();
-      } else if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      } else if (later) {
         event.preventDefault();
         moveSection(section, 1);
         handle.focus();

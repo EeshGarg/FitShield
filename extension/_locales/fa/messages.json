@@ -585,7 +585,7 @@
     "message": "مراحل"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "پشتیبان‌گیری و بازیابی"
   },
   "exportSettingsButton": {
     "message": "برون‌بری داده‌ها و تنظیمات"
@@ -871,5 +871,128 @@
   },
   "customSitesLimitReached": {
     "message": "به سقف $1 سایت سفارشی رسیده‌اید. برای افزودن سایت دیگر، یکی را حذف کنید."
+  },
+  "passLimitHeading": {
+    "message": "محدودیت مجوزها"
+  },
+  "passDailyLimitLabel": {
+    "message": "تعداد مجوز در روز"
+  },
+  "passDailyLimitHelp": {
+    "message": "هر روز چند مجوز موقت می‌توانید بگیرید. 0 یعنی بدون محدودیت."
+  },
+  "passCooldownLabel": {
+    "message": "انتظار بین مجوزها (دقیقه)"
+  },
+  "passCooldownHelp": {
+    "message": "حداقل زمان بین دو مجوز. 0 یعنی بدون انتظار."
+  },
+  "passesLeftToday": {
+    "message": "مجوزهای باقی‌مانده امروز: $1 از $2"
+  },
+  "passLimitReached": {
+    "message": "مجوزهای امروز را مصرف کرده‌اید. موارد بیشتر در $1 در دسترس است."
+  },
+  "passCooldownActive": {
+    "message": "مجوز بعدی در $1 در دسترس است."
+  },
+  "passLimitReachedNoTime": {
+    "message": "مجوزهای امروز را مصرف کرده‌اید."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "مجوز بعدی هنوز در دسترس نیست."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield روشن است، اما این خارج از ساعت‌های برنامه‌ریزی‌شده شماست. در بازه برنامه‌ریزی‌شده بعدی دوباره مسدود می‌کند."
+  },
+  "passLimitLoosenNote": {
+    "message": "افزایش یا خاموش کردن محدودیت از نیمه‌شب اعمال می‌شود. محدودیت‌های سخت‌گیرانه‌تر بلافاصله اعمال می‌شوند."
+  },
+  "passLimitPending": {
+    "message": "محدودیت آسان‌گیرانه‌تر شما در $1 اعمال می‌شود."
+  },
+  "saveFailedNotice": {
+    "message": "ذخیره آن تغییر ممکن نبود. آنچه ذخیره شده نمایش داده می‌شود."
+  },
+  "importNotCarriedTheme": {
+    "message": "رنگ‌های زمینه شما منتقل نشد."
+  },
+  "importNotCarriedSchedule": {
+    "message": "برنامه زمانی شما بیش از یک بازه یا فقط برخی روزها دارد که این برنامه نمی‌تواند آن را دنبال کند، بنابراین مسدودسازی تمام روز روشن است. می‌توانید در «برنامه زمانی» یک بازه روزانه تعیین کنید."
+  },
+  "androidUnlockFailed": {
+    "message": "باز کردن برنامه ممکن نشد. دوباره تلاش کنید."
+  },
+  "androidAppListShowing": {
+    "message": "نمایش $1 از $2. برای محدود کردن فهرست جستجو کنید."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield نتوانست فایل پشتیبان را ذخیره کند. بررسی کنید که دانلودها در این مرورگر مجاز باشند، سپس دوباره تلاش کنید."
+  },
+  "importCancelledNotice": {
+    "message": "درون‌ریزی لغو شد. چیزی تغییر نکرد."
+  },
+  "confirmImportBackup": {
+    "message": "$1 تنظیم از این فایل بازیابی شود؟ این تنظیم‌ها جایگزین آنچه در این نمایه است می‌شوند و هر گذرنامه موقت فعال و هر پرسش بی‌پاسخ «آیا آن را درست کردید؟» پاک می‌شود. این کار قابل بازگشت نیست."
+  },
+  "diagValueResponding": {
+    "message": "پاسخ می‌دهد"
+  },
+  "diagValueNotResponding": {
+    "message": "پاسخ نمی‌دهد"
+  },
+  "diagValueLoaded": {
+    "message": "بارگذاری شد"
+  },
+  "diagValueMissing": {
+    "message": "موجود نیست"
+  },
+  "diagValueNone": {
+    "message": "هیچ"
+  },
+  "diagValueError": {
+    "message": "خطا: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "باز کردن صفحه مسدودسازی"
+  },
+  "diagWorkerDown": {
+    "message": "سرویس پس‌زمینه FitShield پاسخ نمی‌دهد، بنابراین چیزی مسدود نمی‌شود."
+  },
+  "diagAllGood": {
+    "message": "FitShield نصب شده و در حال اجراست. ردیف‌های زیر نشان می‌دهند اکنون چه کاری انجام می‌دهد."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield را از صفحه افزونه‌های مرورگر خاموش و دوباره روشن کنید. اگر کمکی نکرد، مرورگر را دوباره راه‌اندازی کنید."
+  },
+  "diagEngineDown": {
+    "message": "بخشی از FitShield بارگذاری نشد، بنابراین چیزی مسدود نخواهد شد."
+  },
+  "diagDetails": {
+    "message": "جزئیات: $1"
+  },
+  "diagChecking": {
+    "message": "در حال بررسی…"
+  },
+  "diagNoResult": {
+    "message": "نتیجه‌ای نیست."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» قطع می‌شد — FitShield به‌جای آن صفحه مسدودسازی را نشان می‌داد."
+  },
+  "diagTestOpen": {
+    "message": "«$1» در فهرست مسدودسازی نیست — به‌طور عادی باز می‌شد."
+  },
+  "diagCheckFailed": {
+    "message": "بررسی «$1» ممکن نبود: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "سرویس پس‌زمینه FitShield پاسخ نداد: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield پاسخ داد، اما عیب‌یابی ناقص است، بنابراین این صفحه نمی‌تواند تأیید کند که کار می‌کند. برای تلاش دوباره، «بازآوری» را فشار دهید."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "خواندن تنظیمات ذخیره‌شده شما ممکن نشد. تنظیمات پیش‌فرض نمایش داده می‌شود."
   }
 }

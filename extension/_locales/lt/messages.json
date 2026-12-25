@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Pridėkite savo svetaines ir išjunkite jas po vieną."
   },
-  "popupScheduleLabel": {
-    "message": "Blokuoti only during tvarkaraštisd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Naudinga maisto biudžetams, vėlyviems užsakymams ar darbo valandoms."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokavimas resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 pristatymo svetainės enabled."
@@ -114,7 +108,7 @@
     "message": "Grįžti"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the svetainė. Please try again."
+    "message": "Atidarant svetainę kažkas nepavyko. Bandykite dar kartą."
   },
   "settingsTitle": {
     "message": "FitShield Nustatymai"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokuoti pagal šalį"
-  },
-  "blockByCountryHint": {
-    "message": "Ieškoti by šalis name or code, e.g. \"United\" or \"US\". Enabling a šalis blokuotis every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Ieškoti šalys…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Eksportuoti duomenis ir nustatymus"
@@ -616,5 +604,131 @@
   },
   "customSitesLimitReached": {
     "message": "Pasiekėte $1 pasirinktinių svetainių ribą. Pašalinkite vieną, kad pridėtumėte kitą."
+  },
+  "passLimitHeading": {
+    "message": "Leidimų apribojimai"
+  },
+  "passDailyLimitLabel": {
+    "message": "Leidimų per dieną"
+  },
+  "passDailyLimitHelp": {
+    "message": "Kiek laikinų leidimų galite gauti kiekvieną dieną. 0 reiškia be apribojimo."
+  },
+  "passCooldownLabel": {
+    "message": "Laukimas tarp leidimų (minutės)"
+  },
+  "passCooldownHelp": {
+    "message": "Mažiausias laikas tarp dviejų leidimų. 0 reiškia be laukimo."
+  },
+  "passesLeftToday": {
+    "message": "Šiandien liko leidimų: $1 iš $2"
+  },
+  "passLimitReached": {
+    "message": "Šiandienos leidimus panaudojote. Daugiau bus galima $1."
+  },
+  "passCooldownActive": {
+    "message": "Kitas leidimas bus galimas $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Šiandienos leidimus panaudojote."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Kitas leidimas dar nėra galimas."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield įjungtas, bet dabar ne jūsų suplanuotos valandos. Jis vėl blokuos kitu suplanuotu laikotarpiu."
+  },
+  "passLimitLoosenNote": {
+    "message": "Apribojimo padidinimas ar išjungimas įsigalioja vidurnaktį. Griežtesni apribojimai taikomi iš karto."
+  },
+  "passLimitPending": {
+    "message": "Jūsų švelnesnis apribojimas įsigalios $1."
+  },
+  "saveFailedNotice": {
+    "message": "Šio pakeitimo išsaugoti nepavyko. Rodoma tai, kas išsaugota."
+  },
+  "importNotCarriedTheme": {
+    "message": "Jūsų temos spalvų perkelti nepavyko."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jūsų tvarkaraštyje yra daugiau nei vienas laiko langas arba tik kai kurios dienos, ko ši programėlė negali laikytis, todėl blokavimas įjungtas visą dieną. Kasdienį laiko langą galite nustatyti skiltyje Tvarkaraštis."
+  },
+  "androidUnlockFailed": {
+    "message": "Nepavyko atidaryti programos. Bandykite dar kartą."
+  },
+  "androidAppListShowing": {
+    "message": "Rodoma $1 iš $2. Ieškokite, kad susiaurintumėte sąrašą."
+  },
+  "exportErrorNotice": {
+    "message": "„FitShield“ nepavyko išsaugoti atsarginės kopijos failo. Patikrinkite, ar šioje naršyklėje leidžiami atsisiuntimai, ir bandykite dar kartą."
+  },
+  "importCancelledNotice": {
+    "message": "Importas atšauktas. Niekas nepakeista."
+  },
+  "confirmImportBackup": {
+    "message": "Atkurti $1 nustatymus iš šio failo? Jie pakeis tai, kas yra šiame profilyje, o visi aktyvūs laikini leidimai ir neatsakyti klausimai „Ar tai pagaminote?“ bus išvalyti. Šio veiksmo atšaukti negalima."
+  },
+  "diagValueResponding": {
+    "message": "Atsako"
+  },
+  "diagValueNotResponding": {
+    "message": "Neatsako"
+  },
+  "diagValueLoaded": {
+    "message": "Įkelta"
+  },
+  "diagValueMissing": {
+    "message": "Trūksta"
+  },
+  "diagValueNone": {
+    "message": "Nėra"
+  },
+  "diagValueError": {
+    "message": "Klaida: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Atidaryti blokavimo puslapį"
+  },
+  "diagWorkerDown": {
+    "message": "„FitShield“ foninė paslauga neatsako, todėl niekas neblokuojama."
+  },
+  "diagAllGood": {
+    "message": "„FitShield“ įdiegta ir veikia. Toliau esančios eilutės rodo, ką ji daro dabar."
+  },
+  "diagWorkerDownFix": {
+    "message": "Išjunkite „FitShield“ ir vėl įjunkite naršyklės plėtinių puslapyje. Jei tai nepadeda, iš naujo paleiskite naršyklę."
+  },
+  "diagEngineDown": {
+    "message": "Dalis „FitShield“ neįsikėlė, todėl niekas nebus blokuojama."
+  },
+  "diagDetails": {
+    "message": "Išsami informacija: $1"
+  },
+  "diagChecking": {
+    "message": "Tikrinama…"
+  },
+  "diagNoResult": {
+    "message": "Rezultato nėra."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ būtų pertrauktas — vietoj jo „FitShield“ parodytų blokavimo puslapį."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ nėra blokavimo sąraše — jis atsivertų įprastai."
+  },
+  "diagCheckFailed": {
+    "message": "Nepavyko patikrinti „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "„FitShield“ foninė paslauga neatsakė: $1"
+  },
+  "backupHeading": {
+    "message": "Atsarginė kopija ir atkūrimas"
+  },
+  "diagIncomplete": {
+    "message": "„FitShield“ atsakė, bet diagnostika neišsami, todėl šis puslapis negali patvirtinti, kad jis veikia. Paspauskite Atnaujinti, kad bandytumėte dar kartą."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Nepavyko nuskaityti jūsų išsaugotų nustatymų. Rodomi numatytieji nustatymai."
   }
 }

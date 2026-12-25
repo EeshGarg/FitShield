@@ -587,9 +587,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Xuất dữ liệu và cài đặt"
   },
@@ -877,5 +874,131 @@
   },
   "customSitesLimitReached": {
     "message": "Bạn đã đạt giới hạn $1 trang tùy chỉnh. Hãy xóa một trang để thêm trang khác."
+  },
+  "passLimitHeading": {
+    "message": "Giới hạn thẻ"
+  },
+  "passDailyLimitLabel": {
+    "message": "Số thẻ mỗi ngày"
+  },
+  "passDailyLimitHelp": {
+    "message": "Số thẻ tạm thời bạn có thể dùng mỗi ngày. 0 nghĩa là không giới hạn."
+  },
+  "passCooldownLabel": {
+    "message": "Thời gian chờ giữa các thẻ (phút)"
+  },
+  "passCooldownHelp": {
+    "message": "Thời gian tối thiểu giữa hai thẻ. 0 nghĩa là không phải chờ."
+  },
+  "passesLeftToday": {
+    "message": "Số thẻ còn lại hôm nay: $1/$2"
+  },
+  "passLimitReached": {
+    "message": "Bạn đã dùng hết thẻ của hôm nay. Sẽ có thêm lúc $1."
+  },
+  "passCooldownActive": {
+    "message": "Thẻ tiếp theo sẽ dùng được lúc $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Bạn đã dùng hết thẻ của hôm nay."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Thẻ tiếp theo chưa dùng được."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield đang bật, nhưng hiện ngoài giờ đã lên lịch của bạn. Nó sẽ chặn lại trong khung giờ đã lên lịch tiếp theo."
+  },
+  "passLimitLoosenNote": {
+    "message": "Việc nâng hoặc tắt giới hạn có hiệu lực vào nửa đêm. Giới hạn chặt hơn áp dụng ngay."
+  },
+  "passLimitPending": {
+    "message": "Giới hạn nới lỏng của bạn sẽ có hiệu lực lúc $1."
+  },
+  "saveFailedNotice": {
+    "message": "Không thể lưu thay đổi đó. Đang hiển thị nội dung đã lưu."
+  },
+  "importNotCarriedTheme": {
+    "message": "Không thể chuyển màu chủ đề của bạn."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Lịch của bạn có nhiều hơn một khung giờ hoặc chỉ một số ngày, mà ứng dụng này không thể làm theo, nên tính năng chặn được bật cả ngày. Bạn có thể đặt khung giờ hằng ngày trong Lịch."
+  },
+  "androidUnlockFailed": {
+    "message": "Không thể mở ứng dụng. Hãy thử lại."
+  },
+  "androidAppListShowing": {
+    "message": "Đang hiển thị $1 trên $2. Hãy tìm kiếm để thu hẹp danh sách."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield không thể lưu tệp sao lưu. Hãy kiểm tra xem trình duyệt này có cho phép tải xuống không, rồi thử lại."
+  },
+  "importCancelledNotice": {
+    "message": "Đã hủy nhập. Không có gì bị thay đổi."
+  },
+  "confirmImportBackup": {
+    "message": "Khôi phục $1 cài đặt từ tệp này? Chúng sẽ thay thế những gì có trong hồ sơ này, và mọi lượt cho qua tạm thời đang hoạt động cùng câu hỏi “bạn đã làm chưa?” chưa trả lời sẽ bị xóa. Không thể hoàn tác thao tác này."
+  },
+  "diagValueResponding": {
+    "message": "Đang phản hồi"
+  },
+  "diagValueNotResponding": {
+    "message": "Không phản hồi"
+  },
+  "diagValueLoaded": {
+    "message": "Đã tải"
+  },
+  "diagValueMissing": {
+    "message": "Thiếu"
+  },
+  "diagValueNone": {
+    "message": "Không có"
+  },
+  "diagValueError": {
+    "message": "Lỗi: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Mở trang chặn"
+  },
+  "diagWorkerDown": {
+    "message": "Dịch vụ nền của FitShield không phản hồi, nên không có gì đang bị chặn."
+  },
+  "diagAllGood": {
+    "message": "FitShield đã được cài đặt và đang chạy. Các hàng bên dưới cho biết nó đang làm gì ngay bây giờ."
+  },
+  "diagWorkerDownFix": {
+    "message": "Hãy tắt FitShield rồi bật lại từ trang tiện ích mở rộng của trình duyệt. Nếu không được, hãy khởi động lại trình duyệt."
+  },
+  "diagEngineDown": {
+    "message": "Một phần của FitShield chưa được tải, nên sẽ không có gì bị chặn."
+  },
+  "diagDetails": {
+    "message": "Chi tiết: $1"
+  },
+  "diagChecking": {
+    "message": "Đang kiểm tra…"
+  },
+  "diagNoResult": {
+    "message": "Không có kết quả."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” sẽ bị gián đoạn — thay vào đó FitShield sẽ hiển thị trang chặn."
+  },
+  "diagTestOpen": {
+    "message": "“$1” không có trong danh sách chặn — trang sẽ mở bình thường."
+  },
+  "diagCheckFailed": {
+    "message": "Không thể kiểm tra “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Dịch vụ nền của FitShield không phản hồi: $1"
+  },
+  "backupHeading": {
+    "message": "Sao lưu và khôi phục"
+  },
+  "diagIncomplete": {
+    "message": "FitShield đã phản hồi nhưng dữ liệu chẩn đoán chưa đầy đủ, nên trang này không thể xác nhận FitShield đang hoạt động. Nhấn Làm mới để thử lại."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Không thể đọc cài đặt đã lưu của bạn. Đang hiển thị cài đặt mặc định."
   }
 }

@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Żid is-siti tiegħek stess u iddiżattivahom individwalment."
   },
-  "popupScheduleLabel": {
-    "message": "Imblokka only during skedad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Utli għal baġits tal-ikliet, ordnijiet ta' tard bil-lejl, jew sigħat tax-xogħol."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Imblukkar resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 siti tal-kunsinna enabled."
@@ -114,7 +108,7 @@
     "message": "Mur lura"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the sit. Please try again."
+    "message": "Xi ħaġa marret ħażin meta nfetaħ is-sit. Jekk jogħġbok erġa' pprova."
   },
   "settingsTitle": {
     "message": "Issettjar ta' FitShield"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Imblokka skont il-pajjiż"
-  },
-  "blockByCountryHint": {
-    "message": "Fittex by pajjiż name or code, e.g. \"United\" or \"US\". Enabling a pajjiż imblokkas every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Fittex pajjiżi…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Esporta d-data u l-issettjar"
@@ -619,5 +607,137 @@
   },
   "customSitesLimitReached": {
     "message": "Laħaqt il-limitu ta' $1 siti personalizzati. Neħħi wieħed biex iżżid ieħor."
+  },
+  "passLimitHeading": {
+    "message": "Limiti tal-passi"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passi kuljum"
+  },
+  "passDailyLimitHelp": {
+    "message": "Kemm-il passi temporanji tista' tieħu kuljum. 0 tfisser l-ebda limitu."
+  },
+  "passCooldownLabel": {
+    "message": "Stennija bejn il-passi (minuti)"
+  },
+  "passCooldownHelp": {
+    "message": "Il-ħin minimu bejn żewġ passi. 0 tfisser l-ebda stennija."
+  },
+  "passesLeftToday": {
+    "message": "Passi li fadal illum: $1 minn $2"
+  },
+  "passLimitReached": {
+    "message": "Użajt il-passi ta' llum. Aktar ikunu disponibbli fil-$1."
+  },
+  "passCooldownActive": {
+    "message": "Il-pass li jmiss ikun disponibbli fil-$1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Użajt il-passi ta' llum."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Il-pass li jmiss għadu mhux disponibbli."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield huwa mixgħul, imma dan huwa barra mis-sigħat skedati tiegħek. Se jibblokka mill-ġdid fit-tieqa skedata li jmiss."
+  },
+  "passLimitLoosenNote": {
+    "message": "It-tela' jew l-għeluq ta' limitu jidħol fis-seħħ f'nofs il-lejl. Limiti aktar stretti japplikaw minnufih."
+  },
+  "passLimitPending": {
+    "message": "Il-limitu iktar laxk tiegħek jidħol fis-seħħ fil-$1."
+  },
+  "saveFailedNotice": {
+    "message": "Ma setgħetx tinħafad din il-bidla. Qed jintwera dak li hu maħfud."
+  },
+  "importNotCarriedTheme": {
+    "message": "Il-kuluri tat-tema tiegħek ma setgħux jinġarru."
+  },
+  "importNotCarriedSchedule": {
+    "message": "L-iskeda tiegħek għandha aktar minn tieqa waħda jew ċerti jiem biss, li din l-app ma tistax issegwi, għalhekk il-imblukkar huwa mixgħul il-jum kollu. Tista' tissettja tieqa ta' kuljum f'Skeda."
+  },
+  "androidUnlockFailed": {
+    "message": "Ma setgħetx tinfetaħ l-app. Erġa' pprova."
+  },
+  "androidAppListShowing": {
+    "message": "Qed juru $1 minn $2. Fittex biex tnaqqas il-lista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ma setax isalva l-fajl tal-backup. Iċċekkja li t-tniżżil huwa permess f'dan il-brawżer, imbagħad erġa' pprova."
+  },
+  "importCancelledNotice": {
+    "message": "L-importazzjoni ġiet ikkanċellata. Ma nbidel xejn."
+  },
+  "confirmImportBackup": {
+    "message": "Tirrestawra $1 issettings minn dan il-fajl? Jieħdu post dak li hemm f'dan il-profil, u kull pass temporanju attiv u kull mistoqsija «għamiltha?» bla tweġiba se jitneħħew. Dan ma jistax jitreġġa' lura."
+  },
+  "diagValueResponding": {
+    "message": "Qed iwieġeb"
+  },
+  "diagValueNotResponding": {
+    "message": "Ma jwieġebx"
+  },
+  "diagValueLoaded": {
+    "message": "Mgħobbi"
+  },
+  "diagValueMissing": {
+    "message": "Nieqes"
+  },
+  "diagValueNone": {
+    "message": "L-ebda wieħed"
+  },
+  "diagValueError": {
+    "message": "Żball: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Iftaħ il-paġna tal-blokk"
+  },
+  "diagWorkerDown": {
+    "message": "Is-servizz fl-isfond ta' FitShield ma jwieġebx, għalhekk ma qed jiġi bblokkat xejn."
+  },
+  "diagAllGood": {
+    "message": "FitShield huwa installat u jaħdem. Ir-ringieli hawn taħt juru x'qed jagħmel bħalissa."
+  },
+  "diagWorkerDownFix": {
+    "message": "Itfi FitShield u erġa' ixgħelu mill-paġna tal-estensjonijiet tal-brawżer tiegħek. Jekk dan ma jgħinx, erġa' ibda l-brawżer."
+  },
+  "diagEngineDown": {
+    "message": "Parti minn FitShield ma tgħabbietx, għalhekk ma jiġi bblokkat xejn."
+  },
+  "diagDetails": {
+    "message": "Dettalji: $1"
+  },
+  "diagChecking": {
+    "message": "Qed jiġi ċċekkjat…"
+  },
+  "diagNoResult": {
+    "message": "L-ebda riżultat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” kien jiġi interrott — FitShield kien juri l-paġna tal-blokk minflok."
+  },
+  "diagTestOpen": {
+    "message": "“$1” mhuwiex fil-lista tal-blokk — kien jinfetaħ normalment."
+  },
+  "diagCheckFailed": {
+    "message": "Ma setax jiġi ċċekkjat “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Is-servizz fl-isfond ta' FitShield ma weġibx: $1"
+  },
+  "statusBypassActive": {
+    "message": "Il-pass temporanju huwa attiv. L-imblukkar jerġa' jibda wara $1."
+  },
+  "blockByCountryHint": {
+    "message": "Fittex skont l-isem jew il-kodiċi tal-pajjiż, eż. \"United\" jew \"US\". Meta tattiva pajjiż, jiġu mblukkati l-brands kollha attivi fih."
+  },
+  "backupHeading": {
+    "message": "Backup u restawr"
+  },
+  "diagIncomplete": {
+    "message": "FitShield wieġeb, imma d-dijanjostika mhijiex kompluta, għalhekk din il-paġna ma tistax tikkonferma li qed jaħdem. Agħfas Aġġorna biex terġa' tipprova."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ma setgħux jinqraw l-issettjar maħżun tiegħek. Qed jintwerew l-issettjar awtomatiku."
   }
 }

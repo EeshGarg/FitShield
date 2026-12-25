@@ -393,7 +393,7 @@
     "message": "步驟"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "備份同還原"
   },
   "exportSettingsButton": {
     "message": "匯出資料同設定"
@@ -685,5 +685,128 @@
   },
   "customSitesLimitReached": {
     "message": "你已經達到 $1 個自訂網站嘅上限。請移除一個先可以加另一個。"
+  },
+  "passLimitHeading": {
+    "message": "通行證上限"
+  },
+  "passDailyLimitLabel": {
+    "message": "每日通行證數量"
+  },
+  "passDailyLimitHelp": {
+    "message": "你每日可以攞幾多個暫時通行證。0 代表無上限。"
+  },
+  "passCooldownLabel": {
+    "message": "通行證之間嘅等候時間(分鐘)"
+  },
+  "passCooldownHelp": {
+    "message": "兩個通行證之間嘅最短間隔。0 代表唔使等。"
+  },
+  "passesLeftToday": {
+    "message": "今日剩返嘅通行證:$1/$2"
+  },
+  "passLimitReached": {
+    "message": "你已經用晒今日嘅通行證。$1 會有更多。"
+  },
+  "passCooldownActive": {
+    "message": "下一個通行證會喺 $1 提供。"
+  },
+  "passLimitReachedNoTime": {
+    "message": "你已經用晒今日嘅通行證。"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "下一個通行證暫時未有。"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield 已開啟,不過依家喺你設定嘅時段以外。下一個設定時段嘅時候會再封鎖。"
+  },
+  "passLimitLoosenNote": {
+    "message": "調高或者關閉上限，會喺午夜生效。更嚴格嘅上限即時生效。"
+  },
+  "passLimitPending": {
+    "message": "你放寬咗嘅上限會喺 $1 生效。"
+  },
+  "saveFailedNotice": {
+    "message": "儲存唔到嗰個更改。而家顯示緊已儲存嘅內容。"
+  },
+  "importNotCarriedTheme": {
+    "message": "你嘅主題顏色未能帶過嚟。"
+  },
+  "importNotCarriedSchedule": {
+    "message": "你嘅時間表有多過一個時段或者淨係得部分日子，呢個App跟唔到，所以封鎖會成日開住。你可以喺「時間表」設定每日時段。"
+  },
+  "androidUnlockFailed": {
+    "message": "打唔開個App。請再試一次。"
+  },
+  "androidAppListShowing": {
+    "message": "顯示緊 $2 個入面嘅 $1 個。搜尋嚟收窄清單。"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield 儲存唔到備份檔案。請檢查呢個瀏覽器有冇允許下載，然後再試一次。"
+  },
+  "importCancelledNotice": {
+    "message": "已取消匯入。冇任何嘢被更改。"
+  },
+  "confirmImportBackup": {
+    "message": "要由呢個檔案還原 $1 項設定嗎？佢哋會取代呢個設定檔而家嘅內容，而任何生效中嘅臨時通行同未回答嘅「你整咗未？」提示都會被清除。呢個動作無法復原。"
+  },
+  "diagValueResponding": {
+    "message": "有回應"
+  },
+  "diagValueNotResponding": {
+    "message": "冇回應"
+  },
+  "diagValueLoaded": {
+    "message": "已載入"
+  },
+  "diagValueMissing": {
+    "message": "缺少"
+  },
+  "diagValueNone": {
+    "message": "無"
+  },
+  "diagValueError": {
+    "message": "錯誤：$1"
+  },
+  "diagOpenBlockPage": {
+    "message": "開啟封鎖頁面"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield 嘅背景服務冇回應，所以暫時冇封鎖任何嘢。"
+  },
+  "diagAllGood": {
+    "message": "FitShield 已安裝並運行中。下面嘅列顯示佢而家做緊乜嘢。"
+  },
+  "diagWorkerDownFix": {
+    "message": "請喺瀏覽器嘅擴充功能頁面關閉 FitShield，再重新開啟。如果仍然唔得，請重新啟動瀏覽器。"
+  },
+  "diagEngineDown": {
+    "message": "FitShield 有一部分冇載入，所以唔會封鎖任何嘢。"
+  },
+  "diagDetails": {
+    "message": "詳情：$1"
+  },
+  "diagChecking": {
+    "message": "檢查緊…"
+  },
+  "diagNoResult": {
+    "message": "冇結果。"
+  },
+  "diagTestBlocked": {
+    "message": "「$1」會被中斷——FitShield 會改為顯示封鎖頁面。"
+  },
+  "diagTestOpen": {
+    "message": "「$1」唔喺封鎖清單入面——會正常開啟。"
+  },
+  "diagCheckFailed": {
+    "message": "無法檢查「$1」：$2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield 嘅背景服務冇回應：$1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield 有回應，但診斷資料唔齊全，所以呢頁確認唔到佢有冇正常運作。㩒「重新整理」再試一次。"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "讀唔到你儲存咗嘅設定，而家顯示預設值。"
   }
 }

@@ -585,7 +585,7 @@
     "message": "ګامونه"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "بیکاپ او بیا رغونه"
   },
   "exportSettingsButton": {
     "message": "ډاټا او تنظیمات صادر کړئ"
@@ -826,5 +826,128 @@
   },
   "customSitesLimitReached": {
     "message": "تاسو د $1 دودیزو سایټونو حد ته رسېدلي یاست. بل اضافه کولو لپاره یو لرې کړئ."
+  },
+  "passLimitHeading": {
+    "message": "د پاس محدودیتونه"
+  },
+  "passDailyLimitLabel": {
+    "message": "په ورځ کې پاسونه"
+  },
+  "passDailyLimitHelp": {
+    "message": "هره ورځ څو لنډمهاله پاسونه اخیستلی شئ. 0 یعنې بې حده."
+  },
+  "passCooldownLabel": {
+    "message": "د پاسونو ترمنځ انتظار (دقیقې)"
+  },
+  "passCooldownHelp": {
+    "message": "د دوو پاسونو ترمنځ لږ تر لږه وخت. 0 یعنې انتظار نشته."
+  },
+  "passesLeftToday": {
+    "message": "نن پاتې پاسونه: $1 له $2 څخه"
+  },
+  "passLimitReached": {
+    "message": "تاسو د نن پاسونه کارولي دي. نور به په $1 کې شتون ولري."
+  },
+  "passCooldownActive": {
+    "message": "بل پاس به په $1 کې شتون ولري."
+  },
+  "passLimitReachedNoTime": {
+    "message": "تاسو د نن پاسونه کارولي دي."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "بل پاس لا نه دی شتون لري."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield فعال دی، خو دا ستاسو د ټاکل شویو ساعتونو بهر دی. په راتلونکې ټاکل شوې موده کې به بیا بلاک کړي."
+  },
+  "passLimitLoosenNote": {
+    "message": "د محدودیت لوړول یا بندول په نیمه شپه کې اغیزمن کېږي. سخت محدودیتونه سمدستي پلی کېږي."
+  },
+  "passLimitPending": {
+    "message": "ستاسو نرم شوی محدودیت به په $1 کې اغیزمن شي."
+  },
+  "saveFailedNotice": {
+    "message": "دا بدلون ثبت نشو. هغه څه ښودل کیږي چې ثبت شوي دي."
+  },
+  "importNotCarriedTheme": {
+    "message": "ستاسو د موضوع رنګونه نه شول لیږدول کېدای."
+  },
+  "importNotCarriedSchedule": {
+    "message": "ستاسو مهالویش له یوې کړکۍ ډېرې یا یوازې ځینې ورځې لري، چې دا اپ نشي تعقیبولای، نو بلاکول ټوله ورځ فعال دی. تاسو په مهالویش کې ورځنۍ کړکۍ تنظیمولای شئ."
+  },
+  "androidUnlockFailed": {
+    "message": "اپ خلاص نه شو. بیا هڅه وکړئ."
+  },
+  "androidAppListShowing": {
+    "message": "د $2 څخه $1 ښودل کېږي. د لیست د کمولو لپاره پلټنه وکړئ."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield د بیک اپ فایل ذخیره نه کړای شو. وګورئ چې په دې براوزر کې ډاونلوډونه اجازه لري، بیا بیا هڅه وکړئ."
+  },
+  "importCancelledNotice": {
+    "message": "واردول لغوه شو. هیڅ شی بدل نه شو."
+  },
+  "confirmImportBackup": {
+    "message": "له دې فایل څخه $1 تنظیمات بیرته راوړئ؟ دا به په دې پروفایل کې شته تنظیمات ځای په ځای کړي، او هر فعال لنډمهاله پاس او بې ځوابه «ایا تاسو دا جوړ کړ؟» پوښتنه به پاکه شي. دا نشي بیرته کیدی."
+  },
+  "diagValueResponding": {
+    "message": "ځواب ورکوي"
+  },
+  "diagValueNotResponding": {
+    "message": "ځواب نه ورکوي"
+  },
+  "diagValueLoaded": {
+    "message": "پورته شو"
+  },
+  "diagValueMissing": {
+    "message": "ورک دی"
+  },
+  "diagValueNone": {
+    "message": "هیڅ"
+  },
+  "diagValueError": {
+    "message": "تېروتنه: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "د بلاک پاڼه خلاصه کړئ"
+  },
+  "diagWorkerDown": {
+    "message": "د FitShield شاليد خدمت ځواب نه ورکوي، نو هیڅ شی نه بلاکیږي."
+  },
+  "diagAllGood": {
+    "message": "FitShield نصب شوی او چلیږي. لاندې کرښې ښيي چې دا اوس څه کوي."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield د خپل براوزر د پراخوالو له پاڼې بند کړئ او بیا یې چالان کړئ. که دا مرسته ونکړي، براوزر بیا پیل کړئ."
+  },
+  "diagEngineDown": {
+    "message": "د FitShield یوه برخه پورته نه شوه، نو هیڅ شی به نه بلاکیږي."
+  },
+  "diagDetails": {
+    "message": "جزئیات: $1"
+  },
+  "diagChecking": {
+    "message": "چک کیږي…"
+  },
+  "diagNoResult": {
+    "message": "پایله نشته."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» به مداخله شوی وای — FitShield به پر ځای یې د بلاک پاڼه ښوولې وای."
+  },
+  "diagTestOpen": {
+    "message": "«$1» د بلاک لیست کې نشته — دا به په نورمال ډول خلاص شوی وای."
+  },
+  "diagCheckFailed": {
+    "message": "«$1» چک نه شو: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "د FitShield شاليد خدمت ځواب نه ورکړ: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ځواب ورکړ، خو تشخیص نیمګړی دی، نو دا پاڼه نشي تایید کولای چې دا کار کوي. د بیا هڅې لپاره تازه کړئ ته ټک ورکړئ."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ستاسو خوندي شوي ترتیبات ولوستل نشول. ډیفالټ ښودل کیږي."
   }
 }

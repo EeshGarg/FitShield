@@ -691,5 +691,128 @@
   },
   "customSitesLimitReached": {
     "message": "आप $1 कस्टम साइटों की सीमा तक पहुँच गए हैं। दूसरी जोड़ने के लिए एक हटाएँ।"
+  },
+  "passLimitHeading": {
+    "message": "पास की सीमाएँ"
+  },
+  "passDailyLimitLabel": {
+    "message": "प्रति दिन पास"
+  },
+  "passDailyLimitHelp": {
+    "message": "आप हर दिन कितने अस्थायी पास ले सकते हैं। 0 का मतलब कोई सीमा नहीं।"
+  },
+  "passCooldownLabel": {
+    "message": "पास के बीच प्रतीक्षा (मिनट)"
+  },
+  "passCooldownHelp": {
+    "message": "दो पास के बीच का न्यूनतम समय। 0 का मतलब कोई प्रतीक्षा नहीं।"
+  },
+  "passesLeftToday": {
+    "message": "आज बचे पास: $2 में से $1"
+  },
+  "passLimitReached": {
+    "message": "आपने आज के पास इस्तेमाल कर लिए हैं। और पास $1 पर उपलब्ध होंगे।"
+  },
+  "passCooldownActive": {
+    "message": "अगला पास $1 पर उपलब्ध होगा।"
+  },
+  "passLimitReachedNoTime": {
+    "message": "आपने आज के पास इस्तेमाल कर लिए हैं।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "अगला पास अभी उपलब्ध नहीं है।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield चालू है, लेकिन यह आपके निर्धारित घंटों के बाहर है। यह अगली निर्धारित अवधि में फिर से ब्लॉक करेगा।"
+  },
+  "passLimitLoosenNote": {
+    "message": "सीमा बढ़ाने या बंद करने का असर आधी रात को होता है। सख़्त सीमाएँ तुरंत लागू होती हैं।"
+  },
+  "passLimitPending": {
+    "message": "आपकी ढीली की गई सीमा $1 पर लागू होगी।"
+  },
+  "saveFailedNotice": {
+    "message": "वह बदलाव सहेजा नहीं जा सका। जो सहेजा गया है, वही दिखाया जा रहा है।"
+  },
+  "importNotCarriedTheme": {
+    "message": "आपके थीम के रंग साथ नहीं लाए जा सके।"
+  },
+  "importNotCarriedSchedule": {
+    "message": "आपके शेड्यूल में एक से अधिक विंडो या केवल कुछ दिन हैं, जिसे यह ऐप नहीं मान सकता, इसलिए ब्लॉकिंग पूरे दिन चालू है। आप शेड्यूल में एक दैनिक विंडो सेट कर सकते हैं।"
+  },
+  "androidUnlockFailed": {
+    "message": "ऐप नहीं खुल सका। फिर से कोशिश करें।"
+  },
+  "androidAppListShowing": {
+    "message": "$2 में से $1 दिखाए जा रहे हैं। सूची को सीमित करने के लिए खोजें।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield बैकअप फ़ाइल सहेज नहीं सका। जाँचें कि इस ब्राउज़र में डाउनलोड की अनुमति है, फिर दोबारा प्रयास करें।"
+  },
+  "importCancelledNotice": {
+    "message": "आयात रद्द किया गया। कुछ भी नहीं बदला।"
+  },
+  "confirmImportBackup": {
+    "message": "इस फ़ाइल से $1 सेटिंग बहाल करें? ये इस प्रोफ़ाइल की मौजूदा सेटिंग की जगह ले लेंगी, और कोई भी सक्रिय अस्थायी पास तथा अनुत्तरित «क्या आपने इसे बनाया?» प्रश्न साफ़ हो जाएगा। इसे पूर्ववत नहीं किया जा सकता।"
+  },
+  "diagValueResponding": {
+    "message": "प्रतिक्रिया दे रहा है"
+  },
+  "diagValueNotResponding": {
+    "message": "प्रतिक्रिया नहीं दे रहा"
+  },
+  "diagValueLoaded": {
+    "message": "लोड हुआ"
+  },
+  "diagValueMissing": {
+    "message": "अनुपलब्ध"
+  },
+  "diagValueNone": {
+    "message": "कोई नहीं"
+  },
+  "diagValueError": {
+    "message": "त्रुटि: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ब्लॉक पेज खोलें"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield की बैकग्राउंड सेवा प्रतिक्रिया नहीं दे रही है, इसलिए कुछ भी ब्लॉक नहीं हो रहा है।"
+  },
+  "diagAllGood": {
+    "message": "FitShield इंस्टॉल है और चल रहा है। नीचे की पंक्तियाँ दिखाती हैं कि यह अभी क्या कर रहा है।"
+  },
+  "diagWorkerDownFix": {
+    "message": "अपने ब्राउज़र के एक्सटेंशन पेज से FitShield को बंद करके फिर चालू करें। इससे मदद न मिले तो ब्राउज़र को रीस्टार्ट करें।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield का एक हिस्सा लोड नहीं हुआ, इसलिए कुछ भी ब्लॉक नहीं होगा।"
+  },
+  "diagDetails": {
+    "message": "विवरण: $1"
+  },
+  "diagChecking": {
+    "message": "जाँच हो रही है…"
+  },
+  "diagNoResult": {
+    "message": "कोई परिणाम नहीं।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” बाधित होता — FitShield उसके बजाय ब्लॉक पेज दिखाता।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ब्लॉकलिस्ट में नहीं है — यह सामान्य रूप से खुलता।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” की जाँच नहीं हो सकी: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield की बैकग्राउंड सेवा ने जवाब नहीं दिया: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ने जवाब दिया, लेकिन डायग्नोस्टिक्स अधूरे हैं, इसलिए यह पेज पुष्टि नहीं कर सकता कि यह काम कर रहा है। दोबारा कोशिश करने के लिए रीफ़्रेश दबाएँ।"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "आपकी सहेजी गई सेटिंग्स पढ़ी नहीं जा सकीं। डिफ़ॉल्ट दिखाए जा रहे हैं।"
   }
 }

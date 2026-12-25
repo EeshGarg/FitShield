@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Dodajte svoja spletna mesta in jih posamično onemogočite."
   },
-  "popupScheduleLabel": {
-    "message": "Blokiraj only during urnikd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Uporabno za proračune za obroke, pozna naročila ali delovni čas."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokiranje resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 spletna mesta za dostavo enabled."
@@ -114,7 +108,7 @@
     "message": "Nazaj"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the spletno mesto. Please try again."
+    "message": "Pri odpiranju spletnega mesta je prišlo do napake. Poskusite znova."
   },
   "settingsTitle": {
     "message": "FitShield Nastavitve"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokiraj po državi"
-  },
-  "blockByCountryHint": {
-    "message": "Išči by država name or code, e.g. \"United\" or \"US\". Enabling a država blokirajs every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Išči države…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Izvozi podatke in nastavitve"
@@ -619,5 +607,131 @@
   },
   "customSitesLimitReached": {
     "message": "Dosegli ste omejitev $1 spletnih mest po meri. Odstranite eno, če želite dodati drugo."
+  },
+  "passLimitHeading": {
+    "message": "Omejitve prepustnic"
+  },
+  "passDailyLimitLabel": {
+    "message": "Prepustnic na dan"
+  },
+  "passDailyLimitHelp": {
+    "message": "Koliko začasnih prepustnic lahko vzamete vsak dan. 0 pomeni brez omejitve."
+  },
+  "passCooldownLabel": {
+    "message": "Čakanje med prepustnicami (minute)"
+  },
+  "passCooldownHelp": {
+    "message": "Najkrajši čas med dvema prepustnicama. 0 pomeni brez čakanja."
+  },
+  "passesLeftToday": {
+    "message": "Danes preostane prepustnic: $1 od $2"
+  },
+  "passLimitReached": {
+    "message": "Porabili ste današnje prepustnice. Več jih bo na voljo ob $1."
+  },
+  "passCooldownActive": {
+    "message": "Naslednja prepustnica bo na voljo ob $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Porabili ste današnje prepustnice."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Naslednja prepustnica še ni na voljo."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield je vklopljen, vendar je zdaj zunaj vaših načrtovanih ur. Znova bo blokiral v naslednjem načrtovanem časovnem oknu."
+  },
+  "passLimitLoosenNote": {
+    "message": "Zvišanje ali izklop omejitve začne veljati opolnoči. Strožje omejitve veljajo takoj."
+  },
+  "passLimitPending": {
+    "message": "Vaša milejša omejitev bo začela veljati ob $1."
+  },
+  "saveFailedNotice": {
+    "message": "Te spremembe ni bilo mogoče shraniti. Prikazano je shranjeno stanje."
+  },
+  "importNotCarriedTheme": {
+    "message": "Barv vaše teme ni bilo mogoče prenesti."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Vaš urnik ima več kot eno okno ali samo nekatere dneve, česar ta aplikacija ne zmore upoštevati, zato je blokiranje vklopljeno ves dan. Dnevno okno lahko nastavite v Urniku."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikacije ni bilo mogoče odpreti. Poskusite znova."
+  },
+  "androidAppListShowing": {
+    "message": "Prikazano: $1 od $2. Z iskanjem zožite seznam."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ni mogel shraniti datoteke z varnostno kopijo. Preverite, ali so prenosi v tem brskalniku dovoljeni, in poskusite znova."
+  },
+  "importCancelledNotice": {
+    "message": "Uvoz je preklican. Nič ni bilo spremenjeno."
+  },
+  "confirmImportBackup": {
+    "message": "Obnovim $1 nastavitev iz te datoteke? Nadomestile bodo obstoječe v tem profilu, vsako aktivno začasno prepustnico in neodgovorjeno vprašanje »Ste to pripravili?« pa bomo počistili. Tega ni mogoče razveljaviti."
+  },
+  "diagValueResponding": {
+    "message": "Se odziva"
+  },
+  "diagValueNotResponding": {
+    "message": "Se ne odziva"
+  },
+  "diagValueLoaded": {
+    "message": "Naloženo"
+  },
+  "diagValueMissing": {
+    "message": "Manjka"
+  },
+  "diagValueNone": {
+    "message": "Brez"
+  },
+  "diagValueError": {
+    "message": "Napaka: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Odpri stran za blokiranje"
+  },
+  "diagWorkerDown": {
+    "message": "Storitev FitShield v ozadju se ne odziva, zato se nič ne blokira."
+  },
+  "diagAllGood": {
+    "message": "FitShield je nameščen in deluje. Spodnje vrstice kažejo, kaj trenutno počne."
+  },
+  "diagWorkerDownFix": {
+    "message": "Izklopite FitShield in ga znova vklopite na strani razširitev v brskalniku. Če to ne pomaga, znova zaženite brskalnik."
+  },
+  "diagEngineDown": {
+    "message": "Del FitShielda se ni naložil, zato se nič ne bo blokiralo."
+  },
+  "diagDetails": {
+    "message": "Podrobnosti: $1"
+  },
+  "diagChecking": {
+    "message": "Preverjanje …"
+  },
+  "diagNoResult": {
+    "message": "Ni rezultata."
+  },
+  "diagTestBlocked": {
+    "message": "»$1« bi bil prekinjen — FitShield bi namesto tega prikazal stran za blokiranje."
+  },
+  "diagTestOpen": {
+    "message": "»$1« ni na seznamu blokiranja — odprl bi se običajno."
+  },
+  "diagCheckFailed": {
+    "message": "»$1« ni bilo mogoče preveriti: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Storitev FitShield v ozadju se ni odzvala: $1"
+  },
+  "backupHeading": {
+    "message": "Varnostno kopiranje in obnovitev"
+  },
+  "diagIncomplete": {
+    "message": "FitShield se je odzval, vendar je diagnostika nepopolna, zato ta stran ne more potrditi, da deluje. Pritisnite Osveži, da poskusite znova."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Shranjenih nastavitev ni bilo mogoče prebrati. Prikazane so privzete nastavitve."
   }
 }

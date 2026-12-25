@@ -68,7 +68,12 @@ function normalizeHostnameOnce(hostname) {
   }
 
   // Drop any path, query, fragment or port that slipped through.
-  host = host.split("/")[0].split("?")[0].split("#")[0].split(":")[0];
+  // Order matters: cut the path first, then userinfo (everything up to the last
+  // "@"), then the port. Splitting on ":" first let "kfc.com:pw@evil.com" match
+  // kfc.com. A backslash is a path separator, as in WHATWG URL parsing.
+  host = host.replace(/^[a-z][a-z0-9+.-]*:\/\//, "").split(/[/\\?#]/)[0];
+  host = host.replace(/^.*@/, "");
+  host = host.startsWith("[") && host.includes("]") ? host.slice(0, host.indexOf("]") + 1) : host.split(":")[0];
   host = host.replace(/[\s.]+$/, ""); // trailing dot(s) and whitespace
   host = host.replace(/^(?:www\.)+/, "");
 
@@ -137,7 +142,9 @@ function getEntryDomains(entry) {
     entry.aliases.forEach((alias) => domains.push(normalizeHostname(alias)));
   }
 
-  return [...new Set(domains.filter(Boolean))];
+  // A single-label host ("com") is a whole TLD: a bad data row must never be
+  // able to block every site under it, so such values are not domains at all.
+  return [...new Set(domains.filter((domain) => domain && domain.includes(".")))];
 }
 
 /**
@@ -534,10 +541,18 @@ let extensionLoadPromise = null;
 async function loadBlocklists(options) {
   if (isExtension) {
     if (!extensionLoadPromise) {
-      extensionLoadPromise = readAllBlocklists(options).catch((error) => {
-        extensionLoadPromise = null; // a failed load must not be remembered
-        throw error;
-      });
+      extensionLoadPromise = readAllBlocklists(options).then(
+        (entries) => {
+          if (lastLoadFailures.length > 0) {
+            extensionLoadPromise = null; // partial: retry the failed file next time
+          }
+          return entries;
+        },
+        (error) => {
+          extensionLoadPromise = null; // a failed load must not be remembered
+          throw error;
+        }
+      );
     }
 
     return extensionLoadPromise;
@@ -546,10 +561,34 @@ async function loadBlocklists(options) {
   return readAllBlocklists(options);
 }
 
+// Files that failed on the most recent load (relative paths). Empty when every
+// file was read. A load with failures is PARTIAL: it is never cached as complete
+// (see loadBlocklists) so the next call retries the failed file.
+let lastLoadFailures = [];
+
 async function readAllBlocklists(options) {
-  const datasets = await Promise.all(
+  // Settle per file: one unreadable or corrupt file must not discard the healthy
+  // one (a fresh install would otherwise end up with zero rules).
+  const settled = await Promise.allSettled(
     BLOCKLIST_FILES.map((file) => readBlocklistFile(file, options))
   );
+  const failures = [];
+  const datasets = [];
+
+  settled.forEach((result, index) => {
+    if (result.status === "fulfilled") {
+      datasets.push(result.value);
+    } else {
+      failures.push(BLOCKLIST_FILES[index]);
+    }
+  });
+
+  // Nothing readable at all: that is a failed load, not an empty catalog.
+  if (datasets.length === 0 && settled.length > 0) {
+    throw settled[0].reason;
+  }
+
+  lastLoadFailures = failures;
   const entries = [];
 
   datasets.forEach((data) => {
@@ -571,7 +610,12 @@ function _cachedEntries() {
   return loadedEntries;
 }
 
-module.exports = { BLOCKLIST_FILES, loadBlocklists, _cachedEntries };
+// Files the most recent load could not read (copy; empty when complete).
+function getLoadFailures() {
+  return lastLoadFailures.slice();
+}
+
+module.exports = { BLOCKLIST_FILES, loadBlocklists, getLoadFailures, _cachedEntries };
 };
 __modules["./index.js"] = function (module, exports, require) {
 "use strict";
@@ -605,6 +649,7 @@ const api = {
   // Loading (loader.js)
   BLOCKLIST_FILES: loader.BLOCKLIST_FILES,
   loadBlocklists: loader.loadBlocklists,
+  getLoadFailures: loader.getLoadFailures,
 
 
   // Hostname semantics (hostnames.js)

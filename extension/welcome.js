@@ -44,11 +44,39 @@ function applyTheme(mode) {
   Object.entries(preset).forEach(([key, value]) => root.style.setProperty(`--${key}`, value));
 }
 
+// A rejected write must not leave the wizard showing a choice that storage does
+// not hold: the caller reverts, and this says so in the status line.
+const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
+let saveNoticeFlip = false;
+
+function announceSaveFailure() {
+  const note = document.getElementById("saveNotice");
+
+  if (!note) {
+    return;
+  }
+
+  const translated = t("saveFailedNotice");
+  const message = translated && translated !== "saveFailedNotice" ? translated : SAVE_FAILED_NOTICE;
+  // Alternate a trailing no-break space so a repeated failure is announced again.
+  saveNoticeFlip = !saveNoticeFlip;
+  note.textContent = saveNoticeFlip ? message : message + "\u00a0";
+}
+
 async function setTheme(mode) {
   const preset = THEME_PRESETS[resolveMode(mode)];
   const theme = { ...preset, radius: 16, popupWidth: 516 };
-  await chrome.storage.local.set({ theme, themeMode: mode });
+
+  try {
+    await chrome.storage.local.set({ theme, themeMode: mode });
+  } catch (error) {
+    console.error("Failed to save the theme:", error);
+    announceSaveFailure();
+    return false;
+  }
+
   applyTheme(mode);
+  return true;
 }
 
 // --- Language step ---
@@ -76,7 +104,13 @@ function populateLanguages() {
 
 languageSelect.addEventListener("change", async () => {
   if (typeof FitShieldI18n !== "undefined" && FitShieldI18n.setLanguage) {
-    await FitShieldI18n.setLanguage(languageSelect.value, { persist: true });
+    try {
+      await FitShieldI18n.setLanguage(languageSelect.value, { persist: true });
+    } catch (error) {
+      // Not saved: i18n.js has restored the previous language; match the select to it.
+      announceSaveFailure();
+      populateLanguages();
+    }
   }
 });
 
@@ -85,7 +119,11 @@ languageSelect.addEventListener("change", async () => {
 const themeButtons = Array.from(document.querySelectorAll("[data-theme-mode]"));
 
 function setActiveThemeButton(mode) {
-  themeButtons.forEach((button) => button.classList.toggle("active", button.dataset.themeMode === mode));
+  themeButtons.forEach((button) => {
+    const on = button.dataset.themeMode === mode;
+    button.classList.toggle("active", on);
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+  });
 }
 
 async function loadThemeMode() {
@@ -97,8 +135,13 @@ async function loadThemeMode() {
 
 themeButtons.forEach((button) => {
   button.addEventListener("click", async () => {
+    const previous = document.querySelector("[data-theme-mode].active");
+    const previousMode = previous ? previous.dataset.themeMode : "dark";
     setActiveThemeButton(button.dataset.themeMode);
-    await setTheme(button.dataset.themeMode);
+
+    if (!(await setTheme(button.dataset.themeMode))) {
+      setActiveThemeButton(previousMode);
+    }
   });
 });
 
@@ -157,8 +200,23 @@ function describeOption(option) {
 }
 
 async function applyOption(question, option) {
-  answers[question.key] = option.value;
+  const previousAnswer = answers[question.key];
 
+  try {
+    await writeOption(option);
+  } catch (error) {
+    console.error("Failed to save the answer:", error);
+    answers[question.key] = previousAnswer;
+    announceSaveFailure();
+    renderQuestions();
+    return;
+  }
+
+  answers[question.key] = option.value;
+  renderQuestions();
+}
+
+async function writeOption(option) {
   if (option.settings) {
     await chrome.storage.local.set(option.settings);
   }
@@ -179,8 +237,6 @@ async function applyOption(question, option) {
   if (option.friction && core) {
     await chrome.storage.local.set(core.frictionProfileValues(option.friction));
   }
-
-  renderQuestions();
 }
 
 function renderQuestions() {
@@ -301,20 +357,62 @@ importInput.addEventListener("change", async () => {
     return;
   }
 
+  // Refuse an oversized file before reading it into memory.
+  const maxBytes = typeof FitShieldBackup !== "undefined" ? FitShieldBackup.MAX_BYTES : 0;
+
+  if (maxBytes && typeof file.size === "number" && file.size > maxBytes) {
+    const limitKb = maxBytes / 1024;
+    const actualKb = Math.round(file.size / 1024);
+    const tooLarge = t("backupErrorTooLarge", [String(actualKb), String(limitKb)]);
+    importNotice.textContent = tooLarge && tooLarge !== "backupErrorTooLarge"
+      ? tooLarge
+      : `That file is too large to be a FitShield backup (${actualKb} KB; the limit is ${limitKb} KB).`;
+    importInput.value = "";
+    return;
+  }
+
   try {
     const text = await file.text();
-    const count = await FitShieldBackup.importFromText(text);
-    importNotice.textContent = t("importSuccessNotice", [String(count)]);
-    // Reflect restored values in the wizard controls.
-    populateLanguages();
-    await loadThemeMode();
-    await loadAnswers();
+    const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(text);
+    // English fallback, so a catalog that predates the key never shows the identifier.
+    const themeNote = t("importNotCarriedTheme");
+    const carriedNote = notCarried.length
+      ? (themeNote === "importNotCarriedTheme" ? "Your theme colors couldn\u2019t be carried over." : themeNote)
+      : "";
+    importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
   } catch (error) {
     console.error("Failed to import settings:", error);
     importNotice.textContent = backupErrorMessage(error);
-  } finally {
     importInput.value = "";
+    return;
   }
+
+  importInput.value = "";
+
+  // The import is done. A failure refreshing the controls must not undo that.
+  try {
+    await refreshWizardControls();
+  } catch (error) {
+    console.error("Imported, but the wizard could not refresh:", error);
+  }
+});
+
+// Reflect stored values in the wizard controls.
+async function refreshWizardControls() {
+  populateLanguages();
+  await loadThemeMode();
+  await loadAnswers();
+}
+
+// A wizard restored from the back/forward cache keeps the DOM it was frozen
+// with. Re-read storage and drop a stale import notice.
+if (typeof window.addEventListener === "function") window.addEventListener("pageshow", (event) => {
+  if (!event || !event.persisted) {
+    return;
+  }
+
+  importNotice.textContent = "";
+  refreshWizardControls().catch((error) => console.error("Failed to refresh the wizard:", error));
 });
 
 // --- Wizard navigation ---
@@ -373,12 +471,50 @@ const i18nReady = (typeof FitShieldI18n !== "undefined" && FitShieldI18n.ready)
   ? FitShieldI18n.ready
   : Promise.resolve();
 
-async function init() {
-  await i18nReady;
-  await loadThemeMode();
-  populateLanguages();
-  await loadAnswers();
-  render();
+// Shown when stored settings cannot be read: the wizard still renders with its
+// defaults, and says so rather than presenting defaults as the user's choices.
+const LOAD_FAILED_NOTICE = "Could not read your saved settings. Showing defaults.";
+
+function announceLoadFailure() {
+  const note = document.getElementById("saveNotice");
+  if (!note) {
+    return;
+  }
+  const translated = t("welcomeLoadFailedNotice");
+  note.textContent = translated && translated !== "welcomeLoadFailedNotice" ? translated : LOAD_FAILED_NOTICE;
 }
 
-init();
+async function init() {
+  let failed = false;
+  try {
+    await i18nReady;
+  } catch (error) {
+    failed = true;
+  }
+  try {
+    await loadThemeMode();
+  } catch (error) {
+    failed = true;
+    console.error("Failed to load theme:", error);
+    setActiveThemeButton("dark");
+    try { applyTheme("dark"); } catch (e) { /* default palette */ }
+  }
+  try {
+    populateLanguages();
+  } catch (error) {
+    failed = true;
+  }
+  try {
+    await loadAnswers();
+  } catch (error) {
+    failed = true;
+    console.error("Failed to load answers:", error);
+    try { renderQuestions(); } catch (e) { /* static markup remains */ }
+  }
+  render();
+  if (failed) {
+    announceLoadFailure();
+  }
+}
+
+init().catch((error) => console.error("welcome init failed:", error));

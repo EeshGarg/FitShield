@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Afegeix els teus propis llocs i desactiva'ls individualment."
   },
-  "popupScheduleLabel": {
-    "message": "Bloqueja only during programaciód hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Útil per a pressupostos de menjars, comandes de matinada o hores de feina."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Bloqueig resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 llocs de lliurament enabled."
@@ -114,7 +108,7 @@
     "message": "Torna"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the lloc. Please try again."
+    "message": "Alguna cosa ha anat malament en obrir el lloc. Torna-ho a provar."
   },
   "settingsTitle": {
     "message": "FitShield Configuració"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Bloqueja per país"
-  },
-  "blockByCountryHint": {
-    "message": "Cerca by país name or code, e.g. \"United\" or \"US\". Enabling a país bloquejas every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Cerca països…"
@@ -322,9 +313,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Exporta dades i configuració"
@@ -616,5 +604,131 @@
   },
   "customSitesLimitReached": {
     "message": "Has arribat al límit de $1 llocs personalitzats. Elimina'n un per afegir-ne un altre."
+  },
+  "passLimitHeading": {
+    "message": "Límits dels permisos"
+  },
+  "passDailyLimitLabel": {
+    "message": "Permisos per dia"
+  },
+  "passDailyLimitHelp": {
+    "message": "Quants permisos temporals pots fer servir cada dia. 0 vol dir sense límit."
+  },
+  "passCooldownLabel": {
+    "message": "Espera entre permisos (minuts)"
+  },
+  "passCooldownHelp": {
+    "message": "Temps mínim entre dos permisos. 0 vol dir sense espera."
+  },
+  "passesLeftToday": {
+    "message": "Permisos que queden avui: $1 de $2"
+  },
+  "passLimitReached": {
+    "message": "Has fet servir els permisos d'avui. N'hi haurà més a les $1."
+  },
+  "passCooldownActive": {
+    "message": "El pròxim permís estarà disponible a les $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Has fet servir els permisos d'avui."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "El pròxim permís encara no està disponible."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield està activat, però això és fora del teu horari programat. Tornarà a bloquejar en la propera franja programada."
+  },
+  "passLimitLoosenNote": {
+    "message": "Augmentar o desactivar un límit tindrà efecte a mitjanit. Els límits més estrictes s'apliquen a l'instant."
+  },
+  "passLimitPending": {
+    "message": "El teu límit més flexible tindrà efecte a les $1."
+  },
+  "saveFailedNotice": {
+    "message": "No s'ha pogut desar aquest canvi. Es mostra el que hi ha desat."
+  },
+  "importNotCarriedTheme": {
+    "message": "No s’han pogut transferir els colors del tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "El vostre horari té més d’una finestra o només alguns dies, cosa que aquesta aplicació no pot seguir, de manera que el bloqueig està activat tot el dia. Podeu definir una finestra diària a Horari."
+  },
+  "androidUnlockFailed": {
+    "message": "No s'ha pogut obrir l'aplicació. Torna-ho a provar."
+  },
+  "androidAppListShowing": {
+    "message": "Es mostren $1 de $2. Cerca per reduir la llista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield no ha pogut desar el fitxer de còpia de seguretat. Comprova que les baixades estiguin permeses en aquest navegador i torna-ho a provar."
+  },
+  "importCancelledNotice": {
+    "message": "Importació cancel·lada. No s'ha canviat res."
+  },
+  "confirmImportBackup": {
+    "message": "Vols restaurar $1 configuracions d'aquest fitxer? Substitueixen les d'aquest perfil, i qualsevol pas temporal actiu i qualsevol pregunta «l'has cuinat?» sense resposta s'esborraran. Aquesta acció no es pot desfer."
+  },
+  "diagValueResponding": {
+    "message": "Respon"
+  },
+  "diagValueNotResponding": {
+    "message": "No respon"
+  },
+  "diagValueLoaded": {
+    "message": "Carregat"
+  },
+  "diagValueMissing": {
+    "message": "Falta"
+  },
+  "diagValueNone": {
+    "message": "Cap"
+  },
+  "diagValueError": {
+    "message": "Error: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Obre la pàgina de bloqueig"
+  },
+  "diagWorkerDown": {
+    "message": "El servei en segon pla de FitShield no respon, de manera que no s'està bloquejant res."
+  },
+  "diagAllGood": {
+    "message": "FitShield està instal·lat i en execució. Les files següents mostren què fa ara mateix."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desactiva FitShield i torna'l a activar des de la pàgina d'extensions del navegador. Si no ho soluciona, reinicia el navegador."
+  },
+  "diagEngineDown": {
+    "message": "Una part de FitShield no s'ha carregat, de manera que no es bloquejarà res."
+  },
+  "diagDetails": {
+    "message": "Detalls: $1"
+  },
+  "diagChecking": {
+    "message": "Comprovant…"
+  },
+  "diagNoResult": {
+    "message": "Sense resultat."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» s'interrompria — FitShield mostraria la pàgina de bloqueig."
+  },
+  "diagTestOpen": {
+    "message": "«$1» no és a la llista de bloqueig — s'obriria amb normalitat."
+  },
+  "diagCheckFailed": {
+    "message": "No s'ha pogut comprovar «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "El servei en segon pla de FitShield no ha respost: $1"
+  },
+  "backupHeading": {
+    "message": "Còpia de seguretat i restauració"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ha respost, però els diagnòstics són incomplets, així que aquesta pàgina no pot confirmar que funciona. Prem Actualitza per tornar-ho a provar."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "No s'han pogut llegir els teus paràmetres desats. Es mostren els valors per defecte."
   }
 }

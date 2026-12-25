@@ -513,7 +513,7 @@
     "message": "ପଦକ୍ଷେପ"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "ବ୍ୟାକଅପ୍ ଏବଂ ପୁନରୁଦ୍ଧାର"
   },
   "exportSettingsButton": {
     "message": "ଡାଟା ଓ ସେଟିଂସ୍ ରପ୍ତାନି କରନ୍ତୁ"
@@ -781,5 +781,128 @@
   },
   "customSitesLimitReached": {
     "message": "ଆପଣ $1 କଷ୍ଟମ୍ ସାଇଟ୍ ସୀମାରେ ପହଞ୍ଚିଛନ୍ତି। ଅନ୍ୟଟିଏ ଯୋଡିବାକୁ ଗୋଟିଏ ହଟାନ୍ତୁ।"
+  },
+  "passLimitHeading": {
+    "message": "ପାସ୍ ସୀମା"
+  },
+  "passDailyLimitLabel": {
+    "message": "ଦିନକୁ ପାସ୍"
+  },
+  "passDailyLimitHelp": {
+    "message": "ଆପଣ ପ୍ରତିଦିନ କେତୋଟି ଅସ୍ଥାୟୀ ପାସ୍ ନେଇପାରିବେ। 0 ମାନେ ସୀମା ନାହିଁ।"
+  },
+  "passCooldownLabel": {
+    "message": "ପାସ୍ ମଧ୍ୟରେ ଅପେକ୍ଷା (ମିନିଟ୍)"
+  },
+  "passCooldownHelp": {
+    "message": "ଦୁଇଟି ପାସ୍ ମଧ୍ୟରେ ସର୍ବନିମ୍ନ ସମୟ। 0 ମାନେ ଅପେକ୍ଷା ନାହିଁ।"
+  },
+  "passesLeftToday": {
+    "message": "ଆଜି ବାକି ପାସ୍: $2 ମଧ୍ୟରୁ $1"
+  },
+  "passLimitReached": {
+    "message": "ଆପଣ ଆଜିର ପାସ୍ ବ୍ୟବହାର କରିସାରିଛନ୍ତି। ଅଧିକ $1 ରେ ଉପଲବ୍ଧ ହେବ।"
+  },
+  "passCooldownActive": {
+    "message": "ପରବର୍ତ୍ତୀ ପାସ୍ $1 ରେ ଉପଲବ୍ଧ ହେବ।"
+  },
+  "passLimitReachedNoTime": {
+    "message": "ଆପଣ ଆଜିର ପାସ୍ ବ୍ୟବହାର କରିସାରିଛନ୍ତି।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ପରବର୍ତ୍ତୀ ପାସ୍ ଏପର୍ଯ୍ୟନ୍ତ ଉପଲବ୍ଧ ନାହିଁ।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ଚାଲୁ ଅଛି, କିନ୍ତୁ ଏହା ଆପଣଙ୍କ ନିର୍ଦ୍ଧାରିତ ସମୟ ବାହାରେ। ପରବର୍ତ୍ତୀ ନିର୍ଦ୍ଧାରିତ ସମୟରେ ଏହା ପୁଣି ଅବରୋଧ କରିବ।"
+  },
+  "passLimitLoosenNote": {
+    "message": "ସୀମା ବଢ଼ାଇବା କିମ୍ବା ବନ୍ଦ କରିବା ମଧ୍ୟରାତ୍ରିରେ ଲାଗୁ ହୁଏ। କଡ଼ା ସୀମା ତୁରନ୍ତ ଲାଗୁ ହୁଏ।"
+  },
+  "passLimitPending": {
+    "message": "ଆପଣଙ୍କ ଶିଥିଳ ସୀମା $1 ରେ ଲାଗୁ ହେବ।"
+  },
+  "saveFailedNotice": {
+    "message": "ସେହି ପରିବର୍ତ୍ତନକୁ ସାଇତି ହେଲା ନାହିଁ। ସାଇତାଥିବା ବିଷୟ ଦେଖାଯାଉଛି।"
+  },
+  "importNotCarriedTheme": {
+    "message": "ଆପଣଙ୍କ ଥିମ୍‌ର ରଙ୍ଗ ସ୍ଥାନାନ୍ତର କରାଯାଇପାରିଲା ନାହିଁ।"
+  },
+  "importNotCarriedSchedule": {
+    "message": "ଆପଣଙ୍କ ସମୟସୂଚୀରେ ଏକାଧିକ ୱିଣ୍ଡୋ କିମ୍ବା କେବଳ କିଛି ଦିନ ଅଛି, ଯାହାକୁ ଏହି ଆପ୍ ଅନୁସରଣ କରିପାରିବ ନାହିଁ, ତେଣୁ ବ୍ଲକିଂ ସାରା ଦିନ ଚାଲୁ ଅଛି। ଆପଣ ସମୟସୂଚୀରେ ଦୈନିକ ୱିଣ୍ଡୋ ସେଟ୍ କରିପାରିବେ।"
+  },
+  "androidUnlockFailed": {
+    "message": "ଆପ୍ ଖୋଲିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "androidAppListShowing": {
+    "message": "$2 ମଧ୍ୟରୁ $1 ଦେଖାଯାଉଛି। ତାଲିକା ସଂକୀର୍ଣ୍ଣ କରିବାକୁ ଖୋଜନ୍ତୁ।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ବ୍ୟାକଅପ୍ ଫାଇଲ୍ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ଏହି ବ୍ରାଉଜରରେ ଡାଉନଲୋଡ୍ ଅନୁମତି ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "importCancelledNotice": {
+    "message": "ଆମଦାନି ବାତିଲ୍ ହେଲା। କିଛି ବଦଳି ନାହିଁ।"
+  },
+  "confirmImportBackup": {
+    "message": "ଏହି ଫାଇଲରୁ $1ଟି ସେଟିଂସ୍ ପୁନରୁଦ୍ଧାର କରିବେ? ସେଗୁଡ଼ିକ ଏହି ପ୍ରୋଫାଇଲରେ ଥିବା ସେଟିଂସକୁ ବଦଳାଇବ, ଏବଂ ଯେକୌଣସି ସକ୍ରିୟ ଅସ୍ଥାୟୀ ପାସ୍ ଓ ଉତ୍ତର ନଦିଆଯାଇଥିବା «ଆପଣ ଏହାକୁ ତିଆରି କଲେ କି?» ପ୍ରଶ୍ନ ସଫା ହୋଇଯିବ। ଏହାକୁ ପୂର୍ବାବସ୍ଥାକୁ ଫେରାଇହେବ ନାହିଁ।"
+  },
+  "diagValueResponding": {
+    "message": "ପ୍ରତିକ୍ରିୟା ଦେଉଛି"
+  },
+  "diagValueNotResponding": {
+    "message": "ପ୍ରତିକ୍ରିୟା ଦେଉନାହିଁ"
+  },
+  "diagValueLoaded": {
+    "message": "ଲୋଡ୍ ହୋଇଛି"
+  },
+  "diagValueMissing": {
+    "message": "ନାହିଁ"
+  },
+  "diagValueNone": {
+    "message": "କିଛି ନାହିଁ"
+  },
+  "diagValueError": {
+    "message": "ତ୍ରୁଟି: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ବ୍ଲକ୍ ପୃଷ୍ଠା ଖୋଲନ୍ତୁ"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield ର ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ସେବା ପ୍ରତିକ୍ରିୟା ଦେଉନାହିଁ, ତେଣୁ କିଛି ବ୍ଲକ୍ ହେଉନାହିଁ।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ଇନଷ୍ଟଲ୍ ହୋଇଛି ଏବଂ ଚାଲୁଛି। ତଳ ଧାଡ଼ିଗୁଡ଼ିକ ଏହା ବର୍ତ୍ତମାନ କ'ଣ କରୁଛି ତାହା ଦେଖାଏ।"
+  },
+  "diagWorkerDownFix": {
+    "message": "ଆପଣଙ୍କ ବ୍ରାଉଜରର ଏକ୍ସଟେନସନ୍ ପୃଷ୍ଠାରୁ FitShield ବନ୍ଦ କରି ପୁଣି ଚାଲୁ କରନ୍ତୁ। ତାହା ସାହାଯ୍ୟ ନକଲେ ବ୍ରାଉଜର୍ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield ର ଏକ ଅଂଶ ଲୋଡ୍ ହୋଇନାହିଁ, ତେଣୁ କିଛି ବ୍ଲକ୍ ହେବ ନାହିଁ।"
+  },
+  "diagDetails": {
+    "message": "ବିବରଣୀ: $1"
+  },
+  "diagChecking": {
+    "message": "ଯାଞ୍ଚ କରୁଛି…"
+  },
+  "diagNoResult": {
+    "message": "କୌଣସି ଫଳାଫଳ ନାହିଁ।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ରେ ବାଧା ଆସିଥାନ୍ତା — FitShield ଏହା ବଦଳରେ ବ୍ଲକ୍ ପୃଷ୍ଠା ଦେଖାଇଥାନ୍ତା।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ବ୍ଲକ୍‌ଲିଷ୍ଟରେ ନାହିଁ — ଏହା ସାଧାରଣ ଭାବେ ଖୋଲିଥାନ୍ତା।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” ଯାଞ୍ଚ କରାଯାଇପାରିଲା ନାହିଁ: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield ର ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ସେବା ପ୍ରତିକ୍ରିୟା ଦେଇନାହିଁ: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ପ୍ରତିକ୍ରିୟା ଦେଇଛି, କିନ୍ତୁ ଡାୟାଗ୍ନୋଷ୍ଟିକ୍ସ ଅସମ୍ପୂର୍ଣ୍ଣ, ତେଣୁ ଏହି ପୃଷ୍ଠା ନିଶ୍ଚିତ କରିପାରିବ ନାହିଁ ଯେ ଏହା କାମ କରୁଛି। ପୁଣି ଚେଷ୍ଟା କରିବାକୁ ରିଫ୍ରେସ୍ ଦବାନ୍ତୁ।"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ଆପଣଙ୍କ ସଂରକ୍ଷିତ ସେଟିଂସମୂହ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ଡିଫଲ୍ଟ ଦେଖାଯାଉଛି।"
   }
 }

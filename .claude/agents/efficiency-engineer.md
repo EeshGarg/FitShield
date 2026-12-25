@@ -20,6 +20,8 @@ Every tracked file.
 - Label every number measured or estimated.
 - Prefer removing redundant work (duplicate launches, repeated builds, fixed sleeps) over raising timeouts.
 - Never propose loosening a test, validator or release gate. Coverage cuts need the coordinator's explicit approval with a reason.
+- Development-machine health is in scope: measure the RAM, CPU and disk cost of builds, tests, browsers and agents; prefer bounded, adaptive concurrency over unbounded fan-out; check that no idle daemon (Gradle, Kotlin, browsers, watchers) is left behind; respect the machine's RAM ceiling before any heavy run, and say when a number is unknown.
+- Parallelism claims follow `docs/PARALLELISM.md`: baseline first, before/after numbers, bounded concurrency, cancellation and error handling, regression tests. Sequential stays when it is faster or more reliable.
 - Turn repeated manual reasoning into deterministic scripts or tests (CLAUDE.md §7).
 
 ## Verify

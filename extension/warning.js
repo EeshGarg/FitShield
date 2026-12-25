@@ -85,7 +85,8 @@ const ui = {
   passPanel: el("passPanel"),
   passOptions: el("passOptions"),
   passNote: el("passNote"),
-  passCancel: el("passCancel")
+  passCancel: el("passCancel"),
+  passLimitNote: el("passLimitNote")
 };
 
 // ---------------------------------------------------------------------------
@@ -249,7 +250,8 @@ function applyAccentContrast(root, theme) {
 }
 
 function applyTheme(theme, options) {
-  const merged = { ...DEFAULT_THEME, ...(theme || {}) };
+  const engine = typeof FitShieldCore !== "undefined" ? FitShieldCore : null;
+  const merged = { ...DEFAULT_THEME, ...(engine && engine.normalizeTheme ? engine.normalizeTheme(theme) : (theme || {})) };
   const root = document.documentElement;
 
   root.style.setProperty("--bg", merged.bg);
@@ -316,11 +318,136 @@ function startTimer() {
   }, 1000);
 }
 
+// English fallback for a catalog that predates the pass-limit keys.
+function tOr(key, fallback, subs) {
+  const value = t(key, subs);
+  if (value && value !== key) {
+    return value;
+  }
+  const list = subs == null ? [] : subs;
+  return fallback.replace(/\$([1-9])/g, (m, n) => (list[Number(n) - 1] == null ? "" : String(list[Number(n) - 1])));
+}
+
+// "" for a time outside the Date range (a device clock set absurdly far ahead):
+// "Invalid Date" must never reach the page.
+const formatClock = (ms) => {
+  const when = new Date(Number(ms) || 0);
+  return Number.isNaN(when.getTime()) ? "" : when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+};
+
+// "" when a pass is available (or no limit is set), else "daily-limit" / "cooldown".
+function rawPassLimitReason() {
+  const reason = state.context && state.context.passLimitReason;
+  return reason === "daily-limit" || reason === "cooldown" ? reason : "";
+}
+
+// A refusal only stands until the time it names: once nextPassAt is behind us the
+// reason is spent, whether or not the worker has been asked again yet.
+function passLimitReason() {
+  const reason = rawPassLimitReason();
+  return reason && Number(state.context.nextPassAt) > Date.now() ? reason : "";
+}
+
+function passLimitMessage() {
+  const reason = passLimitReason();
+  if (!reason) {
+    return "";
+  }
+  const at = formatClock(state.context.nextPassAt);
+  if (!at) {
+    // Still refused (so Continue stays locked), just without a time to name.
+    return reason === "daily-limit"
+      ? tOr("passLimitReachedNoTime", "You've used today's passes.", [])
+      : tOr("passCooldownActiveNoTime", "The next pass is not available yet.", []);
+  }
+  return reason === "daily-limit"
+    ? tOr("passLimitReached", "You've used today's passes. More are available at $1.", [at])
+    : tOr("passCooldownActive", "Next pass available at $1.", [at]);
+}
+
+function renderPassLimit() {
+  const ctx = state.context || {};
+  const limited = ctx.passesLeftToday !== null && ctx.passesLeftToday !== undefined && Number(ctx.passDailyLimit) > 0;
+  ui.passLimitNote.hidden = !limited;
+  ui.passLimitNote.textContent = limited
+    ? tOr("passesLeftToday", "$1 of $2 passes left today", [String(ctx.passesLeftToday), String(ctx.passDailyLimit)])
+    : "";
+
+  const blocked = !!passLimitReason();
+  ui.continue.disabled = blocked || !state.unlocked;
+  ui.continue.classList.toggle("ready", state.unlocked && !blocked);
+}
+
+// The worker's answer is a snapshot. When the limit is a cooldown or the day's
+// allowance, nextPassAt says when it stops being true, so wait for exactly that
+// moment, ask the worker again and render what it now allows. setTimeout caps
+// near 24.8 days, so long waits are slept in bounded steps.
+const MAX_PASS_WAIT_MS = 6 * 60 * 60 * 1000;
+let passLimitTimer = 0;
+
+function schedulePassLimitRefresh() {
+  if (typeof setTimeout !== "function" || typeof clearTimeout !== "function") {
+    return;
+  }
+
+  clearTimeout(passLimitTimer);
+  passLimitTimer = 0;
+  const ctx = state.context;
+  const at = ctx && rawPassLimitReason() ? Number(ctx.nextPassAt) : 0;
+  const left = at - Date.now();
+
+  if (!(at > 0)) {
+    return;
+  }
+
+  passLimitTimer = setTimeout(refreshPassLimit, Math.max(0, Math.min(left, MAX_PASS_WAIT_MS)));
+}
+
+async function refreshPassLimit() {
+  passLimitTimer = 0;
+  const ctx = state.context;
+
+  if (!ctx || !rawPassLimitReason()) {
+    return;
+  }
+
+  if (Number(ctx.nextPassAt) > Date.now()) {
+    schedulePassLimitRefresh();
+    return;
+  }
+
+  const fresh = await send("getBlockContext", { site: siteKey });
+
+  if (fresh && fresh.ok) {
+    state.context = { ...ctx, ...fresh };
+  } else {
+    // Worker unreachable: the time has passed, so stop claiming a future time and
+    // let the next grant attempt get the authoritative answer.
+    state.context = { ...ctx, passLimitReason: "", nextPassAt: 0 };
+  }
+
+  renderStaticText();
+  renderPassLimit();
+
+  if (passLimitReason()) {
+    // Still refused (a pass was taken elsewhere meanwhile): keep everything
+    // locked, show the new time and wait for that.
+    if (!ui.passPanel.hidden) {
+      setPassNote(passLimitMessage());
+    }
+    schedulePassLimitRefresh();
+    return;
+  }
+
+  // #hint is a polite status region: it now reads the unlocked sentence.
+  ui.passOptions.querySelectorAll("button").forEach((b) => { b.disabled = false; });
+  setPassNote("");
+}
+
 function unlock() {
   state.unlocked = true;
-  ui.continue.disabled = false;
-  ui.continue.classList.add("ready");
   renderStaticText();
+  renderPassLimit();
 }
 
 // ---------------------------------------------------------------------------
@@ -456,8 +583,12 @@ function renderStaticText() {
     ui.brand.hidden = true;
   }
 
-  ui.hint.textContent = state.unlocked ? t("warningUnlockedHint") : t("warningLockedHint");
-  ui.continue.textContent = state.unlocked ? t("warningContinueButton") : t("warningLockedButton");
+  // A refused pass keeps the button locked and says why, in the sentence the
+  // button is described by.
+  const limitMessage = passLimitMessage();
+  const open = state.unlocked && !limitMessage;
+  ui.hint.textContent = limitMessage || (state.unlocked ? t("warningUnlockedHint") : t("warningLockedHint"));
+  ui.continue.textContent = open ? t("warningContinueButton") : t("warningLockedButton");
 
   if (isPreview) {
     ui.previewBanner.textContent = t("previewBanner");
@@ -910,7 +1041,7 @@ function renderPassOptions() {
     // the button itself would collapse both spans into one string, so restoring
     // it after a preview or a failure would fuse the option and its scope into
     // "For 10 minutesThis site only".
-    button.addEventListener("click", () => grantPass(option.presetId, button, label));
+    button.addEventListener("click", () => requestPass(option.presetId, button, label));
     ui.passOptions.appendChild(button);
   });
 }
@@ -939,10 +1070,34 @@ function showPassChooser() {
   }
 }
 
-async function grantPass(presetId, button, labelEl) {
-  button.disabled = true;
+// One decision mints one pass: while a grant is in flight every option and
+// "Never mind" is locked, so a second option cannot request a second pass.
+let grantPending = false;
+
+function setGrantControlsDisabled(disabled) {
+  Array.from(ui.passOptions.children).forEach((b) => { b.disabled = disabled; });
+  ui.passCancel.disabled = disabled;
+}
+
+async function requestPass(presetId, button, labelEl) {
+  if (grantPending) {
+    return;
+  }
+
+  grantPending = true;
+  setGrantControlsDisabled(true);
   const original = labelEl.textContent;
   labelEl.textContent = t("passOpening");
+
+  try {
+    await grantPass(presetId, button, labelEl, original);
+  } finally {
+    grantPending = false;
+    ui.passCancel.disabled = false;
+  }
+}
+
+async function grantPass(presetId, button, labelEl, original) {
 
   if (isPreview) {
     // Preview mode grants nothing on purpose, so saying so belongs beside the
@@ -950,7 +1105,7 @@ async function grantPass(presetId, button, labelEl) {
     // #altAnnounce inside the ALTERNATIVE card, which is hidden entirely when a
     // preview is opened straight to the chooser — the press looked ignored.
     setPassNote(t("previewPassNote"));
-    button.disabled = false;
+    setGrantControlsDisabled(false);
     labelEl.textContent = original;
     return;
   }
@@ -974,7 +1129,27 @@ async function grantPass(presetId, button, labelEl) {
       }
     }
 
-    button.disabled = false;
+    // Refused by the opt-in pass limit (another tab used the last pass, or a
+    // cooldown began). Adopt the worker's numbers, lock every option, say why
+    // in the alert, and leave only "Never mind" working.
+    if (response && (response.reason === "daily-limit" || response.reason === "cooldown")) {
+      state.context = {
+        ...(state.context || {}),
+        passesLeftToday: response.passesLeftToday,
+        nextPassAt: response.nextPassAt,
+        passLimitReason: response.reason
+      };
+      labelEl.textContent = original;
+      Array.from(ui.passOptions.children).forEach((b) => { b.disabled = true; });
+      renderStaticText();
+      renderPassLimit();
+      setPassNote(passLimitMessage());
+      schedulePassLimitRefresh();
+      ui.passCancel.focus();
+      return;
+    }
+
+    setGrantControlsDisabled(false);
     labelEl.textContent = original;
     setPassNote(t(response && response.reason === "staleSurface" ? "warningStaleHint" : "warningErrorHint"));
     return;
@@ -1147,6 +1322,47 @@ function markTabCountedThisSite() {
 // Boot
 // ---------------------------------------------------------------------------
 
+async function fallbackTimerSeconds() {
+  const engine = typeof FitShieldCore !== "undefined" ? FitShieldCore : null;
+  const longest = engine && Number(engine.MAX_TIMER_SECONDS) > 0 ? Number(engine.MAX_TIMER_SECONDS) : 900;
+
+  try {
+    const { timerSeconds } = await chrome.storage.local.get(["timerSeconds"]);
+
+    if (timerSeconds === undefined || timerSeconds === null) {
+      // Never configured: the engine's default applies.
+      return engine && Number(engine.DEFAULT_TIMER_SECONDS) > 0 ? Number(engine.DEFAULT_TIMER_SECONDS) : 60;
+    }
+
+    const value = engine && typeof engine.normalizeTimerSeconds === "function"
+      ? engine.normalizeTimerSeconds(timerSeconds)
+      : Number(timerSeconds);
+
+    return Number.isFinite(value) && value > 0 ? value : longest;
+  } catch (error) {
+    return longest;
+  }
+}
+
+// A block page restored from the back/forward cache keeps its old DOM, which
+// can be frozen mid-grant ("Opening…", every option disabled). Start the
+// chooser over rather than leave controls that do nothing.
+if (typeof window.addEventListener === "function") window.addEventListener("pageshow", (event) => {
+  if (!event || !event.persisted) {
+    return;
+  }
+
+  grantPending = false;
+  ui.passCancel.disabled = false;
+
+  if (!ui.passPanel.hidden) {
+    renderPassOptions();
+    setPassNote("");
+  }
+});
+
+const CONTEXT_DEADLINE_MS = 3000;
+
 async function initialize() {
   try {
     const { theme, themeMode } = await chrome.storage.local.get(["theme", "themeMode"]);
@@ -1156,7 +1372,12 @@ async function initialize() {
     applyTheme(null, { light: false });
   }
 
-  const context = await send("getBlockContext", { site: siteKey });
+  // A worker that hangs (rather than rejecting) takes the same road as one that
+  // fails: the fallback pause, never a blank page.
+  const context = await Promise.race([
+    send("getBlockContext", { site: siteKey }),
+    new Promise((resolve) => { window.setTimeout(() => resolve(null), CONTEXT_DEADLINE_MS); })
+  ]);
 
   if (context && context.ok) {
     state.context = context;
@@ -1165,12 +1386,24 @@ async function initialize() {
     state.favorites = Array.isArray(state.preferences.alternativeFavorites)
       ? state.preferences.alternativeFavorites.slice()
       : [];
-    state.secondsLeft = Number(context.timerSeconds) || 60;
+    // Fail closed, as Android's pauseSeconds(): a value that is not a finite
+    // number >= 0 (or is absent or zero) means the default pause, never no pause.
+    const given = context.timerSeconds;
+    const parsed = given === null || given === undefined || given === "" ? NaN : Number(given);
+    state.secondsLeft = Number.isFinite(parsed) && parsed > 0 ? parsed : 60;
+    state.totalSeconds = state.secondsLeft;
+  } else {
+    // The worker did not answer. The countdown is the product, so fail toward
+    // MORE friction, never less: use the stored value, or the longest the
+    // settings allow when even storage cannot be read.
+    state.secondsLeft = await fallbackTimerSeconds();
     state.totalSeconds = state.secondsLeft;
   }
 
   renderStaticText();
   renderRepeatNote();
+  renderPassLimit();
+  schedulePassLimitRefresh();
   renderTimer();
   startTimer();
 

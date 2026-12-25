@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Kendi sitelerinizi ekleyin ve tek tek devre dışı bırakın."
   },
-  "popupScheduleLabel": {
-    "message": "Engelle only during programd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Yemek bütçeleri, gece geç saat siparişleri veya çalışma saatleri için kullanışlıdır."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Engelleme resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 teslimat siteleri enabled."
@@ -112,6 +106,9 @@
   },
   "warningBackButton": {
     "message": "Geri dön"
+  },
+  "warningErrorHint": {
+    "message": "Siteyi açarken bir sorun oluştu. Lütfen tekrar deneyin."
   },
   "settingsTitle": {
     "message": "FitShield Ayarlar"
@@ -196,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Ülkeye göre engelle"
-  },
-  "blockByCountryHint": {
-    "message": "Ara by ülke name or code, e.g. \"United\" or \"US\". Enabling a ülke engelles every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Ara ülkeler…"
@@ -322,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Verileri ve ayarları dışa aktar"
@@ -613,5 +604,131 @@
   },
   "customSitesLimitReached": {
     "message": "$1 özel site sınırına ulaştınız. Başka bir site eklemek için birini kaldırın."
+  },
+  "passLimitHeading": {
+    "message": "Geçiş sınırları"
+  },
+  "passDailyLimitLabel": {
+    "message": "Günlük geçiş sayısı"
+  },
+  "passDailyLimitHelp": {
+    "message": "Her gün kaç geçici geçiş alabileceğiniz. 0 sınır yok demektir."
+  },
+  "passCooldownLabel": {
+    "message": "Geçişler arası bekleme (dakika)"
+  },
+  "passCooldownHelp": {
+    "message": "İki geçiş arasındaki en kısa süre. 0 bekleme yok demektir."
+  },
+  "passesLeftToday": {
+    "message": "Bugün kalan geçiş: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Bugünkü geçişlerinizi kullandınız. Daha fazlası saat $1'de kullanılabilir."
+  },
+  "passCooldownActive": {
+    "message": "Sonraki geçiş saat $1'de kullanılabilir."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Bugünkü geçişlerinizi kullandınız."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Sonraki geçiş henüz kullanılabilir değil."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield açık, ancak şu an zamanlanmış saatlerinizin dışında. Bir sonraki zamanlanmış aralıkta yeniden engelleyecek."
+  },
+  "passLimitLoosenNote": {
+    "message": "Sınırı artırmak veya kapatmak gece yarısı yürürlüğe girer. Daha sıkı sınırlar hemen uygulanır."
+  },
+  "passLimitPending": {
+    "message": "Gevşettiğiniz sınır saat $1'de yürürlüğe girecek."
+  },
+  "saveFailedNotice": {
+    "message": "Bu değişiklik kaydedilemedi. Kayıtlı olan gösteriliyor."
+  },
+  "importNotCarriedTheme": {
+    "message": "Tema renkleriniz aktarılamadı."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Takviminizde birden fazla zaman aralığı veya yalnızca belirli günler var; bu uygulama bunu izleyemediği için engelleme gün boyu açık. Günlük bir aralığı Takvim bölümünden ayarlayabilirsiniz."
+  },
+  "androidUnlockFailed": {
+    "message": "Uygulama açılamadı. Tekrar deneyin."
+  },
+  "androidAppListShowing": {
+    "message": "$2 içinden $1 gösteriliyor. Listeyi daraltmak için arama yapın."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield yedek dosyasını kaydedemedi. Bu tarayıcıda indirmelere izin verildiğini kontrol edip tekrar deneyin."
+  },
+  "importCancelledNotice": {
+    "message": "İçe aktarma iptal edildi. Hiçbir şey değiştirilmedi."
+  },
+  "confirmImportBackup": {
+    "message": "Bu dosyadaki $1 ayar geri yüklensin mi? Bu profildekilerin yerini alırlar; etkin geçici geçiş ve yanıtlanmamış “Yaptınız mı?” soruları da temizlenir. Bu işlem geri alınamaz."
+  },
+  "diagValueResponding": {
+    "message": "Yanıt veriyor"
+  },
+  "diagValueNotResponding": {
+    "message": "Yanıt vermiyor"
+  },
+  "diagValueLoaded": {
+    "message": "Yüklendi"
+  },
+  "diagValueMissing": {
+    "message": "Eksik"
+  },
+  "diagValueNone": {
+    "message": "Yok"
+  },
+  "diagValueError": {
+    "message": "Hata: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Engel sayfasını aç"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield'ın arka plan hizmeti yanıt vermiyor, bu yüzden hiçbir şey engellenmiyor."
+  },
+  "diagAllGood": {
+    "message": "FitShield yüklü ve çalışıyor. Aşağıdaki satırlar şu anda ne yaptığını gösterir."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield'ı tarayıcınızın uzantılar sayfasından kapatıp tekrar açın. Bu işe yaramazsa tarayıcınızı yeniden başlatın."
+  },
+  "diagEngineDown": {
+    "message": "FitShield'ın bir bölümü yüklenmedi, bu yüzden hiçbir şey engellenmeyecek."
+  },
+  "diagDetails": {
+    "message": "Ayrıntılar: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrol ediliyor…"
+  },
+  "diagNoResult": {
+    "message": "Sonuç yok."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” kesintiye uğrardı — FitShield bunun yerine engel sayfasını gösterirdi."
+  },
+  "diagTestOpen": {
+    "message": "“$1” engelleme listesinde değil — normal şekilde açılırdı."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” kontrol edilemedi: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield'ın arka plan hizmeti yanıt vermedi: $1"
+  },
+  "backupHeading": {
+    "message": "Yedekleme ve geri yükleme"
+  },
+  "diagIncomplete": {
+    "message": "FitShield yanıt verdi ancak tanılama bilgileri eksik, bu yüzden bu sayfa çalıştığını doğrulayamıyor. Tekrar denemek için Yenile'ye bas."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Kayıtlı ayarların okunamadı. Varsayılan ayarlar gösteriliyor."
   }
 }

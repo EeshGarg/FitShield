@@ -27,6 +27,12 @@ const { loadBackground } = require("./helpers/background-harness.js");
 
 const ROOT = path.join(__dirname, "..");
 const manifestBase = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "manifest.json"), "utf8"));
+// Live brand count, read from the data so a curated removal or addition does not
+// silently turn a floor into a stale constant.
+const CATALOG_BRANDS = ["delivery", "fast-food"].reduce(
+  (n, f) => n + JSON.parse(fs.readFileSync(path.join(ROOT, "data", "blocklists", `${f}.json`), "utf8")).entries.length,
+  0
+);
 const REPORT = process.env.FS_PERF_REPORT === "1";
 const report = (label, value) => { if (REPORT) console.log(`PERF ${label} = ${value}`); };
 
@@ -60,8 +66,10 @@ test.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
 // size depends on the zlib build.
 // ---------------------------------------------------------------------------
 const PACKAGE_BUDGET = {
-  // Measured 2,830,673 bytes (Firefox, the larger) -> +12%.
-  totalBytes: 3170000,
+  // Measured 2,830,673 bytes (Firefox, the larger) -> +12%. Raised 2026-12-24: the settings and
+  // diagnostics page-script strings were translated in all 82 locales (+~160 KB of message text,
+  // previously English-only); measured 3,248,176 (Chrome) -> +10%.
+  totalBytes: 3580000,
   // Measured 117 files -> +11%.
   fileCount: 130,
   // Measured 349,989 (blocklists/fast-food.json) -> +15%.
@@ -92,11 +100,14 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 
 // Per-file budgets for the files whose growth is the most likely regression.
 // Measured 349,989 / 108,797 / 85,206 / 80,542 / 96,342 bytes -> +15% each.
+// Raised 2026-12-24: fitshield-core.js 99,010 and background.js 93,677 after the
+// breaker rounds 6-10 resilience fixes (DNR retries, host parsing, migration
+// failure guards) -> +10%. Grow these for real fixes, never by minifying source.
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
-  "fitshield-core.js": 98000,
-  "background.js": 92500,
+  "fitshield-core.js": 109000,
+  "background.js": 103000,
   "settings.js": 110000
 };
 
@@ -110,7 +121,8 @@ test("hot shipped files stay inside their per-file byte budgets", () => {
 });
 
 // Measured 46,187 bytes largest (en), 1,474,730 total, 83 locales -> +15%, +12%, +7 locales.
-const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 1650000, count: 90 };
+// Raised 2026-12-24 for the same translation work: measured 1,825,701 total -> +10%.
+const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 2010000, count: 90 };
 
 test("locale files stay inside their size budget", () => {
   const locales = packages.chrome.filter((f) => /^_locales\/[^/]+\/messages\.json$/.test(f.rel));
@@ -201,7 +213,7 @@ test("everything enabled still fits under the browser cap with margin", async ()
   await bg.context.queueRefreshBlockingState();
   const rules = Array.from(bg.rules());
   report("everything.rules", rules.length);
-  assert.ok(rules.length >= 2505 + 200, "datasets and custom sites must all be installed");
+  assert.ok(rules.length >= CATALOG_BRANDS + 200, "datasets and custom sites must all be installed");
   assert.equal(bg.updateCalls().length, 1, "a single rule replacement installs everything");
   assert.ok(rules.length <= BROWSER_RULE_CAP * 0.6, `${rules.length} rules leaves under 40% of the ${BROWSER_RULE_CAP} cap free`);
 });

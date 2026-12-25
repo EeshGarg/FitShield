@@ -18,7 +18,7 @@ and is unchanged. App blocking, schedules, the pause timer, categories, per-app
 allow, the keep-alive, 83 locales, export/import and stored data are unchanged.
 The catalog is unchanged: 2,505 brands across 111 markets, in 21 curated
 categories, answered by 88 alternatives. After 1.0 the project returned to active engineering
-(next section).
+(next section). The catalog on `main` has since changed; see [UNRELEASED.md](UNRELEASED.md).
 
 Changes made on `main` since 1.0 are listed in [UNRELEASED.md](UNRELEASED.md); no
 release has been cut for them.

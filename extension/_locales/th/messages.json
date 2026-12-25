@@ -396,7 +396,7 @@
     "message": "วิธีทำ"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "สำรองและกู้คืนข้อมูล"
   },
   "exportSettingsButton": {
     "message": "ส่งออกข้อมูลและการตั้งค่า"
@@ -685,5 +685,128 @@
   },
   "customSitesLimitReached": {
     "message": "คุณถึงขีดจำกัด $1 เว็บไซต์ที่กำหนดเองแล้ว ลบหนึ่งรายการเพื่อเพิ่มรายการอื่น"
+  },
+  "passLimitHeading": {
+    "message": "ขีดจำกัดบัตรผ่าน"
+  },
+  "passDailyLimitLabel": {
+    "message": "บัตรผ่านต่อวัน"
+  },
+  "passDailyLimitHelp": {
+    "message": "จำนวนบัตรผ่านชั่วคราวที่คุณใช้ได้ในแต่ละวัน 0 หมายถึงไม่จำกัด"
+  },
+  "passCooldownLabel": {
+    "message": "เวลารอระหว่างบัตรผ่าน (นาที)"
+  },
+  "passCooldownHelp": {
+    "message": "เวลาขั้นต่ำระหว่างบัตรผ่านสองใบ 0 หมายถึงไม่ต้องรอ"
+  },
+  "passesLeftToday": {
+    "message": "บัตรผ่านที่เหลือวันนี้: $1 จาก $2"
+  },
+  "passLimitReached": {
+    "message": "คุณใช้บัตรผ่านของวันนี้หมดแล้ว จะมีเพิ่มเมื่อเวลา $1"
+  },
+  "passCooldownActive": {
+    "message": "บัตรผ่านใบถัดไปจะใช้ได้เมื่อเวลา $1"
+  },
+  "passLimitReachedNoTime": {
+    "message": "คุณใช้บัตรผ่านของวันนี้หมดแล้ว"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "บัตรผ่านใบถัดไปยังใช้ไม่ได้"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield เปิดอยู่ แต่ตอนนี้อยู่นอกช่วงเวลาที่คุณกำหนดไว้ จะบล็อกอีกครั้งในช่วงเวลาที่กำหนดครั้งถัดไป"
+  },
+  "passLimitLoosenNote": {
+    "message": "การเพิ่มหรือปิดขีดจำกัดจะมีผลตอนเที่ยงคืน ส่วนขีดจำกัดที่เข้มงวดขึ้นจะมีผลทันที"
+  },
+  "passLimitPending": {
+    "message": "ขีดจำกัดที่ผ่อนปรนของคุณจะมีผลเมื่อเวลา $1"
+  },
+  "saveFailedNotice": {
+    "message": "บันทึกการเปลี่ยนแปลงนั้นไม่ได้ กำลังแสดงสิ่งที่บันทึกไว้"
+  },
+  "importNotCarriedTheme": {
+    "message": "ไม่สามารถนำสีของธีมมาด้วยได้"
+  },
+  "importNotCarriedSchedule": {
+    "message": "ตารางเวลาของคุณมีมากกว่าหนึ่งช่วงเวลาหรือมีเพียงบางวัน ซึ่งแอปนี้ทำตามไม่ได้ การบล็อกจึงเปิดตลอดทั้งวัน คุณสามารถตั้งช่วงเวลารายวันได้ในตารางเวลา"
+  },
+  "androidUnlockFailed": {
+    "message": "เปิดแอปไม่ได้ ลองอีกครั้ง"
+  },
+  "androidAppListShowing": {
+    "message": "แสดง $1 จาก $2 ค้นหาเพื่อจำกัดรายการให้แคบลง"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield บันทึกไฟล์สำรองข้อมูลไม่ได้ โปรดตรวจสอบว่าเบราว์เซอร์นี้อนุญาตให้ดาวน์โหลดแล้วลองอีกครั้ง"
+  },
+  "importCancelledNotice": {
+    "message": "ยกเลิกการนำเข้าแล้ว ไม่มีอะไรเปลี่ยนแปลง"
+  },
+  "confirmImportBackup": {
+    "message": "กู้คืนการตั้งค่า $1 รายการจากไฟล์นี้หรือไม่ การตั้งค่าเหล่านี้จะแทนที่ข้อมูลในโปรไฟล์นี้ และบัตรผ่านชั่วคราวที่ใช้งานอยู่ รวมถึงคำถาม “คุณทำหรือยัง” ที่ยังไม่ได้ตอบจะถูกล้าง การดำเนินการนี้ย้อนกลับไม่ได้"
+  },
+  "diagValueResponding": {
+    "message": "ตอบสนอง"
+  },
+  "diagValueNotResponding": {
+    "message": "ไม่ตอบสนอง"
+  },
+  "diagValueLoaded": {
+    "message": "โหลดแล้ว"
+  },
+  "diagValueMissing": {
+    "message": "ไม่พบ"
+  },
+  "diagValueNone": {
+    "message": "ไม่มี"
+  },
+  "diagValueError": {
+    "message": "ข้อผิดพลาด: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "เปิดหน้าบล็อก"
+  },
+  "diagWorkerDown": {
+    "message": "บริการเบื้องหลังของ FitShield ไม่ตอบสนอง จึงไม่มีสิ่งใดถูกบล็อก"
+  },
+  "diagAllGood": {
+    "message": "FitShield ติดตั้งแล้วและกำลังทำงาน แถวด้านล่างแสดงสิ่งที่กำลังทำอยู่ตอนนี้"
+  },
+  "diagWorkerDownFix": {
+    "message": "ปิด FitShield แล้วเปิดใหม่จากหน้าส่วนขยายของเบราว์เซอร์ หากไม่ได้ผล ให้รีสตาร์ตเบราว์เซอร์"
+  },
+  "diagEngineDown": {
+    "message": "ส่วนหนึ่งของ FitShield โหลดไม่สำเร็จ จึงจะไม่มีสิ่งใดถูกบล็อก"
+  },
+  "diagDetails": {
+    "message": "รายละเอียด: $1"
+  },
+  "diagChecking": {
+    "message": "กำลังตรวจสอบ…"
+  },
+  "diagNoResult": {
+    "message": "ไม่มีผลลัพธ์"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” จะถูกขัดจังหวะ — FitShield จะแสดงหน้าบล็อกแทน"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ไม่อยู่ในรายการบล็อก — จะเปิดตามปกติ"
+  },
+  "diagCheckFailed": {
+    "message": "ตรวจสอบ “$1” ไม่ได้: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "บริการเบื้องหลังของ FitShield ไม่ตอบสนอง: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ตอบสนองแล้ว แต่ข้อมูลการวินิจฉัยไม่สมบูรณ์ หน้านี้จึงยืนยันไม่ได้ว่าทำงานอยู่ กดรีเฟรชเพื่อลองอีกครั้ง"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "อ่านการตั้งค่าที่บันทึกไว้ไม่ได้ กำลังแสดงค่าเริ่มต้น"
   }
 }

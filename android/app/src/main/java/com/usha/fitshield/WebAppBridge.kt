@@ -88,7 +88,12 @@ class WebAppBridge(host: AppCompatActivity) {
     // ---- storage (backs fitshield.storage) ----------------------------------
 
     @JavascriptInterface
-    fun storageGet(key: String): String? = prefs.getString(key, null)
+    fun storageGet(key: String): String? {
+        if (key in PassLimitChange.LIMIT_KEYS || key == PassLimitChange.KEY_PENDING) {
+            runCatching { PassLimitChange.effective(prefs, System.currentTimeMillis()) }
+        }
+        return prefs.getString(key, null)
+    }
 
     /**
      * Every key in [keysJson] in ONE bridge hop.
@@ -117,6 +122,8 @@ class WebAppBridge(host: AppCompatActivity) {
     fun storageGetMany(keysJson: String): String {
         val keys = runCatching { JSONArray(keysJson) }.getOrNull() ?: JSONArray()
         val out = JSONObject()
+        // A pending limit change that has come due lands before the settings are read.
+        runCatching { PassLimitChange.effective(prefs, System.currentTimeMillis()) }
         for (i in 0 until keys.length()) {
             val key = keys.optString(i, "")
             if (key.isEmpty()) continue
@@ -130,6 +137,22 @@ class WebAppBridge(host: AppCompatActivity) {
     fun storageSet(key: String, value: String): String {
         // The consent record is written only by recordAccessibilityConsent().
         if (isPageProtected(key, value)) return report("storageSet", false, "protected_key")
+        if (key in PassLimitChange.LIMIT_KEYS) {
+            // Tighten now, loosen at the next local midnight (PassLimitChange).
+            return runCatching {
+                StatsStore.withWrite(false) {
+                    val editor = prefs.edit()
+                    val applied = PassLimitChange.apply(
+                        prefs, editor,
+                        if (key == PassLimitChange.KEY_LIMIT) value else null,
+                        if (key == PassLimitChange.KEY_COOLDOWN) value else null,
+                        System.currentTimeMillis()
+                    )
+                    if (applied) editor.apply()
+                    applied
+                }
+            }.fold({ if (it) ok("storageSet") else report("storageSet", false, "invalid_value") }, { report("storageSet", false, "save_failed") })
+        }
         return runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).apply() } }
             .fold({ ok("storageSet") }, { report("storageSet", false, "save_failed") })
     }
@@ -142,6 +165,21 @@ class WebAppBridge(host: AppCompatActivity) {
     @JavascriptInterface
     fun storageSetChecked(key: String, value: String): String {
         if (isPageProtected(key, value)) return report("storageSetChecked", false, "protected_key")
+        if (key in PassLimitChange.LIMIT_KEYS) {
+            val limited = runCatching {
+                StatsStore.withWrite(false) {
+                    val editor = prefs.edit()
+                    val applied = PassLimitChange.apply(
+                        prefs, editor,
+                        if (key == PassLimitChange.KEY_LIMIT) value else null,
+                        if (key == PassLimitChange.KEY_COOLDOWN) value else null,
+                        System.currentTimeMillis()
+                    )
+                    applied && editor.commit()
+                }
+            }.getOrDefault(false)
+            return if (limited) ok("storageSetChecked") else report("storageSetChecked", false, "save_failed")
+        }
         val written = runCatching { StatsStore.withWrite(false) { prefs.edit().putString(key, value).commit() } }.getOrDefault(false)
         return if (written) ok("storageSetChecked") else report("storageSetChecked", false, "save_failed")
     }
@@ -150,7 +188,16 @@ class WebAppBridge(host: AppCompatActivity) {
     fun storageRemove(key: String): String {
         // ...and withdrawn only by clearAccessibilityConsent().
         if (key == ACCESSIBILITY_CONSENT_KEY) return report("storageRemove", false, "protected_key")
-        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) { prefs.edit().remove(key).apply() } }
+        // ...and today's unlock record is erased only by uninstalling, so no reset
+        // is a way past the daily unlock limit.
+        if (key == AppBlockPolicy.KEY_UNLOCK_LEDGER) return report("storageRemove", false, "protected_key")
+        // A held pending limit change must not outlive a reset of the limit it would change.
+        val dropPending = key in PassLimitChange.LIMIT_KEYS
+        return runCatching { StatsStore.withWrite(StatsStore.isCounterKey(key)) {
+            val e = prefs.edit().remove(key)
+            if (dropPending) e.remove(PassLimitChange.KEY_PENDING)
+            e.apply()
+        } }
             .fold({ ok("storageRemove") }, { report("storageRemove", false, "save_failed") })
     }
 
@@ -162,12 +209,16 @@ class WebAppBridge(host: AppCompatActivity) {
         // it would only send an existing user back through the disclosure for no
         // reason. Withdrawing it is the explicit clearAccessibilityConsent().
         val consent = runCatching { prefs.getString(ACCESSIBILITY_CONSENT_KEY, null) }.getOrNull()
+        // The unlock ledger survives for the same reason the limit exists: a reset
+        // must not be a one-tap way past the daily unlock limit.
+        val ledger = runCatching { prefs.getString(AppBlockPolicy.KEY_UNLOCK_LEDGER, null) }.getOrNull()
         val editor = prefs.edit().clear()
         if (consent != null) editor.putString(ACCESSIBILITY_CONSENT_KEY, consent)
+        if (ledger != null) editor.putString(AppBlockPolicy.KEY_UNLOCK_LEDGER, ledger)
         // commit(): a reset that did not reach disk must say so, not look done.
         val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
         // keepAliveEnabled was just erased, so the service must not outlive its switch.
-        runCatching { AppBlockKeepAliveService.stop(context) }
+        if (written) runCatching { AppBlockKeepAliveService.stop(context) }
         return if (written) ok("storageClear") else report("storageClear", false, "save_failed")
     }
 
@@ -502,17 +553,19 @@ class WebAppBridge(host: AppCompatActivity) {
          */
         internal fun isPageProtected(key: String, value: String): Boolean =
             key.isEmpty() || key.length > MAX_PAGE_KEY || value.length > MAX_PAGE_VALUE ||
-                key == ACCESSIBILITY_CONSENT_KEY || key == "appUnlocks" || key == "keepAliveEnabled" ||
+                key == ACCESSIBILITY_CONSENT_KEY || key == "appUnlocks" || key == AppBlockPolicy.KEY_UNLOCK_ANCHORS || key == AppBlockPolicy.KEY_UNLOCK_LEDGER || key == PassLimitChange.KEY_PENDING || key == "keepAliveEnabled" ||
                 StatsStore.isCounterKey(key)
 
         @Volatile
         internal var lastResultJson: String = ""
 
         /** The one JSON shape every result takes; see the contract above. */
-        internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?): String =
+        internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList()): String =
             JSONObject().put("action", action).put("ok", ok).apply {
                 if (reason != null) put("reason", reason)
                 if (count != null) put("count", count)
+                // Settings from the other platform that this device could not carry exactly.
+                if (notCarried.isNotEmpty()) put("notCarried", org.json.JSONArray(notCarried))
             }.toString()
     }
 }

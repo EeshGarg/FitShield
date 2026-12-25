@@ -585,7 +585,7 @@
     "message": "পদক্ষেপ"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "বেকআপ আৰু পুনঃস্থাপন"
   },
   "exportSettingsButton": {
     "message": "ডেটা আৰু ছেটিংছ ৰপ্তানি কৰক"
@@ -841,5 +841,128 @@
   },
   "customSitesLimitReached": {
     "message": "আপুনি $1 টা স্বনিৰ্বাচিত ছাইটৰ সীমাত পাইছে। আন এটা যোগ কৰিবলৈ এটা আঁতৰাওক।"
+  },
+  "passLimitHeading": {
+    "message": "পাছৰ সীমা"
+  },
+  "passDailyLimitLabel": {
+    "message": "দিনে পাছ"
+  },
+  "passDailyLimitHelp": {
+    "message": "আপুনি প্ৰতি দিনে কিমান অস্থায়ী পাছ ল’ব পাৰে। 0 মানে সীমা নাই।"
+  },
+  "passCooldownLabel": {
+    "message": "পাছৰ মাজত অপেক্ষা (মিনিট)"
+  },
+  "passCooldownHelp": {
+    "message": "দুটা পাছৰ মাজৰ নূন্যতম সময়। 0 মানে অপেক্ষা নাই।"
+  },
+  "passesLeftToday": {
+    "message": "আজি বাকী থকা পাছ: $2 ৰ ভিতৰত $1"
+  },
+  "passLimitReached": {
+    "message": "আপুনি আজিৰ পাছবোৰ ব্যৱহাৰ কৰি শেষ কৰিছে। আৰু $1 ত উপলব্ধ হ’ব।"
+  },
+  "passCooldownActive": {
+    "message": "পৰৱৰ্তী পাছ $1 ত উপলব্ধ।"
+  },
+  "passLimitReachedNoTime": {
+    "message": "আপুনি আজিৰ পাছবোৰ ব্যৱহাৰ কৰি শেষ কৰিছে।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "পৰৱৰ্তী পাছ এতিয়াও উপলব্ধ নহয়।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield চলি আছে, কিন্তু এয়া আপোনাৰ নিৰ্ধাৰিত সময়ৰ বাহিৰত। পৰৱৰ্তী নিৰ্ধাৰিত সময়ত ই আকৌ ব্লক কৰিব।"
+  },
+  "passLimitLoosenNote": {
+    "message": "সীমা বঢ়ালে বা বন্ধ কৰিলে মধ্যৰাতিৰ পৰা কাৰ্যকৰী হ’ব। কঠোৰ সীমা লগে লগে প্ৰযোজ্য হয়।"
+  },
+  "passLimitPending": {
+    "message": "আপোনাৰ শিথিল সীমা $1 ত কাৰ্যকৰী হ’ব।"
+  },
+  "saveFailedNotice": {
+    "message": "সেই সলনি সংৰক্ষণ কৰিব পৰা নগ'ল। সংৰক্ষিত তথ্য দেখুওৱা হৈছে।"
+  },
+  "importNotCarriedTheme": {
+    "message": "আপোনাৰ থীমৰ ৰং স্থানান্তৰ কৰিব পৰা নগ'ল।"
+  },
+  "importNotCarriedSchedule": {
+    "message": "আপোনাৰ সময়সূচীত এটাতকৈ অধিক উইণ্ড' বা কেৱল কিছুমান দিন আছে, যিটো এই এপে অনুসৰণ কৰিব নোৱাৰে, গতিকে অৱৰোধ গোটেই দিনটো চলি আছে। আপুনি সময়সূচীত দৈনিক উইণ্ড' ছেট কৰিব পাৰে।"
+  },
+  "androidUnlockFailed": {
+    "message": "এপ্‌টো খুলিব নোৱাৰিলোঁ। পুনৰ চেষ্টা কৰক।"
+  },
+  "androidAppListShowing": {
+    "message": "$2 টাৰ ভিতৰত $1 টা দেখুৱাইছে। তালিকা সংকীৰ্ণ কৰিবলৈ সন্ধান কৰক।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield-এ বেকআপ ফাইলটো সংৰক্ষণ কৰিব নোৱাৰিলে। এই ব্ৰাউজাৰত ডাউনলোডৰ অনুমতি আছে নেকি পৰীক্ষা কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।"
+  },
+  "importCancelledNotice": {
+    "message": "আমদানি বাতিল কৰা হ'ল। একোৱেই সলনি কৰা হোৱা নাই।"
+  },
+  "confirmImportBackup": {
+    "message": "এই ফাইলৰ পৰা $1টা ছেটিং পুনৰুদ্ধাৰ কৰিবনে? এই প্ৰফাইলত থকাবোৰ সলনি হ'ব, আৰু যিকোনো সক্ৰিয় অস্থায়ী পাছ আৰু উত্তৰ নিদিয়া «আপুনি বনালেনে?» প্ৰশ্ন মচি পেলোৱা হ'ব। এইটো পূৰ্বাৱস্থালৈ ঘূৰাব নোৱাৰি।"
+  },
+  "diagValueResponding": {
+    "message": "সঁহাৰি দিছে"
+  },
+  "diagValueNotResponding": {
+    "message": "সঁহাৰি দিয়া নাই"
+  },
+  "diagValueLoaded": {
+    "message": "লোড হৈছে"
+  },
+  "diagValueMissing": {
+    "message": "নাই"
+  },
+  "diagValueNone": {
+    "message": "একো নাই"
+  },
+  "diagValueError": {
+    "message": "ত্ৰুটি: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ব্লক পৃষ্ঠা খোলক"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-ৰ বেকগ্ৰাউণ্ড সেৱাই সঁহাৰি দিয়া নাই, গতিকে একোৱেই ব্লক কৰা হোৱা নাই।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ইনস্টল হৈ চলি আছে। তলৰ শাৰীবোৰে ই এতিয়া কি কৰি আছে সেয়া দেখুৱায়।"
+  },
+  "diagWorkerDownFix": {
+    "message": "আপোনাৰ ব্ৰাউজাৰৰ এক্সটেনচন পৃষ্ঠাৰ পৰা FitShield বন্ধ কৰি পুনৰ চালু কৰক। ইয়াৰ দ্বাৰা সমাধান নহ'লে ব্ৰাউজাৰ পুনৰ আৰম্ভ কৰক।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield-ৰ এটা অংশ লোড হোৱা নাই, গতিকে একোৱেই ব্লক কৰা নহ'ব।"
+  },
+  "diagDetails": {
+    "message": "বিৱৰণ: $1"
+  },
+  "diagChecking": {
+    "message": "পৰীক্ষা কৰি আছে…"
+  },
+  "diagNoResult": {
+    "message": "কোনো ফলাফল নাই।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” বাধা পাব — FitShield-এ ইয়াৰ সলনি ব্লক পৃষ্ঠা দেখুৱাব।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ব্লকলিষ্টত নাই — ই সাধাৰণভাৱে খোলিব।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” পৰীক্ষা কৰিব নোৱাৰিলে: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-ৰ বেকগ্ৰাউণ্ড সেৱাই সঁহাৰি দিয়া নাই: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield-এ সঁহাৰি দিছে, কিন্তু ডায়াগনষ্টিক অসম্পূৰ্ণ, গতিকে এই পৃষ্ঠাই নিশ্চিত কৰিব নোৱাৰে যে ই কাম কৰি আছে। পুনৰ চেষ্টা কৰিবলৈ ৰিফ্ৰেশ্ব টিপক।"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "আপোনাৰ সংৰক্ষিত ছেটিংছ পঢ়িব পৰা নগ'ল। ডিফল্ট দেখুওৱা হৈছে।"
   }
 }

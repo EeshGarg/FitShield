@@ -647,6 +647,90 @@ test("every message key a page script names by hand exists in English", () => {
   assert.deepEqual(missing, [], `scripts name English strings that do not exist:\n  ${missing.join("\n  ")}`);
 });
 
+test("every message key the Android WebView pages name exists in English", () => {
+  // The Android pages are hand-written, so the extension-script check above never
+  // sees them. They render through `tr(key, englishFallback, subs)`, which paints
+  // the fallback when a catalog lacks the key: a key missing from en/messages.json
+  // therefore stays green here while all 82 locales silently show English, and
+  // translators are never offered the string.
+  //
+  // Checked: tr("key"...), t("key"...), tOr("key"...), keys carried in data
+  // tables (`name: ["key", "English"]`, titleKey/messageKey/labelKey/...), and
+  // every data-i18n / data-i18n-* attribute in index.html and block.html.
+  const webDir = path.join(__dirname, "..", "android", "app", "src", "main", "assets", "web");
+  const scripts = ["app.js", "block.js"];
+  const pages = ["index.html", "block.html"];
+  const KEY = "([A-Za-z0-9_]+)";
+
+  const patterns = [
+    new RegExp(`(?<![A-Za-z0-9_.$])(?:tr|t|tOr)\\(\\s*"${KEY}"`, "g"),
+    new RegExp(`(?<![A-Za-z0-9_.$])(?:tr|t|tOr)\\(\\s*[^()"]*?\\?\\s*"${KEY}"\\s*:\\s*"${KEY}"`, "g"),
+    // Tuple tables: NATIVE_FAILURES, NOT_CARRIED_TEXT ("name: [key, English]").
+    new RegExp(`[A-Za-z0-9_]+:\\s*\\[\\s*"${KEY}"\\s*,\\s*"`, "g"),
+    new RegExp(`\\b(?:labelKey|titleKey|scopeKey|noticeKey|messageKey)\\s*:\\s*"${KEY}"`, "g")
+  ];
+
+  // Call sites whose key is computed. They are listed, not skipped: each one is
+  // fed from a table the patterns above DO scan, so its keys are still checked.
+  const DYNAMIC_CALLS = {
+    "app.js": [
+      "tr(known[0], known[1])", // NATIVE_FAILURES tuple table
+      "tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1])" // NOT_CARRIED_TEXT tuple table
+    ],
+    "block.js": [
+      "tr(copy.titleKey, copy.title, [name])", // titleKey in the category copy table
+      "tr(copy.messageKey, copy.message)" // messageKey in the category copy table
+    ]
+  };
+
+  const missing = [];
+  let total = 0;
+
+  for (const script of scripts) {
+    // Comments are prose that quotes keys ("`recipeTimeLabel` was not a key"); strip them.
+    const source = fs
+      .readFileSync(path.join(webDir, script), "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/(^|\s)\/\/.*$/gm, "$1");
+    const used = new Set();
+    for (const pattern of patterns) {
+      for (const match of source.matchAll(pattern)) {
+        match.slice(1).filter(Boolean).forEach((key) => used.add(key));
+      }
+    }
+    total += used.size;
+    [...used].filter((key) => !enSet.has(key)).forEach((key) => missing.push(`${script}: ${key}`));
+
+    // Any call whose first argument is not a string literal must be declared.
+    const dynamic = [];
+    for (const match of source.matchAll(/(?<![A-Za-z0-9_.$])tr\(\s*([^"'\s)][^\n]*)/g)) {
+      const line = source.slice(0, match.index).split("\n").length;
+      const lineText = source.split("\n")[line - 1];
+      if (/^\s*(const|function)\s/.test(lineText) && /\btr\s*=|function tr\b/.test(lineText)) continue;
+      dynamic.push(match[0].replace(/\)\)?[;,)\s].*$/s, ")").trim());
+    }
+    const declared = DYNAMIC_CALLS[script] || [];
+    for (const call of dynamic) {
+      assert.ok(
+        declared.some((d) => call.startsWith(d.slice(0, d.indexOf("(") + 1)) && d.startsWith(call.slice(0, 12))),
+        `${script} calls ${call} with a computed key: add it to DYNAMIC_CALLS with the table that feeds it`
+      );
+    }
+    assert.equal(dynamic.length, declared.length, `${script} computed-key tr() calls changed: ${dynamic.join(" | ")}`);
+  }
+
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(webDir, page), "utf8");
+    const used = new Set();
+    for (const match of html.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]*)"/g)) used.add(match[1]);
+    total += used.size;
+    [...used].filter((key) => !enSet.has(key)).forEach((key) => missing.push(`${page}: ${key}`));
+  }
+
+  assert.ok(total > 150, `expected the Android pages to name many strings, found ${total}`);
+  assert.deepEqual(missing, [], `Android pages name English strings that do not exist:\n  ${missing.join("\n  ")}`);
+});
+
 test("every backup and import failure reason is a real English string", () => {
   // The specific regression, pinned by key rather than by scan, so a rewrite of
   // the scan above cannot quietly stop covering them. Each of these was rendered

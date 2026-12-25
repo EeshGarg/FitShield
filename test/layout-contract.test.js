@@ -439,7 +439,7 @@ const NO_FIREFOX = !findFirefox();
 
 test("Firefox: the floor is in force, at the narrowest window Firefox will give", { concurrency: 1, timeout: 600000 }, async (t) => {
   if (NO_FIREFOX) {
-    t.skip("no Firefox found");
+    t.skip(require("../tools/lib/bidi.js").realBrowserRefusal() || "no Firefox found");
     return;
   }
 

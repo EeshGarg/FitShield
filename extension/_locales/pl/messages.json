@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Dodaj własne witryny i wyłączaj je pojedynczo."
   },
-  "popupScheduleLabel": {
-    "message": "Blokuj only during harmonogramd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Przydatne przy budżetach na posiłki, nocnych zamówieniach lub w godzinach pracy."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokowanie resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 strony dostaw enabled."
@@ -114,7 +108,7 @@
     "message": "Wróć"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the strona. Please try again."
+    "message": "Coś poszło nie tak podczas otwierania witryny. Spróbuj ponownie."
   },
   "settingsTitle": {
     "message": "FitShield Ustawienia"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokuj według kraju"
-  },
-  "blockByCountryHint": {
-    "message": "Szukaj by kraj name or code, e.g. \"United\" or \"US\". Enabling a kraj blokujs every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Szukaj kraje…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Eksportuj dane i ustawienia"
@@ -619,5 +607,131 @@
   },
   "customSitesLimitReached": {
     "message": "Osiągnięto limit $1 własnych witryn. Usuń jedną, aby dodać kolejną."
+  },
+  "passLimitHeading": {
+    "message": "Limity przepustek"
+  },
+  "passDailyLimitLabel": {
+    "message": "Przepustki na dzień"
+  },
+  "passDailyLimitHelp": {
+    "message": "Ile tymczasowych przepustek możesz wziąć każdego dnia. 0 oznacza brak limitu."
+  },
+  "passCooldownLabel": {
+    "message": "Odstęp między przepustkami (minuty)"
+  },
+  "passCooldownHelp": {
+    "message": "Minimalny czas między dwiema przepustkami. 0 oznacza brak oczekiwania."
+  },
+  "passesLeftToday": {
+    "message": "Pozostałe dziś przepustki: $1 z $2"
+  },
+  "passLimitReached": {
+    "message": "Wykorzystano dzisiejsze przepustki. Kolejne będą dostępne o $1."
+  },
+  "passCooldownActive": {
+    "message": "Następna przepustka będzie dostępna o $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Wykorzystano dzisiejsze przepustki."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Następna przepustka nie jest jeszcze dostępna."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield jest włączony, ale jesteś poza zaplanowanymi godzinami. Znów zacznie blokować w następnym zaplanowanym oknie."
+  },
+  "passLimitLoosenNote": {
+    "message": "Podwyższenie lub wyłączenie limitu zaczyna obowiązywać o północy. Surowsze limity obowiązują od razu."
+  },
+  "passLimitPending": {
+    "message": "Złagodzony limit zacznie obowiązywać o $1."
+  },
+  "saveFailedNotice": {
+    "message": "Nie udało się zapisać tej zmiany. Wyświetlane jest to, co jest zapisane."
+  },
+  "importNotCarriedTheme": {
+    "message": "Nie udało się przenieść kolorów motywu."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Twój harmonogram ma więcej niż jedno okno lub tylko niektóre dni, czego ta aplikacja nie obsługuje, więc blokowanie jest włączone przez cały dzień. Dzienne okno możesz ustawić w sekcji Harmonogram."
+  },
+  "androidUnlockFailed": {
+    "message": "Nie udało się otworzyć aplikacji. Spróbuj ponownie."
+  },
+  "androidAppListShowing": {
+    "message": "Wyświetlono $1 z $2. Użyj wyszukiwania, aby zawęzić listę."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nie mógł zapisać pliku kopii zapasowej. Sprawdź, czy pobieranie jest dozwolone w tej przeglądarce, i spróbuj ponownie."
+  },
+  "importCancelledNotice": {
+    "message": "Importowanie anulowane. Nic nie zostało zmienione."
+  },
+  "confirmImportBackup": {
+    "message": "Przywrócić ustawienia ($1) z tego pliku? Zastąpią one to, co jest w tym profilu, a każda aktywna tymczasowa przepustka i każde nieodpowiedziane pytanie „Czy to przygotowałeś?” zostaną wyczyszczone. Tej operacji nie można cofnąć."
+  },
+  "diagValueResponding": {
+    "message": "Odpowiada"
+  },
+  "diagValueNotResponding": {
+    "message": "Nie odpowiada"
+  },
+  "diagValueLoaded": {
+    "message": "Załadowano"
+  },
+  "diagValueMissing": {
+    "message": "Brak"
+  },
+  "diagValueNone": {
+    "message": "Brak"
+  },
+  "diagValueError": {
+    "message": "Błąd: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Otwórz stronę blokady"
+  },
+  "diagWorkerDown": {
+    "message": "Usługa działająca w tle FitShield nie odpowiada, więc nic nie jest blokowane."
+  },
+  "diagAllGood": {
+    "message": "FitShield jest zainstalowany i działa. Poniższe wiersze pokazują, co robi w tej chwili."
+  },
+  "diagWorkerDownFix": {
+    "message": "Wyłącz FitShield i włącz go ponownie na stronie rozszerzeń przeglądarki. Jeśli to nie pomoże, uruchom przeglądarkę ponownie."
+  },
+  "diagEngineDown": {
+    "message": "Część FitShield nie została załadowana, więc nic nie będzie blokowane."
+  },
+  "diagDetails": {
+    "message": "Szczegóły: $1"
+  },
+  "diagChecking": {
+    "message": "Sprawdzanie…"
+  },
+  "diagNoResult": {
+    "message": "Brak wyniku."
+  },
+  "diagTestBlocked": {
+    "message": "Strona „$1” zostałaby przerwana — FitShield pokazałby zamiast niej stronę blokady."
+  },
+  "diagTestOpen": {
+    "message": "Strony „$1” nie ma na liście blokowania — otworzyłaby się normalnie."
+  },
+  "diagCheckFailed": {
+    "message": "Nie można sprawdzić „$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Usługa działająca w tle FitShield nie odpowiedziała: $1"
+  },
+  "backupHeading": {
+    "message": "Kopia zapasowa i przywracanie"
+  },
+  "diagIncomplete": {
+    "message": "FitShield odpowiedział, ale diagnostyka jest niepełna, więc ta strona nie może potwierdzić, że działa. Naciśnij Odśwież, aby spróbować ponownie."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Nie udało się odczytać zapisanych ustawień. Wyświetlane są ustawienia domyślne."
   }
 }

@@ -83,7 +83,41 @@
       }
     });
 
-    return [...byTypeAndDomain.values()];
+    return disambiguateKeys([...byTypeAndDomain.values()]);
+  }
+
+  // domainToKey flattens every non-alphanumeric run to "-", so distinct hosts can
+  // share a key ("x.y-z.com" / "x-y.z.com"). Keys are stored (disabled lists,
+  // pass records) and put in warning-page URLs, so they must never change for a
+  // domain that already has one. Only a record whose key is ALREADY TAKEN by an
+  // earlier record is re-keyed (suffix = hash of its exact host); every key that
+  // is unique today, which is the whole shipped catalog, is untouched.
+  function hostHash(host) {
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < host.length; i += 1) {
+      hash ^= host.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+    return hash.toString(36);
+  }
+
+  function disambiguateKeys(records) {
+    const taken = new Set(records.map((record) => record.key));
+    const used = new Set();
+
+    records.forEach((record) => {
+      if (used.has(record.key)) {
+        let candidate = `${record.key}-${hostHash(record.domain)}`;
+        for (let n = 2; taken.has(candidate) || used.has(candidate); n += 1) {
+          candidate = `${record.key}-${hostHash(record.domain)}-${n}`;
+        }
+        record.key = candidate;
+        taken.add(candidate);
+      }
+      used.add(record.key);
+    });
+
+    return records;
   }
 
   // Apply the user's disabled-key list. Mirrors

@@ -588,7 +588,7 @@
     "message": "પગલાં"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "બેકઅપ અને પુનઃસ્થાપના"
   },
   "exportSettingsButton": {
     "message": "ડેટા અને સેટિંગ્સ નિકાસ કરો"
@@ -874,5 +874,128 @@
   },
   "customSitesLimitReached": {
     "message": "તમે $1 કસ્ટમ સાઇટની મર્યાદા પર પહોંચી ગયા છો. બીજી ઉમેરવા માટે એક દૂર કરો."
+  },
+  "passLimitHeading": {
+    "message": "પાસ મર્યાદા"
+  },
+  "passDailyLimitLabel": {
+    "message": "દિવસ દીઠ પાસ"
+  },
+  "passDailyLimitHelp": {
+    "message": "તમે દરરોજ કેટલા હંગામી પાસ લઈ શકો છો. 0 એટલે કોઈ મર્યાદા નથી."
+  },
+  "passCooldownLabel": {
+    "message": "પાસ વચ્ચે રાહ (મિનિટ)"
+  },
+  "passCooldownHelp": {
+    "message": "બે પાસ વચ્ચેનો ઓછામાં ઓછો સમય. 0 એટલે કોઈ રાહ નહીં."
+  },
+  "passesLeftToday": {
+    "message": "આજે બાકી પાસ: $2 માંથી $1"
+  },
+  "passLimitReached": {
+    "message": "તમે આજના પાસ વાપરી લીધા છે. વધુ $1 વાગ્યે ઉપલબ્ધ થશે."
+  },
+  "passCooldownActive": {
+    "message": "આગલો પાસ $1 વાગ્યે ઉપલબ્ધ થશે."
+  },
+  "passLimitReachedNoTime": {
+    "message": "તમે આજના પાસ વાપરી લીધા છે."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "આગલો પાસ હજી ઉપલબ્ધ નથી."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ચાલુ છે, પરંતુ આ તમારા નિર્ધારિત કલાકોની બહાર છે. તે આગામી નિર્ધારિત સમયમાં ફરી અવરોધશે."
+  },
+  "passLimitLoosenNote": {
+    "message": "મર્યાદા વધારવી કે બંધ કરવી મધ્યરાત્રિએ અમલમાં આવે છે. કડક મર્યાદા તરત લાગુ થાય છે."
+  },
+  "passLimitPending": {
+    "message": "તમારી હળવી મર્યાદા $1 વાગ્યે અમલમાં આવશે."
+  },
+  "saveFailedNotice": {
+    "message": "તે ફેરફાર સાચવી શકાયો નથી. જે સાચવેલું છે તે બતાવવામાં આવી રહ્યું છે."
+  },
+  "importNotCarriedTheme": {
+    "message": "તમારા થીમના રંગો ટ્રાન્સફર કરી શકાયા નથી."
+  },
+  "importNotCarriedSchedule": {
+    "message": "તમારા શેડ્યૂલમાં એક કરતાં વધુ વિન્ડો અથવા ફક્ત અમુક દિવસો છે, જેને આ એપ અનુસરી શકતી નથી, તેથી બ્લૉકિંગ આખો દિવસ ચાલુ છે. તમે શેડ્યૂલમાં દૈનિક વિન્ડો સેટ કરી શકો છો."
+  },
+  "androidUnlockFailed": {
+    "message": "એપ ખોલી શકાઈ નથી. ફરી પ્રયાસ કરો."
+  },
+  "androidAppListShowing": {
+    "message": "$2 માંથી $1 બતાવી રહ્યા છીએ. યાદી સંકુચિત કરવા શોધો."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield બેકઅપ ફાઇલ સાચવી શક્યું નહીં. આ બ્રાઉઝરમાં ડાઉનલોડની મંજૂરી છે કે નહીં તે તપાસો, પછી ફરી પ્રયાસ કરો."
+  },
+  "importCancelledNotice": {
+    "message": "આયાત રદ કરી. કંઈ બદલાયું નથી."
+  },
+  "confirmImportBackup": {
+    "message": "આ ફાઇલમાંથી $1 સેટિંગ પુનઃસ્થાપિત કરવા છે? તે આ પ્રોફાઇલ પરની સેટિંગ્સને બદલી નાખશે, અને કોઈપણ સક્રિય અસ્થાયી પાસ તથા જવાબ ન અપાયેલ «શું તમે તે બનાવ્યું?» પ્રશ્ન સાફ થઈ જશે. આ પાછું લઈ શકાશે નહીં."
+  },
+  "diagValueResponding": {
+    "message": "પ્રતિસાદ આપે છે"
+  },
+  "diagValueNotResponding": {
+    "message": "પ્રતિસાદ આપતું નથી"
+  },
+  "diagValueLoaded": {
+    "message": "લોડ થયું"
+  },
+  "diagValueMissing": {
+    "message": "ગુમ છે"
+  },
+  "diagValueNone": {
+    "message": "કંઈ નહીં"
+  },
+  "diagValueError": {
+    "message": "ભૂલ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "બ્લોક પેજ ખોલો"
+  },
+  "diagWorkerDown": {
+    "message": "FitShieldની બેકગ્રાઉન્ડ સેવા પ્રતિસાદ આપી રહી નથી, તેથી કંઈ બ્લોક થઈ રહ્યું નથી."
+  },
+  "diagAllGood": {
+    "message": "FitShield ઇન્સ્ટોલ થયેલું છે અને ચાલી રહ્યું છે. નીચેની હરોળો બતાવે છે કે તે અત્યારે શું કરી રહ્યું છે."
+  },
+  "diagWorkerDownFix": {
+    "message": "તમારા બ્રાઉઝરના એક્સ્ટેંશન પેજ પરથી FitShield બંધ કરીને ફરી ચાલુ કરો. તેનાથી મદદ ન મળે તો બ્રાઉઝર ફરી શરૂ કરો."
+  },
+  "diagEngineDown": {
+    "message": "FitShieldનો એક ભાગ લોડ થયો નથી, તેથી કંઈ બ્લોક થશે નહીં."
+  },
+  "diagDetails": {
+    "message": "વિગતો: $1"
+  },
+  "diagChecking": {
+    "message": "તપાસી રહ્યું છે…"
+  },
+  "diagNoResult": {
+    "message": "કોઈ પરિણામ નથી."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” માં વિક્ષેપ પડત — FitShield તેના બદલે બ્લોક પેજ બતાવત."
+  },
+  "diagTestOpen": {
+    "message": "“$1” બ્લોકલિસ્ટમાં નથી — તે સામાન્ય રીતે ખૂલત."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” તપાસી શકાયું નહીં: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShieldની બેકગ્રાઉન્ડ સેવાએ પ્રતિસાદ આપ્યો નહીં: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield એ પ્રતિસાદ આપ્યો, પરંતુ ડાયગ્નોસ્ટિક્સ અધૂરું છે, તેથી આ પૃષ્ઠ પુષ્ટિ કરી શકતું નથી કે તે કામ કરી રહ્યું છે. ફરી પ્રયાસ કરવા રીફ્રેશ દબાવો."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "તમારા સાચવેલા સેટિંગ્સ વાંચી શકાયા નથી. ડિફોલ્ટ બતાવાઈ રહ્યા છે."
   }
 }

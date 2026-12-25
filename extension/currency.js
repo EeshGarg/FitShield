@@ -146,8 +146,34 @@
     VND: "₫", IDR: "Rp", ILS: "₪", ZAR: "R", NGN: "₦", UAH: "₴"
   };
 
+  const has = (table, key) => Object.prototype.hasOwnProperty.call(table, key);
+
+  // Extension ids use underscores (pt_BR, es_419); Intl wants BCP 47 (pt-BR).
+  // Anything Intl would reject falls back to English instead of throwing.
+  function toBcp47(locale) {
+    const tag = String(locale || "").trim().replace(/_/g, "-");
+    if (!tag) {
+      return "en";
+    }
+    try {
+      return Intl.getCanonicalLocales(tag)[0] || "en";
+    } catch (error) {
+      return "en";
+    }
+  }
+
+  // Underscore key form with script subtags (Hans, Hant, Latn...) removed, so
+  // zh-Hant-TW matches zh_TW and zh-Hans-CN matches zh_CN. A bare zh-Hant or
+  // zh-Hans maps to the Traditional (TW) or Simplified (CN) default.
   function normalizeLocale(locale) {
-    return String(locale || "").trim().replace(/-/g, "_");
+    const raw = String(locale || "").trim().replace(/-/g, "_");
+    const parts = raw.split("_");
+    const script = parts.slice(1).find((p) => /^[A-Za-z]{4}$/.test(p));
+    const kept = parts.filter((p, i) => i === 0 || !/^[A-Za-z]{4}$/.test(p));
+    if (script && kept.length === 1 && kept[0].toLowerCase() === "zh") {
+      return /^hant$/i.test(script) ? "zh_TW" : /^hans$/i.test(script) ? "zh_CN" : "zh";
+    }
+    return kept.join("_");
   }
 
   // Resolve a locale string to its default { currency, calories }. Tries the
@@ -155,7 +181,7 @@
   function localeDefaults(locale) {
     const norm = normalizeLocale(locale);
 
-    if (LOCALE_DEFAULTS[norm]) {
+    if (has(LOCALE_DEFAULTS, norm)) {
       return { ...LOCALE_DEFAULTS[norm] };
     }
 
@@ -163,17 +189,17 @@
     const region = parts.length > 1 ? parts[parts.length - 1].toUpperCase() : "";
     const base = parts[0];
 
-    if (LOCALE_DEFAULTS[base]) {
+    if (has(LOCALE_DEFAULTS, base)) {
       const fromBase = { ...LOCALE_DEFAULTS[base] };
       // A known region can override the base language's default currency
       // (e.g. "en" -> USD, but "en_GB" -> GBP) while keeping the calorie norm.
-      if (region && REGION_CURRENCY[region]) {
+      if (region && has(REGION_CURRENCY, region)) {
         fromBase.currency = REGION_CURRENCY[region];
       }
       return fromBase;
     }
 
-    if (region && REGION_CURRENCY[region]) {
+    if (region && has(REGION_CURRENCY, region)) {
       return { currency: REGION_CURRENCY[region], calories: FALLBACK.calories };
     }
 
@@ -184,7 +210,7 @@
   // the locale default.
   function resolveCurrency(storedCurrency, locale) {
     const code = String(storedCurrency || "").toUpperCase();
-    if (code && CURRENCY_DEFAULT_COST[code]) {
+    if (code && has(CURRENCY_DEFAULT_COST, code)) {
       return code;
     }
     return localeDefaults(locale).currency;
@@ -192,7 +218,7 @@
 
   function defaultCost(currencyCode) {
     const code = String(currencyCode || "").toUpperCase();
-    return CURRENCY_DEFAULT_COST[code] != null ? CURRENCY_DEFAULT_COST[code] : CURRENCY_DEFAULT_COST.USD;
+    return has(CURRENCY_DEFAULT_COST, code) ? CURRENCY_DEFAULT_COST[code] : CURRENCY_DEFAULT_COST.USD;
   }
 
   function defaultCalories(locale) {
@@ -211,12 +237,13 @@
   // Format an amount as currency for the given locale, e.g. "$1,234" / "¥1,234".
   // Whole numbers drop the decimals so the stat reads cleanly.
   function formatMoney(amount, code, locale) {
-    const value = Number(amount) || 0;
+    const numeric = Number(amount);
+    const value = Number.isFinite(numeric) && numeric !== 0 ? numeric : 0;
     const currency = String(code || "USD").toUpperCase();
 
     try {
       const fractionDigits = Number.isInteger(value) ? 0 : undefined;
-      return new Intl.NumberFormat(locale || "en", {
+      return new Intl.NumberFormat(toBcp47(locale), {
         style: "currency",
         currency,
         minimumFractionDigits: fractionDigits,
@@ -264,7 +291,7 @@
   // Just the currency symbol ("$", "¥", "₹"), pulled from Intl when possible.
   function symbolFor(code, locale) {
     const currency = String(code || "USD").toUpperCase();
-    const loc = locale || "en";
+    const loc = toBcp47(locale);
     const cacheKey = loc + "|" + currency;
 
     if (symbolCache.has(cacheKey)) {
@@ -297,7 +324,7 @@
   // Localized display name for a currency ("US Dollar", "日元" …) for the picker.
   function displayName(code, locale) {
     const currency = String(code || "USD").toUpperCase();
-    const loc = locale || "en";
+    const loc = toBcp47(locale);
     const cacheKey = loc + "|" + currency;
 
     if (displayNameCache.has(cacheKey)) {

@@ -5,7 +5,7 @@ Repository-local findings: **0**
 | Gate | Result |
 | --- | --- |
 | Findings queue | 77 recorded, 77 closed, each with a verification narrative and an anchor |
-| Automated tests | `npm test` — 81 test files |
+| Automated tests | `npm test` — 131 test files |
 | Validators | `npm run validate` — **19 audits**, gating the build |
 | Packages | Chrome, Firefox and **Android APK** all build |
 | Build reproducibility | two clean builds produce byte-identical zips (sha256 verified) |
@@ -31,7 +31,7 @@ I stopped.
 
 ## What the product is, as measured
 
-- 2,505 brands (514 delivery, 1,991 fast food) across 111 countries
+- 2,500 brands (509 delivery, 1,991 fast food) across 111 countries
 - 88 alternatives (46 recipes, 42 quick alternatives), schema v2
 - 21 curated categories, every one with an English display name; a locale with no
   translation for one falls back to English, never to a raw id
@@ -78,7 +78,7 @@ picker beside it listed the real vocabulary — one page, two vocabularies.
 
 And `recipes.js` reads `category` as its middle craving signal. It was reading
 `"fastfood"`, which the taxonomy does not contain, so that tier was **dead for
-every fast-food brand**. Craving coverage is now 2,505 of 2,505 brands.
+every fast-food brand**. Craving coverage is now 2,500 of 2,500 brands.
 
 ### The two blocklists are the two switches, and brands straddled them
 

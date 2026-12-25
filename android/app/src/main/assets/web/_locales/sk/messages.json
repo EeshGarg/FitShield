@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Pridajte vlastné weby a vypínajte ich jednotlivo."
   },
-  "popupScheduleLabel": {
-    "message": "Blokovať only during plánd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Užitočné pre rozpočty na jedlo, nočné objednávky alebo pracovný čas."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokovanie resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 doručovacie stránky enabled."
@@ -114,7 +108,7 @@
     "message": "Späť"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the stránka. Please try again."
+    "message": "Pri otváraní webu sa niečo pokazilo. Skúste to prosím znova."
   },
   "settingsTitle": {
     "message": "FitShield Nastavenia"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokovať podľa krajiny"
-  },
-  "blockByCountryHint": {
-    "message": "Hľadať by krajina name or code, e.g. \"United\" or \"US\". Enabling a krajina blokovaťs every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Hľadať krajiny…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Exportovať údaje a nastavenia"
@@ -619,5 +607,131 @@
   },
   "customSitesLimitReached": {
     "message": "Dosiahli ste limit $1 vlastných stránok. Ak chcete pridať ďalšiu, jednu odstráňte."
+  },
+  "passLimitHeading": {
+    "message": "Limity priepustiek"
+  },
+  "passDailyLimitLabel": {
+    "message": "Priepustky za deň"
+  },
+  "passDailyLimitHelp": {
+    "message": "Koľko dočasných priepustiek môžete použiť každý deň. 0 znamená bez obmedzenia."
+  },
+  "passCooldownLabel": {
+    "message": "Čakanie medzi priepustkami (minúty)"
+  },
+  "passCooldownHelp": {
+    "message": "Minimálny čas medzi dvoma priepustkami. 0 znamená bez čakania."
+  },
+  "passesLeftToday": {
+    "message": "Zostáva dnes priepustiek: $1 z $2"
+  },
+  "passLimitReached": {
+    "message": "Dnešné priepustky ste vyčerpali. Ďalšie budú k dispozícii o $1."
+  },
+  "passCooldownActive": {
+    "message": "Ďalšia priepustka bude k dispozícii o $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Dnešné priepustky ste vyčerpali."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Ďalšia priepustka ešte nie je k dispozícii."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield je zapnutý, ale je mimo vašich naplánovaných hodín. Znova začne blokovať v nasledujúcom naplánovanom okne."
+  },
+  "passLimitLoosenNote": {
+    "message": "Zvýšenie alebo vypnutie limitu sa prejaví o polnoci. Prísnejšie limity platia okamžite."
+  },
+  "passLimitPending": {
+    "message": "Váš voľnejší limit začne platiť o $1."
+  },
+  "saveFailedNotice": {
+    "message": "Túto zmenu sa nepodarilo uložiť. Zobrazuje sa to, čo je uložené."
+  },
+  "importNotCarriedTheme": {
+    "message": "Farby vašej témy sa nepodarilo preniesť."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Váš plán má viac než jedno okno alebo len niektoré dni, čo táto aplikácia nevie dodržať, takže blokovanie je zapnuté celý deň. Denné okno môžete nastaviť v časti Plán."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikáciu sa nepodarilo otvoriť. Skúste to znova."
+  },
+  "androidAppListShowing": {
+    "message": "Zobrazených $1 z $2. Zoznam zúžite vyhľadávaním."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nemohol uložiť súbor zálohy. Skontrolujte, či sú v tomto prehliadači povolené sťahovania, a skúste to znova."
+  },
+  "importCancelledNotice": {
+    "message": "Importovanie bolo zrušené. Nič sa nezmenilo."
+  },
+  "confirmImportBackup": {
+    "message": "Obnoviť nastavenia ($1) z tohto súboru? Nahradia to, čo je v tomto profile, a vymažú sa aj všetky aktívne dočasné povolenia a nezodpovedané otázky „Pripravili ste to?“. Túto akciu nemožno vrátiť späť."
+  },
+  "diagValueResponding": {
+    "message": "Odpovedá"
+  },
+  "diagValueNotResponding": {
+    "message": "Neodpovedá"
+  },
+  "diagValueLoaded": {
+    "message": "Načítané"
+  },
+  "diagValueMissing": {
+    "message": "Chýba"
+  },
+  "diagValueNone": {
+    "message": "Žiadna"
+  },
+  "diagValueError": {
+    "message": "Chyba: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Otvoriť blokovaciu stránku"
+  },
+  "diagWorkerDown": {
+    "message": "Služba FitShield na pozadí neodpovedá, takže sa nič neblokuje."
+  },
+  "diagAllGood": {
+    "message": "FitShield je nainštalovaný a beží. Riadky nižšie ukazujú, čo práve robí."
+  },
+  "diagWorkerDownFix": {
+    "message": "Vypnite FitShield a znova ho zapnite na stránke rozšírení v prehliadači. Ak to nepomôže, reštartujte prehliadač."
+  },
+  "diagEngineDown": {
+    "message": "Časť FitShieldu sa nenačítala, takže sa nič nebude blokovať."
+  },
+  "diagDetails": {
+    "message": "Podrobnosti: $1"
+  },
+  "diagChecking": {
+    "message": "Kontroluje sa…"
+  },
+  "diagNoResult": {
+    "message": "Žiadny výsledok."
+  },
+  "diagTestBlocked": {
+    "message": "Stránka „$1“ by bola prerušená — FitShield by namiesto nej zobrazil blokovaciu stránku."
+  },
+  "diagTestOpen": {
+    "message": "Stránka „$1“ nie je v zozname blokovania — otvorila by sa normálne."
+  },
+  "diagCheckFailed": {
+    "message": "Nepodarilo sa skontrolovať „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Služba FitShield na pozadí neodpovedala: $1"
+  },
+  "backupHeading": {
+    "message": "Zálohovanie a obnovenie"
+  },
+  "diagIncomplete": {
+    "message": "FitShield odpovedal, ale diagnostika je neúplná, takže táto stránka nemôže potvrdiť, že funguje. Skúste to znova stlačením tlačidla Obnoviť."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Uložené nastavenia sa nepodarilo načítať. Zobrazujú sa predvolené nastavenia."
   }
 }

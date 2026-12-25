@@ -588,7 +588,7 @@
     "message": "පියවර"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "උපස්ථ සහ ප්‍රතිසාධනය"
   },
   "exportSettingsButton": {
     "message": "දත්ත සහ සැකසීම් නිර්යාත කරන්න"
@@ -868,5 +868,128 @@
   },
   "customSitesLimitReached": {
     "message": "ඔබ අභිරුචි අඩවි $1 ක සීමාවට පැමිණ ඇත. තවත් එකක් එක් කිරීමට එකක් ඉවත් කරන්න."
+  },
+  "passLimitHeading": {
+    "message": "අවසර පත්‍ර සීමා"
+  },
+  "passDailyLimitLabel": {
+    "message": "දිනකට අවසර පත්‍ර"
+  },
+  "passDailyLimitHelp": {
+    "message": "ඔබට දිනකට ගත හැකි තාවකාලික අවසර පත්‍ර ගණන. 0 යනු සීමාවක් නැත."
+  },
+  "passCooldownLabel": {
+    "message": "අවසර පත්‍ර අතර රැඳී සිටීම (මිනිත්තු)"
+  },
+  "passCooldownHelp": {
+    "message": "අවසර පත්‍ර දෙකක් අතර අවම කාලය. 0 යනු රැඳී සිටීමක් නැත."
+  },
+  "passesLeftToday": {
+    "message": "අද ඉතිරි අවසර පත්‍ර: $2 න් $1"
+  },
+  "passLimitReached": {
+    "message": "ඔබ අද අවසර පත්‍ර භාවිතා කර අවසන්. තවත් $1 ට ලබා ගත හැක."
+  },
+  "passCooldownActive": {
+    "message": "ඊළඟ අවසර පත්‍රය $1 ට ලබා ගත හැක."
+  },
+  "passLimitReachedNoTime": {
+    "message": "ඔබ අද අවසර පත්‍ර භාවිතා කර අවසන්."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ඊළඟ අවසර පත්‍රය තවම ලබා ගත නොහැක."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ක්‍රියාත්මකයි, නමුත් මෙය ඔබේ කාලසටහන් කළ පැයවලින් පිටත ය. ඊළඟ කාලසටහන් කළ කාලයේදී එය නැවත අවහිර කරයි."
+  },
+  "passLimitLoosenNote": {
+    "message": "සීමාවක් වැඩි කිරීම හෝ අක්‍රිය කිරීම මැදියම් රැයේ සිට බලපැවැත්වේ. දැඩි සීමා වහාම බලපැවැත්වේ."
+  },
+  "passLimitPending": {
+    "message": "ඔබේ ලිහිල් කළ සීමාව $1 ට බලපැවැත්වේ."
+  },
+  "saveFailedNotice": {
+    "message": "එම වෙනස සුරැකීමට නොහැකි විය. සුරකින ලද දේ පෙන්වමින්."
+  },
+  "importNotCarriedTheme": {
+    "message": "ඔබේ තේමාවේ වර්ණ මාරු කළ නොහැකි විය."
+  },
+  "importNotCarriedSchedule": {
+    "message": "ඔබේ කාල සටහනෙහි කවුළු එකකට වඩා හෝ සමහර දින පමණක් ඇත, මෙම යෙදුමට එය අනුගමනය කළ නොහැකි බැවින් අවහිර කිරීම දවස පුරා ක්‍රියාත්මකයි. කාල සටහනේදී ඔබට දෛනික කවුළුවක් සැකසිය හැක."
+  },
+  "androidUnlockFailed": {
+    "message": "යෙදුම විවෘත කළ නොහැකි විය. නැවත උත්සාහ කරන්න."
+  },
+  "androidAppListShowing": {
+    "message": "$2 න් $1 ක් පෙන්වමින්. ලැයිස්තුව පටු කිරීමට සොයන්න."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield හට උපස්ථ ගොනුව සුරැකිය නොහැකි විය. මෙම බ්‍රවුසරයේ බාගැනීම් ඉඩ දී ඇත්දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න."
+  },
+  "importCancelledNotice": {
+    "message": "ආනයනය අවලංගු කරන ලදී. කිසිවක් වෙනස් කර නැත."
+  },
+  "confirmImportBackup": {
+    "message": "මෙම ගොනුවෙන් සැකසුම් $1ක් ප්‍රතිස්ථාපනය කරන්නද? ඒවා මෙම පැතිකඩේ ඇති දේ ප්‍රතිස්ථාපනය කරයි, තවද ක්‍රියාකාරී තාවකාලික අවසරයක් සහ පිළිතුරු නොදුන් «ඔබ මෙය සෑදුවාද?» ප්‍රශ්නයක් ඉවත් කෙරේ. මෙය පසුගමනය කළ නොහැක."
+  },
+  "diagValueResponding": {
+    "message": "ප්‍රතිචාර දක්වයි"
+  },
+  "diagValueNotResponding": {
+    "message": "ප්‍රතිචාර නොදක්වයි"
+  },
+  "diagValueLoaded": {
+    "message": "පූරණය විය"
+  },
+  "diagValueMissing": {
+    "message": "අස්ථානගතයි"
+  },
+  "diagValueNone": {
+    "message": "කිසිවක් නැත"
+  },
+  "diagValueError": {
+    "message": "දෝෂය: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "අවහිර පිටුව විවෘත කරන්න"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield හි පසුබිම් සේවාව ප්‍රතිචාර නොදක්වයි, එබැවින් කිසිවක් අවහිර නොවේ."
+  },
+  "diagAllGood": {
+    "message": "FitShield ස්ථාපනය කර ඇති අතර ක්‍රියාත්මක වේ. පහත පේළි එය දැන් කරන දේ පෙන්වයි."
+  },
+  "diagWorkerDownFix": {
+    "message": "ඔබේ බ්‍රවුසරයේ දිගු පිටුවෙන් FitShield අක්‍රිය කර නැවත සක්‍රිය කරන්න. එයින් ප්‍රයෝජනයක් නැතිනම් බ්‍රවුසරය නැවත ආරම්භ කරන්න."
+  },
+  "diagEngineDown": {
+    "message": "FitShield හි කොටසක් පූරණය නොවීය, එබැවින් කිසිවක් අවහිර නොවේ."
+  },
+  "diagDetails": {
+    "message": "විස්තර: $1"
+  },
+  "diagChecking": {
+    "message": "පරීක්ෂා කරමින්…"
+  },
+  "diagNoResult": {
+    "message": "ප්‍රතිඵලයක් නැත."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” බාධා වනු ඇත — ඒ වෙනුවට FitShield අවහිර පිටුව පෙන්වනු ඇත."
+  },
+  "diagTestOpen": {
+    "message": "“$1” අවහිර ලැයිස්තුවේ නැත — එය සාමාන්‍ය ලෙස විවෘත වනු ඇත."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” පරීක්ෂා කළ නොහැකි විය: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield හි පසුබිම් සේවාව ප්‍රතිචාර නොදැක්වීය: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ප්‍රතිචාර දැක්වූවත්, රෝග විනිශ්චය අසම්පූර්ණ බැවින් මෙම පිටුවට එය ක්‍රියා කරන බව තහවුරු කළ නොහැක. නැවත උත්සාහ කිරීමට නැවුම් කරන්න ඔබන්න."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ඔබේ සුරැකි සැකසුම් කියවිය නොහැකි විය. පෙරනිමි පෙන්වමින්."
   }
 }

@@ -223,9 +223,9 @@
       <h2 data-i18n="welcomeThemeTitle">Pick a theme</h2>
       <p data-i18n="welcomeThemeBody">You can fine-tune colors later in Settings.</p>
       <div class="theme-options" id="themeOptions">
-        <button type="button" data-theme-mode="system" data-i18n="themeSystem">System</button>
-        <button type="button" data-theme-mode="light" data-i18n="themeLight">Light</button>
-        <button type="button" data-theme-mode="dark" data-i18n="themeDark">Dark</button>
+        <button type="button" data-theme-mode="system" aria-pressed="false" data-i18n="themeSystem">System</button>
+        <button type="button" data-theme-mode="light" aria-pressed="false" data-i18n="themeLight">Light</button>
+        <button type="button" data-theme-mode="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
       </div>
     </section>
 
@@ -259,14 +259,16 @@
       <p class="desc" data-i18n="welcomeImportBody">Coming from another device? Import a FitShield settings file to bring everything over. Otherwise just continue.</p>
       <button id="importButton" class="btn secondary" type="button" data-i18n="welcomeImportButton">Import settings file</button>
       <input id="importInput" type="file" accept="application/json,.json" aria-label="Import settings file" data-i18n-aria-label="welcomeImportButton" hidden>
-      <div class="notice" id="importNotice"></div>
+      <div class="notice" id="importNotice" role="status" aria-live="polite"></div>
 
       <p class="desc" data-i18n="onboardingAdvancedNote">Everything else — countries, categories, individual sites, your kitchen, and your own alternatives — is in settings whenever you want it.</p>
     </section>
 
+    <div class="notice" id="saveNotice" role="status" aria-live="polite"></div>
+
     <div class="nav">
       <button id="back" class="btn secondary" type="button" disabled data-i18n="welcomeBack">Back</button>
-      <span class="step-label" id="stepLabel"></span>
+      <span class="step-label" id="stepLabel" aria-live="polite"></span>
       <button id="next" class="btn" type="button" data-i18n="welcomeNext">Next</button>
     </div>
   </main>

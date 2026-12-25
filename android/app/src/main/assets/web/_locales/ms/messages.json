@@ -584,9 +584,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksport data dan tetapan"
   },
@@ -874,5 +871,131 @@
   },
   "customSitesLimitReached": {
     "message": "Anda telah mencapai had $1 tapak tersuai. Alih keluar satu untuk menambah yang lain."
+  },
+  "passLimitHeading": {
+    "message": "Had pas"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pas sehari"
+  },
+  "passDailyLimitHelp": {
+    "message": "Berapa banyak pas sementara yang boleh anda ambil setiap hari. 0 bermaksud tiada had."
+  },
+  "passCooldownLabel": {
+    "message": "Tempoh menunggu antara pas (minit)"
+  },
+  "passCooldownHelp": {
+    "message": "Masa minimum antara dua pas. 0 bermaksud tiada penantian."
+  },
+  "passesLeftToday": {
+    "message": "Baki pas hari ini: $1 daripada $2"
+  },
+  "passLimitReached": {
+    "message": "Anda telah menggunakan pas hari ini. Lagi akan tersedia pada $1."
+  },
+  "passCooldownActive": {
+    "message": "Pas seterusnya tersedia pada $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Anda telah menggunakan pas hari ini."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pas seterusnya belum tersedia."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield dihidupkan, tetapi ini di luar waktu berjadual anda. Ia akan menyekat semula dalam tempoh berjadual anda yang seterusnya."
+  },
+  "passLimitLoosenNote": {
+    "message": "Menaikkan atau mematikan had berkuat kuasa pada tengah malam. Had yang lebih ketat terpakai serta-merta."
+  },
+  "passLimitPending": {
+    "message": "Had anda yang lebih longgar berkuat kuasa pada $1."
+  },
+  "saveFailedNotice": {
+    "message": "Perubahan itu tidak dapat disimpan. Memaparkan apa yang tersimpan."
+  },
+  "importNotCarriedTheme": {
+    "message": "Warna tema anda tidak dapat dibawa bersama."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadual anda mempunyai lebih daripada satu tetingkap atau hanya hari tertentu, yang tidak dapat diikuti oleh aplikasi ini, jadi penyekatan dihidupkan sepanjang hari. Anda boleh menetapkan tetingkap harian dalam Jadual."
+  },
+  "androidUnlockFailed": {
+    "message": "Tidak dapat membuka apl. Cuba lagi."
+  },
+  "androidAppListShowing": {
+    "message": "Menunjukkan $1 daripada $2. Cari untuk mengecilkan senarai."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield tidak dapat menyimpan fail sandaran. Semak bahawa muat turun dibenarkan dalam pelayar ini, kemudian cuba lagi."
+  },
+  "importCancelledNotice": {
+    "message": "Import dibatalkan. Tiada apa-apa yang diubah."
+  },
+  "confirmImportBackup": {
+    "message": "Pulihkan $1 tetapan daripada fail ini? Tetapan ini menggantikan yang ada pada profil ini, dan sebarang pas sementara yang aktif serta soalan «adakah anda memasaknya?» yang belum dijawab akan dikosongkan. Tindakan ini tidak boleh dibuat asal."
+  },
+  "diagValueResponding": {
+    "message": "Bertindak balas"
+  },
+  "diagValueNotResponding": {
+    "message": "Tidak bertindak balas"
+  },
+  "diagValueLoaded": {
+    "message": "Dimuatkan"
+  },
+  "diagValueMissing": {
+    "message": "Tiada"
+  },
+  "diagValueNone": {
+    "message": "Tiada"
+  },
+  "diagValueError": {
+    "message": "Ralat: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Buka halaman sekatan"
+  },
+  "diagWorkerDown": {
+    "message": "Perkhidmatan latar belakang FitShield tidak bertindak balas, jadi tiada apa-apa yang disekat."
+  },
+  "diagAllGood": {
+    "message": "FitShield telah dipasang dan sedang berjalan. Baris di bawah menunjukkan apa yang sedang dilakukannya sekarang."
+  },
+  "diagWorkerDownFix": {
+    "message": "Matikan FitShield dan hidupkan semula dari halaman sambungan pelayar anda. Jika itu tidak membantu, mulakan semula pelayar anda."
+  },
+  "diagEngineDown": {
+    "message": "Sebahagian daripada FitShield tidak dimuatkan, jadi tiada apa-apa akan disekat."
+  },
+  "diagDetails": {
+    "message": "Butiran: $1"
+  },
+  "diagChecking": {
+    "message": "Menyemak…"
+  },
+  "diagNoResult": {
+    "message": "Tiada keputusan."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” akan diganggu — FitShield akan memaparkan halaman sekatan sebagai gantinya."
+  },
+  "diagTestOpen": {
+    "message": "“$1” tiada dalam senarai sekatan — ia akan dibuka seperti biasa."
+  },
+  "diagCheckFailed": {
+    "message": "Tidak dapat menyemak “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Perkhidmatan latar belakang FitShield tidak bertindak balas: $1"
+  },
+  "backupHeading": {
+    "message": "Sandaran & pemulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield telah bertindak balas, tetapi diagnostik tidak lengkap, jadi halaman ini tidak dapat mengesahkan bahawa ia berfungsi. Tekan Muat semula untuk mencuba lagi."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Tidak dapat membaca tetapan tersimpan anda. Memaparkan tetapan lalai."
   }
 }

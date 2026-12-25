@@ -396,7 +396,7 @@
     "message": "ਕਦਮ"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "ਬੈਕਅੱਪ ਅਤੇ ਬਹਾਲੀ"
   },
   "exportSettingsButton": {
     "message": "ਡਾਟਾ ਅਤੇ ਸੈਟਿੰਗਾਂ ਨਿਰਯਾਤ ਕਰੋ"
@@ -682,5 +682,128 @@
   },
   "customSitesLimitReached": {
     "message": "ਤੁਸੀਂ $1 ਕਸਟਮ ਸਾਈਟਾਂ ਦੀ ਸੀਮਾ ਤੱਕ ਪਹੁੰਚ ਗਏ ਹੋ। ਹੋਰ ਜੋੜਨ ਲਈ ਇੱਕ ਹਟਾਓ।"
+  },
+  "passLimitHeading": {
+    "message": "ਪਾਸ ਸੀਮਾਵਾਂ"
+  },
+  "passDailyLimitLabel": {
+    "message": "ਪ੍ਰਤੀ ਦਿਨ ਪਾਸ"
+  },
+  "passDailyLimitHelp": {
+    "message": "ਤੁਸੀਂ ਹਰ ਰੋਜ਼ ਕਿੰਨੇ ਅਸਥਾਈ ਪਾਸ ਲੈ ਸਕਦੇ ਹੋ। 0 ਦਾ ਮਤਲਬ ਕੋਈ ਸੀਮਾ ਨਹੀਂ।"
+  },
+  "passCooldownLabel": {
+    "message": "ਪਾਸਾਂ ਵਿਚਕਾਰ ਉਡੀਕ (ਮਿੰਟ)"
+  },
+  "passCooldownHelp": {
+    "message": "ਦੋ ਪਾਸਾਂ ਵਿਚਕਾਰ ਘੱਟੋ-ਘੱਟ ਸਮਾਂ। 0 ਦਾ ਮਤਲਬ ਕੋਈ ਉਡੀਕ ਨਹੀਂ।"
+  },
+  "passesLeftToday": {
+    "message": "ਅੱਜ ਬਾਕੀ ਪਾਸ: $2 ਵਿੱਚੋਂ $1"
+  },
+  "passLimitReached": {
+    "message": "ਤੁਸੀਂ ਅੱਜ ਦੇ ਪਾਸ ਵਰਤ ਲਏ ਹਨ। ਹੋਰ $1 ਵਜੇ ਉਪਲਬਧ ਹੋਣਗੇ।"
+  },
+  "passCooldownActive": {
+    "message": "ਅਗਲਾ ਪਾਸ $1 ਵਜੇ ਉਪਲਬਧ ਹੋਵੇਗਾ।"
+  },
+  "passLimitReachedNoTime": {
+    "message": "ਤੁਸੀਂ ਅੱਜ ਦੇ ਪਾਸ ਵਰਤ ਲਏ ਹਨ।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ਅਗਲਾ ਪਾਸ ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ਚਾਲੂ ਹੈ, ਪਰ ਇਹ ਤੁਹਾਡੇ ਨਿਰਧਾਰਤ ਸਮੇਂ ਤੋਂ ਬਾਹਰ ਹੈ। ਅਗਲੇ ਨਿਰਧਾਰਤ ਸਮੇਂ ਵਿੱਚ ਇਹ ਦੁਬਾਰਾ ਬਲਾਕ ਕਰੇਗਾ।"
+  },
+  "passLimitLoosenNote": {
+    "message": "ਸੀਮਾ ਵਧਾਉਣਾ ਜਾਂ ਬੰਦ ਕਰਨਾ ਅੱਧੀ ਰਾਤ ਨੂੰ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਸਖ਼ਤ ਸੀਮਾਵਾਂ ਤੁਰੰਤ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ।"
+  },
+  "passLimitPending": {
+    "message": "ਤੁਹਾਡੀ ਢਿੱਲੀ ਕੀਤੀ ਸੀਮਾ $1 ਵਜੇ ਲਾਗੂ ਹੋਵੇਗੀ।"
+  },
+  "saveFailedNotice": {
+    "message": "ਉਹ ਤਬਦੀਲੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਜੋ ਸੰਭਾਲਿਆ ਹੋਇਆ ਹੈ, ਉਹ ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।"
+  },
+  "importNotCarriedTheme": {
+    "message": "ਤੁਹਾਡੇ ਥੀਮ ਦੇ ਰੰਗ ਟ੍ਰਾਂਸਫਰ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕੇ।"
+  },
+  "importNotCarriedSchedule": {
+    "message": "ਤੁਹਾਡੀ ਸਮਾਂ-ਸਾਰਣੀ ਵਿੱਚ ਇੱਕ ਤੋਂ ਵੱਧ ਵਿੰਡੋ ਜਾਂ ਸਿਰਫ਼ ਕੁਝ ਦਿਨ ਹਨ, ਜਿਸ ਨੂੰ ਇਹ ਐਪ ਨਹੀਂ ਮੰਨ ਸਕਦੀ, ਇਸ ਲਈ ਬਲੌਕਿੰਗ ਪੂਰਾ ਦਿਨ ਚਾਲੂ ਹੈ। ਤੁਸੀਂ ਸਮਾਂ-ਸਾਰਣੀ ਵਿੱਚ ਰੋਜ਼ਾਨਾ ਵਿੰਡੋ ਸੈੱਟ ਕਰ ਸਕਦੇ ਹੋ।"
+  },
+  "androidUnlockFailed": {
+    "message": "ਐਪ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "androidAppListShowing": {
+    "message": "$2 ਵਿੱਚੋਂ $1 ਦਿਖਾਏ ਜਾ ਰਹੇ ਹਨ। ਸੂਚੀ ਨੂੰ ਸੀਮਤ ਕਰਨ ਲਈ ਖੋਜੋ।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਸੰਭਾਲ ਨਹੀਂ ਸਕਿਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "importCancelledNotice": {
+    "message": "ਆਯਾਤ ਰੱਦ ਕੀਤਾ ਗਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।"
+  },
+  "confirmImportBackup": {
+    "message": "ਇਸ ਫ਼ਾਈਲ ਤੋਂ $1 ਸੈਟਿੰਗਾਂ ਬਹਾਲ ਕਰਨੀਆਂ ਹਨ? ਇਹ ਇਸ ਪ੍ਰੋਫ਼ਾਈਲ ਵਿੱਚ ਮੌਜੂਦ ਸੈਟਿੰਗਾਂ ਦੀ ਥਾਂ ਲੈ ਲੈਣਗੀਆਂ, ਅਤੇ ਕੋਈ ਵੀ ਸਰਗਰਮ ਆਰਜ਼ੀ ਪਾਸ ਤੇ ਜਵਾਬ ਨਾ ਦਿੱਤਾ ਗਿਆ «ਕੀ ਤੁਸੀਂ ਇਹ ਬਣਾਇਆ?» ਸਵਾਲ ਸਾਫ਼ ਹੋ ਜਾਵੇਗਾ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
+  },
+  "diagValueResponding": {
+    "message": "ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ"
+  },
+  "diagValueNotResponding": {
+    "message": "ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ"
+  },
+  "diagValueLoaded": {
+    "message": "ਲੋਡ ਹੋ ਗਿਆ"
+  },
+  "diagValueMissing": {
+    "message": "ਗੁੰਮ ਹੈ"
+  },
+  "diagValueNone": {
+    "message": "ਕੋਈ ਨਹੀਂ"
+  },
+  "diagValueError": {
+    "message": "ਗਲਤੀ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ਬਲਾਕ ਪੰਨਾ ਖੋਲ੍ਹੋ"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield ਦੀ ਬੈਕਗ੍ਰਾਊਂਡ ਸੇਵਾ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਹੀ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਬਲਾਕ ਨਹੀਂ ਹੋ ਰਿਹਾ।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ਇੰਸਟਾਲ ਹੈ ਅਤੇ ਚੱਲ ਰਿਹਾ ਹੈ। ਹੇਠਲੀਆਂ ਕਤਾਰਾਂ ਦਿਖਾਉਂਦੀਆਂ ਹਨ ਕਿ ਇਹ ਹੁਣ ਕੀ ਕਰ ਰਿਹਾ ਹੈ।"
+  },
+  "diagWorkerDownFix": {
+    "message": "ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਐਕਸਟੈਂਸ਼ਨ ਪੰਨੇ ਤੋਂ FitShield ਨੂੰ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ। ਜੇ ਇਸ ਨਾਲ ਮਦਦ ਨਾ ਮਿਲੇ, ਤਾਂ ਬ੍ਰਾਊਜ਼ਰ ਮੁੜ ਚਾਲੂ ਕਰੋ।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield ਦਾ ਇੱਕ ਹਿੱਸਾ ਲੋਡ ਨਹੀਂ ਹੋਇਆ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਬਲਾਕ ਨਹੀਂ ਹੋਵੇਗਾ।"
+  },
+  "diagDetails": {
+    "message": "ਵੇਰਵੇ: $1"
+  },
+  "diagChecking": {
+    "message": "ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…"
+  },
+  "diagNoResult": {
+    "message": "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ਵਿੱਚ ਰੁਕਾਵਟ ਪੈਂਦੀ — FitShield ਇਸਦੀ ਥਾਂ ਬਲਾਕ ਪੰਨਾ ਦਿਖਾਉਂਦਾ।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ਬਲਾਕਲਿਸਟ ਵਿੱਚ ਨਹੀਂ ਹੈ — ਇਹ ਆਮ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield ਦੀ ਬੈਕਗ੍ਰਾਊਂਡ ਸੇਵਾ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ਨੇ ਜਵਾਬ ਦਿੱਤਾ, ਪਰ ਡਾਇਗਨੌਸਟਿਕਸ ਅਧੂਰੇ ਹਨ, ਇਸ ਲਈ ਇਹ ਪੰਨਾ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰ ਸਕਦਾ ਕਿ ਇਹ ਕੰਮ ਕਰ ਰਿਹਾ ਹੈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਰੀਫ੍ਰੈਸ਼ ਦਬਾਓ।"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ਤੁਹਾਡੀਆਂ ਸੰਭਾਲੀਆਂ ਸੈਟਿੰਗਾਂ ਪੜ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। ਡਿਫੌਲਟ ਦਿਖਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ।"
   }
 }

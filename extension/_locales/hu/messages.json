@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Add hozzá saját webhelyeidet, és tiltsd le őket egyenként."
   },
-  "popupScheduleLabel": {
-    "message": "Blokkolás only during ütemezésd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Hasznos étkezési költségvetéshez, késő esti rendelésekhez vagy munkaidőhöz."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokkolás resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 kiszállítási oldalak enabled."
@@ -114,7 +108,7 @@
     "message": "Vissza"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the oldal. Please try again."
+    "message": "Hiba történt a webhely megnyitásakor. Kérjük, próbálja újra."
   },
   "settingsTitle": {
     "message": "FitShield Beállítások"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blokkolás ország szerint"
-  },
-  "blockByCountryHint": {
-    "message": "Keresés by ország name or code, e.g. \"United\" or \"US\". Enabling a ország blokkoláss every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Keresés országok…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Adatok és beállítások exportálása"
@@ -616,5 +604,131 @@
   },
   "customSitesLimitReached": {
     "message": "Elérte az egyéni oldalak $1 darabos korlátját. Távolítson el egyet, hogy újat adhasson hozzá."
+  },
+  "passLimitHeading": {
+    "message": "Belépők korlátai"
+  },
+  "passDailyLimitLabel": {
+    "message": "Belépő naponta"
+  },
+  "passDailyLimitHelp": {
+    "message": "Naponta hány ideiglenes belépőt vehet igénybe. A 0 azt jelenti, hogy nincs korlát."
+  },
+  "passCooldownLabel": {
+    "message": "Várakozás a belépők között (perc)"
+  },
+  "passCooldownHelp": {
+    "message": "A két belépő közötti minimális idő. A 0 azt jelenti, hogy nincs várakozás."
+  },
+  "passesLeftToday": {
+    "message": "Ma hátralévő belépők: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Felhasználta a mai belépőket. Továbbiak ekkor lesznek elérhetők: $1."
+  },
+  "passCooldownActive": {
+    "message": "A következő belépő ekkor lesz elérhető: $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Felhasználta a mai belépőket."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "A következő belépő még nem érhető el."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "A FitShield be van kapcsolva, de ez a beütemezett óráidon kívül van. A következő beütemezett időszakban újra blokkolni fog."
+  },
+  "passLimitLoosenNote": {
+    "message": "A korlát emelése vagy kikapcsolása éjfélkor lép érvénybe. A szigorúbb korlátok azonnal érvényesek."
+  },
+  "passLimitPending": {
+    "message": "A lazább korlát ekkor lép érvénybe: $1."
+  },
+  "saveFailedNotice": {
+    "message": "A módosítást nem sikerült menteni. A mentett állapot látható."
+  },
+  "importNotCarriedTheme": {
+    "message": "A téma színeit nem sikerült átvenni."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Az ütemezésed egynél több idősávot vagy csak bizonyos napokat tartalmaz, amit ez az alkalmazás nem tud követni, ezért a blokkolás egész nap be van kapcsolva. Napi idősávot az Ütemezésben állíthatsz be."
+  },
+  "androidUnlockFailed": {
+    "message": "Nem sikerült megnyitni az alkalmazást. Próbálja újra."
+  },
+  "androidAppListShowing": {
+    "message": "$1 látható a(z) $2 közül. A lista szűkítéséhez használja a keresést."
+  },
+  "exportErrorNotice": {
+    "message": "A FitShield nem tudta elmenteni a biztonsági mentés fájlját. Ellenőrizd, hogy engedélyezve vannak-e a letöltések ebben a böngészőben, majd próbáld újra."
+  },
+  "importCancelledNotice": {
+    "message": "Az importálás megszakítva. Semmi sem változott."
+  },
+  "confirmImportBackup": {
+    "message": "Visszaállítod a fájlban lévő $1 beállítást? Felülírják a profil jelenlegi beállításait, és minden aktív ideiglenes átengedés és megválaszolatlan „Elkészítetted?” kérdés törlődik. Ez nem vonható vissza."
+  },
+  "diagValueResponding": {
+    "message": "Válaszol"
+  },
+  "diagValueNotResponding": {
+    "message": "Nem válaszol"
+  },
+  "diagValueLoaded": {
+    "message": "Betöltve"
+  },
+  "diagValueMissing": {
+    "message": "Hiányzik"
+  },
+  "diagValueNone": {
+    "message": "Nincs"
+  },
+  "diagValueError": {
+    "message": "Hiba: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Blokkoló oldal megnyitása"
+  },
+  "diagWorkerDown": {
+    "message": "A FitShield háttérszolgáltatása nem válaszol, ezért semmi sem kerül blokkolásra."
+  },
+  "diagAllGood": {
+    "message": "A FitShield telepítve van és fut. Az alábbi sorok azt mutatják, mit csinál éppen."
+  },
+  "diagWorkerDownFix": {
+    "message": "Kapcsold ki a FitShieldet a böngésző bővítményoldalán, majd kapcsold vissza. Ha ez nem segít, indítsd újra a böngészőt."
+  },
+  "diagEngineDown": {
+    "message": "A FitShield egy része nem töltődött be, ezért semmi sem lesz blokkolva."
+  },
+  "diagDetails": {
+    "message": "Részletek: $1"
+  },
+  "diagChecking": {
+    "message": "Ellenőrzés…"
+  },
+  "diagNoResult": {
+    "message": "Nincs eredmény."
+  },
+  "diagTestBlocked": {
+    "message": "„$1” megszakadna — a FitShield helyette a blokkoló oldalt jelenítené meg."
+  },
+  "diagTestOpen": {
+    "message": "„$1” nincs a blokkolólistán — normálisan megnyílna."
+  },
+  "diagCheckFailed": {
+    "message": "Nem sikerült ellenőrizni: „$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "A FitShield háttérszolgáltatása nem válaszolt: $1"
+  },
+  "backupHeading": {
+    "message": "Biztonsági mentés és visszaállítás"
+  },
+  "diagIncomplete": {
+    "message": "A FitShield válaszolt, de a diagnosztika hiányos, ezért ez az oldal nem tudja megerősíteni, hogy működik. A újrapróbáláshoz nyomd meg a Frissítés gombot."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Nem sikerült beolvasni a mentett beállításaidat. Az alapértelmezett beállítások láthatók."
   }
 }

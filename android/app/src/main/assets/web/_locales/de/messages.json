@@ -886,5 +886,128 @@
   },
   "customSitesLimitReached": {
     "message": "Du hast das Limit von $1 eigenen Websites erreicht. Entferne eine, um eine weitere hinzuzufügen."
+  },
+  "passLimitHeading": {
+    "message": "Pass-Limits"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pässe pro Tag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Wie viele temporäre Pässe du pro Tag nehmen kannst. 0 bedeutet kein Limit."
+  },
+  "passCooldownLabel": {
+    "message": "Wartezeit zwischen Pässen (Minuten)"
+  },
+  "passCooldownHelp": {
+    "message": "Mindestzeit zwischen zwei Pässen. 0 bedeutet keine Wartezeit."
+  },
+  "passesLeftToday": {
+    "message": "Heute übrige Pässe: $1 von $2"
+  },
+  "passLimitReached": {
+    "message": "Du hast die Pässe für heute aufgebraucht. Weitere gibt es um $1."
+  },
+  "passCooldownActive": {
+    "message": "Der nächste Pass ist um $1 verfügbar."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Du hast die Pässe für heute aufgebraucht."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Der nächste Pass ist noch nicht verfügbar."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ist an, aber es ist außerhalb deiner geplanten Zeiten. Es blockiert wieder in deinem nächsten geplanten Zeitfenster."
+  },
+  "passLimitLoosenNote": {
+    "message": "Das Erhöhen oder Ausschalten eines Limits gilt ab Mitternacht. Strengere Limits gelten sofort."
+  },
+  "passLimitPending": {
+    "message": "Dein gelockertes Limit gilt ab $1."
+  },
+  "saveFailedNotice": {
+    "message": "Diese Änderung konnte nicht gespeichert werden. Angezeigt wird, was gespeichert ist."
+  },
+  "importNotCarriedTheme": {
+    "message": "Deine Designfarben konnten nicht übernommen werden."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Dein Zeitplan hat mehr als ein Zeitfenster oder nur einzelne Tage, was diese App nicht umsetzen kann, daher ist das Blockieren ganztägig aktiv. Ein tägliches Zeitfenster kannst du unter Zeitplan festlegen."
+  },
+  "androidUnlockFailed": {
+    "message": "Die App konnte nicht geöffnet werden. Versuche es erneut."
+  },
+  "androidAppListShowing": {
+    "message": "$1 von $2 werden angezeigt. Suche, um die Liste einzugrenzen."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield konnte die Sicherungsdatei nicht speichern. Prüfe, ob Downloads in diesem Browser erlaubt sind, und versuche es erneut."
+  },
+  "importCancelledNotice": {
+    "message": "Importieren abgebrochen. Es wurde nichts geändert."
+  },
+  "confirmImportBackup": {
+    "message": "$1 Einstellungen aus dieser Datei wiederherstellen? Sie ersetzen, was in diesem Profil vorhanden ist, und jede aktive temporäre Freigabe sowie jede unbeantwortete Abfrage „Hast du es gemacht?“ wird gelöscht. Das lässt sich nicht rückgängig machen."
+  },
+  "diagValueResponding": {
+    "message": "Reagiert"
+  },
+  "diagValueNotResponding": {
+    "message": "Reagiert nicht"
+  },
+  "diagValueLoaded": {
+    "message": "Geladen"
+  },
+  "diagValueMissing": {
+    "message": "Fehlt"
+  },
+  "diagValueNone": {
+    "message": "Keine"
+  },
+  "diagValueError": {
+    "message": "Fehler: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Blockierseite öffnen"
+  },
+  "diagWorkerDown": {
+    "message": "Der Hintergrunddienst von FitShield reagiert nicht, daher wird nichts blockiert."
+  },
+  "diagAllGood": {
+    "message": "FitShield ist installiert und läuft. Die Zeilen unten zeigen, was es gerade tut."
+  },
+  "diagWorkerDownFix": {
+    "message": "Schalte FitShield auf der Erweiterungsseite deines Browsers aus und wieder ein. Hilft das nicht, starte deinen Browser neu."
+  },
+  "diagEngineDown": {
+    "message": "Ein Teil von FitShield wurde nicht geladen, daher wird nichts blockiert."
+  },
+  "diagDetails": {
+    "message": "Details: $1"
+  },
+  "diagChecking": {
+    "message": "Wird geprüft…"
+  },
+  "diagNoResult": {
+    "message": "Kein Ergebnis."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ würde unterbrochen — FitShield würde stattdessen die Blockierseite anzeigen."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ steht nicht auf der Blockliste — die Seite würde normal geöffnet."
+  },
+  "diagCheckFailed": {
+    "message": "„$1“ konnte nicht geprüft werden: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Der Hintergrunddienst von FitShield hat nicht geantwortet: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield hat geantwortet, aber die Diagnose ist unvollständig, daher kann diese Seite nicht bestätigen, dass es funktioniert. Klicke auf Aktualisieren, um es erneut zu versuchen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Deine gespeicherten Einstellungen konnten nicht gelesen werden. Es werden die Standardeinstellungen angezeigt."
   }
 }

@@ -585,7 +585,7 @@
     "message": "ধাপ"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "ব্যাকআপ ও পুনরুদ্ধার"
   },
   "exportSettingsButton": {
     "message": "ডেটা ও সেটিংস এক্সপোর্ট করুন"
@@ -871,5 +871,128 @@
   },
   "customSitesLimitReached": {
     "message": "আপনি $1টি কাস্টম সাইটের সীমায় পৌঁছেছেন। আরেকটি যোগ করতে একটি সরান।"
+  },
+  "passLimitHeading": {
+    "message": "পাসের সীমা"
+  },
+  "passDailyLimitLabel": {
+    "message": "প্রতিদিন পাস"
+  },
+  "passDailyLimitHelp": {
+    "message": "প্রতিদিন আপনি কতগুলো অস্থায়ী পাস নিতে পারবেন। 0 মানে কোনো সীমা নেই।"
+  },
+  "passCooldownLabel": {
+    "message": "পাসের মধ্যে অপেক্ষা (মিনিট)"
+  },
+  "passCooldownHelp": {
+    "message": "দুটি পাসের মধ্যে সর্বনিম্ন সময়। 0 মানে অপেক্ষা নেই।"
+  },
+  "passesLeftToday": {
+    "message": "আজ বাকি পাস: $2-এর মধ্যে $1"
+  },
+  "passLimitReached": {
+    "message": "আপনি আজকের পাস ব্যবহার করে ফেলেছেন। $1-এ আরও পাওয়া যাবে।"
+  },
+  "passCooldownActive": {
+    "message": "পরবর্তী পাস $1-এ পাওয়া যাবে।"
+  },
+  "passLimitReachedNoTime": {
+    "message": "আপনি আজকের পাস ব্যবহার করে ফেলেছেন।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "পরবর্তী পাস এখনও পাওয়া যাচ্ছে না।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield চালু আছে, কিন্তু এটি আপনার নির্ধারিত সময়ের বাইরে। পরবর্তী নির্ধারিত সময়ে এটি আবার ব্লক করবে।"
+  },
+  "passLimitLoosenNote": {
+    "message": "সীমা বাড়ানো বা বন্ধ করা মধ্যরাতে কার্যকর হয়। কঠোর সীমা সঙ্গে সঙ্গে প্রযোজ্য হয়।"
+  },
+  "passLimitPending": {
+    "message": "আপনার শিথিল করা সীমা $1-এ কার্যকর হবে।"
+  },
+  "saveFailedNotice": {
+    "message": "সেই পরিবর্তনটি সংরক্ষণ করা যায়নি। যা সংরক্ষিত আছে তা দেখানো হচ্ছে।"
+  },
+  "importNotCarriedTheme": {
+    "message": "আপনার থিমের রং স্থানান্তর করা যায়নি।"
+  },
+  "importNotCarriedSchedule": {
+    "message": "আপনার সময়সূচিতে একাধিক উইন্ডো বা শুধু কয়েকটি দিন আছে, যা এই অ্যাপ অনুসরণ করতে পারে না, তাই ব্লক করা সারাদিন চালু আছে। আপনি সময়সূচিতে একটি দৈনিক উইন্ডো সেট করতে পারেন।"
+  },
+  "androidUnlockFailed": {
+    "message": "অ্যাপটি খোলা যায়নি। আবার চেষ্টা করুন।"
+  },
+  "androidAppListShowing": {
+    "message": "$2টির মধ্যে $1টি দেখানো হচ্ছে। তালিকা সংকুচিত করতে অনুসন্ধান করুন।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ব্যাকআপ ফাইলটি সংরক্ষণ করতে পারেনি। এই ব্রাউজারে ডাউনলোড অনুমোদিত আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।"
+  },
+  "importCancelledNotice": {
+    "message": "ইমপোর্ট বাতিল হয়েছে। কিছুই পরিবর্তন হয়নি।"
+  },
+  "confirmImportBackup": {
+    "message": "এই ফাইল থেকে $1টি সেটিং পুনরুদ্ধার করবেন? এগুলো এই প্রোফাইলে থাকা সেটিং প্রতিস্থাপন করবে, এবং যেকোনো সক্রিয় অস্থায়ী পাস ও উত্তর না দেওয়া «আপনি কি এটি বানিয়েছেন?» প্রশ্ন মুছে যাবে। এটি ফিরিয়ে আনা যাবে না।"
+  },
+  "diagValueResponding": {
+    "message": "সাড়া দিচ্ছে"
+  },
+  "diagValueNotResponding": {
+    "message": "সাড়া দিচ্ছে না"
+  },
+  "diagValueLoaded": {
+    "message": "লোড হয়েছে"
+  },
+  "diagValueMissing": {
+    "message": "অনুপস্থিত"
+  },
+  "diagValueNone": {
+    "message": "কিছু নেই"
+  },
+  "diagValueError": {
+    "message": "ত্রুটি: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ব্লক পেজ খুলুন"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-এর ব্যাকগ্রাউন্ড পরিষেবা সাড়া দিচ্ছে না, তাই কিছুই ব্লক করা হচ্ছে না।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ইনস্টল করা আছে এবং চলছে। নিচের সারিগুলো দেখায় এটি এখন কী করছে।"
+  },
+  "diagWorkerDownFix": {
+    "message": "আপনার ব্রাউজারের এক্সটেনশন পেজ থেকে FitShield বন্ধ করে আবার চালু করুন। তাতে কাজ না হলে ব্রাউজার রিস্টার্ট করুন।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield-এর একটি অংশ লোড হয়নি, তাই কিছুই ব্লক করা হবে না।"
+  },
+  "diagDetails": {
+    "message": "বিবরণ: $1"
+  },
+  "diagChecking": {
+    "message": "পরীক্ষা করা হচ্ছে…"
+  },
+  "diagNoResult": {
+    "message": "কোনো ফলাফল নেই।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” বাধাগ্রস্ত হতো — FitShield এর পরিবর্তে ব্লক পেজ দেখাত।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ব্লকলিস্টে নেই — এটি স্বাভাবিকভাবে খুলত।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” পরীক্ষা করা যায়নি: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-এর ব্যাকগ্রাউন্ড পরিষেবা সাড়া দেয়নি: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield সাড়া দিয়েছে, কিন্তু ডায়াগনস্টিক অসম্পূর্ণ, তাই এই পৃষ্ঠা নিশ্চিত করতে পারছে না যে এটি কাজ করছে। আবার চেষ্টা করতে রিফ্রেশ চাপুন।"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "আপনার সংরক্ষিত সেটিংস পড়া যায়নি। ডিফল্ট দেখানো হচ্ছে।"
   }
 }

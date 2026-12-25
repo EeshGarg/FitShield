@@ -134,6 +134,93 @@
     return SUPPORTED_LOCALES.includes(locale) ? locale : "";
   }
 
+  // Resolve a device/browser locale tag (de_DE, zh_Hans_CN, nb_NO, fil_PH, es_MX,
+  // en-US...) to a bundled locale code, or "". Only used for the device default;
+  // stored user overrides stay exact-code validated by normalizeLocale.
+  const LANGUAGE_ALIASES = { nb: "no", nn: "no", fil: "tl", iw: "he", in: "id", ji: "yi" };
+
+  function resolveDeviceLocale(tag) {
+    if (typeof tag !== "string" || !tag) {
+      return "";
+    }
+
+    const parts = tag.replace(/-/g, "_").split("_").filter(Boolean);
+
+    if (!parts.length || !/^[A-Za-z]{2,3}$/.test(parts[0])) {
+      return "";
+    }
+
+    const exact = parts.map((p, i) => (i === 0 ? p.toLowerCase() : p)).join("_");
+
+    if (normalizeLocale(exact)) {
+      return exact;
+    }
+
+    const lang = parts[0].toLowerCase();
+    const rest = parts.slice(1).map((p) => p.toLowerCase());
+    const has = (v) => rest.includes(v);
+    let mapped = "";
+
+    if (lang === "zh") {
+      mapped = has("hant") || has("tw") || has("hk") || has("mo") ? "zh_TW" : "zh_CN";
+    } else if (lang === "yue") {
+      mapped = "yue";
+    } else if (lang === "es") {
+      mapped = has("es") ? "es" : (rest.length && !(rest.length === 1 && /^[a-z]{4}$/.test(rest[0])) ? "es_419" : "es");
+    } else if (lang === "pt") {
+      mapped = has("pt") ? "pt_PT" : "pt_BR";
+    } else {
+      mapped = LANGUAGE_ALIASES[lang] || lang;
+    }
+
+    return normalizeLocale(mapped);
+  }
+
+  // Locale used when no override applies: "" where the host has a native
+  // getMessage (it follows the browser), else the device language, else English.
+  function defaultLocale() {
+    if (hasI18n) {
+      return "";
+    }
+
+    let ui = "";
+
+    try {
+      ui = (FS && FS.i18n && FS.i18n.getUILanguage) ? FS.i18n.getUILanguage() : "";
+    } catch (error) {
+      ui = "";
+    }
+
+    return resolveDeviceLocale(ui) || "en";
+  }
+
+  // Resolve placeholders (name -> content) into the message, one pass, the way
+  // chrome.i18n does; the content typically holds $1..$9, applied afterwards.
+  function expandPlaceholders(message, placeholders) {
+    if (!placeholders || typeof placeholders !== "object") {
+      return message;
+    }
+
+    const table = Object.create(null);
+
+    Object.keys(placeholders).forEach((name) => {
+      const entry = placeholders[name];
+
+      if (entry && typeof entry.content === "string") {
+        table[name.toLowerCase()] = entry.content;
+      }
+    });
+
+    return message.replace(/\$\$|\$([A-Za-z0-9_@]+)\$/g, (match, name) => {
+      if (match === "$$") {
+        return match;
+      }
+
+      const content = table[name.toLowerCase()];
+      return content === undefined ? match : content;
+    });
+  }
+
   // Resolve positional substitutions the way chrome.i18n does: $1..$9 and $$.
   function applySubstitutions(message, substitutions) {
     if (substitutions == null) {
@@ -170,10 +257,12 @@
       }
 
       const raw = await response.json();
-      const map = {};
+      const map = Object.create(null);
 
       Object.keys(raw).forEach((key) => {
-        map[key] = raw[key] && typeof raw[key].message === "string" ? raw[key].message : "";
+        map[key] = raw[key] && typeof raw[key].message === "string"
+          ? expandPlaceholders(raw[key].message, raw[key].placeholders)
+          : "";
       });
 
       localeCache[locale] = map;
@@ -454,17 +543,27 @@
 
   // Apply a language: load its messages (plus English as fallback), re-localize
   // the static DOM, and notify pages so they can re-render dynamic strings.
+  let languageToken = 0;
+
   async function setLanguage(locale, options) {
     const opts = options || {};
     const normalized = normalizeLocale(locale);
-    overrideLocale = normalized;
+    const effective = normalized || defaultLocale();
+    const token = ++languageToken;
+    const previousLocale = overrideLocale;
+    overrideLocale = effective;
 
-    if (normalized) {
-      await fetchLocaleMessages(normalized);
+    if (effective) {
+      await fetchLocaleMessages(effective);
 
-      if (normalized !== "en") {
+      if (effective !== "en") {
         await fetchLocaleMessages("en");
       }
+    }
+
+    // A newer call superseded this one: it must neither persist nor render.
+    if (token !== languageToken) {
+      return normalized;
     }
 
     if (opts.persist && hasStorage) {
@@ -472,6 +571,20 @@
         await FS.storage.set({ [STORAGE_KEY]: normalized });
       } catch (error) {
         console.error("Failed to persist language:", error);
+
+        // The choice is not saved: do not keep showing it. Put the previous
+        // language back (unless a newer call already took over) and tell the caller.
+        if (token === languageToken) {
+          overrideLocale = previousLocale;
+          localizeDocument();
+          notify();
+        }
+
+        throw error;
+      }
+
+      if (token !== languageToken) {
+        return normalized;
       }
     }
 
@@ -498,11 +611,6 @@
 
     // On a host without a native getMessage (e.g. Android), force the override
     // path so strings come from the bundled _locales files.
-    if (!stored && !hasI18n) {
-      const ui = (FS && FS.i18n && FS.i18n.getUILanguage) ? FS.i18n.getUILanguage() : "";
-      stored = normalizeLocale(ui) || "en";
-    }
-
     await setLanguage(stored);
   }
 
@@ -516,7 +624,7 @@
 
       const next = normalizeLocale(changes[STORAGE_KEY].newValue || "");
 
-      if (next !== overrideLocale) {
+      if ((next || defaultLocale()) !== overrideLocale) {
         setLanguage(next);
       }
     });

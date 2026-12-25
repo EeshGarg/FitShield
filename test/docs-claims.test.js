@@ -81,6 +81,26 @@ const VEGAN = alternatives.filter((a) => a.diet === "vegan").length;
 const NO_HEAT = alternatives.filter((a) => a.noCook).length;
 const NO_STOVE_OR_OVEN = alternatives.filter((a) => a.noCook || a.microwave).length;
 
+/**
+ * Figures recorded for each RELEASED version in changelog/released-catalog.json.
+ * Released notes describe what that release shipped, not what main holds now:
+ * main's catalog moves on after the tag, so comparing a released document to
+ * live data forces it to be rewritten into a claim the release never made.
+ * Unknown top-level keys (e.g. "schema") are not versions and are ignored.
+ */
+const RELEASED_FILE = path.join(ROOT, "changelog", "released-catalog.json");
+const RELEASED_ALL = fs.existsSync(RELEASED_FILE) ? JSON.parse(fs.readFileSync(RELEASED_FILE, "utf8")) : {};
+const RELEASED = Object.prototype.hasOwnProperty.call(RELEASED_ALL, VERSION) ? RELEASED_ALL[VERSION] : null;
+
+function releasedFigures() {
+  assert.ok(
+    RELEASED && typeof RELEASED === "object",
+    `changelog/released-catalog.json has no entry for ${VERSION}. Record the catalog figures that ${VERSION} shipped ` +
+      "({ brands, delivery, fastFood, markets, categories }) so its notes are checked against the release, not against main."
+  );
+  return RELEASED;
+}
+
 const LOCALES = fs
   .readdirSync(path.join(ROOT, "extension", "_locales"), { withFileTypes: true })
   .filter((d) => d.isDirectory()).length;
@@ -338,15 +358,13 @@ test("ROADMAP states the real market count", () => {
 
 test("ROADMAP's current-version highlights state the real catalog shape", () => {
   const currentBlock = ROADMAP.split(/##\s*Current version/)[1].split(/\n##\s/)[0];
-  assertPhrase(currentBlock, "ROADMAP.md's Current version section", "%d brands", BRANDS, "curated brand count");
-  assertPhrase(currentBlock, "ROADMAP.md's Current version section", "%d markets", COUNTRIES, "market count");
-  assertPhrase(
-    currentBlock,
-    "ROADMAP.md's Current version section",
-    "%d\\s+curated\\s+categories",
-    CATEGORIES,
-    "curated category count"
-  );
+  // The Current version block describes the released version, so it is checked
+  // against the figures that version shipped, not against live data.
+  const released = releasedFigures();
+  const where = `ROADMAP.md's Current version section (${VERSION} as released)`;
+  assertPhrase(currentBlock, where, "%d brands", released.brands, "released curated brand count");
+  assertPhrase(currentBlock, where, "%d markets", released.markets, "released market count");
+  assertPhrase(currentBlock, where, "%d\\s+curated\\s+categories", released.categories, "released curated category count");
 });
 
 test("ROADMAP states the real number of category message keys", () => {
@@ -498,8 +516,8 @@ test("the release notes name exactly the categories the data uses", () => {
 
   assert.equal(
     block.statedCount,
-    CATEGORIES,
-    `changelog/${VERSION}.md says the data uses ${block.statedCount} categories; it uses ${CATEGORIES}`
+    releasedFigures().categories,
+    `changelog/${VERSION}.md says the data uses ${block.statedCount} categories; ${VERSION} shipped ${releasedFigures().categories}`
   );
 
   const listedSet = block.names;
@@ -862,8 +880,11 @@ test("no shipped record still carries the retired courier category", () => {
 test("the release notes disclose the catalog shape a user's blocking depends on", () => {
   // A release that changes WHAT IS BLOCKED has to say so. These are the two
   // numbers a user can check against their own experience of the product.
-  assertStates(CURRENT_NOTES, BRANDS, `changelog/${VERSION}.md`, "curated brand count");
-  assertStates(CURRENT_NOTES, COUNTRIES, `changelog/${VERSION}.md`, "market count");
+  // Released notes state what the release shipped (released-catalog.json); the
+  // live catalog is checked against changelog/UNRELEASED.md further down.
+  const released = releasedFigures();
+  assertStates(CURRENT_NOTES, released.brands, `changelog/${VERSION}.md`, "released curated brand count");
+  assertStates(CURRENT_NOTES, released.markets, `changelog/${VERSION}.md`, "released market count");
 });
 
 test("every brand in the catalog can still be answered with an alternative", () => {
@@ -932,4 +953,58 @@ test("every brand in the catalog can still be answered with an alternative", () 
       global.self = previousSelf;
     }
   }
+});
+
+// ---------------------------------------------------------------------------
+// Released vs main: recorded figures, their provenance, and unreleased drift
+// ---------------------------------------------------------------------------
+
+test("changelog/released-catalog.json records the catalog figures for the current version", () => {
+  const released = releasedFigures();
+  for (const key of ["brands", "delivery", "fastFood", "markets", "categories"]) {
+    assert.ok(Number.isInteger(released[key]) && released[key] > 0, `released-catalog.json ${VERSION}.${key} must be a positive integer`);
+  }
+  assert.equal(released.delivery + released.fastFood, released.brands, "released delivery + fastFood must equal brands");
+});
+
+test("the recorded released figures match the release tag in git (skipped when the tag is absent)", (t) => {
+  const released = releasedFigures();
+  const { spawnSync } = require("node:child_process");
+  const show = (file) => {
+    const r = spawnSync("git", ["show", `${VERSION}:${file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+    return r.status === 0 ? JSON.parse(r.stdout) : null;
+  };
+  const d = show("data/blocklists/delivery.json");
+  const f = show("data/blocklists/fast-food.json");
+  if (!d || !f) {
+    t.skip(`git tag ${VERSION} is not available here (shallow checkout or no git); cannot verify recorded figures against it`);
+    return;
+  }
+  const entries = [...d.entries, ...f.entries];
+  assert.equal(d.entries.length, released.delivery, `tag ${VERSION} has ${d.entries.length} delivery brands`);
+  assert.equal(f.entries.length, released.fastFood, `tag ${VERSION} has ${f.entries.length} fast-food brands`);
+  assert.equal(entries.length, released.brands, `tag ${VERSION} has ${entries.length} brands`);
+  assert.equal(new Set(entries.flatMap((e) => e.countries || [])).size, released.markets, `tag ${VERSION} market count differs`);
+  assert.equal(new Set(entries.map((e) => e.category).filter(Boolean)).size, released.categories, `tag ${VERSION} category count differs`);
+});
+
+test("a catalog change since the release is documented in changelog/UNRELEASED.md", () => {
+  const released = releasedFigures();
+  const differs =
+    released.brands !== BRANDS ||
+    released.delivery !== DELIVERY_BRANDS ||
+    released.fastFood !== FAST_FOOD_BRANDS ||
+    released.markets !== COUNTRIES ||
+    released.categories !== CATEGORIES;
+  if (!differs) {
+    return;
+  }
+  const unreleased = read("changelog", "UNRELEASED.md");
+  assertPhrase(
+    unreleased,
+    `changelog/UNRELEASED.md (live catalog differs from ${VERSION}: ${released.brands} -> ${BRANDS} brands)`,
+    "%d brands",
+    BRANDS,
+    "live curated brand count"
+  );
 });

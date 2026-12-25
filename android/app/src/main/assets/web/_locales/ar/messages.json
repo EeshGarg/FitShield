@@ -588,7 +588,7 @@
     "message": "الخطوات"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "النسخ الاحتياطي والاستعادة"
   },
   "exportSettingsButton": {
     "message": "تصدير البيانات والإعدادات"
@@ -877,5 +877,128 @@
   },
   "customSitesLimitReached": {
     "message": "لقد بلغت الحد الأقصى وهو $1 من المواقع المخصصة. أزل موقعًا لإضافة آخر."
+  },
+  "passLimitHeading": {
+    "message": "حدود المرور"
+  },
+  "passDailyLimitLabel": {
+    "message": "عدد مرات المرور يوميًا"
+  },
+  "passDailyLimitHelp": {
+    "message": "عدد مرات المرور المؤقت التي يمكنك استخدامها كل يوم. القيمة 0 تعني بلا حد."
+  },
+  "passCooldownLabel": {
+    "message": "الانتظار بين مرات المرور (بالدقائق)"
+  },
+  "passCooldownHelp": {
+    "message": "أقل مدة بين مرورين. القيمة 0 تعني بلا انتظار."
+  },
+  "passesLeftToday": {
+    "message": "المرور المتبقي اليوم: $1 من $2"
+  },
+  "passLimitReached": {
+    "message": "لقد استخدمت مرات المرور لهذا اليوم. المزيد متاح عند $1."
+  },
+  "passCooldownActive": {
+    "message": "المرور التالي متاح عند $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "لقد استخدمت مرات المرور لهذا اليوم."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "المرور التالي غير متاح بعد."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield قيد التشغيل، لكن هذا خارج ساعاتك المجدولة. سيحظر مرة أخرى في نافذتك المجدولة التالية."
+  },
+  "passLimitLoosenNote": {
+    "message": "يسري رفع الحد أو إيقافه عند منتصف الليل. أما الحدود الأشد صرامة فتسري فورًا."
+  },
+  "passLimitPending": {
+    "message": "سيسري حدّك الأكثر تساهلًا عند $1."
+  },
+  "saveFailedNotice": {
+    "message": "تعذّر حفظ هذا التغيير. يتم عرض ما هو محفوظ."
+  },
+  "importNotCarriedTheme": {
+    "message": "تعذّر نقل ألوان المظهر الخاصة بك."
+  },
+  "importNotCarriedSchedule": {
+    "message": "يحتوي جدولك على أكثر من نافذة أو على أيام محددة فقط، وهذا لا يستطيع التطبيق اتباعه، لذا الحظر قيد التشغيل طوال اليوم. يمكنك ضبط نافذة يومية في الجدول."
+  },
+  "androidUnlockFailed": {
+    "message": "تعذّر فتح التطبيق. حاول مرة أخرى."
+  },
+  "androidAppListShowing": {
+    "message": "عرض $1 من $2. استخدم البحث لتضييق القائمة."
+  },
+  "exportErrorNotice": {
+    "message": "لم يتمكن FitShield من حفظ ملف النسخة الاحتياطية. تأكد من السماح بالتنزيلات في هذا المتصفح ثم حاول مرة أخرى."
+  },
+  "importCancelledNotice": {
+    "message": "تم إلغاء الاستيراد. لم يتغير أي شيء."
+  },
+  "confirmImportBackup": {
+    "message": "هل تريد استعادة $1 من الإعدادات من هذا الملف؟ ستحل محل ما هو موجود في هذا الملف الشخصي، وسيتم مسح أي تصريح مؤقت نشط وأي سؤال «هل حضّرتها؟» لم تتم الإجابة عنه. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "diagValueResponding": {
+    "message": "يستجيب"
+  },
+  "diagValueNotResponding": {
+    "message": "لا يستجيب"
+  },
+  "diagValueLoaded": {
+    "message": "تم التحميل"
+  },
+  "diagValueMissing": {
+    "message": "مفقود"
+  },
+  "diagValueNone": {
+    "message": "لا شيء"
+  },
+  "diagValueError": {
+    "message": "خطأ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "افتح صفحة الحظر"
+  },
+  "diagWorkerDown": {
+    "message": "خدمة FitShield الخلفية لا تستجيب، لذلك لا يتم حظر أي شيء."
+  },
+  "diagAllGood": {
+    "message": "FitShield مثبّت ويعمل. توضح الصفوف أدناه ما يفعله الآن."
+  },
+  "diagWorkerDownFix": {
+    "message": "أوقف تشغيل FitShield ثم أعد تشغيله من صفحة الإضافات في متصفحك. إذا لم يفد ذلك، فأعد تشغيل المتصفح."
+  },
+  "diagEngineDown": {
+    "message": "لم يتم تحميل جزء من FitShield، لذلك لن يتم حظر أي شيء."
+  },
+  "diagDetails": {
+    "message": "التفاصيل: $1"
+  },
+  "diagChecking": {
+    "message": "جارٍ التحقق…"
+  },
+  "diagNoResult": {
+    "message": "لا توجد نتيجة."
+  },
+  "diagTestBlocked": {
+    "message": "سيتم إيقاف «$1» — وسيعرض FitShield صفحة الحظر بدلاً منه."
+  },
+  "diagTestOpen": {
+    "message": "«$1» ليس في قائمة الحظر — وسيُفتح بشكل طبيعي."
+  },
+  "diagCheckFailed": {
+    "message": "تعذر التحقق من «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "لم تستجب خدمة FitShield الخلفية: $1"
+  },
+  "diagIncomplete": {
+    "message": "استجاب FitShield، لكن التشخيصات غير مكتملة، لذلك لا يمكن لهذه الصفحة التأكد من أنه يعمل. اضغط تحديث للمحاولة مرة أخرى."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "تعذّرت قراءة إعداداتك المحفوظة. يتم عرض الإعدادات الافتراضية."
   }
 }

@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Tilføj dine egne websteder og deaktivér dem enkeltvis."
   },
-  "popupScheduleLabel": {
-    "message": "Bloker only during tidspland hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Nyttigt til madbudgetter, bestillinger sent om natten eller arbejdstider."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blokering resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 leveringssider enabled."
@@ -114,7 +108,7 @@
     "message": "Gå tilbage"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the side. Please try again."
+    "message": "Der opstod en fejl, da webstedet skulle åbnes. Prøv igen."
   },
   "settingsTitle": {
     "message": "FitShield Indstillinger"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Bloker efter land"
-  },
-  "blockByCountryHint": {
-    "message": "Søg by land name or code, e.g. \"United\" or \"US\". Enabling a land blokers every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Søg lande…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Eksportér data og indstillinger"
@@ -619,5 +607,131 @@
   },
   "customSitesLimitReached": {
     "message": "Du har nået grænsen på $1 egne websteder. Fjern ét for at tilføje et andet."
+  },
+  "passLimitHeading": {
+    "message": "Grænser for pas"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pas pr. dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hvor mange midlertidige pas du kan tage hver dag. 0 betyder ingen grænse."
+  },
+  "passCooldownLabel": {
+    "message": "Ventetid mellem pas (minutter)"
+  },
+  "passCooldownHelp": {
+    "message": "Mindste tid mellem to pas. 0 betyder ingen ventetid."
+  },
+  "passesLeftToday": {
+    "message": "Pas tilbage i dag: $1 af $2"
+  },
+  "passLimitReached": {
+    "message": "Du har brugt dagens pas. Flere er tilgængelige kl. $1."
+  },
+  "passCooldownActive": {
+    "message": "Næste pas er tilgængeligt kl. $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Du har brugt dagens pas."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Næste pas er ikke tilgængeligt endnu."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield er slået til, men det er uden for dine planlagte timer. Det blokerer igen i dit næste planlagte vindue."
+  },
+  "passLimitLoosenNote": {
+    "message": "Hvis du hæver eller slår en grænse fra, træder det i kraft ved midnat. Strengere grænser gælder med det samme."
+  },
+  "passLimitPending": {
+    "message": "Din lempeligere grænse træder i kraft kl. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ændringen kunne ikke gemmes. Viser det, der er gemt."
+  },
+  "importNotCarriedTheme": {
+    "message": "Dine temafarver kunne ikke overføres."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Din tidsplan har mere end ét vindue eller kun nogle dage, hvilket denne app ikke kan følge, så blokering er slået til hele dagen. Du kan indstille et dagligt vindue under Tidsplan."
+  },
+  "androidUnlockFailed": {
+    "message": "Kunne ikke åbne appen. Prøv igen."
+  },
+  "androidAppListShowing": {
+    "message": "Viser $1 af $2. Søg for at indsnævre listen."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kunne ikke gemme sikkerhedskopifilen. Kontrollér, at downloads er tilladt i denne browser, og prøv igen."
+  },
+  "importCancelledNotice": {
+    "message": "Importen blev annulleret. Intet er ændret."
+  },
+  "confirmImportBackup": {
+    "message": "Gendan $1 indstillinger fra denne fil? De erstatter det, der er på denne profil, og enhver aktiv midlertidig adgang og ubesvaret «lavede du den?»-prompt ryddes. Det kan ikke fortrydes."
+  },
+  "diagValueResponding": {
+    "message": "Svarer"
+  },
+  "diagValueNotResponding": {
+    "message": "Svarer ikke"
+  },
+  "diagValueLoaded": {
+    "message": "Indlæst"
+  },
+  "diagValueMissing": {
+    "message": "Mangler"
+  },
+  "diagValueNone": {
+    "message": "Ingen"
+  },
+  "diagValueError": {
+    "message": "Fejl: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Åbn blokeringssiden"
+  },
+  "diagWorkerDown": {
+    "message": "FitShields baggrundstjeneste svarer ikke, så intet bliver blokeret."
+  },
+  "diagAllGood": {
+    "message": "FitShield er installeret og kører. Rækkerne nedenfor viser, hvad den gør lige nu."
+  },
+  "diagWorkerDownFix": {
+    "message": "Slå FitShield fra og til igen på din browsers udvidelsesside. Hjælper det ikke, så genstart din browser."
+  },
+  "diagEngineDown": {
+    "message": "En del af FitShield blev ikke indlæst, så intet bliver blokeret."
+  },
+  "diagDetails": {
+    "message": "Detaljer: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrollerer…"
+  },
+  "diagNoResult": {
+    "message": "Intet resultat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ville blive afbrudt — FitShield ville vise blokeringssiden i stedet."
+  },
+  "diagTestOpen": {
+    "message": "“$1” er ikke på blokeringslisten — den ville åbne som normalt."
+  },
+  "diagCheckFailed": {
+    "message": "Kunne ikke kontrollere “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShields baggrundstjeneste svarede ikke: $1"
+  },
+  "backupHeading": {
+    "message": "Sikkerhedskopiering og gendannelse"
+  },
+  "diagIncomplete": {
+    "message": "FitShield svarede, men diagnostikken er ufuldstændig, så denne side kan ikke bekræfte, at den virker. Tryk på Opdater for at prøve igen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Kunne ikke læse dine gemte indstillinger. Viser standardindstillinger."
   }
 }

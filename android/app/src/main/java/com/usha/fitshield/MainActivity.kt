@@ -308,9 +308,9 @@ class MainActivity : AppCompatActivity() {
      */
     fun reportResult(
         action: String, ok: Boolean, reason: String?, count: Int? = null,
-        message: String? = null
+        message: String? = null, notCarried: List<String> = emptyList()
     ): String {
-        val json = WebAppBridge.resultJson(action, ok, reason, count)
+        val json = WebAppBridge.resultJson(action, ok, reason, count, notCarried)
         WebAppBridge.lastResultJson = json
         val text = when {
             message != null -> message
@@ -378,15 +378,23 @@ class MainActivity : AppCompatActivity() {
 
             val backup = JSONObject(text)
             require(backup.optString("_type") == "fitshield-settings-backup") { "not a FitShield backup" }
-            require(backup.optInt("schema", 1) <= IMPORT_MAX_SCHEMA) { "newer backup format" }
+            // Double, not optInt: a huge schema would wrap to 1 and pass.
+            val schema = backup.optDouble("schema", 1.0)
+            require(schema <= IMPORT_MAX_SCHEMA) { "newer backup format" }
             val settings = backup.optJSONObject("settings") ?: throw IllegalStateException("no settings")
 
             val legacy = backup.optString("valueFormat") != "typed" &&
-                backup.optInt("schema", 1) == 1 && !backup.has("keyCount")
+                schema == 1.0 && !backup.has("keyCount")
 
             // Only known user-setting keys are accepted; everything else is skipped.
             val accepted = LinkedHashMap<String, String>()
             var skipped = 0
+            // Settings the other platform wrote that this device cannot carry exactly.
+            val notCarried = LinkedHashSet<String>()
+            // Written on commit but not counted as imported (a safety fallback, not a setting the file carried).
+            val forced = LinkedHashMap<String, String>()
+            var scheduleChecked: JSONObject? = null
+            var themeRaw: JSONObject? = null
             val keys = settings.keys()
             while (keys.hasNext()) {
                 val key = keys.next()
@@ -399,11 +407,39 @@ class MainActivity : AppCompatActivity() {
                 var raw = settings.get(key)
                 if (legacy && raw is String && SettingsJson.isJsonText(raw)) raw = SettingsJson.parseStored(raw)
                 val checked = SettingsSchema.sanitize(key, raw)
+                if (key == "schedule" && checked is JSONObject) { scheduleChecked = checked; continue }   // consumed below, never stored
+                if (key == "theme" && raw is JSONObject) { themeRaw = raw; continue }                                      // the extension's theme object: mapped below
                 if (checked == null) { skipped++; continue }
                 accepted[key] = encodeForStore(checked, false)
             }
+            // The extension's structured schedule is the truth when the file has one: its flat
+            // trio is only a projection and is the defaults for a schedule it cannot express.
+            scheduleChecked?.let { sched ->
+                val flat = CrossPlatformImport.scheduleToFlat(sched.optString("mode", ""), scheduleWindows(sched))
+                listOf("scheduleEnabled", "scheduleStart", "scheduleEnd").forEach { accepted.remove(it) }
+                if (flat.carried) {
+                    accepted["scheduleEnabled"] = encodeForStore(flat.enabled, false)
+                    flat.start?.let { accepted["scheduleStart"] = encodeForStore(it, false) }
+                    flat.end?.let { accepted["scheduleEnd"] = encodeForStore(it, false) }
+                } else {
+                    // Cannot be a single daily window: blocking all day is the only choice that never blocks less.
+                    forced["scheduleEnabled"] = encodeForStore(false, false)
+                    notCarried.add("schedule"); skipped++
+                }
+            }
+            val themeObj = themeRaw
+            if (themeObj != null && themeObj.length() > 0 && !accepted.containsKey("themeColors")) {
+                val mapped = CrossPlatformImport.themeColors(
+                    themeObj.opt("bg") as? String, themeObj.opt("panel") as? String,
+                    themeObj.opt("text") as? String, themeObj.opt("accent") as? String,
+                    (themeObj.opt("radius") as? Number)?.toDouble()
+                )
+                val checked = mapped?.let { m -> SettingsSchema.sanitize("themeColors", JSONObject(m)) }
+                if (checked != null) accepted["themeColors"] = encodeForStore(checked, false)
+                else { notCarried.add("theme"); skipped++ }
+            }
             require(accepted.isNotEmpty()) { "no valid settings" }
-            ImportPlan(accepted, skipped)
+            ImportPlan(accepted, skipped, notCarried.toList(), forced)
         }
 
         result.onSuccess { plan ->
@@ -416,8 +452,16 @@ class MainActivity : AppCompatActivity() {
                 .setTitle(R.string.import_dialog_title)
                 .setMessage(resources.getQuantityString(R.plurals.import_dialog_message, count, count) + skippedNote)
                 .setPositiveButton(R.string.import_dialog_confirm) { _, _ ->
-                    val editor = getSharedPreferences("fitshield", Context.MODE_PRIVATE).edit()
-                    accepted.forEach { (k, v) -> editor.putString(k, v) }
+                    val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+                    val editor = prefs.edit()
+                    // The limit and cooldown take the same tighten-now / loosen-at-midnight
+                    // rule as the settings page: a looser imported value is held.
+                    val limitKeysSeen = accepted.keys.any { it in PassLimitChange.LIMIT_KEYS }
+                    if (limitKeysSeen) {
+                        PassLimitChange.apply(prefs, editor, accepted[PassLimitChange.KEY_LIMIT], accepted[PassLimitChange.KEY_COOLDOWN], System.currentTimeMillis())
+                    }
+                    accepted.forEach { (k, v) -> if (k !in PassLimitChange.LIMIT_KEYS) editor.putString(k, v) }
+                    plan.forced.forEach { (k, v) -> editor.putString(k, v) }
                     // commit(): the success claim below is only true if it reached disk.
                     val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
                     if (!written) {
@@ -428,7 +472,7 @@ class MainActivity : AppCompatActivity() {
                         resources.getQuantityString(R.plurals.import_done, count, count) +
                             if (plan.skipped > 0) getString(R.string.import_done_skipped_suffix, plan.skipped) else ""
                     )
-                    reportResult("importSettings", true, null, count = count, message = null)
+                    reportResult("importSettings", true, null, count = count, message = null, notCarried = plan.notCarried)
                     webView.reload()
                 }
                 .setNegativeButton(R.string.import_dialog_cancel) { _, _ -> reportResult("importSettings", false, "cancelled") }
@@ -451,7 +495,21 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private class ImportPlan(val accepted: Map<String, String>, val skipped: Int)
+    private class ImportPlan(
+        val accepted: Map<String, String>, val skipped: Int,
+        val notCarried: List<String> = emptyList(), val forced: Map<String, String> = emptyMap()
+    )
+
+    /** The window objects of a validated structured schedule, as plain values for [CrossPlatformImport]. */
+    private fun scheduleWindows(sched: JSONObject): List<CrossPlatformImport.Window?> {
+        val arr = sched.optJSONArray("windows") ?: return emptyList()
+        return (0 until arr.length()).map { i ->
+            val w = arr.optJSONObject(i) ?: return@map null
+            val d = w.optJSONArray("days")
+            val days = d?.let { a -> (0 until a.length()).mapNotNull { j -> (a.opt(j) as? Number)?.toDouble()?.takeIf { it == Math.floor(it) }?.toInt() } }
+            CrossPlatformImport.Window(days, w.opt("start") as? String, w.opt("end") as? String)
+        }
+    }
 
     private fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {
         val out = java.io.ByteArrayOutputStream()

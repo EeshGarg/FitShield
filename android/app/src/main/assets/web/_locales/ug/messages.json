@@ -519,7 +519,7 @@
     "message": "باسقۇچلار"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "زاپاس ۋە ئەسلىگە كەلتۈرۈش"
   },
   "exportSettingsButton": {
     "message": "سانلىق مەلۇمات ۋە تەڭشەكلەرنى چىقىرىش"
@@ -760,5 +760,128 @@
   },
   "customSitesLimitReached": {
     "message": "ئىختىيارىي تور بېكەت چېكى $1 غا يەتتىڭىز. باشقىسىنى قوشۇش ئۈچۈن بىرىنى چىقىرىۋېتىڭ."
+  },
+  "passLimitHeading": {
+    "message": "پاس چەكلىمىسى"
+  },
+  "passDailyLimitLabel": {
+    "message": "كۈنىگە پاس"
+  },
+  "passDailyLimitHelp": {
+    "message": "ھەر كۈنى قانچە ۋاقىتلىق پاس ئالالايسىز. 0 چەكسىز دېگەنلىك."
+  },
+  "passCooldownLabel": {
+    "message": "پاسلار ئارىسىدىكى ساقلاش (مىنۇت)"
+  },
+  "passCooldownHelp": {
+    "message": "ئىككى پاس ئارىسىدىكى ئەڭ ئاز ۋاقىت. 0 ساقلىماسلىق دېگەنلىك."
+  },
+  "passesLeftToday": {
+    "message": "بۈگۈن قالغان پاس: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "بۈگۈنكى پاسلارنى ئىشلىتىپ بولدىڭىز. $1 دە يەنە ئىشلىتىشكە بولىدۇ."
+  },
+  "passCooldownActive": {
+    "message": "كېيىنكى پاس $1 دە ئىشلىتىشكە بولىدۇ."
+  },
+  "passLimitReachedNoTime": {
+    "message": "بۈگۈنكى پاسلارنى ئىشلىتىپ بولدىڭىز."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "كېيىنكى پاسنى ھازىرچە ئىشلىتىشكە بولمايدۇ."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ئوچۇق، لېكىن بۇ سىز بەلگىلىگەن ۋاقىتتىن سىرتىدا. كېيىنكى بەلگىلەنگەن ۋاقىتتا قايتا توسىدۇ."
+  },
+  "passLimitLoosenNote": {
+    "message": "چەكلىمىنى ئاشۇرۇش ياكى ئېتىۋېتىش يېرىم كېچىدە كۈچكە ئىگە بولىدۇ. قاتتىقراق چەكلىمىلەر دەرھال ئىجرا بولىدۇ."
+  },
+  "passLimitPending": {
+    "message": "يۇمشاتقان چەكلىمىڭىز $1 دە كۈچكە ئىگە بولىدۇ."
+  },
+  "saveFailedNotice": {
+    "message": "بۇ ئۆزگىرىشنى ساقلىغىلى بولمىدى. ساقلانغىنى كۆرسىتىلىۋاتىدۇ."
+  },
+  "importNotCarriedTheme": {
+    "message": "باشتېمىڭىزنىڭ رەڭلىرىنى كۆچۈرگىلى بولمىدى."
+  },
+  "importNotCarriedSchedule": {
+    "message": "جەدۋىلىڭىزدە بىردىن ئارتۇق ۋاقىت ئارىلىقى ياكى پەقەت بەزى كۈنلەر بار، بۇ ئەپ ئۇنىڭغا ئەمەل قىلالمايدۇ، شۇڭا چەكلەش پۈتۈن كۈن ئوچۇق. «جەدۋەل»دە ھەر كۈنلۈك ۋاقىت ئارىلىقىنى بەلگىلىيەلەيسىز."
+  },
+  "androidUnlockFailed": {
+    "message": "ئەپنى ئاچقىلى بولمىدى. قايتا سىناڭ."
+  },
+  "androidAppListShowing": {
+    "message": "$2 نىڭ ئىچىدىن $1 كۆرسىتىلىۋاتىدۇ. تىزىمنى تارايتىش ئۈچۈن ئىزدەڭ."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield زاپاس ھۆججەتنى ساقلىيالمىدى. بۇ توركۆرگۈدە چۈشۈرۈشكە يول قويۇلغانلىقىنى تەكشۈرۈپ، قايتا سىناڭ."
+  },
+  "importCancelledNotice": {
+    "message": "ئەكىرىش ئەمەلدىن قالدۇرۇلدى. ھېچ نەرسە ئۆزگەرمىدى."
+  },
+  "confirmImportBackup": {
+    "message": "بۇ ھۆججەتتىن $1 تەڭشەكنى ئەسلىگە كەلتۈرەمسىز؟ ئۇلار بۇ تەڭشەكنىڭ ئورنىنى ئالىدۇ، ھەمدە ئاكتىپ ۋاقىتلىق ئۆتكەل ۋە جاۋابسىز قالغان «ئۇنى ئۆزىڭىز ياسىدىڭىزمۇ؟» سوئالى تازىلىنىدۇ. بۇنى ئەسلىگە قايتۇرغىلى بولمايدۇ."
+  },
+  "diagValueResponding": {
+    "message": "جاۋاب بېرىۋاتىدۇ"
+  },
+  "diagValueNotResponding": {
+    "message": "جاۋاب بەرمەيدۇ"
+  },
+  "diagValueLoaded": {
+    "message": "يۈكلەندى"
+  },
+  "diagValueMissing": {
+    "message": "كەم"
+  },
+  "diagValueNone": {
+    "message": "يوق"
+  },
+  "diagValueError": {
+    "message": "خاتالىق: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "توسۇش بېتىنى ئېچىش"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield نىڭ ئارقا كۆرۈنۈش مۇلازىمىتى جاۋاب بەرمەيدۇ، شۇڭا ھېچ نەرسە توسۇلمايدۇ."
+  },
+  "diagAllGood": {
+    "message": "FitShield ئورنىتىلغان ۋە ئىشلەۋاتىدۇ. تۆۋەندىكى قۇرلار ئۇنىڭ ھازىر نېمە قىلىۋاتقانلىقىنى كۆرسىتىدۇ."
+  },
+  "diagWorkerDownFix": {
+    "message": "توركۆرگۈڭىزنىڭ كېڭەيتمە بېتىدە FitShield نى ئۆچۈرۈپ قايتا ئاچىڭ. ئەگەر بۇ ياردەم قىلمىسا، توركۆرگۈنى قايتا قوزغىتىڭ."
+  },
+  "diagEngineDown": {
+    "message": "FitShield نىڭ بىر قىسمى يۈكلەنمىدى، شۇڭا ھېچ نەرسە توسۇلمايدۇ."
+  },
+  "diagDetails": {
+    "message": "تەپسىلاتى: $1"
+  },
+  "diagChecking": {
+    "message": "تەكشۈرۈلۈۋاتىدۇ…"
+  },
+  "diagNoResult": {
+    "message": "نەتىجە يوق."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» ئۈزۈلۈپ قالاتتى — FitShield ئۇنىڭ ئورنىغا توسۇش بېتىنى كۆرسىتەتتى."
+  },
+  "diagTestOpen": {
+    "message": "«$1» توسۇش تىزىمىدا يوق — ئۇ ئادەتتىكىدەك ئېچىلاتتى."
+  },
+  "diagCheckFailed": {
+    "message": "«$1» نى تەكشۈرگىلى بولمىدى: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield نىڭ ئارقا كۆرۈنۈش مۇلازىمىتى جاۋاب بەرمىدى: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield جاۋاب قايتۇردى، ئەمما دىئاگنوز تولۇق ئەمەس، شۇڭا بۇ بەت ئۇنىڭ ئىشلەۋاتقانلىقىنى جەزملەشتۈرەلمەيدۇ. قايتا سىناش ئۈچۈن يېڭىلاش نى بېسىڭ."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ساقلانغان تەڭشەكلىرىڭىزنى ئوقۇغىلى بولمىدى. سۈكۈتتىكى تەڭشەكلەر كۆرسىتىلىۋاتىدۇ."
   }
 }

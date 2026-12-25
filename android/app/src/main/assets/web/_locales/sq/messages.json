@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Shtoni sajtet tuaja dhe çaktivizojini një nga një."
   },
-  "popupScheduleLabel": {
-    "message": "Blloko only during orarid hours"
-  },
   "popupScheduleSubtitle": {
     "message": "E dobishme për buxhete vaktesh, porosi natën vonë ose orë pune."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Bllokimi resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 faqe dërgese enabled."
@@ -114,7 +108,7 @@
     "message": "Kthehu"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the faqe. Please try again."
+    "message": "Diçka shkoi keq gjatë hapjes së sajtit. Provoni përsëri."
   },
   "settingsTitle": {
     "message": "FitShield Cilësimet"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blloko sipas shtetit"
-  },
-  "blockByCountryHint": {
-    "message": "Kërko by shtet name or code, e.g. \"United\" or \"US\". Enabling a shtet bllokos every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Kërko shtete…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Eksporto të dhënat dhe cilësimet"
@@ -619,5 +607,131 @@
   },
   "customSitesLimitReached": {
     "message": "Keni arritur kufirin prej $1 faqesh të personalizuara. Hiqni një për të shtuar një tjetër."
+  },
+  "passLimitHeading": {
+    "message": "Kufijtë e lejeve"
+  },
+  "passDailyLimitLabel": {
+    "message": "Leje në ditë"
+  },
+  "passDailyLimitHelp": {
+    "message": "Sa leje të përkohshme mund të merrni çdo ditë. 0 do të thotë pa kufi."
+  },
+  "passCooldownLabel": {
+    "message": "Pritja midis lejeve (minuta)"
+  },
+  "passCooldownHelp": {
+    "message": "Koha minimale midis dy lejeve. 0 do të thotë pa pritje."
+  },
+  "passesLeftToday": {
+    "message": "Leje të mbetura sot: $1 nga $2"
+  },
+  "passLimitReached": {
+    "message": "I keni përdorur lejet e sotme. Më shumë do të ketë në $1."
+  },
+  "passCooldownActive": {
+    "message": "Leja tjetër do të jetë e disponueshme në $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "I keni përdorur lejet e sotme."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Leja tjetër nuk është ende e disponueshme."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield është i ndezur, por kjo është jashtë orëve të tua të planifikuara. Do të bllokojë përsëri në dritaren e radhës të planifikuar."
+  },
+  "passLimitLoosenNote": {
+    "message": "Rritja ose çaktivizimi i një kufiri hyn në fuqi në mesnatë. Kufijtë më të rreptë zbatohen menjëherë."
+  },
+  "passLimitPending": {
+    "message": "Kufiri juaj më i lehtë do të hyjë në fuqi në $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ky ndryshim nuk u ruajt dot. Po shfaqet ajo që është e ruajtur."
+  },
+  "importNotCarriedTheme": {
+    "message": "Ngjyrat e temës suaj nuk mund të barteshin."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Orari juaj ka më shumë se një dritare ose vetëm disa ditë, gjë që kjo aplikacion nuk mund ta ndjekë, ndaj bllokimi është i aktivizuar gjithë ditën. Mund të caktoni një dritare ditore te Orari."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikacioni nuk u hap dot. Provo përsëri."
+  },
+  "androidAppListShowing": {
+    "message": "Po shfaqen $1 nga $2. Kërko për ta ngushtuar listën."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nuk mundi ta ruante skedarin e kopjes rezervë. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
+  },
+  "importCancelledNotice": {
+    "message": "Importimi u anulua. Asgjë nuk u ndryshua."
+  },
+  "confirmImportBackup": {
+    "message": "Të rikthehen $1 cilësime nga ky skedar? Ato zëvendësojnë ato që ka ky profil, dhe çdo kalim i përkohshëm aktiv dhe çdo pyetje «e bëre?» pa përgjigje do të pastrohet. Kjo nuk mund të zhbëhet."
+  },
+  "diagValueResponding": {
+    "message": "Përgjigjet"
+  },
+  "diagValueNotResponding": {
+    "message": "Nuk përgjigjet"
+  },
+  "diagValueLoaded": {
+    "message": "U ngarkua"
+  },
+  "diagValueMissing": {
+    "message": "Mungon"
+  },
+  "diagValueNone": {
+    "message": "Asnjë"
+  },
+  "diagValueError": {
+    "message": "Gabim: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Hap faqen e bllokimit"
+  },
+  "diagWorkerDown": {
+    "message": "Shërbimi i FitShield në prapavijë nuk përgjigjet, ndaj asgjë nuk po bllokohet."
+  },
+  "diagAllGood": {
+    "message": "FitShield është i instaluar dhe po funksionon. Rreshtat më poshtë tregojnë çfarë po bën tani."
+  },
+  "diagWorkerDownFix": {
+    "message": "Çaktivizo FitShield dhe aktivizoje përsëri nga faqja e shtesave të shfletuesit. Nëse nuk ndihmon, rinise shfletuesin."
+  },
+  "diagEngineDown": {
+    "message": "Një pjesë e FitShield nuk u ngarkua, ndaj asgjë nuk do të bllokohet."
+  },
+  "diagDetails": {
+    "message": "Detaje: $1"
+  },
+  "diagChecking": {
+    "message": "Po kontrollohet…"
+  },
+  "diagNoResult": {
+    "message": "Pa rezultat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” do të ndërpritej — FitShield do të shfaqte në vend të tij faqen e bllokimit."
+  },
+  "diagTestOpen": {
+    "message": "“$1” nuk është në listën e bllokimit — do të hapej normalisht."
+  },
+  "diagCheckFailed": {
+    "message": "Nuk mund të kontrollohej “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Shërbimi i FitShield në prapavijë nuk u përgjigj: $1"
+  },
+  "backupHeading": {
+    "message": "Kopje rezervë dhe rikthim"
+  },
+  "diagIncomplete": {
+    "message": "FitShield u përgjigj, por diagnostikimi është i paplotë, ndaj kjo faqe nuk mund të konfirmojë se po funksionon. Shtyp Rifresko për të provuar përsëri."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Cilësimet e ruajtura nuk u lexuan dot. Po shfaqen ato të parazgjedhura."
   }
 }

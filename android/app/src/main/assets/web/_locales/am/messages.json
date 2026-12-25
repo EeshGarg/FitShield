@@ -596,9 +596,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "ውሂብ እና ቅንብሮችን ላክ"
   },
@@ -862,5 +859,131 @@
   },
   "customSitesLimitReached": {
     "message": "የ$1 ብጁ ጣቢያዎች ገደብ ላይ ደርሰዋል። ሌላ ለመጨመር አንዱን ያስወግዱ።"
+  },
+  "passLimitHeading": {
+    "message": "የማለፊያ ገደቦች"
+  },
+  "passDailyLimitLabel": {
+    "message": "በቀን የማለፊያዎች ብዛት"
+  },
+  "passDailyLimitHelp": {
+    "message": "በየቀኑ ስንት ጊዜያዊ ማለፊያዎችን መውሰድ እንደሚችሉ። 0 ማለት ገደብ የለም ማለት ነው።"
+  },
+  "passCooldownLabel": {
+    "message": "በማለፊያዎች መካከል የሚቆይበት ጊዜ (ደቂቃዎች)"
+  },
+  "passCooldownHelp": {
+    "message": "በሁለት ማለፊያዎች መካከል ዝቅተኛው ጊዜ። 0 ማለት መጠበቅ የለም ማለት ነው።"
+  },
+  "passesLeftToday": {
+    "message": "ዛሬ የቀሩ ማለፊያዎች፡ ከ$2 ውስጥ $1"
+  },
+  "passLimitReached": {
+    "message": "የዛሬውን ማለፊያዎች ተጠቅመዋል። ተጨማሪ በ$1 ይገኛል።"
+  },
+  "passCooldownActive": {
+    "message": "ቀጣዩ ማለፊያ በ$1 ይገኛል።"
+  },
+  "passLimitReachedNoTime": {
+    "message": "የዛሬውን ማለፊያዎች ተጠቅመዋል።"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ቀጣዩ ማለፊያ እስካሁን አይገኝም።"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield በርቷል፣ ነገር ግን ይህ ከተያዘለት ሰዓትዎ ውጭ ነው። በሚቀጥለው የተያዘለት ጊዜ እንደገና ያግዳል።"
+  },
+  "passLimitLoosenNote": {
+    "message": "ገደብን ማሳደግ ወይም ማጥፋት እኩለ ሌሊት ላይ ተግባራዊ ይሆናል። ጥብቅ ገደቦች ወዲያውኑ ተግባራዊ ይሆናሉ።"
+  },
+  "passLimitPending": {
+    "message": "የላላው ገደብዎ በ$1 ተግባራዊ ይሆናል።"
+  },
+  "saveFailedNotice": {
+    "message": "ያንን ለውጥ ማስቀመጥ አልተቻለም። የተቀመጠው ይታያል።"
+  },
+  "importNotCarriedTheme": {
+    "message": "የገጽታ ቀለሞችዎ ሊተላለፉ አልቻሉም።"
+  },
+  "importNotCarriedSchedule": {
+    "message": "መርሐግብርዎ ከአንድ በላይ መስኮት ወይም የተወሰኑ ቀናት ብቻ አለው፤ ይህ መተግበሪያ ይህን መከተል አይችልም፣ ስለዚህ ማገድ ቀኑን ሙሉ በርቷል። በመርሐግብር ውስጥ ዕለታዊ መስኮት ማዘጋጀት ይችላሉ።"
+  },
+  "androidUnlockFailed": {
+    "message": "መተግበሪያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።"
+  },
+  "androidAppListShowing": {
+    "message": "ከ$2 ውስጥ $1 ይታያሉ። ዝርዝሩን ለማጥበብ ይፈልጉ።"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield የመጠባበቂያ ፋይሉን ማስቀመጥ አልቻለም። በዚህ አሳሽ ውስጥ ውርዶች እንደተፈቀዱ ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።"
+  },
+  "importCancelledNotice": {
+    "message": "ማስመጣት ተሰርዟል። ምንም አልተለወጠም።"
+  },
+  "confirmImportBackup": {
+    "message": "ከዚህ ፋይል $1 ቅንብሮችን ወደነበሩበት ይመልሱ? በዚህ መገለጫ ላይ ያሉትን ይተካሉ፣ እና ማንኛውም ንቁ ጊዜያዊ ማለፊያ እና ያልተመለሰ «አዘጋጀኸው?» ጥያቄ ይጸዳል። ይህ ወደ ኋላ ሊመለስ አይችልም።"
+  },
+  "diagValueResponding": {
+    "message": "ምላሽ እየሰጠ ነው"
+  },
+  "diagValueNotResponding": {
+    "message": "ምላሽ አይሰጥም"
+  },
+  "diagValueLoaded": {
+    "message": "ተጭኗል"
+  },
+  "diagValueMissing": {
+    "message": "ጠፍቷል"
+  },
+  "diagValueNone": {
+    "message": "ምንም"
+  },
+  "diagValueError": {
+    "message": "ስህተት፦ $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "የእገዳውን ገጽ ክፈት"
+  },
+  "diagWorkerDown": {
+    "message": "የFitShield ዳራ አገልግሎት ምላሽ አይሰጥም፣ ስለዚህ ምንም እየታገደ አይደለም።"
+  },
+  "diagAllGood": {
+    "message": "FitShield ተጭኖ እየሰራ ነው። ከታች ያሉት ረድፎች አሁን ምን እያደረገ እንደሆነ ያሳያሉ።"
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShieldን ከአሳሽዎ የቅጥያዎች ገጽ ያጥፉና እንደገና ያብሩት። ይህ ካልረዳ አሳሽዎን እንደገና ያስጀምሩ።"
+  },
+  "diagEngineDown": {
+    "message": "የFitShield አንድ ክፍል አልተጫነም፣ ስለዚህ ምንም አይታገድም።"
+  },
+  "diagDetails": {
+    "message": "ዝርዝሮች፦ $1"
+  },
+  "diagChecking": {
+    "message": "በመፈተሽ ላይ…"
+  },
+  "diagNoResult": {
+    "message": "ምንም ውጤት የለም።"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ይቋረጣል — FitShield በምትኩ የእገዳውን ገጽ ያሳያል።"
+  },
+  "diagTestOpen": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ የለም — በመደበኛነት ይከፈታል።"
+  },
+  "diagCheckFailed": {
+    "message": "“$1”ን መፈተሽ አልተቻለም፦ $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "የFitShield ዳራ አገልግሎት ምላሽ አልሰጠም፦ $1"
+  },
+  "backupHeading": {
+    "message": "ምትኬ እና እነበረበት መልስ"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ምላሽ ሰጥቷል፣ ነገር ግን ምርመራው ያልተሟላ ስለሆነ ይህ ገጽ እየሠራ መሆኑን ማረጋገጥ አይችልም። እንደገና ለመሞከር አድስን ይጫኑ።"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "የተቀመጡ ቅንብሮችዎን ማንበብ አልተቻለም። ነባሪዎች እየታዩ ነው።"
   }
 }

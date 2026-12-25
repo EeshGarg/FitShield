@@ -26,7 +26,8 @@ internal object BackupExport {
         prefs.all.forEach { (k, v) ->
             if (k == WebAppBridge.ACCESSIBILITY_CONSENT_KEY || k in SettingsJson.DEVICE_LOCAL_KEYS) return@forEach
             val s = v as? String ?: return@forEach
-            settings.put(k, SettingsJson.parseStored(s))
+            // One unparsable or non-finite value (e.g. 1e999) skips only itself.
+            runCatching { settings.put(k, SettingsJson.parseStored(s)) }
         }
         val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
             .getOrNull() ?: ""

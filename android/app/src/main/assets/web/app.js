@@ -70,7 +70,7 @@
     }
     return node;
   }
-  function toast(message, kind) {
+  function toast(message, kind, holdMs) {
     const dialog = openDialogNode();
     const node = dialog ? dialogToastNode(dialog) : $("nativeToast");
     if (!node) return;
@@ -79,7 +79,7 @@
     clearTimeout(toastTimer);
     // Cleared after a while so a stale message is not announced again on re-focus;
     // long enough to read, and the text is also in the live region's history.
-    toastTimer = setTimeout(() => { node.textContent = ""; }, 9000);
+    toastTimer = setTimeout(() => { node.textContent = ""; }, holdMs || 9000);
   }
   function nativeFailureText(reason, action) {
     if (reason === "no_handler" && action === "exportSettings") return tr("androidFailureNoHandlerExport", "No app on this phone can save or share the backup.");
@@ -97,7 +97,41 @@
       toast(nativeFailureText(detail.reason, detail.action), "error");
     }
     // Successes (export saved, import done) are shown natively; the page does not
-    // repeat them. Import also reloads the page.
+    // repeat them, except what an import could not carry over from the other
+    // platform (the import then reloads the page; see announceNotCarried).
+    else if (detail.ok === true && detail.action === "importSettings") announceNotCarried(detail);
+  }
+  // Settings an import could not carry, one honest line each. Same live region as every
+  // other native result. The import reloads the page right after the event, so the
+  // result is also read back from the bridge on load; a marker in sessionStorage makes
+  // the event and the read-back announce once.
+  const NOT_CARRIED_TEXT = {
+    schedule: ["importNotCarriedSchedule", "Your schedule has more than one window or only some days, which this app can\u2019t follow, so blocking is on all day. You can set a daily window in Schedule."],
+    theme: ["importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over."]
+  };
+  function notCarriedText(list) {
+    if (!Array.isArray(list)) return "";
+    const seen = [];
+    list.forEach((item) => { if (NOT_CARRIED_TEXT[item] && !seen.includes(item)) seen.push(item); });
+    return seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1])).join(" ");
+  }
+  function announceNotCarried(detail) {
+    const text = notCarriedText(detail && detail.notCarried);
+    if (!text) return;
+    try {
+      if (typeof sessionStorage !== "undefined") {
+        if (sessionStorage.getItem("fsNotCarriedShown") === text) return;
+        sessionStorage.setItem("fsNotCarriedShown", text);
+      }
+    } catch (e) { /* no sessionStorage: worst case the line is announced twice */ }
+    toast(text, "info", 20000);
+  }
+  function announceLastImportResult() {
+    try {
+      if (typeof Android === "undefined" || !Android || typeof Android.lastResult !== "function") return;
+      const last = JSON.parse(Android.lastResult() || "null");
+      if (last && last.ok === true && last.action === "importSettings") announceNotCarried(last);
+    } catch (e) { /* no bridge, or an unreadable result: nothing to announce */ }
   }
   // The result of STARTING an export/import: ok:true only means the picker opened
   // (the outcome comes later as the event), so only a failure is reported here.
@@ -108,6 +142,8 @@
   try {
     if (typeof Android !== "undefined" && Android && typeof Android.resultListenerReady === "function") Android.resultListenerReady();
   } catch (e) { /* no bridge (tests, preview): nothing to tell */ }
+  // After the catalog is ready, so the line is in the user's language.
+  Promise.resolve(self.FitShieldI18n && self.FitShieldI18n.ready).catch(() => {}).then(announceLastImportResult);
 
   // Await a save. Resolves true when it stuck; on failure says so and resolves
   // false, so the caller can put the screen back instead of showing a lie.
@@ -163,7 +199,15 @@
   let statusSig = null;
   let statusMetaDrawn = false;
   async function renderStatus() {
-    const enabled = await fs.blocking.isEnabled();
+    let enabled;
+    try {
+      enabled = await fs.blocking.isEnabled();
+    } catch (e) {
+      // The bridge could not say: state that rather than leave the placeholder.
+      $("statusText").textContent = tr("androidFailureBridgeError", "Couldn\u2019t reach the app. Try again.");
+      statusSig = null;
+      return;
+    }
     appBlockingOn = enabled;
     let a11y = false;
     try { a11y = !!(await fs.appBlocking.accessibilityEnabled()); } catch (e) {}
@@ -175,7 +219,8 @@
     // poll.) `statusMetaDrawn` is only latched once a version has actually come
     // back, so a bridge that is not ready yet is retried.
     if (!statusMetaDrawn) {
-      const version = await fs.blocking.rulesVersion();
+      let version = "";
+      try { version = await fs.blocking.rulesVersion(); } catch (e) {}
       $("footerVersion").textContent = version ? `FitShield ${version}` : "FitShield";
       statusMetaDrawn = !!version;
     }
@@ -312,7 +357,7 @@
   // instead. All three layers (the input's min/max, this clamp, the Kotlin
   // coerceIn) now carry the same two numbers, and test/android-controls.test.js
   // reads core's exported constants and holds every layer to them.
-  const LIMITS = { timerSeconds: [10, 900], appUnlockMinutes: [1, 240] };
+  const LIMITS = { timerSeconds: [10, 900], appUnlockMinutes: [1, 240], passDailyLimit: [0, 20], passCooldownMinutes: [0, 240] };
   // `clampInt` from extension/fitshield-core.js, to the letter: parse as an
   // integer, fall back only when that is not a number at all, and otherwise clamp.
   //
@@ -329,17 +374,35 @@
   };
 
   async function renderTiming() {
-    const s = await fs.storage.get(["timerSeconds", "scheduleEnabled", "scheduleStart", "scheduleEnd"]);
+    const s = await fs.storage.get(["timerSeconds", "scheduleStart", "scheduleEnd"]);
     $("timerSeconds").value = Number(s.timerSeconds) || 60;
-    $("scheduleEnabled").checked = !!s.scheduleEnabled;
+    // AppBlockPolicy.bool(def=false): ON only for a clear "true".
+    $("scheduleEnabled").checked = (await fs.blocking.flags({ scheduleEnabled: false })).scheduleEnabled;
     $("scheduleStart").value = s.scheduleStart || "18:00";
     $("scheduleEnd").value = s.scheduleEnd || "23:00";
-    const save = () => saved(fs.storage.set({
-      timerSeconds: clampLimit("timerSeconds", $("timerSeconds").value, 60),
-      scheduleEnabled: $("scheduleEnabled").checked,
-      scheduleStart: $("scheduleStart").value || "18:00",
-      scheduleEnd: $("scheduleEnd").value || "23:00"
-    }));
+    const save = () => {
+      const next = {
+        timerSeconds: clampLimit("timerSeconds", $("timerSeconds").value, 60),
+        scheduleEnabled: $("scheduleEnabled").checked,
+        scheduleStart: $("scheduleStart").value || "18:00",
+        scheduleEnd: $("scheduleEnd").value || "23:00"
+      };
+      // Show what is stored, not what was typed.
+      $("timerSeconds").value = next.timerSeconds;
+      $("scheduleStart").value = next.scheduleStart;
+      $("scheduleEnd").value = next.scheduleEnd;
+      return saved(fs.storage.set(next)).then(async (ok) => {
+        if (ok) return true;
+        // Rejected: show what storage holds, not what was typed.
+        const now = await fs.storage.get(["timerSeconds", "scheduleStart", "scheduleEnd"]);
+        now.scheduleEnabled = (await fs.blocking.flags({ scheduleEnabled: false })).scheduleEnabled;
+        $("timerSeconds").value = String(Number(now.timerSeconds) || 60);
+        $("scheduleEnabled").checked = !!now.scheduleEnabled;
+        $("scheduleStart").value = now.scheduleStart || "18:00";
+        $("scheduleEnd").value = now.scheduleEnd || "23:00";
+        return false;
+      });
+    };
     ["timerSeconds", "scheduleStart", "scheduleEnd"].forEach((id) => $(id).addEventListener("change", save));
     $("scheduleEnabled").addEventListener("change", save);
   }
@@ -507,13 +570,15 @@
     const stored = (await fs.storage.get(["themeColors"])).themeColors;
     document.documentElement.setAttribute("data-theme", mode || "system");
     $("themeMode").value = mode;
+    let savedMode = mode; // the last mode that actually reached storage
     const colors = (stored && stored.bg) ? { ...presetFor(mode), ...stored } : presetFor(mode);
     populateThemeInputs(colors);
     applyThemeColors(colors);
 
     $("themeMode").addEventListener("change", async () => {
       const m = $("themeMode").value;
-      if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = mode; return; }
+      if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = savedMode; return; }
+      savedMode = m;
       const preset = presetFor(m);
       preset.radius = Number($("radiusRange").value) || preset.radius; // keep chosen radius across light/dark
       document.documentElement.setAttribute("data-theme", m);
@@ -551,7 +616,7 @@
         || nameOf(o).toLowerCase().includes(q)
         || o.value.toLowerCase().includes(q));
       if (!matches.length) { list.appendChild(el("li", "item muted", tr("noLanguagesMatch", "No languages match that search."))); return; }
-      matches.slice(0, 80).forEach((o) => {
+      matches.forEach((o) => {
         const name = nameOf(o);
         const label = (o.native && o.native !== name) ? `${o.native} · ${name}` : name;
         const row = el("li", "item");
@@ -579,13 +644,19 @@
   // First tap arms, second tap (within 3 s) confirms. The armed state is spoken
   // through #resetNote (role=status) together with what the action removes, so the
   // label change on the button is not the only signal.
+  const armedResets = new Set(); // disarm(): put a button back without announcing
   function armConfirm(btn, action, removes) {
     let armed = false, timer, orig = "";
+    const disarm = () => { clearTimeout(timer); if (armed) { armed = false; btn.textContent = orig; } };
+    armedResets.add(disarm);
     const note = $("resetNote");
     const say = (m) => { if (note) note.textContent = m; };
     btn.addEventListener("click", async () => {
       if (!armed) {
         // Read at the tap, not at wiring: the label follows the chosen language.
+        // Only one button is armed at a time; the earlier one is put back
+        // quietly so no "canceled" is announced while another is armed.
+        armedResets.forEach((d) => { if (d !== disarm) d(); });
         orig = btn.textContent;
         armed = true;
         btn.textContent = tr("androidResetTapAgain", "Tap again to confirm");
@@ -607,7 +678,7 @@
     // longer a headline number, but it is their data"). Listing it here is what
     // makes it the USER's to clear: drop it and the value is orphaned on the
     // device with no control anywhere that can reach it.
-    const STATS = ["blockedVisits", "blockedByApp", "blockedByDomain", "blockedByCategory", "blockedByCountry", "caloriesAvoided", "recipesChosen"];
+    const STATS = ["stats", "legacy", "blockedVisits", "blockedByApp", "blockedByDomain", "blockedByCategory", "blockedByCountry", "caloriesAvoided", "recipesChosen"];
     // `avgMealCost`, `avgMealCalories`, `mealStatsCustomized` and `currency` are
     // legacy for the same reason: the estimate row they fed is gone, and the
     // values stay on the device until the user asks for them to go.
@@ -615,7 +686,7 @@
     // blocklist row was ever `convenience`, so it could never match an app), but
     // a phone that ran an earlier build may still hold the value. It stays on the
     // removal list so "Reset settings" sweeps it instead of orphaning it.
-    const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
+    const SETTINGS = ["timerSeconds", "passDurationMinutes", "scheduleEnabled", "scheduleStart", "scheduleEnd", "customSites", "androidAllowlist", "enabledCountries", "enabledCategories", "themeMode", "themeColors", "avgMealCost", "avgMealCalories", "mealStatsCustomized", "currency", "appBlockingEnabled", "appBlockDelivery", "appBlockFastFood", "appBlockRestaurant", "appBlockGrocery", "appBlockConvenience", "appBlockCoffee", "appBlockDessert", "appBlockMealKit", "appUnlockMinutes", "passDailyLimit", "passCooldownMinutes", "appUnlocks", "appAllowBrands", "blockedByApp"];
     const note = (m) => { $("resetNote").textContent = m; };
     armConfirm($("resetStats"), async () => { if (!(await saved(fs.storage.remove(STATS)))) { note(tr("androidStatsNotReset", "Stats were not reset.")); return; } note(tr("androidStatsReset", "Stats reset.")); refresh(); },
       () => tr("androidResetRemovesStats", "your counts of interrupted apps and the most-blocked-apps list; settings stay"));
@@ -850,8 +921,11 @@
     // Optional "background protection" keep-alive toggle + battery exemption.
     if ($("keepAliveEnabled") && ab.keepAliveEnabled) {
       try { $("keepAliveEnabled").checked = await ab.keepAliveEnabled(); } catch (e) {}
-      $("keepAliveEnabled").addEventListener("change", () => {
-        if (ab.setKeepAlive) ab.setKeepAlive($("keepAliveEnabled").checked);
+      $("keepAliveEnabled").addEventListener("change", async () => {
+        if (!ab.setKeepAlive) return;
+        const box = $("keepAliveEnabled");
+        const want = box.checked;
+        if (!(await saved(ab.setKeepAlive(want)))) box.checked = !want;
       });
     }
     if ($("batteryOpen") && ab.openBatterySettings) {
@@ -895,12 +969,18 @@
     // the behaviour disagreed, and only the switch was visible.
     // The master switch is the dashboard toggle (fs.blocking), not a second
     // control here. Defaults ON when absent, matching AppBlockPolicy.isEnabled.
-    const s = await fs.storage.get(["appUnlockMinutes", ...Object.values(CATS)]);
-    appBlockingOn = await fs.blocking.isEnabled();
+    let s = {};
+    try { s = await fs.storage.get(["appUnlockMinutes", ...Object.values(CATS)]); } catch (e) { /* defaults apply; the pills stay usable */ }
+    // Decided like AppBlockPolicy.bool(def=true): ON unless clearly "false".
+    const catFlags = {};
+    Object.values(CATS).forEach((k) => { catFlags[k] = true; });
+    let catOn = {};
+    try { catOn = await fs.blocking.flags(catFlags); } catch (e) { /* all ON, like an absent key */ }
+    try { appBlockingOn = await fs.blocking.isEnabled(); } catch (e) { /* keep the last known state */ }
 
     document.querySelectorAll("#appBlockPanel .pill[data-cat]").forEach((pill) => {
       const key = CATS[pill.dataset.cat];
-      const on = s[key] === undefined ? true : !!s[key];   // categories default ON
+      const on = catOn[key] !== false;   // categories default ON, fail closed
       pill.classList.toggle("on", on);
       pill.setAttribute("aria-pressed", String(on));
       pill.addEventListener("click", async () => {
@@ -915,9 +995,52 @@
       });
     });
 
+    // Opt-in pass limits; 0 = off. Same range and same clamp as core / PassLimit.kt.
+    // A looser value is held by the app until local midnight, so after every write
+    // the two keys and `passLimitPending` are read back and the inputs show the
+    // limits in force, with a note saying when a looser one starts.
+    const LIMIT_KEYS = ["passDailyLimit", "passCooldownMinutes"];
+    const pendingOf = (raw) => {
+      let p = raw;
+      if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = null; } }
+      return p && typeof p === "object" && Number(p.effectiveAt) > 0 ? p : null;
+    };
+    const timeOf = (ms) => {
+      const o = { hour: "numeric", minute: "2-digit" };
+      const lang = self.FitShieldI18n && self.FitShieldI18n.getLanguage ? self.FitShieldI18n.getLanguage() : "";
+      try { return new Date(Number(ms) || 0).toLocaleTimeString(lang || [], o); } catch (e) { return new Date(Number(ms) || 0).toLocaleTimeString([], o); }
+    };
+    async function showLimits(force) {
+      const pl = await fs.storage.get(LIMIT_KEYS.concat("passLimitPending"));
+      LIMIT_KEYS.forEach((key) => {
+        if (force || document.activeElement !== $(key)) $(key).value = String(clampLimit(key, pl[key], 0));
+      });
+      const note = $("passLimitPendingNote");
+      if (note) {
+        const pending = pendingOf(pl.passLimitPending);
+        note.hidden = !pending;
+        setText(note, pending ? tr("passLimitPending", "Your looser limit takes effect at $1.", [timeOf(pending.effectiveAt)]) : "");
+      }
+    }
+    await showLimits();
+    LIMIT_KEYS.forEach((key) => {
+      $(key).addEventListener("change", async () => {
+        const value = clampLimit(key, $(key).value, 0);
+        $(key).value = value;
+        const ok = await saved(fs.storage.set({ [key]: value }));
+        await showLimits(!ok); // a rejected save redraws from storage even while focused
+      });
+    });
+
     $("appUnlockMinutes").value = Number(s.appUnlockMinutes) || 5;
-    $("appUnlockMinutes").addEventListener("change", () =>
-      saved(fs.storage.set({ appUnlockMinutes: clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5) })));
+    $("appUnlockMinutes").addEventListener("change", async () => {
+      // Show what is stored, not what was typed.
+      $("appUnlockMinutes").value = String(clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5));
+      if (!(await saved(fs.storage.set({ appUnlockMinutes: clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5) })))) {
+        const now = await fs.storage.get(["appUnlockMinutes"]);
+        $("appUnlockMinutes").value = String(Number(now.appUnlockMinutes) || 5);
+      }
+    });
 
     renderAppList();
     refreshA11y();
@@ -931,8 +1054,11 @@
     let failed = false;
     try { apps = await fs.appBlocking.list(); } catch (e) { failed = true; }
     if (!Array.isArray(apps)) { apps = []; failed = true; }
+    apps = apps.filter((a) => a && typeof a === "object" && typeof a.displayName === "string" && a.displayName.trim() !== "");
     apps.sort((a, b) => String(a.displayName).localeCompare(String(b.displayName)));
-    let allowed = new Set(((await fs.storage.get(["appAllowBrands"])).appAllowBrands) || []);
+    let storedAllow;
+    try { storedAllow = (await fs.storage.get(["appAllowBrands"])).appAllowBrands; } catch (e) { failed = true; }
+    let allowed = new Set(Array.isArray(storedAllow) ? storedAllow : []);
     function draw() {
       const q = (search.value || "").trim().toLowerCase();
       list.replaceChildren();
@@ -948,7 +1074,8 @@
       }
       const matches = apps.filter((a) => !q || String(a.displayName).toLowerCase().includes(q) || String(a.brandId).includes(q));
       if (!matches.length) { list.appendChild(el("li", "item muted", apps.length ? tr("androidNoMatches", "No matches") : tr("androidNoAppsMapped", "No apps mapped yet."))); return; }
-      matches.slice(0, 60).forEach((a) => {
+      const SHOWN = 60;
+      matches.slice(0, SHOWN).forEach((a) => {
         const row = el("li", "item");
         row.append(el("span", null, a.displayName));
         const on = !allowed.has(a.brandId);   // "on" = blocked
@@ -971,6 +1098,9 @@
         row.appendChild(pill);
         list.appendChild(row);
       });
+      if (matches.length > SHOWN) {
+        list.appendChild(el("li", "item muted", tr("androidAppListShowing", "Showing $1 of $2. Search to narrow the list.", [String(SHOWN), String(matches.length)])));
+      }
     }
     search.addEventListener("input", draw);
     appListDraw = draw;
@@ -1008,16 +1138,19 @@
     renderTheme();
     renderLanguage();
     renderReset();
-    renderAppBlocking();
-    renderStatus();
-    renderStats();
+    // A bridge read that rejects must never become an unhandled rejection that
+    // stops the rest of start(); renderStatus writes its own error line.
+    const safe = (p) => Promise.resolve(p).catch(() => {});
+    safe(renderAppBlocking());
+    safe(renderStatus());
+    safe(renderStats());
     renderTiming();
     renderRecipes();
     initTilt();
 
     // Everything the poll refreshes, in one place, so the poll and the resume
     // path cannot drift apart.
-    const tick = () => { renderStatus(); renderStats(); refreshPermissionStatuses(); };
+    const tick = () => { safe(renderStatus()); safe(renderStats()); safe(refreshPermissionStatuses()); };
 
     // ONE resume refresh, and it covers all three.
     //

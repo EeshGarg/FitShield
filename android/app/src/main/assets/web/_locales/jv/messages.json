@@ -584,9 +584,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ekspor data lan setelan"
   },
@@ -832,5 +829,131 @@
   },
   "customSitesLimitReached": {
     "message": "Sampeyan wis tekan wates $1 situs kustom. Busak siji kanggo nambah liyane."
+  },
+  "passLimitHeading": {
+    "message": "Wates pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass saben dina"
+  },
+  "passDailyLimitHelp": {
+    "message": "Pira pass sementara sing bisa sampeyan jupuk saben dina. 0 tegese tanpa wates."
+  },
+  "passCooldownLabel": {
+    "message": "Ngenteni antarane pass (menit)"
+  },
+  "passCooldownHelp": {
+    "message": "Wektu paling sethithik antarane rong pass. 0 tegese tanpa ngenteni."
+  },
+  "passesLeftToday": {
+    "message": "Sisa pass dina iki: $1 saka $2"
+  },
+  "passLimitReached": {
+    "message": "Sampeyan wis nggunakake pass dina iki. Liyane kasedhiya jam $1."
+  },
+  "passCooldownActive": {
+    "message": "Pass sabanjure kasedhiya jam $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Sampeyan wis nggunakake pass dina iki."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pass sabanjure durung kasedhiya."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield aktif, nanging saiki ana ing njaba jam sing dijadwalake. FitShield bakal mblokir maneh ing jadwal sabanjure."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ngunggahake utawa mateni wates bakal ditrapake nalika tengah wengi. Wates sing luwih ketat ditrapake saiki uga."
+  },
+  "passLimitPending": {
+    "message": "Wates sing luwih longgar bakal ditrapake jam $1."
+  },
+  "saveFailedNotice": {
+    "message": "Owah-owahan kuwi ora bisa disimpen. Nampilake apa sing wis disimpen."
+  },
+  "importNotCarriedTheme": {
+    "message": "Warna tema sampeyan ora bisa digawa."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadwal sampeyan duwe luwih saka siji jendhela utawa mung sawetara dina, sing ora bisa dituruti aplikasi iki, mula pamblokiran aktif sedina muput. Sampeyan bisa nyetel jendhela saben dina ing Jadwal."
+  },
+  "androidUnlockFailed": {
+    "message": "Ora bisa mbukak aplikasi. Cobanen maneh."
+  },
+  "androidAppListShowing": {
+    "message": "Nuduhake $1 saka $2. Golek kanggo nyempitake dhaptar."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ora bisa nyimpen berkas serep. Priksa manawa unduhan diidini ing browser iki, banjur coba maneh."
+  },
+  "importCancelledNotice": {
+    "message": "Impor dibatalake. Ora ana sing diowahi."
+  },
+  "confirmImportBackup": {
+    "message": "Pulihake $1 setelan saka berkas iki? Setelan kuwi bakal ngganti sing ana ing profil iki, lan sembarang pass sementara sing aktif lan pitakon «apa kowe nggawe?» sing durung dijawab bakal dibusak. Iki ora bisa dibatalake."
+  },
+  "diagValueResponding": {
+    "message": "Mangsuli"
+  },
+  "diagValueNotResponding": {
+    "message": "Ora mangsuli"
+  },
+  "diagValueLoaded": {
+    "message": "Wis dimuat"
+  },
+  "diagValueMissing": {
+    "message": "Ilang"
+  },
+  "diagValueNone": {
+    "message": "Ora ana"
+  },
+  "diagValueError": {
+    "message": "Kasalahan: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Bukak kaca blokir"
+  },
+  "diagWorkerDown": {
+    "message": "Layanan latar mburi FitShield ora mangsuli, dadi ora ana sing diblokir."
+  },
+  "diagAllGood": {
+    "message": "FitShield wis dipasang lan mlaku. Baris ing ngisor nuduhake apa sing lagi ditindakake."
+  },
+  "diagWorkerDownFix": {
+    "message": "Pateni FitShield banjur urupake maneh saka kaca ekstensi browser. Yen ora mbantu, miwiti maneh browser."
+  },
+  "diagEngineDown": {
+    "message": "Sapérangan FitShield ora kamuat, dadi ora ana sing bakal diblokir."
+  },
+  "diagDetails": {
+    "message": "Rincian: $1"
+  },
+  "diagChecking": {
+    "message": "Lagi mriksa…"
+  },
+  "diagNoResult": {
+    "message": "Ora ana asil."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” bakal diselani — FitShield bakal nuduhake kaca blokir kanggo gantine."
+  },
+  "diagTestOpen": {
+    "message": "“$1” ora ana ing dhaptar blokir — bakal dibukak kaya biasane."
+  },
+  "diagCheckFailed": {
+    "message": "Ora bisa mriksa “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Layanan latar mburi FitShield ora mangsuli: $1"
+  },
+  "backupHeading": {
+    "message": "Serep lan pemulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield wis mangsuli, nanging diagnostike ora lengkap, dadi kaca iki ora bisa mesthekake yen FitShield mlaku. Pencet Segerake kanggo nyoba maneh."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ora bisa maca setelan sing disimpen. Nuduhake setelan standar."
   }
 }

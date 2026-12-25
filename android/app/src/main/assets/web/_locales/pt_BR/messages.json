@@ -593,9 +593,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exportar dados e configurações"
   },
@@ -883,5 +880,131 @@
   },
   "customSitesLimitReached": {
     "message": "Você atingiu o limite de $1 sites personalizados. Remova um para adicionar outro."
+  },
+  "passLimitHeading": {
+    "message": "Limites de passes"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passes por dia"
+  },
+  "passDailyLimitHelp": {
+    "message": "Quantos passes temporários você pode usar por dia. 0 significa sem limite."
+  },
+  "passCooldownLabel": {
+    "message": "Espera entre passes (minutos)"
+  },
+  "passCooldownHelp": {
+    "message": "Tempo mínimo entre dois passes. 0 significa sem espera."
+  },
+  "passesLeftToday": {
+    "message": "Passes restantes hoje: $1 de $2"
+  },
+  "passLimitReached": {
+    "message": "Você usou os passes de hoje. Mais estarão disponíveis às $1."
+  },
+  "passCooldownActive": {
+    "message": "O próximo passe estará disponível às $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Você usou os passes de hoje."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "O próximo passe ainda não está disponível."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "O FitShield está ativado, mas isso está fora dos seus horários programados. Ele voltará a bloquear na sua próxima janela programada."
+  },
+  "passLimitLoosenNote": {
+    "message": "Aumentar ou desativar um limite entra em vigor à meia-noite. Limites mais rígidos valem na hora."
+  },
+  "passLimitPending": {
+    "message": "Seu limite mais flexível entrará em vigor às $1."
+  },
+  "saveFailedNotice": {
+    "message": "Não foi possível salvar essa alteração. Mostrando o que está salvo."
+  },
+  "importNotCarriedTheme": {
+    "message": "Não foi possível transferir as cores do seu tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Sua programação tem mais de uma janela ou apenas alguns dias, o que este app não consegue seguir, então o bloqueio fica ativo o dia todo. Você pode definir uma janela diária em Programação."
+  },
+  "androidUnlockFailed": {
+    "message": "Não foi possível abrir o app. Tente novamente."
+  },
+  "androidAppListShowing": {
+    "message": "Mostrando $1 de $2. Pesquise para refinar a lista."
+  },
+  "exportErrorNotice": {
+    "message": "O FitShield não conseguiu salvar o arquivo de backup. Verifique se os downloads estão permitidos neste navegador e tente de novo."
+  },
+  "importCancelledNotice": {
+    "message": "Importação cancelada. Nada foi alterado."
+  },
+  "confirmImportBackup": {
+    "message": "Restaurar $1 configurações deste arquivo? Elas substituem o que está neste perfil, e qualquer passe temporário ativo e qualquer pergunta “você fez?” sem resposta serão apagados. Isso não pode ser desfeito."
+  },
+  "diagValueResponding": {
+    "message": "Respondendo"
+  },
+  "diagValueNotResponding": {
+    "message": "Não responde"
+  },
+  "diagValueLoaded": {
+    "message": "Carregado"
+  },
+  "diagValueMissing": {
+    "message": "Ausente"
+  },
+  "diagValueNone": {
+    "message": "Nenhum"
+  },
+  "diagValueError": {
+    "message": "Erro: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Abrir a página de bloqueio"
+  },
+  "diagWorkerDown": {
+    "message": "O serviço em segundo plano do FitShield não está respondendo, então nada está sendo bloqueado."
+  },
+  "diagAllGood": {
+    "message": "O FitShield está instalado e em execução. As linhas abaixo mostram o que ele está fazendo agora."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desative o FitShield e ative-o de novo na página de extensões do navegador. Se isso não ajudar, reinicie o navegador."
+  },
+  "diagEngineDown": {
+    "message": "Uma parte do FitShield não foi carregada, então nada será bloqueado."
+  },
+  "diagDetails": {
+    "message": "Detalhes: $1"
+  },
+  "diagChecking": {
+    "message": "Verificando…"
+  },
+  "diagNoResult": {
+    "message": "Nenhum resultado."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” seria interrompido — o FitShield mostraria a página de bloqueio no lugar."
+  },
+  "diagTestOpen": {
+    "message": "“$1” não está na lista de bloqueio — abriria normalmente."
+  },
+  "diagCheckFailed": {
+    "message": "Não foi possível verificar “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "O serviço em segundo plano do FitShield não respondeu: $1"
+  },
+  "backupHeading": {
+    "message": "Backup e restauração"
+  },
+  "diagIncomplete": {
+    "message": "O FitShield respondeu, mas o diagnóstico está incompleto, então esta página não consegue confirmar que ele está funcionando. Toque em Atualizar para tentar de novo."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Não foi possível ler suas configurações salvas. Mostrando as configurações padrão."
   }
 }

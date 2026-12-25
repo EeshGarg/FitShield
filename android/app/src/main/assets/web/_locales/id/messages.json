@@ -584,9 +584,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ekspor data dan pengaturan"
   },
@@ -871,5 +868,131 @@
   },
   "customSitesLimitReached": {
     "message": "Anda telah mencapai batas $1 situs khusus. Hapus satu untuk menambahkan yang lain."
+  },
+  "passLimitHeading": {
+    "message": "Batas pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass per hari"
+  },
+  "passDailyLimitHelp": {
+    "message": "Berapa banyak pass sementara yang dapat Anda ambil setiap hari. 0 berarti tanpa batas."
+  },
+  "passCooldownLabel": {
+    "message": "Jeda antar pass (menit)"
+  },
+  "passCooldownHelp": {
+    "message": "Waktu minimum antara dua pass. 0 berarti tanpa jeda."
+  },
+  "passesLeftToday": {
+    "message": "Sisa pass hari ini: $1 dari $2"
+  },
+  "passLimitReached": {
+    "message": "Anda sudah memakai pass hari ini. Pass lainnya tersedia pukul $1."
+  },
+  "passCooldownActive": {
+    "message": "Pass berikutnya tersedia pukul $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Anda sudah memakai pass hari ini."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pass berikutnya belum tersedia."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield aktif, tetapi saat ini di luar jam terjadwal Anda. FitShield akan memblokir lagi pada jadwal Anda berikutnya."
+  },
+  "passLimitLoosenNote": {
+    "message": "Menaikkan atau mematikan batas berlaku mulai tengah malam. Batas yang lebih ketat berlaku segera."
+  },
+  "passLimitPending": {
+    "message": "Batas Anda yang lebih longgar berlaku mulai pukul $1."
+  },
+  "saveFailedNotice": {
+    "message": "Perubahan itu tidak dapat disimpan. Menampilkan data yang tersimpan."
+  },
+  "importNotCarriedTheme": {
+    "message": "Warna tema Anda tidak dapat dibawa."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadwal Anda memiliki lebih dari satu jendela atau hanya hari tertentu, yang tidak dapat diikuti aplikasi ini, jadi pemblokiran aktif sepanjang hari. Anda dapat mengatur jendela harian di Jadwal."
+  },
+  "androidUnlockFailed": {
+    "message": "Tidak dapat membuka aplikasi. Coba lagi."
+  },
+  "androidAppListShowing": {
+    "message": "Menampilkan $1 dari $2. Cari untuk mempersempit daftar."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield tidak dapat menyimpan berkas cadangan. Pastikan unduhan diizinkan di browser ini, lalu coba lagi."
+  },
+  "importCancelledNotice": {
+    "message": "Impor dibatalkan. Tidak ada yang diubah."
+  },
+  "confirmImportBackup": {
+    "message": "Pulihkan $1 pengaturan dari berkas ini? Pengaturan ini menggantikan yang ada di profil ini, dan semua izin sementara yang aktif serta pertanyaan «apakah kamu membuatnya?» yang belum dijawab akan dihapus. Tindakan ini tidak dapat dibatalkan."
+  },
+  "diagValueResponding": {
+    "message": "Merespons"
+  },
+  "diagValueNotResponding": {
+    "message": "Tidak merespons"
+  },
+  "diagValueLoaded": {
+    "message": "Dimuat"
+  },
+  "diagValueMissing": {
+    "message": "Hilang"
+  },
+  "diagValueNone": {
+    "message": "Tidak ada"
+  },
+  "diagValueError": {
+    "message": "Kesalahan: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Buka halaman blokir"
+  },
+  "diagWorkerDown": {
+    "message": "Layanan latar belakang FitShield tidak merespons, jadi tidak ada yang diblokir."
+  },
+  "diagAllGood": {
+    "message": "FitShield terpasang dan berjalan. Baris di bawah menunjukkan apa yang sedang dilakukannya sekarang."
+  },
+  "diagWorkerDownFix": {
+    "message": "Matikan FitShield lalu aktifkan kembali dari halaman ekstensi browser Anda. Jika tidak membantu, mulai ulang browser."
+  },
+  "diagEngineDown": {
+    "message": "Sebagian FitShield tidak dimuat, jadi tidak ada yang akan diblokir."
+  },
+  "diagDetails": {
+    "message": "Detail: $1"
+  },
+  "diagChecking": {
+    "message": "Memeriksa…"
+  },
+  "diagNoResult": {
+    "message": "Tidak ada hasil."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” akan diinterupsi — FitShield akan menampilkan halaman blokir sebagai gantinya."
+  },
+  "diagTestOpen": {
+    "message": "“$1” tidak ada dalam daftar blokir — situs itu akan terbuka seperti biasa."
+  },
+  "diagCheckFailed": {
+    "message": "Tidak dapat memeriksa “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Layanan latar belakang FitShield tidak merespons: $1"
+  },
+  "backupHeading": {
+    "message": "Pencadangan & pemulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield merespons, tetapi diagnostiknya tidak lengkap, sehingga halaman ini tidak dapat memastikan bahwa FitShield berfungsi. Tekan Segarkan untuk mencoba lagi."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Tidak dapat membaca pengaturan tersimpan Anda. Menampilkan pengaturan default."
   }
 }

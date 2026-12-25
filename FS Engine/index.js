@@ -29,6 +29,7 @@ const api = {
   // Loading (loader.js)
   BLOCKLIST_FILES: loader.BLOCKLIST_FILES,
   loadBlocklists: loader.loadBlocklists,
+  getLoadFailures: loader.getLoadFailures,
 
 
   // Hostname semantics (hostnames.js)

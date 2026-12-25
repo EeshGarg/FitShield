@@ -588,7 +588,7 @@
     "message": "مراحل"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "بیک اپ اور بحالی"
   },
   "exportSettingsButton": {
     "message": "ڈیٹا اور ترتیبات برآمد کریں"
@@ -874,5 +874,128 @@
   },
   "customSitesLimitReached": {
     "message": "آپ $1 حسب ضرورت سائٹس کی حد تک پہنچ گئے ہیں۔ دوسری شامل کرنے کے لیے ایک ہٹائیں۔"
+  },
+  "passLimitHeading": {
+    "message": "پاس کی حدیں"
+  },
+  "passDailyLimitLabel": {
+    "message": "روزانہ پاس"
+  },
+  "passDailyLimitHelp": {
+    "message": "آپ ہر روز کتنے عارضی پاس لے سکتے ہیں۔ 0 کا مطلب کوئی حد نہیں۔"
+  },
+  "passCooldownLabel": {
+    "message": "پاسز کے درمیان انتظار (منٹ)"
+  },
+  "passCooldownHelp": {
+    "message": "دو پاسز کے درمیان کم از کم وقت۔ 0 کا مطلب کوئی انتظار نہیں۔"
+  },
+  "passesLeftToday": {
+    "message": "آج باقی پاسز: $1 از $2"
+  },
+  "passLimitReached": {
+    "message": "آپ آج کے پاسز استعمال کر چکے ہیں۔ مزید $1 پر دستیاب ہوں گے۔"
+  },
+  "passCooldownActive": {
+    "message": "اگلا پاس $1 پر دستیاب ہوگا۔"
+  },
+  "passLimitReachedNoTime": {
+    "message": "آپ آج کے پاسز استعمال کر چکے ہیں۔"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "اگلا پاس ابھی دستیاب نہیں ہے۔"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield آن ہے، لیکن یہ آپ کے مقررہ اوقات سے باہر ہے۔ یہ اگلی مقررہ مدت میں دوبارہ بلاک کرے گا۔"
+  },
+  "passLimitLoosenNote": {
+    "message": "حد بڑھانا یا بند کرنا آدھی رات کو نافذ ہوتا ہے۔ سخت حدیں فوراً نافذ ہو جاتی ہیں۔"
+  },
+  "passLimitPending": {
+    "message": "آپ کی نرم کی گئی حد $1 پر نافذ ہوگی۔"
+  },
+  "saveFailedNotice": {
+    "message": "وہ تبدیلی محفوظ نہیں ہو سکی۔ جو محفوظ ہے وہ دکھایا جا رہا ہے۔"
+  },
+  "importNotCarriedTheme": {
+    "message": "آپ کے تھیم کے رنگ منتقل نہیں ہو سکے۔"
+  },
+  "importNotCarriedSchedule": {
+    "message": "آپ کے شیڈول میں ایک سے زیادہ ونڈوز یا صرف کچھ دن ہیں، جن پر یہ ایپ عمل نہیں کر سکتی، اس لیے بلاکنگ پورے دن کے لیے آن ہے۔ آپ شیڈول میں روزانہ کی ایک ونڈو سیٹ کر سکتے ہیں۔"
+  },
+  "androidUnlockFailed": {
+    "message": "ایپ نہیں کھل سکی۔ دوبارہ کوشش کریں۔"
+  },
+  "androidAppListShowing": {
+    "message": "$2 میں سے $1 دکھائے جا رہے ہیں۔ فہرست کو محدود کرنے کے لیے تلاش کریں۔"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield بیک اپ فائل محفوظ نہیں کر سکا۔ دیکھیں کہ اس براؤزر میں ڈاؤن لوڈز کی اجازت ہے، پھر دوبارہ کوشش کریں۔"
+  },
+  "importCancelledNotice": {
+    "message": "درآمد منسوخ کر دی گئی۔ کچھ بھی تبدیل نہیں ہوا۔"
+  },
+  "confirmImportBackup": {
+    "message": "اس فائل سے $1 ترتیبات بحال کریں؟ یہ اس پروفائل میں موجود ترتیبات کی جگہ لے لیں گی، اور کوئی بھی فعال عارضی پاس اور بغیر جواب کے «کیا آپ نے یہ بنایا؟» سوال صاف ہو جائے گا۔ اسے واپس نہیں کیا جا سکتا۔"
+  },
+  "diagValueResponding": {
+    "message": "جواب دے رہا ہے"
+  },
+  "diagValueNotResponding": {
+    "message": "جواب نہیں دے رہا"
+  },
+  "diagValueLoaded": {
+    "message": "لوڈ ہو گیا"
+  },
+  "diagValueMissing": {
+    "message": "غائب ہے"
+  },
+  "diagValueNone": {
+    "message": "کوئی نہیں"
+  },
+  "diagValueError": {
+    "message": "خرابی: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "بلاک صفحہ کھولیں"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield کی پس منظر سروس جواب نہیں دے رہی، اس لیے کچھ بھی بلاک نہیں ہو رہا۔"
+  },
+  "diagAllGood": {
+    "message": "FitShield انسٹال ہے اور چل رہا ہے۔ نیچے کی قطاریں دکھاتی ہیں کہ یہ ابھی کیا کر رہا ہے۔"
+  },
+  "diagWorkerDownFix": {
+    "message": "اپنے براؤزر کے ایکسٹینشنز صفحے سے FitShield کو بند کر کے دوبارہ آن کریں۔ اگر اس سے مدد نہ ملے تو براؤزر دوبارہ شروع کریں۔"
+  },
+  "diagEngineDown": {
+    "message": "FitShield کا ایک حصہ لوڈ نہیں ہوا، اس لیے کچھ بھی بلاک نہیں ہوگا۔"
+  },
+  "diagDetails": {
+    "message": "تفصیلات: $1"
+  },
+  "diagChecking": {
+    "message": "جانچ ہو رہی ہے…"
+  },
+  "diagNoResult": {
+    "message": "کوئی نتیجہ نہیں۔"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” میں رکاوٹ آتی — FitShield اس کی جگہ بلاک صفحہ دکھاتا۔"
+  },
+  "diagTestOpen": {
+    "message": "“$1” بلاک لسٹ میں نہیں ہے — یہ معمول کے مطابق کھلتا۔"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” کی جانچ نہیں ہو سکی: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield کی پس منظر سروس نے جواب نہیں دیا: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield نے جواب دیا، لیکن تشخیص نامکمل ہے، اس لیے یہ صفحہ تصدیق نہیں کر سکتا کہ یہ کام کر رہا ہے۔ دوبارہ کوشش کرنے کے لیے ریفریش دبائیں۔"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "آپ کی محفوظ کردہ ترتیبات پڑھی نہیں جا سکیں۔ ڈیفالٹ دکھائی جا رہی ہیں۔"
   }
 }

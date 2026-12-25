@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Lägg till egna webbplatser och inaktivera dem en och en."
   },
-  "popupScheduleLabel": {
-    "message": "Blockera only during schemad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Användbart för matbudgetar, sena beställningar eller arbetstider."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blockeraerareing resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 leveranssidor enabled."
@@ -114,7 +108,7 @@
     "message": "Gå tillbaka"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the webbplats. Please try again."
+    "message": "Något gick fel när webbplatsen skulle öppnas. Försök igen."
   },
   "settingsTitle": {
     "message": "FitShield Inställningar"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blockera efter land"
-  },
-  "blockByCountryHint": {
-    "message": "Sök by land name or code, e.g. \"United\" or \"US\". Enabling a land blockeras every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Sök länder…"
@@ -325,9 +316,6 @@
   },
   "recipeStepsLabel": {
     "message": "Steps"
-  },
-  "backupHeading": {
-    "message": "Backup & Restore"
   },
   "exportSettingsButton": {
     "message": "Exportera data och inställningar"
@@ -619,5 +607,137 @@
   },
   "customSitesLimitReached": {
     "message": "Du har nått gränsen på $1 egna webbplatser. Ta bort en för att lägga till en annan."
+  },
+  "passLimitHeading": {
+    "message": "Passgränser"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass per dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hur många tillfälliga pass du kan ta varje dag. 0 betyder ingen gräns."
+  },
+  "passCooldownLabel": {
+    "message": "Väntetid mellan pass (minuter)"
+  },
+  "passCooldownHelp": {
+    "message": "Minsta tid mellan två pass. 0 betyder ingen väntetid."
+  },
+  "passesLeftToday": {
+    "message": "Pass kvar i dag: $1 av $2"
+  },
+  "passLimitReached": {
+    "message": "Du har använt dagens pass. Fler finns tillgängliga kl. $1."
+  },
+  "passCooldownActive": {
+    "message": "Nästa pass är tillgängligt kl. $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Du har använt dagens pass."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Nästa pass är inte tillgängligt än."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield är på, men det är utanför dina schemalagda timmar. Det blockerar igen i ditt nästa schemalagda fönster."
+  },
+  "passLimitLoosenNote": {
+    "message": "Att höja eller stänga av en gräns gäller från midnatt. Strängare gränser gäller direkt."
+  },
+  "passLimitPending": {
+    "message": "Din lösare gräns börjar gälla kl. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ändringen kunde inte sparas. Visar det som är sparat."
+  },
+  "importNotCarriedTheme": {
+    "message": "Dina temafärger kunde inte överföras."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Ditt schema har fler än ett tidsfönster eller bara vissa dagar, vilket den här appen inte kan följa, så blockeringen är på hela dagen. Du kan ställa in ett dagligt tidsfönster under Schema."
+  },
+  "androidUnlockFailed": {
+    "message": "Det gick inte att öppna appen. Försök igen."
+  },
+  "androidAppListShowing": {
+    "message": "Visar $1 av $2. Sök för att begränsa listan."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kunde inte spara säkerhetskopian. Kontrollera att nedladdningar är tillåtna i den här webbläsaren och försök igen."
+  },
+  "importCancelledNotice": {
+    "message": "Importen avbröts. Inget har ändrats."
+  },
+  "confirmImportBackup": {
+    "message": "Återställa $1 inställningar från den här filen? De ersätter det som finns i den här profilen, och alla aktiva tillfälliga pass och obesvarade «gjorde du den?»-frågor rensas. Det går inte att ångra."
+  },
+  "diagValueResponding": {
+    "message": "Svarar"
+  },
+  "diagValueNotResponding": {
+    "message": "Svarar inte"
+  },
+  "diagValueLoaded": {
+    "message": "Inläst"
+  },
+  "diagValueMissing": {
+    "message": "Saknas"
+  },
+  "diagValueNone": {
+    "message": "Inga"
+  },
+  "diagValueError": {
+    "message": "Fel: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Öppna blockeringssidan"
+  },
+  "diagWorkerDown": {
+    "message": "FitShields bakgrundstjänst svarar inte, så ingenting blockeras."
+  },
+  "diagAllGood": {
+    "message": "FitShield är installerat och körs. Raderna nedan visar vad det gör just nu."
+  },
+  "diagWorkerDownFix": {
+    "message": "Stäng av FitShield och slå på det igen på webbläsarens tilläggssida. Hjälper inte det, starta om webbläsaren."
+  },
+  "diagEngineDown": {
+    "message": "En del av FitShield lästes inte in, så ingenting kommer att blockeras."
+  },
+  "diagDetails": {
+    "message": "Information: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrollerar…"
+  },
+  "diagNoResult": {
+    "message": "Inget resultat."
+  },
+  "diagTestBlocked": {
+    "message": "”$1” skulle avbrytas – FitShield skulle visa blockeringssidan i stället."
+  },
+  "diagTestOpen": {
+    "message": "”$1” finns inte på blocklistan – den skulle öppnas som vanligt."
+  },
+  "diagCheckFailed": {
+    "message": "Det gick inte att kontrollera ”$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShields bakgrundstjänst svarade inte: $1"
+  },
+  "statusBypassActive": {
+    "message": "Det tillfälliga passet är aktivt. Blockeringen återupptas om $1."
+  },
+  "blockByCountryHint": {
+    "message": "Sök efter landets namn eller kod, t.ex. \"United\" eller \"US\". Om du aktiverar ett land blockeras alla varumärken som är aktiva där."
+  },
+  "backupHeading": {
+    "message": "Säkerhetskopiering och återställning"
+  },
+  "diagIncomplete": {
+    "message": "FitShield svarade, men diagnostiken är ofullständig, så den här sidan kan inte bekräfta att det fungerar. Tryck på Uppdatera för att försöka igen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Det gick inte att läsa dina sparade inställningar. Standardinställningar visas."
   }
 }

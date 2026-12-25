@@ -2416,5 +2416,85 @@
   "customSitesLimitReached": {
     "message": "You've reached the limit of $1 custom sites. Remove one to add another.",
     "description": "Shown when adding a custom site would exceed the maximum number of custom sites. $1 is the number (500)."
+  },
+  "passLimitHeading": {
+    "message": "Pass limits",
+    "description": "Heading of the settings group that limits how often temporary passes can be taken."
+  },
+  "passDailyLimitLabel": {
+    "message": "Passes per day",
+    "description": "Label of the number field for the daily temporary-pass limit."
+  },
+  "passDailyLimitHelp": {
+    "message": "How many temporary passes you can take each day. 0 means no limit.",
+    "description": "Help text under the daily pass limit field. 0 disables the limit."
+  },
+  "passCooldownLabel": {
+    "message": "Wait between passes (minutes)",
+    "description": "Label of the number field for the minimum wait between two temporary passes, in minutes."
+  },
+  "passCooldownHelp": {
+    "message": "Minimum time between two passes. 0 means no wait.",
+    "description": "Help text under the pass wait field. 0 disables the wait."
+  },
+  "passesLeftToday": {
+    "message": "$1 of $2 passes left today",
+    "description": "Shows how many temporary passes remain today. $1 is the number left, $2 is the daily total."
+  },
+  "passLimitReached": {
+    "message": "You've used today's passes. More are available at $1.",
+    "description": "Shown when the daily pass limit is reached. $1 is a clock time when passes become available again."
+  },
+  "passCooldownActive": {
+    "message": "Next pass available at $1.",
+    "description": "Shown while the wait between passes is running. $1 is a clock time when the next pass can be taken."
+  },
+  "passLimitReachedNoTime": {
+    "message": "You've used today's passes.",
+    "description": "Time-less fallback shown when the daily pass limit is reached and no reset time is known. No placeholders."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "The next pass is not available yet.",
+    "description": "Time-less fallback shown while the wait between passes is running and no time is known. No placeholders."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield is on, but this is outside your scheduled hours. It will block again in your next scheduled window.",
+    "description": "Hour-free variant of statusOutsideSchedule, used when the schedule can't be shown as a single start/end pair. No placeholders. The subject is always \"FitShield\"."
+  },
+  "passLimitLoosenNote": {
+    "message": "Raising or turning off a limit takes effect at midnight. Stricter limits apply right away.",
+    "description": "Note under the pass limit fields. Explains that loosening a limit is delayed until midnight while tightening is immediate. No placeholders."
+  },
+  "passLimitPending": {
+    "message": "Your looser limit takes effect at $1.",
+    "description": "Shown when a loosened pass limit is waiting for midnight. $1 is a clock time when the looser limit takes effect."
+  },
+  "saveFailedNotice": {
+    "message": "Could not save that change. Showing what is stored.",
+    "description": "Shown in the live region when saving a setting or quick-add change fails and the page re-renders from stored state. No placeholders."
+  },
+  "importNotCarriedTheme": {
+    "message": "Your theme colors couldn’t be carried over.",
+    "description": "Appended to the import-success notice (Settings, welcome wizard, Android) when a backup from the other platform held theme colors this one cannot represent."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Your schedule has more than one window or only some days, which this app can’t follow, so blocking is on all day. You can set a daily window in Schedule.",
+    "description": "Android: shown after importing a backup whose schedule (several windows, or only some days) the Android app cannot follow; blocking is set to all day instead. \"Schedule\" is the name of the Android schedule section."
+  },
+  "androidUnlockFailed": {
+    "message": "Couldn't open the app. Try again.",
+    "description": "Block screen: shown when FitShield could not open the app from the block screen (the unlock bridge failed)."
+  },
+  "androidAppListShowing": {
+    "message": "Showing $1 of $2. Search to narrow the list.",
+    "description": "Android app-blocking panel: the list is capped, so only part of it is shown. $1 is the number of apps shown. $2 is the total number of apps. Search narrows the list."
+  },
+  "diagIncomplete": {
+    "message": "FitShield answered, but the diagnostics are incomplete, so this page cannot confirm it is working. Press Refresh to try again.",
+    "description": "Diagnostics page. Shown when the background service answered but its snapshot lacks a version or rule count. \"FitShield\" is the product name and stays as-is. \"Refresh\" must match the diagnostics Refresh button label."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Could not read your saved settings. Showing defaults.",
+    "description": "Welcome page. Notice shown when reading saved settings from storage fails and defaults are displayed instead."
   }
 }

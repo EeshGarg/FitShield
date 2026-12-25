@@ -35,6 +35,7 @@ build. `build.js` runs it automatically before packaging.
 | `npm run validate:extension` | `extension-audit.js` | the staged package is closed — every manifest, page, and runtime reference resolves — and its API surface stays inside the three declared permissions: the shipped sources are grepped for `chrome.gcm`, `chrome.identity.getProfileUserInfo`, `chrome.system` and six more, each of which would either exceed `storage`/`declarativeNetRequest`/`alarms` or break the no-network, no-telemetry promise outright |
 | `npm run validate:sw` | `service-worker-audit.js` | the worker's `importScripts` targets exist and the engine functions it calls are present in the bundle |
 | `npm run validate:sync` | `sync-audit.js` | `extension/`'s committed artifacts (engine bundle, blocklists, recipes, changelog) match canonical `FS Engine/` + `data/`, so the folder loads unpacked; stale copy → `npm run sync` |
+| `npm run gen:parity` | `gen-logic-parity.js` | writes the JS engine's answers (schedule parsing and window, pass-limit evaluate/append/request, integer clamping) to `android/logic/src/main/resources/parity-cases.txt`, which `LogicTests.kt` replays against the Kotlin functions; `--check` fails when the file is stale |
 | `npm run validate:a11y` | `browser-a11y-audit.js` | loads the built package in Chromium and reads the **computed accessibility tree** (`Accessibility.getFullAXTree`) — the tree a screen reader consumes, not the DOM. Every control has a name, no unresolved i18n key reaches a label, nothing focusable is hidden from assistive technology, and no heading level is skipped. Warns and skips when no browser is installed; set `FS_CHROME` to point at one. |
 | `npm run validate:announce` | `announcement-audit.js` | reads the accessibility tree in ORDER — what a screen reader is handed, not just whether a name exists. Checks reading order, that a label and its value announce as one statement, that the countdown speaks on milestones only and says what it is counting, that the pause ending is announced, that sliders carry their unit, and that no decorative glyph is inside a name. |
 | `npm run validate:links` | `check-doc-links.js` | every relative link and `#anchor` in the repository's Markdown resolves (GitHub heading slugs, case-exact paths); archived `docs/history/` and old `changelog/*.md` are not scanned as sources, but links into them are checked |
@@ -63,7 +64,10 @@ fails `npm run validate` and `npm test` rather than shipping silently.
 | --- | --- | --- |
 | `npm run build` | `../build.js` | validation-gated `dist/chrome/`, `dist/firefox/`, and the store zips |
 | `npm run build:android` | `build-android.js` | stages `dist/android/` and builds a debug APK when the SDK + Gradle are present; `--bundle --versionCode=N` builds the signed release AAB (needs the local, gitignored `android/keystore.properties`) and refuses a bundle whose manifest carries a forbidden permission or service |
-| `npm test` | `run-tests.js` | runs `node --test` with two reporters: spec to the console, TAP to `.test-results/last.tap` on every run. A failing run (non-zero exit or any `not ok`) is also copied to `.test-results/failed-<UTC stamp>.tap`, keeping the newest 10 (`lib/failure-history.js`). Extra arguments go to `node --test`, e.g. `npm test -- test/schedule.test.js`. `FS_TEST_RESULTS_DIR` moves the directory. |
+| (CI and `build-android.js`) | `gradle-retry.js` | `node tools/gradle-retry.js <dir> -- <command...>` runs a Gradle command with a bounded retry (3 attempts, 15 s then 45 s backoff) that fires only when the output shows a dependency-resolution or network failure and no compile, test or build-script failure; the decision is the pure `classifyFailure`/`decide` in `lib/gradle-retry.js`. `build-android.js` uses it for the Gradle build. |
+| `npm test` | `run-tests.js` | runs `node --test` with two reporters: spec to the console, TAP to `.test-results/last.tap` on every run. A failing run (non-zero exit or any `not ok`) is also copied to `.test-results/failed-<UTC stamp>.tap`, keeping the newest 10 (`lib/failure-history.js`). Extra arguments go to `node --test`, e.g. `npm test -- test/schedule.test.js`. `FS_TEST_RESULTS_DIR` moves the directory. File concurrency is chosen from CPUs and free RAM (`lib/test-concurrency.js`, printed at start); `FS_TEST_CONCURRENCY=<n>` overrides it and `--dry-run` prints the choice without running. See `docs/PARALLELISM.md`. |
+| `npm run test:affected` | `affected-tests.js` | picks the test files a change could affect, so a machine that cannot run the whole suite does not hand-select them. `node tools/affected-tests.js [--base <ref>] [--list|--run] [--explain]` reads `git diff --name-only <base>...HEAD` (default `origin/main`) plus uncommitted and untracked files, then selects by static analysis of the test sources: tests naming a changed file or its directory, tests that scan a tree containing it (`readdirSync`, `walk`, `build.FILES`), tests that load a changed helper or module transitively, changed tests, and the always-run core (`docs-claims`, `governance`, `test-isolation`, `tools`). It deliberately over-selects. `--run` hands the list to `run-tests.js` (adaptive concurrency); `--explain` prints why each file was chosen. |
+| `npm run bench:hotpaths` | `bench-hotpaths.js` | millisecond micro-benchmarks of the product's hot paths (rule generation, blocklist parse, custom-list normalisation, locale parse, Android package match). Evidence for `docs/PARALLELISM.md`; asserts nothing. |
 | `npm run verify:unpacked` | `verify-unpacked.js` | loads a built package and proves the engine blocks a real brand |
 | `npm run locales:status` | `locale-status.js` | translation coverage per locale; `--todo <locale>` writes a worklist |
 | `npm run locales:prune` | `locale-prune.js` | finds (and removes) unreachable locale keys: those no source file references, and those English has dropped but translations still carry |
@@ -85,6 +89,7 @@ tools/
     load.js     # paths, loaders, locale dirs, ISO country set,
                 # country→region map, isApexDomain()
     failure-history.js # failure records for `npm test` (run-tests.js)
+    test-concurrency.js # file-concurrency choice for `npm test` (pure)
     doc-counts.js # counted figures (audits, test files) shared by the
                   # writer and test/docs-claims.test.js
   validate-all.js               # runs the 19 audits above
@@ -102,6 +107,7 @@ tools/
   generate-android-packages.js
   port-android-apps.js
   build-android.js      verify-unpacked.js
+  gradle-retry.js
   locale-status.js      locale-prune.js
   update-doc-counts.js
 ```

@@ -77,6 +77,9 @@
   "warningBackButton": {
     "message": "Назад"
   },
+  "warningErrorHint": {
+    "message": "Пры адкрыцці сайта нешта пайшло не так. Паспрабуйце яшчэ раз."
+  },
   "settingsTitle": {
     "message": "FitShield Налады"
   },
@@ -252,7 +255,7 @@
     "message": "Крокі"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "Рэзервовае капіраванне і аднаўленне"
   },
   "exportSettingsButton": {
     "message": "Экспартаваць даныя і налады"
@@ -544,5 +547,128 @@
   },
   "customSitesLimitReached": {
     "message": "Вы дасягнулі ліміту ў $1 уласных сайтаў. Выдаліце адзін, каб дадаць іншы."
+  },
+  "passLimitHeading": {
+    "message": "Ліміты пропускаў"
+  },
+  "passDailyLimitLabel": {
+    "message": "Пропускаў у дзень"
+  },
+  "passDailyLimitHelp": {
+    "message": "Колькі часовых пропускаў можна браць кожны дзень. 0 азначае без ліміту."
+  },
+  "passCooldownLabel": {
+    "message": "Чаканне паміж пропускамі (хвіліны)"
+  },
+  "passCooldownHelp": {
+    "message": "Мінімальны час паміж двума пропускамі. 0 азначае без чакання."
+  },
+  "passesLeftToday": {
+    "message": "Засталося пропускаў сёння: $1 з $2"
+  },
+  "passLimitReached": {
+    "message": "Вы выкарысталі сённяшнія пропускі. Іншыя будуць даступныя ў $1."
+  },
+  "passCooldownActive": {
+    "message": "Наступны пропуск будзе даступны ў $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Вы выкарысталі сённяшнія пропускі."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Наступны пропуск пакуль недаступны."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield уключаны, але зараз не ваш запланаваны час. Ён зноў будзе блакаваць у наступным запланаваным акне."
+  },
+  "passLimitLoosenNote": {
+    "message": "Павышэнне або адключэнне ліміту ўступае ў сілу апоўначы. Больш строгія ліміты дзейнічаюць адразу."
+  },
+  "passLimitPending": {
+    "message": "Ваш больш мяккі ліміт уступіць у сілу ў $1."
+  },
+  "saveFailedNotice": {
+    "message": "Не ўдалося захаваць гэтую змену. Паказана тое, што захавана."
+  },
+  "importNotCarriedTheme": {
+    "message": "Колеры вашай тэмы не ўдалося перанесці."
+  },
+  "importNotCarriedSchedule": {
+    "message": "У вашым раскладзе больш за адно акно або толькі некаторыя дні, а гэта праграма так не ўмее, таму блакіроўка ўключана на ўвесь дзень. Штодзённае акно можна задаць у раскладзе."
+  },
+  "androidUnlockFailed": {
+    "message": "Не ўдалося адкрыць праграму. Паспрабуйце яшчэ раз."
+  },
+  "androidAppListShowing": {
+    "message": "Паказана $1 з $2. Скарыстайце пошук, каб звузіць спіс."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield не змог захаваць файл рэзервовай копіі. Праверце, ці дазволены загрузкі ў гэтым браўзеры, і паспрабуйце яшчэ раз."
+  },
+  "importCancelledNotice": {
+    "message": "Імпарт скасаваны. Нічога не змянілася."
+  },
+  "confirmImportBackup": {
+    "message": "Аднавіць налады ($1) з гэтага файла? Яны заменяць тое, што ёсць у гэтым профілі, а любы актыўны часовы пропуск і неатрыманы адказ на пытанне «вы гэта прыгатавалі?» будуць ачышчаны. Гэта нельга адмяніць."
+  },
+  "diagValueResponding": {
+    "message": "Адказвае"
+  },
+  "diagValueNotResponding": {
+    "message": "Не адказвае"
+  },
+  "diagValueLoaded": {
+    "message": "Загружана"
+  },
+  "diagValueMissing": {
+    "message": "Адсутнічае"
+  },
+  "diagValueNone": {
+    "message": "Няма"
+  },
+  "diagValueError": {
+    "message": "Памылка: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Адкрыць старонку блакіроўкі"
+  },
+  "diagWorkerDown": {
+    "message": "Фонавая служба FitShield не адказвае, таму нічога не блакіруецца."
+  },
+  "diagAllGood": {
+    "message": "FitShield усталяваны і працуе. Радкі ніжэй паказваюць, што ён робіць зараз."
+  },
+  "diagWorkerDownFix": {
+    "message": "Выключыце FitShield і зноў уключыце яго на старонцы пашырэнняў вашага браўзера. Калі гэта не дапамагло, перазапусціце браўзер."
+  },
+  "diagEngineDown": {
+    "message": "Частка FitShield не загрузілася, таму нічога не будзе блакіравацца."
+  },
+  "diagDetails": {
+    "message": "Падрабязнасці: $1"
+  },
+  "diagChecking": {
+    "message": "Правяраецца…"
+  },
+  "diagNoResult": {
+    "message": "Няма вынікаў."
+  },
+  "diagTestBlocked": {
+    "message": "Сайт «$1» быў бы перапынены — замест яго FitShield паказаў бы старонку блакіроўкі."
+  },
+  "diagTestOpen": {
+    "message": "Сайта «$1» няма ў спісе блакіроўкі — ён адкрыўся б як звычайна."
+  },
+  "diagCheckFailed": {
+    "message": "Не ўдалося праверыць «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Фонавая служба FitShield не адказала: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield адказаў, але дыягностыка няпоўная, таму гэтая старонка не можа пацвердзіць, што ён працуе. Націсніце «Абнавіць», каб паспрабаваць яшчэ раз."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Не ўдалося прачытаць захаваныя налады. Паказаны налады па змаўчанні."
   }
 }
