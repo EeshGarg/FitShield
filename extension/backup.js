@@ -950,7 +950,112 @@
     return importFromTextDetailed(await decryptEnvelope(text, passphrase, options));
   }
 
+  // ---------------------------------------------------------------------------
+  // Portable export: spreadsheet-readable CSV of the user's own data
+  // ---------------------------------------------------------------------------
+  //
+  // Two files, because the two tables have different shapes (one row per day vs
+  // one row per site); a single CSV would need a type column and mostly-empty
+  // cells. A UTF-8 BOM is prepended because Excel otherwise opens UTF-8 as the
+  // legacy ANSI code page and garbles non-ASCII text. Every other reader strips
+  // or tolerates it. Cell text is capped, lone surrogates become U+FFFD, and a
+  // cell that starts with = + - @ TAB or CR gets a leading apostrophe so a
+  // spreadsheet never evaluates it as a formula. Row order is deterministic
+  // (days ascending, sites in stored order). Never throws: malformed or missing
+  // state yields the header row only.
+
+  const CSV_BOM = "\uFEFF";
+  const CSV_MAX_CELL = 4096;
+  const CSV_STAT_COLUMNS = [
+    "interruptions",
+    "left",
+    "continued",
+    "passesUsed",
+    "alternativesViewed",
+    "alternativesSelected",
+    "alternativesMade"
+  ];
+
+  function csvCell(value) {
+    let text = typeof value === "string" ? value : value == null ? "" : String(value);
+    if (text.length > CSV_MAX_CELL) {
+      text = text.slice(0, CSV_MAX_CELL);
+    }
+    text = text.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "\uFFFD");
+    if (/^[=+\-@\t\r]/.test(text)) {
+      text = "'" + text;
+    }
+    return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  function csvTable(header, rows) {
+    return CSV_BOM + [header].concat(rows).map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+  }
+
+  function exportCsv(state) {
+    let source = {};
+    try {
+      source = state && typeof state === "object" ? state : {};
+      if (source.settings && typeof source.settings === "object" && !Array.isArray(source.settings)) {
+        source = source.settings;
+      }
+    } catch (error) {
+      source = {};
+    }
+
+    const historyRows = [];
+    try {
+      const stats = source.stats && typeof source.stats === "object" ? source.stats : {};
+      const seen = new Set();
+      const days = [];
+      (Array.isArray(stats.history) ? stats.history : []).forEach((entry) => {
+        if (!entry || typeof entry !== "object" || typeof entry.day !== "string") {
+          return;
+        }
+        const day = entry.day.slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || seen.has(day)) {
+          return;
+        }
+        seen.add(day);
+        days.push({ day, entry });
+      });
+      days.sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0));
+      days.forEach(({ day, entry }) => {
+        historyRows.push([day].concat(CSV_STAT_COLUMNS.map((key) => {
+          const value = Object.prototype.hasOwnProperty.call(entry, key) ? entry[key] : undefined;
+          // Never recorded stays empty; it is not a measured zero.
+          return typeof value === "number" && Number.isFinite(value) && value >= 0 ? String(Math.floor(value)) : "";
+        })));
+      });
+    } catch (error) {
+      historyRows.length = 0;
+    }
+
+    const siteRows = [];
+    try {
+      (Array.isArray(source.customSites) ? source.customSites : []).forEach((entry) => {
+        const isString = typeof entry === "string";
+        const domain = isString ? entry : entry && typeof entry === "object" ? entry.domain : "";
+        if (typeof domain !== "string" || !domain.trim()) {
+          return;
+        }
+        siteRows.push([domain, !isString && entry.enabled === false ? "false" : "true"]);
+      });
+    } catch (error) {
+      siteRows.length = 0;
+    }
+
+    return {
+      files: {
+        "stats-history.csv": csvTable(["day"].concat(CSV_STAT_COLUMNS), historyRows),
+        "custom-sites.csv": csvTable(["domain", "enabled"], siteRows)
+      }
+    };
+  }
+
   const api = {
+    exportCsv,
+    CSV_STAT_COLUMNS,
     FILE_NAME,
     exportEncrypted,
     decryptEnvelope,
