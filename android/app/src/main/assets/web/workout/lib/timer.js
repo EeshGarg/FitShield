@@ -12,7 +12,8 @@
   // A timer is plain data so it can be persisted: {startedAt, durationMs}
   function start(now, durationMs) { return { startedAt: now, durationMs: clampMs(durationMs) }; }
   function endsAt(t) { return t.startedAt + t.durationMs; }
-  function remainingMs(t, now) { return t ? Math.max(0, endsAt(t) - now) : 0; }
+  // Clamped to [0, durationMs]: a clock set back mid-rest must not show more than the rest itself.
+  function remainingMs(t, now) { return t ? Math.min(clampMs(t.durationMs), Math.max(0, endsAt(t) - now)) : 0; }
   function isDone(t, now) { return !!t && remainingMs(t, now) === 0; }
   // Add (or subtract) time, keeping the original start; never below zero total or above the cap.
   function adjust(t, deltaMs) { return { startedAt: t.startedAt, durationMs: clampMs(t.durationMs + deltaMs) }; }
@@ -21,6 +22,7 @@
     return m + ':' + (r < 10 ? '0' : '') + r;
   }
   // Is the persisted timer worth restoring after a reload? Drop timers that ended long ago.
-  function isStale(t, now, graceMs) { return !t || now - endsAt(t) > (graceMs == null ? 5 * 60 * 1000 : graceMs); }
+  // A start time in the future (clock set back) is stale too.
+  function isStale(t, now, graceMs) { return !t || now < t.startedAt || now - endsAt(t) > (graceMs == null ? 5 * 60 * 1000 : graceMs); }
   return { start: start, endsAt: endsAt, remainingMs: remainingMs, isDone: isDone, adjust: adjust, format: format, isStale: isStale, clampMs: clampMs, MAX_MS: MAX_MS };
 });

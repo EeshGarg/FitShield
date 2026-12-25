@@ -10,7 +10,8 @@
 
   function exportJson(state, now) {
     var s = deps.models.clone(state); s.active = null; // an unfinished workout is not part of a backup
-    return JSON.stringify({ format: FORMAT, exportedAt: now || Date.now(), state: s }, null, 2);
+    delete s.revision; // compact: a pretty-printed export of a large history would exceed the import size cap
+    return JSON.stringify({ format: FORMAT, exportedAt: now || Date.now(), state: s });
   }
 
   // Returns {ok:true, state, notes} or {ok:false, reason}. Never throws, never partially applies.
@@ -33,17 +34,25 @@
   }
 
   // merge: add records whose ids are not already present. replace: take the file's records, keep the active workout.
+  // The result is validated with the same limits as a load (record counts, structure, stored size). If it would not
+  // load back, nothing is applied: {ok:false, reason, state: current, added: 0}.
   function applyImport(current, imported, mode) {
-    if (mode === 'replace') { var r = deps.models.clone(imported); r.active = current.active || null; return { state: r, added: imported.workouts.length }; }
-    var next = deps.models.clone(current), added = 0;
-    function have(list) { var m = {}; list.forEach(function (x) { m[x.id] = true; }); return m; }
-    ['customExercises', 'routines'].forEach(function (k) {
-      var h = have(next[k]); imported[k].forEach(function (x) { if (!h[x.id]) next[k].push(x); });
-    });
-    var h = have(next.workouts);
-    imported.workouts.forEach(function (w) { if (!h[w.id]) { next.workouts.push(w); added++; } });
-    next.workouts.sort(function (a, b) { return a.startedAt - b.startedAt; });
-    return { state: next, added: added };
+    var next, added = 0;
+    if (mode === 'replace') { next = deps.models.clone(imported); next.active = current.active || null; added = imported.workouts.length; }
+    else {
+      next = deps.models.clone(current);
+      var have = function (list) { var m = {}; list.forEach(function (x) { m[x.id] = true; }); return m; };
+      ['customExercises', 'routines'].forEach(function (k) {
+        var h = have(next[k]); imported[k].forEach(function (x) { if (!h[x.id]) next[k].push(x); });
+      });
+      var h = have(next.workouts);
+      imported.workouts.forEach(function (w) { if (!h[w.id]) { next.workouts.push(w); added++; } });
+      next.workouts.sort(function (a, b) { return a.startedAt - b.startedAt; });
+    }
+    var errs = deps.schema.validateState(next);
+    if (errs.length) return { ok: false, reason: 'the combined data would exceed the limits (' + errs[0] + '); nothing was changed', state: current, added: 0 };
+    if (JSON.stringify(next).length > deps.schema.LIMITS.maxStateBytes) return { ok: false, reason: 'the combined data would be too large to store; nothing was changed', state: current, added: 0 };
+    return { ok: true, state: next, added: added };
   }
 
   // Text cells starting with = + - @ tab or CR are prefixed with ' so spreadsheets do not run them as formulas.

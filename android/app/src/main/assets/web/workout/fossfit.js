@@ -37,9 +37,26 @@
   function fmtClock(ms) { var s = Math.floor(Math.max(0, ms) / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (r < 10 ? '0' : '') + r; }
   function w(kg) { return units.format(kg, unit()); }
   function vol(kg) { return Math.round(units.fromKg(kg, unit())).toLocaleString() + ' ' + unit(); }
+  // Another window saved since this one loaded: keep their copy verbatim, load it, add everything this window has that
+  // theirs lacks (by id), and keep this window's live workout. Their live workout, if different, stays in the saved copy.
+  function resolveConflict() {
+    var ours = S;
+    if (!store.snapshot('.other-window')) return { ok: false, reason: 'could not back up the other window\'s data' };
+    var l = store.load(); if (!l.ok) return { ok: false, reason: l.reason };
+    var mine = models.clone(ours); mine.active = null;
+    var m = port.applyImport(l.state, mine, 'merge'); if (!m.ok) return { ok: false, reason: m.reason };
+    var merged = m.state;
+    merged.settings = models.clone(ours.settings); // the window being used right now decides settings
+    if (ours.active) merged.active = ours.active;
+    S = merged;
+    var r = store.save(S);
+    if (r.ok) { banner('ok', t('mergedElsewhere')); announce(t('mergedElsewhere')); }
+    return r;
+  }
   function save() {
     if (!S) return false;
     var r = store.save(S);
+    if (!r.ok && r.code === 'conflict') r = resolveConflict();
     if (!r.ok) { banner('err', t('saveFailed', { reason: r.reason })); return false; }
     if (!$banner.hidden && $banner.className.indexOf('err') !== -1) banner('', '');
     return true;
@@ -398,8 +415,10 @@
     var res = port.parseImport(text);
     if (!res.ok) { banner('err', t('importFail', { reason: res.reason })); return; }
     var run = function () {
+      var out = port.applyImport(S, res.state, mode);
+      if (!out.ok) { banner('err', t('importFail', { reason: out.reason })); announce(t('importFail', { reason: out.reason })); return; }
       if (!store.snapshot('.pre-import')) { banner('err', t('importFail', { reason: 'could not back up current data' })); return; }
-      var out = port.applyImport(S, res.state, mode), before = S; S = out.state;
+      var before = S; S = out.state;
       if (!save()) { S = before; return; }
       banner('ok', t('importOk', { n: out.added })); announce(t('importOk', { n: out.added })); render();
     };
@@ -571,6 +590,16 @@
     if (S && S.active) ui.view = 'workout';
     if (hasHistory && typeof history.replaceState === 'function') { try { history.replaceState({ fx: ui.view }, ''); histView = ui.view; } catch (e) { /* not available */ } }
     render();
+  }
+  // Another window changed the stored data. With no workout running here, reload it; with one running, say so and let the
+  // next save merge (save() resolves the conflict without discarding either side's workout).
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('storage', function (ev) {
+      if (!S || (ev && ev.key && ev.key !== WK.storage.KEY)) return;
+      if (S.active) { banner('ok', t('updatedElsewhere')); announce(t('updatedElsewhere')); return; }
+      var l = store.load();
+      if (l.ok) { S = l.state; banner('ok', t('updatedElsewhere')); render(); }
+    });
   }
   api.state = function () { return S; };
   boot();

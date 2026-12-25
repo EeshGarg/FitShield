@@ -9,7 +9,7 @@
   'use strict';
   var CURRENT_VERSION = 1;
   var SET_TYPES = ['normal', 'warmup', 'drop', 'failure'];
-  var LIMITS = { workouts: 5000, routines: 500, customExercises: 1000, entries: 100, sets: 200, items: 100, str: 200, note: 2000, maxKg: 2000, maxReps: 1000, maxTs: 4102444800000, maxJsonBytes: 8 * 1024 * 1024 };
+  var LIMITS = { workouts: 5000, routines: 500, customExercises: 1000, entries: 100, sets: 200, items: 100, str: 200, note: 2000, maxKg: 2000, maxReps: 1000, maxTs: 4102444800000, maxJsonBytes: 8 * 1024 * 1024, maxStateBytes: 8 * 1024 * 1024 - 4096 };
   var ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
   var BAD_KEYS = ['__proto__', 'constructor', 'prototype'];
 
@@ -77,7 +77,8 @@
     var errs = [];
     if (!isObj(st)) return ['state must be an object'];
     if (hasBadKey(st, 0)) return ['forbidden key (__proto__/constructor/prototype) or nesting too deep'];
-    onlyKeys(st, ['schemaVersion', 'settings', 'customExercises', 'routines', 'workouts', 'active'], 'state', errs);
+    onlyKeys(st, ['schemaVersion', 'revision', 'settings', 'customExercises', 'routines', 'workouts', 'active'], 'state', errs);
+    if (st.revision != null && !isInt(st.revision, 0, 9007199254740991)) errs.push('revision must be a non-negative integer');
     if (st.schemaVersion !== CURRENT_VERSION) errs.push('unsupported schemaVersion');
     if (!isObj(st.settings)) errs.push('settings must be an object');
     else {
