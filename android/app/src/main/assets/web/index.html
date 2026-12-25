@@ -105,6 +105,7 @@
     <h1 data-i18n="appName">FitShield</h1>
     <span class="badge" data-i18n="androidPreviewBadge">Android preview</span>
   </header>
+  <main>
   <!--
     Not appDescription: that is the EXTENSION's store description and opens with
     "FitShield browser extension", which the APK is not. It rendered on the
@@ -249,7 +250,7 @@
     </div>
     <details style="margin-top:8px"><summary class="muted" style="font-size:.9rem" data-i18n="androidChooseAppsHeading">Choose specific apps</summary><div class="body">
       <p class="note" data-i18n="androidChooseAppsNote">Turn individual apps off even if their category is on.</p>
-      <input id="appSearch" type="text" placeholder="Search apps…" data-i18n-placeholder="androidSearchApps">
+      <input id="appSearch" type="text" data-i18n-aria-label="androidSearchApps" placeholder="Search apps…" data-i18n-placeholder="androidSearchApps">
       <ul class="list" id="appList"></ul>
     </div></details>
   </div></details>
@@ -291,7 +292,7 @@
     every language, English included. `alternativesBrowseHeading` now exists.
   -->
   <details class="panel"><summary data-i18n="alternativesBrowseHeading">Alternatives</summary><div class="body">
-    <input id="recipeSearch" type="text" placeholder="Search alternatives…" data-i18n-placeholder="androidSearchAlternatives">
+    <input id="recipeSearch" type="text" data-i18n-aria-label="androidSearchAlternatives" placeholder="Search alternatives…" data-i18n-placeholder="androidSearchAlternatives">
     <p class="note" id="recipeCount"></p>
     <div id="recipeList"></div>
   </div></details>
@@ -299,7 +300,7 @@
   <!-- Language -->
   <details class="panel"><summary data-i18n="languageHeading">Language</summary><div class="body">
     <p class="note" data-i18n="androidLanguageHint">Choose the language FitShield uses.</p>
-    <input id="langSearch" type="text" data-i18n-placeholder="languageSearchPlaceholder" placeholder="Search languages…">
+    <input id="langSearch" type="text" data-i18n-aria-label="languageSearchPlaceholder" data-i18n-placeholder="languageSearchPlaceholder" placeholder="Search languages…">
     <ul class="list" id="langResults"></ul>
   </div></details>
 
@@ -370,6 +371,8 @@
     <p data-i18n="supportFooterText">If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blocklists and docs moving.</p>
     <button class="bmc" id="bmcBtn"><span aria-hidden="true">☕</span><span data-i18n="bmcAlt">Buy Me a Coffee</span></button>
   </div>
+
+  </main>
 
   <footer><span id="footerVersion"></span> · <span data-i18n="androidFooterTail">Local-only · Android preview</span></footer>
 
