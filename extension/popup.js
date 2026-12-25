@@ -792,7 +792,7 @@ async function copyRecap() {
   const ok = await writeClipboardText(buildRecapText(currentRecap), typeof navigator !== "undefined" ? navigator : null, document);
   popupRecapNotice.textContent = ok
     ? recapLabel("reportCopied", "Copied. Nothing has been sent \u2014 paste it wherever you want to.")
-    : recapLabel("reportCopyFailed", "Could not reach the clipboard. Select the figures above and copy them.");
+    : recapLabel("popupRecapCopyFailed", "Could not copy the recap. Select the figures above and copy them.");
   popupRecapNotice.classList.toggle("is-error", !ok);
 }
 

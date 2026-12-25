@@ -1033,5 +1033,8 @@
   },
   "androidRecapCopy": {
     "message": "සාරාංශය පිටපත් කරන්න"
+  },
+  "popupRecapCopyFailed": {
+    "message": "සාරාංශය පිටපත් කළ නොහැකි විය. ඉහත සංඛ්‍යා තෝරා පිටපත් කරන්න."
   }
 }

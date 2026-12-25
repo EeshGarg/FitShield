@@ -772,5 +772,8 @@
   },
   "androidRecapCopy": {
     "message": "Özeti kopyala"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Özet kopyalanamadı. Yukarıdaki rakamları seçip kopyalayın."
   }
 }

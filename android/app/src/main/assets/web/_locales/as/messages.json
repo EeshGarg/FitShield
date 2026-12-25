@@ -1006,5 +1006,8 @@
   },
   "androidRecapCopy": {
     "message": "সাৰাংশ কপি কৰক"
+  },
+  "popupRecapCopyFailed": {
+    "message": "সারাংশ কপি কৰিব নোৱাৰিলোঁ। ওপৰৰ সংখ্যাবোৰ বাছনি কৰি কপি কৰক।"
   }
 }

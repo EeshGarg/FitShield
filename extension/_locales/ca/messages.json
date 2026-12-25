@@ -772,5 +772,8 @@
   },
   "androidRecapCopy": {
     "message": "Copia el resum"
+  },
+  "popupRecapCopyFailed": {
+    "message": "No s'ha pogut copiar el resum. Seleccioneu les xifres de dalt i copieu-les."
   }
 }

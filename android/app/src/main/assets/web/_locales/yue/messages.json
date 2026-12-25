@@ -850,5 +850,8 @@
   },
   "androidRecapCopy": {
     "message": "複製摘要"
+  },
+  "popupRecapCopyFailed": {
+    "message": "複製唔到摘要。請揀選上面嘅數字再自行複製。"
   }
 }

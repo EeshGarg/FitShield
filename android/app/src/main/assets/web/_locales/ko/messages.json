@@ -856,5 +856,8 @@
   },
   "androidRecapCopy": {
     "message": "요약 복사"
+  },
+  "popupRecapCopyFailed": {
+    "message": "요약을 복사하지 못했습니다. 위의 수치를 선택해 복사하세요."
   }
 }

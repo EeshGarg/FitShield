@@ -850,5 +850,8 @@
   },
   "androidRecapCopy": {
     "message": "คัดลอกสรุป"
+  },
+  "popupRecapCopyFailed": {
+    "message": "คัดลอกสรุปไม่ได้ เลือกตัวเลขด้านบนแล้วคัดลอกด้วยตนเอง"
   }
 }

@@ -775,5 +775,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopírovat přehled"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Souhrn se nepodařilo zkopírovat. Vyberte čísla výše a zkopírujte je."
   }
 }

@@ -1027,5 +1027,8 @@
   },
   "androidRecapCopy": {
     "message": "ማጠቃለያውን ቅዳ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "ማጠቃለያውን መቅዳት አልተቻለም። ከላይ ያሉትን አሃዞች ይምረጡና ይቅዱ።"
   }
 }

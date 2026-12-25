@@ -994,5 +994,8 @@
   },
   "androidRecapCopy": {
     "message": "ສຳເນົາສະຫຼຸບ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "ບໍ່ສາມາດສຳເນົາບົດສະຫຼຸບໄດ້. ເລືອກຕົວເລກຂ້າງເທິງ ແລ້ວສຳເນົາ."
   }
 }

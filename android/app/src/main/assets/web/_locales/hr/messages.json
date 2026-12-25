@@ -775,5 +775,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopiraj sažetak"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Sažetak nije moguće kopirati. Odaberite brojke iznad i kopirajte ih."
   }
 }

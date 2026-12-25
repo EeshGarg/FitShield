@@ -847,5 +847,8 @@
   },
   "androidRecapCopy": {
     "message": "ਸਾਰ ਕਾਪੀ ਕਰੋ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "ਸਾਰਾਂਸ਼ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਉੱਪਰ ਦਿੱਤੇ ਅੰਕੜੇ ਚੁਣੋ ਅਤੇ ਕਾਪੀ ਕਰੋ।"
   }
 }

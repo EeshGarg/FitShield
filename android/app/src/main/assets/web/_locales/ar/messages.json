@@ -1042,5 +1042,8 @@
   },
   "androidRecapCopy": {
     "message": "نسخ الملخص"
+  },
+  "popupRecapCopyFailed": {
+    "message": "تعذّر نسخ الملخص. حدّد الأرقام أعلاه وانسخها."
   }
 }

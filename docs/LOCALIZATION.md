@@ -333,7 +333,7 @@ transcription can go stale. If the two disagree, the tool is right — and the
 number to quote anywhere else (a store listing, a release note, a README badge)
 is the tool's, not this one's.
 
-After the honesty pass: **760 English keys across 83 locales**. No locale but
+After the honesty pass: **761 English keys across 83 locales**. No locale but
 English is complete. The other 82 (the non-English locales) sit between **30% and 45%**, median 36%,
 averaging 280 translated and 462 untranslated each — 37,922 untranslated strings
 across the corpus, every one of which renders in English. **405** of the English

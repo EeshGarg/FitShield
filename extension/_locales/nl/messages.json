@@ -769,5 +769,8 @@
   },
   "androidRecapCopy": {
     "message": "Overzicht kopiëren"
+  },
+  "popupRecapCopyFailed": {
+    "message": "De samenvatting kon niet worden gekopieerd. Selecteer de cijfers hierboven en kopieer ze."
   }
 }

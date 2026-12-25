@@ -769,5 +769,8 @@
   },
   "androidRecapCopy": {
     "message": "Copiar resumo"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Não foi possível copiar o resumo. Selecione os números acima e copie-os."
   }
 }

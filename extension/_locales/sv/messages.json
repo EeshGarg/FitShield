@@ -781,5 +781,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopiera sammanfattning"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Sammanfattningen kunde inte kopieras. Markera siffrorna ovan och kopiera dem."
   }
 }

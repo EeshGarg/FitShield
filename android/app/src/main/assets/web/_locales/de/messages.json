@@ -1051,5 +1051,8 @@
   },
   "androidRecapCopy": {
     "message": "Rückblick kopieren"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Die Zusammenfassung konnte nicht kopiert werden. Markiere die Zahlen oben und kopiere sie."
   }
 }

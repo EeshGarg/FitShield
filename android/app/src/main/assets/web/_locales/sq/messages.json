@@ -775,5 +775,8 @@
   },
   "androidRecapCopy": {
     "message": "Kopjo përmbledhjen"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Përmbledhja nuk u kopjua dot. Zgjidhni shifrat më sipër dhe kopjojini."
   }
 }

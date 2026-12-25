@@ -781,5 +781,8 @@
   },
   "androidRecapCopy": {
     "message": "Ikkopja s-sommarju"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Ma setgħetx tinkopja r-rikapitulazzjoni. Agħżel iċ-ċifri ta' hawn fuq u kopjahom."
   }
 }

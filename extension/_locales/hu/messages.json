@@ -772,5 +772,8 @@
   },
   "androidRecapCopy": {
     "message": "Összegzés másolása"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Az összesítést nem sikerült másolni. Jelölje ki a fenti számokat, és másolja ki őket."
   }
 }

@@ -2552,5 +2552,8 @@
   "androidRecapCopy": {
     "message": "Copy recap",
     "description": "Android WebView UI string. Button that copies the weekly recap to the clipboard as text."
+  },
+  "popupRecapCopyFailed": {
+    "message": "Could not copy the recap. Select the figures above and copy them."
   }
 }

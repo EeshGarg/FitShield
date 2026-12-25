@@ -1042,5 +1042,8 @@
   },
   "androidRecapCopy": {
     "message": "Sao chép bản tóm tắt"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Không thể sao chép bản tóm tắt. Hãy chọn các số liệu ở trên rồi sao chép."
   }
 }

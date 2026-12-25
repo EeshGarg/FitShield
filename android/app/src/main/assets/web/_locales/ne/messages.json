@@ -1027,5 +1027,8 @@
   },
   "androidRecapCopy": {
     "message": "सारांश कपी गर्नुहोस्"
+  },
+  "popupRecapCopyFailed": {
+    "message": "सारांश कपी गर्न सकिएन। माथिका अङ्कहरू छनोट गरी कपी गर्नुहोस्।"
   }
 }

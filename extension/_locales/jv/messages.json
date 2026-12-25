@@ -997,5 +997,8 @@
   },
   "androidRecapCopy": {
     "message": "Salin ringkesan"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Rekap ora bisa disalin. Pilih angka ing ndhuwur terus salinen."
   }
 }

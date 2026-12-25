@@ -1039,5 +1039,8 @@
   },
   "androidRecapCopy": {
     "message": "Xulosani nusxalash"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Xulosani nusxalab bo‘lmadi. Yuqoridagi raqamlarni belgilab, nusxalang."
   }
 }
