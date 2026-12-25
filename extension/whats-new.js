@@ -93,7 +93,8 @@ function applyAccentContrast(root, theme) {
 }
 
 function applyTheme(theme = {}) {
-  const merged = { ...DEFAULT_THEME, ...theme };
+  const core = typeof FitShieldCore !== "undefined" ? FitShieldCore : null;
+  const merged = { ...DEFAULT_THEME, ...(core && core.normalizeTheme ? core.normalizeTheme(theme) : theme) };
   const root = document.documentElement;
   root.style.setProperty("--bg", merged.bg);
   root.style.setProperty("--panel", merged.panel);

@@ -250,7 +250,8 @@ function applyAccentContrast(root, theme) {
 }
 
 function applyTheme(theme, options) {
-  const merged = { ...DEFAULT_THEME, ...(theme || {}) };
+  const engine = typeof FitShieldCore !== "undefined" ? FitShieldCore : null;
+  const merged = { ...DEFAULT_THEME, ...(engine && engine.normalizeTheme ? engine.normalizeTheme(theme) : (theme || {})) };
   const root = document.documentElement;
 
   root.style.setProperty("--bg", merged.bg);

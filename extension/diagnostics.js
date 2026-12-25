@@ -409,6 +409,8 @@ function applyTheme(theme, themeMode) {
     resolved = { ...resolved, ...core.THEME_MODE_PRESETS[core.resolveThemeMode(themeMode, prefersLight)] };
   }
 
+  if (core && core.normalizeTheme) { resolved = core.normalizeTheme(resolved); }
+
   const root = document.documentElement;
   const map = { bg: "--bg", panel: "--panel", border: "--border", text: "--text", muted: "--muted", accent: "--accent" };
 
