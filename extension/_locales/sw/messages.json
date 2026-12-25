@@ -1036,5 +1036,14 @@
   },
   "backupEncryptToggle": {
     "message": "Simba nakala hii ya akiba kwa kaulisiri"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Thibitisha kaulisiri"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kaulisiri hizo mbili hazilingani."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Kaulisiri hiyo ina herufi ambayo haiwezi kusimbwa. Tumia kaulisiri tofauti."
   }
 }

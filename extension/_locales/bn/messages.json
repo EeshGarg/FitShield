@@ -1021,5 +1021,14 @@
   },
   "backupEncryptToggle": {
     "message": "একটি পাসফ্রেজ দিয়ে এই ব্যাকআপ এনক্রিপ্ট করুন"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "পাসফ্রেজ নিশ্চিত করুন"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "দুটি পাসফ্রেজ মেলেনি।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ওই পাসফ্রেজে এমন একটি অক্ষর আছে যা এনকোড করা যায় না। অন্য একটি পাসফ্রেজ ব্যবহার করুন।"
   }
 }

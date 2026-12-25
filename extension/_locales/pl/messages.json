@@ -760,5 +760,14 @@
   },
   "backupEncryptToggle": {
     "message": "Zaszyfruj tę kopię zapasową frazą hasła"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potwierdź frazę hasła"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obie frazy hasła nie są takie same."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ta fraza hasła zawiera znak, którego nie można zakodować. Użyj innej frazy hasła."
   }
 }

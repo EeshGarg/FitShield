@@ -760,5 +760,14 @@
   },
   "backupEncryptToggle": {
     "message": "Criptigh an cúltaca seo le pasfhrása"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Deimhnigh an pasfhrása"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Ní hionann an dá phasfhrása."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Tá carachtar sa phasfhrása sin nach féidir a ionchódú. Úsáid pasfhrása eile."
   }
 }

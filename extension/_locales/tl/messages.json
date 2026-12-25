@@ -1012,5 +1012,14 @@
   },
   "backupEncryptToggle": {
     "message": "I-encrypt ang backup na ito gamit ang passphrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Kumpirmahin ang passphrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Hindi magkatugma ang dalawang passphrase."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "May character ang passphrase na iyon na hindi ma-encode. Gumamit ng ibang passphrase."
   }
 }

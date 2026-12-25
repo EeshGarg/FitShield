@@ -766,5 +766,14 @@
   },
   "backupEncryptToggle": {
     "message": "Ikkripta dan il-backup b'passphrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Ikkonferma l-passphrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Iż-żewġ passphrases ma jaqblux."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Dik il-passphrase fiha karattru li ma jistax jiġi kodifikat. Uża passphrase differenti."
   }
 }

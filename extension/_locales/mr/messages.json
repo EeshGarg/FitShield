@@ -1024,5 +1024,14 @@
   },
   "backupEncryptToggle": {
     "message": "हा बॅकअप पासफ्रेजने एन्क्रिप्ट करा"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "पासफ्रेजची पुष्टी करा"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "दोन्ही पासफ्रेज जुळत नाहीत."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "त्या पासफ्रेजमध्ये एन्कोड करता न येणारे अक्षर आहे. वेगळा पासफ्रेज वापरा."
   }
 }

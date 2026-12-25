@@ -697,5 +697,14 @@
   },
   "backupEncryptToggle": {
     "message": "Зашифровать эту резервную копию парольной фразой"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Подтвердите парольную фразу"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Две парольные фразы не совпадают."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Эта парольная фраза содержит символ, который нельзя закодировать. Используйте другую парольную фразу."
   }
 }

@@ -844,5 +844,14 @@
   },
   "backupEncryptToggle": {
     "message": "パスフレーズでこのバックアップを暗号化する"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "パスフレーズの確認"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "2 つのパスフレーズが一致しません。"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "そのパスフレーズには、エンコードできない文字が含まれています。別のパスフレーズを使用してください。"
   }
 }

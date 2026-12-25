@@ -760,5 +760,14 @@
   },
   "backupEncryptToggle": {
     "message": "Šifriraj ovu sigurnosnu kopiju zaporkom"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potvrdite zaporku"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dvije zaporke se ne podudaraju."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ta zaporka sadrži znak koji se ne može kodirati. Upotrijebite drugu zaporku."
   }
 }

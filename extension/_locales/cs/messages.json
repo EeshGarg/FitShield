@@ -760,5 +760,14 @@
   },
   "backupEncryptToggle": {
     "message": "Zašifrovat tuto zálohu přístupovou frází"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potvrďte přístupovou frázi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obě přístupové fráze se neshodují."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Tato přístupová fráze obsahuje znak, který nelze zakódovat. Použijte jinou přístupovou frázi."
   }
 }

@@ -835,5 +835,14 @@
   },
   "backupEncryptToggle": {
     "message": "用密語句加密呢個備份"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "確認密語句"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "兩個密語句唔一致。"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "嗰個密語句有個字元冇辦法編碼。請用另一個密語句。"
   }
 }

@@ -982,5 +982,14 @@
   },
   "backupEncryptToggle": {
     "message": "Enkripsi serep iki nganggo frasa sandi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmasi frasa sandi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Rong frasa sandi ora padha."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa sandi iku ngemot karakter sing ora bisa dienkode. Gunakna frasa sandi liyane."
   }
 }

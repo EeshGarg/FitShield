@@ -757,5 +757,14 @@
   },
   "backupEncryptToggle": {
     "message": "Užšifruoti šią atsarginę kopiją slaptažodžio fraze"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Patvirtinkite slaptažodžio frazę"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dvi slaptažodžio frazės nesutampa."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Šioje slaptažodžio frazėje yra simbolis, kurio negalima užkoduoti. Naudokite kitą slaptažodžio frazę."
   }
 }

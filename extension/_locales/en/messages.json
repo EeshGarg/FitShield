@@ -2532,5 +2532,17 @@
   "backupEncryptToggle": {
     "message": "Encrypt this backup with a passphrase",
     "description": "Checkbox label on the export form: encrypt the backup with a passphrase."
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirm passphrase",
+    "description": "Label of the second passphrase field on export, used to catch typos. Same word for passphrase as backupPassphraseLabel."
+  },
+  "backupError_passphraseMismatch": {
+    "message": "The two passphrases do not match.",
+    "description": "Validation message: the passphrase and its confirmation differ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "That passphrase contains a character that cannot be encoded. Use a different passphrase.",
+    "description": "Validation message: the passphrase has a character the encoder rejects (for example an unpaired surrogate). Ask for a different passphrase."
   }
 }

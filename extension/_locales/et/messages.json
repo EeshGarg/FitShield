@@ -757,5 +757,14 @@
   },
   "backupEncryptToggle": {
     "message": "Krüpti see varukoopia paroolifraasiga"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Kinnitage paroolifraas"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kaks paroolifraasi ei ühti."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "See paroolifraas sisaldab märki, mida ei saa kodeerida. Kasutage teist paroolifraasi."
   }
 }

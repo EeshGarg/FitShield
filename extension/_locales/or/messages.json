@@ -931,5 +931,14 @@
   },
   "backupEncryptToggle": {
     "message": "ଏହି ବ୍ୟାକଅପ୍‌କୁ ପାସଫ୍ରେଜ୍ ସହିତ ଏନକ୍ରିପ୍ଟ କରନ୍ତୁ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ପାସଫ୍ରେଜ୍ ନିଶ୍ଚିତ କରନ୍ତୁ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ଦୁଇଟି ପାସଫ୍ରେଜ୍ ମେଳ ଖାଉନାହିଁ।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ସେହି ପାସଫ୍ରେଜ୍‌ରେ ଏନକୋଡ୍ କରାଯାଇପାରିବ ନାହିଁ ଏପରି ଏକ ଅକ୍ଷର ଅଛି। ଅନ୍ୟ ଏକ ପାସଫ୍ରେଜ୍ ବ୍ୟବହାର କରନ୍ତୁ।"
   }
 }

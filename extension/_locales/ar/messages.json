@@ -1027,5 +1027,14 @@
   },
   "backupEncryptToggle": {
     "message": "تشفير هذه النسخة الاحتياطية بعبارة مرور"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "تأكيد عبارة المرور"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "عبارتا المرور غير متطابقتين."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "عبارة المرور هذه تحتوي على حرف لا يمكن ترميزه. استخدم عبارة مرور مختلفة."
   }
 }

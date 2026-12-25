@@ -976,5 +976,14 @@
   },
   "backupEncryptToggle": {
     "message": "دا بیکاپ د پاسفریز سره کوډ کړئ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "پاسفریز تایید کړئ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دوه پاسفریزونه سره نه برابرېږي."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "په دې پاسفریز کې یو توری شته چې کوډ نه شي کېدای. بل پاسفریز وکاروئ."
   }
 }

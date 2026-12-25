@@ -1000,5 +1000,14 @@
   },
   "backupEncryptToggle": {
     "message": "Bu ätiýaçlyk nusgany parol sözlemi bilen şifrle"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Parol sözlemini tassyklaň"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Iki parol sözlemi gabat gelmeýär."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ol parol sözlemi kodlanyp bolmaýan nyşan öz içine alýar. Başga parol sözlemini ulanyň."
   }
 }

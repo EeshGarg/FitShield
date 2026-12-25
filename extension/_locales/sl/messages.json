@@ -760,5 +760,14 @@
   },
   "backupEncryptToggle": {
     "message": "Šifriraj to varnostno kopijo z geslom (frazo)"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potrdite geslo (frazo)"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obe gesli (frazi) se ne ujemata."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "To geslo (fraza) vsebuje znak, ki ga ni mogoče kodirati. Uporabite drugo geslo (frazo)."
   }
 }

@@ -1024,5 +1024,14 @@
   },
   "backupEncryptToggle": {
     "message": "ಈ ಬ್ಯಾಕಪ್ ಅನ್ನು ಪಾಸ್‌ಫ್ರೇಸ್‌ನಿಂದ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ಪಾಸ್‌ಫ್ರೇಸ್ ಖಚಿತಪಡಿಸಿ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ಎರಡೂ ಪಾಸ್‌ಫ್ರೇಸ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ಆ ಪಾಸ್‌ಫ್ರೇಸ್‌ನಲ್ಲಿ ಎನ್‌ಕೋಡ್ ಮಾಡಲಾಗದ ಅಕ್ಷರವಿದೆ. ಬೇರೆ ಪಾಸ್‌ಫ್ರೇಸ್ ಬಳಸಿ."
   }
 }

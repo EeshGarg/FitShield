@@ -1012,5 +1012,14 @@
   },
   "backupEncryptToggle": {
     "message": "यो ब्याकअप पासफ्रेजले इन्क्रिप्ट गर्नुहोस्"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "पासफ्रेज पुष्टि गर्नुहोस्"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "दुईवटा पासफ्रेज मिलेनन्।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "त्यो पासफ्रेजमा इन्कोड गर्न नमिल्ने अक्षर छ। अर्को पासफ्रेज प्रयोग गर्नुहोस्।"
   }
 }

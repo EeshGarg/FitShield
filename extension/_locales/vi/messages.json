@@ -1027,5 +1027,14 @@
   },
   "backupEncryptToggle": {
     "message": "Mã hóa bản sao lưu này bằng cụm mật khẩu"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Xác nhận cụm mật khẩu"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Hai cụm mật khẩu không khớp."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Cụm mật khẩu đó chứa một ký tự không thể mã hóa. Hãy dùng cụm mật khẩu khác."
   }
 }

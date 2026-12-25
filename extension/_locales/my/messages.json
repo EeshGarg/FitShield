@@ -958,5 +958,14 @@
   },
   "backupEncryptToggle": {
     "message": "ဤအရန်ကူးမှုကို စကားဝှက်စာပိုဒ်ဖြင့် ကုဒ်ဝှက်ရန်"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "စကားဝှက်စာပိုဒ်ကို အတည်ပြုပါ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "စကားဝှက်စာပိုဒ် နှစ်ခု မကိုက်ညီပါ။"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ထိုစကားဝှက်စာပိုဒ်တွင် ကုဒ်သွင်း၍ မရသော စာလုံးပါနေသည်။ အခြားစကားဝှက်စာပိုဒ်တစ်ခု သုံးပါ။"
   }
 }

@@ -760,5 +760,14 @@
   },
   "backupEncryptToggle": {
     "message": "Enkripto këtë kopje rezervë me një frazëkalim"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmo frazëkalimin"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dy frazëkalimet nuk përputhen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ai frazëkalim përmban një karakter që nuk mund të kodohet. Përdor një frazëkalim tjetër."
   }
 }

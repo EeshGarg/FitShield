@@ -1024,5 +1024,14 @@
   },
   "backupEncryptToggle": {
     "message": "Sulitkan sandaran ini dengan frasa laluan"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Sahkan frasa laluan"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kedua-dua frasa laluan tidak sepadan."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa laluan itu mengandungi aksara yang tidak boleh dikodkan. Gunakan frasa laluan lain."
   }
 }

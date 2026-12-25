@@ -757,5 +757,14 @@
   },
   "backupEncryptToggle": {
     "message": "Xifra aquesta còpia de seguretat amb una frase de contrasenya"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmeu la frase de contrasenya"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Les dues frases de contrasenya no coincideixen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Aquesta frase de contrasenya conté un caràcter que no es pot codificar. Useu una altra frase de contrasenya."
   }
 }

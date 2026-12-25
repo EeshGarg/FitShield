@@ -757,5 +757,14 @@
   },
   "backupEncryptToggle": {
     "message": "Enkripteer hierdie rugsteun met 'n wagfrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bevestig wagfrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Die twee wagfrases stem nie ooreen nie."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Daardie wagfrase bevat 'n karakter wat nie gekodeer kan word nie. Gebruik 'n ander wagfrase."
   }
 }

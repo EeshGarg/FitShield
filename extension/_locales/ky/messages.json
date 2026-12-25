@@ -1021,5 +1021,14 @@
   },
   "backupEncryptToggle": {
     "message": "Бул резервдик көчүрмөнү сырсөз айкашы менен шифрлөө"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Сырсөз айкашын ырастаңыз"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Эки сырсөз айкашы дал келген жок."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Бул сырсөз айкашында коддоого мүмкүн болбогон белги бар. Башка сырсөз айкашын колдонуңуз."
   }
 }

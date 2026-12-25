@@ -754,5 +754,14 @@
   },
   "backupEncryptToggle": {
     "message": "Cifrar esta cópia de segurança com uma frase secreta"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmar frase secreta"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "As duas frases secretas não coincidem."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Essa frase secreta contém um carater que não pode ser codificado. Utilize outra frase secreta."
   }
 }

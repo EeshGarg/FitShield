@@ -991,5 +991,14 @@
   },
   "backupEncryptToggle": {
     "message": "এই বেকআপ এটা পাছফ্ৰেজেৰে এনক্ৰিপ্ট কৰক"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "পাছফ্ৰেজ নিশ্চিত কৰক"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "দুটা পাছফ্ৰেজ মিলা নাই।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "সেই পাছফ্ৰেজত এনকোড কৰিব নোৱাৰা এটা আখৰ আছে। এটা পৃথক পাছফ্ৰেজ ব্যৱহাৰ কৰক।"
   }
 }

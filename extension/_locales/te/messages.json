@@ -1021,5 +1021,14 @@
   },
   "backupEncryptToggle": {
     "message": "ఈ బ్యాకప్‌ను పాస్‌ఫ్రేజ్‌తో ఎన్‌క్రిప్ట్ చేయండి"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "పాస్‌ఫ్రేజ్‌ను నిర్ధారించండి"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "రెండు పాస్‌ఫ్రేజ్‌లు సరిపోలడం లేదు."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ఆ పాస్‌ఫ్రేజ్‌లో ఎన్‌కోడ్ చేయలేని అక్షరం ఉంది. వేరే పాస్‌ఫ్రేజ్‌ను ఉపయోగించండి."
   }
 }
