@@ -1064,6 +1064,30 @@ clearBlocklistSearchButton.addEventListener("click", () => {
   }
 });
 
+// Brand toggles rebuild the disabled list from STORAGE at click time and change
+// only this brand, so a brand disabled in another tab is not re-enabled.
+async function saveBrandToggle(storageKey, siteKey, enabled) {
+  let current;
+  try {
+    const stored = await chrome.storage.local.get([storageKey]);
+    current = Array.isArray(stored[storageKey]) ? stored[storageKey].filter((k) => typeof k === "string") : [];
+  } catch (error) {
+    console.error("Failed to read settings:", error);
+    await loadBlocklist();
+    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    return;
+  }
+
+  const disabled = new Set(current);
+  if (enabled) {
+    disabled.delete(siteKey);
+  } else {
+    disabled.add(siteKey);
+  }
+
+  await saveSettings({ [storageKey]: Array.from(disabled) });
+}
+
 deliveryList.addEventListener("change", async (event) => {
   const input = event.target.closest("input[data-category='delivery']");
 
@@ -1071,13 +1095,7 @@ deliveryList.addEventListener("change", async (event) => {
     return;
   }
 
-  const deliverySites = latestBlockState.deliverySites.map((site) =>
-    site.key === input.dataset.key ? { ...site, enabled: input.checked } : site
-  );
-
-  await saveSettings({
-    disabledDeliverySiteKeys: getDisabledKeys(deliverySites)
-  });
+  await saveBrandToggle("disabledDeliverySiteKeys", input.dataset.key, input.checked);
 });
 
 fastFoodList.addEventListener("change", async (event) => {
@@ -1087,13 +1105,7 @@ fastFoodList.addEventListener("change", async (event) => {
     return;
   }
 
-  const fastFoodSites = latestBlockState.fastFoodSites.map((site) =>
-    site.key === input.dataset.key ? { ...site, enabled: input.checked } : site
-  );
-
-  await saveSettings({
-    disabledFastFoodSiteKeys: getDisabledKeys(fastFoodSites)
-  });
+  await saveBrandToggle("disabledFastFoodSiteKeys", input.dataset.key, input.checked);
 });
 
 // The custom list is rebuilt from STORAGE inside each handler, never from the
@@ -1224,7 +1236,7 @@ i18nReady.then(loadBlocklist);
 // A site added from the popup (or another Settings tab) appears here without a reload.
 if (chrome.storage && chrome.storage.onChanged) {
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && changes.customSites) {
+    if (area === "local" && (changes.customSites || changes.disabledDeliverySiteKeys || changes.disabledFastFoodSiteKeys)) {
       loadBlocklist();
     }
   });
@@ -2409,9 +2421,17 @@ const factoryResetButton = document.getElementById("factoryReset");
 const resetNotice = document.getElementById("resetNotice");
 
 // Show the modal and resolve true (confirm) or false (cancel / Escape / backdrop).
+let cancelOpenConfirm = null;
+
 function confirmAction(message) {
   if (!confirmOverlay || !confirmMessageEl) {
     return Promise.resolve(false);
+  }
+
+  // A dialog already open is cancelled first, so one Confirm click can only run
+  // the action whose message is on screen, never a stale earlier one too.
+  if (cancelOpenConfirm) {
+    cancelOpenConfirm();
   }
 
   return new Promise((resolve) => {
@@ -2429,6 +2449,7 @@ function confirmAction(message) {
     confirmCancelButton.focus();
 
     const cleanup = (result) => {
+      cancelOpenConfirm = null;
       confirmOverlay.hidden = true;
       confirmOkButton.removeEventListener("click", onOk);
       confirmCancelButton.removeEventListener("click", onCancel);
@@ -2485,6 +2506,7 @@ function confirmAction(message) {
       }
     };
 
+    cancelOpenConfirm = onCancel;
     confirmOkButton.addEventListener("click", onOk);
     confirmCancelButton.addEventListener("click", onCancel);
     confirmOverlay.addEventListener("click", onBackdrop);
@@ -2577,8 +2599,20 @@ function reloadSoon() {
   setTimeout(() => window.location.reload(), 700);
 }
 
+function resetFailed(error) {
+  console.error("Failed to reset settings:", error);
+  if (resetNotice) {
+    resetNotice.textContent = tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
+  }
+}
+
 async function resetKeys(keys) {
-  await chrome.storage.local.remove(keys);
+  try {
+    await chrome.storage.local.remove(keys);
+  } catch (error) {
+    resetFailed(error);
+    return;
+  }
   reloadSoon();
 }
 
@@ -2611,7 +2645,12 @@ if (factoryResetButton) {
     if (await confirmAction(t("confirmFactoryReset"))) {
       // Not storage.local.clear(): resetAll keeps today's pass ledger so a reset
       // is not a one-click way past the daily limit. The limit settings reset.
-      await FitShieldBackup.resetAll();
+      try {
+        await FitShieldBackup.resetAll();
+      } catch (error) {
+        resetFailed(error);
+        return;
+      }
       reloadSoon();
     }
   });
