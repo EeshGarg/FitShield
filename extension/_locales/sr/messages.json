@@ -670,5 +670,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Није могуће прочитати сачувана подешавања. Приказују се подразумевана."
+  },
+  "backupPassphraseLabel": {
+    "message": "Лозинка-фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Изаберите лозинку-фразу за шифровање ове резервне копије. FitShield је не може повратити. Ако је изгубите, резервна копија се не може отворити."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ова резервна копија је шифрована. Унесите њену лозинку-фразу."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Унесите лозинку-фразу."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Погрешна лозинка-фраза или је датотека оштећена. Ништа није промењено."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Та шифрована резервна копија је оштећена. Ништа није промењено."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ту шифровану резервну копију направила је друга верзија FitShield-а. Ажурирајте FitShield и покушајте поново."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шифровање није доступно у овом прегледачу."
+  },
+  "backupEncryptToggle": {
+    "message": "Шифруј ову резервну копију лозинком-фразом"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Потврдите лозинку-фразу"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Две лозинке-фразе се не поклапају."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Та лозинка-фраза садржи знак који се не може кодирати. Користите другу лозинку-фразу."
   }
 }

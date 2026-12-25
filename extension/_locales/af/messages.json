@@ -730,5 +730,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Kon nie jou gestoorde instellings lees nie. Verstekwaardes word gewys."
+  },
+  "backupPassphraseLabel": {
+    "message": "Wagfrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Kies 'n wagfrase om hierdie rugsteun te enkripteer. FitShield kan dit nie herstel nie. As jy dit verloor, kan die rugsteun nie oopgemaak word nie."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Hierdie rugsteun is geënkripteer. Voer sy wagfrase in."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Voer 'n wagfrase in."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Verkeerde wagfrase, of die lêer is beskadig. Niks is verander nie."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Daardie geënkripteerde rugsteun is beskadig. Niks is verander nie."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Daardie geënkripteerde rugsteun is deur 'n ander weergawe van FitShield gemaak. Werk FitShield op en probeer dan weer."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkripsie is nie in hierdie blaaier beskikbaar nie."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripteer hierdie rugsteun met 'n wagfrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bevestig wagfrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Die twee wagfrases stem nie ooreen nie."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Daardie wagfrase bevat 'n karakter wat nie gekodeer kan word nie. Gebruik 'n ander wagfrase."
   }
 }

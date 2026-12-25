@@ -997,5 +997,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "તમારા સાચવેલા સેટિંગ્સ વાંચી શકાયા નથી. ડિફોલ્ટ બતાવાઈ રહ્યા છે."
+  },
+  "backupPassphraseLabel": {
+    "message": "પાસફ્રેઝ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "આ બેકઅપને એન્ક્રિપ્ટ કરવા માટે પાસફ્રેઝ પસંદ કરો. FitShield તેને પુનઃપ્રાપ્ત કરી શકતું નથી. જો તમે તે ગુમાવો, તો બેકઅપ ખોલી શકાશે નહીં."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "આ બેકઅપ એન્ક્રિપ્ટેડ છે. તેનો પાસફ્રેઝ દાખલ કરો."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "પાસફ્રેઝ દાખલ કરો."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "પાસફ્રેઝ ખોટો છે, અથવા ફાઇલ બગડેલી છે. કંઈ બદલાયું નથી."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "તે એન્ક્રિપ્ટેડ બેકઅપ બગડેલું છે. કંઈ બદલાયું નથી."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "તે એન્ક્રિપ્ટેડ બેકઅપ FitShieldના અલગ વર્ઝન દ્વારા બનાવાયું હતું. FitShield અપડેટ કરો, પછી ફરી પ્રયાસ કરો."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "આ બ્રાઉઝરમાં એન્ક્રિપ્શન ઉપલબ્ધ નથી."
+  },
+  "backupEncryptToggle": {
+    "message": "આ બેકઅપને પાસફ્રેઝથી એન્ક્રિપ્ટ કરો"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "પાસફ્રેઝની પુષ્ટિ કરો"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "બંને પાસફ્રેઝ મેળ ખાતા નથી."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "તે પાસફ્રેઝમાં એવો અક્ષર છે જેને એન્કોડ કરી શકાતો નથી. અલગ પાસફ્રેઝનો ઉપયોગ કરો."
   }
 }

@@ -136,6 +136,7 @@
        including a `.toggle input:focus-visible + .slider` focus rule, which
        made this page look as though it handled a control it does not have. */
 
+    #importPassphraseForm input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 10px; padding: 10px 12px; font: inherit; border-radius: 12px; border: 1px solid var(--border, rgba(255,255,255,0.2)); background: transparent; color: inherit; }
     .notice { min-height: 20px; margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
 
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
@@ -259,6 +260,13 @@
       <p class="desc" data-i18n="welcomeImportBody">Coming from another device? Import a FitShield settings file to bring everything over. Otherwise just continue.</p>
       <button id="importButton" class="btn secondary" type="button" data-i18n="welcomeImportButton">Import settings file</button>
       <input id="importInput" type="file" accept="application/json,.json" aria-label="Import settings file" data-i18n-aria-label="welcomeImportButton" hidden>
+      <form id="importPassphraseForm" hidden>
+        <p id="importPassphrasePrompt" data-i18n="backupPassphraseImportPrompt">This backup is encrypted. Enter its passphrase.</p>
+        <label for="importPassphrase" id="importPassphraseLabel" data-i18n="backupPassphraseLabel">Passphrase</label>
+        <input id="importPassphrase" type="password" aria-labelledby="importPassphraseLabel" autocomplete="current-password" aria-describedby="importPassphrasePrompt importNotice">
+        <button id="importPassphraseSubmit" class="btn secondary" type="submit" data-i18n="welcomeImportButton">Import settings file</button>
+        <button id="importPassphraseCancel" class="btn secondary" type="button" data-i18n="confirmCancelButton">Cancel</button>
+      </form>
       <div class="notice" id="importNotice" role="status" aria-live="polite"></div>
 
       <p class="desc" data-i18n="onboardingAdvancedNote">Everything else — countries, categories, individual sites, your kitchen, and your own alternatives — is in settings whenever you want it.</p>
@@ -279,6 +287,7 @@
   <script src="backup.js"></script>
   <script src="browser-shim.js"></script>
   <script src="i18n.js"></script>
+  <script src="backup-passphrase.js"></script>
   <script src="welcome.js"></script>
 </body>
 </html>

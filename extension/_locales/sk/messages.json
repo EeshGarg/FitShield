@@ -733,5 +733,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Uložené nastavenia sa nepodarilo načítať. Zobrazujú sa predvolené nastavenia."
+  },
+  "backupPassphraseLabel": {
+    "message": "Prístupová fráza"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Zvoľte prístupovú frázu na zašifrovanie tejto zálohy. FitShield ju nedokáže obnoviť. Ak ju stratíte, zálohu nebude možné otvoriť."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Táto záloha je zašifrovaná. Zadajte jej prístupovú frázu."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Zadajte prístupovú frázu."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Nesprávna prístupová fráza, alebo je súbor poškodený. Nič sa nezmenilo."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Táto zašifrovaná záloha je poškodená. Nič sa nezmenilo."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Túto zašifrovanú zálohu vytvorila iná verzia FitShield. Aktualizujte FitShield a skúste to znova."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifrovanie nie je v tomto prehliadači dostupné."
+  },
+  "backupEncryptToggle": {
+    "message": "Zašifrovať túto zálohu prístupovou frázou"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potvrďte prístupovú frázu"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obe prístupové frázy sa nezhodujú."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Táto prístupová fráza obsahuje znak, ktorý sa nedá zakódovať. Použite inú prístupovú frázu."
   }
 }

@@ -997,5 +997,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ನಿಮ್ಮ ಉಳಿಸಿದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಡಿಫಾಲ್ಟ್‌ಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ."
+  },
+  "backupPassphraseLabel": {
+    "message": "ಪಾಸ್‌ಫ್ರೇಸ್"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ಈ ಬ್ಯಾಕಪ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲು ಪಾಸ್‌ಫ್ರೇಸ್ ಆಯ್ಕೆಮಾಡಿ. FitShield ಅದನ್ನು ಮರುಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ನೀವು ಅದನ್ನು ಕಳೆದುಕೊಂಡರೆ, ಬ್ಯಾಕಪ್ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ಈ ಬ್ಯಾಕಪ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ. ಅದರ ಪಾಸ್‌ಫ್ರೇಸ್ ನಮೂದಿಸಿ."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ಪಾಸ್‌ಫ್ರೇಸ್ ನಮೂದಿಸಿ."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ಪಾಸ್‌ಫ್ರೇಸ್ ತಪ್ಪಾಗಿದೆ, ಅಥವಾ ಫೈಲ್ ಹಾನಿಗೊಂಡಿದೆ. ಏನನ್ನೂ ಬದಲಾಯಿಸಿಲ್ಲ."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ಆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಬ್ಯಾಕಪ್ ಹಾನಿಗೊಂಡಿದೆ. ಏನನ್ನೂ ಬದಲಾಯಿಸಿಲ್ಲ."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ಆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಬ್ಯಾಕಪ್ ಅನ್ನು FitShield ನ ಬೇರೆ ಆವೃತ್ತಿ ರಚಿಸಿತ್ತು. FitShield ಅನ್ನು ನವೀಕರಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಲಭ್ಯವಿಲ್ಲ."
+  },
+  "backupEncryptToggle": {
+    "message": "ಈ ಬ್ಯಾಕಪ್ ಅನ್ನು ಪಾಸ್‌ಫ್ರೇಸ್‌ನಿಂದ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ಪಾಸ್‌ಫ್ರೇಸ್ ಖಚಿತಪಡಿಸಿ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ಎರಡೂ ಪಾಸ್‌ಫ್ರೇಸ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ಆ ಪಾಸ್‌ಫ್ರೇಸ್‌ನಲ್ಲಿ ಎನ್‌ಕೋಡ್ ಮಾಡಲಾಗದ ಅಕ್ಷರವಿದೆ. ಬೇರೆ ಪಾಸ್‌ಫ್ರೇಸ್ ಬಳಸಿ."
   }
 }

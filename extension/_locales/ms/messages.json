@@ -997,5 +997,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Tidak dapat membaca tetapan tersimpan anda. Memaparkan tetapan lalai."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frasa laluan"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pilih frasa laluan untuk menyulitkan sandaran ini. FitShield tidak dapat memulihkannya. Jika hilang, sandaran tidak boleh dibuka."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Sandaran ini disulitkan. Masukkan frasa laluannya."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Masukkan frasa laluan."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frasa laluan salah, atau fail rosak. Tiada apa-apa yang diubah."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Sandaran tersulit itu rosak. Tiada apa-apa yang diubah."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Sandaran tersulit itu dibuat oleh versi FitShield yang berbeza. Kemas kini FitShield, kemudian cuba lagi."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Penyulitan tidak tersedia dalam pelayar ini."
+  },
+  "backupEncryptToggle": {
+    "message": "Sulitkan sandaran ini dengan frasa laluan"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Sahkan frasa laluan"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kedua-dua frasa laluan tidak sepadan."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa laluan itu mengandungi aksara yang tidak boleh dikodkan. Gunakan frasa laluan lain."
   }
 }

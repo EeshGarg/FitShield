@@ -973,5 +973,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ýatda saklanan sazlamalaryňyz okalmady. Adaty sazlamalar görkezilýär."
+  },
+  "backupPassphraseLabel": {
+    "message": "Parol sözlemi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Bu ätiýaçlyk nusgany şifrlemek üçin parol sözlemini saýlaň. FitShield ony dikeldip bilmeýär. Ony ýitirseňiz, ätiýaçlyk nusgany açyp bolmaz."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Bu ätiýaçlyk nusga şifrlenen. Onuň parol sözlemini giriziň."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Parol sözlemini giriziň."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Parol sözlemi nädogry ýa-da faýl zaýalanan. Hiç zat üýtgedilmedi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Şol şifrlenen ätiýaçlyk nusga zaýalanan. Hiç zat üýtgedilmedi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Şol şifrlenen ätiýaçlyk nusgany FitShield-iň başga wersiýasy döreden. FitShield-i täzeläň-de, gaýtadan synanyşyň."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Şifrleme bu brauzerde elýeterli däl."
+  },
+  "backupEncryptToggle": {
+    "message": "Bu ätiýaçlyk nusgany parol sözlemi bilen şifrle"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Parol sözlemini tassyklaň"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Iki parol sözlemi gabat gelmeýär."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ol parol sözlemi kodlanyp bolmaýan nyşan öz içine alýar. Başga parol sözlemini ulanyň."
   }
 }

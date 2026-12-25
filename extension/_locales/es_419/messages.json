@@ -808,5 +808,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "No se pudo leer tu configuración guardada. Se muestra la configuración predeterminada."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase de contraseña"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Elige una frase de contraseña para cifrar este respaldo. FitShield no puede recuperarla. Si la pierdes, el respaldo no se podrá abrir."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Este respaldo está cifrado. Ingresa su frase de contraseña."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ingresa una frase de contraseña."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "La frase de contraseña es incorrecta o el archivo está dañado. No se cambió nada."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ese respaldo cifrado está dañado. No se cambió nada."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ese respaldo cifrado lo creó una versión distinta de FitShield. Actualiza FitShield y vuelve a intentarlo."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "El cifrado no está disponible en este navegador."
+  },
+  "backupEncryptToggle": {
+    "message": "Cifrar este respaldo con una frase de contraseña"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmar frase de contraseña"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Las dos frases de contraseña no coinciden."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Esa frase de contraseña contiene un carácter que no se puede codificar. Usa otra frase de contraseña."
   }
 }

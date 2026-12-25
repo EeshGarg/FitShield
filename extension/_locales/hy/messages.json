@@ -994,5 +994,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Չհաջողվեց կարդալ ձեր պահված կարգավորումները։ Ցուցադրվում են լռելյայն արժեքները։"
+  },
+  "backupPassphraseLabel": {
+    "message": "Գաղտնաբառ-արտահայտություն"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Ընտրեք գաղտնաբառ-արտահայտություն այս պահուստային պատճենը գաղտնագրելու համար։ FitShield-ը չի կարող այն վերականգնել։ Եթե կորցնեք, պահուստային պատճենը հնարավոր չի լինի բացել։"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Այս պահուստային պատճենը գաղտնագրված է։ Մուտքագրեք դրա գաղտնաբառ-արտահայտությունը։"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Մուտքագրեք գաղտնաբառ-արտահայտություն։"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Գաղտնաբառ-արտահայտությունը սխալ է, կամ ֆայլը վնասված է։ Ոչինչ չի փոխվել։"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Այդ գաղտնագրված պահուստային պատճենը վնասված է։ Ոչինչ չի փոխվել։"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Այդ գաղտնագրված պահուստային պատճենը ստեղծվել է FitShield-ի այլ տարբերակով։ Թարմացրեք FitShield-ը և նորից փորձեք։"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Գաղտնագրումը հասանելի չէ այս դիտարկիչում։"
+  },
+  "backupEncryptToggle": {
+    "message": "Գաղտնագրել այս պահուստային պատճենը գաղտնաբառ-արտահայտությամբ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Հաստատեք գաղտնաբառ-արտահայտությունը"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Երկու գաղտնաբառ-արտահայտությունները չեն համընկնում։"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Այդ գաղտնաբառ-արտահայտությունը պարունակում է նիշ, որը հնարավոր չէ կոդավորել։ Օգտագործեք մեկ այլ գաղտնաբառ-արտահայտություն։"
   }
 }

@@ -1006,5 +1006,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Não foi possível ler suas configurações salvas. Mostrando as configurações padrão."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase secreta"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Escolha uma frase secreta para criptografar este backup. O FitShield não consegue recuperá-la. Se você a perder, o backup não poderá ser aberto."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Este backup está criptografado. Digite a frase secreta dele."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Digite uma frase secreta."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frase secreta incorreta ou arquivo danificado. Nada foi alterado."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Esse backup criptografado está danificado. Nada foi alterado."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Esse backup criptografado foi criado por outra versão do FitShield. Atualize o FitShield e tente novamente."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "A criptografia não está disponível neste navegador."
+  },
+  "backupEncryptToggle": {
+    "message": "Criptografar este backup com uma frase secreta"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmar frase secreta"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "As duas frases secretas não coincidem."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Essa frase secreta contém um caractere que não pode ser codificado. Use outra frase secreta."
   }
 }

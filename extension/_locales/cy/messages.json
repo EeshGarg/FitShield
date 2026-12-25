@@ -733,5 +733,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Methu darllen eich gosodiadau wedi'u cadw. Dangosir y rhagosodiadau."
+  },
+  "backupPassphraseLabel": {
+    "message": "Cyfrinymadrodd"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Dewiswch gyfrinymadrodd i amgryptio'r copi wrth gefn hwn. Ni all FitShield ei adfer. Os byddwch yn ei golli, ni ellir agor y copi wrth gefn."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Mae'r copi wrth gefn hwn wedi'i amgryptio. Rhowch ei gyfrinymadrodd."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Rhowch gyfrinymadrodd."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Cyfrinymadrodd anghywir, neu mae'r ffeil wedi'i difrodi. Ni newidiwyd dim."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Mae'r copi wrth gefn wedi'i amgryptio hwnnw wedi'i ddifrodi. Ni newidiwyd dim."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Cafodd y copi wrth gefn wedi'i amgryptio hwnnw ei wneud gan fersiwn wahanol o FitShield. Diweddarwch FitShield, yna rhowch gynnig arall arni."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Nid yw amgryptio ar gael yn y porwr hwn."
+  },
+  "backupEncryptToggle": {
+    "message": "Amgryptio'r copi wrth gefn hwn â chyfrinymadrodd"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Cadarnhau'r cyfrinymadrodd"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Nid yw'r ddau gyfrinymadrodd yn cyfateb."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Mae'r cyfrinymadrodd hwnnw'n cynnwys nod na ellir ei amgodio. Defnyddiwch gyfrinymadrodd gwahanol."
   }
 }

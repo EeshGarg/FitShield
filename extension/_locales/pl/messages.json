@@ -733,5 +733,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Nie udało się odczytać zapisanych ustawień. Wyświetlane są ustawienia domyślne."
+  },
+  "backupPassphraseLabel": {
+    "message": "Fraza hasła"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Wybierz frazę hasła, aby zaszyfrować tę kopię zapasową. FitShield nie może jej odzyskać. Jeśli ją zgubisz, kopii zapasowej nie będzie można otworzyć."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ta kopia zapasowa jest zaszyfrowana. Wpisz jej frazę hasła."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Wpisz frazę hasła."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Nieprawidłowa fraza hasła albo plik jest uszkodzony. Nic nie zostało zmienione."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ta zaszyfrowana kopia zapasowa jest uszkodzona. Nic nie zostało zmienione."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tę zaszyfrowaną kopię zapasową utworzyła inna wersja FitShield. Zaktualizuj FitShield i spróbuj ponownie."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Szyfrowanie nie jest dostępne w tej przeglądarce."
+  },
+  "backupEncryptToggle": {
+    "message": "Zaszyfruj tę kopię zapasową frazą hasła"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potwierdź frazę hasła"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obie frazy hasła nie są takie same."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ta fraza hasła zawiera znak, którego nie można zakodować. Użyj innej frazy hasła."
   }
 }

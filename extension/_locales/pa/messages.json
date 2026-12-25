@@ -805,5 +805,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ਤੁਹਾਡੀਆਂ ਸੰਭਾਲੀਆਂ ਸੈਟਿੰਗਾਂ ਪੜ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। ਡਿਫੌਲਟ ਦਿਖਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ।"
+  },
+  "backupPassphraseLabel": {
+    "message": "ਪਾਸਫ਼੍ਰੇਜ਼"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ਇਸ ਬੈਕਅੱਪ ਨੂੰ ਐਨਕ੍ਰਿਪਟ ਕਰਨ ਲਈ ਪਾਸਫ਼੍ਰੇਜ਼ ਚੁਣੋ। FitShield ਇਸ ਨੂੰ ਮੁੜ ਪ੍ਰਾਪਤ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਜੇ ਤੁਸੀਂ ਇਸ ਨੂੰ ਗੁਆ ਦਿੱਤਾ, ਤਾਂ ਬੈਕਅੱਪ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕੇਗਾ।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ਇਹ ਬੈਕਅੱਪ ਐਨਕ੍ਰਿਪਟ ਕੀਤਾ ਹੋਇਆ ਹੈ। ਇਸ ਦਾ ਪਾਸਫ਼੍ਰੇਜ਼ ਦਾਖਲ ਕਰੋ।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ਪਾਸਫ਼੍ਰੇਜ਼ ਦਾਖਲ ਕਰੋ।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ਪਾਸਫ਼੍ਰੇਜ਼ ਗਲਤ ਹੈ, ਜਾਂ ਫ਼ਾਈਲ ਖਰਾਬ ਹੈ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ਉਹ ਐਨਕ੍ਰਿਪਟ ਕੀਤਾ ਬੈਕਅੱਪ ਖਰਾਬ ਹੈ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ਉਹ ਐਨਕ੍ਰਿਪਟ ਕੀਤਾ ਬੈਕਅੱਪ FitShield ਦੇ ਕਿਸੇ ਹੋਰ ਸੰਸਕਰਨ ਨੇ ਬਣਾਇਆ ਸੀ। FitShield ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਐਨਕ੍ਰਿਪਸ਼ਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+  },
+  "backupEncryptToggle": {
+    "message": "ਇਸ ਬੈਕਅੱਪ ਨੂੰ ਪਾਸਫ਼੍ਰੇਜ਼ ਨਾਲ ਐਨਕ੍ਰਿਪਟ ਕਰੋ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ਪਾਸਫ਼੍ਰੇਜ਼ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ਦੋਵੇਂ ਪਾਸਫ਼੍ਰੇਜ਼ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ਉਸ ਪਾਸਫ਼੍ਰੇਜ਼ ਵਿੱਚ ਅਜਿਹਾ ਅੱਖਰ ਹੈ ਜਿਸ ਨੂੰ ਇਨਕੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਕੋਈ ਹੋਰ ਪਾਸਫ਼੍ਰੇਜ਼ ਵਰਤੋ।"
   }
 }

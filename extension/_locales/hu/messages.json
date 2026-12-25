@@ -730,5 +730,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Nem sikerült beolvasni a mentett beállításaidat. Az alapértelmezett beállítások láthatók."
+  },
+  "backupPassphraseLabel": {
+    "message": "Jelmondat"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Válasszon jelmondatot a biztonsági mentés titkosításához. A FitShield nem tudja visszaállítani. Ha elveszti, a biztonsági mentés nem nyitható meg."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ez a biztonsági mentés titkosított. Adja meg a jelmondatát."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Adjon meg egy jelmondatot."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Hibás jelmondat, vagy a fájl sérült. Semmi sem változott."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ez a titkosított biztonsági mentés sérült. Semmi sem változott."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ezt a titkosított biztonsági mentést a FitShield egy másik verziója készítette. Frissítse a FitShieldet, majd próbálja újra."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "A titkosítás nem érhető el ebben a böngészőben."
+  },
+  "backupEncryptToggle": {
+    "message": "Biztonsági mentés titkosítása jelmondattal"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Jelmondat megerősítése"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "A két jelmondat nem egyezik."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ez a jelmondat olyan karaktert tartalmaz, amely nem kódolható. Használjon másik jelmondatot."
   }
 }

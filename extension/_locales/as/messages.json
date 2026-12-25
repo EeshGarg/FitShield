@@ -964,5 +964,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "আপোনাৰ সংৰক্ষিত ছেটিংছ পঢ়িব পৰা নগ'ল। ডিফল্ট দেখুওৱা হৈছে।"
+  },
+  "backupPassphraseLabel": {
+    "message": "পাছফ্ৰেজ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "এই বেকআপ এনক্ৰিপ্ট কৰিবলৈ এটা পাছফ্ৰেজ বাছনি কৰক। FitShield-এ ইয়াক পুনৰুদ্ধাৰ কৰিব নোৱাৰে। হেৰুৱালে বেকআপ খুলিব নোৱাৰি।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "এই বেকআপ এনক্ৰিপ্ট কৰা। ইয়াৰ পাছফ্ৰেজ লিখক।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "এটা পাছফ্ৰেজ লিখক।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "পাছফ্ৰেজ ভুল, বা ফাইলটো ক্ষতিগ্ৰস্ত। একো সলনি কৰা হোৱা নাই।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "সেই এনক্ৰিপ্ট কৰা বেকআপ ক্ষতিগ্ৰস্ত। একো সলনি কৰা হোৱা নাই।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "সেই এনক্ৰিপ্ট কৰা বেকআপ FitShield-ৰ এটা পৃথক সংস্কৰণে বনাইছিল। FitShield আপডেট কৰি পুনৰ চেষ্টা কৰক।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "এই ব্ৰাউজাৰত এনক্ৰিপশ্যন উপলব্ধ নহয়।"
+  },
+  "backupEncryptToggle": {
+    "message": "এই বেকআপ এটা পাছফ্ৰেজেৰে এনক্ৰিপ্ট কৰক"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "পাছফ্ৰেজ নিশ্চিত কৰক"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "দুটা পাছফ্ৰেজ মিলা নাই।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "সেই পাছফ্ৰেজত এনকোড কৰিব নোৱাৰা এটা আখৰ আছে। এটা পৃথক পাছফ্ৰেজ ব্যৱহাৰ কৰক।"
   }
 }

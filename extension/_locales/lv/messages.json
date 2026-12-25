@@ -730,5 +730,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Neizdevās nolasīt jūsu saglabātos iestatījumus. Tiek rādīti noklusējuma iestatījumi."
+  },
+  "backupPassphraseLabel": {
+    "message": "Piekļuves frāze"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Izvēlieties piekļuves frāzi, lai šifrētu šo dublējumu. FitShield to nevar atgūt. Ja to pazaudēsiet, dublējumu nevarēs atvērt."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Šis dublējums ir šifrēts. Ievadiet tā piekļuves frāzi."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ievadiet piekļuves frāzi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Nepareiza piekļuves frāze, vai fails ir bojāts. Nekas netika mainīts."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Šis šifrētais dublējums ir bojāts. Nekas netika mainīts."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Šo šifrēto dublējumu izveidoja cita FitShield versija. Atjauniniet FitShield un mēģiniet vēlreiz."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifrēšana šajā pārlūkā nav pieejama."
+  },
+  "backupEncryptToggle": {
+    "message": "Šifrēt šo dublējumu ar piekļuves frāzi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Apstipriniet piekļuves frāzi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Abas piekļuves frāzes nesakrīt."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Šajā piekļuves frāzē ir rakstzīme, ko nevar kodēt. Izmantojiet citu piekļuves frāzi."
   }
 }

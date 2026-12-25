@@ -733,5 +733,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Cilësimet e ruajtura nuk u lexuan dot. Po shfaqen ato të parazgjedhura."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frazëkalim"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Zgjidh një frazëkalim për ta enkriptuar këtë kopje rezervë. FitShield nuk mund ta rikuperojë. Nëse e humb, kopja rezervë nuk mund të hapet."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Kjo kopje rezervë është e enkriptuar. Fut frazëkalimin e saj."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Fut një frazëkalim."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frazëkalim i gabuar, ose skedari është i dëmtuar. Asgjë nuk u ndryshua."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ajo kopje rezervë e enkriptuar është e dëmtuar. Asgjë nuk u ndryshua."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ajo kopje rezervë e enkriptuar u krijua nga një version tjetër i FitShield. Përditëso FitShield, pastaj provo përsëri."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkriptimi nuk është i disponueshëm në këtë shfletues."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripto këtë kopje rezervë me një frazëkalim"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmo frazëkalimin"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dy frazëkalimet nuk përputhen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ai frazëkalim përmban një karakter që nuk mund të kodohet. Përdor një frazëkalim tjetër."
   }
 }

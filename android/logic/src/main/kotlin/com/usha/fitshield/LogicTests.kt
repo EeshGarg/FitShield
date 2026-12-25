@@ -910,6 +910,33 @@ private fun round21Tests() {
     }
 }
 
+private fun backupCryptoTests() {
+    // Vector produced by extension/backup.js exportEncrypted (see test/backup-encrypted.test.js).
+    val fixture = "{\"format\":\"fitshield-backup-encrypted\",\"v\":1,\"kdf\":{\"name\":\"PBKDF2-SHA256\",\"iterations\":100000,\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"},\"cipher\":{\"name\":\"AES-GCM-256\",\"iv\":\"ZGVmZ2hpamtsbW5v\"},\"data\":\"L3zyIwwxmwhWxBz+iufjnvXB9BH4tCs=\"}"
+    val salt = ByteArray(16) { it.toByte() }
+    val iv = ByteArray(12) { (100 + it).toByte() }
+    check("backup crypto: same inputs reproduce the extension envelope byte for byte") {
+        yes(BackupCrypto.encrypt("{\"a\":1}", "correct horse", 100_000, salt, iv) == fixture, "envelope differs from the JS vector")
+    }
+    check("backup crypto: blank and lone-surrogate passphrases match the JS lists") {
+        val blank = listOf(0x9, 0xD, 0x1C, 0x1F, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2007, 0x200A, 0x2028, 0x202F, 0x205F, 0x3000, 0xFEFF)
+        val notBlank = listOf(0x0, 0x1B, 0x21, 0x180E, 0x200B, 0x2060, 0x3001, 0xFFFE)
+        blank.forEach { yes(BackupCrypto.isBlankPassphrase(it.toChar().toString()), "U+" + it.toString(16) + " blank") }
+        notBlank.forEach { yes(!BackupCrypto.isBlankPassphrase(it.toChar().toString()), "U+" + it.toString(16) + " not blank") }
+        yes(BackupCrypto.hasLoneSurrogate("a\uD800b") && BackupCrypto.hasLoneSurrogate("\uDFFF") && BackupCrypto.hasLoneSurrogate("\uD800"), "lone")
+        yes(!BackupCrypto.hasLoneSurrogate("a\uD83D\uDD10b"), "valid pair is fine")
+    }
+    check("backup crypto: round trip and wrong passphrase") {
+        val enc = BackupCrypto.encrypt("{\"a\":1}", "pw one", 100_000, salt, iv)
+        val b64 = java.util.Base64.getDecoder()
+        val data = b64.decode(Regex("\"data\":\"([^\"]+)\"").find(enc)!!.groupValues[1])
+        val env = BackupCrypto.Envelope(100_000, salt, iv, data)
+        yes(BackupCrypto.decrypt(env, "pw one") == "{\"a\":1}", "round trip")
+        val code = try { BackupCrypto.decrypt(env, "pw two"); "none" } catch (e: BackupCrypto.CryptoException) { e.code }
+        yes(code == "wrongPassphraseOrCorrupt", "wrong passphrase code: $code")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -922,6 +949,7 @@ fun main() {
     foregroundRecheckTests()
     breakerFixTests()
     round21Tests()
+    backupCryptoTests()
     parityTests()
     println("1..$total")
     println("# tests $total")

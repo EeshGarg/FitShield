@@ -730,5 +730,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Salvestatud seadeid ei õnnestunud lugeda. Kuvatakse vaikeseaded."
+  },
+  "backupPassphraseLabel": {
+    "message": "Paroolifraas"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Valige paroolifraas selle varukoopia krüptimiseks. FitShield ei saa seda taastada. Kui kaotate selle, ei saa varukoopiat avada."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "See varukoopia on krüptitud. Sisestage selle paroolifraas."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sisestage paroolifraas."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Vale paroolifraas või fail on rikutud. Midagi ei muudetud."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "See krüptitud varukoopia on rikutud. Midagi ei muudetud."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Selle krüptitud varukoopia tegi FitShieldi teine versioon. Värskendage FitShieldi ja proovige uuesti."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Krüptimine pole selles brauseris saadaval."
+  },
+  "backupEncryptToggle": {
+    "message": "Krüpti see varukoopia paroolifraasiga"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Kinnitage paroolifraas"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kaks paroolifraasi ei ühti."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "See paroolifraas sisaldab märki, mida ei saa kodeerida. Kasutage teist paroolifraasi."
   }
 }

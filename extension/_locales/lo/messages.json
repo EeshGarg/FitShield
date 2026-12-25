@@ -952,5 +952,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ບໍ່ສາມາດອ່ານການຕັ້ງຄ່າທີ່ບັນທຶກໄວ້ຂອງທ່ານໄດ້. ກຳລັງສະແດງຄ່າເລີ່ມຕົ້ນ."
+  },
+  "backupPassphraseLabel": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ເລືອກປະໂຫຍກລະຫັດຜ່ານເພື່ອເຂົ້າລະຫັດການສຳຮອງຂໍ້ມູນນີ້. FitShield ບໍ່ສາມາດກູ້ຄືນໄດ້. ຖ້າທ່ານເຮັດຫາຍ, ຈະບໍ່ສາມາດເປີດການສຳຮອງຂໍ້ມູນໄດ້."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ການສຳຮອງຂໍ້ມູນນີ້ຖືກເຂົ້າລະຫັດ. ໃສ່ປະໂຫຍກລະຫັດຜ່ານຂອງມັນ."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ໃສ່ປະໂຫຍກລະຫັດຜ່ານ."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ ຫຼື ໄຟລ໌ເສຍຫາຍ. ບໍ່ມີຫຍັງຖືກປ່ຽນແປງ."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ການສຳຮອງຂໍ້ມູນທີ່ເຂົ້າລະຫັດນັ້ນເສຍຫາຍ. ບໍ່ມີຫຍັງຖືກປ່ຽນແປງ."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ການສຳຮອງຂໍ້ມູນທີ່ເຂົ້າລະຫັດນັ້ນສ້າງໂດຍ FitShield ເວີຊັນອື່ນ. ອັບເດດ FitShield ແລ້ວລອງໃໝ່."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ການເຂົ້າລະຫັດບໍ່ມີໃນບຣາວເຊີນີ້."
+  },
+  "backupEncryptToggle": {
+    "message": "ເຂົ້າລະຫັດການສຳຮອງຂໍ້ມູນນີ້ດ້ວຍປະໂຫຍກລະຫັດຜ່ານ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ຢືນຢັນປະໂຫຍກລະຫັດຜ່ານ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານທັງສອງບໍ່ກົງກັນ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ປະໂຫຍກລະຫັດຜ່ານນັ້ນມີຕົວອັກສອນທີ່ເຂົ້າລະຫັດບໍ່ໄດ້. ກະລຸນາໃຊ້ປະໂຫຍກລະຫັດຜ່ານອື່ນ."
   }
 }

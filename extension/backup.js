@@ -346,7 +346,7 @@
    * malformed input with a message a person can act on.
    */
   function parseBackup(text) {
-    const source = safeString(text == null ? "" : text);
+    const source = stripBom(safeString(text == null ? "" : text));
 
     if (source.length === 0) {
       throw backupError("backupErrorEmptyFile", "That file is empty.");
@@ -755,8 +755,208 @@
     return { count: await applyImport(settings), notCarried: notCarried(settings) };
   }
 
+  // ---- Optional passphrase-encrypted backups -------------------------------
+  // Envelope: { format, v:1, kdf:{name:"PBKDF2-SHA256",iterations,salt}, cipher:{name:"AES-GCM-256",iv}, data }
+  // (salt, iv, data are base64; data is ciphertext||tag). The plaintext is the ordinary backup
+  // JSON, so every existing import check runs after decryption. Android writes the same envelope.
+  // The passphrase and plaintext live only in local variables: never stored, never logged.
+  const ENC_FORMAT = "fitshield-backup-encrypted";
+  const ENC_VERSION = 1;
+  const ENC_KDF = "PBKDF2-SHA256";
+  const ENC_CIPHER = "AES-GCM-256";
+  const ENC_AAD = ENC_FORMAT + ":" + ENC_VERSION;
+  const KDF_ITERATIONS = 600000;
+  const KDF_MIN_ITERATIONS = 100000;
+  const KDF_MAX_ITERATIONS = 5000000;
+  const SALT_BYTES = 16;
+  const IV_BYTES = 12;
+  const TAG_BYTES = 16;
+
+  // Literal key names so static scanners (and grep) see every key.
+  const ENC_KEYS = {
+    passphraseEmpty: "backupError_passphraseEmpty",
+    wrongPassphraseOrCorrupt: "backupError_wrongPassphraseOrCorrupt",
+    invalidEnvelope: "backupError_invalidEnvelope",
+    unsupportedVersion: "backupError_unsupportedVersion",
+    passphraseInvalid: "backupError_passphraseInvalid",
+    cryptoUnavailable: "backupError_cryptoUnavailable"
+  };
+
+  function encError(code, message) {
+    const error = backupError(ENC_KEYS[code], message);
+    error.code = code;
+    return error;
+  }
+
+  function webCrypto() {
+    const c = typeof globalThis !== "undefined" ? globalThis.crypto : null;
+    if (!c || !c.subtle || !c.getRandomValues) {
+      throw encError("cryptoUnavailable", "Encryption is not available in this browser.");
+    }
+    return c;
+  }
+
+  function toBase64(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+
+  function fromBase64(text) {
+    if (typeof text !== "string" || text.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(text)) {
+      throw encError("invalidEnvelope", "That encrypted backup is damaged.");
+    }
+    const bin = atob(text);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) {
+      out[i] = bin.charCodeAt(i);
+    }
+    return out;
+  }
+
+  // "Blank" is one explicit code-point list shared with BackupCrypto.kt (BLANK_RANGES): Unicode
+  // White_Space + U+FEFF + U+001C-001F. A passphrase of only these is refused on both platforms.
+  const BLANK_RE = /^[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]*$/;
+  // A lone surrogate has no UTF-8 form: TextEncoder maps every one to U+FFFD while Java does not.
+  const LONE_SURROGATE_RE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;
+
+  function stripBom(text) {
+    return typeof text === "string" && text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  }
+
+  function cleanPassphrase(passphrase) {
+    if (typeof passphrase !== "string" || BLANK_RE.test(passphrase)) {
+      throw encError("passphraseEmpty", "Enter a passphrase.");
+    }
+    if (LONE_SURROGATE_RE.test(passphrase)) {
+      throw encError("passphraseInvalid", "That passphrase contains a character that cannot be encoded. Use a different passphrase.");
+    }
+    return passphrase.normalize("NFC");
+  }
+
+  async function deriveKey(c, passphrase, salt, iterations) {
+    const material = await c.subtle.importKey("raw", new TextEncoder().encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+    return c.subtle.deriveKey(
+      { name: "PBKDF2", hash: "SHA-256", salt, iterations },
+      material,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"]
+    );
+  }
+
+  /** Pure: true when text parses as an encrypted-backup envelope (cheap sniff, no crypto). */
+  function isEncrypted(text) {
+    try {
+      const raw = stripBom(safeString(text));
+      if (raw.length > MAX_BYTES * 2 || raw.trimStart().charAt(0) !== "{") return false;
+      const parsed = JSON.parse(raw);
+      return isPlainObject(parsed) && parsed.format === ENC_FORMAT;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  /**
+   * Encrypt a backup object (or ready JSON text; omit/null to collect the current one) into
+   * envelope JSON text. `options.iterations` is for tests only.
+   */
+  async function exportEncrypted(state, passphrase, options) {
+    const pass = cleanPassphrase(passphrase);
+    const c = webCrypto();
+    const floor = options && Number.isInteger(options.minIterations) ? options.minIterations : KDF_MIN_ITERATIONS;
+    const iterations = options && options.iterations !== undefined ? options.iterations : KDF_ITERATIONS;
+    const bytesOk = (v, n) => v === undefined || (v instanceof Uint8Array && v.length === n);
+    if (!Number.isInteger(iterations) || iterations < floor || iterations > KDF_MAX_ITERATIONS ||
+        !bytesOk(options && options.salt, SALT_BYTES) || !bytesOk(options && options.iv, IV_BYTES)) {
+      throw encError("invalidEnvelope", "That encrypted backup is damaged.");
+    }
+    const plaintext = typeof state === "string" ? state : JSON.stringify(state == null ? await collectBackup() : state);
+    const salt = options && options.salt instanceof Uint8Array ? options.salt : c.getRandomValues(new Uint8Array(SALT_BYTES));
+    const iv = options && options.iv instanceof Uint8Array ? options.iv : c.getRandomValues(new Uint8Array(IV_BYTES));
+    const key = await deriveKey(c, pass, salt, iterations);
+    const sealed = new Uint8Array(
+      await c.subtle.encrypt({ name: "AES-GCM", iv, additionalData: new TextEncoder().encode(ENC_AAD) }, key, new TextEncoder().encode(plaintext))
+    );
+
+    return JSON.stringify({
+      format: ENC_FORMAT,
+      v: ENC_VERSION,
+      kdf: { name: ENC_KDF, iterations, salt: toBase64(salt) },
+      cipher: { name: ENC_CIPHER, iv: toBase64(iv) },
+      data: toBase64(sealed)
+    });
+  }
+
+  /** Decrypt envelope text to the inner backup JSON text. Never touches storage. */
+  async function decryptEnvelope(text, passphrase, options) {
+    const damaged = () => encError("invalidEnvelope", "That encrypted backup is damaged.");
+    const source = stripBom(safeString(text == null ? "" : text));
+    if (source.length === 0 || source.length > MAX_BYTES * 2) {
+      throw damaged();
+    }
+    let env;
+    try {
+      env = JSON.parse(source);
+    } catch (error) {
+      throw damaged();
+    }
+    if (!isPlainObject(env) || env.format !== ENC_FORMAT) {
+      throw damaged();
+    }
+    if (env.v !== ENC_VERSION) {
+      throw encError("unsupportedVersion", "That encrypted backup was made by a different version of FitShield. Update FitShield, then import it.");
+    }
+    const kdf = env.kdf;
+    const cipher = env.cipher;
+    const minIterations = options && Number.isInteger(options.minIterations) ? options.minIterations : KDF_MIN_ITERATIONS;
+    if (!isPlainObject(kdf) || !isPlainObject(cipher) || kdf.name !== ENC_KDF || cipher.name !== ENC_CIPHER) {
+      throw encError("unsupportedVersion", "That encrypted backup uses a method this FitShield does not know.");
+    }
+    if (!Number.isInteger(kdf.iterations) || kdf.iterations < minIterations || kdf.iterations > KDF_MAX_ITERATIONS) {
+      throw damaged();
+    }
+    const salt = fromBase64(kdf.salt);
+    const iv = fromBase64(cipher.iv);
+    const data = fromBase64(env.data);
+    if (salt.length !== SALT_BYTES || iv.length !== IV_BYTES || data.length < TAG_BYTES) {
+      throw damaged();
+    }
+    const pass = cleanPassphrase(passphrase);
+    const c = webCrypto();
+    const key = await deriveKey(c, pass, salt, kdf.iterations);
+    try {
+      const plain = await c.subtle.decrypt({ name: "AES-GCM", iv, additionalData: new TextEncoder().encode(ENC_AAD) }, key, data);
+      return new TextDecoder("utf-8", { fatal: true }).decode(plain);
+    } catch (error) {
+      throw encError("wrongPassphraseOrCorrupt", "Wrong passphrase, or the file is damaged.");
+    }
+  }
+
+  /**
+   * Import plain or encrypted backup text. Returns { count, notCarried }, or
+   * { needsPassphrase: true } when the file is encrypted and no passphrase was given.
+   * Decryption and all validation finish before anything is written.
+   */
+  async function importAny(text, passphrase, options) {
+    if (!isEncrypted(text)) {
+      return importFromTextDetailed(text);
+    }
+    if (typeof passphrase !== "string" || passphrase.length === 0) {
+      return { needsPassphrase: true };
+    }
+    return importFromTextDetailed(await decryptEnvelope(text, passphrase, options));
+  }
+
   const api = {
     FILE_NAME,
+    exportEncrypted,
+    decryptEnvelope,
+    importAny,
+    isEncrypted,
+    ENC_FORMAT,
     BACKUP_TYPE,
     SCHEMA_VERSION,
     MAX_BYTES,

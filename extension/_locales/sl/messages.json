@@ -733,5 +733,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Shranjenih nastavitev ni bilo mogoče prebrati. Prikazane so privzete nastavitve."
+  },
+  "backupPassphraseLabel": {
+    "message": "Geslo (fraza)"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Izberite geslo (frazo) za šifriranje te varnostne kopije. FitShield je ne more obnoviti. Če jo izgubite, varnostne kopije ni mogoče odpreti."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ta varnostna kopija je šifrirana. Vnesite njeno geslo (frazo)."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Vnesite geslo (frazo)."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Napačno geslo (fraza) ali pa je datoteka poškodovana. Nič ni bilo spremenjeno."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ta šifrirana varnostna kopija je poškodovana. Nič ni bilo spremenjeno."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "To šifrirano varnostno kopijo je ustvarila druga različica FitShield. Posodobite FitShield in poskusite znova."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifriranje v tem brskalniku ni na voljo."
+  },
+  "backupEncryptToggle": {
+    "message": "Šifriraj to varnostno kopijo z geslom (frazo)"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potrdite geslo (frazo)"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obe gesli (frazi) se ne ujemata."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "To geslo (fraza) vsebuje znak, ki ga ni mogoče kodirati. Uporabite drugo geslo (frazo)."
   }
 }
