@@ -54,6 +54,7 @@ const FILES = [
   [path.join(EXTENSION_DIR, "background.js"), "background.js"],
   [path.join(EXTENSION_DIR, "backup.js"), "backup.js"],
   [path.join(EXTENSION_DIR, "backup-passphrase.js"), "backup-passphrase.js"],
+  [path.join(EXTENSION_DIR, "backup-csv.js"), "backup-csv.js"],
   [path.join(EXTENSION_DIR, "blocklist-records.js"), "blocklist-records.js"],
   [path.join(EXTENSION_DIR, "browser-shim.js"), "browser-shim.js"],
   [path.join(EXTENSION_DIR, "currency.js"), "currency.js"],

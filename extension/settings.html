@@ -2022,6 +2022,16 @@
         </div>
       </form>
 
+      <div class="field csv-export" role="group" aria-labelledby="csvExportLabel" aria-describedby="csvExportNote">
+        <p id="csvExportLabel" data-i18n="exportCsvLabel">Export as spreadsheet (CSV)</p>
+        <div class="search-controls">
+          <button id="exportCsvHistory" class="secondary" type="button" data-i18n="exportCsvHistoryButton">Stats history (CSV)</button>
+          <button id="exportCsvSites" class="secondary" type="button" data-i18n="exportCsvSitesButton">Custom sites (CSV)</button>
+        </div>
+        <small id="csvExportNote" data-i18n="exportCsvNote">Stats history and custom sites only. Use Export data &amp; settings for a full backup.</small>
+        <div id="csvExportNotice" class="notice" role="status"></div>
+      </div>
+
       <input id="importSettingsInput" type="file" accept="application/json,.json" aria-label="Import data &amp; settings" data-i18n-aria-label="importSettingsButton" hidden>
       <div id="backupNotice" class="notice" aria-live="polite"></div>
     </section>
@@ -2084,6 +2094,7 @@
   <script src="browser-shim.js"></script>
   <script src="i18n.js"></script>
   <script src="backup-passphrase.js"></script>
+  <script src="backup-csv.js"></script>
   <script src="settings.js"></script>
   <script src="preferences.js"></script>
 </body>
