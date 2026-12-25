@@ -1435,10 +1435,12 @@
     return localDayKey(next);
   }
 
-  // Duplicate day rows SUM (no data loss), matching Android's sanitize. With
-  // `now`, rows later than tomorrow are dropped.
+  // Duplicate day rows SUM (no data loss), matching Android's sanitize. When
+  // `now` is given (READ paths: recap, display), rows later than tomorrow are
+  // excluded. Write paths omit it: a backward clock jump makes the user's real
+  // rows look "future", and a write must never delete rows based on the clock.
   function normalizeStatHistory(value, now) {
-    const limit = latestHistoryDay(now);
+    const limit = now === undefined ? null : latestHistoryDay(now);
     const byDay = new Map();
 
     (Array.isArray(value) ? value : []).forEach((entry) => {
@@ -1448,7 +1450,7 @@
 
       const day = entry.day.slice(0, 10);
 
-      if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day > limit) {
+      if (limit !== null && /^\d{4}-\d{2}-\d{2}$/.test(day) && day > limit) {
         return;
       }
 
@@ -1476,7 +1478,7 @@
   function applyStatEvent(stats, event, now, amount) {
     const source = safeObject(stats);
     const totals = normalizeStatTotals(source.totals);
-    const history = normalizeStatHistory(source.history, now);
+    const history = normalizeStatHistory(source.history);
 
     if (!STAT_EVENTS.includes(event)) {
       return { totals, history };
@@ -1521,7 +1523,7 @@
    */
   function weeklyRecap(stats, now) {
     const source = safeObject(stats);
-    const history = normalizeStatHistory(source.history, now);
+    const history = normalizeStatHistory(source.history, now === undefined ? Date.now() : now);
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
 
     const days = [];
