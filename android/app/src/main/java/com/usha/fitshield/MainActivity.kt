@@ -40,6 +40,11 @@ class MainActivity : AppCompatActivity() {
     // provider or 600,000 PBKDF2 rounds would otherwise freeze or ANR the UI).
     private val ioExecutor: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newSingleThreadExecutor()
 
+    // PBKDF2 for a held backup runs here, apart from ioExecutor: it is not interruptible
+    // (a hostile envelope can ask for millions of rounds), so after Cancel an abandoned
+    // derivation must not queue the next Import (file read) or Export behind it.
+    private val decryptExecutor: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newSingleThreadExecutor()
+
     // In-flight guards: a repeated tap (or page call) while one import/export runs is ignored.
     private val importInFlight = java.util.concurrent.atomic.AtomicBoolean(false)
     private val exportInFlight = java.util.concurrent.atomic.AtomicBoolean(false)
@@ -141,6 +146,7 @@ class MainActivity : AppCompatActivity() {
         clearHeldBackup()
         pendingExportText = null
         ioExecutor.shutdownNow()
+        decryptExecutor.shutdownNow()
         WebViewSecurity.destroy(webView, "Android")
         super.onDestroy()
     }
@@ -222,7 +228,7 @@ class MainActivity : AppCompatActivity() {
         }
         if (!decrypting.compareAndSet(false, true)) return   // already decrypting: ignore a repeat
         val generation = importGeneration.get()
-        ioExecutor.execute {
+        decryptExecutor.execute {
             val outcome = runCatching { BackupEnvelope.decrypt(held.toString(Charsets.UTF_8), passphrase) }
             runOnUiThread {
                 if (generation != importGeneration.get()) return@runOnUiThread   // cancelled meanwhile

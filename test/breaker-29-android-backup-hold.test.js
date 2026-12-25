@@ -71,10 +71,12 @@ test("an extension-encrypted backup the extension accepts is not refused by Andr
   assert.ok(Buffer.byteLength(env, "utf8") <= cap, `envelope ${Buffer.byteLength(env, "utf8")} bytes > Android cap ${cap}`);
 });
 
-test("cancelling a decrypt frees the single IO thread for the next import", {
-  todo: "breaker-29: MainActivity.kt ioExecutor is a single thread shared by export encryption, file reads and decryption; cancelHeldImport() only flips a generation and PBKDF2 (up to 5,000,000 iterations from a hostile envelope) is not interruptible, so after Cancel the next Import or Export waits for the abandoned derivation to finish"
-}, () => {
-  assert.ok(!/ioExecutor[^=]*=[^\n]*newSingleThreadExecutor/.test(main), "decrypt shares the one IO thread");
+test("cancelling a decrypt frees the single IO thread for the next import", () => {
+  assert.match(main, /decryptExecutor[^=]*=[^\n]*newSingleThreadExecutor/, "a separate decrypt executor exists");
+  const f = body(main, /fun importWithPassphrase\(passphrase: String\)/);
+  assert.match(f, /decryptExecutor\.execute/);
+  assert.doesNotMatch(f, /ioExecutor/, "decrypt is not queued on the IO thread");
+  assert.match(body(main, /override fun onDestroy\(\)/), /decryptExecutor\.shutdownNow\(\)/);
 });
 
 // ---- guards (these hold) ---------------------------------------------------
