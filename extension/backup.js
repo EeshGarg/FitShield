@@ -772,8 +772,17 @@
   const IV_BYTES = 12;
   const TAG_BYTES = 16;
 
+  // Literal key names so static scanners (and grep) see every key.
+  const ENC_KEYS = {
+    passphraseEmpty: "backupError_passphraseEmpty",
+    wrongPassphraseOrCorrupt: "backupError_wrongPassphraseOrCorrupt",
+    invalidEnvelope: "backupError_invalidEnvelope",
+    unsupportedVersion: "backupError_unsupportedVersion",
+    cryptoUnavailable: "backupError_cryptoUnavailable"
+  };
+
   function encError(code, message) {
-    const error = backupError("backupError_" + code, message);
+    const error = backupError(ENC_KEYS[code], message);
     error.code = code;
     return error;
   }
