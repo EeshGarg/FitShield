@@ -730,5 +730,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Kayıtlı ayarların okunamadı. Varsayılan ayarlar gösteriliyor."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu cihazda kaydedilmedi"
+  },
+  "androidRecapCopy": {
+    "message": "Özeti kopyala"
   }
 }

@@ -952,5 +952,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "មិនអាចអានការកំណត់ដែលបានរក្សាទុករបស់អ្នកបានទេ។ កំពុងបង្ហាញលំនាំដើម។"
+  },
+  "androidRecapNotRecorded": {
+    "message": "មិនបានកត់ត្រានៅលើឧបករណ៍នេះទេ"
+  },
+  "androidRecapCopy": {
+    "message": "ចម្លងសេចក្តីសង្ខេប"
   }
 }

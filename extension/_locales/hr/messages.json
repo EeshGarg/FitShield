@@ -733,5 +733,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Spremljene postavke nije bilo moguće pročitati. Prikazuju se zadane postavke."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nije zabilježeno na ovom uređaju"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiraj sažetak"
   }
 }

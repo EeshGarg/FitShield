@@ -730,5 +730,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Kon nie jou gestoorde instellings lees nie. Verstekwaardes word gewys."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nie op hierdie toestel aangeteken nie"
+  },
+  "androidRecapCopy": {
+    "message": "Kopieer opsomming"
   }
 }

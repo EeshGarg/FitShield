@@ -814,5 +814,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "आपकी सहेजी गई सेटिंग्स पढ़ी नहीं जा सकीं। डिफ़ॉल्ट दिखाए जा रहे हैं।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "इस डिवाइस पर दर्ज नहीं है"
+  },
+  "androidRecapCopy": {
+    "message": "सारांश कॉपी करें"
   }
 }

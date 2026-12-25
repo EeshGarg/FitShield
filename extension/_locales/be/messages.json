@@ -670,5 +670,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Не ўдалося прачытаць захаваныя налады. Паказаны налады па змаўчанні."
+  },
+  "androidRecapNotRecorded": {
+    "message": "На гэтай прыладзе не запісана"
+  },
+  "androidRecapCopy": {
+    "message": "Скапіраваць зводку"
   }
 }

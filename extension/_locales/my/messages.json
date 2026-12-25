@@ -931,5 +931,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "သင်သိမ်းထားသော ဆက်တင်များကို ဖတ်၍မရပါ။ မူလဆက်တင်များကို ပြထားသည်။"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ဤစက်ပေါ်တွင် မှတ်တမ်းမတင်ထားပါ"
+  },
+  "androidRecapCopy": {
+    "message": "အကျဉ်းချုပ်ကို ကူးယူရန်"
   }
 }

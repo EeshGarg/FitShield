@@ -733,5 +733,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Methu darllen eich gosodiadau wedi'u cadw. Dangosir y rhagosodiadau."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Heb ei gofnodi ar y ddyfais hon"
+  },
+  "androidRecapCopy": {
+    "message": "Copïo'r crynodeb"
   }
 }

@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Хадгалсан тохиргоог уншиж чадсангүй. Үндсэн тохиргоог харуулж байна."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Энэ төхөөрөмж дээр бүртгэгдээгүй"
+  },
+  "androidRecapCopy": {
+    "message": "Хураангуйг хуулах"
   }
 }

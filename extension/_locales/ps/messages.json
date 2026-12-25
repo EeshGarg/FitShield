@@ -949,5 +949,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ستاسو خوندي شوي ترتیبات ولوستل نشول. ډیفالټ ښودل کیږي."
+  },
+  "androidRecapNotRecorded": {
+    "message": "پر دې وسیله ثبت شوی نه دی"
+  },
+  "androidRecapCopy": {
+    "message": "لنډیز کاپي کړئ"
   }
 }

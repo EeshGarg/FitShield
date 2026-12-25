@@ -997,5 +997,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Saqlangan sozlamalaringizni o'qib bo'lmadi. Standart sozlamalar ko'rsatilmoqda."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu qurilmada qayd etilmagan"
+  },
+  "androidRecapCopy": {
+    "message": "Xulosani nusxalash"
   }
 }

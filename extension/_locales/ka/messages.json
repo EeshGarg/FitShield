@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "შენახული პარამეტრების წაკითხვა ვერ მოხერხდა. ნაჩვენებია ნაგულისხმევი პარამეტრები."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ამ მოწყობილობაზე არ არის ჩაწერილი"
+  },
+  "androidRecapCopy": {
+    "message": "შეჯამების კოპირება"
   }
 }

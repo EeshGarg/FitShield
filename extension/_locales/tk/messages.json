@@ -973,5 +973,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ýatda saklanan sazlamalaryňyz okalmady. Adaty sazlamalar görkezilýär."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu enjamda ýazylmady"
+  },
+  "androidRecapCopy": {
+    "message": "Jemlemäni göçür"
   }
 }

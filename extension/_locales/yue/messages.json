@@ -808,5 +808,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "讀唔到你儲存咗嘅設定，而家顯示預設值。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "呢部裝置冇記錄"
+  },
+  "androidRecapCopy": {
+    "message": "複製摘要"
   }
 }

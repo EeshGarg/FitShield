@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "നിങ്ങളുടെ സംരക്ഷിച്ച ക്രമീകരണങ്ങൾ വായിക്കാനായില്ല. ഡിഫോൾട്ടുകൾ കാണിക്കുന്നു."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ഈ ഉപകരണത്തിൽ രേഖപ്പെടുത്തിയിട്ടില്ല"
+  },
+  "androidRecapCopy": {
+    "message": "സംഗ്രഹം പകർത്തുക"
   }
 }

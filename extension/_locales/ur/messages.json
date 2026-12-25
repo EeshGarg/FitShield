@@ -997,5 +997,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "آپ کی محفوظ کردہ ترتیبات پڑھی نہیں جا سکیں۔ ڈیفالٹ دکھائی جا رہی ہیں۔"
+  },
+  "androidRecapNotRecorded": {
+    "message": "اس آلے پر ریکارڈ نہیں ہوا"
+  },
+  "androidRecapCopy": {
+    "message": "خلاصہ کاپی کریں"
   }
 }

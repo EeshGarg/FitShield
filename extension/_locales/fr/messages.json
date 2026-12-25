@@ -802,5 +802,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Impossible de lire vos paramètres enregistrés. Les paramètres par défaut sont affichés."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Non enregistré sur cet appareil"
+  },
+  "androidRecapCopy": {
+    "message": "Copier le récapitulatif"
   }
 }

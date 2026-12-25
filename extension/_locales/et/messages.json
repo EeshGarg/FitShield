@@ -730,5 +730,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Salvestatud seadeid ei õnnestunud lugeda. Kuvatakse vaikeseaded."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Selles seadmes salvestamata"
+  },
+  "androidRecapCopy": {
+    "message": "Kopeeri kokkuvõte"
   }
 }

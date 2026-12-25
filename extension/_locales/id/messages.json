@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Tidak dapat membaca pengaturan tersimpan Anda. Menampilkan pengaturan default."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Tidak tercatat di perangkat ini"
+  },
+  "androidRecapCopy": {
+    "message": "Salin rekap"
   }
 }

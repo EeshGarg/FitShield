@@ -805,5 +805,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ਤੁਹਾਡੀਆਂ ਸੰਭਾਲੀਆਂ ਸੈਟਿੰਗਾਂ ਪੜ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। ਡਿਫੌਲਟ ਦਿਖਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ਇਸ ਡੀਵਾਈਸ 'ਤੇ ਦਰਜ ਨਹੀਂ ਹੈ"
+  },
+  "androidRecapCopy": {
+    "message": "ਸਾਰ ਕਾਪੀ ਕਰੋ"
   }
 }

@@ -670,5 +670,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Запазените ви настройки не можаха да бъдат прочетени. Показват се настройките по подразбиране."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не е записано на това устройство"
+  },
+  "androidRecapCopy": {
+    "message": "Копиране на обобщението"
   }
 }

@@ -730,5 +730,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Nem sikerült beolvasni a mentett beállításaidat. Az alapértelmezett beállítások láthatók."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ezen az eszközön nincs rögzítve"
+  },
+  "androidRecapCopy": {
+    "message": "Összegzés másolása"
   }
 }

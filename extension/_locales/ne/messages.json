@@ -985,5 +985,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "तपाईंका सुरक्षित गरिएका सेटिङहरू पढ्न सकिएन। पूर्वनिर्धारित देखाइँदै छ।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "यो उपकरणमा रेकर्ड गरिएको छैन"
+  },
+  "androidRecapCopy": {
+    "message": "सारांश कपी गर्नुहोस्"
   }
 }

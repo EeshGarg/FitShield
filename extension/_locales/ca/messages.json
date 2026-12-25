@@ -730,5 +730,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "No s'han pogut llegir els teus paràmetres desats. Es mostren els valors per defecte."
+  },
+  "androidRecapNotRecorded": {
+    "message": "No registrat en aquest dispositiu"
+  },
+  "androidRecapCopy": {
+    "message": "Copia el resum"
   }
 }

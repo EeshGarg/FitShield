@@ -670,5 +670,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Не вдалося прочитати збережені налаштування. Показано налаштування за замовчуванням."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не записано на цьому пристрої"
+  },
+  "androidRecapCopy": {
+    "message": "Копіювати підсумок"
   }
 }

@@ -997,5 +997,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "તમારા સાચવેલા સેટિંગ્સ વાંચી શકાયા નથી. ડિફોલ્ટ બતાવાઈ રહ્યા છે."
+  },
+  "androidRecapNotRecorded": {
+    "message": "આ ઉપકરણ પર નોંધાયેલ નથી"
+  },
+  "androidRecapCopy": {
+    "message": "સારાંશ કૉપિ કરો"
   }
 }

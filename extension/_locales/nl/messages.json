@@ -727,5 +727,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Je opgeslagen instellingen konden niet worden gelezen. De standaardinstellingen worden getoond."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Niet vastgelegd op dit apparaat"
+  },
+  "androidRecapCopy": {
+    "message": "Overzicht kopiëren"
   }
 }

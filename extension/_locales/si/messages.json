@@ -991,5 +991,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ඔබේ සුරැකි සැකසුම් කියවිය නොහැකි විය. පෙරනිමි පෙන්වමින්."
+  },
+  "androidRecapNotRecorded": {
+    "message": "මෙම උපාංගයේ සටහන් කර නැත"
+  },
+  "androidRecapCopy": {
+    "message": "සාරාංශය පිටපත් කරන්න"
   }
 }

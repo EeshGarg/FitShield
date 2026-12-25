@@ -994,5 +994,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "మీ సేవ్ చేసిన సెట్టింగ్‌లను చదవలేకపోయాము. డిఫాల్ట్‌లు చూపబడుతున్నాయి."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ఈ పరికరంలో రికార్డ్ కాలేదు"
+  },
+  "androidRecapCopy": {
+    "message": "సారాంశాన్ని కాపీ చేయండి"
   }
 }

@@ -808,5 +808,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "No se pudo leer tu configuración guardada. Se muestra la configuración predeterminada."
+  },
+  "androidRecapNotRecorded": {
+    "message": "No registrado en este dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copiar resumen"
   }
 }

@@ -670,5 +670,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Δεν ήταν δυνατή η ανάγνωση των αποθηκευμένων ρυθμίσεών σας. Εμφανίζονται οι προεπιλογές."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Δεν καταγράφηκε σε αυτήν τη συσκευή"
+  },
+  "androidRecapCopy": {
+    "message": "Αντιγραφή σύνοψης"
   }
 }

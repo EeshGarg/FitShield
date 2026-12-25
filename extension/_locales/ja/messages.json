@@ -817,5 +817,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "保存された設定を読み込めませんでした。初期設定を表示しています。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "このデバイスには記録されていません"
+  },
+  "androidRecapCopy": {
+    "message": "サマリーをコピー"
   }
 }

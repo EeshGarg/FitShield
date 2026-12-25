@@ -967,5 +967,11 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Танзимоти захирашудаи шумо хонда нашуд. Танзимоти пешфарз нишон дода мешавад."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Дар ин дастгоҳ сабт нашудааст"
+  },
+  "androidRecapCopy": {
+    "message": "Нусхабардории хулоса"
   }
 }
