@@ -96,6 +96,31 @@ test("the one boolean parameter is only ever handed a real boolean", () => {
   }
 });
 
+test("String parameters on the bridge are an allowlist, each with a reason", () => {
+  // A String crosses the WebView bridge as-is (no coercion surprises), but every one is page-controlled input.
+  const allowed = {
+    storageGet: "key name", storageGetMany: "JSON array of key names", storageSet: "key, value", storageSetChecked: "key, value",
+    storageRemove: "key name", openUrl: "https URL, re-validated natively (blocked_url)",
+    exportSettings: "backup passphrase: empty means plaintext; else validated (passphraseEmpty/passphraseInvalid) then used once, never stored or logged",
+    importWithPassphrase: "passphrase for the held encrypted backup: used once off the main thread, never stored or logged"
+  };
+  const withString = [...main].filter(([, v]) => v.types.includes("String")).map(([k]) => k);
+  assert.deepEqual(withString.sort(), Object.keys(allowed).sort(), "a new String-taking bridge method needs an entry with a reason");
+  for (const n of ["exportSettings", "importWithPassphrase"]) assert.ok(main.get(n) && main.get(n).types[0] === "String", n);
+  // The passphrase must never be logged by any Kotlin source.
+  for (const f of fs.readdirSync(JAVA).filter((x) => x.endsWith(".kt"))) {
+    const src = stripComments(read(path.join(JAVA, f)));
+    assert.doesNotMatch(src, /Log\.\w\([^\n]*passphrase/i, f + " must not log a passphrase");
+  }
+});
+
+test("the encrypted-backup bridge methods exist with the contracted shapes", () => {
+  assert.equal(main.get("importSettings").arity, 0);
+  assert.equal(main.get("cancelImport").arity, 0);
+  assert.equal(main.get("importWithPassphrase").arity, 1);
+  assert.equal(main.get("exportSettings").arity, 1);
+});
+
 test("the block screen only reaches natives its reduced bridge exports (or guards the call)", () => {
   // The block page loads android-shim.js too, so any UNGUARDED A.x the shim makes at load or in a
   // function the block page uses must exist on BlockPageBridge. The block page's own scripts:

@@ -45,6 +45,27 @@ object BackupCrypto {
         0x2028..0x2029, 0x202F..0x202F, 0x205F..0x205F, 0x3000..0x3000, 0xFEFF..0xFEFF
     )
 
+    /** JS strips one leading U+FEFF before looking at the text (backup.js stripBom). */
+    fun stripBom(text: String): String = if (text.startsWith("\uFEFF")) text.substring(1) else text
+
+    /**
+     * The extension's envelope header rules, as pure code: a version other than 1, or a KDF or
+     * cipher this build does not know, is "unsupportedVersion". Null means the header is usable.
+     */
+    fun headerError(version: Double?, kdfName: String?, cipherName: String?): String? =
+        when {
+            version != VERSION.toDouble() -> "unsupportedVersion"
+            kdfName != "PBKDF2-SHA256" || cipherName != "AES-GCM-256" -> "unsupportedVersion"
+            else -> null
+        }
+
+    /** The validation both export and import apply before any key derivation; null when fine. */
+    fun passphraseError(p: String): String? = when {
+        isBlankPassphrase(p) -> "passphraseEmpty"
+        hasLoneSurrogate(p) -> "passphraseInvalid"
+        else -> null
+    }
+
     fun isBlankPassphrase(p: String): Boolean = p.all { ch -> BLANK_RANGES.any { ch.code in it } }
 
     /** A lone surrogate has no UTF-8 form, so JS and Java would derive different keys. */

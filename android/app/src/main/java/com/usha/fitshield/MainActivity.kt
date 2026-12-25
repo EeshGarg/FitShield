@@ -36,6 +36,23 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private var importDialog: AlertDialog? = null
 
+    // All file I/O and PBKDF2 run here, never on the main thread (a slow cloud document
+    // provider or 600,000 PBKDF2 rounds would otherwise freeze or ANR the UI).
+    private val ioExecutor: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newSingleThreadExecutor()
+
+    // In-flight guards: a repeated tap (or page call) while one import/export runs is ignored.
+    private val importInFlight = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val exportInFlight = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val decrypting = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    // An encrypted backup waiting for its passphrase. Memory only, never written to disk.
+    // The generation token makes a decrypt that finishes after cancelImport() a no-op.
+    private var heldBackup: ByteArray? = null
+    private val importGeneration = java.util.concurrent.atomic.AtomicInteger(0)
+
+    // Ciphertext of an encrypted export, held only between the encrypt step and the file picker.
+    private var pendingExportText: String? = null
+
     // Registered at construction (before STARTED) as the ActivityResult API requires.
     // The backup text is rebuilt from current settings when the result arrives, so
     // nothing sensitive is held in a field and a recreated Activity still works.
@@ -48,8 +65,12 @@ class MainActivity : AppCompatActivity() {
         if (r.resultCode == Activity.RESULT_OK) {
             val uri = r.data?.data
             if (uri != null) importSettingsFrom(uri)
-            else reportResult("importSettings", false, "invalid_backup", message = getString(R.string.import_failed, getString(R.string.import_reason_invalid)))
+            else {
+                importInFlight.set(false)
+                reportResult("importSettings", false, "invalid_backup", message = getString(R.string.import_failed, getString(R.string.import_reason_invalid)))
+            }
         } else {
+            importInFlight.set(false)
             reportResult("importSettings", false, "cancelled")
         }
     }
@@ -103,8 +124,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         pageHandlesResults = false
+        importDialog?.setOnDismissListener(null)
         importDialog?.dismiss()
         importDialog = null
+        clearHeldBackup()
+        pendingExportText = null
+        ioExecutor.shutdownNow()
         WebViewSecurity.destroy(webView, "Android")
         super.onDestroy()
     }
@@ -143,12 +168,61 @@ class MainActivity : AppCompatActivity() {
 
     /** Called from the bridge when the user taps Import: open a JSON document. */
     fun requestImportSettings() {
+        if (!importInFlight.compareAndSet(false, true)) return   // one picker at a time
+        clearHeldBackup()   // a new import replaces a backup that was waiting for its passphrase
         val pick = Intent(Intent.ACTION_OPEN_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
             .setType("*/*")
             .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "text/*"))
         runCatching { importLauncher.launch(pick) }
-            .onFailure { reportResult("importSettings", false, "no_handler", message = getString(R.string.import_no_file_picker)) }
+            .onFailure {
+                importInFlight.set(false)
+                reportResult("importSettings", false, "no_handler", message = getString(R.string.import_no_file_picker))
+            }
+    }
+
+    /** Drop the held encrypted backup (zeroed) and invalidate any decrypt still running. */
+    private fun clearHeldBackup() {
+        importGeneration.incrementAndGet()
+        heldBackup?.fill(0)
+        heldBackup = null
+    }
+
+    /** Bridge cancelImport(): forget the held backup; a running decrypt will not apply. */
+    fun cancelHeldImport() {
+        clearHeldBackup()
+        decrypting.set(false)
+    }
+
+    /**
+     * Bridge importWithPassphrase(): decrypt the held bytes off the main thread, then run the
+     * normal import validation. wrongPassphraseOrCorrupt keeps the bytes for a retry; every
+     * other outcome clears them. The passphrase is only ever a local, never stored or logged.
+     */
+    fun importWithPassphrase(passphrase: String) {
+        val held = heldBackup
+        if (held == null) {
+            reportResult("importSettings", false, "invalid_backup", message = getString(R.string.import_failed, getString(R.string.import_reason_invalid)))
+            return
+        }
+        if (!decrypting.compareAndSet(false, true)) return   // already decrypting: ignore a repeat
+        val generation = importGeneration.get()
+        ioExecutor.execute {
+            val outcome = runCatching { BackupEnvelope.decrypt(held.toString(Charsets.UTF_8), passphrase) }
+            runOnUiThread {
+                if (generation != importGeneration.get()) return@runOnUiThread   // cancelled meanwhile
+                decrypting.set(false)
+                outcome.onSuccess { text ->
+                    clearHeldBackup()
+                    importInFlight.set(true)
+                    planAndPresentImport(text)
+                }.onFailure { e ->
+                    val code = (e as? BackupCrypto.CryptoException)?.code ?: "invalidEnvelope"
+                    if (code != "wrongPassphraseOrCorrupt") clearHeldBackup()
+                    reportResult("importSettings", false, code, message = getString(R.string.import_failed, getString(R.string.import_reason_invalid)))
+                }
+            }
+        }
     }
 
     /**
@@ -156,29 +230,61 @@ class MainActivity : AppCompatActivity() {
      * file (Storage Access Framework, no permission). With no document provider on
      * the device, fall back to the share sheet so export still works.
      */
-    fun requestExportSettings() {
-        runCatching { exportLauncher.launch(BackupExport.FILE_NAME) }
+    fun requestExportSettings(passphrase: String) {
+        if (!exportInFlight.compareAndSet(false, true)) return   // one export at a time
+        if (passphrase.isEmpty()) {
+            launchExport(BackupExport.FILE_NAME)
+            return
+        }
+        // Encrypt (PBKDF2 at 600,000 rounds) off the main thread, then offer the save dialog.
+        ioExecutor.execute {
+            val sealed = runCatching { BackupCrypto.encrypt(BackupExport.build(this), passphrase) }
+            runOnUiThread {
+                sealed.onSuccess { text ->
+                    pendingExportText = text
+                    launchExport(BackupExport.ENCRYPTED_FILE_NAME)
+                }.onFailure { e ->
+                    exportInFlight.set(false)
+                    val code = (e as? BackupCrypto.CryptoException)?.code ?: "cryptoUnavailable"
+                    reportResult("exportSettings", false, code, message = getString(R.string.export_write_failed))
+                }
+            }
+        }
+    }
+
+    private fun launchExport(fileName: String) {
+        runCatching { exportLauncher.launch(fileName) }
             .onFailure { shareExport() }
     }
 
     private fun onExportDestinationChosen(uri: Uri?) {
+        val sealed = pendingExportText
+        pendingExportText = null
         if (uri == null) {
+            exportInFlight.set(false)
             reportResult("exportSettings", false, "cancelled")
             return
         }
-        val saved = runCatching { BackupExport.writeVerified(contentResolver, uri, BackupExport.build(this)) }
-            .getOrDefault(false)
-        if (saved) reportResult("exportSettings", true, null, message = getString(R.string.export_saved))
-        else reportResult("exportSettings", false, "write_failed", message = getString(R.string.export_write_failed))
+        // The write and its read-back are file I/O: off the main thread.
+        ioExecutor.execute {
+            val saved = runCatching { BackupExport.writeVerified(contentResolver, uri, sealed ?: BackupExport.build(this)) }
+                .getOrDefault(false)
+            exportInFlight.set(false)
+            if (saved) reportResult("exportSettings", true, null, message = getString(R.string.export_saved))
+            else reportResult("exportSettings", false, "write_failed", message = getString(R.string.export_write_failed))
+        }
     }
 
     private fun shareExport() {
+        val sealed = pendingExportText
+        pendingExportText = null
         val shared = runCatching {
             val send = Intent(Intent.ACTION_SEND).setType(BackupExport.MIME)
-                .putExtra(Intent.EXTRA_TITLE, BackupExport.FILE_NAME)
-                .putExtra(Intent.EXTRA_TEXT, BackupExport.build(this))
+                .putExtra(Intent.EXTRA_TITLE, if (sealed != null) BackupExport.ENCRYPTED_FILE_NAME else BackupExport.FILE_NAME)
+                .putExtra(Intent.EXTRA_TEXT, sealed ?: BackupExport.build(this))
             startActivity(Intent.createChooser(send, getString(R.string.export_chooser_title)))
         }.isSuccess
+        exportInFlight.set(false)
         if (shared) reportResult("exportSettings", true, null)
         else reportResult("exportSettings", false, "no_handler", message = getString(R.string.export_no_handler))
     }
@@ -191,9 +297,9 @@ class MainActivity : AppCompatActivity() {
      */
     fun reportResult(
         action: String, ok: Boolean, reason: String?, count: Int? = null,
-        message: String? = null, notCarried: List<String> = emptyList()
+        message: String? = null, notCarried: List<String> = emptyList(), status: String? = null
     ): String {
-        val json = WebAppBridge.resultJson(action, ok, reason, count, notCarried)
+        val json = WebAppBridge.resultJson(action, ok, reason, count, notCarried, status)
         WebAppBridge.lastResultJson = json
         val text = when {
             message != null -> message
@@ -251,14 +357,39 @@ class MainActivity : AppCompatActivity() {
      * String that is already valid JSON text is kept verbatim.
      */
     private fun importSettingsFrom(uri: Uri) {
-        val result = runCatching {
-            val bytes = contentResolver.openInputStream(uri)?.use {
-                // Read at most MAX_IMPORT_BYTES + 1 so an arbitrary file cannot exhaust memory.
-                it.readNBytesCompat(MAX_IMPORT_BYTES + 1)
-            } ?: throw IllegalStateException("empty")
-            require(bytes.size <= MAX_IMPORT_BYTES) { "backup too large" }
-            val text = bytes.toString(Charsets.UTF_8)
+        // openInputStream and the read can block on a cloud provider: off the main thread.
+        ioExecutor.execute {
+            val read = runCatching {
+                val bytes = contentResolver.openInputStream(uri)?.use {
+                    // Read at most MAX_IMPORT_BYTES + 1 so an arbitrary file cannot exhaust memory.
+                    it.readNBytesCompat(MAX_IMPORT_BYTES + 1)
+                } ?: throw IllegalStateException("empty")
+                require(bytes.size <= MAX_IMPORT_BYTES) { "backup too large" }
+                bytes
+            }
+            runOnUiThread { onImportBytesRead(read) }
+        }
+    }
 
+    private fun onImportBytesRead(read: Result<ByteArray>) {
+        val bytes = read.getOrElse {
+            reportImportFailure(it)
+            return
+        }
+        val text = bytes.toString(Charsets.UTF_8)
+        if (BackupEnvelope.isEncrypted(text)) {
+            // Do NOT import: keep the bytes in memory only and ask the page for the passphrase.
+            clearHeldBackup()
+            heldBackup = bytes
+            importInFlight.set(false)
+            reportResult("import", true, null, status = "needs_passphrase")
+            return
+        }
+        planAndPresentImport(text)
+    }
+
+    private fun planAndPresentImport(text: String) {
+        val result = runCatching {
             val backup = JSONObject(text)
             require(backup.optString("_type") == "fitshield-settings-backup") { "not a FitShield backup" }
             // Double, not optInt: a huge schema would wrap to 1 and pass.
@@ -330,8 +461,10 @@ class MainActivity : AppCompatActivity() {
             val count = accepted.size
             val skippedNote = if (plan.skipped > 0)
                 resources.getQuantityString(R.plurals.import_dialog_skipped_note, plan.skipped, plan.skipped) else ""
+            importDialog?.setOnDismissListener(null)
             importDialog?.dismiss()
             importDialog = AlertDialog.Builder(this)
+                .setOnDismissListener { importInFlight.set(false) }
                 .setTitle(R.string.import_dialog_title)
                 .setMessage(resources.getQuantityString(R.plurals.import_dialog_message, count, count) + skippedNote)
                 .setPositiveButton(R.string.import_dialog_confirm) { _, _ ->
@@ -360,8 +493,14 @@ class MainActivity : AppCompatActivity() {
                 }
                 .setNegativeButton(R.string.import_dialog_cancel) { _, _ -> reportResult("importSettings", false, "cancelled") }
                 .show()
-        }.onFailure {
-            Log.w("FitShieldWeb", "Import failed", it)
+        }.onFailure { reportImportFailure(it) }
+    }
+
+    private fun reportImportFailure(it: Throwable) {
+        importInFlight.set(false)
+        // Class name only: org.json messages quote the file's text, which must never reach logcat.
+        Log.w("FitShieldWeb", "Import failed" + " " + it.javaClass.simpleName)
+        run {
             val why = when (it.message) {
                 "backup too large" -> R.string.import_reason_too_large
                 "newer backup format" -> R.string.import_reason_newer
