@@ -338,12 +338,12 @@ test("resetAll erases everything except the pass ledger, and a failed removal er
   assert.equal(J(store), snapshot, "a failed reset left a half-erased profile");
 
   await withStorage(store, () => backup.resetAll());
-  assert.deepEqual(Object.keys(store), ["passLedger"]);
+  assert.deepEqual(Object.keys(store).sort(), ["passLedger", "passLimitEnforced"]);
   assert.equal(J(store.passLedger), J([1, 2, 3]));
 
   // Twice is the same as once.
   await withStorage(store, () => backup.resetAll());
-  assert.deepEqual(Object.keys(store), ["passLedger"]);
+  assert.deepEqual(Object.keys(store).sort(), ["passLedger", "passLimitEnforced"]);
 });
 
 const SETTINGS_IDS = [
@@ -494,7 +494,7 @@ test("Factory reset confirms, erases everything but the pass ledger, and cancell
   assert.equal(J(store), before);
   const done = await resetVia(doc, "factoryReset", true);
   assert.deepEqual(done.rejected, []);
-  assert.deepEqual(Object.keys(store), ["passLedger"]);
+  assert.deepEqual(Object.keys(store).sort(), ["passLedger", "passLimitEnforced"], "the ledger and the limit hold record survive");
 });
 
 test("a rejected removal in Reset is not reported as success and erases nothing", async () => {
@@ -549,7 +549,7 @@ test("double-pressing Factory reset is the same as pressing it once", async () =
   await fire(doc.getById("confirmOk"), "click");
   await Promise.all([first, second]);
   await sleep(60);
-  assert.deepEqual(Object.keys(store), ["passLedger"]);
+  assert.deepEqual(Object.keys(store).sort(), ["passLedger", "passLimitEnforced"], "the ledger and the limit hold record survive");
 });
 
 test("revoking passes (worker) touches only `passes`, keeps the ledger, and is idempotent", async () => {

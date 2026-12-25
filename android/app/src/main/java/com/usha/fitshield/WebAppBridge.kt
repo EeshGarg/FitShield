@@ -227,8 +227,13 @@ class WebAppBridge(host: AppCompatActivity) {
         val editor = prefs.edit().clear()
         if (consent != null) editor.putString(ACCESSIBILITY_CONSENT_KEY, consent)
         if (ledger != null) editor.putString(AppBlockPolicy.KEY_UNLOCK_LEDGER, ledger)
+        // No reset is a way past the pass limits either: the reset to the defaults (0/0) is a
+        // loosening, so the limits in force stay and the change is held until the next local
+        // midnight, written into the same editor (after clear()) as one commit.
+        // apply() reads the stored state from prefs, which clear() has not touched yet.
+        val held = runCatching { PassLimitChange.apply(prefs, editor, "0", "0", System.currentTimeMillis()) }.getOrDefault(false)
         // commit(): a reset that did not reach disk must say so, not look done.
-        val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
+        val written = held && runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
         // keepAliveEnabled was just erased, so the service must not outlive its switch.
         if (written) runCatching { AppBlockKeepAliveService.stop(context) }
         return if (written) ok("storageClear") else report("storageClear", false, "save_failed")

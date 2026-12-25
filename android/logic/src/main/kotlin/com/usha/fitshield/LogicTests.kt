@@ -335,6 +335,14 @@ private fun passLimitChangeTests() {
             val b = PassLimitChange.applyRaw(a, null, "0", now)!!
             eq(b, st(0, 0), "no pending record")
         }
+        check("PassLimitChange: a factory reset (limit and cooldown 0/0 in one write) keeps the limits and holds the defaults until midnight") {
+            val a = PassLimitChange.applyRaw(st(3, 30), "0", "0", now)!!
+            eq(a, st(3, 30, PassLimitChange.Pending(0, 0, midnight)), "in force unchanged, defaults pending")
+            eq(PassLimitChange.applyRaw(a, "0", "0", now), a, "a second reset keeps the one pending record")
+            eq(PassLimitChange.settle(a, midnight), st(0, 0), "the defaults take effect at midnight")
+            eq(PassLimitChange.applyRaw(st(0, 0), "0", "0", now), st(0, 0), "nothing in force: no pending record")
+            eq(PassLimitChange.applyRaw(st(3, 30, PassLimitChange.Pending(0, 0, now - HOUR)), "0", "0", now), st(0, 0), "a due change settles first")
+        }
         check("PassLimitChange.limitLooser: 0 is the loosest and a first limit is never looser") {
             yes(PassLimitChange.limitLooser(3, 0), "3 -> 0")
             yes(PassLimitChange.limitLooser(3, 4), "3 -> 4")

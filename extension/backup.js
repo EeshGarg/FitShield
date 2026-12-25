@@ -710,20 +710,35 @@
   }
 
   /**
-   * Erase every FitShield key EXCEPT the pass ledger ("Reset everything").
-   * `storage.local.clear()` would take today's grant record with it, and a reset
-   * would then be a one-click way past the daily pass limit. Only uninstalling
-   * clears the ledger. The limit and cooldown SETTINGS are ordinary settings and
-   * do reset. A failed removal leaves what it could not erase, never half a ledger.
+   * Erase every FitShield key EXCEPT the pass ledger and the pass-limit hold records
+   * ("Reset everything"). `storage.local.clear()` would take today's grant record with
+   * it, and a reset would then be a one-click way past the daily pass limit; erasing the
+   * enforced and pending records would be the same bypass for the limit itself. The
+   * limit and cooldown VALUES are removed (the reset to the defaults, 0/0), and the worker
+   * treats that as the loosening it is: it keeps the enforced limits in force and holds
+   * the change until the next local midnight, exactly as for "Reset blocking options".
+   * Only uninstalling clears the ledger. A failed removal leaves what it could not erase.
    */
   async function resetAll() {
-    // Remove every key except the ledger, rather than clear() then restore it:
-    // there is no instant at which the ledger is absent from storage, so a
-    // failed write or a worker killed midway cannot refund the day's passes.
-    // Resetting also turns the limit and cooldown off (and drops any pending
-    // change): an explicit, separately confirmed, destructive action.
-    const all = await chrome.storage.local.get(null);
-    const doomed = Object.keys(all || {}).filter((key) => key !== PASS_LEDGER_KEY);
+    // Remove every key except the kept ones, rather than clear() then restore: there is
+    // no instant at which the ledger is absent from storage, so a failed write or a
+    // worker killed midway cannot refund the day's passes.
+    const all = (await chrome.storage.local.get(null)) || {};
+    const kept = [PASS_LEDGER_KEY, PASS_LIMIT_ENFORCED_KEY, PASS_LIMIT_PENDING_KEY];
+    const doomed = Object.keys(all).filter((key) => kept.indexOf(key) === -1);
+
+    // A limit the worker has not yet recorded as enforced must still be held: record it
+    // before the values are removed, or the reset would read as "no limit was ever set".
+    const limit = Number(all.passDailyLimit);
+    const cooldown = Number(all.passCooldownMinutes);
+    if (all[PASS_LIMIT_ENFORCED_KEY] === undefined && ((limit > 0) || (cooldown > 0))) {
+      await chrome.storage.local.set({
+        [PASS_LIMIT_ENFORCED_KEY]: {
+          passDailyLimit: Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 20) : 0,
+          passCooldownMinutes: Number.isFinite(cooldown) && cooldown > 0 ? Math.min(Math.floor(cooldown), 240) : 0
+        }
+      });
+    }
 
     if (doomed.length > 0) {
       await chrome.storage.local.remove(doomed);

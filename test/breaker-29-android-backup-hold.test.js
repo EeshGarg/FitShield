@@ -40,11 +40,11 @@ test("a new import while a decrypt runs does not leave `decrypting` stuck true",
   assert.ok(/decrypting\.set\(false\)/.test(clear) || resetsBeforeStaleExit, "no path resets `decrypting` when a decrypt is superseded");
 });
 
-test("factory reset (storageClear) does not drop the pass limit and its pending hold outright", {
-  todo: "breaker-29: WebAppBridge.kt storageClear() does prefs.edit().clear() and restores only the consent and the unlock ledger, so passDailyLimit, passCooldownMinutes and passLimitPending are erased at once: one tap on Factory reset turns the daily limit off immediately (storageRemove and import hold the same loosening until local midnight)"
-}, () => {
+test("factory reset (storageClear) does not drop the pass limit and its pending hold outright", () => {
   const clear = body(bridge, /fun storageClear\(\)/);
-  assert.match(clear, /PassLimitChange|KEY_LIMIT|KEY_COOLDOWN|LIMIT_KEYS|KEY_PENDING/, "storageClear never consults the pass-limit state");
+  assert.match(clear, /PassLimitChange\.apply\(prefs, editor, "0", "0"/, "the reset to 0/0 is routed through the hold");
+  assert.ok(clear.indexOf("prefs.edit().clear()") < clear.indexOf("PassLimitChange.apply("), "the hold is written into the same editor after clear()");
+  assert.ok(clear.indexOf("PassLimitChange.apply(") < clear.indexOf("editor.commit()"), "one commit carries both");
 });
 
 test("an encrypted backup held in memory is dropped when the page navigates or the app stops", {
