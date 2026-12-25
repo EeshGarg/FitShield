@@ -11,7 +11,8 @@
 (function (global) {
   "use strict";
 
-  const PASSPHRASE_MISMATCH_FALLBACK = "The two passphrases do not match.";
+  // Errors that keep the import form open so the person can type another passphrase.
+  const RETRY_CODES = ["wrongPassphraseOrCorrupt", "passphraseEmpty", "passphraseInvalid"];
 
   function byId(id) {
     return document.getElementById(id);
@@ -27,8 +28,8 @@
   function labelFields(t) {
     const label = t("backupPassphraseLabel");
     const set = (id, text) => { const el = byId(id); if (el) el.textContent = text; };
-    set("backupPassphraseLabel", `${label} (1/2)`);
-    set("backupPassphraseConfirmLabel", `${label} (2/2)`);
+    set("backupPassphraseLabel", label);
+    set("backupPassphraseConfirmLabel", t("backupPassphraseConfirmLabel"));
     set("importPassphraseLabel", label);
   }
 
@@ -72,7 +73,7 @@
         if (!toggle.checked) return null;
         clearError();
         if (!pass.value) return fail(pass, t("backupError_passphraseEmpty"));
-        if (pass.value !== confirm.value) return fail(confirm, PASSPHRASE_MISMATCH_FALLBACK);
+        if (pass.value !== confirm.value) return fail(confirm, t("backupError_passphraseMismatch"));
         return pass.value;
       }
     };
@@ -125,7 +126,7 @@
         await submit(text, passphrase);
       } catch (error) {
         input.value = "";
-        if (error && (error.code === "wrongPassphraseOrCorrupt" || error.code === "passphraseEmpty")) {
+        if (error && (RETRY_CODES.includes(error.code))) {
           setInvalid(input, true);
           say(errorMessage(error));
           input.focus();
