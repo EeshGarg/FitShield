@@ -910,6 +910,25 @@ private fun round21Tests() {
     }
 }
 
+private fun backupCryptoTests() {
+    // Vector produced by extension/backup.js exportEncrypted (see test/backup-encrypted.test.js).
+    val fixture = "{\"format\":\"fitshield-backup-encrypted\",\"v\":1,\"kdf\":{\"name\":\"PBKDF2-SHA256\",\"iterations\":100000,\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"},\"cipher\":{\"name\":\"AES-GCM-256\",\"iv\":\"ZGVmZ2hpamtsbW5v\"},\"data\":\"L3zyIwwxmwhWxBz+iufjnvXB9BH4tCs=\"}"
+    val salt = ByteArray(16) { it.toByte() }
+    val iv = ByteArray(12) { (100 + it).toByte() }
+    check("backup crypto: same inputs reproduce the extension envelope byte for byte") {
+        yes(BackupCrypto.encrypt("{\"a\":1}", "correct horse", 100_000, salt, iv) == fixture, "envelope differs from the JS vector")
+    }
+    check("backup crypto: round trip and wrong passphrase") {
+        val enc = BackupCrypto.encrypt("{\"a\":1}", "pw one", 100_000, salt, iv)
+        val b64 = java.util.Base64.getDecoder()
+        val data = b64.decode(Regex("\"data\":\"([^\"]+)\"").find(enc)!!.groupValues[1])
+        val env = BackupCrypto.Envelope(100_000, salt, iv, data)
+        yes(BackupCrypto.decrypt(env, "pw one") == "{\"a\":1}", "round trip")
+        val code = try { BackupCrypto.decrypt(env, "pw two"); "none" } catch (e: BackupCrypto.CryptoException) { e.code }
+        yes(code == "wrongPassphraseOrCorrupt", "wrong passphrase code: $code")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -923,6 +942,7 @@ fun main() {
     breakerFixTests()
     round21Tests()
     parityTests()
+    backupCryptoTests()
     println("1..$total")
     println("# tests $total")
     println("# pass ${total - failures}")
