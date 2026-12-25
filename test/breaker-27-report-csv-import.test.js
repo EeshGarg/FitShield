@@ -37,7 +37,7 @@ async function page(store, { csv = false } = {}) {
         if (log.clickThrows) throw new Error("click blocked");
         log.downloads.push({ name: el.download, blob: log.lastBlob });
       };
-      el.remove = () => { el.parentNode = null; };
+      el.remove = () => { const p = el.parentNode; if (p && Array.isArray(p.children)) { const i = p.children.indexOf(el); if (i >= 0) p.children.splice(i, 1); } el.parentNode = null; };
     }
     return el;
   };
@@ -50,6 +50,7 @@ async function page(store, { csv = false } = {}) {
   };
   await waitFor(() => doc.getById("reportCopy") && doc.getById("exportCsvHistory"));
   await tick(30);
+  if (csv) vm.runInContext(read("backup-passphrase.js"), g, { filename: "backup-passphrase.js" });
   if (csv) vm.runInContext(read("backup-csv.js"), g, { filename: "backup-csv.js" });
   doc.log = log;
   doc.click = async (id) => {
@@ -238,7 +239,7 @@ test("csv: Blob URL support missing or throwing is announced, leaves no anchor",
   assert.ok(doc.getById("csvExportNotice").textContent.length > 0);
 });
 
-test("csv: when the download click throws, the anchor is removed and the Blob URL revoked", { todo: "breaker-27: backup-csv.js:27-32 (and backup-passphrase.js:160) have no try/finally: a throwing anchor.click() leaves the <a> in the DOM and leaks the blob URL" }, async () => {
+test("csv: when the download click throws, the anchor is removed and the Blob URL revoked", async () => {
   const doc = await page({ customSites: ["a.com"] }, { csv: true });
   doc.log.clickThrows = true;
   await doc.click("exportCsvSites");
@@ -246,13 +247,13 @@ test("csv: when the download click throws, the anchor is removed and the Blob UR
   assert.equal(doc.log.revoked.length, 1, "blob URL leaked");
 });
 
-test("csv: the Blob URL is not revoked in the same tick as the click", { todo: "breaker-27: backup-csv.js:33 revokeObjectURL runs synchronously after anchor.click(); Firefox can cancel the pending download. Defer revoke (setTimeout) in backup-csv.js and backup-passphrase.js downloadText" }, async () => {
+test("csv: the Blob URL is not revoked in the same tick as the click", async () => {
   const doc = await page({ customSites: ["a.com"] }, { csv: true });
   await doc.click("exportCsvSites");
   assert.deepEqual(doc.log.order, ["create", "click"], "revoke ran before the browser could start the download: " + doc.log.order);
 });
 
-test("csv: a double click while the storage read is pending downloads once", { todo: "breaker-27: backup-csv.js:37 no in-flight guard or disabled state; two clicks during a slow storage read produce two downloads and two 'Saved' announcements" }, async () => {
+test("csv: a double click while the storage read is pending downloads once", async () => {
   const doc = await page({ customSites: ["a.com"] }, { csv: true });
   const realGet = doc.globals.chrome.storage.local.get;
   doc.globals.chrome.storage.local.get = async (k) => { await tick(30); return realGet(k); };
@@ -260,7 +261,7 @@ test("csv: a double click while the storage read is pending downloads once", { t
   assert.equal(doc.log.downloads.length, 1);
 });
 
-test("csv: a storage read that never settles gives the user some feedback", { todo: "breaker-27: backup-csv.js:41 awaits collectBackup() with no pending message or timeout; button looks dead and the notice stays empty" }, async () => {
+test("csv: a storage read that never settles gives the user some feedback", async () => {
   const doc = await page({ customSites: ["a.com"] }, { csv: true });
   doc.globals.chrome.storage.local.get = () => new Promise(() => {});
   doc.click("exportCsvSites");
@@ -347,7 +348,7 @@ test("welcome: oversized (10 MB) file is refused without being read; non-UTF-8 b
   assert.equal(store.timerSeconds, 45);
 });
 
-test("welcome: cancelling while decryption is running must not apply the import", { todo: "breaker-27: backup-passphrase.js:94-129 cancel/close() only clears `pending`; the in-flight submit() still writes the backup to storage after the user cancelled" }, async () => {
+test("welcome: cancelling while decryption is running must not apply the import", async () => {
   const store = { timerSeconds: 45 };
   const w = welcomePage(store); await settle();
   await pick(w, await encrypted(w, { timerSeconds: 20 }));
@@ -358,7 +359,7 @@ test("welcome: cancelling while decryption is running must not apply the import"
   assert.equal(store.timerSeconds, 45, "import applied after cancel");
 });
 
-test("welcome: a stale completion must not close a form reopened for a different file", { todo: "breaker-27: backup-passphrase.js:129 the old submit calls close() on success, hiding and clearing the form the user reopened after cancelling" }, async () => {
+test("welcome: a stale completion must not close a form reopened for a different file", async () => {
   const store = { timerSeconds: 45 };
   const w = welcomePage(store); await settle();
   const a = await encrypted(w, { timerSeconds: 20 });
@@ -373,7 +374,7 @@ test("welcome: a stale completion must not close a form reopened for a different
   assert.equal(w.$("importPassphraseForm").hidden, false, "form for file B was closed by file A's completion");
 });
 
-test("welcome: pressing Enter twice during decryption does not import twice", { todo: "breaker-27: backup-passphrase.js:107 submit handler has no in-flight guard (pending is cleared only after success), so a double submit runs two decrypt+import passes" }, async () => {
+test("welcome: pressing Enter twice during decryption does not import twice", async () => {
   const store = { timerSeconds: 45 };
   const w = welcomePage(store); await settle();
   await pick(w, await encrypted(w, { timerSeconds: 20 }));

@@ -405,10 +405,11 @@ async function refreshAfterImport() {
   }
 }
 
-async function runImport(text, passphrase) {
-  const { count, notCarried } = passphrase
-    ? await FitShieldBackup.importAny(text, passphrase)
-    : await FitShieldBackup.importFromTextDetailed(text);
+async function runImport(text, passphrase, cancelled) {
+  // Decrypt first; a cancel during decryption must stop before anything is written.
+  const plain = passphrase ? await FitShieldBackup.decryptEnvelope(text, passphrase) : text;
+  if (cancelled && cancelled()) return;
+  const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(plain);
   // English fallback, so a catalog that predates the key never shows the identifier.
   const themeNote = t("importNotCarriedTheme");
   const carriedNote = notCarried.length
@@ -420,8 +421,9 @@ async function runImport(text, passphrase) {
 const importPassphraseForm = typeof FitShieldBackupPassphrase !== "undefined"
   ? FitShieldBackupPassphrase.initImport({
     t,
-    submit: async (text, passphrase) => {
-      await runImport(text, passphrase);
+    submit: async (text, passphrase, cancelled) => {
+      await runImport(text, passphrase, cancelled);
+      if (cancelled && cancelled()) return;
       await refreshAfterImport();
     },
     errorMessage: backupErrorMessage,

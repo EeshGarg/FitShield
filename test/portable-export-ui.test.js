@@ -35,6 +35,7 @@ async function page(store) {
     static revokeObjectURL() {}
   };
   await waitFor(() => doc.getById("exportCsvHistory"));
+  vm.runInContext(fs.readFileSync(path.join(EXT, "backup-passphrase.js"), "utf8"), g, { filename: "backup-passphrase.js" });
   vm.runInContext(fs.readFileSync(path.join(EXT, "backup-csv.js"), "utf8"), g, { filename: "backup-csv.js" });
   doc.downloads = downloads;
   doc.click = async (id) => {

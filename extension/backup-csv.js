@@ -22,24 +22,30 @@
     };
     const say = (message) => { if (notice) notice.textContent = message; };
 
-    function download(name, text) {
-      const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
-      const anchor = doc.createElement("a");
-      anchor.href = url;
-      anchor.download = name;
-      doc.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      URL.revokeObjectURL(url);
-    }
+    const download = (name, text) => {
+      if (typeof FitShieldBackupPassphrase === "undefined" || !FitShieldBackupPassphrase.downloadText) throw new Error("download helper unavailable");
+      FitShieldBackupPassphrase.downloadText(text, name, "text/csv;charset=utf-8");
+    };
+
+    // A storage read that never settles must not leave the button dead.
+    const READ_TIMEOUT_MS = 5000;
+    const withTimeout = (promise) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("storage read timed out")), READ_TIMEOUT_MS);
+      promise.then((v) => { clearTimeout(timer); resolve(v); }, (e) => { clearTimeout(timer); reject(e); });
+    });
 
     buttons.forEach(([id, name]) => {
       const button = doc.getElementById(id);
       if (!button) return;
+      let running = false;
       button.addEventListener("click", async () => {
+        if (running) return;
+        running = true;
+        button.disabled = true;
+        button.setAttribute("aria-disabled", "true");
         try {
           if (typeof FitShieldBackup === "undefined" || !FitShieldBackup.exportCsv) throw new Error("csv unavailable");
-          const state = await FitShieldBackup.collectBackup();
+          const state = await withTimeout(Promise.resolve(FitShieldBackup.collectBackup()));
           const text = FitShieldBackup.exportCsv(state, Date.now()).files[name];
           if (typeof text !== "string") throw new Error("missing file");
           download(name, text);
@@ -47,6 +53,10 @@
         } catch (error) {
           console.error("Failed to export CSV:", error);
           say(t("exportCsvErrorNotice", "FitShield could not save the spreadsheet file. Check that downloads are allowed for this browser, then try again."));
+        } finally {
+          running = false;
+          button.disabled = false;
+          button.removeAttribute("aria-disabled");
         }
       });
     });

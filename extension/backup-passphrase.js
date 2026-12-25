@@ -91,14 +91,27 @@
     const status = byId("importPassphraseStatus");
     const cancel = byId("importPassphraseCancel");
     let pending = null;
+    let seq = 0;          // bumped by every open/close; an attempt is live only while it matches
+    let busy = false;
 
     if (!form || !input) {
       return { open: () => false, close() {} };
     }
 
+    const submitButton = typeof form.querySelector === "function" ? form.querySelector('[type="submit"]') : null;
+    const setBusy = (on) => {
+      busy = on;
+      if (submitButton) {
+        submitButton.disabled = on;
+        if (on) submitButton.setAttribute("aria-disabled", "true"); else submitButton.removeAttribute("aria-disabled");
+      }
+    };
+
     const say = (message) => { if (status) status.textContent = message; else report(message); };
 
     function close() {
+      seq++;
+      setBusy(false);
       pending = null;
       input.value = "";
       setInvalid(input, false);
@@ -110,7 +123,7 @@
       if (event && event.preventDefault) event.preventDefault();
       const text = pending;
       const passphrase = input.value;
-      if (!text) return;
+      if (!text || busy) return;
 
       setInvalid(input, false);
       say("");
@@ -122,9 +135,14 @@
         return;
       }
 
+      const attempt = ++seq;
+      const cancelled = () => attempt !== seq;
+      setBusy(true);
       try {
-        await submit(text, passphrase);
+        await submit(text, passphrase, cancelled);
       } catch (error) {
+        if (cancelled()) return; // the person cancelled or reopened: this attempt is history
+        setBusy(false);
         input.value = "";
         if (error && (RETRY_CODES.includes(error.code))) {
           setInvalid(input, true);
@@ -137,6 +155,7 @@
         }
         return;
       }
+      if (cancelled()) return;
       close();
     });
 
@@ -159,16 +178,29 @@
     };
   }
 
-  /** Save an encrypted backup as fitshield-settings.encrypted.json. */
-  function downloadText(text, fileName = "fitshield-settings.encrypted.json") {
-    const url = URL.createObjectURL(new Blob([text]));
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = fileName;
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    URL.revokeObjectURL(url);
+  /**
+   * The one download helper for backups and CSV files (settings and welcome load this file).
+   * The anchor is always removed and the URL always revoked; on success the revoke is
+   * deferred because Firefox can cancel a download whose Blob URL is revoked in the click's tick.
+   */
+  const REVOKE_DELAY_MS = 4000;
+  function downloadText(text, fileName = "fitshield-settings.encrypted.json", type) {
+    const doc = global.document;
+    const url = URL.createObjectURL(new Blob([text], type ? { type } : undefined));
+    let anchor = null;
+    let clicked = false;
+    try {
+      anchor = doc.createElement("a");
+      anchor.href = url;
+      anchor.download = fileName;
+      doc.body.appendChild(anchor);
+      anchor.click();
+      clicked = true;
+    } finally {
+      if (anchor) anchor.remove();
+      if (clicked) setTimeout(() => URL.revokeObjectURL(url), REVOKE_DELAY_MS);
+      else URL.revokeObjectURL(url);
+    }
   }
 
   global.FitShieldBackupPassphrase = { labelFields, initExport, initImport, downloadText };
