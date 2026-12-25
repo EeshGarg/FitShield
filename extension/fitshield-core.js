@@ -1725,14 +1725,18 @@
 
   function cleanText(value, max) {
     return str(value == null ? "" : value)
-      // Control characters have no place in a recipe name and can break logs.
-      .replace(/[\u0000-\u001f\u007f]/g, " ")
+      // Control characters (C0, DEL and C1) have no place in a recipe name and can break logs.
+      .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
       // Bidi controls and invisible format characters are removed outright (not
       // turned into spaces): they can reorder or hide text in the report preview
       // and clipboard. U+200C/U+200D are kept on purpose, they are orthography
       // in Persian, Indic scripts and emoji sequences; RTL letters keep their
       // natural direction without explicit controls.
-      .replace(/[\u061C\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g, "")
+      .replace(/[\u061C\u180E\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\u206A-\u206F\uFEFF]/g, "")
+      // Unicode tag characters can smuggle invisible ASCII. They are kept only inside a
+      // valid emoji tag sequence (U+1F3F4, tags U+E0020-E007E, cancel tag U+E007F: the
+      // England, Scotland and Wales flags); anywhere else they are removed.
+      .replace(/(\u{1F3F4}[\u{E0020}-\u{E007E}]+\u{E007F})|[\u{E0000}-\u{E007F}]/gu, (match, sequence) => sequence || "")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, max);

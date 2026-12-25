@@ -128,15 +128,11 @@ test("cleanText keeps ZWJ, ZWNJ and emoji variation selectors, and strips bidi a
   for (const ch of ["\u0000", "\u0007", "\u007F", "\n", "\t", "\u2028", "\u2029", "\u00A0"]) assert.equal(clean(ch), "a b", "to a space U+" + ch.codePointAt(0).toString(16));
 });
 
-test("breaker-30: cleanText removes the deprecated format characters U+206A-206F and U+180E it claims to remove as 'invisible format characters'", {
-  todo: "breaker-30: fitshield-core.js:1735 strips U+2060-2064 but not U+206A-206F (Cf, deprecated shaping/swap controls) or U+180E (Mongolian vowel separator, Cf); they survive in custom-alternative names and report text invisibly"
-}, () => {
+test("breaker-30: cleanText removes the deprecated format characters U+206A-206F and U+180E it claims to remove as 'invisible format characters'", () => {
   for (const ch of ["\u206A", "\u206B", "\u206C", "\u206D", "\u206E", "\u206F", "\u180E"]) assert.equal(clean(ch), "ab", "U+" + ch.codePointAt(0).toString(16));
 });
 
-test("breaker-30: cleanText removes the Unicode tag characters U+E0000-E007F (invisible text smuggling)", {
-  todo: "breaker-30: fitshield-core.js:1735 does not strip the tag block U+E0001-E007F; an invisible ASCII payload ('a'+tags spelling text+'b') survives in custom-alternative names, descriptions and the report preview/clipboard. Subdivision-flag emoji use the block legitimately, so strip runs not terminated by a base flag emoji, or only outside a U+1F3F4 sequence"
-}, () => {
+test("breaker-30: cleanText removes the Unicode tag characters U+E0000-E007F (invisible text smuggling)", () => {
   const hidden = String.fromCodePoint(0xe0041, 0xe0042, 0xe0043);
   assert.equal(clean(hidden), "ab");
 });
@@ -186,8 +182,6 @@ test("breaker-30: cleanText never returns text with a trailing space after trunc
   assert.equal(core.cleanText("ab cd", 3), "ab");
 });
 
-test("breaker-30: cleanText turns C1 control characters (U+0080-009F) into spaces like the C0 ones", {
-  todo: "breaker-30: fitshield-core.js:1729 strips only U+0000-001F and U+007F; C1 controls (for example U+0085 NEL, U+009B CSI) survive in custom-alternative names and report text although the comment says control characters have no place there"
-}, () => {
+test("breaker-30: cleanText turns C1 control characters (U+0080-009F) into spaces like the C0 ones", () => {
   for (const cp of [0x80, 0x85, 0x9b, 0x9f]) assert.equal(clean(String.fromCharCode(cp)), "a b", "U+" + cp.toString(16));
 });
