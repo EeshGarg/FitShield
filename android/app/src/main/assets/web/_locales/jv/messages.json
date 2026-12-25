@@ -955,5 +955,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ora bisa maca setelan sing disimpen. Nuduhake setelan standar."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frasa sandi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pilih frasa sandi kanggo ngenkripsi serep iki. FitShield ora bisa mulihake. Yen ilang, serep ora bisa dibukak."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Serep iki wis dienkripsi. Lebokna frasa sandine."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Lebokna frasa sandi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frasa sandi salah, utawa berkas rusak. Ora ana sing diowahi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Serep sing dienkripsi iku rusak. Ora ana sing diowahi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Serep sing dienkripsi iku digawe dening versi FitShield liyane. Nganyari FitShield, banjur coba maneh."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkripsi ora kasedhiya ing browser iki."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripsi serep iki nganggo frasa sandi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmasi frasa sandi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Rong frasa sandi ora padha."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa sandi iku ngemot karakter sing ora bisa dienkode. Gunakna frasa sandi liyane."
   }
 }

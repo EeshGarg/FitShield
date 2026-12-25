@@ -733,5 +733,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Spremljene postavke nije bilo moguće pročitati. Prikazuju se zadane postavke."
+  },
+  "backupPassphraseLabel": {
+    "message": "Zaporka"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Odaberite zaporku za šifriranje ove sigurnosne kopije. FitShield je ne može povratiti. Ako je izgubite, sigurnosna kopija neće se moći otvoriti."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ova je sigurnosna kopija šifrirana. Unesite njezinu zaporku."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Unesite zaporku."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pogrešna zaporka ili je datoteka oštećena. Ništa nije promijenjeno."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ta je šifrirana sigurnosna kopija oštećena. Ništa nije promijenjeno."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tu je šifriranu sigurnosnu kopiju izradila druga verzija FitShielda. Ažurirajte FitShield pa pokušajte ponovno."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifriranje nije dostupno u ovom pregledniku."
+  },
+  "backupEncryptToggle": {
+    "message": "Šifriraj ovu sigurnosnu kopiju zaporkom"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potvrdite zaporku"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dvije zaporke se ne podudaraju."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ta zaporka sadrži znak koji se ne može kodirati. Upotrijebite drugu zaporku."
   }
 }

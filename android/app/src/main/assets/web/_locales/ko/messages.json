@@ -814,5 +814,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "저장된 설정을 읽을 수 없습니다. 기본 설정을 표시합니다."
+  },
+  "backupPassphraseLabel": {
+    "message": "암호 문구"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "이 백업을 암호화할 암호 문구를 정하세요. FitShield는 이를 복구할 수 없습니다. 잃어버리면 백업을 열 수 없습니다."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "이 백업은 암호화되어 있습니다. 암호 문구를 입력하세요."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "암호 문구를 입력하세요."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "암호 문구가 틀렸거나 파일이 손상되었습니다. 변경된 것은 없습니다."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "암호화된 백업이 손상되었습니다. 변경된 것은 없습니다."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "암호화된 백업이 다른 버전의 FitShield에서 만들어졌습니다. FitShield를 업데이트한 다음 다시 시도하세요."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "이 브라우저에서는 암호화를 사용할 수 없습니다."
+  },
+  "backupEncryptToggle": {
+    "message": "암호 문구로 이 백업 암호화"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "암호 문구 확인"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "두 암호 문구가 일치하지 않습니다."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "그 암호 문구에는 인코딩할 수 없는 문자가 있습니다. 다른 암호 문구를 사용하세요."
   }
 }

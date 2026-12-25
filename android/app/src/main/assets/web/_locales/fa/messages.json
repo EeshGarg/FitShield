@@ -994,5 +994,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "خواندن تنظیمات ذخیره‌شده شما ممکن نشد. تنظیمات پیش‌فرض نمایش داده می‌شود."
+  },
+  "backupPassphraseLabel": {
+    "message": "عبارت عبور"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "یک عبارت عبور برای رمزگذاری این پشتیبان انتخاب کنید. FitShield نمی‌تواند آن را بازیابی کند. اگر آن را گم کنید، پشتیبان باز نخواهد شد."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "این پشتیبان رمزگذاری شده است. عبارت عبور آن را وارد کنید."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "یک عبارت عبور وارد کنید."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "عبارت عبور نادرست است یا فایل آسیب دیده است. چیزی تغییر نکرد."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "آن پشتیبان رمزگذاری‌شده آسیب دیده است. چیزی تغییر نکرد."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "آن پشتیبان رمزگذاری‌شده با نسخه‌ی دیگری از FitShield ساخته شده است. FitShield را به‌روزرسانی کنید و دوباره تلاش کنید."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "رمزگذاری در این مرورگر در دسترس نیست."
+  },
+  "backupEncryptToggle": {
+    "message": "رمزگذاری این پشتیبان با عبارت عبور"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "تأیید عبارت عبور"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دو عبارت عبور مطابقت ندارند."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "این عبارت عبور حاوی نویسه‌ای است که قابل کدگذاری نیست. عبارت عبور دیگری استفاده کنید."
   }
 }

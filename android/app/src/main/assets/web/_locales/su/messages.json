@@ -949,5 +949,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Teu bisa maca setélan nu disimpen. Nembongkeun setélan baku."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frasa sandi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pilih frasa sandi pikeun ngénkripsi cadangan ieu. FitShield teu tiasa mulihkeunana. Upami leungit, cadangan teu tiasa dibuka."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Cadangan ieu diénkripsi. Lebetkeun frasa sandina."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Lebetkeun frasa sandi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frasa sandi lepat, atanapi berkasna ruksak. Teu aya nu robih."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Cadangan anu diénkripsi éta ruksak. Teu aya nu robih."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Cadangan anu diénkripsi éta dijieun ku vérsi FitShield anu béda. Paruntun FitShield, teras cobian deui."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Énkripsi teu sayogi dina pangbrowser ieu."
+  },
+  "backupEncryptToggle": {
+    "message": "Énkripsi cadangan ieu nganggo frasa sandi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmasi frasa sandi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dua frasa sandi teu cocog."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa sandi éta ngandung karakter anu teu tiasa dikodekeun. Paké frasa sandi anu sanés."
   }
 }

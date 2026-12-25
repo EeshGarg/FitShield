@@ -817,5 +817,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "保存された設定を読み込めませんでした。初期設定を表示しています。"
+  },
+  "backupPassphraseLabel": {
+    "message": "パスフレーズ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "このバックアップを暗号化するパスフレーズを決めてください。FitShield では復元できません。紛失するとバックアップを開けなくなります。"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "このバックアップは暗号化されています。パスフレーズを入力してください。"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "パスフレーズを入力してください。"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "パスフレーズが違うか、ファイルが破損しています。何も変更されていません。"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "その暗号化バックアップは破損しています。何も変更されていません。"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "その暗号化バックアップは、別のバージョンの FitShield で作成されました。FitShield を更新してから、もう一度お試しください。"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "このブラウザーでは暗号化を利用できません。"
+  },
+  "backupEncryptToggle": {
+    "message": "パスフレーズでこのバックアップを暗号化する"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "パスフレーズの確認"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "2 つのパスフレーズが一致しません。"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "そのパスフレーズには、エンコードできない文字が含まれています。別のパスフレーズを使用してください。"
   }
 }

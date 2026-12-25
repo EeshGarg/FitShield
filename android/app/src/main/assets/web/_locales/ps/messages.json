@@ -949,5 +949,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ستاسو خوندي شوي ترتیبات ولوستل نشول. ډیفالټ ښودل کیږي."
+  },
+  "backupPassphraseLabel": {
+    "message": "پاسفریز"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "د دې بیکاپ د کوډولو لپاره یو پاسفریز غوره کړئ. FitShield یې نه شي ترلاسه کولای. که یې ورک کړئ، بیکاپ نه شي پرانستل کېدای."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "دا بیکاپ کوډ شوی دی. خپل پاسفریز ولیکئ."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "یو پاسفریز ولیکئ."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "پاسفریز ناسم دی، یا فایل زیانمن دی. هېڅ شی نه دی بدل شوی."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "هغه کوډ شوی بیکاپ زیانمن دی. هېڅ شی نه دی بدل شوی."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "هغه کوډ شوی بیکاپ د FitShield د بل نسخې لخوا جوړ شوی و. FitShield تازه کړئ، بیا یې وازمایئ."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "په دې براوزر کې کوډونه شتون نلري."
+  },
+  "backupEncryptToggle": {
+    "message": "دا بیکاپ د پاسفریز سره کوډ کړئ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "پاسفریز تایید کړئ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دوه پاسفریزونه سره نه برابرېږي."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "په دې پاسفریز کې یو توری شته چې کوډ نه شي کېدای. بل پاسفریز وکاروئ."
   }
 }

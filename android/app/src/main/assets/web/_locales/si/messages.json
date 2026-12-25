@@ -991,5 +991,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "ඔබේ සුරැකි සැකසුම් කියවිය නොහැකි විය. පෙරනිමි පෙන්වමින්."
+  },
+  "backupPassphraseLabel": {
+    "message": "මුරපද වාක්‍යය"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "මෙම උපස්ථය සංකේතනය කිරීමට මුරපද වාක්‍යයක් තෝරන්න. FitShield හට එය ප්‍රතිසාධනය කළ නොහැක. එය නැති වුවහොත් උපස්ථය විවෘත කළ නොහැක."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "මෙම උපස්ථය සංකේතනය කර ඇත. එහි මුරපද වාක්‍යය ඇතුළු කරන්න."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "මුරපද වාක්‍යයක් ඇතුළු කරන්න."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "මුරපද වාක්‍යය වැරදියි, නැතහොත් ගොනුව හානි වී ඇත. කිසිවක් වෙනස් කර නැත."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "එම සංකේතනය කළ උපස්ථය හානි වී ඇත. කිසිවක් වෙනස් කර නැත."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "එම සංකේතනය කළ උපස්ථය FitShield හි වෙනස් අනුවාදයකින් සාදන ලදී. FitShield යාවත්කාලීන කර නැවත උත්සාහ කරන්න."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "මෙම බ්‍රවුසරයේ සංකේතනය නොමැත."
+  },
+  "backupEncryptToggle": {
+    "message": "මෙම උපස්ථය මුරපද වාක්‍යයකින් සංකේතනය කරන්න"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "මුරපද වාක්‍යය තහවුරු කරන්න"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "මුරපද වාක්‍ය දෙක නොගැළපේ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "එම මුරපද වාක්‍යයේ කේතනය කළ නොහැකි අක්ෂරයක් ඇත. වෙනත් මුරපද වාක්‍යයක් භාවිතා කරන්න."
   }
 }

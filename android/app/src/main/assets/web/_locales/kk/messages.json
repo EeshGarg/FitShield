@@ -994,5 +994,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Сақталған параметрлерді оқу мүмкін болмады. Әдепкі параметрлер көрсетілуде."
+  },
+  "backupPassphraseLabel": {
+    "message": "Құпия сөз тіркесі"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Осы сақтық көшірмені шифрлау үшін құпия сөз тіркесін таңдаңыз. FitShield оны қалпына келтіре алмайды. Жоғалтсаңыз, сақтық көшірмені ашу мүмкін болмайды."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Бұл сақтық көшірме шифрланған. Оның құпия сөз тіркесін енгізіңіз."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Құпия сөз тіркесін енгізіңіз."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Құпия сөз тіркесі қате немесе файл бүлінген. Ештеңе өзгертілмеді."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Бұл шифрланған сақтық көшірме бүлінген. Ештеңе өзгертілмеді."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Бұл шифрланған сақтық көшірмені FitShield-тің басқа нұсқасы жасаған. FitShield-ті жаңартып, қайталап көріңіз."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Бұл браузерде шифрлау қолжетімді емес."
+  },
+  "backupEncryptToggle": {
+    "message": "Бұл сақтық көшірмені құпия сөз тіркесімен шифрлау"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Құпия сөз тіркесін растаңыз"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Екі құпия сөз тіркесі сәйкес келмейді."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Бұл құпия сөз тіркесінде кодталмайтын таңба бар. Басқа құпия сөз тіркесін пайдаланыңыз."
   }
 }

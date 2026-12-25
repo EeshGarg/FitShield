@@ -985,5 +985,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Hindi mabasa ang iyong mga nai-save na setting. Ipinapakita ang mga default."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pumili ng passphrase para i-encrypt ang backup na ito. Hindi ito mababawi ng FitShield. Kapag nawala mo ito, hindi mabubuksan ang backup."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Naka-encrypt ang backup na ito. Ilagay ang passphrase nito."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Maglagay ng passphrase."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Maling passphrase, o sira ang file. Walang binago."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Sira ang naka-encrypt na backup na iyon. Walang binago."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ang naka-encrypt na backup na iyon ay ginawa ng ibang bersyon ng FitShield. I-update ang FitShield, pagkatapos ay subukan ulit."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Hindi available ang encryption sa browser na ito."
+  },
+  "backupEncryptToggle": {
+    "message": "I-encrypt ang backup na ito gamit ang passphrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Kumpirmahin ang passphrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Hindi magkatugma ang dalawang passphrase."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "May character ang passphrase na iyon na hindi ma-encode. Gumamit ng ibang passphrase."
   }
 }

@@ -994,5 +994,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Tidak dapat membaca pengaturan tersimpan Anda. Menampilkan pengaturan default."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frasa sandi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pilih frasa sandi untuk mengenkripsi cadangan ini. FitShield tidak dapat memulihkannya. Jika hilang, cadangan tidak dapat dibuka."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Cadangan ini terenkripsi. Masukkan frasa sandinya."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Masukkan frasa sandi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frasa sandi salah, atau file rusak. Tidak ada yang diubah."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Cadangan terenkripsi itu rusak. Tidak ada yang diubah."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Cadangan terenkripsi itu dibuat oleh versi FitShield yang berbeda. Perbarui FitShield, lalu coba lagi."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkripsi tidak tersedia di browser ini."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripsi cadangan ini dengan frasa sandi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmasi frasa sandi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kedua frasa sandi tidak cocok."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa sandi itu berisi karakter yang tidak dapat dikodekan. Gunakan frasa sandi lain."
   }
 }

@@ -670,5 +670,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Не удалось прочитать сохранённые настройки. Показаны настройки по умолчанию."
+  },
+  "backupPassphraseLabel": {
+    "message": "Парольная фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Выберите парольную фразу для шифрования этой резервной копии. FitShield не может её восстановить. Если вы её потеряете, резервную копию нельзя будет открыть."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Эта резервная копия зашифрована. Введите её парольную фразу."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Введите парольную фразу."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Неверная парольная фраза, или файл повреждён. Ничего не изменено."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Эта зашифрованная резервная копия повреждена. Ничего не изменено."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Эта зашифрованная резервная копия создана другой версией FitShield. Обновите FitShield и повторите попытку."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шифрование недоступно в этом браузере."
+  },
+  "backupEncryptToggle": {
+    "message": "Зашифровать эту резервную копию парольной фразой"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Подтвердите парольную фразу"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Две парольные фразы не совпадают."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Эта парольная фраза содержит символ, который нельзя закодировать. Используйте другую парольную фразу."
   }
 }

@@ -997,5 +997,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "तुमची जतन केलेली सेटिंग्ज वाचता आली नाहीत. डिफॉल्ट दाखवत आहे."
+  },
+  "backupPassphraseLabel": {
+    "message": "पासफ्रेज"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "हा बॅकअप एन्क्रिप्ट करण्यासाठी पासफ्रेज निवडा. FitShield तो पुनर्प्राप्त करू शकत नाही. तुम्ही तो गमावला तर बॅकअप उघडता येणार नाही."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "हा बॅकअप एन्क्रिप्टेड आहे. त्याचा पासफ्रेज प्रविष्ट करा."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "पासफ्रेज प्रविष्ट करा."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "पासफ्रेज चुकीचा आहे, किंवा फाइल खराब झाली आहे. काहीही बदलले नाही."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "तो एन्क्रिप्टेड बॅकअप खराब झाला आहे. काहीही बदलले नाही."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "तो एन्क्रिप्टेड बॅकअप FitShield च्या वेगळ्या आवृत्तीने तयार केला होता. FitShield अपडेट करा, मग पुन्हा प्रयत्न करा."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "या ब्राउझरमध्ये एन्क्रिप्शन उपलब्ध नाही."
+  },
+  "backupEncryptToggle": {
+    "message": "हा बॅकअप पासफ्रेजने एन्क्रिप्ट करा"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "पासफ्रेजची पुष्टी करा"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "दोन्ही पासफ्रेज जुळत नाहीत."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "त्या पासफ्रेजमध्ये एन्कोड करता न येणारे अक्षर आहे. वेगळा पासफ्रेज वापरा."
   }
 }

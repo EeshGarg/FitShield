@@ -967,5 +967,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Танзимоти захирашудаи шумо хонда нашуд. Танзимоти пешфарз нишон дода мешавад."
+  },
+  "backupPassphraseLabel": {
+    "message": "Ибораи рамзӣ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Барои рамзгузории ин нусхаи эҳтиётӣ ибораи рамзӣ интихоб кунед. FitShield наметавонад онро барқарор кунад. Агар онро гум кунед, нусхаи эҳтиётӣ кушода намешавад."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ин нусхаи эҳтиётӣ рамзгузорӣ шудааст. Ибораи рамзии онро ворид кунед."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ибораи рамзиро ворид кунед."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Ибораи рамзӣ нодуруст аст ё файл вайрон шудааст. Ҳеҷ чиз тағйир наёфт."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Он нусхаи эҳтиётии рамзгузоришуда вайрон шудааст. Ҳеҷ чиз тағйир наёфт."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Он нусхаи эҳтиётии рамзгузоришударо варианти дигари FitShield сохтааст. FitShield-ро навсозӣ кунед ва дубора кӯшиш намоед."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Рамзгузорӣ дар ин браузер дастрас нест."
+  },
+  "backupEncryptToggle": {
+    "message": "Ин нусхаи эҳтиётиро бо ибораи рамзӣ рамзгузорӣ кунед"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Ибораи рамзиро тасдиқ кунед"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Ду ибораи рамзӣ мувофиқ нестанд."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Он ибораи рамзӣ аломатеро дорад, ки рамзгузорӣ намешавад. Ибораи рамзии дигареро истифода баред."
   }
 }

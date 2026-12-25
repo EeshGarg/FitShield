@@ -739,5 +739,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Ma setgħux jinqraw l-issettjar maħżun tiegħek. Qed jintwerew l-issettjar awtomatiku."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Agħżel passphrase biex tikkripta dan il-backup. FitShield ma jistax jirkuprha. Jekk titlifha, il-backup ma jistax jinfetaħ."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Dan il-backup huwa kriptat. Daħħal il-passphrase tiegħu."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Daħħal passphrase."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Passphrase ħażina, jew il-fajl huwa bil-ħsara. Ma nbidel xejn."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Dak il-backup kriptat huwa bil-ħsara. Ma nbidel xejn."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Dak il-backup kriptat saret minn verżjoni differenti ta' FitShield. Aġġorna FitShield, imbagħad erġa' pprova."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Il-kriptaġġ mhuwiex disponibbli f'dan il-browser."
+  },
+  "backupEncryptToggle": {
+    "message": "Ikkripta dan il-backup b'passphrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Ikkonferma l-passphrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Iż-żewġ passphrases ma jaqblux."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Dik il-passphrase fiha karattru li ma jistax jiġi kodifikat. Uża passphrase differenti."
   }
 }

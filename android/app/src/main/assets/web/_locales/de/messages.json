@@ -1009,5 +1009,41 @@
   },
   "welcomeLoadFailedNotice": {
     "message": "Deine gespeicherten Einstellungen konnten nicht gelesen werden. Es werden die Standardeinstellungen angezeigt."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Wähle eine Passphrase, um dieses Backup zu verschlüsseln. FitShield kann sie nicht wiederherstellen. Wenn du sie verlierst, lässt sich das Backup nicht mehr öffnen."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Dieses Backup ist verschlüsselt. Gib seine Passphrase ein."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Gib eine Passphrase ein."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Falsche Passphrase oder die Datei ist beschädigt. Es wurde nichts geändert."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Dieses verschlüsselte Backup ist beschädigt. Es wurde nichts geändert."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Dieses verschlüsselte Backup wurde mit einer anderen Version von FitShield erstellt. Aktualisiere FitShield und versuche es erneut."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Verschlüsselung ist in diesem Browser nicht verfügbar."
+  },
+  "backupEncryptToggle": {
+    "message": "Dieses Backup mit einer Passphrase verschlüsseln"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Passphrase bestätigen"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Die beiden Passphrasen stimmen nicht überein."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Diese Passphrase enthält ein Zeichen, das nicht kodiert werden kann. Verwende eine andere Passphrase."
   }
 }
