@@ -14,7 +14,8 @@
   catch (e) { adapter = WK.storage.memoryAdapter(); }
   var store = WK.storage.createStore(adapter);
 
-  var S = null, loadError = null;
+  var S = null, loadError = null, settingsBase = '';
+  function markSettings() { settingsBase = S ? JSON.stringify(S.settings) : ''; } // settings as last loaded/saved: detects unsaved changes in this window
   var ui = { view: 'workout', picker: null, routine: null, detailWorkout: null, exerciseDetail: null, search: '', muscle: '', histTab: 'workouts', vmuscle: '', summary: null, focus: null, confirm: null, importText: '' };
   var $ = function (id) { return document.getElementById(id); };
   var $main = $('fossMain'), $nav = $('fossNav'), $status = $('fossStatus'), $banner = $('fossBanner'), $dialog = $('fossDialog'), $settings = $('fossSettings'), $settingsView = $('settingsView');
@@ -46,11 +47,14 @@
     var mine = models.clone(ours); mine.active = null;
     var m = port.applyImport(l.state, mine, 'merge'); if (!m.ok) return { ok: false, reason: m.reason };
     var merged = m.state;
-    merged.settings = models.clone(ours.settings); // the window being used right now decides settings
+    // Settings: adopt the other window's unless this window changed them since it loaded; then this window's win and the
+    // other window's stay in the saved copy.
+    var dirty = JSON.stringify(ours.settings) !== settingsBase, theirs = JSON.stringify(l.state.settings), lost = dirty && theirs !== settingsBase && theirs !== JSON.stringify(ours.settings);
+    if (dirty) merged.settings = models.clone(ours.settings);
     if (ours.active) merged.active = ours.active;
     S = merged;
     var r = store.save(S);
-    if (r.ok) { banner('ok', t('mergedElsewhere')); announce(t('mergedElsewhere')); }
+    if (r.ok) { var msg = t(lost ? 'mergedSettingsKept' : 'mergedElsewhere'); banner('ok', msg); announce(msg); }
     return r;
   }
   function save() {
@@ -58,6 +62,7 @@
     var r = store.save(S);
     if (!r.ok && r.code === 'conflict') r = resolveConflict();
     if (!r.ok) { banner('err', t('saveFailed', { reason: r.reason })); return false; }
+    markSettings();
     if (!$banner.hidden && $banner.className.indexOf('err') !== -1) banner('', '');
     return true;
   }
@@ -510,9 +515,9 @@
       case 'export-csv': download('fossfit-sets-' + stamp() + '.csv', 'text/csv', port.exportCsv(S)); return;
       case 'export-raw': download('fossfit-raw-' + stamp() + '.txt', 'text/plain', adapter.getItem(WK.storage.KEY) || ''); return;
       case 'import-text': { var txt = ($('import-text') || {}).value || ui.importText; if (!String(txt).trim()) { banner('err', t('importFail', { reason: 'nothing pasted' })); return; } importApply(String(txt), (document.querySelector('input[name="imode"]:checked') || {}).value || 'merge'); return; }
-      case 'restore-backup': { var rr = store.restore(d.key); if (!rr.ok) { banner('err', t('importFail', { reason: rr.reason })); return; } S = rr.state; loadError = null; banner('ok', t('restored')); announce(t('restored')); break; }
+      case 'restore-backup': { var rr = store.restore(d.key); if (!rr.ok) { banner('err', t('importFail', { reason: rr.reason })); return; } S = rr.state; loadError = null; markSettings(); banner('ok', t('restored')); announce(t('restored')); break; }
       case 'retry-load': boot(); return;
-      case 'start-fresh': { var sf = store.startFresh(); if (!sf.ok) { banner('err', t('saveFailed', { reason: sf.reason })); return; } S = sf.state; loadError = null; banner('ok', t('startedFresh')); break; }
+      case 'start-fresh': { var sf = store.startFresh(); if (!sf.ok) { banner('err', t('saveFailed', { reason: sf.reason })); return; } S = sf.state; loadError = null; markSettings(); banner('ok', t('startedFresh')); break; }
       default: return;
     }
     if (ui.view !== histView) pushView(); // exactly one entry per tab change
@@ -580,7 +585,7 @@
   function boot() {
     var loaded = store.load();
     if (loaded.ok) {
-      S = loaded.state; loadError = null;
+      S = loaded.state; loadError = null; markSettings();
       if (loaded.dropped && loaded.dropped.length) banner('err', t('droppedRecords', { n: loaded.dropped.length }));
       else if (loaded.migrated) banner('ok', t('migrated'));
     } else { S = null; loadError = loaded; banner('err', t('storageProblem', { reason: loaded.reason })); }
@@ -598,7 +603,7 @@
       if (!S || (ev && ev.key && ev.key !== WK.storage.KEY)) return;
       if (S.active) { banner('ok', t('updatedElsewhere')); announce(t('updatedElsewhere')); return; }
       var l = store.load();
-      if (l.ok) { S = l.state; banner('ok', t('updatedElsewhere')); render(); }
+      if (l.ok) { S = l.state; markSettings(); banner('ok', t('updatedElsewhere')); render(); }
     });
   }
   api.state = function () { return S; };

@@ -412,3 +412,25 @@ test('merge import that would exceed the record limits is refused with a reason 
   assert.equal(a.ctx.FossFit.state().workouts.length, 3000);
   assert.equal(boot(ls).ctx.FossFit.state().workouts.length, 3000, 'still loads');
 });
+
+test('two windows: the other window\'s saved settings are adopted when this window did not change settings, else kept in the saved copy', () => {
+  // clean: A changes the rest default; B (stale) only logs a workout -> B adopts A's setting
+  let ls = memLocalStorage(), A = boot(ls), B = boot(ls);
+  A.click('nav', { view: 'settings' }); A.change('restSeconds', '150'); A.change('unit', 'lb');
+  startWith(B, ['deadlift']);
+  assert.equal(B.stored().settings.restSeconds, 150, 'the other window\'s saved change is not lost');
+  assert.equal(B.stored().settings.unit, 'lb');
+  assert.ok(B.stored().active, 'this window\'s workout is kept');
+  assert.match(B.banner(), /Both sets of changes were combined/);
+  // dirty: both change settings -> B keeps its own, A's are recoverable and the banner says so
+  ls = memLocalStorage(); A = boot(ls); B = boot(ls);
+  A.click('nav', { view: 'settings' }); A.change('restSeconds', '150');
+  B.click('nav', { view: 'settings' }); B.change('restSeconds', '45');
+  assert.equal(B.stored().settings.restSeconds, 45);
+  assert.match(B.banner(), /your settings from this window were kept/);
+  const copy = [...ls._m.keys()].find((k) => k.endsWith('.other-window'));
+  assert.ok(copy && JSON.parse(ls.getItem(copy)).settings.restSeconds === 150, 'the other window\'s settings are in the saved copy');
+  // after a merge the window is clean again: a later conflict adopts the other side
+  A.change('restSeconds', '200'); startWith(B, ['plank']);
+  assert.equal(B.stored().settings.restSeconds, 200);
+});

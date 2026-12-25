@@ -47,6 +47,7 @@
       saveFail_busy: 'Another save is still open. Finish or cancel it, then try again.', saveFail_write_failed: 'The file could not be written. Nothing was saved; try another location.', saveFail_no_handler: 'This device has no app to save files. Use Copy backup text instead.', saveFail_generic: 'The file could not be saved. Nothing was saved.',
       nativeFail_setWorkoutRest: 'The rest alert could not be set. The timer on this page still works.', nativeFail_setWorkoutRestText: 'The rest alert text could not be set. The timer on this page still works.', nativeFail_setWorkoutActive: 'Keeping the screen on during a workout is unavailable.',
       updatedElsewhere: 'Workout data was updated in another window.', mergedElsewhere: 'Another window changed your data. Both sets of changes were combined and its copy was kept under Saved copies.',
+      mergedSettingsKept: 'Another window changed your data. Both were combined; your settings from this window were kept, and the other window\'s settings are in Saved copies.',
       bridgeTitle: 'Before you order', bridgeBody: 'Ten minutes of lifting first? You can still order afterwards.'
     }
   };
