@@ -92,8 +92,35 @@ function applyAccentContrast(root, theme) {
   root.style.setProperty("--accent-ink", hex(ink));
 }
 
+// Used only when the engine did not load: keep valid hex colours and a text
+// colour that stays readable. Rendering only; nothing here touches storage.
+function guardTheme(theme) {
+  const hexRe = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+  const rgb = (h) => {
+    let x = String(h).slice(1);
+    if (x.length === 3) { x = x.split("").map((c) => c + c).join(""); }
+    return [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16));
+  };
+  const lum = (c) => {
+    const [r, g, b] = c.map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const out = {};
+  for (const [k, v] of Object.entries(theme && typeof theme === "object" ? theme : {})) {
+    if (hexRe.test(String(v))) { out[k] = String(v); }
+  }
+  const bg = rgb(out.bg || DEFAULT_THEME.bg), panel = rgb(out.panel || DEFAULT_THEME.panel);
+  const worst = (c) => Math.min(ratio(c, bg), ratio(c, panel));
+  if (out.text && worst(rgb(out.text)) < 4.5) {
+    out.text = worst([0, 0, 0]) >= worst([255, 255, 255]) ? "#000000" : "#ffffff";
+  }
+  return out;
+}
+
 function applyTheme(theme = {}) {
-  const merged = { ...DEFAULT_THEME, ...theme };
+  const core = typeof FitShieldCore !== "undefined" ? FitShieldCore : null;
+  const merged = { ...DEFAULT_THEME, ...(core && core.normalizeTheme ? core.normalizeTheme(theme) : guardTheme(theme)) };
   const root = document.documentElement;
   root.style.setProperty("--bg", merged.bg);
   root.style.setProperty("--panel", merged.panel);

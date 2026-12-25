@@ -188,7 +188,9 @@ function applyAccentContrast(root, theme) {
 }
 
 function applyTheme(theme) {
-  const mergedTheme = buildTheme(theme);
+  // Render the validated, readable theme. The colour inputs and storage keep the
+  // user's own values: this result is never written back.
+  const mergedTheme = buildTheme(core.normalizeTheme(theme));
   const root = document.documentElement;
 
   root.style.setProperty("--bg", mergedTheme.bg);
