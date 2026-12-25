@@ -530,7 +530,7 @@
     // uses; an invalid value is dropped (never stored, never replaced by a
     // default), so the importing profile keeps whatever it already has.
     const PASS_THROUGH = {
-      uiLanguage: (v) => typeof v === "string" && /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v),
+      uiLanguage: (v) => typeof v === "string" && (v === "" || v === "system" || /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v)),
       currency: (v) => typeof v === "string" && (v === "" || /^[A-Za-z]{3}$/.test(v)),
       avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e6,
       avgMealCalories: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e5,
