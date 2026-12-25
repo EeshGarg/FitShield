@@ -106,8 +106,9 @@
     (workout/fossfit.js); the blocker dashboard below is the original markup, moved inside
     #settingsView with every id and handler unchanged.
   -->
+  <main id="fossRoot">
   <div id="fossBanner" class="fx-banner" hidden></div>
-  <main id="fossMain" class="foss-view" tabindex="-1"></main>
+  <div id="fossMain" class="foss-view" tabindex="-1"></div>
   <div id="fossDialog" class="fx-dialog-wrap" hidden></div>
   <div id="fossStatus" class="sr-only" role="status" aria-live="polite"></div>
 
@@ -117,7 +118,7 @@
     <h1 data-i18n="appName">FitShield</h1>
     <span class="badge" data-i18n="androidPreviewBadge">Android preview</span>
   </header>
-  <main>
+  <div class="foss-settings-body">
   <!--
     Not appDescription: that is the EXTENSION's store description and opens with
     "FitShield browser extension", which the APK is not. It rendered on the
@@ -389,10 +390,11 @@
     <button class="bmc" id="bmcBtn"><span aria-hidden="true">☕</span><span data-i18n="bmcAlt">Buy Me a Coffee</span></button>
   </div>
 
-  </main>
+  </div>
 
   <footer><span id="footerVersion"></span> · <span data-i18n="androidFooterTail">Local-only · Android preview</span></footer>
   </div>
+  </main>
 
   <nav id="fossNav" aria-label="Sections"></nav>
 
