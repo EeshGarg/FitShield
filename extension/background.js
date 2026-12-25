@@ -1755,12 +1755,11 @@ async function grantPass(request) {
 
   // The pass is committed: statistics are best-effort and must not turn a live
   // pass into an error (the user would retry and stack passes).
-  for (const event of ["passesUsed", "continued"]) {
-    try {
-      await recordEvent(event);
-    } catch (error) {
-      fsError(`Could not record ${event} after granting a pass`, error);
-    }
+  try {
+    await recordEvent("passesUsed");
+    await recordEvent("continued");
+  } catch (error) {
+    fsError("Could not record the pass statistics after granting a pass", error);
   }
   await queueRefreshBlockingState();
 
