@@ -371,17 +371,15 @@ importInput.addEventListener("change", async () => {
     return;
   }
 
-  closeImportPassphraseForm();
+  if (importPassphraseForm) importPassphraseForm.close();
 
   try {
     const text = await file.text();
 
-    if (FitShieldBackup.isEncrypted(text)) {
-      // Keep the text (never the passphrase) while the inline form is open.
-      pendingEncryptedText = text;
-      importPassphraseForm.hidden = false;
+    if (importPassphraseForm && FitShieldBackup.isEncrypted(text)) {
+      // The text waits in the shared form (never the passphrase) while it is open.
       importNotice.textContent = "";
-      importPassphraseInput.focus();
+      importPassphraseForm.open(text);
       importInput.value = "";
       return;
     }
@@ -419,66 +417,19 @@ async function runImport(text, passphrase) {
   importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
 }
 
-const importPassphraseForm = document.getElementById("importPassphraseForm");
-const importPassphraseInput = document.getElementById("importPassphrase");
-const importPassphraseCancel = document.getElementById("importPassphraseCancel");
-let pendingEncryptedText = null;
-
-function closeImportPassphraseForm() {
-  pendingEncryptedText = null;
-  importPassphraseInput.value = "";
-  importPassphraseInput.removeAttribute("aria-invalid");
-  importPassphraseForm.hidden = true;
-}
-
-importPassphraseForm.addEventListener("submit", async (event) => {
-  if (event && event.preventDefault) event.preventDefault();
-
-  const text = pendingEncryptedText;
-  const passphrase = importPassphraseInput.value;
-
-  if (!text) {
-    return;
-  }
-
-  importPassphraseInput.removeAttribute("aria-invalid");
-
-  if (!passphrase) {
-    importPassphraseInput.setAttribute("aria-invalid", "true");
-    importNotice.textContent = t("backupError_passphraseEmpty");
-    importPassphraseInput.focus();
-    return;
-  }
-
-  try {
-    await runImport(text, passphrase);
-  } catch (error) {
-    console.error("Failed to import settings:", error);
-    importPassphraseInput.value = "";
-    importNotice.textContent = backupErrorMessage(error);
-
-    if (error && (error.code === "wrongPassphraseOrCorrupt" || error.code === "passphraseEmpty")) {
-      importPassphraseInput.setAttribute("aria-invalid", "true");
-      importPassphraseInput.focus();
-    } else {
-      closeImportPassphraseForm();
-    }
-    return;
-  }
-
-  closeImportPassphraseForm();
-  await refreshAfterImport();
-});
-
-importPassphraseCancel.addEventListener("click", () => {
-  closeImportPassphraseForm();
-  importNotice.textContent = "";
-  importButton.focus();
-});
-
-if (typeof window.addEventListener === "function") {
-  window.addEventListener("pagehide", closeImportPassphraseForm);
-}
+const importPassphraseForm = typeof FitShieldBackupPassphrase !== "undefined"
+  ? FitShieldBackupPassphrase.initImport({
+    t,
+    submit: async (text, passphrase) => {
+      await runImport(text, passphrase);
+      await refreshAfterImport();
+    },
+    errorMessage: backupErrorMessage,
+    report: (message) => { importNotice.textContent = message; },
+    afterCancel: () => { importNotice.textContent = ""; importButton.focus(); }
+  })
+  : null;
+if (typeof FitShieldBackupPassphrase !== "undefined") FitShieldBackupPassphrase.labelFields(t);
 
 // Reflect stored values in the wizard controls.
 async function refreshWizardControls() {
@@ -495,7 +446,7 @@ if (typeof window.addEventListener === "function") window.addEventListener("page
   }
 
   importNotice.textContent = "";
-  closeImportPassphraseForm();
+  if (importPassphraseForm) importPassphraseForm.close();
   refreshWizardControls().catch((error) => console.error("Failed to refresh the wizard:", error));
 });
 

@@ -51,6 +51,10 @@ async function settingsPage(store) {
   let lastBlob = null;
   const origAppend = doc.document.body.appendChild.bind(doc.document.body);
   doc.document.body.appendChild = (n) => { if (n.tagName === "A") n._blob = lastBlob; return origAppend(n); };
+  // renderSettings runs a fixed script list that predates backup-passphrase.js, so load the
+  // shared script here and let settings.js wire it (the page loads it before settings.js).
+  vm.runInContext(read("backup-passphrase.js"), g, { filename: "backup-passphrase.js" });
+  g.wireBackupPassphrase();
   await waitFor(() => doc.getById("exportSettings"));
   await new Promise((r) => setTimeout(r, 300));
   doc.downloads = downloads;
@@ -189,7 +193,7 @@ test("settings: a plain import is unchanged (no passphrase form)", async () => {
 // ---------------------------------------------------------------------------
 
 function welcomePage(store) {
-  const document = makeLazyDocument(read("welcome.html"));
+  const document = makeLazyDocument(read("welcome.html"), { strict: true });
   const winListeners = {};
   const sandbox = {
     document,
@@ -217,7 +221,7 @@ function welcomePage(store) {
   };
   sandbox.self = sandbox; sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
-  for (const f of ["fitshield-core.js", "backup.js", "welcome.js"]) vm.runInContext(read(f), sandbox, { filename: f });
+  for (const f of ["fitshield-core.js", "backup.js", "backup-passphrase.js", "welcome.js"]) vm.runInContext(read(f), sandbox, { filename: f });
   return { $: (id) => document.getElementById(id), store, winListeners, FitShieldBackup: sandbox.FitShieldBackup };
 }
 

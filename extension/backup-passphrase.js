@@ -1,0 +1,174 @@
+/**
+ * Passphrase UI for encrypted backups, shared by Settings and the welcome wizard.
+ *
+ * Owns: the export toggle and its two-field validation, the inline import form (never
+ * window.prompt), and clearing every passphrase field. Passphrases live only in input
+ * values; they are never stored, logged or kept in a variable past one call.
+ *
+ * The pages pass their own `t` and error-message function, so this file has no page
+ * dependencies and no network, storage or crypto of its own (that is backup.js).
+ */
+(function (global) {
+  "use strict";
+
+  const PASSPHRASE_MISMATCH_FALLBACK = "The two passphrases do not match.";
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function setInvalid(field, on) {
+    if (!field) return;
+    if (on) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+  }
+
+  /** Name the export fields (the label text comes from the catalog). */
+  function labelFields(t) {
+    const label = t("backupPassphraseLabel");
+    const set = (id, text) => { const el = byId(id); if (el) el.textContent = text; };
+    set("backupPassphraseLabel", `${label} (1/2)`);
+    set("backupPassphraseConfirmLabel", `${label} (2/2)`);
+    set("importPassphraseLabel", label);
+  }
+
+  /**
+   * Export side. Returns { passphrase(), clear() }. `passphrase()` returns the validated
+   * passphrase, null when encryption is off, or false after showing a field-level error.
+   */
+  function initExport(t) {
+    const toggle = byId("backupEncryptToggle");
+    const fields = byId("backupEncryptFields");
+    const pass = byId("backupPassphrase");
+    const confirm = byId("backupPassphraseConfirm");
+    const error = byId("backupEncryptError");
+
+    if (!toggle || !fields || !pass || !confirm) {
+      return { passphrase: () => null, clear() {} };
+    }
+
+    const clearError = () => {
+      setInvalid(pass, false);
+      setInvalid(confirm, false);
+      if (error) error.textContent = "";
+    };
+    const clear = () => { pass.value = ""; confirm.value = ""; };
+    const fail = (field, message) => {
+      setInvalid(field, true);
+      if (error) error.textContent = message;
+      field.focus();
+      return false;
+    };
+
+    toggle.addEventListener("change", () => {
+      fields.hidden = !toggle.checked;
+      clear();
+      clearError();
+    });
+
+    return {
+      clear,
+      passphrase() {
+        if (!toggle.checked) return null;
+        clearError();
+        if (!pass.value) return fail(pass, t("backupError_passphraseEmpty"));
+        if (pass.value !== confirm.value) return fail(confirm, PASSPHRASE_MISMATCH_FALLBACK);
+        return pass.value;
+      }
+    };
+  }
+
+  /**
+   * Import side. `submit(text, passphrase)` must throw on failure; a thrown error with
+   * code wrongPassphraseOrCorrupt keeps the form for another try, any other error closes
+   * it and the message goes to `report`. `errorMessage(error)` words an error for the person.
+   * Returns { open(text), close() }.
+   */
+  function initImport({ t, submit, errorMessage, report, afterCancel }) {
+    const form = byId("importPassphraseForm");
+    const input = byId("importPassphrase");
+    const status = byId("importPassphraseStatus");
+    const cancel = byId("importPassphraseCancel");
+    let pending = null;
+
+    if (!form || !input) {
+      return { open: () => false, close() {} };
+    }
+
+    const say = (message) => { if (status) status.textContent = message; else report(message); };
+
+    function close() {
+      pending = null;
+      input.value = "";
+      setInvalid(input, false);
+      if (status) status.textContent = "";
+      form.hidden = true;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      if (event && event.preventDefault) event.preventDefault();
+      const text = pending;
+      const passphrase = input.value;
+      if (!text) return;
+
+      setInvalid(input, false);
+      say("");
+
+      if (!passphrase) {
+        setInvalid(input, true);
+        say(t("backupError_passphraseEmpty"));
+        input.focus();
+        return;
+      }
+
+      try {
+        await submit(text, passphrase);
+      } catch (error) {
+        input.value = "";
+        if (error && (error.code === "wrongPassphraseOrCorrupt" || error.code === "passphraseEmpty")) {
+          setInvalid(input, true);
+          say(errorMessage(error));
+          input.focus();
+        } else {
+          close();
+          console.error("Failed to import settings:", error);
+          report(errorMessage(error));
+        }
+        return;
+      }
+      close();
+    });
+
+    if (cancel) {
+      cancel.addEventListener("click", () => { close(); if (afterCancel) afterCancel(); });
+    }
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("pagehide", close);
+    }
+
+    return {
+      close,
+      open(text) {
+        close();
+        pending = text;
+        form.hidden = false;
+        input.focus();
+        return true;
+      }
+    };
+  }
+
+  /** Save an encrypted backup as fitshield-settings.encrypted.json. */
+  function downloadText(text, fileName = "fitshield-settings.encrypted.json") {
+    const url = URL.createObjectURL(new Blob([text]));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = fileName;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  global.FitShieldBackupPassphrase = { labelFields, initExport, initImport, downloadText };
+})(typeof self !== "undefined" ? self : globalThis);
