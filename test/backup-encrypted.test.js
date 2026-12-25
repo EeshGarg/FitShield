@@ -4,7 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const backup = require("../extension/backup.js");
 
-const IT = { iterations: 1000 };
+const IT = { iterations: 1000, minIterations: 1000 };
 const LOW = { minIterations: 1000 };
 const PLAIN = JSON.stringify({ _type: "fitshield-settings-backup", schema: 2, settings: { enabled: true, timerSeconds: 20 } });
 

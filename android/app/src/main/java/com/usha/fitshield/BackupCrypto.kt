@@ -36,8 +36,33 @@ object BackupCrypto {
 
     data class Envelope(val iterations: Int, val salt: ByteArray, val iv: ByteArray, val data: ByteArray)
 
+    /**
+     * "Blank" is one explicit list shared with extension/backup.js (BLANK_RE): Unicode White_Space,
+     * U+FEFF and U+001C-001F. Do not use String.isBlank(): it differs from the JS side.
+     */
+    private val BLANK_RANGES = arrayOf(
+        0x09..0x0D, 0x1C..0x20, 0x85..0x85, 0xA0..0xA0, 0x1680..0x1680, 0x2000..0x200A,
+        0x2028..0x2029, 0x202F..0x202F, 0x205F..0x205F, 0x3000..0x3000, 0xFEFF..0xFEFF
+    )
+
+    fun isBlankPassphrase(p: String): Boolean = p.all { ch -> BLANK_RANGES.any { ch.code in it } }
+
+    /** A lone surrogate has no UTF-8 form, so JS and Java would derive different keys. */
+    fun hasLoneSurrogate(p: String): Boolean {
+        var i = 0
+        while (i < p.length) {
+            val c = p[i]
+            if (Character.isHighSurrogate(c)) {
+                if (i + 1 < p.length && Character.isLowSurrogate(p[i + 1])) i++ else return true
+            } else if (Character.isLowSurrogate(c)) return true
+            i++
+        }
+        return false
+    }
+
     private fun key(passphrase: String, salt: ByteArray, iterations: Int): SecretKeySpec {
-        if (passphrase.isBlank()) throw CryptoException("passphraseEmpty")
+        if (isBlankPassphrase(passphrase)) throw CryptoException("passphraseEmpty")
+        if (hasLoneSurrogate(passphrase)) throw CryptoException("passphraseInvalid")
         val chars = Normalizer.normalize(passphrase, Normalizer.Form.NFC).toCharArray()
         val spec = PBEKeySpec(chars, salt, iterations, 256)
         try {

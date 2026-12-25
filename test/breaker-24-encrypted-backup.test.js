@@ -13,7 +13,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const backup = require("../extension/backup.js");
 
-const IT = { iterations: 1000 };
+const IT = { iterations: 1000, minIterations: 1000 };
 const LOW = { minIterations: 1000 };
 const SEED = Number(process.env.BREAKER_SEED || 24024);
 const PLAIN = JSON.stringify({ _type: "fitshield-settings-backup", schema: 2, settings: { enabled: true, timerSeconds: 20 } });
@@ -221,19 +221,21 @@ test("isEncrypted sniffing: plain backups and look-alikes are not mistaken for e
   assert.equal(backup.isEncrypted('{"format":"fitshield-backup-encrypted"} trailing'), false);
 });
 
-test("isEncrypted is true for an envelope with a BOM (Notepad saves) so a user gets the passphrase path", { todo: "breaker-24: extension/backup.js:837-846 isEncrypted/decryptEnvelope JSON.parse do not strip a leading U+FEFF; a BOM-prefixed encrypted file is sniffed as plain and fails with 'not valid JSON' instead of asking for the passphrase" }, async () => {
+test("isEncrypted is true for an envelope with a BOM (Notepad saves) so a user gets the passphrase path", async () => {
   fakeStorage();
   const env = await goodEnv();
   assert.equal(backup.isEncrypted("\uFEFF" + env), true);
 });
 
-test("a passphrase with a lone surrogate must not collide with a different passphrase", { todo: "breaker-24: extension/backup.js:827 deriveKey uses TextEncoder, which turns every lone surrogate into U+FFFD, so '\\uD800' and '\\uDFFF' (and any two such strings) derive the same key; Kotlin/Java encodes them differently, so a backup made on one platform may not open on the other" }, async () => {
+test("a passphrase with a lone surrogate must not collide with a different passphrase", async () => {
   fakeStorage();
-  const env = await backup.exportEncrypted(PLAIN, "pw\uD800pw", IT);
-  assert.equal(await code(backup.decryptEnvelope(env, "pw\uDFFFpw", LOW)), "wrongPassphraseOrCorrupt");
+  // Lone surrogates are refused outright, so no two distinct passphrases can share a key.
+  assert.equal(await code(backup.exportEncrypted(PLAIN, "pw\uD800pw", IT)), "passphraseInvalid");
+  const env = await backup.exportEncrypted(PLAIN, "pw pw", IT);
+  assert.equal(await code(backup.decryptEnvelope(env, "pw\uDFFFpw", LOW)), "passphraseInvalid");
 });
 
-test("exportEncrypted refuses parameters that produce a file this app cannot import", { todo: "breaker-24: extension/backup.js:852-860 exportEncrypted accepts options.iterations of 1 or 10,000,000 (and caller salt/iv of any length) and writes an envelope that decryptEnvelope rejects as invalidEnvelope; a backup the user cannot restore. No UI calls it with options today (test hook), so low impact; clamp or reject instead" }, async () => {
+test("exportEncrypted refuses parameters that produce a file this app cannot import", async () => {
   fakeStorage();
   for (const options of [{ iterations: 1 }, { iterations: 10000000 }, { iterations: 99999 }]) {
     let env = null;
@@ -288,19 +290,44 @@ test("JS and Kotlin agree on every constant, the AAD and the structural checks",
   assert.match(KT, /data\.size < TAG_BYTES/);
 });
 
-test("JS and Kotlin agree on which passphrases are blank", { todo: "breaker-24: extension/backup.js:817 uses String.trim() (WhiteSpace + LineTerminator incl. U+00A0, U+FEFF, U+2007, U+202F); android BackupCrypto.kt:35 uses Kotlin isBlank() = Character.isWhitespace (excludes those, but includes U+001C-U+001F). A passphrase of only NBSP is refused on the extension but accepted on Android, and U+001F the reverse; the cross-platform promise (same file opens on both) is only true when both accept" }, () => {
-  // Java Character.isWhitespace set (JDK documented)
-  const javaWs = new Set([0x9, 0xa, 0xb, 0xc, 0xd, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006,
-    0x2008, 0x2009, 0x200a, 0x2028, 0x2029, 0x205f, 0x3000]);
-  const diff = [];
-  for (let cp = 0; cp < 0x10000; cp += 1) {
-    const jsBlank = String.fromCharCode(cp).trim().length === 0;
-    if (jsBlank !== javaWs.has(cp)) diff.push(cp.toString(16));
+test("JS and Kotlin agree on which passphrases are blank", async () => {
+  // One explicit list: Unicode White_Space + U+FEFF + U+001C-001F. Kotlin carries the same ranges.
+  const expected = new Set([0x1c, 0x1d, 0x1e, 0x1f, 0xfeff, 0x85, 0xa0, 0x1680, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000]);
+  for (let c = 0x9; c <= 0xd; c += 1) expected.add(c);
+  expected.add(0x20);
+  for (let c = 0x2000; c <= 0x200a; c += 1) expected.add(c);
+  const body = /BLANK_RANGES = arrayOf\(([\s\S]*?)\)\n/.exec(KT)[1];
+  const kt = new Set();
+  for (const m of body.matchAll(/0x([0-9A-F]+)\.\.0x([0-9A-F]+)/g)) {
+    for (let c = parseInt(m[1], 16); c <= parseInt(m[2], 16); c += 1) kt.add(c);
   }
-  assert.deepEqual(diff, []);
+  assert.deepEqual([...kt].sort((a, b) => a - b), [...expected].sort((a, b) => a - b), "Kotlin list");
+  fakeStorage();
+  // every member and its neighbours (a full BMP sweep would derive 60k keys)
+  const probe = new Set();
+  expected.forEach((c) => { probe.add(c); probe.add(c - 1); probe.add(c + 1); });
+  for (const cp of probe) {
+    if (cp < 0 || (cp >= 0xd800 && cp <= 0xdfff)) continue;
+    const got = await code(backup.exportEncrypted(PLAIN, String.fromCharCode(cp, cp), { iterations: 1000, minIterations: 1000 }));
+    assert.equal(got === "passphraseEmpty", expected.has(cp), "U+" + cp.toString(16) + " -> " + got);
+  }
 });
 
 test("the Kotlin side has no Android imports and rejects structurally before deriving a key", () => {
   assert.doesNotMatch(KT, /import android\./);
   assert.ok(KT.indexOf("throw CryptoException(\"invalidEnvelope\")") < KT.indexOf("key(passphrase, envelope.salt"));
+});
+
+test("lone surrogates are rejected as passphraseInvalid; a valid pair is accepted", async () => {
+  fakeStorage();
+  for (const bad of ["a\uD800", "\uDFFFa", "pw\uD800pw", "\uDC00\uD800"]) {
+    assert.equal(await code(backup.exportEncrypted(PLAIN, bad, IT)), "passphraseInvalid");
+  }
+  assert.equal(await code(backup.exportEncrypted(PLAIN, "ok\uD83D\uDD10", IT)), "none");
+});
+
+test("a BOM-prefixed plain backup imports like the unprefixed one", async () => {
+  fakeStorage();
+  const a = await backup.importAny("\uFEFF" + PLAIN);
+  assert.equal(a.count, 2);
 });

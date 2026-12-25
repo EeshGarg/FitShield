@@ -918,6 +918,14 @@ private fun backupCryptoTests() {
     check("backup crypto: same inputs reproduce the extension envelope byte for byte") {
         yes(BackupCrypto.encrypt("{\"a\":1}", "correct horse", 100_000, salt, iv) == fixture, "envelope differs from the JS vector")
     }
+    check("backup crypto: blank and lone-surrogate passphrases match the JS lists") {
+        val blank = listOf(0x9, 0xD, 0x1C, 0x1F, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2007, 0x200A, 0x2028, 0x202F, 0x205F, 0x3000, 0xFEFF)
+        val notBlank = listOf(0x0, 0x1B, 0x21, 0x180E, 0x200B, 0x2060, 0x3001, 0xFFFE)
+        blank.forEach { yes(BackupCrypto.isBlankPassphrase(it.toChar().toString()), "U+" + it.toString(16) + " blank") }
+        notBlank.forEach { yes(!BackupCrypto.isBlankPassphrase(it.toChar().toString()), "U+" + it.toString(16) + " not blank") }
+        yes(BackupCrypto.hasLoneSurrogate("a\uD800b") && BackupCrypto.hasLoneSurrogate("\uDFFF") && BackupCrypto.hasLoneSurrogate("\uD800"), "lone")
+        yes(!BackupCrypto.hasLoneSurrogate("a\uD83D\uDD10b"), "valid pair is fine")
+    }
     check("backup crypto: round trip and wrong passphrase") {
         val enc = BackupCrypto.encrypt("{\"a\":1}", "pw one", 100_000, salt, iv)
         val b64 = java.util.Base64.getDecoder()

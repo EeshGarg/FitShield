@@ -346,7 +346,7 @@
    * malformed input with a message a person can act on.
    */
   function parseBackup(text) {
-    const source = safeString(text == null ? "" : text);
+    const source = stripBom(safeString(text == null ? "" : text));
 
     if (source.length === 0) {
       throw backupError("backupErrorEmptyFile", "That file is empty.");
@@ -778,6 +778,7 @@
     wrongPassphraseOrCorrupt: "backupError_wrongPassphraseOrCorrupt",
     invalidEnvelope: "backupError_invalidEnvelope",
     unsupportedVersion: "backupError_unsupportedVersion",
+    passphraseInvalid: "backupError_passphraseInvalid",
     cryptoUnavailable: "backupError_cryptoUnavailable"
   };
 
@@ -815,9 +816,22 @@
     return out;
   }
 
+  // "Blank" is one explicit code-point list shared with BackupCrypto.kt (BLANK_RANGES): Unicode
+  // White_Space + U+FEFF + U+001C-001F. A passphrase of only these is refused on both platforms.
+  const BLANK_RE = /^[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]*$/;
+  // A lone surrogate has no UTF-8 form: TextEncoder maps every one to U+FFFD while Java does not.
+  const LONE_SURROGATE_RE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;
+
+  function stripBom(text) {
+    return typeof text === "string" && text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  }
+
   function cleanPassphrase(passphrase) {
-    if (typeof passphrase !== "string" || passphrase.trim().length === 0) {
+    if (typeof passphrase !== "string" || BLANK_RE.test(passphrase)) {
       throw encError("passphraseEmpty", "Enter a passphrase.");
+    }
+    if (LONE_SURROGATE_RE.test(passphrase)) {
+      throw encError("passphraseInvalid", "That passphrase contains a character that cannot be encoded. Use a different passphrase.");
     }
     return passphrase.normalize("NFC");
   }
@@ -836,7 +850,7 @@
   /** Pure: true when text parses as an encrypted-backup envelope (cheap sniff, no crypto). */
   function isEncrypted(text) {
     try {
-      const raw = safeString(text);
+      const raw = stripBom(safeString(text));
       if (raw.length > MAX_BYTES * 2 || raw.trimStart().charAt(0) !== "{") return false;
       const parsed = JSON.parse(raw);
       return isPlainObject(parsed) && parsed.format === ENC_FORMAT;
@@ -852,7 +866,13 @@
   async function exportEncrypted(state, passphrase, options) {
     const pass = cleanPassphrase(passphrase);
     const c = webCrypto();
-    const iterations = options && Number.isInteger(options.iterations) ? options.iterations : KDF_ITERATIONS;
+    const floor = options && Number.isInteger(options.minIterations) ? options.minIterations : KDF_MIN_ITERATIONS;
+    const iterations = options && options.iterations !== undefined ? options.iterations : KDF_ITERATIONS;
+    const bytesOk = (v, n) => v === undefined || (v instanceof Uint8Array && v.length === n);
+    if (!Number.isInteger(iterations) || iterations < floor || iterations > KDF_MAX_ITERATIONS ||
+        !bytesOk(options && options.salt, SALT_BYTES) || !bytesOk(options && options.iv, IV_BYTES)) {
+      throw encError("invalidEnvelope", "That encrypted backup is damaged.");
+    }
     const plaintext = typeof state === "string" ? state : JSON.stringify(state == null ? await collectBackup() : state);
     const salt = options && options.salt instanceof Uint8Array ? options.salt : c.getRandomValues(new Uint8Array(SALT_BYTES));
     const iv = options && options.iv instanceof Uint8Array ? options.iv : c.getRandomValues(new Uint8Array(IV_BYTES));
@@ -873,7 +893,7 @@
   /** Decrypt envelope text to the inner backup JSON text. Never touches storage. */
   async function decryptEnvelope(text, passphrase, options) {
     const damaged = () => encError("invalidEnvelope", "That encrypted backup is damaged.");
-    const source = safeString(text == null ? "" : text);
+    const source = stripBom(safeString(text == null ? "" : text));
     if (source.length === 0 || source.length > MAX_BYTES * 2) {
       throw damaged();
     }
