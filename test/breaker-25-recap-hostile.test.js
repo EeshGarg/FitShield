@@ -1,7 +1,7 @@
 "use strict";
 /**
  * breaker-25: hostile stored stats against the Android weekly recap (app.js).
- * Tests marked todo FAIL today on a real defect; the rest are regression guards.
+ * Hostile stored stats against the Android recap.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -41,7 +41,7 @@ test("guard: every figure unrecorded when rows exist but carry no counts", async
   assert.doesNotMatch(api.text(r), /: 0/);
 });
 
-test("breaker-25: a garbage count is not a recorded zero", { todo: "breaker-25: app.js:361 marks a figure recorded when the key merely exists, so null/'x'/-4/Infinity render as a real 0 (Kotlin sanitize drops such fields; the UI should treat them as not recorded)" }, async () => {
+test("breaker-25: a garbage count is not a recorded zero", async () => {
   const d = new Date();
   for (const bad of [null, "x", -4, "1e999", NaN, {}, [], true]) {
     const { api } = await recap();
@@ -50,7 +50,7 @@ test("breaker-25: a garbage count is not a recorded zero", { todo: "breaker-25: 
   }
 });
 
-test("breaker-25: a week of only garbage counts must not say 'Nothing to summarize'", { todo: "breaker-25: app.js:390 quiet-week claim keys off the same key-exists flag" }, async () => {
+test("breaker-25: a week of only garbage counts must not say 'Nothing to summarize'", async () => {
   const d = new Date();
   const { page } = await recap({ stats: { history: [{ day: dayKey(d), interruptions: "x", left: null }] } });
   assert.equal(page.text("recapQuiet"), "");
@@ -91,15 +91,17 @@ test("guard: backwards clock (rows in the future) are ignored, not summed", asyn
   assert.equal(api.weeklyRecap({ history: hist }, now).totals.interruptions, 1);
 });
 
-test("guard: unsorted and duplicated rows match the extension (first row for a day wins)", async () => {
+test("guard: unsorted and duplicated rows: duplicate days are summed (Kotlin sanitize rule)", async () => {
   process.env.TZ = "UTC";
   const { api } = await recap();
   const now = new Date("2026-03-09T10:00:00Z");
   const hist = [{ day: "2026-03-09", interruptions: 2 }, { day: "2026-03-01", interruptions: 1 }, { day: "2026-03-09", interruptions: 5 }, { day: "2026-03-08", interruptions: 4 }];
-  assert.deepEqual(plain(api.weeklyRecap({ history: hist }, now)), plain(core.weeklyRecap({ history: hist }, now)));
+  const r = api.weeklyRecap({ history: hist }, now);
+  assert.equal(r.totals.interruptions, 7 + 4 + 0, "03-09 rows 2+5 summed, 03-08 row 4, 03-01 outside the week");
+  assert.equal(r.recorded.interruptions, true);
 });
 
-test("breaker-25: 70-row cap parity: future rows must not hide today in one engine and not the other", { todo: "breaker-25: app.js:360 searches every stored row while core/Kotlin keep only the newest 70; with 70+ future-dated rows the Android recap shows today's count that the extension (and the next Kotlin write) discards" }, async () => {
+test("breaker-25: 70-row cap parity: future rows must not hide today in one engine and not the other", async () => {
   process.env.TZ = "UTC";
   const { api } = await recap();
   const now = new Date("2026-03-09T10:00:00Z");
