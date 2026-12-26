@@ -48,9 +48,11 @@ messages.
   held until the next local midnight, on every path (settings, direct storage
   write, backup import, Android bridge), and a cooldown carries across midnight.
   The held change is stored as device-local `passLimitPending` (not in backups;
-  page-protected on Android) beside `passLimitEnforced`. The factory reset turns
-  limits off but keeps the day's ledger, and now removes every other key instead
-  of clearing storage. Not covered: the master on/off switch stays an immediate
+  page-protected on Android) beside `passLimitEnforced`. The factory reset and
+  "Reset blocking settings" do not release them: the reset to off is held like
+  any loosening, so the limits in force stay until the next local midnight and
+  then return to off, the day's ledger is kept, and the factory reset removes
+  every other key instead of clearing storage (same on Android). Not covered: the master on/off switch stays an immediate
   escape hatch, and stepping the clock forward past midnight applies a pending
   loosening early. It is friction, not a lock.
 - **Clock hardening.** A backward clock step revokes active extension passes, a
@@ -63,6 +65,9 @@ messages.
   missing the worker still loads, so the diagnostics page receives the boot error.
 
 ## Extension (Chrome, Firefox)
+
+- **Copy recap.** The popup's weekly recap has a "Copy recap" button that copies
+  the figures as text, and says so when the clipboard refuses.
 
 - **Quick-add a custom site from the popup.** The popup has an "Add a custom
   site to block" field and Add button (Enter also adds). It accepts a bare domain
@@ -101,6 +106,9 @@ messages.
   to about 35 KB). Behaviour is unchanged.
 
 ### Blocking engine
+
+- **Faster host lookup.** Each blocklist entry's normalised domain is computed
+  once and reused during host matching. Results are unchanged.
 
 - **A bad row or an unreadable file no longer disables blocking.** Blocklist
   files are read one by one, so one unreadable or corrupt file no longer
@@ -233,6 +241,29 @@ messages.
 
 ### Backup and import
 
+- **Optional passphrase-encrypted backups.** Export has an "Encrypt this backup
+  with a passphrase" checkbox. The file is a JSON envelope
+  (`fitshield-backup-encrypted`, version 1): PBKDF2-SHA256 with 600,000
+  iterations by default, a random 16-byte salt, AES-256-GCM with a random
+  12-byte iv, the format and version as authenticated data. Import detects an
+  encrypted file and asks for the passphrase; a wrong passphrase and a damaged
+  file read the same and change nothing. The passphrase is never stored or
+  logged and cannot be recovered. Full format in `docs/STORAGE.md`. The extension
+  accepts an envelope up to 4 MiB and holds the decrypted text to the 2 MB
+  import cap.
+- **CSV export of stats history and custom sites (extension).** Settings can
+  export `stats-history.csv` and `custom-sites.csv` for a spreadsheet. A cell
+  starting with `=`, `+`, `-`, `@`, tab or carriage return gets a leading
+  apostrophe so a spreadsheet cannot evaluate it as a formula; cells are capped
+  at 4,096 characters. CSV is a readable copy, not a backup, and cannot be
+  imported.
+- **Reset keeps pass limits in force.** The factory reset and "Reset blocking
+  settings" no longer clear a daily pass limit or cooldown at once: they stay in
+  force until the next local midnight, then return to off, and the unlock record
+  survives. A malformed enforced-limit record is repaired from the stored limits
+  before the reset, so the hold still applies. Android behaves the same
+  (`storageClear` and key removal go through `PassLimitChange`).
+
 - **Imports between the extension and Android say what they could not carry.**
   Android reads the extension's structured schedule: a single daily window maps
   exactly; anything else turns the schedule off, which blocks all day, and is
@@ -247,6 +278,18 @@ messages.
   dropped and the profile keeps what it already had. A backup that says the
   language is the browser default (empty or `system`) is kept as such.
 ## Android app
+
+- **Encrypted backups on Android.** Export has the same passphrase option and
+  writes `fitshield-settings-encrypted.json`; import accepts plain files and the
+  extension's encrypted ones, up to a 4 MiB envelope. Key derivation and
+  decryption run off the main thread on their own executor, a superseded or
+  cancelled decrypt no longer blocks Import or Export, and a held encrypted file
+  is dropped when the page navigates or the app stops.
+- **Weekly recap per figure.** The recap shows the same rolling last-7-days
+  figures as the extension popup, and keeps tomorrow's row like the history
+  sanitizer does.
+- **The Gradle wrapper distribution is pinned by checksum**
+  (`distributionSha256Sum`).
 
 - **Layout clear of system bars, cutouts and the keyboard.** The WebView is now
   laid out inside the status bar, navigation bar, display cutout and on-screen
@@ -267,7 +310,8 @@ messages.
   opening system settings now report whether they worked: a failed save is
   reverted in the UI and announced, and a failure the page cannot show becomes a
   toast. Success is left to the system rather than shown twice.
-- **Import and export are hardened.** Import reads at most 2 MB, accepts at
+- **Import and export are hardened.** Import reads a plain file at most 2 MB
+  (an encrypted envelope up to 4 MiB, see below), accepts at
   most 500 keys, limits nested values (depth 8, 20,000 nodes, 2,000-character
   strings; a field over a limit is rejected whole), strips control and
   bidirectional-override characters and drops prototype-pollution keys. A
@@ -362,3 +406,11 @@ messages.
   catalog. The Settings and Diagnostics page-script strings are translated in
   the non-English locales. `warningErrorHint` is translated in 33 locales;
   22 machine-mangled versions were removed and fall back to English.
+
+## Maintainer tooling
+
+- **`npm run sbom`** writes a deterministic CycloneDX 1.5 SBOM
+  (`dist/sbom/fitshield.cdx.json`) from the repository's own files, with a drift
+  test (`test/sbom.test.js`).
+- **`npm run bench:history`** appends deterministic micro-benchmark runs to an
+  untracked JSONL and flags a metric more than 15% slower with `--compare`.
