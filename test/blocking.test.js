@@ -1023,3 +1023,38 @@ test("the historical string[] form of customSites still blocks", async () => {
   assert.ok(hasDomain(bg.rules(), "legacy-food.test"));
   assert.ok(hasDomain(bg.rules(), "second.test"));
 });
+
+test("two custom sites that differ only by '-' and '.' each get their own block page and pass", async () => {
+  // Both used to be keyed custom-my-pizza-com: the block page for my.pizza.com
+  // named my-pizza.com, and Continue unblocked my-pizza.com instead.
+  const bg = loadBackground({
+    deliverySitesEnabled: false,
+    fastFoodSitesEnabled: false,
+    customSites: [{ domain: "my-pizza.com", enabled: true }, { domain: "my.pizza.com", enabled: true }]
+  });
+  await bg.context.queueRefreshBlockingState();
+
+  const keyFor = (host) => {
+    const rule = bg.rules().find((r) => requestDomains(r).includes(host));
+    return new URL(rule.action.redirect.url).searchParams.get("site");
+  };
+  const hyphen = keyFor("my-pizza.com");
+  const dotted = keyFor("my.pizza.com");
+  assert.notEqual(hyphen, dotted, "each site's rule must carry its own key");
+
+  const context = await bg.message({ type: "getBlockContext", site: dotted });
+  assert.equal(context.site.domain, "my.pizza.com", "the block page names the site that was visited");
+
+  const res = await bg.message({ type: "grantPass", site: dotted, presetId: "site10" });
+  assert.equal(res.granted, true);
+  await bg.context.queueRefreshBlockingState();
+  assert.ok(!hasDomain(bg.rules(), "my.pizza.com"), "the pass opens the visited site");
+  assert.ok(hasDomain(bg.rules(), "my-pizza.com"), "and leaves the other one blocked");
+});
+
+test("a custom site with no hyphen keeps the key it always had", async () => {
+  const bg = loadBackground({ customSites: [{ domain: "pizza.example.com", enabled: true }] });
+  await bg.context.queueRefreshBlockingState();
+  const rule = bg.rules().find((r) => requestDomains(r).includes("pizza.example.com"));
+  assert.equal(new URL(rule.action.redirect.url).searchParams.get("site"), "custom-pizza-example-com");
+});

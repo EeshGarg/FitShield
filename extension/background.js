@@ -335,8 +335,16 @@ const mergeSitesWithEnabledState = (sites, disabledKeys) =>
 // to look like a domain and returns the same host for a pasted URL, a "www."
 // prefix or a trailing dot — and it already deduplicates and caps the list, which
 // is why getSettings no longer does either.
+// The block page and the pass find a custom site by this key, so two domains
+// must never share one. Turning every non-alphanumeric run into "-" made
+// "my-pizza.com" and "my.pizza.com" both "custom-my-pizza-com": visiting the
+// second showed the first, and Continue unblocked the wrong site. Now "-"
+// becomes "--" and "." becomes "-". A DNS label never starts or ends with a
+// hyphen, so the two cannot be confused, and a domain with no hyphen keeps
+// the key it always had.
 function getCustomSiteKey(domain) {
-  return `custom-${domain.replace(/[^a-z0-9]+/g, "-")}`;
+  const host = String(domain || "").toLowerCase();
+  return `custom-${host.replace(/-/g, "--").replace(/\./g, "-").replace(/[^a-z0-9-]+/g, "-")}`;
 }
 
 async function getSettings() {
