@@ -5,9 +5,6 @@
   "actionTitle": {
     "message": "FitShield"
   },
-  "searchSitePlaceholder": {
-    "message": "Fittex sit name or URL"
-  },
   "searchButton": {
     "message": "Fittex"
   },
@@ -814,9 +811,6 @@
   },
   "diagReasonPass": {
     "message": "“$1” għandha pass temporanju sa $2, għalhekk tinfetaħ normalment sa dakinhar."
-  },
-  "diagReasonCategoryOff": {
-    "message": "“$1” hija fuq il-lista tal-blokk, iżda l-grupp kollu tagħha huwa mitfi fis-Settings, għalhekk tinfetaħ normalment."
   },
   "diagReasonBrandOff": {
     "message": "“$1” hija fuq il-lista tal-blokk, iżda int tfejt dak is-sit, għalhekk tinfetaħ normalment."

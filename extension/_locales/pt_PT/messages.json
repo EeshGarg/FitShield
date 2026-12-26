@@ -5,9 +5,6 @@
   "actionTitle": {
     "message": "FitShield"
   },
-  "searchSitePlaceholder": {
-    "message": "Pesquisar site name or URL"
-  },
   "searchButton": {
     "message": "Pesquisar"
   },
@@ -70,9 +67,6 @@
   },
   "popupMetadataLabel": {
     "message": "Bloqueio por país e categoria"
-  },
-  "popupMetadataSubtitle": {
-    "message": "Bloquear whole groups of sites by país or food categoria."
   },
   "popupDeliveryLabel": {
     "message": "Sites de entrega"
