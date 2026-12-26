@@ -297,8 +297,12 @@ function renderBlockPage(bg, siteKey, options) {
     // uses it to re-announce a message, not to animate anything.
     requestAnimationFrame: (fn) => { fn(); return 0; },
     cancelAnimationFrame: () => {},
-    history: { back: () => {}, length: 1 }
+    history: { back: () => {}, length: 1 },
+    // Window events the page listens for (pageshow on a back/forward restore).
+    listeners: {},
+    addEventListener(type, fn) { (this.listeners[type] = this.listeners[type] || []).push(fn); }
   };
+  doc.fireWindow = (type, event) => (win.listeners[type] || []).forEach((fn) => fn(event || {}));
 
   // A tab's sessionStorage. Passing the SAME `opts.tabSession` object into two
   // renders is what makes the second one a reload of the first rather than a
@@ -580,6 +584,34 @@ test("render smoke: going back records leaving", async () => {
   doc.getById("back").click();
 
   assert.ok(await waitFor(() => bg.store.stats && bg.store.stats.totals.left === 1), "leaving is its own event");
+});
+
+test("pressing Go back several times before the page leaves counts one departure", async () => {
+  // A double-click, or Enter held on the focused button, lands several clicks
+  // before the asynchronous navigation unloads the page.
+  const bg = loadBackground();
+  bg.store.askIntent = false;
+  await bg.context.queueRefreshBlockingState();
+  const doc = renderBlockPage(bg, "delivery-doordash-com");
+
+  await waitFor(() => doc.getById("altPanel") && doc.getById("altPanel").hidden === false);
+  doc.getById("back").click();
+  doc.getById("back").click();
+  doc.getById("back").click();
+
+  assert.ok(await waitFor(() => bg.store.stats && bg.store.stats.totals.left === 1), "the first press is counted");
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  assert.equal(bg.store.stats.totals.left, 1, "later presses must not count again");
+  assert.equal(doc.messages.filter((type) => type === "recordLeft").length, 1);
+
+  // Coming back from the back/forward cache: Go back works again, and the
+  // departure already counted for this interruption is not counted twice.
+  assert.equal(doc.getById("back").disabled, true, "the button is disabled while the page leaves");
+  doc.fireWindow("pageshow", { persisted: true });
+  assert.equal(doc.getById("back").disabled, false, "a restored page must not keep a dead Go back button");
+  doc.getById("back").click();
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  assert.equal(bg.store.stats.totals.left, 1);
 });
 
 test("render smoke: the intent prompt is offered and is skippable", async () => {
