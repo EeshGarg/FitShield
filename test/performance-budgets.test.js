@@ -107,13 +107,13 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 // breaker rounds 6-10 resilience fixes (DNR retries, host parsing, migration
 // failure guards) -> +10%. Raised 2026-12-26: fitshield-core.js 108,970 -> 110,579 for the
 // public-suffix list that keeps "co.uk" out of custom sites (budget 109,000 -> 111,500, +2.3%);
-// background.js 102,031 -> 105,738 for the shared explainHost decision behind diagnostics and the
-// custom-site worker messages (budget 103,000 -> 106,500, +3.4%). Grow these for real fixes, never by minifying source.
+// background.js 102,031 -> 108,193 for the shared explainHost decision behind diagnostics and the
+// atomic custom-site worker messages (budget 103,000 -> 109,000, +5.8%). Grow these for real fixes, never by minifying source.
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
   "fitshield-core.js": 111500,
-  "background.js": 106500,
+  "background.js": 109000,
   "settings.js": 110000
 };
 

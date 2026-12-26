@@ -1948,6 +1948,68 @@ async function persistPassLimits(raw) {
   });
 }
 
+// Custom-site toggles and removals are read-modify-write of one array. Done by
+// each Settings tab, two tabs read the same list and the later write erased the
+// other's change. The worker does it instead, on one chain, so they apply in turn.
+let customSiteChain = Promise.resolve();
+
+function updateCustomSites(request, change) {
+  const input = request && typeof request === "object" ? request : {};
+
+  if (input.preview === true) {
+    return Promise.resolve({ ok: true, preview: true });
+  }
+
+  const parsed = FitShieldCore.parseCustomDomain(input.domain);
+
+  if (!parsed.domain) {
+    return Promise.resolve({ ok: false, error: parsed.reason === "public-suffix" ? "public-suffix" : "invalid-domain" });
+  }
+
+  const next = customSiteChain.catch(() => {}).then(async () => {
+    await ensureMigrated();
+    const stored = await chrome.storage.local.get(["customSites"]);
+    const sites = FitShieldCore.normalizeCustomSites(stored.customSites);
+    const result = change(sites, parsed.domain);
+
+    if (result.changed) {
+      await chrome.storage.local.set({ customSites: result.sites });
+    }
+
+    return result.error
+      ? { ok: false, error: result.error, customSites: result.sites }
+      : { ok: true, customSites: result.sites };
+  });
+  customSiteChain = next.catch(() => {});
+  return next;
+}
+
+// {domain, enabled:boolean} -> {ok, customSites}; error "not-found" / "invalid-enabled".
+function setCustomSiteEnabled(request) {
+  const enabled = request && request.enabled;
+
+  if (typeof enabled !== "boolean") {
+    return Promise.resolve({ ok: false, error: "invalid-enabled" });
+  }
+
+  return updateCustomSites(request, (sites, domain) => {
+    const site = sites.find((entry) => entry.domain === domain);
+
+    if (!site) return { sites, error: "not-found" };
+
+    const changed = site.enabled !== enabled;
+    return { sites: sites.map((entry) => (entry === site ? { ...entry, enabled } : entry)), changed };
+  });
+}
+
+// {domain} -> {ok, customSites}; removing a site that is not there still succeeds.
+function removeCustomSite(request) {
+  return updateCustomSites(request, (sites, domain) => {
+    const kept = sites.filter((entry) => entry.domain !== domain);
+    return { sites: kept, changed: kept.length !== sites.length };
+  });
+}
+
 /**
  * setPassLimits {passDailyLimit, passCooldownMinutes}. Values are clamped; a
  * field that is missing or not a number keeps the value in force. Stricter
@@ -2395,6 +2457,8 @@ const HANDLERS = {
   // ignores it is the one place a page could write.
   revokeAllPasses: (message) => revokeAllPasses(message),
   setPassLimits: (message) => setPassLimits(message),
+  setCustomSiteEnabled: (message) => setCustomSiteEnabled(message),
+  removeCustomSite: (message) => removeCustomSite(message),
   recordInterruption: (message) => recordEvent("interruptions", message),
   recordLeft: (message) => recordEvent("left", message),
   recordBlockedBrand: (message) => recordBlockedBrand(message.meta, message),
@@ -2493,7 +2557,9 @@ const WEB_FORGEABLE = new Set([
   "markAlternativeMade",
   "grantPass",
   "revokeAllPasses",
-  "setPassLimits"
+  "setPassLimits",
+  "setCustomSiteEnabled",
+  "removeCustomSite"
 ]);
 
 /**

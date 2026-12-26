@@ -125,6 +125,44 @@ test("a bare public suffix pasted as a custom site is refused (it would block ev
   });
 
 // ---------------------------------------------------------------------------
+// Worker-side custom-site edits: atomic, so concurrent tabs cannot lose updates.
+// ---------------------------------------------------------------------------
+
+test("setCustomSiteEnabled / removeCustomSite: concurrent messages for different sites all apply, and bad input is refused", async () => {
+  const sites = ["a.fixture.test", "b.fixture.test", "c.fixture.test", "d.fixture.test"].map((domain) => ({ domain, enabled: true }));
+  const bg = loadBackground({ customSites: sites });
+  await bg.context.queueRefreshBlockingState();
+  const page = { id: "test", url: "chrome-extension://test/settings.html", frameId: 0 };
+  const send = (payload) => bg.message(payload, page);
+
+  const replies = await Promise.all([
+    send({ type: "setCustomSiteEnabled", domain: "a.fixture.test", enabled: false }),
+    send({ type: "removeCustomSite", domain: "b.fixture.test" }),
+    send({ type: "setCustomSiteEnabled", domain: "https://www.C.fixture.test/x", enabled: false }),
+    send({ type: "setCustomSiteEnabled", domain: "a.fixture.test", enabled: false })
+  ]);
+  assert.ok(replies.every((r) => r.ok === true), JSON.stringify(replies));
+  const expected = [
+    { domain: "a.fixture.test", enabled: false },
+    { domain: "c.fixture.test", enabled: false },
+    { domain: "d.fixture.test", enabled: true }
+  ];
+  const same = (a, b) => assert.equal(JSON.stringify(a), JSON.stringify(b));
+  same(replies[3].customSites, expected);
+  same(bg.store.customSites, expected);
+
+  same(await send({ type: "removeCustomSite", domain: "nothere.fixture.test" }), { ok: true, customSites: expected });
+  assert.equal((await send({ type: "setCustomSiteEnabled", domain: "nothere.fixture.test", enabled: true })).error, "not-found");
+  assert.equal((await send({ type: "setCustomSiteEnabled", domain: "a.fixture.test", enabled: "yes" })).error, "invalid-enabled");
+  assert.equal((await send({ type: "removeCustomSite", domain: "co.uk" })).error, "public-suffix");
+  assert.equal((await send({ type: "removeCustomSite" })).error, "invalid-domain");
+  assert.equal((await send({ type: "removeCustomSite", domain: { toString() { throw new Error("x"); } } })).ok, false);
+  same(bg.store.customSites, expected);
+  const refused = await bg.message({ type: "removeCustomSite", domain: "c.fixture.test" }, { id: "test", url: "https://evil.example/", frameId: 0 });
+  assert.equal(refused.ok, false);
+});
+
+// ---------------------------------------------------------------------------
 // Dead controls: every static <button id> is wired by a script the page loads.
 // ---------------------------------------------------------------------------
 
