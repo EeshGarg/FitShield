@@ -686,6 +686,14 @@
     // WRITE FIRST for everything else. Nothing is removed until the new settings are safely stored,
     // so a rejected write (quota, storage fault) leaves the user's passes and
     // every existing setting exactly as they were.
+    // A newer build's profile keeps the fields this build does not know: merge
+    // the restored records onto the stored ones (see mergeOntoNewer).
+    const records = typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : null;
+    if (records && core && core.storedVersion(await chrome.storage.local.get(["schemaVersion"])) > core.SCHEMA_VERSION) {
+      const keys = records.NEWER_MERGE_KEYS.filter((key) => key in toWrite);
+      const stored = await chrome.storage.local.get(keys);
+      keys.forEach((key) => { toWrite[key] = records.mergeOntoNewer(key, stored[key], toWrite[key]); });
+    }
     await chrome.storage.local.set(toWrite);
 
     // Only now clear the install-local keys a restore should not inherit (most

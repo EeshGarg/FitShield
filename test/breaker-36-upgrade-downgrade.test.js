@@ -213,7 +213,6 @@ test("guard: read-only worker traffic never rewrites a newer-schema profile", as
 
 test(
   "DEFECT (medium, privacy-security-engineer, extension/background.js recordEvent/addCustomSite/setCustomSiteEnabled via readSettings normalisation): a write handler on a newer-schema profile strips the fields this build does not know",
-  { todo: "downgrade: writes drop unknown stats.totals/history/customSites fields of a schemaVersion>2 profile; onInstalled promises 'not ours to rewrite'" },
   async () => {
     // Repro: store {schemaVersion:3, customSites:[{domain:"a.com",enabled:true,note:"x"}],
     //   stats:{totals:{interruptions:5,newCounter:9},history:[{day,interruptions:1,extra:7}]}}
