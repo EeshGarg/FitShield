@@ -224,7 +224,8 @@
   // Resolve positional substitutions the way chrome.i18n does: $1..$9 and $$.
   function applySubstitutions(message, substitutions) {
     if (substitutions == null) {
-      return message;
+      // Like chrome.i18n.getMessage: "$$" is a literal "$", "$1" has nothing to fill.
+      return message.replace(/\$\$/g, "$");
     }
 
     const list = Array.isArray(substitutions) ? substitutions : [substitutions];

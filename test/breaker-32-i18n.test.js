@@ -53,9 +53,7 @@ test("breaker-32: no shipped message carries a literal '$$' (so the bare-t() esc
   assert.deepEqual(hits, []);
 });
 
-test("breaker-32: '$$' in a message resolves to a single '$' whether or not substitutions are passed", {
-  todo: "breaker-32: i18n.js:226-228 applySubstitutions() returns the message untouched when substitutions == null, so t('k') shows '$$' where chrome.i18n.getMessage and t('k', [x]) show '$'. LATENT: no shipped message contains '$$' today"
-}, async () => {
+test("breaker-32: '$$' in a message resolves to a single '$' whether or not substitutions are passed", async () => {
   const { i18n } = load({ stored: "ja", android: true, catalogs: { en: cat({ k: "Save 5$$" }), ja: cat({ k: "5$$ off" }) } });
   await i18n.ready;
   assert.equal(i18n.t("k", ["x"]), "5$ off");
