@@ -21,7 +21,7 @@ test("a settings.js change selects the tests that walk the shipped tree", () => 
 
 test("a background.js change selects the storage-key allowlist and budget tests", () => {
   const files = pick(["extension/background.js"]);
-  assert.ok(files.includes("test/property-longrun.test.js"), "loads background through the harness helper");
+  assert.ok(files.includes("test/property-longrun-weeks.test.js"), "loads background through the harness helper");
   assert.ok(files.includes("test/performance-budgets.test.js"));
 });
 

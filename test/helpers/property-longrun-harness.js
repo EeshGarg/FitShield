@@ -1,6 +1,10 @@
 "use strict";
 /**
- * Long-run reliability: weeks of simulated operation against the real worker.
+ * Shared harness for the long-run reliability tests (test/property-longrun-*.test.js):
+ * weeks of simulated operation against the real worker.
+ *
+ * Split from the single test/property-longrun.test.js so the two halves run as
+ * separate files in parallel. Seeds, RUNS and env vars are unchanged.
  *
  * background.js and fitshield-core.js run in the vm harness with a FAKE CLOCK
  * (the sandbox's Date is replaced, so Date.now(), `new Date()` and every local
@@ -22,20 +26,19 @@
  * FS_PROP_SEED=<n> picks another corner of the space; FS_PROP_RUNS=<n> sets the
  * number of simulated runs (default 6, each 14-30 simulated days). A failure
  * message carries the seed and run index, so
- *   FS_PROP_SEED=<seed> node --test test/property-longrun.test.js
+ *   FS_PROP_SEED=<seed> node --test test/property-longrun-weeks.test.js (or -clock-and-restart)
  * reproduces it exactly. There is no wall-clock dependence anywhere: time is a
  * variable the generator owns.
  *
  * Nothing here launches a browser.
  */
 
-const test = require("node:test");
 const { after } = require("node:test");
 const assert = require("node:assert/strict");
 
-const core = require("../extension/fitshield-core.js");
-const { loadBackground } = require("./helpers/background-harness.js");
-const { ruleMatchesHost, signature } = require("./helpers/dnr.js");
+const core = require("../../extension/fitshield-core.js");
+const { loadBackground } = require("./background-harness.js");
+const { ruleMatchesHost, signature } = require("./dnr.js");
 
 const BASE_SEED = Number.isFinite(Number(process.env.FS_PROP_SEED)) && process.env.FS_PROP_SEED !== ""
   ? Number(process.env.FS_PROP_SEED) >>> 0
@@ -715,120 +718,13 @@ async function simulate(rng, options) {
   return counters;
 }
 
-// ---------------------------------------------------------------------------
-// Properties
-// ---------------------------------------------------------------------------
+// The clock is module state shared with the tests; they read and write it as clock.ms.
+const clock = {
+  get ms() { return clockMs; },
+  set ms(value) { clockMs = value; }
+};
 
-test("weeks of simulated operation: passes expire, schedule and rules never drift, storage stays bounded", async () => {
-  const totals = { events: 0, alarms: 0, restarts: 0, grants: 0, checks: 0, scans: 0 };
-  await forAll("longrun", RUNS, async (rng) => {
-    const counters = await simulate(rng, { backwardJumps: false });
-    Object.keys(totals).forEach((k) => { totals[k] += counters[k]; });
-  });
-  assert.ok(totals.events >= RUNS * 100, `simulation too short: ${JSON.stringify(totals)}`);
-  assert.ok(totals.grants > 0 && totals.alarms > 0 && totals.restarts > 0, `simulation did not exercise the features: ${JSON.stringify(totals)}`);
-  if (process.env.FS_PROP_VERBOSE) {
-    process.stderr.write(`longrun totals ${JSON.stringify(totals)}\n`);
-  }
-});
-
-test("a restarted worker recomputes exactly the rules that were installed", async () => {
-  await forAll("restart-idempotence", Math.max(2, Math.ceil(RUNS / 2)), async (rng) => {
-    const zone = pick(rng, ZONES);
-    process.env.TZ = zone.tz;
-    clockMs = new RealDate(2026, int(rng, 0, 11), int(rng, 1, 28), int(rng, 0, 23), int(rng, 0, 59)).getTime();
-    const domains = Array.from({ length: int(rng, 1, 4) }, () => ({ domain: freshDomain(), enabled: true }));
-    const seed = {
-      enabled: true,
-      deliverySitesEnabled: chance(rng, 0.3),
-      fastFoodSitesEnabled: chance(rng, 0.3),
-      customSitesEnabled: true,
-      customSites: domains,
-      schedule: genSchedule(rng, clockMs)
-    };
-    let bg = boot(seed, null, [{ id: 1 }]);
-    await bg.context.queueRefreshBlockingState();
-    await settle(bg);
-
-    for (let i = 0; i < 40; i += 1) {
-      clockMs += int(rng, 1, 600) * MIN;
-      Object.entries(bg.alarms()).forEach(([name, cfg]) => {
-        if (cfg.when <= clockMs) {
-          delete bg.alarms()[name];
-          bg.listeners.alarm({ name });
-        }
-      });
-      await settle(bg);
-      const installed = signature(bg.rules());
-      const carry = { rules: Array.from(bg.rules()), alarms: { ...bg.alarms() } };
-      bg = boot({ ...bg.store }, carry, [{ id: 1 }]);
-      await bg.context.queueRefreshBlockingState();
-      await settle(bg);
-      assert.deepEqual(signature(bg.rules()), installed, `restart changed the rule set at ${new RealDate(clockMs).toISOString()} tz=${process.env.TZ}`);
-      assert.deepEqual(
-        Object.keys(bg.alarms()).sort(),
-        Object.keys(carry.alarms).sort(),
-        `restart changed which alarms are armed at ${new RealDate(clockMs).toISOString()}`
-      );
-    }
-  });
-});
-
-test("passes: a missed expiry alarm never leaves blocking off (late delivery after sleep)", async () => {
-  await forAll("late-alarm", Math.max(3, RUNS), async (rng) => {
-    process.env.TZ = pick(rng, ZONES).tz;
-    clockMs = new RealDate(2026, int(rng, 0, 11), int(rng, 1, 28), int(rng, 6, 20), 0).getTime();
-    const domain = freshDomain();
-    let bg = boot({ enabled: true, deliverySitesEnabled: false, fastFoodSitesEnabled: false, customSites: [{ domain, enabled: true }] }, null, [{ id: 1 }]);
-    await bg.context.queueRefreshBlockingState();
-    await settle(bg);
-    const preset = pick(rng, ["site10", "site30", "all30", "allTomorrow"]);
-    const res = await bg.message({ type: "grantPass", site: customKey(domain), presetId: preset });
-    assert.equal(res.granted, true);
-    await settle(bg);
-    assert.equal(bg.rules().some((r) => ruleMatchesHost(r, domain)), false, "pass should unblock");
-
-    // The expiry alarm is lost entirely (browser restart), or arrives hours late.
-    const lost = chance(rng, 0.5);
-    clockMs = res.pass.expiresAt + int(rng, 0, 14) * HOUR + (chance(rng, 0.3) ? 0 : int(rng, 1, 59) * 1000);
-    if (lost) {
-      const rules = Array.from(bg.rules());
-      bg = boot({ ...bg.store }, { rules, alarms: {} }, [{ id: 1 }]);
-      bg.listeners.startup();
-    } else {
-      const due = Object.entries(bg.alarms()).filter(([, c]) => c.when <= clockMs);
-      assert.ok(due.length > 0, "a pass alarm must exist");
-      due.forEach(([name]) => { delete bg.alarms()[name]; bg.listeners.alarm({ name }); });
-    }
-    await settle(bg);
-    assert.equal(bg.rules().some((r) => ruleMatchesHost(r, domain)), true, `blocking did not resume after ${preset} (lost=${lost})`);
-    assert.deepEqual(Array.from(bg.store.passes || []), [], "expired pass left in storage");
-  });
-});
-
-test("backward clock jumps never extend a pass or strand blocking off", async () => {
-  await forAll("backward-clock", Math.max(2, Math.ceil(RUNS / 2)), async (rng) => {
-    await simulate(rng, { backwardJumps: true });
-  });
-});
-
-test("ending all passes then granting again always keeps the new grant, even after the clock stepped back", async () => {
-  // grantPass drops a grant when lastRevokeAt >= startedAt, both read from
-  // Date.now(). After the clock steps back, lastRevokeAt is in the future, so
-  // every grant is dropped silently while the worker answers granted:true.
-  process.env.TZ = "UTC";
-  clockMs = new RealDate(2026, 5, 10, 12, 0, 0).getTime();
-  const domain = freshDomain();
-  const bg = boot({ enabled: true, deliverySitesEnabled: false, fastFoodSitesEnabled: false, customSites: [{ domain, enabled: true }] }, null, [{ id: 1 }]);
-  await bg.context.queueRefreshBlockingState();
-  await settle(bg);
-
-  await bg.message({ type: "revokeAllPasses" });
-  clockMs -= 10 * MIN; // NTP correction / manual change
-  clockMs += 1000;
-  const res = await bg.message({ type: "grantPass", site: customKey(domain), presetId: "site10" });
-  await settle(bg);
-  assert.equal(res.granted, true);
-  assert.equal(Array.from(bg.store.passes || []).length, 1, "grant reported granted:true but no pass was stored");
-  assert.equal(bg.rules().some((r) => ruleMatchesHost(r, domain)), false, "the granted pass does not unblock the site");
-});
+module.exports = {
+  RUNS, BASE_SEED, forAll, mulberry32, chance, int, pick, RealDate, clock, MIN, HOUR, DAY,
+  ZONES, genSchedule, freshDomain, customKey, boot, settle, simulate, signature, ruleMatchesHost
+};
