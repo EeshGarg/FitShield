@@ -94,7 +94,7 @@ test("breaker-34 (d): Back with history > 1 calls history.back() and falls to ab
   assert.equal(p.win.location.href, "about:blank");
 });
 
-test("breaker-34 (d): clicking Back twice counts ONE 'left' for the one interruption", { todo: "defect: ui.back is not guarded, so every click sends recordLeft and inflates stats.totals.left" }, async () => {
+test("breaker-34 (d): clicking Back twice counts ONE 'left' for the one interruption", async () => {
   const p = await renderWarning({ historyLength: 1 });
   p.$("back").click();
   p.$("back").click();
