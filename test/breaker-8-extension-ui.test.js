@@ -23,7 +23,7 @@ const EXT = path.join(ROOT, "extension");
 const { renderSettings, waitFor } = require("./helpers/settings-dom.js");
 const { buildDocument, srcPath, settle } = require("./helpers/popup-dom.js");
 const { makeLazyDocument, settle: lazySettle } = require("./helpers/lazy-dom.js");
-const { emulateAddCustomSite } = require("./helpers/add-custom-site.js");
+const { handleCustomSiteMessage } = require("./helpers/custom-site-worker.js");
 
 const read = (f) => fs.readFileSync(path.join(EXT, f), "utf8");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -57,7 +57,7 @@ function renderPopupWith(store, { onMessage, hooks = {} }) {
       sendMessage: async (message) => {
         sent.push(message);
         const reply = await onMessage(message);
-        return message.type === "addCustomSite" && !(reply && Array.isArray(reply.customSites)) ? emulateAddCustomSite(store, message.domain, (o) => chrome.storage.local.set(o)) : reply;
+        return message.type === "addCustomSite" && !(reply && Array.isArray(reply.customSites)) ? handleCustomSiteMessage(store, message, (o) => chrome.storage.local.set(o)) : reply;
       }
     },
     storage: {

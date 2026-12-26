@@ -28,7 +28,7 @@ const EXT = path.join(ROOT, "extension");
 const WEB = path.join(ROOT, "android", "app", "src", "main", "assets", "web");
 
 const { buildDocument, srcPath, settle } = require("./helpers/popup-dom.js");
-const { emulateAddCustomSite } = require("./helpers/add-custom-site.js");
+const { handleCustomSiteMessage } = require("./helpers/custom-site-worker.js");
 const { makeLazyDocument, settle: lazySettle } = require("./helpers/lazy-dom.js");
 const { loadPage, makeStorage } = require("./helpers/android-page.js");
 
@@ -75,7 +75,7 @@ function renderPopup(store, { onMessage, hooks = {} }) {
       sendMessage: async (message) => {
         sent.push(message);
         const reply = await onMessage(message);
-        return message.type === "addCustomSite" && !(reply && Array.isArray(reply.customSites)) ? emulateAddCustomSite(store, message.domain, (o) => chrome.storage.local.set(o)) : reply;
+        return message.type === "addCustomSite" && !(reply && Array.isArray(reply.customSites)) ? handleCustomSiteMessage(store, message, (o) => chrome.storage.local.set(o)) : reply;
       }
     },
     storage: {

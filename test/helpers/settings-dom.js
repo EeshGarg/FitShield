@@ -9,7 +9,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { emulateAddCustomSite } = require("./add-custom-site.js");
+const { handleCustomSiteMessage } = require("./custom-site-worker.js");
 
 const ROOT = path.join(__dirname, "..", "..");
 const build = require("../../build.js");
@@ -29,18 +29,11 @@ function renderSettings(store, workerResponse) {
     runtime: {
       getURL: (p) => "chrome-extension://test/" + p,
       getManifest: () => ({ version: "0.54" }),
-      // The two custom-site messages stand in for the worker, which applies each as one
-      // serialised read-modify-write of the stored list (background.js).
+      // Custom-site messages go to the contract stand-in (test/helpers/custom-site-worker.js,
+      // checked against the real worker by custom-site-worker-contract.test.js).
       sendMessage: async (m) => {
-        if (m && (m.type === "setCustomSiteEnabled" || m.type === "removeCustomSite")) {
-          const sites = (store.customSites || []).filter((x) => m.type === "setCustomSiteEnabled" || x.domain !== m.domain)
-            .map((x) => (m.type === "setCustomSiteEnabled" && x.domain === m.domain ? { ...x, enabled: m.enabled } : x));
-          store.customSites = sites;
-          return { ok: true, customSites: sites };
-        }
-        if (m && m.type === "addCustomSite") {
-          return emulateAddCustomSite(store, m.domain, (o) => chrome.storage.local.set(o));
-        }
+        const custom = handleCustomSiteMessage(store, m, (o) => chrome.storage.local.set(o));
+        if (custom) { return custom; }
         return typeof workerResponse === "function" ? workerResponse(m) : workerResponse;
       }
     },
