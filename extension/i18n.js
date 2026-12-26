@@ -501,6 +501,8 @@
   }
 
   function localizeDocument(root) {
+    // No document (a worker or a test harness): nothing to localize.
+    if (!root && typeof document === "undefined") return;
     const scope = root || document;
 
     if (!root) {
