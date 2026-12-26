@@ -68,7 +68,7 @@ Commands are in `package.json`; tests are under `test/`. "CI" is
 | Criterion | Threshold | Evidence |
 | --- | --- | --- |
 | Permissions | Exactly `storage`, `declarativeNetRequest`, `alarms` | `test/security.test.js`, `test/package-integrity.test.js`, `npm run validate:extension` |
-| No network, telemetry, accounts | None in any shipped file | `test/security-verification.test.js`, `test/security.test.js`, `test/android-no-vpn.test.js` |
+| No network, telemetry, accounts | None in any shipped file | `test/security-verification-*.test.js`, `test/security.test.js`, `test/android-no-vpn.test.js` |
 | Android release | No `INTERNET` permission, no VPN, no debug logging in release | `test/android-release-hardening.test.js`, `test/android-no-vpn.test.js`, `npm run validate:android` |
 | Dependencies | Zero | `test/package-integrity.test.js` |
 
