@@ -1087,5 +1087,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Бұл «.com» сияқты домен соңының толық түрі, ол тым көп нәрсені бұғаттар еді. example.com сияқты нақты сайтты енгізіңіз."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield сақтайтын ең жоғары құн — $1, сондықтан дәл осы сақталды."
   }
 }

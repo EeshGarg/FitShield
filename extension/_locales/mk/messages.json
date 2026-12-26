@@ -769,5 +769,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Тоа е цел домен-наставка како „.com“, што би блокирало премногу. Внесете конкретна страница, на пример example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Највисоката цена што ја чува FitShield е $1, па затоа е зачувана таа."
   }
 }

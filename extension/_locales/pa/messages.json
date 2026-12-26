@@ -898,5 +898,8 @@
   },
   "customSitePublicSuffix": {
     "message": "ਇਹ “.com” ਵਰਗਾ ਪੂਰਾ ਡੋਮੇਨ ਅੰਤ ਹੈ, ਜੋ ਬਹੁਤ ਜ਼ਿਆਦਾ ਬਲਾਕ ਕਰ ਦੇਵੇਗਾ। example.com ਵਰਗੀ ਕੋਈ ਖਾਸ ਸਾਈਟ ਦਾਖਲ ਕਰੋ।"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield ਜੋ ਸਭ ਤੋਂ ਵੱਧ ਲਾਗਤ ਰੱਖਦਾ ਹੈ ਉਹ $1 ਹੈ, ਇਸ ਲਈ ਉਹੀ ਸੰਭਾਲੀ ਗਈ ਹੈ।"
   }
 }

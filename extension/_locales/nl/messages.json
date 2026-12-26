@@ -826,5 +826,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Dat is een volledig domeineinde zoals “.com”, wat veel te veel zou blokkeren. Voer een specifieke site in, zoals example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "De hoogste kosten die FitShield bewaart zijn $1, dus dat bedrag is opgeslagen."
   }
 }

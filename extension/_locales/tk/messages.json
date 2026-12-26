@@ -1066,5 +1066,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Bu “.com” ýaly doly domen soňy, ol gaty köp zady böwet ederdi. example.com ýaly belli bir sahypany giriziň."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield-iň saklaýan iň ýokary bahasy $1, şonuň üçin şol saklandy."
   }
 }

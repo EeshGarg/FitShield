@@ -1093,5 +1093,8 @@
   },
   "customSitePublicSuffix": {
     "message": "هذا امتداد نطاق كامل مثل «.com»، وسيحظر عددًا كبيرًا جدًا من المواقع. أدخل موقعًا محددًا مثل example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "أعلى تكلفة يحتفظ بها FitShield هي $1، لذلك تم حفظ هذا المبلغ."
   }
 }

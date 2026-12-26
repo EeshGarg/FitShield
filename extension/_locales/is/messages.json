@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Þetta er heil lénsending eins og „.com“, sem myndi loka á alltof mikið. Sláðu inn tiltekinn vef eins og example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Hæsta verð sem FitShield geymir er $1, svo það var vistað."
   }
 }

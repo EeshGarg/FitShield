@@ -829,5 +829,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Ez egy teljes tartományvégződés, például „.com”, amely túl sokat blokkolna. Adj meg egy konkrét webhelyet, például example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "A FitShield által megőrzött legmagasabb költség $1, ezért ez lett mentve."
   }
 }

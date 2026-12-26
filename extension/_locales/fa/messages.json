@@ -1087,5 +1087,8 @@
   },
   "customSitePublicSuffix": {
     "message": "این یک پسوند کامل دامنه مانند «.com» است که بیش از حد زیاد مسدود می‌کند. سایتی مشخص مانند example.com را وارد کنید."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "بالاترین هزینه‌ای که FitShield نگه می‌دارد $1 است، بنابراین همان ذخیره شد."
   }
 }

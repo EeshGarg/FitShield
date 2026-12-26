@@ -829,5 +829,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Hori “.com” bezalako domeinu-amaiera oso bat da, eta gehiegi blokeatuko luke. Sartu gune zehatz bat, adibidez example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield-ek gordetzen duen kostu handiena $1 da, beraz hori gorde da."
   }
 }

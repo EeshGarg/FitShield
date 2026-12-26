@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "To je celá koncovka domény jako „.com“, která by blokovala příliš mnoho. Zadejte konkrétní web, například example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Nejvyšší cena, kterou FitShield uchovává, je $1, proto se uložila ta."
   }
 }

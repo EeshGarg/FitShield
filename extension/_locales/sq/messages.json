@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Ky është një mbarim i plotë domeni si “.com”, që do të bllokonte shumë më tepër. Futni një faqe të veçantë si example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Kostoja më e lartë që ruan FitShield është $1, prandaj u ruajt kjo."
   }
 }

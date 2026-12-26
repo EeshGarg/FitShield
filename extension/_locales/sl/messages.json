@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "To je cel domenski konec, kot je ».com«, ki bi blokiral veliko preveč. Vnesite določeno spletno mesto, na primer example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Najvišja cena, ki jo FitShield shrani, je $1, zato je bila shranjena ta."
   }
 }

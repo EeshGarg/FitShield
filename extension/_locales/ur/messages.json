@@ -1090,5 +1090,8 @@
   },
   "customSitePublicSuffix": {
     "message": "یہ “.com” جیسا پورا ڈومین اختتام ہے، جو بہت زیادہ بلاک کر دے گا۔ example.com جیسی کوئی مخصوص سائٹ درج کریں۔"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield جو سب سے زیادہ لاگت رکھتا ہے وہ $1 ہے، اس لیے وہی محفوظ کی گئی۔"
   }
 }

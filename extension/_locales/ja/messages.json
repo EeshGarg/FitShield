@@ -910,5 +910,8 @@
   },
   "customSitePublicSuffix": {
     "message": "これは「.com」のようなドメイン末尾全体で、ブロックする範囲が広すぎます。example.com のように特定のサイトを入力してください。"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield が保存できる最高額は $1 のため、その金額を保存しました。"
   }
 }

@@ -1093,5 +1093,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Đó là toàn bộ phần đuôi miền như “.com”, sẽ chặn quá nhiều. Hãy nhập một trang cụ thể như example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Chi phí cao nhất FitShield lưu giữ là $1, nên mức đó đã được lưu."
   }
 }

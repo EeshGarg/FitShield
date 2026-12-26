@@ -901,5 +901,8 @@
   },
   "customSitePublicSuffix": {
     "message": "นั่นคือส่วนท้ายของโดเมนทั้งหมด เช่น “.com” ซึ่งจะบล็อกมากเกินไป ให้ป้อนเว็บไซต์เฉพาะ เช่น example.com"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "ค่าใช้จ่ายสูงสุดที่ FitShield เก็บไว้คือ $1 จึงบันทึกจำนวนนั้นไว้"
   }
 }

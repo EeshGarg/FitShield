@@ -829,5 +829,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Això és una terminació de domini sencera com «.com», que bloquejaria massa coses. Introdueix un lloc concret, com example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "El cost més alt que FitShield desa és $1, així que això és el que s'ha desat."
   }
 }

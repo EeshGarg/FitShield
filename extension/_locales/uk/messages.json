@@ -769,5 +769,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Це ціле закінчення домену, як-от «.com», і воно заблокувало б забагато. Введіть конкретний сайт, наприклад example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Найвища ціна, яку зберігає FitShield, — $1, тому збережено саме її."
   }
 }

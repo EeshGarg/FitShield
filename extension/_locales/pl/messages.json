@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "To całe zakończenie domeny, takie jak „.com”, które zablokowałoby zdecydowanie za dużo. Wpisz konkretną witrynę, na przykład example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Najwyższy koszt, jaki zapisuje FitShield, to $1, więc właśnie to zapisano."
   }
 }

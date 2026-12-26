@@ -1090,5 +1090,8 @@
   },
   "customSitePublicSuffix": {
     "message": "זו סיומת דומיין שלמה כמו «.com», והיא הייתה חוסמת הרבה יותר מדי. הזן אתר ספציפי כמו example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "העלות הגבוהה ביותר ש-FitShield שומר היא $1, ולכן זה מה שנשמר."
   }
 }

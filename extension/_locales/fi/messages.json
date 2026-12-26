@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Tämä on kokonainen verkkotunnuksen pääte, kuten ”.com”, joka estäisi aivan liikaa. Anna tietty sivusto, kuten example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Korkein hinta, jonka FitShield tallentaa, on $1, joten se tallennettiin."
   }
 }

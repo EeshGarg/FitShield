@@ -1090,5 +1090,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Itu ialah keseluruhan hujung domain seperti “.com”, yang akan menyekat terlalu banyak. Masukkan tapak tertentu seperti example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Kos tertinggi yang disimpan FitShield ialah $1, jadi itulah yang disimpan."
   }
 }

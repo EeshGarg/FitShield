@@ -913,5 +913,8 @@
   },
   "customSitePublicSuffix": {
     "message": "这是整个域名后缀，例如“.com”，会拦截过多内容。请输入具体的网站，例如 example.com。"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield 保留的最高花费是 $1，所以已保存该金额。"
   }
 }

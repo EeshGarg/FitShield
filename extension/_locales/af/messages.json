@@ -829,5 +829,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Dit is 'n hele domeinuitgang soos “.com”, wat veels te veel sou blokkeer. Voer 'n spesifieke werf in, soos example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Die hoogste koste wat FitShield behou is $1, so dit is wat gestoor is."
   }
 }
