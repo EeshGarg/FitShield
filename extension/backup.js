@@ -303,7 +303,7 @@
     }
 
     // A schema newer than this build understands would be written blind.
-    if (wrapped && Number.isFinite(safeNumber(parsed.schema)) && safeNumber(parsed.schema) > SCHEMA_VERSION) {
+    if (wrapped && safeNumber(parsed.schema) > SCHEMA_VERSION) {
       throw backupError(
         "backupErrorNewerFormat",
         `That backup was written by a newer version of FitShield (format ${parsed.schema}). Update FitShield, then import it.`,
@@ -317,7 +317,7 @@
     const coreForSchema = getCore();
     const schemaKey = (coreForSchema && coreForSchema.SCHEMA_KEY) || "schemaVersion";
     const profileSchema = safeNumber(settings[schemaKey]);
-    if (Number.isFinite(profileSchema) && profileSchema > SCHEMA_VERSION) {
+    if (profileSchema > SCHEMA_VERSION) {
       throw backupError(
         "backupErrorNewerFormat",
         `That backup was written by a newer version of FitShield (format ${settings[schemaKey]}). Update FitShield, then import it.`,
