@@ -258,7 +258,7 @@ test("avgMealCost: negative, string and NaN stored values fall back to the local
   }
 });
 
-test("avgMealCost: a stored cost above what a backup accepts (1e6) is bounded on the settings page", { todo: "DEFECT low, owner ui-ux-engineer: settings.js:2015-2018 normalizeMealCost has no upper bound (backup.js:535 rejects > 1e6), so 1e300 is kept: the estimate prints '0 €' (formatMoney maps the Infinity product to 0) beside a 100-digit price, and a typed 5000000 is saved here but dropped on export/import" }, async () => {
+test("avgMealCost: a stored cost above what a backup accepts (1e6) is bounded on the settings page", async () => {
   const doc = await settingsPage({ uiLanguage: "de", showEstimates: true, mealStatsCustomized: true, avgMealCost: 1e300, stats: stats(1e300) });
   assert.ok(Number(doc.getById("avgMealCost").value) <= 1e6, `cost field shows ${doc.getById("avgMealCost").value}`);
   assert.doesNotMatch(doc.getById("estimateBasis").textContent, /\d{15}/, "no 100-digit price");
