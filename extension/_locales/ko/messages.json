@@ -890,6 +890,9 @@
   "diagReasonPass": {
     "message": "“$1”에는 $2까지 임시 통행증이 있으므로 그때까지는 정상적으로 열립니다."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1”에는 임시 통행증이 있으므로 통행증이 유효한 동안에는 정상적으로 열립니다."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1”은(는) 차단 목록에 있지만 해당 그룹 전체가 설정에서 꺼져 있으므로 정상적으로 열립니다."
   },

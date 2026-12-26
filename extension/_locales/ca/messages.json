@@ -812,6 +812,9 @@
   "diagReasonPass": {
     "message": "«$1» té un permís temporal fins a les $2, així que fins aleshores s'obriria amb normalitat."
   },
+  "diagReasonPassNoTime": {
+    "message": "«$1» té un permís temporal, així que s'obriria amb normalitat mentre duri el permís."
+  },
   "diagReasonCategoryOff": {
     "message": "«$1» és a la llista de bloqueig, però tot el seu grup està desactivat a Configuració, així que s'obriria amb normalitat."
   },

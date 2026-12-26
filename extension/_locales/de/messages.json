@@ -888,34 +888,34 @@
     "message": "Du hast das Limit von $1 eigenen Websites erreicht. Entferne eine, um eine weitere hinzuzufügen."
   },
   "passLimitHeading": {
-    "message": "Pass-Limits"
+    "message": "Zugangslimits"
   },
   "passDailyLimitLabel": {
-    "message": "Pässe pro Tag"
+    "message": "Zugänge pro Tag"
   },
   "passDailyLimitHelp": {
-    "message": "Wie viele temporäre Pässe du pro Tag nehmen kannst. 0 bedeutet kein Limit."
+    "message": "Wie viele temporäre Zugänge du pro Tag nehmen kannst. 0 bedeutet kein Limit."
   },
   "passCooldownLabel": {
-    "message": "Wartezeit zwischen Pässen (Minuten)"
+    "message": "Wartezeit zwischen Zugängen (Minuten)"
   },
   "passCooldownHelp": {
-    "message": "Mindestzeit zwischen zwei Pässen. 0 bedeutet keine Wartezeit."
+    "message": "Mindestzeit zwischen zwei Zugängen. 0 bedeutet keine Wartezeit."
   },
   "passesLeftToday": {
-    "message": "Heute übrige Pässe: $1 von $2"
+    "message": "Heute übrige Zugänge: $1 von $2"
   },
   "passLimitReached": {
-    "message": "Du hast die Pässe für heute aufgebraucht. Weitere gibt es um $1."
+    "message": "Du hast die Zugänge für heute aufgebraucht. Weitere gibt es um $1."
   },
   "passCooldownActive": {
-    "message": "Der nächste Pass ist um $1 verfügbar."
+    "message": "Der nächste Zugang ist um $1 verfügbar."
   },
   "passLimitReachedNoTime": {
-    "message": "Du hast die Pässe für heute aufgebraucht."
+    "message": "Du hast die Zugänge für heute aufgebraucht."
   },
   "passCooldownActiveNoTime": {
-    "message": "Der nächste Pass ist noch nicht verfügbar."
+    "message": "Der nächste Zugang ist noch nicht verfügbar."
   },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ist an, aber es ist außerhalb deiner geplanten Zeiten. Es blockiert wieder in deinem nächsten geplanten Zeitfenster."
@@ -966,7 +966,7 @@
     "message": "Importieren abgebrochen. Es wurde nichts geändert."
   },
   "confirmImportBackup": {
-    "message": "$1 Einstellungen aus dieser Datei wiederherstellen? Sie ersetzen, was in diesem Profil vorhanden ist, und jede aktive temporäre Freigabe sowie jede unbeantwortete Abfrage „Hast du es gemacht?“ wird gelöscht. Das lässt sich nicht rückgängig machen."
+    "message": "$1 Einstellungen aus dieser Datei wiederherstellen? Sie ersetzen, was in diesem Profil vorhanden ist, und jeder aktive temporäre Zugang sowie jede unbeantwortete Abfrage „Hast du es gemacht?“ wird gelöscht. Das lässt sich nicht rückgängig machen."
   },
   "diagValueResponding": {
     "message": "Reagiert"
@@ -1084,6 +1084,9 @@
   },
   "diagReasonPass": {
     "message": "„$1“ hat einen temporären Zugang bis $2, daher würde die Seite bis dahin normal geöffnet."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ hat einen temporären Zugang, daher würde die Seite normal geöffnet, solange der Zugang gilt."
   },
   "diagReasonCategoryOff": {
     "message": "„$1“ steht auf der Blockliste, aber die ganze Gruppe ist in den Einstellungen ausgeschaltet, daher würde die Seite normal geöffnet."

@@ -812,6 +812,9 @@
   "diagReasonPass": {
     "message": "“$1” için $2 saatine kadar geçici geçiş var, bu yüzden o zamana kadar normal şekilde açılırdı."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” için geçici geçiş var, bu yüzden geçiş sürdüğü sürece normal şekilde açılırdı."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” engelleme listesinde, ancak tüm grubu Ayarlar'da kapalı, bu yüzden normal şekilde açılırdı."
   },

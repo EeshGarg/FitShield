@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "Web „$1“ má dočasnou propustku do $2, takže by se do té doby otevřel normálně."
   },
+  "diagReasonPassNoTime": {
+    "message": "Web „$1“ má dočasnou propustku, takže by se po dobu její platnosti otevřel normálně."
+  },
   "diagReasonCategoryOff": {
     "message": "Web „$1“ je v seznamu blokování, ale celá jeho skupina je v Nastavení vypnutá, takže by se otevřel normálně."
   },

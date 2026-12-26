@@ -809,6 +809,9 @@
   "diagReasonPass": {
     "message": "“$1” heeft een tijdelijke pas tot $2, dus de site zou tot dan normaal openen."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” heeft een tijdelijke pas, dus de site zou normaal openen zolang de pas duurt."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” staat op de blokkeerlijst, maar de hele groep staat uit in Instellingen, dus de site zou normaal openen."
   },

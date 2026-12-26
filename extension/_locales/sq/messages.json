@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "“$1” ka një leje të përkohshme deri në $2, kështu që deri atëherë do të hapej normalisht."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ka një leje të përkohshme, kështu që do të hapej normalisht sa kohë zgjat leja."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” është në listën e bllokimit, por e gjithë grupi i tij është çaktivizuar te Cilësimet, kështu që do të hapej normalisht."
   },

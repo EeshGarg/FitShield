@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "“$1” għandha pass temporanju sa $2, għalhekk tinfetaħ normalment sa dakinhar."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” għandha pass temporanju, għalhekk tinfetaħ normalment sakemm idum il-pass."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” hija fuq il-lista tal-blokk, iżda l-grupp kollu tagħha huwa mitfi fl-Issettjar, għalhekk tinfetaħ normalment."
   },

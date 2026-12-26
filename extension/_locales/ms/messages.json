@@ -1073,6 +1073,9 @@
   "diagReasonPass": {
     "message": "“$1” mempunyai pas sementara sehingga $2, jadi ia akan dibuka seperti biasa sehingga masa itu."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” mempunyai pas sementara, jadi ia akan dibuka seperti biasa selagi pas itu berkuat kuasa."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” berada dalam senarai sekatan, tetapi seluruh kumpulannya dimatikan dalam Tetapan, jadi ia akan dibuka seperti biasa."
   },

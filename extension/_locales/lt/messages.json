@@ -812,6 +812,9 @@
   "diagReasonPass": {
     "message": "„$1“ turi laikiną leidimą iki $2, todėl iki tol jis atsivertų įprastai."
   },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ turi laikiną leidimą, todėl kol leidimas galioja, jis atsivertų įprastai."
+  },
   "diagReasonCategoryOff": {
     "message": "„$1“ yra blokavimo sąraše, bet visa jo grupė išjungta Nustatymuose, todėl jis atsivertų įprastai."
   },

@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "„$1” are un permis temporar până la $2, așa că până atunci s-ar deschide normal."
   },
+  "diagReasonPassNoTime": {
+    "message": "„$1” are un permis temporar, așa că s-ar deschide normal cât timp permisul este valabil."
+  },
   "diagReasonCategoryOff": {
     "message": "„$1” se află în lista de blocare, dar întregul grup este dezactivat în Setări, așa că s-ar deschide normal."
   },

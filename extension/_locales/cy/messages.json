@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "Mae gan “$1” docyn dros dro tan $2, felly byddai'n agor yn arferol tan hynny."
   },
+  "diagReasonPassNoTime": {
+    "message": "Mae gan “$1” docyn dros dro, felly byddai'n agor yn arferol tra bydd y tocyn yn para."
+  },
   "diagReasonCategoryOff": {
     "message": "Mae “$1” ar y rhestr flocio, ond mae ei grŵp cyfan wedi'i ddiffodd yn y Gosodiadau, felly byddai'n agor yn arferol."
   },

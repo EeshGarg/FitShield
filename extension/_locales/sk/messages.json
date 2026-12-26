@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "Stránka „$1“ má dočasnú priepustku do $2, takže by sa dovtedy otvorila normálne."
   },
+  "diagReasonPassNoTime": {
+    "message": "Stránka „$1“ má dočasnú priepustku, takže by sa po dobu jej platnosti otvorila normálne."
+  },
   "diagReasonCategoryOff": {
     "message": "Stránka „$1“ je v zozname blokovania, ale celá jej skupina je v Nastaveniach vypnutá, takže by sa otvorila normálne."
   },

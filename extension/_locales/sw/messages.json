@@ -1085,6 +1085,9 @@
   "diagReasonPass": {
     "message": "“$1” ina pasi ya muda hadi $2, kwa hivyo ingefunguka kawaida hadi wakati huo."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ina pasi ya muda, kwa hivyo ingefunguka kawaida wakati pasi inadumu."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” iko kwenye orodha ya kuzuia, lakini kundi lake lote limezimwa kwenye Mipangilio, kwa hivyo ingefunguka kawaida."
   },

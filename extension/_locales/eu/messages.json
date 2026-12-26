@@ -812,6 +812,9 @@
   "diagReasonPass": {
     "message": "“$1” gunearen aldi baterako pasea $2 arte dago indarrean, berazordura arte ohiko moduan irekiko litzateke."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” gunearen aldi baterako pasea dago, beraz pasea indarrean dagoen bitartean ohiko moduan irekiko litzateke."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” blokeo-zerrendan dago, baina bere talde osoa desaktibatuta dago Ezarpenak atalean, beraz ohiko moduan irekiko litzateke."
   },

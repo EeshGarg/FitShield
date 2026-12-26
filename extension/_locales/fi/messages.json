@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "Sivustolla ”$1” on väliaikainen kulkulupa kello $2 asti, joten se avautuisi siihen asti normaalisti."
   },
+  "diagReasonPassNoTime": {
+    "message": "Sivustolla ”$1” on väliaikainen kulkulupa, joten se avautuisi normaalisti niin kauan kuin lupa on voimassa."
+  },
   "diagReasonCategoryOff": {
     "message": "”$1” on estolistalla, mutta sen koko ryhmä on kytketty pois päältä Asetuksissa, joten se avautuisi normaalisti."
   },

@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "„$1“ er með tímabundið passa til $2, svo það myndi opnast venjulega þangað til."
   },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ er með tímabundið passa, svo það myndi opnast venjulega meðan passinn varir."
+  },
   "diagReasonCategoryOff": {
     "message": "„$1“ er á lokunarlistanum, en slökkt er á öllum hópnum í Stillingum, svo það myndi opnast venjulega."
   },

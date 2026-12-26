@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "»$1« ima začasno prepustnico do $2, zato bi se do takrat odprl običajno."
   },
+  "diagReasonPassNoTime": {
+    "message": "»$1« ima začasno prepustnico, zato bi se, dokler prepustnica velja, odprl običajno."
+  },
   "diagReasonCategoryOff": {
     "message": "»$1« je na seznamu blokiranja, vendar je cela njegova skupina izklopljena v Nastavitvah, zato bi se odprl običajno."
   },

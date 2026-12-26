@@ -893,6 +893,9 @@
   "diagReasonPass": {
     "message": "「$1」には $2 まで一時パスがあるため、それまでは通常どおり開きます。"
   },
+  "diagReasonPassNoTime": {
+    "message": "「$1」には一時パスがあるため、パスが有効な間は通常どおり開きます。"
+  },
   "diagReasonCategoryOff": {
     "message": "「$1」はブロックリストに含まれていますが、そのグループ全体が設定でオフになっているため、通常どおり開きます。"
   },

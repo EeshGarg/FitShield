@@ -1049,6 +1049,9 @@
   "diagReasonPass": {
     "message": "“$1” üçin $2 çenli wagtlaýyn geçiş bar, şonuň üçin şol wagta çenli ol adaty açylardy."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” üçin wagtlaýyn geçiş bar, şonuň üçin geçiş güýçdeki wagty ol adaty açylardy."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” böwet sanawynda, ýöne onuň tutuş topary Sazlamalarda öçürilen, şonuň üçin ol adaty açylardy."
   },

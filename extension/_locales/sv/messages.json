@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "”$1” har ett tillfälligt pass till $2, så den skulle öppnas som vanligt fram till dess."
   },
+  "diagReasonPassNoTime": {
+    "message": "”$1” har ett tillfälligt pass, så den skulle öppnas som vanligt så länge passet gäller."
+  },
   "diagReasonCategoryOff": {
     "message": "”$1” finns på blocklistan, men hela gruppen är avstängd i Inställningar, så den skulle öppnas som vanligt."
   },

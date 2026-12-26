@@ -884,6 +884,9 @@
   "diagReasonPass": {
     "message": "「$1」有一張暫時通行證，有效至 $2，因此在此之前會正常開啟。"
   },
+  "diagReasonPassNoTime": {
+    "message": "「$1」有一張暫時通行證，因此在通行證有效期間會正常開啟。"
+  },
   "diagReasonCategoryOff": {
     "message": "「$1」在封鎖清單中，但其整個群組已在設定中關閉，因此會正常開啟。"
   },

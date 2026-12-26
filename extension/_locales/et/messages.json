@@ -812,6 +812,9 @@
   "diagReasonPass": {
     "message": "„$1“ jaoks on ajutine pääse kuni $2, seega avaneks see selle ajani tavapäraselt."
   },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ jaoks on ajutine pääse, seega avaneks see tavapäraselt seni, kuni pääse kehtib."
+  },
   "diagReasonCategoryOff": {
     "message": "„$1“ on blokeerimisloendis, kuid kogu selle rühm on Seadetes välja lülitatud, seega avaneks see tavapäraselt."
   },

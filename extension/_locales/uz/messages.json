@@ -1073,6 +1073,9 @@
   "diagReasonPass": {
     "message": "“$1” uchun $2 gacha vaqtinchalik ruxsatnoma bor, shuning uchun o‘sha vaqtgacha odatdagidek ochilardi."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” uchun vaqtinchalik ruxsatnoma bor, shuning uchun ruxsatnoma amalda bo‘lguncha odatdagidek ochilardi."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” bloklash ro‘yxatida bor, lekin uning butun guruhi Sozlamalarda o‘chirilgan, shuning uchun odatdagidek ochilardi."
   },

@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "„$1“ ima privremenu propusnicu do $2, pa bi se do tada otvorio normalno."
   },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ ima privremenu propusnicu, pa bi se dok propusnica traje otvorio normalno."
+  },
   "diagReasonCategoryOff": {
     "message": "„$1“ je na popisu blokiranja, ali je cijela njegova skupina isključena u Postavkama, pa bi se otvorio normalno."
   },

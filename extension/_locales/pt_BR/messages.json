@@ -1082,6 +1082,9 @@
   "diagReasonPass": {
     "message": "“$1” tem um passe temporário até $2, então abriria normalmente até lá."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” tem um passe temporário, então abriria normalmente enquanto o passe durar."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” está na lista de bloqueio, mas todo o grupo está desativado em Configurações, então abriria normalmente."
   },

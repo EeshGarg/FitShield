@@ -812,6 +812,9 @@
   "diagReasonPass": {
     "message": "“$1” het 'n tydelike pas tot $2, so dit sou tot dan normaal oopmaak."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” het 'n tydelike pas, so dit sou normaal oopmaak solank die pas duur."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” is op die blokkeerlys, maar sy hele groep is in Instellings afgeskakel, so dit sou normaal oopmaak."
   },

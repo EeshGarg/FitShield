@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "Strona „$1” ma tymczasową przepustkę do $2, więc do tego czasu otworzyłaby się normalnie."
   },
+  "diagReasonPassNoTime": {
+    "message": "Strona „$1” ma tymczasową przepustkę, więc dopóki przepustka obowiązuje, otworzyłaby się normalnie."
+  },
   "diagReasonCategoryOff": {
     "message": "Strona „$1” jest na liście blokowania, ale cała jej grupa jest wyłączona w Ustawieniach, więc otworzyłaby się normalnie."
   },

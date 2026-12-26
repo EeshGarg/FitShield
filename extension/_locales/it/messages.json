@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "«$1» ha un pass temporaneo fino alle $2, quindi fino ad allora si aprirebbe normalmente."
   },
+  "diagReasonPassNoTime": {
+    "message": "«$1» ha un pass temporaneo, quindi si aprirebbe normalmente finché il pass dura."
+  },
   "diagReasonCategoryOff": {
     "message": "«$1» è nell'elenco di blocco, ma l'intero gruppo è disattivato nelle Impostazioni, quindi si aprirebbe normalmente."
   },

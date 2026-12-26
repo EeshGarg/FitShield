@@ -812,6 +812,9 @@
   "diagReasonPass": {
     "message": "„$1“ ir pagaidu caurlaide līdz $2, tāpēc līdz tam tas atvērtos kā parasti."
   },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ ir pagaidu caurlaide, tāpēc, kamēr caurlaide ir spēkā, tas atvērtos kā parasti."
+  },
   "diagReasonCategoryOff": {
     "message": "„$1“ ir bloķēšanas sarakstā, bet visa tā grupa ir izslēgta iestatījumos, tāpēc tas atvērtos kā parasti."
   },

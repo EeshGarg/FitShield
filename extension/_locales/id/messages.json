@@ -1070,6 +1070,9 @@
   "diagReasonPass": {
     "message": "“$1” memiliki pass sementara hingga $2, jadi situs itu akan terbuka seperti biasa sampai saat itu."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” memiliki pass sementara, jadi situs itu akan terbuka seperti biasa selama pass berlaku."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” ada di daftar blokir, tetapi seluruh grupnya dimatikan di Pengaturan, jadi situs itu akan terbuka seperti biasa."
   },

@@ -348,6 +348,7 @@
     "diagReasonOff": "45e21f3a5c32",
     "diagReasonOutsideSchedule": "c636a4df8610",
     "diagReasonPass": "8d255f0a169e",
+    "diagReasonPassNoTime": "0b95be708050",
     "diagRefreshButton": "26b56c1bdfb0",
     "diagRulesLabel": "0d7e8ae1bc19",
     "diagRuntimeHeading": "f2e18ffc17e2",

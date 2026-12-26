@@ -1025,6 +1025,9 @@
   "diagReasonPass": {
     "message": "“$1” boga pas samentara nepi ka $2, jadi nepi ka harita bakal muka normal."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” boga pas samentara, jadi bakal muka normal salami pasna masih aya."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” aya dina daptar blokir, tapi sakabéh grupna dipareuman dina Setélan, jadi bakal muka normal."
   },

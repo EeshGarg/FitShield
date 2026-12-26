@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "Tá pas sealadach ag “$1” go dtí $2, mar sin d'osclódh sé go hiondúil go dtí sin."
   },
+  "diagReasonPassNoTime": {
+    "message": "Tá pas sealadach ag “$1”, mar sin d'osclódh sé go hiondúil fad a mhaireann an pas."
+  },
   "diagReasonCategoryOff": {
     "message": "Tá “$1” ar an liosta blocála, ach tá a ghrúpa iomlán múchta sna Socruithe, mar sin d'osclódh sé go hiondúil."
   },

@@ -1031,6 +1031,9 @@
   "diagReasonPass": {
     "message": "“$1” duwe pass sementara nganti $2, dadi nganti wektu iku bakal dibukak kaya biasane."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” duwe pass sementara, dadi salawase pass kuwi isih ana, bakal dibukak kaya biasane."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” ana ing dhaptar blokir, nanging sakabehe grupe dipateni ing Setelan, dadi bakal dibukak kaya biasane."
   },

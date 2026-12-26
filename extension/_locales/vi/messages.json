@@ -1076,6 +1076,9 @@
   "diagReasonPass": {
     "message": "“$1” có thẻ tạm thời đến $2, nên cho đến lúc đó trang sẽ mở bình thường."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” có thẻ tạm thời, nên trong khi thẻ còn hiệu lực trang sẽ mở bình thường."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” nằm trong danh sách chặn, nhưng cả nhóm của nó đang tắt trong Cài đặt, nên trang sẽ mở bình thường."
   },

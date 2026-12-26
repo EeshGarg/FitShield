@@ -887,6 +887,9 @@
   "diagReasonPass": {
     "message": "«$1» tiene un pase temporal hasta las $2, así que hasta entonces se abriría con normalidad."
   },
+  "diagReasonPassNoTime": {
+    "message": "«$1» tiene un pase temporal, así que se abriría con normalidad mientras dure el pase."
+  },
   "diagReasonCategoryOff": {
     "message": "«$1» está en la lista de bloqueo, pero todo su grupo está desactivado en Ajustes, así que se abriría con normalidad."
   },

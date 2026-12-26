@@ -815,6 +815,9 @@
   "diagReasonPass": {
     "message": "“$1” har et midlertidigt pas indtil $2, så den ville åbne som normalt indtil da."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” har et midlertidigt pas, så den ville åbne som normalt, mens passet varer."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” er på blokeringslisten, men hele gruppen er slået fra i Indstillinger, så den ville åbne som normalt."
   },

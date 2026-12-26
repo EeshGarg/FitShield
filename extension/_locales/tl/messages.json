@@ -1061,6 +1061,9 @@
   "diagReasonPass": {
     "message": "May pansamantalang pass ang “$1” hanggang $2, kaya magbubukas ito nang normal hanggang sa oras na iyon."
   },
+  "diagReasonPassNoTime": {
+    "message": "May pansamantalang pass ang “$1”, kaya magbubukas ito nang normal habang tumatagal ang pass."
+  },
   "diagReasonCategoryOff": {
     "message": "Nasa blocklist ang “$1”, pero naka-off sa Mga setting ang buong grupo nito, kaya magbubukas ito nang normal."
   },
