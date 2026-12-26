@@ -8,6 +8,7 @@
  */
 
 const { test, assert, fs, os, path, core, waitFor, launch, sleep, until, ROOT, BACKGROUND, BLOCKED_URL, BLOCKED_KEY, BLOCKED_DOMAIN, SECOND_URL, stageOnce, hostileOrigin, extensionId, controlPage, readState, ruleRedirectUrl, waitForRules, brandFromRules, NEGATIVE_MS, settleTo, noBrowser } = require("./helpers/security-verification-harness.js");
+const { sentTypes } = require("./helpers/message-senders.js");
 
 test("no external message surface exists at all", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "manifest.json"), "utf8"));
@@ -47,13 +48,10 @@ test("every message handler has a sender that ships, and the deleted ones have n
         walk(full);
       } else if (/\.(js|html)$/.test(entry.name)) {
         const source = fs.readFileSync(full, "utf8");
-        const record = (type) => senders.set(type, (senders.get(type) || new Set()).add(entry.name));
 
-        // The three call shapes the product uses: a literal sendMessage, the
-        // block page's send() wrapper, and diagnostics' ask() wrapper.
-        for (const m of source.matchAll(/sendMessage\(\s*\{[\s\S]{0,240}?type\s*:\s*"([a-zA-Z]+)"/g)) record(m[1]);
-        for (const m of source.matchAll(/\bsend\(\s*"([a-zA-Z]+)"/g)) record(m[1]);
-        for (const m of source.matchAll(/\bask\(\s*\{\s*type\s*:\s*"([a-zA-Z]+)"/g)) record(m[1]);
+        // Shared scanner: sendMessage literals, send() and ask() wrappers.
+        sentTypes(source, { html: entry.name.endsWith(".html") }).forEach((type) =>
+          senders.set(type, (senders.get(type) || new Set()).add(entry.name)));
       }
     });
   };
