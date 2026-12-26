@@ -315,9 +315,19 @@ async function loadAnswers() {
     const schedule = core.normalizeSchedule(state.schedule);
     const match = core.SCHEDULE_PRESET_IDS.find((id) => {
       const preset = core.normalizeSchedule(core.schedulePresetValues(id));
+      // "Always" is a mode: an always-on schedule keeps its windows (a fresh
+      // install is seeded with the legacy 18:00-23:00 one), so it is matched
+      // on mode alone.
+      if (preset.mode === "always") {
+        return schedule.mode === "always";
+      }
       return preset.mode === schedule.mode && JSON.stringify(preset.windows) === JSON.stringify(schedule.windows);
     });
-    answers.when = match || "always";
+    // A schedule no preset describes (one set in Settings, or just restored
+    // from a backup) highlights no chip, the same honest "custom" as friction
+    // below. It used to fall back to "Always", which told the user blocking
+    // runs all day while it ran only in their own windows.
+    answers.when = match || "custom";
   }
 
   // "custom" is a real answer here: no chip is highlighted, which is honest,
