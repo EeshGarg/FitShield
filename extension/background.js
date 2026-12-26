@@ -1978,7 +1978,7 @@ function updateCustomSites(request, change) {
 
     return result.error
       ? { ok: false, error: result.error, customSites: result.sites }
-      : { ok: true, customSites: result.sites };
+      : { ok: true, customSites: result.sites, ...(result.existed && { existed: true }) };
   });
   customSiteChain = next.catch(() => {});
   return next;
@@ -1999,6 +1999,21 @@ function setCustomSiteEnabled(request) {
 
     const changed = site.enabled !== enabled;
     return { sites: sites.map((entry) => (entry === site ? { ...entry, enabled } : entry)), changed };
+  });
+}
+
+// {domain} -> {ok, customSites}; an existing site is re-enabled ({existed:true}); error "limit" past the cap.
+function addCustomSite(request) {
+  return updateCustomSites(request, (sites, domain) => {
+    const site = sites.find((entry) => entry.domain === domain);
+
+    if (site) {
+      return { sites: sites.map((entry) => (entry === site ? { ...entry, enabled: true } : entry)), changed: !site.enabled, existed: true };
+    }
+
+    return sites.length >= FitShieldCore.MAX_CUSTOM_SITES
+      ? { sites, error: "limit" }
+      : { sites: [...sites, { domain, enabled: true }], changed: true };
   });
 }
 
@@ -2459,6 +2474,7 @@ const HANDLERS = {
   setPassLimits: (message) => setPassLimits(message),
   setCustomSiteEnabled: (message) => setCustomSiteEnabled(message),
   removeCustomSite: (message) => removeCustomSite(message),
+  addCustomSite: (message) => addCustomSite(message),
   recordInterruption: (message) => recordEvent("interruptions", message),
   recordLeft: (message) => recordEvent("left", message),
   recordBlockedBrand: (message) => recordBlockedBrand(message.meta, message),
@@ -2559,7 +2575,8 @@ const WEB_FORGEABLE = new Set([
   "revokeAllPasses",
   "setPassLimits",
   "setCustomSiteEnabled",
-  "removeCustomSite"
+  "removeCustomSite",
+  "addCustomSite"
 ]);
 
 /**
