@@ -147,21 +147,50 @@ test("onInstalled never stamps a future profile backwards (integer future versio
   }
 });
 
-test("repeated onInstalled plus startup plus a getSettings call racing the migration migrates exactly once", async () => {
-  const bg = loadBackground(legacyProfile());
-  await quiet(() =>
-    Promise.all([
-      bg.listeners.installed({ reason: "update" }),
-      bg.listeners.installed({ reason: "chrome_update" }),
-      bg.listeners.startup(),
-      bg.message({ type: "getSettings" }).catch(() => null)
-    ])
-  );
-  assert.equal(bg.store.schemaVersion, core.SCHEMA_VERSION);
-  assert.equal(bg.store.stats.totals.interruptions, 7);
-  assert.equal(bg.store.stats.totals.alternativesSelected, 3);
-  assert.equal(bg.store.passes.length, 1);
-  assert.deepEqual(Object.keys(bg.alarms()).sort(), ["fitshieldSafetyRefresh", "scheduleBoundaryReached", "temporaryPassExpired"]);
+const RACE_ORDERS = {
+  "startup first": ["startup", "read", "write", "installed"],
+  "read first": ["read", "write", "startup", "installed"],
+  "write first": ["write", "read", "installed", "startup"],
+  "installed first": ["installed", "write", "read", "startup"]
+};
+
+test("update/startup events racing a REAL read and write handler migrate exactly once, in any order", async () => {
+  const outcomes = [];
+
+  for (const [name, order] of Object.entries(RACE_ORDERS)) {
+    const bg = loadBackground(legacyProfile());
+    // Count the migration's full-storage reads: a serialised migration does one.
+    const realGet = bg.context.chrome.storage.local.get;
+    let fullReads = 0;
+    bg.context.chrome.storage.local.get = (keys) => {
+      if (keys === null) fullReads += 1;
+      return realGet(keys);
+    };
+    const start = {
+      installed: () => bg.listeners.installed({ reason: "update" }),
+      startup: () => bg.listeners.startup(),
+      // getBlockState and recordInterruption are real HANDLERS entries that go
+      // through ensureMigrated; a type with no handler would resolve null.
+      read: () => bg.message({ type: "getBlockState" }),
+      write: () => bg.message({ type: "recordInterruption" })
+    };
+    const results = await quiet(() => Promise.all(order.map((k) => start[k]())));
+    const byKind = Object.fromEntries(order.map((k, i) => [k, results[i]]));
+
+    assert.notEqual(byKind.read, null, `${name}: getBlockState must be a handled message`);
+    assert.notEqual(byKind.write, null, `${name}: recordInterruption must be a handled message`);
+    assert.equal(byKind.write.ok, true, name);
+    assert.equal(fullReads, 1, `${name}: the migration read the whole profile ${fullReads} times`);
+    assert.equal(bg.store.schemaVersion, core.SCHEMA_VERSION, name);
+    // 7 carried over from blockedVisits, plus exactly the one write.
+    assert.equal(bg.store.stats.totals.interruptions, 8, name);
+    assert.equal(bg.store.stats.totals.alternativesSelected, 3, name);
+    assert.equal(bg.store.passes.length, 1, name);
+    assert.deepEqual(Object.keys(bg.alarms()).sort(), ["fitshieldSafetyRefresh", "scheduleBoundaryReached", "temporaryPassExpired"], name);
+    outcomes.push(JSON.stringify([bg.store.customSites, bg.store.schedule, bg.store.stats.totals, bg.store.schemaVersion]));
+  }
+
+  assert.equal(new Set(outcomes).size, 1, "the migrated profile must not depend on event order");
 });
 
 test("alarms are not duplicated by a second update event", async () => {
