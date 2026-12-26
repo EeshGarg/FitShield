@@ -472,7 +472,8 @@
     if (!source || typeof source !== "object" || !Array.isArray(source.history)) return null;
     const at = now instanceof Date ? now : new Date(Number.isFinite(Number(now)) ? Number(now) : Date.now());
     const days = [];
-    for (let offset = 6; offset >= 0; offset -= 1) { const d = new Date(at); d.setDate(d.getDate() - offset); days.push(dayKey(d)); }
+    // Seven days ending today, plus tomorrow's row (time-zone travel slack): same window as fitshield-core.js weeklyRecap.
+    for (let offset = 6; offset >= -1; offset -= 1) { const d = new Date(at); d.setDate(d.getDate() - offset); days.push(dayKey(d)); }
     const totals = {};
     // recorded[e]: some row inside the window carries a valid count for the key. Android rows hold
     // only interruptions/left/continued/passesUsed, so the alternatives* figures
