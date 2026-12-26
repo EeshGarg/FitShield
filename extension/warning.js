@@ -678,7 +678,9 @@ function applyIntent(intentId) {
   state.filter = intentId === "hungry" ? "fastest" : "all";
   renderFilters();
   // Reveals and counts the view: this is the first moment the card is on screen.
-  showAlternative({});
+  // The answer button that had focus has just been hidden with its panel, so
+  // focus goes to the card it revealed rather than falling to the page body.
+  showAlternative({ focus: true });
 }
 
 // ---------------------------------------------------------------------------
@@ -1192,7 +1194,14 @@ ui.continue.addEventListener("click", () => {
 ui.passCancel.addEventListener("click", () => {
   setPassNote("");
   ui.passPanel.hidden = true;
-  ui.continue.focus();
+  // Continue is still disabled while the countdown runs (an intent answer can
+  // open this chooser straight away), and focus() on a disabled button does
+  // nothing: focus fell to the page body. Go back is always usable.
+  if (ui.continue.disabled) {
+    ui.back.focus();
+  } else {
+    ui.continue.focus();
+  }
 });
 
 ui.anotherAlt.addEventListener("click", () => {
