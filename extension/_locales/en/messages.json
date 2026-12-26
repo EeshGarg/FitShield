@@ -830,6 +830,10 @@
     "message": "1 alternative you marked as made, at $1 each.",
     "description": "Singular form of estimateBasis, for exactly one alternative. $1 is the price; the count is written out, so this takes ONE placeholder where the plural takes two."
   },
+  "avgMealCostClampedNotice": {
+    "message": "The highest cost FitShield keeps is $1, so that is what was saved.",
+    "description": "Notice shown when the typed average meal cost was above the maximum a backup can hold and was reduced to it. $1 is that maximum, formatted as money in the chosen currency."
+  },
   "statsMostBlockedSites": {
     "message": "Most blocked sites"
   },

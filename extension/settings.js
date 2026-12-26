@@ -2407,7 +2407,8 @@ if (avgMealCostInput) {
     protectionData.customized = true;
     renderProtectionStatus();
     if (clamped) {
-      setNotice(tOr("avgMealCostClampedNotice", "Highest cost: " + cost.toLocaleString(), [cost.toLocaleString()]));
+      const max = formatSavings(cost);
+      setNotice(tOr("avgMealCostClampedNotice", `The highest cost FitShield keeps is ${max}, so that is what was saved.`, [max]));
     }
   });
 }
