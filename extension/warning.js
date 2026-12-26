@@ -898,11 +898,10 @@ function renderAlternative(entry, reasons, relaxed, position) {
   if (entry.storage) {
     notes.push(entry.storage);
   }
-  if (Array.isArray(entry.substitutions) && entry.substitutions.length > 0) {
-    notes.push(
-      `${t("substitutionsLabel")}: ` +
-        entry.substitutions.map((swap) => `${swap.for} → ${swap.use}`).join("; ")
-    );
+  const swaps = (Array.isArray(entry.substitutions) ? entry.substitutions : [])
+    .filter((swap) => swap && typeof swap.for === "string" && typeof swap.use === "string");
+  if (swaps.length > 0) {
+    notes.push(`${t("substitutionsLabel")}: ` + swaps.map((swap) => `${swap.for} → ${swap.use}`).join("; "));
   }
   ui.altNote.textContent = notes.join(" ");
 

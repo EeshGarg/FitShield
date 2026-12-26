@@ -148,9 +148,7 @@ test("breaker-32: 'Show another' across many entries cycles every one and wraps"
   assert.equal(seen[0], seen[3]);
 });
 
-test("breaker-32: a null element inside substitutions must not take the whole alternatives panel down", {
-  todo: "breaker-32: warning.js:~879 `entry.substitutions.map((swap) => `${swap.for} ...`)` throws TypeError on a null/non-object element, renderAlternative aborts, initialize() catches it and hides the panel. LATENT: curated data has no null swap and normalizeCustomAlternatives drops substitutions, so not reachable from shipped data today"
-}, async () => {
+test("breaker-32: a null element inside substitutions must not take the whole alternatives panel down", async () => {
   const p = await renderWarning({ catalog: { recipes: [entry({ substitutions: [null, { for: "a", use: "b" }] })] } });
   assert.equal(p.$("altPanel").hidden, false);
 });
