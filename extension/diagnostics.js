@@ -60,6 +60,29 @@ function tOr(key, fallback, subs) {
   return value === key ? fill(fallback, subs) : value;
 }
 
+/**
+ * Time of day the pass ends, in the language pinned in FitShield (like popup.js
+ * and warning.js), else the browser's. "" when the expiry is missing, not a
+ * number, or already past, so the caller can use a sentence without a time.
+ */
+function passEndText(expiresAt) {
+  const ms = Number(expiresAt);
+  if (!expiresAt || !Number.isFinite(ms) || ms <= Date.now()) {
+    return "";
+  }
+  const when = new Date(ms);
+  if (Number.isNaN(when.getTime())) {
+    return "";
+  }
+  const options = { hour: "numeric", minute: "2-digit" };
+  try {
+    const language = String(FitShieldI18n.getLanguage() || "").replace(/_/g, "-");
+    return when.toLocaleTimeString(language || [], options);
+  } catch (error) {
+    return when.toLocaleTimeString([], options);
+  }
+}
+
 const el = (id) => document.getElementById(id);
 
 function setText(id, text, cls) {
@@ -397,7 +420,7 @@ async function testDomain() {
       return;
     }
     const host = test.host;
-    const when = test.passExpiresAt ? new Date(Number(test.passExpiresAt)).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";
+    const when = passEndText(test.passExpiresAt);
     const reason = test.reason || (test.blocked ? "brand" : "not-listed");
     const mark = test.blocked ? "✓" : "✕";
     let sentence;
@@ -411,7 +434,9 @@ async function testDomain() {
     } else if (reason === "outside-schedule") {
       sentence = tOr("diagReasonOutsideSchedule", "“$1” is on the blocklist, but it is outside your blocking hours, so it would open normally.", [host]);
     } else if (reason === "pass") {
-      sentence = tOr("diagReasonPass", "“$1” has a temporary pass until $2, so it would open normally until then.", [host, when]);
+      sentence = when
+        ? tOr("diagReasonPass", "“$1” has a temporary pass until $2, so it would open normally until then.", [host, when])
+        : tOr("diagReasonPassNoTime", "“$1” has a temporary pass, so it would open normally while the pass lasts.", [host]);
     } else if (reason === "category-off") {
       sentence = tOr("diagReasonCategoryOff", "“$1” is on the blocklist, but its whole group is switched off in Settings, so it would open normally.", [host]);
     } else if (reason === "brand-off") {

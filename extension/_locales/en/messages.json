@@ -2592,6 +2592,10 @@
     "message": "“$1” has a temporary pass until $2, so it would open normally until then.",
     "description": "Diagnostics test result when a pass covers the host. $1 is the host, $2 the local time the pass ends."
   },
+  "diagReasonPassNoTime": {
+    "message": "“$1” has a temporary pass, so it would open normally while the pass lasts.",
+    "description": "Diagnostics test result when a pass covers the host but its end time is unknown or already over. $1 is the host. Used instead of the sentence that names the end time."
+  },
   "diagReasonCategoryOff": {
     "message": "“$1” is on the blocklist, but its whole group is switched off in Settings, so it would open normally.",
     "description": "Diagnostics test result when the delivery, fast-food or custom group switch is off. $1 is the host."
