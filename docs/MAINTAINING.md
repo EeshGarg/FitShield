@@ -370,9 +370,27 @@ permissions are exactly `storage`, `declarativeNetRequest`, `alarms`.
   the few lines yourself.
 - The Android build uses a JDK and Gradle/Android SDK. That toolchain is
   provisioned outside the repository (`npm run toolchain:android`); the Gradle
-  wrapper pins Gradle and the Android Gradle Plugin versions in `android/`. Upgrade
-  them only for a compatibility or Play requirement, and rebuild and verify the
-  bundle afterwards.
+  wrapper pins Gradle and the Android Gradle Plugin versions in `android/`, and
+  `android/gradle/wrapper/gradle-wrapper.properties` carries a
+  `distributionSha256Sum`, so the downloaded Gradle distribution is verified
+  against a pinned checksum. Upgrade them only for a compatibility or Play
+  requirement, update the version and the checksum together, and rebuild and
+  verify the bundle afterwards.
+- `npm run sbom` (`tools/sbom.js`) writes a deterministic CycloneDX 1.5 software
+  bill of materials to `dist/sbom/fitshield.cdx.json` (gitignored build output).
+  It lists the Android Gradle plugins and libraries, the Gradle wrapper and its
+  checksum, the bundled data and brand assets, and fails if `package.json`
+  declares any npm dependency. Licences appear only where the repository states
+  them. `test/sbom.test.js` re-parses the Gradle files so it cannot drift;
+  regenerate it after any change to a Gradle build file. Details in
+  [`tools/README.md`](../tools/README.md).
+- `npm run bench:history` (`tools/bench-history.js`) runs fixed-seed
+  micro-benchmarks and appends one JSON line per run to the untracked
+  `.local/bench/history.jsonl`. Run `npm run bench:history -- --compare` before
+  and after a change to the engine, backup or text-cleaning code to see any
+  metric more than 15% slower; `-- --fail-on-regress` exits 1 on a flag. It
+  records no hostname, user name or paths and makes no network call. One-off
+  numbers come from `npm run bench:hotpaths`.
 - Node: floor 22, also run on 24 in CI. Raise the floor only if a Node release
   forces it.
 - No telemetry, network calls, accounts or cloud, and no migration that silently
