@@ -1291,7 +1291,7 @@ const CLOCK_HIGH_WATER_KEY = "clockHighWater";
 const CLOCK_STEP_TOLERANCE_MS = 60 * 1000;
 const CLOCK_HIGH_WATER_WRITE_MS = 30 * 1000;
 
-function observeClock() {
+function observeClock(own) {
   return queuePassUpdate(async () => {
     const now = Date.now();
 
@@ -1308,6 +1308,7 @@ function observeClock() {
 
       if (hadPasses) {
         revokeGeneration += 1;
+        if (own) own.bumps += 1;
       }
 
       await chrome.storage.local.set(
@@ -1333,12 +1334,12 @@ function observeClock() {
 // exists, so a profile without passes (every cold start) pays no extra storage
 // read; after a revoke the settings are read again so callers never see the
 // revoked passes.
-async function getSettingsObservingClock() {
+async function getSettingsObservingClock(own) {
   const { settings, raw } = await getSettingsAndRaw();
 
   // Decide from the RAW stored passes: readSettings drops a pass whose createdAt
   // is in the future, which is exactly what a backward clock step produces.
-  if (Array.isArray(raw && raw.passes) && raw.passes.length > 0 && (await observeClock()).stepped) {
+  if (Array.isArray(raw && raw.passes) && raw.passes.length > 0 && (await observeClock(own)).stepped) {
     return getSettings();
   }
 
@@ -1683,7 +1684,10 @@ async function grantPass(request) {
     return { ok: false, granted: false, error: "The device clock is not readable.", reason: "clockError" };
   }
 
-  const settings = await getSettingsObservingClock();
+  // Bumps this call's own clock observation makes: a step it detects is not a
+  // revoke that overtook the grant (the pass is made with the new clock).
+  const own = { bumps: 0 };
+  const settings = await getSettingsObservingClock(own);
   const site = findSite(settings, input.site);
 
   // A site key that does not resolve must NOT fall back to some other brand —
@@ -1742,7 +1746,7 @@ async function grantPass(request) {
   await queuePassUpdate(async () => {
     // A revoke issued after this grant started outranks it, however the two
     // ended up ordered on the chain.
-    if (revokeGeneration !== generationAtStart) {
+    if (revokeGeneration - own.bumps !== generationAtStart) {
       supersededByRevoke = true;
       return;
     }
