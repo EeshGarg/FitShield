@@ -1526,18 +1526,17 @@
     const history = normalizeStatHistory(source.history, now === undefined ? Date.now() : now);
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
 
+    // Seven days ending today, plus tomorrow's row (time-zone travel slack): counted, never invisible.
     const days = [];
-    for (let offset = 6; offset >= 0; offset -= 1) {
+    for (let offset = 6; offset >= -1; offset -= 1) {
       const day = new Date(at);
       day.setDate(day.getDate() - offset);
       days.push(localDayKey(day));
     }
 
     const totals = emptyStatTotals();
-    days.forEach((day) => {
-      const entry = history.find((item) => item.day === day);
-
-      if (entry) {
+    history.forEach((entry) => {
+      if (days.includes(entry.day)) {
         STAT_EVENTS.forEach((event) => {
           totals[event] += entry[event];
         });
@@ -1546,7 +1545,7 @@
 
     return {
       from: days[0],
-      to: days[days.length - 1],
+      to: days[6],
       totals,
       hasActivity: STAT_EVENTS.some((event) => totals[event] > 0)
     };

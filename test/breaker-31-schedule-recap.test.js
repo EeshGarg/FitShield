@@ -140,9 +140,7 @@ test("guard: timezone change mid-week eastward keeps already-recorded days insid
   assert.equal(r.totals.interruptions, 4);
 });
 
-test("a westward timezone change must not hide an event recorded an hour ago", {
-  todo: "breaker-31: fitshield-core.js weeklyRecap (~line 1524) ends its window at the reader's local today, but normalizeStatHistory deliberately accepts a row dated tomorrow (latestHistoryDay, ~line 1430) as timezone-travel slack; the two disagree, so a row written in Tokyo (day 2026-12-26) and read after flying to Los Angeles (local 2026-12-25) is retained but never counted, and hasActivity is false"
-}, () => {
+test("a westward timezone change must not hide an event recorded an hour ago", () => {
   setTz("America/Los_Angeles");
   const now = new Date(Date.UTC(2026, 11, 26, 0, 0)); // Dec 25 16:00 LA
   const r = Core.weeklyRecap({ history: [row("2026-12-26", 4)] }, now);
