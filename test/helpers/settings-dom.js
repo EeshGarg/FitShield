@@ -116,6 +116,7 @@ function buildDocument(htmlPath) {
     addEventListener() {},
     removeEventListener() {},
     getElementById: findById,
+    get activeElement() { return El.active || null; },
     createElement: (t) => new El(t),
     createTextNode: (t) => new TextNode(t),
     createDocumentFragment: () => { const f = new El("#fragment"); f._isFragment = true; return f; },
@@ -179,8 +180,11 @@ class El {
   removeEventListener(type, fn) { this._listeners[type] = (this._listeners[type] || []).filter((f) => f !== fn); }
   // The confirmation modal moves focus to its OK button when it opens; without
   // this every path through confirmAction threw instead of showing the dialog.
-  focus() {}
-  blur() {}
+  // Keyboard focus: the pages read document.activeElement to put focus back
+  // after they rebuild a list.
+  focus() { El.active = this; }
+  blur() { if (El.active === this) El.active = null; }
+  contains(node) { return node === this || this.children.some((child) => child instanceof El && child.contains(node)); }
   get firstChild() { return this.children[0] || null; }
   get childElementCount() { return this.children.filter((c) => c instanceof El).length; }
   set textContent(v) { this.children = []; this._text = String(v); }
