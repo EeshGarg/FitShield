@@ -438,13 +438,16 @@ function joinSites(targets) {
  * interpuncts.
  */
 function passStatusMessage(passes, now) {
-  const remaining = formatTimeRemaining(
-    Math.max(...passes.map((pass) => Number(pass.expiresAt) || 0)) - now
-  );
+  const endOf = (list) => formatTimeRemaining(Math.max(...list.map((pass) => Number(pass.expiresAt) || 0)) - now);
+  const remaining = endOf(passes);
 
   // "All blocking" really is paused — the original sentence is accurate here.
-  if (passes.some((pass) => pass.scope === "all")) {
-    return t("statusBypassActive", [remaining]);
+  // Its time is when THAT pause ends: a longer site pass beside it (12 hours
+  // for "until I close this tab") made the popup say blocking resumes in 12
+  // hours when every other site came back in 30 minutes.
+  const pauses = passes.filter((pass) => pass.scope === "all");
+  if (pauses.length > 0) {
+    return t("statusBypassActive", [endOf(pauses)]);
   }
 
   const targets = [...new Set(passes.map((pass) => String(pass.target || "").trim()).filter(Boolean))];
