@@ -626,6 +626,8 @@
     return { days: normalizeDays(value.days), start, end };
   }
 
+  const MAX_SCHEDULE_UNTIL_MS = 26 * 60 * 60 * 1000;
+
   // Accepts anything (missing, malformed, legacy) and always returns a usable
   // schedule. Unparseable windows are dropped rather than crashing evaluation.
   function normalizeSchedule(value) {
@@ -636,7 +638,10 @@
       .slice(0, MAX_WINDOWS);
 
     const mode = source.mode === "windows" && windows.length > 0 ? "windows" : "always";
-    const until = Number.isFinite(num(source.until)) && num(source.until) > 0 ? num(source.until) : null;
+    // The UI only writes the next local midnight, so anything beyond a day plus a
+    // DST margin is corrupt or hand-edited and would override the schedule for years.
+    const rawUntil = num(source.until);
+    const until = Number.isFinite(rawUntil) && rawUntil > 0 && rawUntil <= Date.now() + MAX_SCHEDULE_UNTIL_MS ? rawUntil : null;
 
     return { mode, windows, until };
   }
@@ -1198,12 +1203,18 @@
    * @returns {object|null} the covering pass
    */
   function findCoveringPass(passes, target, now, options) {
+    return findCoveringActivePass(activePasses(passes, now, options), target);
+  }
+
+  // Match against a list ALREADY filtered by activePasses (callers that test many
+  // targets filter once, not once per target).
+  function findCoveringActivePass(active, target) {
     const info = safeObject(target);
     const domain = str(info.domain || "").trim().toLowerCase();
     const category = str(info.category || "").trim().toLowerCase();
 
     return (
-      activePasses(passes, now, options).find((pass) => {
+      active.find((pass) => {
         if (pass.tabId !== null && Number.isInteger(info.tabId) && pass.tabId !== info.tabId) {
           return false;
         }
@@ -2769,6 +2780,7 @@
     createPass,
     activePasses,
     findCoveringPass,
+    findCoveringActivePass,
 
     // repeat friction
     DEFAULT_REPEAT_WINDOW_MINUTES,

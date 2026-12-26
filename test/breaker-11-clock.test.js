@@ -372,10 +372,11 @@ test("nextScheduleBoundary and evaluateSchedule at extreme instants never throw,
   assert.equal(core.evaluateSchedule(windowSchedule("22:00", "06:00"), new Date(NaN)).active, true, "a broken clock fails closed");
 });
 
-test("a block-until override stored in the far future keeps blocking and arms a finite alarm", () => {
+test("a block-until override stored in the far future is discarded (the UI never writes one past tomorrow) and the alarm stays finite", () => {
   const far = { mode: "windows", windows: [{ days: ALL_DAYS, start: "01:00", end: "02:00" }], until: 8.64e15 };
   const now = local(2026, 6, 10, 12);
-  assert.equal(core.evaluateSchedule(far, new Date(now)).active, true);
+  assert.equal(core.normalizeSchedule(far).until, null);
+  assert.equal(core.evaluateSchedule(far, new Date(now)).active, false, "the 01:00-02:00 window governs at noon");
   const b = core.nextScheduleBoundary(far, new Date(now));
   assert.ok(Number.isFinite(b) && b > now);
 });
