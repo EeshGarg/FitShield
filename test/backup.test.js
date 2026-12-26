@@ -755,3 +755,48 @@ test("every durable key survives a full round trip with its value intact", () =>
     assert.deepEqual(restored[key], profile[key], `${key} must survive the round trip unchanged`);
   });
 });
+
+test("an Android 1.0 backup, which stored every value as JSON text, restores its values instead of defaults", () => {
+  // Android 1.0 exports: wrapped, schema 1, no keyCount, no valueFormat, and
+  // each value is the stored JSON text. Read as-is, every one has the wrong
+  // type and was replaced by its default: custom sites and stats wiped.
+  const file = {
+    _type: "fitshield-settings-backup",
+    schema: 1,
+    exportedAt: "2026-06-01T10:00:00.000Z",
+    settings: {
+      enabled: "false",
+      customSites: '["pizza.example.com"]',
+      stats: '{"totals":{"interruptions":40}}',
+      themeMode: '"light"',
+      scheduleEnabled: "true",
+      timerSeconds: "45"
+    }
+  };
+
+  const restored = normalizeImported(parseBackup(JSON.stringify(file)));
+  assert.equal(restored.enabled, false);
+  assert.deepEqual(restored.customSites.map((site) => site.domain), ["pizza.example.com"]);
+  assert.equal(restored.stats.totals.interruptions, 40);
+  assert.equal(restored.themeMode, "light");
+  assert.equal(restored.scheduleEnabled, true);
+  assert.equal(restored.timerSeconds, 45);
+});
+
+test("a typed backup's strings are never JSON-decoded, even when they look like JSON", () => {
+  // keyCount marks every extension export and every later Android export:
+  // their strings are real strings and must reach the normalizers untouched.
+  const file = {
+    _type: "fitshield-settings-backup",
+    schema: 1,
+    keyCount: 2,
+    settings: { themeMode: '"light"', currency: "123" }
+  };
+  const settings = parseBackup(JSON.stringify(file));
+  assert.equal(settings.themeMode, '"light"');
+  assert.equal(settings.currency, "123");
+
+  const typed = { ...file, keyCount: undefined, valueFormat: "typed" };
+  delete typed.keyCount;
+  assert.equal(parseBackup(JSON.stringify(typed)).themeMode, '"light"');
+});
