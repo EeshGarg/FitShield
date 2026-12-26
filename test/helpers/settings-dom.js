@@ -9,6 +9,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { emulateAddCustomSite } = require("./add-custom-site.js");
 
 const ROOT = path.join(__dirname, "..", "..");
 const build = require("../../build.js");
@@ -36,6 +37,9 @@ function renderSettings(store, workerResponse) {
             .map((x) => (m.type === "setCustomSiteEnabled" && x.domain === m.domain ? { ...x, enabled: m.enabled } : x));
           store.customSites = sites;
           return { ok: true, customSites: sites };
+        }
+        if (m && m.type === "addCustomSite") {
+          return emulateAddCustomSite(store, m.domain, (o) => chrome.storage.local.set(o));
         }
         return typeof workerResponse === "function" ? workerResponse(m) : workerResponse;
       }

@@ -1150,42 +1150,35 @@ addCustomSiteButton.addEventListener("click", async () => {
     return;
   }
 
-  const currentSites = (await readStoredCustomSites()).map((site) => ({ ...site }));
-  const updatedSites = [...currentSites];
-  const existingSite = updatedSites.find((site) => site.domain === domain);
-
-  if (!existingSite) {
-    // The engine drops custom sites past its cap on every read; it exports the
-    // cap as MAX_CUSTOM_SITES so this page never keeps a second copy of it.
-    const cap = core.MAX_CUSTOM_SITES;
-
-    if (updatedSites.length >= cap) {
-      setNotice(tOr(
-        "customSitesLimitReached",
-        `You've reached the limit of ${cap} custom sites. Remove one to add another.`,
-        [String(cap)]
-      ));
-      return;
-    }
-  }
-
   addingCustomSite = true;
   addCustomSiteButton.disabled = true;
 
   try {
-    if (existingSite) {
-      existingSite.enabled = true;
-    } else {
-      updatedSites.push({ domain, enabled: true });
+    let reply = null;
+
+    try {
+      reply = await chrome.runtime.sendMessage({ type: "addCustomSite", domain });
+    } catch (error) {
+      reply = null;
     }
 
-    if (!(await saveSettings({ customSites: updatedSites }))) {
-      return;
+    if (reply && reply.ok && Array.isArray(reply.customSites)) {
+      if (latestBlockState) {
+        renderBlocklist({ ...latestBlockState, customSites: reply.customSites });
+      }
+      customSiteInput.value = "";
+      setNotice(t(reply.existed ? "alreadyOnBlocklist" : "addedToBlocklist", [domain]));
+    } else if (reply && reply.error === "limit") {
+      const cap = String(core.MAX_CUSTOM_SITES);
+      setNotice(tOr("customSitesLimitReached", `You've reached the limit of ${cap} custom sites. Remove one to add another.`, [cap]));
+    } else if (reply && reply.error === "public-suffix") {
+      setNotice(tOr("customSitePublicSuffix", "That is a whole domain ending like \".com\", which would block far too much. Enter a specific site such as example.com."));
+    } else if (reply && reply.error === "invalid-domain") {
+      setNotice(t("invalidUrlNotice"));
+    } else {
+      setNotice(tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."));
+      await loadBlocklist();
     }
-    customSiteInput.value = "";
-    setNotice(t(existingSite ? "alreadyOnBlocklist" : "addedToBlocklist", [domain]));
-  } catch (error) {
-    setNotice(tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."));
   } finally {
     addingCustomSite = false;
     addCustomSiteButton.disabled = false;

@@ -9,6 +9,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { emulateAddCustomSite } = require("./add-custom-site.js");
 
 const ROOT = path.join(__dirname, "..", "..");
 const EXT = path.join(ROOT, "extension");
@@ -36,6 +37,9 @@ function renderPopup(store, blockState) {
         sent.push(message);
         if (message.type === "getBlockState") {
           return { ok: true, ...blockState };
+        }
+        if (message.type === "addCustomSite") {
+          return emulateAddCustomSite(store, message.domain, (o) => chrome.storage.local.set(o));
         }
         if (message.type === "revokeAllPasses") {
           store.passes = [];

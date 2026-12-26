@@ -16,6 +16,7 @@ const vm = require("node:vm");
 
 const build = require("../build.js");
 const { srcPath, buildDocument } = require("./helpers/settings-dom.js");
+const { emulateAddCustomSite } = require("./helpers/add-custom-site.js");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function waitFor(pred, ms = 5000) {
@@ -26,9 +27,10 @@ async function waitFor(pred, ms = 5000) {
 
 function makeProfile(initial, { latency = 0 } = {}) {
   const store = { uiLanguage: "en", ...initial };
+  const queue = { tail: Promise.resolve() };
   const tabs = [];
   const emit = (changes) => tabs.forEach((tab) => tab.listeners.forEach((fn) => fn(changes, "local")));
-  return { store, tabs, emit, latency };
+  return { store, tabs, emit, latency, queue };
 }
 
 function openTab(profile, workerState) {
@@ -39,7 +41,17 @@ function openTab(profile, workerState) {
     runtime: {
       getURL: (p) => "chrome-extension://test/" + p,
       getManifest: () => ({ version: "0.54" }),
-      sendMessage: async (m) => { sent.push(m); return typeof workerState === "function" ? workerState(m) : undefined; }
+      sendMessage: async (m) => {
+        sent.push(m);
+        const reply = typeof workerState === "function" ? workerState(m) : undefined;
+        if (m.type === "addCustomSite" && !(reply && Array.isArray(reply.customSites))) {
+          // The worker serialises each add as one read-modify-write.
+          const run = profile.queue.tail.then(() => emulateAddCustomSite(profile.store, m.domain, (o) => chrome.storage.local.set(o)));
+          profile.queue.tail = run.catch(() => {});
+          return run;
+        }
+        return reply;
+      }
     },
     storage: {
       local: {
