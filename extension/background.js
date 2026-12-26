@@ -227,6 +227,8 @@ async function ensureMigrated() {
       // hits while a countdown is already running.
       const stamp = await chrome.storage.local.get([FitShieldCore.SCHEMA_KEY]);
 
+      schemaAhead = FitShieldCore.storedVersion(stamp) > FitShieldCore.SCHEMA_VERSION;
+
       if (FitShieldCore.storedVersion(stamp) >= FitShieldCore.SCHEMA_VERSION) {
         FS_DIAG.schemaVersion = FitShieldCore.SCHEMA_VERSION;
         FS_DIAG.migration = "up to date";
@@ -275,7 +277,7 @@ async function ensureMigrated() {
         changes[FitShieldCore.SCHEMA_KEY] = result.state[FitShieldCore.SCHEMA_KEY];
 
         try {
-          await chrome.storage.local.set(changes);
+          await storageSet(changes);
           migratedFallback = null;
           FS_DIAG.migration = result.notes.join("; ");
           fsLog(`storage migrated: ${result.notes.join("; ")}`);
@@ -600,6 +602,26 @@ function createRules(settings, blockToken, coveredDomains) {
   return rules.map((rule, index) => ({ id: index + 1, ...rule }));
 }
 
+// Every worker write goes through here. A profile stamped by a newer build is
+// "not ours to rewrite": its change is deep-merged onto the stored value so the
+// unknown fields survive (FitShieldBlocklistRecords.mergeOntoNewer).
+// Stamp ahead of ours? Learned once per worker (ensureMigrated reads it anyway).
+let schemaAhead = null;
+async function storageSet(changes) {
+  const R = typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : null;
+  const V = FitShieldCore;
+  if (R && schemaAhead === null) {
+    schemaAhead = V.storedVersion(await chrome.storage.local.get([V.SCHEMA_KEY])) > V.SCHEMA_VERSION;
+  }
+  if (R && schemaAhead) {
+    const keys = R.NEWER_MERGE_KEYS.filter((key) => key in changes);
+    const stored = keys.length ? await chrome.storage.local.get(keys) : {};
+    changes = { ...changes };
+    keys.forEach((k) => { changes[k] = R.mergeOntoNewer(k, stored[k], changes[k]); });
+  }
+  return chrome.storage.local.set(changes);
+}
+
 // Always resolves an array. An unreadable list (lastError, non-array) is [] and sets
 // getDynamicRules.unreadable, so callers can clear by id instead of by listing.
 function getDynamicRules() {
@@ -769,7 +791,7 @@ async function updateDynamicRules(addRules) {
     return undefined;
   }
 
-  const currentRules = await getDynamicRules();
+  const currentRules = await withTimeout(getDynamicRules(), 1800, "Reading the installed rules");
 
   if (installedRuleSignature === signature && installedRulesMatch(currentRules, addRules)) {
     return undefined;
@@ -788,7 +810,7 @@ async function updateDynamicRules(addRules) {
     removeRuleIds = Array.from({ length: top }, (_, i) => i + 1);
   }
 
-  return new Promise((resolve, reject) => {
+  return withTimeout(new Promise((resolve, reject) => {
     chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules }, () => {
       if (chrome.runtime.lastError) {
         // Nothing is known about what is installed after a failure — the next
@@ -804,6 +826,10 @@ async function updateDynamicRules(addRules) {
       installedMaxRuleId = addRules.reduce((max, rule) => Math.max(max, rule.id || 0), 0);
       resolve();
     });
+  }), 10000, "Installing the rules").catch((error) => {
+    installedRuleSignature = null;
+    installedRuleCount = null;
+    throw error;
   });
 }
 
@@ -909,7 +935,7 @@ async function pruneStoredRepeatHistory(settings) {
   const wanted = settings.repeatFrictionEnabled ? settings.repeatHistory : {};
 
   if (JSON.stringify(repeatHistory) !== JSON.stringify(wanted)) {
-    await chrome.storage.local.set({ repeatHistory: wanted });
+    await storageSet({ repeatHistory: wanted });
   }
 }
 
@@ -987,28 +1013,15 @@ async function refreshBlockingState(attempt = 0) {
     return;
   }
 
-  // An over-cap batch is rejected whole by the browser. With rules already
-  // installed they are kept (never truncated). On a fresh install nothing would
-  // protect the user, so the highest-priority rules up to the cap are installed.
+  // An over-cap batch is rejected whole by the browser, so the rules are cut to
+  // the cap in one atomic update, the same way on a cold boot and an incremental
+  // refresh: custom sites first, then catalog priority.
   const dnr = chrome.declarativeNetRequest;
   const ruleCap =
     dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? dnr.MAX_NUMBER_OF_DYNAMIC_RULES ?? 5000;
   let capNote = "";
 
   if (rules.length > ruleCap) {
-    const fresh = (await getDynamicRules()).length === 0 && !getDynamicRules.unreadable;
-
-    if (!fresh) {
-      FS_DIAG.lastDecision = `rules NOT updated — ${rules.length} rules exceeds the browser limit of ${ruleCap}`;
-      fsError(
-        "Too many blocking rules for this browser; the previous rules were kept",
-        `${rules.length} > ${ruleCap}`
-      );
-      await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
-      return;
-    }
-
-    // Custom sites survive before catalog brands, then higher priority; stable sort.
     const mine = (rule) => rule.action.redirect.url.includes("?site=custom-");
     rules.sort((x, y) => mine(y) - mine(x) || y.priority - x.priority);
     rules.length = ruleCap;
@@ -1311,7 +1324,7 @@ function observeClock(own) {
         if (own) own.bumps += 1;
       }
 
-      await chrome.storage.local.set(
+      await storageSet(
         hadPasses ? { passes: [], [CLOCK_HIGH_WATER_KEY]: now } : { [CLOCK_HIGH_WATER_KEY]: now }
       );
       return { stepped: true };
@@ -1323,7 +1336,7 @@ function observeClock(own) {
     const hasPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
 
     if (hasPasses && (highWater === null || now > highWater + CLOCK_HIGH_WATER_WRITE_MS)) {
-      await chrome.storage.local.set({ [CLOCK_HIGH_WATER_KEY]: now });
+      await storageSet({ [CLOCK_HIGH_WATER_KEY]: now });
     }
 
     return { stepped: false };
@@ -1357,7 +1370,7 @@ function prunePassesOnChain() {
     // unchanged set(), it was also a refresh that queued another refresh.
     // Same comparison pruneStoredRepeatHistory already uses.
     if (JSON.stringify(stored.passes ?? null) !== JSON.stringify(live)) {
-      await chrome.storage.local.set({ passes: live });
+      await storageSet({ passes: live });
     }
 
     return live;
@@ -1399,7 +1412,7 @@ async function recordEvent(event, options) {
     const stored = (await chrome.storage.local.get(["stats"])).stats;
     const stats = migratedFallback && migratedFallback.stats ? migratedFallback.stats : stored;
     const next = FitShieldCore.applyStatEvent(stats, event, Date.now());
-    await chrome.storage.local.set({ stats: next });
+    await storageSet({ stats: next });
     if (migratedFallback && migratedFallback.stats) {
       migratedFallback.stats = next;
     }
@@ -1490,7 +1503,7 @@ async function pruneRuleBucketCategoryStats() {
       return;
     }
 
-    await chrome.storage.local.set({ blockedByCategory: next });
+    await storageSet({ blockedByCategory: next });
     fsLog(`category breakdown repaired — dropped the rule-bucket key(s): ${removed.join(", ")}`);
   });
 }
@@ -1549,7 +1562,7 @@ async function recordBlockedBrand(meta, options) {
       return { ok: true, recorded: false };
     }
 
-    await chrome.storage.local.set(payload);
+    await storageSet(payload);
     return { ok: true, recorded: true };
   });
 }
@@ -1565,7 +1578,7 @@ async function recordAlternativeShown(id, options) {
 
   await ensureMigrated();
   const { recentAlternatives } = await chrome.storage.local.get(["recentAlternatives"]);
-  await chrome.storage.local.set({ recentAlternatives: FitShieldCore.pushRecent(recentAlternatives, id) });
+  await storageSet({ recentAlternatives: FitShieldCore.pushRecent(recentAlternatives, id) });
   return recordEvent("alternativesViewed", opts);
 }
 
@@ -1578,7 +1591,7 @@ async function recordAlternativeDismissed(id, options) {
 
   await ensureMigrated();
   const { dismissedAlternatives } = await chrome.storage.local.get(["dismissedAlternatives"]);
-  await chrome.storage.local.set({
+  await storageSet({
     dismissedAlternatives: FitShieldCore.pushRecent(dismissedAlternatives, id)
   });
   return { ok: true, recorded: true };
@@ -1631,7 +1644,7 @@ async function recordAlternativeSelected(id, options) {
   const cleanId = String(id || "").slice(0, 64);
 
   if (cleanId) {
-    await chrome.storage.local.set({
+    await storageSet({
       pendingAlternatives: [...pending.filter((item) => item.id !== cleanId), { id: cleanId, at: now }].slice(
         -MAX_PENDING_ALTERNATIVES
       )
@@ -1653,7 +1666,7 @@ async function markAlternativeMade(id, options) {
   const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
   const cleanId = String(id || "").slice(0, 64);
 
-  await chrome.storage.local.set({
+  await storageSet({
     pendingAlternatives: pending.filter((item) => item.id !== cleanId)
   });
 
@@ -1794,7 +1807,7 @@ async function grantPass(request) {
       settings.passDailyLimit > 0 || settings.passCooldownMinutes > 0 || !!settings.passLimitPending;
     const grantedAt = Date.now();
 
-    await chrome.storage.local.set(
+    await storageSet(
       limited
         ? {
             passes: [...kept, pass],
@@ -1863,7 +1876,7 @@ async function revokeAllPasses(options) {
   // grant that was already in flight when the user pressed it. "End all passes"
   // has to mean it.
   revokeGeneration += 1;
-  await queuePassUpdate(() => chrome.storage.local.set({ passes: [] }));
+  await queuePassUpdate(() => storageSet({ passes: [] }));
   await queueRefreshBlockingState();
   return { ok: true };
 }
@@ -1920,7 +1933,7 @@ async function writePassLimits(result) {
     await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
   }
 
-  await chrome.storage.local.set(set);
+  await storageSet(set);
 }
 
 // Make storage agree with the limits in force. `raw` is what the caller just
@@ -1988,7 +2001,7 @@ function updateCustomSites(request, change) {
     const result = change(sites, parsed.domain);
 
     if (result.changed) {
-      await chrome.storage.local.set({ customSites: result.sites });
+      await storageSet({ customSites: result.sites });
     }
 
     return result.error
@@ -2124,7 +2137,7 @@ async function expirePendingAlternatives() {
     const fresh = freshPendingAlternatives(pendingAlternatives, Date.now());
 
     if (fresh.length !== pendingAlternatives.length) {
-      await chrome.storage.local.set({ pendingAlternatives: fresh });
+      await storageSet({ pendingAlternatives: fresh });
     }
   } catch (error) {
     fsError("Failed to expire pending alternatives", error);
@@ -2235,7 +2248,7 @@ async function showOnboardingOrWhatsNew(reason) {
   if (reason === "install") {
     // Guarded: a storage failure must never keep the welcome page from opening.
     try {
-      await chrome.storage.local.set({ lastSeenVersion: currentVersion });
+      await storageSet({ lastSeenVersion: currentVersion });
     } catch (error) {
       fsError("Failed to stamp lastSeenVersion on install", error);
     }
@@ -2252,7 +2265,7 @@ async function showOnboardingOrWhatsNew(reason) {
     const order = compareVersions(currentVersion, lastSeenVersion);
 
     if (order === null ? lastSeenVersion !== currentVersion : order > 0) {
-      await chrome.storage.local.set({ lastSeenVersion: currentVersion });
+      await storageSet({ lastSeenVersion: currentVersion });
       openExtensionPage("whats-new.html");
     }
   }
@@ -2298,7 +2311,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       FitShieldCore.SCHEMA_VERSION
     );
 
-    await chrome.storage.local.set({
+    await storageSet({
       [FitShieldCore.SCHEMA_KEY]: schemaVersion,
       enabled: settings.enabled,
       timerSeconds: settings.timerSeconds,
@@ -2359,7 +2372,7 @@ chrome.tabs.onRemoved.addListener((tabId) => {
         return null;
       }
 
-      return chrome.storage.local.set({ passes: list.filter((pass) => !pass || pass.tabId !== tabId) });
+      return storageSet({ passes: list.filter((pass) => !pass || pass.tabId !== tabId) });
     })
     .catch((error) => fsError("Failed to clear tab-scoped passes", error));
 });
@@ -2428,7 +2441,7 @@ async function syncLegacySchedule() {
   rebuilt.until = current.until;
 
   if (JSON.stringify(rebuilt) !== JSON.stringify(current)) {
-    await chrome.storage.local.set({ schedule: rebuilt });
+    await storageSet({ schedule: rebuilt });
   }
 }
 
