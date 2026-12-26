@@ -755,3 +755,39 @@ test("every durable key survives a full round trip with its value intact", () =>
     assert.deepEqual(restored[key], profile[key], `${key} must survive the round trip unchanged`);
   });
 });
+
+test("a switched-off schedule keeps its hours through a restore and back on", async () => {
+  // The popup's schedule box was unticked: blocking runs all day, but the
+  // user's 19:30-02:00 window is kept for when they tick it again. The flat
+  // pair restored from such a file used to read 18:00-23:00, and ticking the
+  // box rebuilt the schedule from that pair.
+  const window = { days: [0, 1, 2, 3, 4, 5, 6], start: "19:30", end: "02:00" };
+  const file = {
+    _type: "fitshield-settings-backup",
+    schema: 2,
+    keyCount: 5,
+    settings: {
+      schemaVersion: 2,
+      schedule: { mode: "always", windows: [window], until: null },
+      scheduleEnabled: false,
+      scheduleStart: "19:30",
+      scheduleEnd: "02:00"
+    }
+  };
+
+  const restored = normalizeImported(parseBackup(JSON.stringify(file)));
+  assert.equal(restored.scheduleEnabled, false);
+  assert.equal(restored.scheduleStart, "19:30");
+  assert.equal(restored.scheduleEnd, "02:00");
+
+  const { loadBackground } = require("./helpers/background-harness.js");
+  const bg = loadBackground(restored);
+  await bg.changeStorage({ scheduleEnabled: true });
+  // The worker rebuilds the schedule from the flat pair off the listener.
+  for (let i = 0; i < 50 && core.normalizeSchedule(bg.store.schedule).mode !== "windows"; i += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  const schedule = core.normalizeSchedule(bg.store.schedule);
+  assert.equal(schedule.mode, "windows");
+  assert.deepEqual(JSON.parse(JSON.stringify(schedule.windows)), [window], "ticking the box again must bring back 19:30-02:00");
+});
