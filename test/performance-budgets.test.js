@@ -108,13 +108,13 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 // failure guards) -> +10%. Raised 2026-12-26: fitshield-core.js 108,970 -> 110,579 for the
 // public-suffix list that keeps "co.uk" out of custom sites (budget 109,000 -> 111,500, +2.3%);
 // background.js 102,031 -> 108,193 for the shared explainHost decision behind diagnostics and the
-// atomic custom-site worker messages (budget 103,000 -> 109,000, +5.8%). Grow these for real fixes, never by minifying source.
+// atomic custom-site worker messages (budget 103,000 -> 109,000, +5.8%). Raised 2026-12-26: settings.js 109,994 -> 111,320 for the atomic custom-site toggle/remove, the public-suffix notice, the cross-tab refresh of pass limits and group switches, and the drag guard (budget 110,000 -> 112,000, +1.8%). Grow these for real fixes, never by minifying source.
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
   "fitshield-core.js": 111500,
   "background.js": 109000,
-  "settings.js": 110000
+  "settings.js": 112000
 };
 
 test("hot shipped files stay inside their per-file byte budgets", () => {

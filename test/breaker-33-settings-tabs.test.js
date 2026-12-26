@@ -83,7 +83,7 @@ function openTab(profile, workerState) {
   for (const f of ["blocklist-records.js", "languages.js", "currency.js", "fitshield-core.js", "backup.js", "browser-shim.js", "i18n.js", "settings.js", "preferences.js"]) {
     vm.runInContext(fs.readFileSync(srcPath(f), "utf8"), ctx, { filename: f });
   }
-  const tab = { doc, listeners, sent, getById: doc.getById };
+  const tab = { doc, listeners, sent, getById: doc.getById, setStore: (o) => chrome.storage.local.set(o) };
   profile.tabs.push(tab);
   return tab;
 }
@@ -142,11 +142,23 @@ test("guard: a rapid double click on Add writes the site once", async () => {
 // list is rebuilt from storage precisely to avoid lost updates, but the read and
 // the write are not one step, and only Add has a busy guard.
 test("two switches flipped in the same instant (or in two tabs) both persist",
-  { todo: "breaker-33: settings.js:1196 customSiteList change handler reads customSites from storage then writes the whole list back with no lock; two toggles whose reads precede either write lose one (last write wins)" },
   async () => {
     const sites = [{ domain: "a.fixture.test", enabled: true }, { domain: "b.fixture.test", enabled: true }];
     const p = makeProfile({ customSites: sites }, { latency: 5 });
-    const a = openTab(p); const b = openTab(p);
+    // The worker applies each toggle as one serialised read-modify-write, as background.js does.
+    let chain = Promise.resolve();
+    const worker = (m) => {
+      if (m.type !== "setCustomSiteEnabled") return undefined;
+      const run = chain.then(async () => {
+        const sites = JSON.parse(JSON.stringify(p.store.customSites));
+        sites.forEach((x) => { if (x.domain === m.domain) x.enabled = m.enabled; });
+        await p.tabs[0].setStore({ customSites: sites });
+        return { ok: true, customSites: sites };
+      });
+      chain = run.catch(() => {});
+      return run;
+    };
+    const a = openTab(p, worker); const b = openTab(p, worker);
     assert.ok(await waitFor(() => rowFor(a, "a.fixture.test") && rowFor(b, "b.fixture.test")));
     const ia = rowFor(a, "a.fixture.test"); ia.checked = false;
     const ib = rowFor(b, "b.fixture.test"); ib.checked = false;
@@ -169,7 +181,6 @@ test("guard: the blocklist refresh listener still watches customSites", () => {
 });
 
 test("a pass limit or master toggle changed in tab A is shown in tab B",
-  { todo: "breaker-33: settings.js:1245 storage.onChanged only refreshes on customSites/disabled*SiteKeys; changes to passDailyLimit, passCooldownMinutes, deliverySitesEnabled, fastFoodSitesEnabled, customSitesEnabled, timerSeconds or enabled made in another tab leave this tab showing the old value" },
   async () => {
     const state = (p) => (m) => (m.type === "getBlockState"
       ? { ok: true, enabled: p.store.enabled !== false, timerSeconds: p.store.timerSeconds || 60, passDurationMinutes: 5,

@@ -28,7 +28,17 @@ function renderSettings(store, workerResponse) {
     runtime: {
       getURL: (p) => "chrome-extension://test/" + p,
       getManifest: () => ({ version: "0.54" }),
-      sendMessage: async (m) => (typeof workerResponse === "function" ? workerResponse(m) : workerResponse)
+      // The two custom-site messages stand in for the worker, which applies each as one
+      // serialised read-modify-write of the stored list (background.js).
+      sendMessage: async (m) => {
+        if (m && (m.type === "setCustomSiteEnabled" || m.type === "removeCustomSite")) {
+          const sites = (store.customSites || []).filter((x) => m.type === "setCustomSiteEnabled" || x.domain !== m.domain)
+            .map((x) => (m.type === "setCustomSiteEnabled" && x.domain === m.domain ? { ...x, enabled: m.enabled } : x));
+          store.customSites = sites;
+          return { ok: true, customSites: sites };
+        }
+        return typeof workerResponse === "function" ? workerResponse(m) : workerResponse;
+      }
     },
     storage: {
       local: {

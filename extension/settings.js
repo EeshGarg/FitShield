@@ -552,12 +552,19 @@ function updateBlockingControls(state) {
     passDurationMinutes = DEFAULT_PASS_DURATION_MINUTES
   } = state;
 
-  timerSlider.value = normalizeTimerSeconds(timerSeconds);
-  timerSecondsInput.value = normalizeTimerSeconds(timerSeconds);
-  setTimerDisplay(normalizeTimerSeconds(timerSeconds));
-  passDurationSlider.value = normalizePassDurationMinutes(passDurationMinutes);
-  passDurationMinutesInput.value = normalizePassDurationMinutes(passDurationMinutes);
-  setPassDisplay(normalizePassDurationMinutes(passDurationMinutes));
+  // A refresh caused by another tab's write must not move a slider the user is dragging.
+  const held = document.activeElement;
+
+  if (held !== timerSlider && held !== timerSecondsInput) {
+    timerSlider.value = normalizeTimerSeconds(timerSeconds);
+    timerSecondsInput.value = normalizeTimerSeconds(timerSeconds);
+    setTimerDisplay(normalizeTimerSeconds(timerSeconds));
+  }
+  if (held !== passDurationSlider && held !== passDurationMinutesInput) {
+    passDurationSlider.value = normalizePassDurationMinutes(passDurationMinutes);
+    passDurationMinutesInput.value = normalizePassDurationMinutes(passDurationMinutes);
+    setPassDisplay(normalizePassDurationMinutes(passDurationMinutes));
+  }
   // Opt-in pass limits. Both read as 0 (off) when the state predates them.
   // Never overwrite a field the user is typing in: a refresh triggered by
   // another save would otherwise replace half-typed digits.
@@ -1131,7 +1138,9 @@ addCustomSiteButton.addEventListener("click", async () => {
   if (!domain) {
     customSiteInput.setAttribute("aria-invalid", "true");
     customSiteInput.setAttribute("aria-describedby", "blocklistNotice");
-    setNotice(t("invalidUrlNotice"));
+    setNotice(core.parseCustomDomain(customSiteInput.value).reason === "public-suffix"
+      ? tOr("customSitePublicSuffix", "That is a whole domain ending like \".com\", which would block far too much. Enter a specific site such as example.com.")
+      : t("invalidUrlNotice"));
     customSiteInput.focus();
     return;
   }
@@ -1190,6 +1199,29 @@ customSiteInput.addEventListener("keydown", (event) => {
   }
 });
 
+// Toggle and remove go to the worker as one serialised step each, so two Settings
+// tabs cannot overwrite each other's change with a stale whole-list write.
+async function sendCustomSiteChange(pending) {
+  let reply = null;
+
+  try {
+    reply = await pending;
+  } catch (error) {
+    reply = null;
+  }
+
+  if (reply && reply.ok && Array.isArray(reply.customSites)) {
+    if (latestBlockState) {
+      renderBlocklist({ ...latestBlockState, customSites: reply.customSites });
+    }
+    return true;
+  }
+
+  setNotice(tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."));
+  await loadBlocklist();
+  return false;
+}
+
 customSiteList.addEventListener("change", async (event) => {
   const input = event.target.closest("input[data-category='custom']");
 
@@ -1197,11 +1229,7 @@ customSiteList.addEventListener("change", async (event) => {
     return;
   }
 
-  const customSites = (await readStoredCustomSites()).map((site) =>
-    site.domain === input.dataset.key ? { ...site, enabled: input.checked } : site
-  );
-
-  await saveSettings({ customSites });
+  await sendCustomSiteChange(chrome.runtime.sendMessage({ type: "setCustomSiteEnabled", domain: input.dataset.key, enabled: input.checked }));
 });
 
 customSiteList.addEventListener("click", async (event) => {
@@ -1217,9 +1245,7 @@ customSiteList.addEventListener("click", async (event) => {
     return;
   }
 
-  const customSites = (await readStoredCustomSites()).filter((site) => site.domain !== domain);
-
-  if (await saveSettings({ customSites })) {
+  if (await sendCustomSiteChange(chrome.runtime.sendMessage({ type: "removeCustomSite", domain }))) {
     setNotice(t("removedFromBlocklist", [domain]));
   }
 });
@@ -1243,7 +1269,10 @@ i18nReady.then(loadBlocklist);
 // A site added from the popup (or another Settings tab) appears here without a reload.
 if (chrome.storage && chrome.storage.onChanged) {
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && (changes.customSites || changes.disabledDeliverySiteKeys || changes.disabledFastFoodSiteKeys)) {
+    if (area === "local" && (changes.customSites || changes.disabledDeliverySiteKeys || changes.disabledFastFoodSiteKeys ||
+      changes.deliverySitesEnabled || changes.fastFoodSitesEnabled || changes.customSitesEnabled ||
+      changes.passDailyLimit || changes.passCooldownMinutes || changes.passLimitPending || changes.enabled ||
+      changes.timerSeconds || changes.passDurationMinutes)) {
       loadBlocklist();
     }
   });
