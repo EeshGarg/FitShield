@@ -684,6 +684,25 @@ const madePrompt = document.getElementById("madePrompt");
 const madePromptText = document.getElementById("madePromptText");
 const markMadeButton = document.getElementById("markMade");
 const dismissMadeButton = document.getElementById("dismissMade");
+
+// Both answers hide the prompt with focus on the button just pressed, so
+// focus fell to the popup's body and the next Tab started from the top with
+// nothing said. Move it to the recap, where "made" is counted, or to the
+// popup's title when the recap is off. Both targets are outside the prompt,
+// so it does not matter that this listener runs before the answer's own.
+function focusAfterMadePrompt() {
+  const recap = document.getElementById("popupRecap");
+  const target = recap && !recap.hidden ? recap : document.getElementById("popupTitle");
+
+  if (!target || typeof target.focus !== "function") {
+    return;
+  }
+
+  if (target.getAttribute("tabindex") === null) {
+    target.setAttribute("tabindex", "-1");
+  }
+  target.focus();
+}
 const popupRecap = document.getElementById("popupRecap");
 const popupRecapGrid = document.getElementById("popupRecapGrid");
 const popupRecapCopy = document.getElementById("popupRecapCopy");
@@ -916,6 +935,12 @@ function formatRoughAge(at, now) {
     return "";
   }
 }
+
+[markMadeButton, dismissMadeButton].forEach((button) => {
+  if (button) {
+    button.addEventListener("click", () => focusAfterMadePrompt());
+  }
+});
 
 // Shown only when there is something pending, and only ever asked once per
 // choice: answering either way clears it. FitShield never chases the user for

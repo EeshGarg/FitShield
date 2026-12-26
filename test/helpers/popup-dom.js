@@ -110,6 +110,9 @@ async function waitFor(predicate, timeoutMs = 20000) {
 // Compact DOM
 // ===========================================================================
 
+// Which element has keyboard focus in the popup stub.
+const focusState = { active: null };
+
 function makeElement(tag) {
   const element = {
     tagName: String(tag).toUpperCase(),
@@ -159,7 +162,7 @@ function makeElement(tag) {
     querySelector() { return null; },
     querySelectorAll() { return []; },
     closest() { return null; },
-    focus() {},
+    focus() { focusState.active = element; },
     remove() {},
     click() { (element._listeners.click || []).forEach((fn) => fn({})); },
     get childElementCount() { return element.children.length; },
@@ -247,4 +250,4 @@ function buildDocument(popupHtmlPath) {
   return { document, find, byId };
 }
 
-module.exports = { srcPath, renderPopup, settle, waitFor, buildDocument, makeElement };
+module.exports = { srcPath, renderPopup, settle, waitFor, buildDocument, makeElement, focusState };
