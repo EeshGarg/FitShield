@@ -110,9 +110,7 @@ test("breaker-32: browser-default host (native getMessage): dir follows getUILan
   assert.equal(i18n.t("k"), "J");
 });
 
-test("breaker-32: a locale whose catalog cannot be loaded must not flip the page to its direction while showing English", {
-  todo: "breaker-32: i18n.js:548-562 setLanguage() assigns overrideLocale before the fetch result is known and applyDocumentLanguage() (:480) stamps lang/dir from it even when fetchLocaleMessages() returned null, so a failed ar catalog gives an English UI with lang=ar dir=rtl (mirrored layout, Arabic screen-reader voice). Low: bundled catalogs rarely fail to load"
-}, async () => {
+test("breaker-32: a locale whose catalog cannot be loaded must not flip the page to its direction while showing English", async () => {
   const { i18n, doc } = load({ catalogs: { en: cat({ k: "English" }) } }); // ar is a 404
   await i18n.ready;
   await i18n.setLanguage("ar");

@@ -483,8 +483,11 @@
       return;
     }
 
+    // The catalog actually in use: a pinned locale whose messages failed to load
+    // is shown in English, so the page must not be stamped with its language or direction.
+    const pinned = overrideLocale && !localeCache[overrideLocale] && localeCache.en ? "en" : overrideLocale;
     const active =
-      overrideLocale ||
+      pinned ||
       ((FS && FS.i18n && FS.i18n.getUILanguage) ? FS.i18n.getUILanguage() : "") ||
       "en";
 
