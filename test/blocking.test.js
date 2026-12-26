@@ -35,7 +35,7 @@ const { loadBackground } = require("./helpers/background-harness.js");
 
 const plain = (value) => JSON.parse(JSON.stringify(value === undefined ? null : value));
 
-const { hasDomain, requestDomains, bareDomains, signature } = require("./helpers/dnr.js");
+const { ruleMatchesHost, hasDomain, requestDomains, bareDomains, signature } = require("./helpers/dnr.js");
 
 // ---------------------------------------------------------------------------
 // Rule building
@@ -1022,4 +1022,32 @@ test("the historical string[] form of customSites still blocks", async () => {
 
   assert.ok(hasDomain(bg.rules(), "legacy-food.test"));
   assert.ok(hasDomain(bg.rules(), "second.test"));
+});
+
+test("a custom site on a curated brand's host does not add a second block page", async () => {
+  // Two redirect rules matched order.doordash.com. A pass from the custom
+  // block page lifted only the custom rule, so the user landed on DoorDash's
+  // block page and sat through a second countdown.
+  const bg = loadBackground({ customSites: [{ domain: "order.doordash.com", enabled: true }] });
+  await bg.context.queueRefreshBlockingState();
+
+  const matching = bg.rules().filter((rule) => ruleMatchesHost(rule, "order.doordash.com"));
+  assert.equal(matching.length, 1, "exactly one rule may redirect this host");
+  assert.match(matching[0].action.redirect.url, /site=delivery-doordash-com/);
+
+  // Switching DoorDash off brings the user's own entry back.
+  const off = loadBackground({
+    customSites: [{ domain: "order.doordash.com", enabled: true }],
+    disabledDeliverySiteKeys: ["delivery-doordash-com"],
+    disabledFastFoodSiteKeys: ["fast-food-doordash-com"]
+  });
+  await off.context.queueRefreshBlockingState();
+  const own = off.rules().filter((rule) => ruleMatchesHost(rule, "order.doordash.com"));
+  assert.equal(own.length, 1);
+  assert.match(own[0].action.redirect.url, /site=custom-/);
+
+  // A custom site that only LOOKS related is untouched.
+  const lookalike = loadBackground({ customSites: [{ domain: "notdoordash.com", enabled: true }] });
+  await lookalike.context.queueRefreshBlockingState();
+  assert.ok(hasDomain(lookalike.rules(), "notdoordash.com"));
 });
