@@ -145,14 +145,14 @@ test("pendingAlternatives: a corrupt alternativeFavorites value never fails the 
   assert.equal(JSON.stringify(ctx.preferences.alternativeFavorites), "[]");
 });
 
-test("pendingAlternatives: two choices made at the same moment are both remembered", { todo: "DEFECT medium, owner privacy-security-engineer: background.js:1642-1650 recordAlternativeSelected read-modify-write is not serialized; 3 concurrent calls count 3 selections but keep only the last pending entry" }, async () => {
+test("pendingAlternatives: two choices made at the same moment are both remembered", async () => {
   const bg = await warmBackground({});
   await Promise.all(["a", "b", "c"].map((id) => bg.message({ type: "recordAlternativeSelected", id })));
   assert.equal(bg.store.stats.totals.alternativesSelected, 3);
   assert.deepEqual(Array.from(bg.store.pendingAlternatives, (p) => p.id).sort(), ["a", "b", "c"]);
 });
 
-test("markAlternativeMade: a meal is counted once per choice, and never for an id that was not chosen", { todo: "DEFECT medium, owner privacy-security-engineer: background.js:1660-1673 markAlternativeMade calls recordEvent unconditionally; choose 'a', then mark 'a' twice and 'zzz' once gives alternativesMade 3 (expected 1), inflating the estimate" }, async () => {
+test("markAlternativeMade: a meal is counted once per choice, and never for an id that was not chosen", async () => {
   const bg = await warmBackground({});
   await bg.message({ type: "recordAlternativeSelected", id: "a" });
   await bg.message({ type: "markAlternativeMade", id: "a" });
@@ -161,7 +161,7 @@ test("markAlternativeMade: a meal is counted once per choice, and never for an i
   assert.equal(bg.store.stats.totals.alternativesMade, 1);
 });
 
-test("alternativeFavorites: the 201st favourite is not silently discarded on read", { todo: "DEFECT low, owner privacy-security-engineer: fitshield-core.js:2689 normalizeIdList(...,200) keeps the OLDEST 200, so warning.js:1252-1257 saves a new favourite that readSettings then drops; f249 of 250 is gone" }, () => {
+test("alternativeFavorites: the 201st favourite is not silently discarded on read", () => {
   const ids = Array.from({ length: 250 }, (_, i) => `f${i}`);
   const settings = core.readSettings({ alternativeFavorites: ids });
   assert.ok(settings.alternativeFavorites.includes("f249"));

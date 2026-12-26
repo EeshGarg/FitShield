@@ -1639,15 +1639,18 @@ async function recordAlternativeSelected(id, options) {
 
   await ensureMigrated();
   const now = Date.now();
-  const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
-  const pending = freshPendingAlternatives(pendingAlternatives, now);
   const cleanId = String(id || "").slice(0, 64);
 
   if (cleanId) {
-    await storageSet({
-      pendingAlternatives: [...pending.filter((item) => item.id !== cleanId), { id: cleanId, at: now }].slice(
-        -MAX_PENDING_ALTERNATIVES
-      )
+    await serialised(async () => {
+      const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+      const pending = freshPendingAlternatives(pendingAlternatives, now);
+
+      await storageSet({
+        pendingAlternatives: [...pending.filter((item) => item.id !== cleanId), { id: cleanId, at: now }].slice(
+          -MAX_PENDING_ALTERNATIVES
+        )
+      });
     });
   }
 
@@ -1662,15 +1665,20 @@ async function markAlternativeMade(id, options) {
   }
 
   await ensureMigrated();
-  const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
-  const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
   const cleanId = String(id || "").slice(0, 64);
 
-  await storageSet({
-    pendingAlternatives: pending.filter((item) => item.id !== cleanId)
+  // Counted only if this id is still pending, and removed in the same step, so a
+  // repeat or an id that was never chosen cannot inflate the estimate.
+  const wasPending = await serialised(async () => {
+    const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+    const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
+    const rest = pending.filter((item) => item.id !== cleanId);
+
+    await storageSet({ pendingAlternatives: rest });
+    return rest.length !== pending.length;
   });
 
-  return recordEvent("alternativesMade");
+  return wasPending ? recordEvent("alternativesMade") : { ok: true, counted: false };
 }
 
 // ---------------------------------------------------------------------------
@@ -1976,10 +1984,16 @@ async function persistPassLimits(raw) {
   });
 }
 
-// Custom-site toggles and removals are read-modify-write of one array. Done by
-// each Settings tab, two tabs read the same list and the later write erased the
-// other's change. The worker does it instead, on one chain, so they apply in turn.
-let customSiteChain = Promise.resolve();
+// Custom-site and pending-alternative changes are read-modify-write of one array.
+// Done concurrently, two callers read the same list and the later write erased the
+// other's change. The worker runs them on one chain, so they apply in turn.
+let writeChain = Promise.resolve();
+
+function serialised(task) {
+  const next = writeChain.catch(() => {}).then(task);
+  writeChain = next.catch(() => {});
+  return next;
+}
 
 function updateCustomSites(request, change) {
   const input = request && typeof request === "object" ? request : {};
@@ -1994,7 +2008,7 @@ function updateCustomSites(request, change) {
     return Promise.resolve({ ok: false, error: parsed.reason === "public-suffix" ? "public-suffix" : "invalid-domain" });
   }
 
-  const next = customSiteChain.catch(() => {}).then(async () => {
+  return serialised(async () => {
     await ensureMigrated();
     const stored = await chrome.storage.local.get(["customSites"]);
     const sites = FitShieldCore.normalizeCustomSites(stored.customSites);
@@ -2008,8 +2022,6 @@ function updateCustomSites(request, change) {
       ? { ok: false, error: result.error, customSites: result.sites }
       : { ok: true, customSites: result.sites, ...(result.existed && { existed: true }) };
   });
-  customSiteChain = next.catch(() => {});
-  return next;
 }
 
 // {domain, enabled:boolean} -> {ok, customSites}; error "not-found" / "invalid-enabled".
@@ -2128,17 +2140,19 @@ async function getBlockState() {
 // getBlockState first, which makes this the one place that reliably runs.
 async function expirePendingAlternatives() {
   try {
-    const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+    await serialised(async () => {
+      const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
 
-    if (!Array.isArray(pendingAlternatives) || pendingAlternatives.length === 0) {
-      return;
-    }
+      if (!Array.isArray(pendingAlternatives) || pendingAlternatives.length === 0) {
+        return;
+      }
 
-    const fresh = freshPendingAlternatives(pendingAlternatives, Date.now());
+      const fresh = freshPendingAlternatives(pendingAlternatives, Date.now());
 
-    if (fresh.length !== pendingAlternatives.length) {
-      await storageSet({ pendingAlternatives: fresh });
-    }
+      if (fresh.length !== pendingAlternatives.length) {
+        await storageSet({ pendingAlternatives: fresh });
+      }
+    });
   } catch (error) {
     fsError("Failed to expire pending alternatives", error);
   }
