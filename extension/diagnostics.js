@@ -387,33 +387,41 @@ async function testDomain() {
       return;
     }
     if (test.error) {
-      out.textContent = tOr("diagCheckFailed", "Could not check “$1”: $2", [test.input, test.error]);
+      const sentence = test.error === "ip-address"
+        ? tOr("diagErrorIpAddress", "“$1” is an IP address. FitShield blocks sites by name, not by IP address.", [test.input])
+        : test.error === "not-a-hostname"
+          ? tOr("diagErrorNotHostname", "“$1” is not a website address. Try a name like example.com.", [test.input])
+          : tOr("diagCheckFailed", "Could not check “$1”: $2", [test.input, test.error]);
+      out.textContent = sentence;
       out.className = "test-result bad";
       return;
     }
-    if (test.blocked) {
-      writeResult(
-        out,
-        "✓",
-        tOr(
-          "diagTestBlocked",
-          "“$1” would be interrupted — FitShield would show the block page instead.",
-          [test.host]
-        )
-      );
-      out.className = "test-result ok";
+    const host = test.host;
+    const when = test.passExpiresAt ? new Date(Number(test.passExpiresAt)).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";
+    const reason = test.reason || (test.blocked ? "brand" : "not-listed");
+    const mark = test.blocked ? "✓" : "✕";
+    let sentence;
+
+    if (reason === "custom") {
+      sentence = tOr("diagReasonCustom", "“$1” is on your own blocklist, so FitShield would show the block page.", [host]);
+    } else if (reason === "brand") {
+      sentence = tOr("diagTestBlocked", "“$1” would be interrupted — FitShield would show the block page instead.", [host]);
+    } else if (reason === "off") {
+      sentence = tOr("diagReasonOff", "“$1” is on the blocklist, but FitShield is turned off, so it would open normally.", [host]);
+    } else if (reason === "outside-schedule") {
+      sentence = tOr("diagReasonOutsideSchedule", "“$1” is on the blocklist, but it is outside your blocking hours, so it would open normally.", [host]);
+    } else if (reason === "pass") {
+      sentence = tOr("diagReasonPass", "“$1” has a temporary pass until $2, so it would open normally until then.", [host, when]);
+    } else if (reason === "category-off") {
+      sentence = tOr("diagReasonCategoryOff", "“$1” is on the blocklist, but its whole group is switched off in Settings, so it would open normally.", [host]);
+    } else if (reason === "brand-off") {
+      sentence = tOr("diagReasonBrandOff", "“$1” is on the blocklist, but you switched that site off, so it would open normally.", [host]);
     } else {
-      writeResult(
-        out,
-        "✕",
-        tOr(
-          "diagTestOpen",
-          "“$1” is not on the blocklist — it would open normally.",
-          [test.host]
-        )
-      );
-      out.className = "test-result warn";
+      sentence = tOr("diagTestOpen", "“$1” is not on the blocklist — it would open normally.", [host]);
     }
+
+    writeResult(out, mark, sentence);
+    out.className = "test-result " + (test.blocked ? "ok" : "warn");
   } catch (error) {
     if (seq !== testSeq) {
       return;
