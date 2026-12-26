@@ -49,6 +49,21 @@ test("a valid custom alternative is accepted and normalized", () => {
   assert.equal(result.value.diet, "vegetarian");
 });
 
+test("a custom alternative with no appliances ticked needs none, not the five defaults", () => {
+  const none = core.sanitizeCustomAlternative({ name: "Overnight oats", steps: ["Mix.", "Chill."], equipment: [] });
+  assert.deepEqual(none.value.equipment, []);
+
+  const missing = core.sanitizeCustomAlternative({ name: "Sandwich", steps: ["Assemble."] });
+  assert.deepEqual(missing.value.equipment, []);
+
+  // Unknown and repeated appliances are still dropped.
+  const messy = core.sanitizeCustomAlternative({ name: "Tea", steps: ["Boil."], equipment: ["Kettle", "kettle", "laser"] });
+  assert.deepEqual(messy.value.equipment, ["kettle"]);
+
+  // A kitchen that lists nothing still means "not set yet": the defaults stay.
+  assert.deepEqual(core.readSettings({ equipment: [] }).equipment, core.DEFAULT_EQUIPMENT);
+});
+
 test("an alternative with no name or no steps is refused with a named reason", () => {
   const noName = core.sanitizeCustomAlternative({ steps: ["Do it."] });
   assert.equal(noName.ok, false);

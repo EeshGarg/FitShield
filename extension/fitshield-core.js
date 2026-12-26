@@ -1692,6 +1692,26 @@
     return list.length > 0 ? list : DEFAULT_EQUIPMENT.slice();
   }
 
+  /**
+   * The appliances one custom alternative NEEDS, which is a different question
+   * from the appliances a kitchen HAS. An empty kitchen list means "not set
+   * yet", so normalizeEquipment fills it with the defaults; an empty recipe
+   * list means "needs nothing", which is what a user means when they untick
+   * every appliance for overnight oats or a sandwich. Running the recipe list
+   * through normalizeEquipment turned that into "needs a microwave, stove,
+   * oven, toaster AND kettle", and equipmentAvailable requires every one, so
+   * the user's own no-cook recipe vanished from any kitchen missing one of
+   * them, and the editor showed all five ticked on the next edit.
+   */
+  function normalizeRequiredEquipment(value) {
+    const allowed = new Set(EQUIPMENT_ITEMS);
+    return Array.from(new Set(
+      toStringList(value, EQUIPMENT_ITEMS.length)
+        .map((item) => item.toLowerCase())
+        .filter((item) => allowed.has(item))
+    ));
+  }
+
   // ===========================================================================
   // Diets
   // ===========================================================================
@@ -1774,7 +1794,7 @@
     }
 
     const totalMinutes = clampInt(source.totalMinutes, 1, 24 * 60, 10);
-    const equipment = normalizeEquipment(source.equipment).slice(0, EQUIPMENT_ITEMS.length);
+    const equipment = normalizeRequiredEquipment(source.equipment);
     const diet = normalizeDietPreference(source.diet === "omnivore" ? "omnivore" : source.diet);
 
     if (errors.length > 0) {
