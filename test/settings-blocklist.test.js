@@ -933,3 +933,50 @@ test("a quick-access chip and a search result use the same two words", async () 
     );
   });
 });
+
+const clickEl = (el) => Promise.all((el._listeners.click || []).map((fn) => fn({ target: el, preventDefault() {} })));
+const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+
+test("blocking a country from search keeps focus on its pill, now pressed", async () => {
+  const store = { uiLanguage: "en", timerSeconds: 30, enabledCountries: [], quickAccessCountries: [] };
+  const doc = renderSettings(store, undefined);
+  const results = () => doc.getById("countrySearchResults");
+  const input = doc.getById("countrySearchInput");
+  assert.ok(await waitFor(() => {
+    input.value = "united";
+    (input._listeners.input || []).forEach((fn) => fn({}));
+    return results().query("button").length > 0;
+  }), "search results rendered");
+
+  const pill = results().query("button")[0];
+  const key = pill.dataset.focusKey;
+  pill.focus();
+  await clickEl(pill);
+  await settle();
+
+  const focused = doc.document.activeElement;
+  assert.notEqual(focused, pill, "precondition: the results were rebuilt");
+  assert.ok(results().contains(focused), "focus must stay in the results, not fall to the page top");
+  assert.equal(focused.dataset.focusKey, key);
+  assert.equal(focused.getAttribute("aria-pressed"), "true");
+});
+
+test("removing a country shortcut moves focus to the next shortcut, then to the search field", async () => {
+  const store = { uiLanguage: "en", timerSeconds: 30, enabledCountries: [], quickAccessCountries: ["DE", "FR"] };
+  const doc = renderSettings(store, undefined);
+  const quick = () => doc.getById("countryQuickAccess");
+  const unpins = () => quick().query("button").filter((b) => (b.dataset.focusKey || "").startsWith("unpin:"));
+  assert.ok(await waitFor(() => unpins().length === 2), "two shortcuts rendered");
+
+  const first = unpins()[0];
+  first.focus();
+  await clickEl(first);
+  await settle();
+  assert.equal(unpins().length, 1);
+  assert.equal(doc.document.activeElement, unpins()[0], "focus moves to the shortcut that took its place");
+
+  await clickEl(unpins()[0]);
+  await settle();
+  assert.equal(unpins().length, 0);
+  assert.equal(doc.document.activeElement, doc.getById("countrySearchInput"), "with none left, focus goes to the search field");
+});
