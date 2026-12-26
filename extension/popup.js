@@ -220,7 +220,10 @@ async function loadTheme() {
 // time. The rollover is the same arithmetic in both directions, so a 90-second
 // pause still reads "1m 30s" and a 30-second one still reads "30s".
 function formatTimeRemaining(ms) {
-  const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+  // NaN renders as 0s; Infinity and anything past a year are capped, so a
+  // corrupted expiry never prints "Infinityh" or scientific notation.
+  const capped = Number.isNaN(ms) ? 0 : Math.min(ms, 365 * 24 * 3600 * 1000);
+  const totalSeconds = Math.max(0, Math.ceil(capped / 1000));
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;

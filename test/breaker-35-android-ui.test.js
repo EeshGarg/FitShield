@@ -37,7 +37,7 @@ async function load(o = {}) {
 }
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
-test("todo: double-tapping the main switch while the bridge answers slowly applies one toggle, not two reads of the same state", { todo: "toggle handler has no in-flight guard: two taps both read isEnabled()==true, so both call disable() and the second tap is lost (severity low; owner ui-ux-engineer, android/app/src/main/assets/web/app.js:1410)" }, async () => {
+test("double-tapping the main switch while the bridge answers slowly applies one toggle, not two reads of the same state", async () => {
   const p = await load({ enabled: true });
   const real = p.fitshield.blocking.isEnabled;
   p.fitshield.blocking.isEnabled = async () => { const v = await real(); await delay(20); return v; };
@@ -47,7 +47,7 @@ test("todo: double-tapping the main switch while the bridge answers slowly appli
   assert.ok(p.state.disableCalls + p.state.enableCalls === 1 || p.state.enabled === true, `disable x${p.state.disableCalls}, enable x${p.state.enableCalls}`);
 });
 
-test("todo: a rejecting isEnabled() during a toggle tap tells the user", { todo: "toggle click handler awaits fs.blocking.isEnabled() outside saved(), so a bridge error is an unhandled rejection and no toast (severity low; owner ui-ux-engineer, app.js:1410)" }, async () => {
+test("a rejecting isEnabled() during a toggle tap tells the user", async () => {
   const p = await load({});
   let n = 0;
   const real = p.fitshield.blocking.isEnabled;
@@ -102,7 +102,7 @@ test("guard: isRtl is true for exactly the shipped right-to-left locales, with r
   for (const t of ["", null, undefined, "en", "es_419", "pt_BR", "yue", "zh_TW"]) assert.equal(api.isRtl(t), false, String(t));
 });
 
-test("todo: a Latin-script tag of a nominally RTL language is laid out left to right", { todo: "i18n.js:467 treats the whole language as RTL and ignores the script subtag: ku-Latn (Kurmanji) and sd-Deva render dir=rtl. Not reachable with the 83 shipped locales today (severity low, latent; owner ui-ux-engineer)" }, () => {
+test("a Latin-script tag of a nominally RTL language is laid out left to right", () => {
   const fsx = require("node:fs"), pth = require("node:path"), vm = require("node:vm");
   const sb = { console, document: undefined, setTimeout, clearTimeout, Promise, JSON };
   sb.self = sb; sb.globalThis = sb; vm.createContext(sb);
@@ -135,7 +135,7 @@ test("guard: formatTimeRemaining is pure duration arithmetic, identical across a
   assert.equal(f(0), "0s"); assert.equal(f(-5), "0s"); assert.equal(f(1), "1s"); assert.equal(f(86399001), "24h 0m 0s");
 });
 
-test("todo: an absurd stored pass expiry never prints scientific notation or NaN in the status line", { todo: "popup.js:222 formatTimeRemaining has no upper clamp or finite check: formatTimeRemaining(Infinity) is 'Infinityh NaNm NaNs' and 1e300 gives '2.7e+293h ...'. Reachability from real storage not established (needs a corrupted or hand-edited expiresAt) (severity low; owner ui-ux-engineer)" }, () => {
+test("an absurd stored pass expiry never prints scientific notation or NaN in the status line", () => {
   const f = popupFormatter();
   for (const ms of [Infinity, 1e300, 8.64e15 * 1000]) assert.match(f(ms), /^\d+h \d+m \d+s$/, String(ms) + " -> " + f(ms));
 });

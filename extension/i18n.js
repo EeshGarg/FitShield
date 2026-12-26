@@ -466,9 +466,14 @@
   // it. Setting `dir` is what makes the CSS logical properties do their job.
   const RTL_LANGUAGES = ["ar", "fa", "he", "ps", "ug", "ur", "yi", "iw", "dv", "ku", "sd"];
 
+  const RTL_SCRIPTS = ["arab", "hebr", "thaa", "syrc", "nkoo", "adlm", "rohg"];
+
   function isRtl(locale) {
-    const base = String(locale || "").toLowerCase().split(/[-_]/)[0];
-    return RTL_LANGUAGES.includes(base);
+    const parts = String(locale || "").toLowerCase().split(/[-_]/);
+    // An explicit script subtag decides; otherwise fall back to the language.
+    const script = parts.slice(1).find((x) => /^[a-z]{4}$/.test(x));
+    if (script) return RTL_SCRIPTS.includes(script);
+    return RTL_LANGUAGES.includes(parts[0]);
   }
 
   /**

@@ -1407,11 +1407,28 @@
 
   // ---- wiring --------------------------------------------------------------
   function wire() {
+    // One toggle at a time: a second tap while the first is in flight would read
+    // the same state and repeat it, silently losing a tap. The lock always
+    // releases (finally), and a bridge that never answers is cut off by a timeout.
+    let toggling = false;
+    const withTimeout = (p, ms) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject({ reason: "timeout", action: "toggle" }), ms);
+      Promise.resolve(p).then((v) => { clearTimeout(timer); resolve(v); }, (e) => { clearTimeout(timer); reject(e); });
+    });
     $("toggle").addEventListener("click", async () => {
-      await saved((await fs.blocking.isEnabled()) ? fs.blocking.disable() : fs.blocking.enable());
-      // The setup prompt follows the switch too.
-      await renderStatus();
-      refreshPermissionStatuses();
+      if (toggling) return;
+      toggling = true;
+      $("toggle").setAttribute("aria-busy", "true");
+      try {
+        await saved(withTimeout((async () => ((await fs.blocking.isEnabled()) ? fs.blocking.disable() : fs.blocking.enable()))(), 15000));
+        // The setup prompt follows the switch too.
+        await renderStatus();
+        refreshPermissionStatuses();
+      } catch (e) { /* render errors are written by renderStatus itself */ }
+      finally {
+        toggling = false;
+        $("toggle").removeAttribute("aria-busy");
+      }
     });
     wireBackup();
     const bmc = $("bmcBtn");
