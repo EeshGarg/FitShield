@@ -802,5 +802,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Nie udało się skopiować podsumowania. Zaznacz liczby powyżej i skopiuj je."
+  },
+  "diagReasonCustom": {
+    "message": "Strona „$1” jest na Twojej własnej liście blokowania, więc FitShield pokazałby stronę blokady."
+  },
+  "diagReasonOff": {
+    "message": "Strona „$1” jest na liście blokowania, ale FitShield jest wyłączony, więc otworzyłaby się normalnie."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Strona „$1” jest na liście blokowania, ale jest poza Twoimi godzinami blokowania, więc otworzyłaby się normalnie."
+  },
+  "diagReasonPass": {
+    "message": "Strona „$1” ma tymczasową przepustkę do $2, więc do tego czasu otworzyłaby się normalnie."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Strona „$1” jest na liście blokowania, ale cała jej grupa jest wyłączona w Ustawieniach, więc otworzyłaby się normalnie."
+  },
+  "diagReasonBrandOff": {
+    "message": "Strona „$1” jest na liście blokowania, ale ta witryna jest przez Ciebie wyłączona, więc otworzyłaby się normalnie."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1” nie jest adresem witryny. Spróbuj podać nazwę, na przykład example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1” to adres IP. FitShield blokuje witryny według nazwy, a nie adresu IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "To całe zakończenie domeny, takie jak „.com”, które zablokowałoby zdecydowanie za dużo. Wpisz konkretną witrynę, na przykład example.com."
   }
 }

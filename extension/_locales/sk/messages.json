@@ -802,5 +802,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Súhrn sa nepodarilo skopírovať. Vyberte čísla vyššie a skopírujte ich."
+  },
+  "diagReasonCustom": {
+    "message": "Stránka „$1“ je vo vašom vlastnom zozname blokovania, takže by FitShield zobrazil blokovaciu stránku."
+  },
+  "diagReasonOff": {
+    "message": "Stránka „$1“ je v zozname blokovania, ale FitShield je vypnutý, takže by sa otvorila normálne."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Stránka „$1“ je v zozname blokovania, ale je mimo vašich hodín blokovania, takže by sa otvorila normálne."
+  },
+  "diagReasonPass": {
+    "message": "Stránka „$1“ má dočasnú priepustku do $2, takže by sa dovtedy otvorila normálne."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Stránka „$1“ je v zozname blokovania, ale celá jej skupina je v Nastaveniach vypnutá, takže by sa otvorila normálne."
+  },
+  "diagReasonBrandOff": {
+    "message": "Stránka „$1“ je v zozname blokovania, ale túto stránku ste vypli, takže by sa otvorila normálne."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ nie je adresa webovej stránky. Skúste názov ako example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ je adresa IP. FitShield blokuje stránky podľa názvu, nie podľa adresy IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "To je celá koncovka domény ako „.com“, ktorá by blokovala príliš veľa. Zadajte konkrétnu stránku, napríklad example.com."
   }
 }

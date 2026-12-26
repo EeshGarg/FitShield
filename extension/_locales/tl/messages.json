@@ -1048,5 +1048,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Hindi makopya ang recap. Piliin ang mga numero sa itaas at kopyahin ang mga ito."
+  },
+  "diagReasonCustom": {
+    "message": "Nasa sarili mong blocklist ang “$1”, kaya ipapakita ng FitShield ang block page."
+  },
+  "diagReasonOff": {
+    "message": "Nasa blocklist ang “$1”, pero naka-off ang FitShield, kaya magbubukas ito nang normal."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Nasa blocklist ang “$1”, pero wala ito sa oras ng pag-block mo, kaya magbubukas ito nang normal."
+  },
+  "diagReasonPass": {
+    "message": "May pansamantalang pass ang “$1” hanggang $2, kaya magbubukas ito nang normal hanggang sa oras na iyon."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Nasa blocklist ang “$1”, pero naka-off sa Mga setting ang buong grupo nito, kaya magbubukas ito nang normal."
+  },
+  "diagReasonBrandOff": {
+    "message": "Nasa blocklist ang “$1”, pero in-off mo ang site na iyon, kaya magbubukas ito nang normal."
+  },
+  "diagErrorNotHostname": {
+    "message": "Hindi address ng website ang “$1”. Subukan ang pangalang tulad ng example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "IP address ang “$1”. Bina-block ng FitShield ang mga site ayon sa pangalan, hindi ayon sa IP address."
+  },
+  "customSitePublicSuffix": {
+    "message": "Buong dulo ng domain iyan tulad ng “.com”, na magba-block ng sobrang dami. Maglagay ng partikular na site tulad ng example.com."
   }
 }

@@ -1036,5 +1036,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Jemlenme göçürilip bilinmedi. Ýokardaky sanlary saýlap, göçüriň."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” siziň öz böwet sanawyňyzda, şonuň üçin FitShield böwet sahypasyny görkezerdi."
+  },
+  "diagReasonOff": {
+    "message": "“$1” böwet sanawynda, ýöne FitShield öçürilen, şonuň üçin ol adaty açylardy."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” böwet sanawynda, ýöne siziň böwet wagtyňyzdan daşynda, şonuň üçin ol adaty açylardy."
+  },
+  "diagReasonPass": {
+    "message": "“$1” üçin $2 çenli wagtlaýyn geçiş bar, şonuň üçin şol wagta çenli ol adaty açylardy."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” böwet sanawynda, ýöne onuň tutuş topary Sazlamalarda öçürilen, şonuň üçin ol adaty açylardy."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” böwet sanawynda, ýöne siz ol sahypany öçürdiňiz, şonuň üçin ol adaty açylardy."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” web sahypa salgysy däl. example.com ýaly at synap görüň."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” IP salgysydyr. FitShield sahypalary IP salgysy boýunça däl-de, ady boýunça böwet edýär."
+  },
+  "customSitePublicSuffix": {
+    "message": "Bu “.com” ýaly doly domen soňy, ol gaty köp zady böwet ederdi. example.com ýaly belli bir sahypany giriziň."
   }
 }

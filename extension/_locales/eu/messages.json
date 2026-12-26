@@ -799,5 +799,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Ezin izan da laburpena kopiatu. Hautatu goiko zifrak eta kopiatu itzazu."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” zure blokeo-zerrenda propioan dago, beraz FitShieldek blokeo-orria erakutsiko luke."
+  },
+  "diagReasonOff": {
+    "message": "“$1” blokeo-zerrendan dago, baina FitShield desaktibatuta dago, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” blokeo-zerrendan dago, baina zure blokeo-orduetatik kanpo dago, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagReasonPass": {
+    "message": "“$1” gunearen aldi baterako pasea $2 arte dago indarrean, berazordura arte ohiko moduan irekiko litzateke."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” blokeo-zerrendan dago, baina bere talde osoa desaktibatuta dago Ezarpenak atalean, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” blokeo-zerrendan dago, baina gune hori desaktibatu duzu, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” ez da webgune baten helbidea. Saiatu example.com bezalako izen batekin."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” IP helbide bat da. FitShieldek guneak izenaren arabera blokeatzen ditu, ez IP helbidearen arabera."
+  },
+  "customSitePublicSuffix": {
+    "message": "Hori “.com” bezalako domeinu-amaiera oso bat da, eta gehiegi blokeatuko luke. Sartu gune zehatz bat, adibidez example.com."
   }
 }

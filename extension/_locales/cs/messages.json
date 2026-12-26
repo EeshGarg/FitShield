@@ -802,5 +802,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Souhrn se nepodařilo zkopírovat. Vyberte čísla výše a zkopírujte je."
+  },
+  "diagReasonCustom": {
+    "message": "Web „$1“ je ve vašem vlastním seznamu blokování, takže by FitShield zobrazil blokovací stránku."
+  },
+  "diagReasonOff": {
+    "message": "Web „$1“ je v seznamu blokování, ale FitShield je vypnutý, takže by se otevřel normálně."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Web „$1“ je v seznamu blokování, ale je mimo vaše hodiny blokování, takže by se otevřel normálně."
+  },
+  "diagReasonPass": {
+    "message": "Web „$1“ má dočasnou propustku do $2, takže by se do té doby otevřel normálně."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Web „$1“ je v seznamu blokování, ale celá jeho skupina je v Nastavení vypnutá, takže by se otevřel normálně."
+  },
+  "diagReasonBrandOff": {
+    "message": "Web „$1“ je v seznamu blokování, ale tento web jste vypnuli, takže by se otevřel normálně."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ není adresa webu. Zkuste název jako example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ je adresa IP. FitShield blokuje weby podle názvu, ne podle adresy IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "To je celá koncovka domény jako „.com“, která by blokovala příliš mnoho. Zadejte konkrétní web, například example.com."
   }
 }

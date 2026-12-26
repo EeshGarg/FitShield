@@ -1057,5 +1057,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Tidak dapat menyalin rekap. Pilih angka di atas lalu salin."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” ada di daftar blokir Anda sendiri, jadi FitShield akan menampilkan halaman blokir."
+  },
+  "diagReasonOff": {
+    "message": "“$1” ada di daftar blokir, tetapi FitShield dimatikan, jadi situs itu akan terbuka seperti biasa."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” ada di daftar blokir, tetapi berada di luar jam pemblokiran Anda, jadi situs itu akan terbuka seperti biasa."
+  },
+  "diagReasonPass": {
+    "message": "“$1” memiliki pass sementara hingga $2, jadi situs itu akan terbuka seperti biasa sampai saat itu."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” ada di daftar blokir, tetapi seluruh grupnya dimatikan di Pengaturan, jadi situs itu akan terbuka seperti biasa."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” ada di daftar blokir, tetapi Anda telah mematikan situs itu, jadi situs itu akan terbuka seperti biasa."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” bukan alamat situs web. Coba nama seperti example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” adalah alamat IP. FitShield memblokir situs berdasarkan nama, bukan alamat IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Itu adalah akhiran domain utuh seperti “.com”, yang akan memblokir terlalu banyak. Masukkan situs tertentu seperti example.com."
   }
 }

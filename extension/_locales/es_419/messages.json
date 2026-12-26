@@ -871,5 +871,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "No se pudo copiar el resumen. Selecciona las cifras de arriba y cópialas."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» está en tu propia lista de bloqueo, así que FitShield mostraría la página de bloqueo."
+  },
+  "diagReasonOff": {
+    "message": "«$1» está en la lista de bloqueo, pero FitShield está desactivado, así que se abriría normalmente."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» está en la lista de bloqueo, pero queda fuera de tus horarios de bloqueo, así que se abriría normalmente."
+  },
+  "diagReasonPass": {
+    "message": "«$1» tiene un pase temporal hasta las $2, así que hasta entonces se abriría normalmente."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» está en la lista de bloqueo, pero todo su grupo está desactivado en Configuración, así que se abriría normalmente."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» está en la lista de bloqueo, pero desactivaste ese sitio, así que se abriría normalmente."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» no es una dirección web. Prueba con un nombre como example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» es una dirección IP. FitShield bloquea sitios por nombre, no por dirección IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Eso es una terminación de dominio completa como «.com», y bloquearía muchísimo. Ingresa un sitio específico, como example.com."
   }
 }

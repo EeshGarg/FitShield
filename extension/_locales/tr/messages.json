@@ -799,5 +799,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Özet kopyalanamadı. Yukarıdaki rakamları seçip kopyalayın."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” kendi engelleme listenizde, bu yüzden FitShield engel sayfasını gösterirdi."
+  },
+  "diagReasonOff": {
+    "message": "“$1” engelleme listesinde, ancak FitShield kapalı, bu yüzden normal şekilde açılırdı."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” engelleme listesinde, ancak engelleme saatlerinizin dışında, bu yüzden normal şekilde açılırdı."
+  },
+  "diagReasonPass": {
+    "message": "“$1” için $2 saatine kadar geçici geçiş var, bu yüzden o zamana kadar normal şekilde açılırdı."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” engelleme listesinde, ancak tüm grubu Ayarlar'da kapalı, bu yüzden normal şekilde açılırdı."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” engelleme listesinde, ancak o siteyi kapattınız, bu yüzden normal şekilde açılırdı."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” bir web sitesi adresi değil. example.com gibi bir ad deneyin."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” bir IP adresi. FitShield siteleri IP adresine göre değil, ada göre engeller."
+  },
+  "customSitePublicSuffix": {
+    "message": "Bu, “.com” gibi alan adının tamamen bir uzantısı ve çok fazla şeyi engellerdi. example.com gibi belirli bir site girin."
   }
 }

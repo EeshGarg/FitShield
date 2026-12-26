@@ -802,5 +802,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Sammanfattningen kunde inte kopieras. Markera siffrorna ovan och kopiera dem."
+  },
+  "diagReasonCustom": {
+    "message": "”$1” finns på din egen blocklista, så FitShield skulle visa blockeringssidan."
+  },
+  "diagReasonOff": {
+    "message": "”$1” finns på blocklistan, men FitShield är avstängt, så den skulle öppnas som vanligt."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "”$1” finns på blocklistan, men ligger utanför dina blockeringstider, så den skulle öppnas som vanligt."
+  },
+  "diagReasonPass": {
+    "message": "”$1” har ett tillfälligt pass till $2, så den skulle öppnas som vanligt fram till dess."
+  },
+  "diagReasonCategoryOff": {
+    "message": "”$1” finns på blocklistan, men hela gruppen är avstängd i Inställningar, så den skulle öppnas som vanligt."
+  },
+  "diagReasonBrandOff": {
+    "message": "”$1” finns på blocklistan, men du har stängt av den webbplatsen, så den skulle öppnas som vanligt."
+  },
+  "diagErrorNotHostname": {
+    "message": "”$1” är inte en webbadress. Prova ett namn som example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "”$1” är en IP-adress. FitShield blockerar webbplatser efter namn, inte efter IP-adress."
+  },
+  "customSitePublicSuffix": {
+    "message": "Det är en hel domänändelse som ”.com”, vilket skulle blockera alldeles för mycket. Ange en specifik webbplats, till exempel example.com."
   }
 }

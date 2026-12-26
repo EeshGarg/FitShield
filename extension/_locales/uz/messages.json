@@ -1060,5 +1060,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Xulosani nusxalab bo‘lmadi. Yuqoridagi raqamlarni belgilab, nusxalang."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” sizning shaxsiy bloklash ro‘yxatingizda bor, shuning uchun FitShield bloklash sahifasini ko‘rsatardi."
+  },
+  "diagReasonOff": {
+    "message": "“$1” bloklash ro‘yxatida bor, lekin FitShield o‘chirilgan, shuning uchun u odatdagidek ochilardi."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” bloklash ro‘yxatida bor, lekin u bloklash soatlaringizdan tashqarida, shuning uchun odatdagidek ochilardi."
+  },
+  "diagReasonPass": {
+    "message": "“$1” uchun $2 gacha vaqtinchalik ruxsatnoma bor, shuning uchun o‘sha vaqtgacha odatdagidek ochilardi."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” bloklash ro‘yxatida bor, lekin uning butun guruhi Sozlamalarda o‘chirilgan, shuning uchun odatdagidek ochilardi."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” bloklash ro‘yxatida bor, lekin siz o‘sha saytni o‘chirgansiz, shuning uchun odatdagidek ochilardi."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” veb-sayt manzili emas. example.com kabi nomni sinab ko‘ring."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” IP manzil. FitShield saytlarni IP manzili bo‘yicha emas, nomi bo‘yicha bloklaydi."
+  },
+  "customSitePublicSuffix": {
+    "message": "Bu “.com” kabi domenning butun oxiri bo‘lib, juda ko‘p narsani bloklab qo‘yadi. example.com kabi aniq saytni kiriting."
   }
 }

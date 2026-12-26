@@ -796,5 +796,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "De samenvatting kon niet worden gekopieerd. Selecteer de cijfers hierboven en kopieer ze."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” staat op je eigen blokkeerlijst, dus FitShield zou de blokkeerpagina tonen."
+  },
+  "diagReasonOff": {
+    "message": "“$1” staat op de blokkeerlijst, maar FitShield staat uit, dus de site zou normaal openen."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” staat op de blokkeerlijst, maar valt buiten je blokkeertijden, dus de site zou normaal openen."
+  },
+  "diagReasonPass": {
+    "message": "“$1” heeft een tijdelijke pas tot $2, dus de site zou tot dan normaal openen."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” staat op de blokkeerlijst, maar de hele groep staat uit in Instellingen, dus de site zou normaal openen."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” staat op de blokkeerlijst, maar je hebt die site uitgezet, dus de site zou normaal openen."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” is geen websiteadres. Probeer een naam zoals example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” is een IP-adres. FitShield blokkeert sites op naam, niet op IP-adres."
+  },
+  "customSitePublicSuffix": {
+    "message": "Dat is een volledig domeineinde zoals “.com”, wat veel te veel zou blokkeren. Voer een specifieke site in, zoals example.com."
   }
 }

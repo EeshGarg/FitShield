@@ -802,5 +802,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Opsummeringen kunne ikke kopieres. Markér tallene ovenfor, og kopiér dem."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” er på din egen blokeringsliste, så FitShield ville vise blokeringssiden."
+  },
+  "diagReasonOff": {
+    "message": "“$1” er på blokeringslisten, men FitShield er slået fra, så den ville åbne som normalt."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” er på blokeringslisten, men den er uden for dine blokeringstider, så den ville åbne som normalt."
+  },
+  "diagReasonPass": {
+    "message": "“$1” har et midlertidigt pas indtil $2, så den ville åbne som normalt indtil da."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” er på blokeringslisten, men hele gruppen er slået fra i Indstillinger, så den ville åbne som normalt."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” er på blokeringslisten, men du har slået det websted fra, så den ville åbne som normalt."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” er ikke en webadresse. Prøv et navn som example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” er en IP-adresse. FitShield blokerer websteder efter navn, ikke efter IP-adresse."
+  },
+  "customSitePublicSuffix": {
+    "message": "Det er en hel domæneendelse som “.com”, som ville blokere alt for meget. Indtast et bestemt websted som example.com."
   }
 }

@@ -880,5 +880,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "サマリーをコピーできませんでした。上の数値を選択してコピーしてください。"
+  },
+  "diagReasonCustom": {
+    "message": "「$1」はあなた自身のブロックリストに含まれているため、FitShield がブロックページを表示します。"
+  },
+  "diagReasonOff": {
+    "message": "「$1」はブロックリストに含まれていますが、FitShield がオフのため、通常どおり開きます。"
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "「$1」はブロックリストに含まれていますが、ブロック時間外のため、通常どおり開きます。"
+  },
+  "diagReasonPass": {
+    "message": "「$1」には $2 まで一時パスがあるため、それまでは通常どおり開きます。"
+  },
+  "diagReasonCategoryOff": {
+    "message": "「$1」はブロックリストに含まれていますが、そのグループ全体が設定でオフになっているため、通常どおり開きます。"
+  },
+  "diagReasonBrandOff": {
+    "message": "「$1」はブロックリストに含まれていますが、そのサイトをオフにしているため、通常どおり開きます。"
+  },
+  "diagErrorNotHostname": {
+    "message": "「$1」はウェブサイトのアドレスではありません。example.com のような名前を試してください。"
+  },
+  "diagErrorIpAddress": {
+    "message": "「$1」は IP アドレスです。FitShield は IP アドレスではなく、名前でサイトをブロックします。"
+  },
+  "customSitePublicSuffix": {
+    "message": "これは「.com」のようなドメイン末尾全体で、ブロックする範囲が広すぎます。example.com のように特定のサイトを入力してください。"
   }
 }

@@ -1060,5 +1060,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "לא ניתן היה להעתיק את הסיכום. בחרו את המספרים שלמעלה והעתיקו אותם."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» נמצא ברשימת החסימה שלך, ולכן FitShield היה מציג את דף החסימה."
+  },
+  "diagReasonOff": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל FitShield כבוי, ולכן הוא היה נפתח כרגיל."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל הוא מחוץ לשעות החסימה שלך, ולכן הוא היה נפתח כרגיל."
+  },
+  "diagReasonPass": {
+    "message": "יש ל-«$1» כרטיס זמני עד $2, ולכן הוא היה נפתח כרגיל עד אז."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל כל הקבוצה שלו כבויה בהגדרות, ולכן הוא היה נפתח כרגיל."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל כיבית את האתר הזה, ולכן הוא היה נפתח כרגיל."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» אינו כתובת אתר. נסה שם כמו example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» היא כתובת IP. FitShield חוסם אתרים לפי שם, לא לפי כתובת IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "זו סיומת דומיין שלמה כמו «.com», והיא הייתה חוסמת הרבה יותר מדי. הזן אתר ספציפי כמו example.com."
   }
 }

@@ -802,5 +802,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Ekki tókst að afrita yfirlitið. Veldu tölurnar hér að ofan og afritaðu þær."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ er á þínum eigin lokunarlista, svo FitShield myndi sýna lokunarsíðuna."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ er á lokunarlistanum, en slökkt er á FitShield, svo það myndi opnast venjulega."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ er á lokunarlistanum, en er utan lokunartíma þíns, svo það myndi opnast venjulega."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ er með tímabundið passa til $2, svo það myndi opnast venjulega þangað til."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ er á lokunarlistanum, en slökkt er á öllum hópnum í Stillingum, svo það myndi opnast venjulega."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ er á lokunarlistanum, en þú slökktir á þeim vef, svo það myndi opnast venjulega."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ er ekki vefslóð. Prófaðu nafn eins og example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ er IP-tala. FitShield lokar á vefi eftir nafni, ekki eftir IP-tölu."
+  },
+  "customSitePublicSuffix": {
+    "message": "Þetta er heil lénsending eins og „.com“, sem myndi loka á alltof mikið. Sláðu inn tiltekinn vef eins og example.com."
   }
 }

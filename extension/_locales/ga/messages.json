@@ -802,5 +802,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Níorbh fhéidir an achoimre a chóipeáil. Roghnaigh na figiúirí thuas agus cóipeáil iad."
+  },
+  "diagReasonCustom": {
+    "message": "Tá “$1” ar do liosta blocála féin, mar sin thaispeánfadh FitShield an leathanach blocála."
+  },
+  "diagReasonOff": {
+    "message": "Tá “$1” ar an liosta blocála, ach tá FitShield múchta, mar sin d'osclódh sé go hiondúil."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Tá “$1” ar an liosta blocála, ach tá sé lasmuigh de d'uaireanta blocála, mar sin d'osclódh sé go hiondúil."
+  },
+  "diagReasonPass": {
+    "message": "Tá pas sealadach ag “$1” go dtí $2, mar sin d'osclódh sé go hiondúil go dtí sin."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Tá “$1” ar an liosta blocála, ach tá a ghrúpa iomlán múchta sna Socruithe, mar sin d'osclódh sé go hiondúil."
+  },
+  "diagReasonBrandOff": {
+    "message": "Tá “$1” ar an liosta blocála, ach mhúch tú an suíomh sin, mar sin d'osclódh sé go hiondúil."
+  },
+  "diagErrorNotHostname": {
+    "message": "Ní seoladh suímh gréasáin é “$1”. Bain triail as ainm cosúil le example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "Seoladh IP é “$1”. Blocálann FitShield suíomhanna de réir ainm, ní de réir seoladh IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Is deireadh fearainn iomlán é sin cosúil le “.com”, a bhlocálfadh i bhfad an iomarca. Cuir isteach suíomh ar leith mar example.com."
   }
 }

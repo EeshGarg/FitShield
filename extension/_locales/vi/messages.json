@@ -1063,5 +1063,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "Không thể sao chép bản tóm tắt. Hãy chọn các số liệu ở trên rồi sao chép."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” nằm trong danh sách chặn riêng của bạn, nên FitShield sẽ hiển thị trang chặn."
+  },
+  "diagReasonOff": {
+    "message": "“$1” nằm trong danh sách chặn, nhưng FitShield đang tắt, nên trang sẽ mở bình thường."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” nằm trong danh sách chặn, nhưng đang ngoài giờ chặn của bạn, nên trang sẽ mở bình thường."
+  },
+  "diagReasonPass": {
+    "message": "“$1” có thẻ tạm thời đến $2, nên cho đến lúc đó trang sẽ mở bình thường."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” nằm trong danh sách chặn, nhưng cả nhóm của nó đang tắt trong Cài đặt, nên trang sẽ mở bình thường."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” nằm trong danh sách chặn, nhưng bạn đã tắt trang đó, nên trang sẽ mở bình thường."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” không phải là địa chỉ trang web. Hãy thử một tên như example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” là địa chỉ IP. FitShield chặn trang theo tên, không phải theo địa chỉ IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Đó là toàn bộ phần đuôi miền như “.com”, sẽ chặn quá nhiều. Hãy nhập một trang cụ thể như example.com."
   }
 }

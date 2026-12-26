@@ -877,5 +877,32 @@
   },
   "popupRecapCopyFailed": {
     "message": "요약을 복사하지 못했습니다. 위의 수치를 선택해 복사하세요."
+  },
+  "diagReasonCustom": {
+    "message": "“$1”은(는) 직접 추가한 차단 목록에 있으므로 FitShield가 차단 페이지를 표시합니다."
+  },
+  "diagReasonOff": {
+    "message": "“$1”은(는) 차단 목록에 있지만 FitShield가 꺼져 있으므로 정상적으로 열립니다."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1”은(는) 차단 목록에 있지만 차단 시간 밖이므로 정상적으로 열립니다."
+  },
+  "diagReasonPass": {
+    "message": "“$1”에는 $2까지 임시 통행증이 있으므로 그때까지는 정상적으로 열립니다."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1”은(는) 차단 목록에 있지만 해당 그룹 전체가 설정에서 꺼져 있으므로 정상적으로 열립니다."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1”은(는) 차단 목록에 있지만 해당 사이트를 꺼 두었으므로 정상적으로 열립니다."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1”은(는) 웹사이트 주소가 아닙니다. example.com 같은 이름을 입력해 보세요."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1”은(는) IP 주소입니다. FitShield는 IP 주소가 아니라 이름으로 사이트를 차단합니다."
+  },
+  "customSitePublicSuffix": {
+    "message": "이것은 “.com” 같은 도메인 끝부분 전체라서 너무 많은 사이트가 차단됩니다. example.com처럼 특정 사이트를 입력하세요."
   }
 }
