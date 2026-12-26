@@ -16,7 +16,7 @@ const vm = require("node:vm");
 
 const build = require("../build.js");
 const { srcPath, buildDocument } = require("./helpers/settings-dom.js");
-const { emulateAddCustomSite } = require("./helpers/add-custom-site.js");
+const { handleCustomSiteMessage } = require("./helpers/custom-site-worker.js");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function waitFor(pred, ms = 5000) {
@@ -27,10 +27,9 @@ async function waitFor(pred, ms = 5000) {
 
 function makeProfile(initial, { latency = 0 } = {}) {
   const store = { uiLanguage: "en", ...initial };
-  const queue = { tail: Promise.resolve() };
   const tabs = [];
   const emit = (changes) => tabs.forEach((tab) => tab.listeners.forEach((fn) => fn(changes, "local")));
-  return { store, tabs, emit, latency, queue };
+  return { store, tabs, emit, latency };
 }
 
 function openTab(profile, workerState) {
@@ -43,14 +42,10 @@ function openTab(profile, workerState) {
       getManifest: () => ({ version: "0.54" }),
       sendMessage: async (m) => {
         sent.push(m);
-        const reply = typeof workerState === "function" ? workerState(m) : undefined;
-        if (m.type === "addCustomSite" && !(reply && Array.isArray(reply.customSites))) {
-          // The worker serialises each add as one read-modify-write.
-          const run = profile.queue.tail.then(() => emulateAddCustomSite(profile.store, m.domain, (o) => chrome.storage.local.set(o)));
-          profile.queue.tail = run.catch(() => {});
-          return run;
-        }
-        return reply;
+        // Custom-site messages share one serialised chain per profile, like the worker's.
+        const custom = handleCustomSiteMessage(profile.store, m, (o) => chrome.storage.local.set(o));
+        if (custom) { return custom; }
+        return typeof workerState === "function" ? workerState(m) : undefined;
       }
     },
     storage: {
@@ -157,20 +152,7 @@ test("two switches flipped in the same instant (or in two tabs) both persist",
   async () => {
     const sites = [{ domain: "a.fixture.test", enabled: true }, { domain: "b.fixture.test", enabled: true }];
     const p = makeProfile({ customSites: sites }, { latency: 5 });
-    // The worker applies each toggle as one serialised read-modify-write, as background.js does.
-    let chain = Promise.resolve();
-    const worker = (m) => {
-      if (m.type !== "setCustomSiteEnabled") return undefined;
-      const run = chain.then(async () => {
-        const sites = JSON.parse(JSON.stringify(p.store.customSites));
-        sites.forEach((x) => { if (x.domain === m.domain) x.enabled = m.enabled; });
-        await p.tabs[0].setStore({ customSites: sites });
-        return { ok: true, customSites: sites };
-      });
-      chain = run.catch(() => {});
-      return run;
-    };
-    const a = openTab(p, worker); const b = openTab(p, worker);
+    const a = openTab(p); const b = openTab(p);
     assert.ok(await waitFor(() => rowFor(a, "a.fixture.test") && rowFor(b, "b.fixture.test")));
     const ia = rowFor(a, "a.fixture.test"); ia.checked = false;
     const ib = rowFor(b, "b.fixture.test"); ib.checked = false;
