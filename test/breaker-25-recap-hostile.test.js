@@ -83,12 +83,14 @@ test("guard: DST and odd-offset zones give 7 distinct days and match the extensi
   }
 });
 
-test("guard: backwards clock (rows in the future) are ignored, not summed", async () => {
+test("guard: backwards clock: rows later than tomorrow are ignored; tomorrow's row is counted", async () => {
   process.env.TZ = "UTC";
   const { api } = await recap();
   const now = new Date("2026-03-09T10:00:00Z");
-  const hist = [{ day: "2026-03-10", interruptions: 9 }, { day: "2099-01-01", interruptions: 9 }, { day: "2026-03-09", interruptions: 1 }];
+  const hist = [{ day: "2026-03-11", interruptions: 9 }, { day: "2099-01-01", interruptions: 9 }, { day: "2026-03-09", interruptions: 1 }];
   assert.equal(api.weeklyRecap({ history: hist }, now).totals.interruptions, 1);
+  const tomorrow = [{ day: "2026-03-10", interruptions: 9 }, { day: "2026-03-09", interruptions: 1 }];
+  assert.equal(api.weeklyRecap({ history: tomorrow }, now).totals.interruptions, 10);
 });
 
 test("guard: unsorted and duplicated rows: duplicate days are summed (Kotlin sanitize rule)", async () => {
