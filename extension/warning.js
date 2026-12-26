@@ -328,11 +328,22 @@ function tOr(key, fallback, subs) {
   return fallback.replace(/\$([1-9])/g, (m, n) => (list[Number(n) - 1] == null ? "" : String(list[Number(n) - 1])));
 }
 
+// Time of day in the pinned UI language (like settings.js), else the browser's.
+const clockText = (when) => {
+  const options = { hour: "numeric", minute: "2-digit" };
+  try {
+    const language = String(FitShieldI18n.getLanguage() || "").replace(/_/g, "-");
+    return when.toLocaleTimeString(language || [], options);
+  } catch (error) {
+    return when.toLocaleTimeString([], options);
+  }
+};
+
 // "" for a time outside the Date range (a device clock set absurdly far ahead):
 // "Invalid Date" must never reach the page.
 const formatClock = (ms) => {
   const when = new Date(Number(ms) || 0);
-  return Number.isNaN(when.getTime()) ? "" : when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return Number.isNaN(when.getTime()) ? "" : clockText(when);
 };
 
 // "" when a pass is available (or no limit is set), else "daily-limit" / "cooldown".

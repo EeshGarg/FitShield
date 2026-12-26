@@ -252,7 +252,7 @@ test("popup: the pass-limit line is info only, hidden when no limit is set", () 
 async function renderPopupLine(state) {
   const document = makeLazyDocument(read("popup.html"));
   const fn = /function renderPassLimitLine\(state\) \{[\s\S]*?\n\}\n\nfunction tOrFallback[\s\S]*?\n\}\n/.exec(read("popup.js").replace(/\r\n/g, "\n"))[0];
-  const sandbox = { document, Date, Number, String, t: (k, s) => (state.__catalog && KEYS[k] ? sub(KEYS[k], s || []) : k) };
+  const sandbox = { document, Date, Number, String, clockText: clock, t: (k, s) => (state.__catalog && KEYS[k] ? sub(KEYS[k], s || []) : k) };
   vm.createContext(sandbox);
   vm.runInContext(fn + "; this.run = renderPassLimitLine;", sandbox);
   sandbox.run(state);

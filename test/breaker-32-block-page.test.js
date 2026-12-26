@@ -155,9 +155,7 @@ test("breaker-32: a null element inside substitutions must not take the whole al
   assert.equal(p.$("altPanel").hidden, false);
 });
 
-test("breaker-32: the pass-limit retry time is formatted in the pinned UI language, not the browser's", {
-  todo: "breaker-32: warning.js:335 formatClock() calls toLocaleTimeString([]) (browser locale); settings.js:581 honours the pinned language. A user who pins Arabic in an English browser sees 'Next pass available at 9:30 PM' inside Arabic text; popup.js:239 and :1031 share the gap"
-}, async () => {
+test("breaker-32: the pass-limit retry time is formatted in the pinned UI language, not the browser's", async () => {
   const calls = [];
   class SpyDate extends Date {
     toLocaleTimeString(loc, o) { calls.push(loc); return super.toLocaleTimeString(loc, o); }

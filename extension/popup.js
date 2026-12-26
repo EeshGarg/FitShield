@@ -12,6 +12,17 @@
 const t = (key, subs) =>
   (typeof FitShieldI18n !== "undefined" ? FitShieldI18n.t(key, subs) : key);
 
+// Time of day in the pinned UI language (like settings.js), else the browser's.
+function clockText(when) {
+  const options = { hour: "numeric", minute: "2-digit" };
+  try {
+    const language = String(FitShieldI18n.getLanguage() || "").replace(/_/g, "-");
+    return when.toLocaleTimeString(language || [], options);
+  } catch (error) {
+    return when.toLocaleTimeString([], options);
+  }
+}
+
 function minuteUnit(value) {
   return t(value === 1 ? "unitMinute" : "unitMinutes");
 }
@@ -236,8 +247,8 @@ function formatScheduleText(start, end) {
   endDate.setHours(endHour, endMinute, 0, 0);
 
   return t("scheduleRange", [
-    startDate.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-    endDate.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+    clockText(startDate),
+    clockText(endDate)
   ]);
 }
 
@@ -1028,7 +1039,7 @@ function renderPassLimitLine(state) {
   if (reason === "daily-limit" || reason === "cooldown") {
     const when = new Date(Number(state.nextPassAt) || 0);
     // A clock beyond the Date range gives "Invalid Date": say the sentence without a time.
-    const at = Number.isNaN(when.getTime()) ? "" : when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    const at = Number.isNaN(when.getTime()) ? "" : clockText(when);
     parts.push(reason === "daily-limit"
       ? (at ? tOrFallback("passLimitReached", "You've used today's passes. More are available at $1.", [at])
         : noTimeLimitSentence())
