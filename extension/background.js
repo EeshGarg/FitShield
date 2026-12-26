@@ -1664,12 +1664,16 @@ async function markAlternativeMade(id, options) {
     return { ok: true, preview: true };
   }
 
+  // Counted only if this id is still pending, and removed in the same step, so a
+  // repeat or an id that was never chosen cannot inflate the estimate.
+  return (await takePending(id)) ? recordEvent("alternativesMade") : { ok: true, counted: false };
+}
+
+async function takePending(id) {
   await ensureMigrated();
   const cleanId = String(id || "").slice(0, 64);
 
-  // Counted only if this id is still pending, and removed in the same step, so a
-  // repeat or an id that was never chosen cannot inflate the estimate.
-  const wasPending = await serialised(async () => {
+  return serialised(async () => {
     const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
     const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
     const rest = pending.filter((item) => item.id !== cleanId);
@@ -1677,8 +1681,15 @@ async function markAlternativeMade(id, options) {
     await storageSet({ pendingAlternatives: rest });
     return rest.length !== pending.length;
   });
+}
 
-  return wasPending ? recordEvent("alternativesMade") : { ok: true, counted: false };
+// "Not this time" in the popup: forget the pending choice, count nothing.
+async function dismissAlternative(id, options) {
+  if (options && options.preview === true) {
+    return { ok: true, removed: false, preview: true };
+  }
+
+  return { ok: true, removed: await takePending(id) };
 }
 
 // ---------------------------------------------------------------------------
@@ -2523,7 +2534,8 @@ const HANDLERS = {
   recordAlternativeShown: (message) => recordAlternativeShown(message.id, message),
   recordAlternativeSelected: (message) => recordAlternativeSelected(message.id, message),
   recordAlternativeDismissed: (message) => recordAlternativeDismissed(message.id, message),
-  markAlternativeMade: (message) => markAlternativeMade(message.id, message)
+  markAlternativeMade: (message) => markAlternativeMade(message.id, message),
+  dismissAlternative: (message) => dismissAlternative(message.id, message)
   // A "refreshBlocking" handler lived here. Nothing in the product ever sent it
   // — no page, no shim, no shipped script — while it rebuilt every rule and
   // rewrote passes and repeat history on demand. A message handler with no
@@ -2613,6 +2625,7 @@ const WEB_FORGEABLE = new Set([
   "recordAlternativeSelected",
   "recordAlternativeDismissed",
   "markAlternativeMade",
+  "dismissAlternative",
   "grantPass",
   "revokeAllPasses",
   "setPassLimits",
