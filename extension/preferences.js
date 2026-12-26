@@ -102,11 +102,24 @@
   // Shared chip control
   // ---------------------------------------------------------------------------
 
+  // Which chip in `container` has keyboard focus, by value. Every toggle
+  // rebuilds its group, and a removed element takes focus with it: without
+  // this the pressed chip vanished, focus fell to the top of a very long
+  // page, and a screen reader never heard the chip's new state.
+  function focusedValueIn(container) {
+    const active = document.activeElement;
+    if (!active || active === container || typeof container.contains !== "function" || !container.contains(active)) {
+      return null;
+    }
+    return active.dataset && typeof active.dataset.value === "string" ? active.dataset.value : null;
+  }
+
   function renderChips(container, options, isOn, onToggle) {
     if (!container) {
       return;
     }
 
+    const refocus = focusedValueIn(container);
     container.replaceChildren();
 
     options.forEach((option) => {
@@ -114,6 +127,7 @@
       button.type = "button";
       button.className = "pref-chip";
       button.textContent = option.label;
+      button.dataset.value = String(option.value);
       button.setAttribute("aria-pressed", String(isOn(option.value)));
 
       if (option.title) {
@@ -122,6 +136,10 @@
 
       button.addEventListener("click", () => onToggle(option.value));
       container.appendChild(button);
+
+      if (refocus !== null && refocus === String(option.value)) {
+        button.focus();
+      }
     });
   }
 
