@@ -938,12 +938,7 @@ async function refreshBlockingState(attempt = 0) {
   // DOMAIN — otherwise the other bucket's identical rule re-blocks the user the
   // instant they continue.
   const passCovers = (site) =>
-    !!FitShieldCore.findCoveringPass(
-      coverPasses,
-      { domain: site.domain || site.match, category: site.category },
-      now,
-      { openTabIds: tabs }
-    );
+    !!FitShieldCore.findCoveringActivePass(coverPasses, { domain: site.domain || site.match, category: site.category });
   const coveredDomains = catalog.filter(passCovers).flatMap(siteHosts);
 
   const rules = createRules(
@@ -1370,6 +1365,20 @@ function prunePassesOnChain() {
 
 // Preview mode must be able to exercise the whole flow without touching real
 // numbers, so every recording path takes the same `preview` escape hatch.
+// One "left" per block page: a double-click or retry must not inflate the total.
+const seenLeft = new Map();
+function isRepeatLeft(message, sender) {
+  if (message && message.preview === true) return false;
+  const now = Date.now();
+  const key = sender && sender.documentId ? sender.documentId : `${sender && sender.tab ? sender.tab.id : ""}|${sender && sender.url}`;
+  const at = seenLeft.get(key);
+  if (at !== undefined && (sender.documentId || now - at < 5000)) return true;
+  seenLeft.delete(key);
+  seenLeft.set(key, now);
+  if (seenLeft.size > 32) seenLeft.delete(seenLeft.keys().next().value);
+  return false;
+}
+
 async function recordEvent(event, options) {
   const opts = options && typeof options === "object" ? options : {};
 
@@ -1775,6 +1784,8 @@ async function grantPass(request) {
     // The clock high-water mark is seeded in this same write so a later
     // backward clock step can be detected while the pass lives.
     // A pending loosening counts too: the limit is still in force until it lands.
+    // A new pass replaces a live one for the same target rather than stacking.
+    const kept = live.filter((p) => !(p.scope === pass.scope && p.target === pass.target && p.tabId === pass.tabId));
     const limited =
       settings.passDailyLimit > 0 || settings.passCooldownMinutes > 0 || !!settings.passLimitPending;
     const grantedAt = Date.now();
@@ -1782,12 +1793,12 @@ async function grantPass(request) {
     await chrome.storage.local.set(
       limited
         ? {
-            passes: [...live, pass],
+            passes: [...kept, pass],
             repeatHistory,
             [CLOCK_HIGH_WATER_KEY]: grantedAt,
             [PASS_LEDGER_KEY]: FitShieldCore.appendPassLedger(stored[PASS_LEDGER_KEY], grantedAt)
           }
-        : { passes: [...live, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: grantedAt }
+        : { passes: [...kept, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: grantedAt }
     );
   });
 
@@ -2476,7 +2487,7 @@ const HANDLERS = {
   removeCustomSite: (message) => removeCustomSite(message),
   addCustomSite: (message) => addCustomSite(message),
   recordInterruption: (message) => recordEvent("interruptions", message),
-  recordLeft: (message) => recordEvent("left", message),
+  recordLeft: (message, sender) => (isRepeatLeft(message, sender) ? { ok: true, duplicate: true } : recordEvent("left", message)),
   recordBlockedBrand: (message) => recordBlockedBrand(message.meta, message),
   recordAlternativeShown: (message) => recordAlternativeShown(message.id, message),
   recordAlternativeSelected: (message) => recordAlternativeSelected(message.id, message),

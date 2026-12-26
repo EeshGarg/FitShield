@@ -184,7 +184,7 @@ test("a revoke racing a grant leaves no pass and rules that redirect the site ag
   }
 });
 
-test("50 simultaneous grants for one brand store 50 distinct passes", async () => {
+test("50 simultaneous grants for one brand leave exactly one pass (same-target grants replace) and count every grant", async () => {
   const bg = await boot({});
   const key = siteOf(bg.rules()[0]);
   const results = await Promise.all(
@@ -192,8 +192,7 @@ test("50 simultaneous grants for one brand store 50 distinct passes", async () =
   );
   await settled(bg);
   assert.equal(results.filter((r) => r.ok && r.granted).length, 50);
-  assert.equal(bg.store.passes.length, 50, "no lost update");
-  assert.equal(new Set(bg.store.passes.map((p) => p.id)).size, 50, "pass ids are unique");
+  assert.equal(bg.store.passes.length, 1, "same-target grants replace, never stack");
   assert.equal(bg.store.stats.totals.passesUsed, 50);
 });
 
@@ -384,7 +383,11 @@ test("a rejected rule update does not poison later refreshes", async () => {
 
 test("200 concurrent recordInterruption/recordLeft messages lose no update", async () => {
   const bg = await boot({});
-  await Promise.all(Array.from({ length: 200 }, (_, i) => bg.message({ type: i % 2 ? "recordInterruption" : "recordLeft" })));
+  const url = await bg.blockPageUrl();
+  // Each recordLeft comes from its own block page; one page counts one "left".
+  await Promise.all(Array.from({ length: 200 }, (_, i) => (i % 2
+    ? bg.message({ type: "recordInterruption" })
+    : bg.messageFrom({ type: "recordLeft" }, { id: "test", url, frameId: 0, documentId: "doc" + i }))));
   assert.equal(bg.store.stats.totals.interruptions, 100);
   assert.equal(bg.store.stats.totals.left, 100);
   assert.equal(bg.store.stats.history.reduce((n, d) => n + d.interruptions + d.left, 0), 200);

@@ -152,13 +152,16 @@ test("breaker-34 (a): firing the schedule alarm late (after the boundary was alr
   assert.equal(next, Core.nextScheduleBoundary(s, new Date(lateNow)));
 });
 
-test("breaker-34 (c): two overlapping passes for one site both persist, the pass alarm points at the earliest expiry, and revoke ends both", async () => {
+test("breaker-34 (c): a second pass for the same site replaces the first (no stacking), a pass for another site persists beside it, the alarm points at the earliest expiry, and revoke ends all", async () => {
   process.env.TZ = "UTC";
   const bg = loadBackground(FAST);
   await bg.listeners.startup();
   const a = await bg.message({ type: "grantPass", site: "fast-food-mcdonalds-com", presetId: "site10" });
   const b = await bg.message({ type: "grantPass", site: "fast-food-mcdonalds-com", presetId: "site10" });
   assert.ok(a.ok && b.ok);
+  assert.equal(bg.store.passes.length, 1, "same target replaces");
+  const c = await bg.message({ type: "grantPass", site: "fast-food-kfc-com", presetId: "site10" });
+  assert.ok(c.ok, JSON.stringify(c));
   assert.equal(bg.store.passes.length, 2);
   assert.equal(bg.alarms().temporaryPassExpired.when, Math.min(...bg.store.passes.map((p) => p.expiresAt)));
   assert.equal((await bg.message({ type: "revokeAllPasses" })).ok, true);
@@ -207,7 +210,7 @@ test("breaker-34 (c): findCoveringPass honours the narrowest-valid overlap: an e
 });
 
 
-test("breaker-34 (c): one blocking refresh with 150 live passes costs at most ~10x one with a single pass", { todo: "defect: refreshBlockingState calls findCoveringPass (which re-normalises the whole pass list) once per catalog site, so a refresh is O(sites x passes): ~15 ms per live pass, ~2.5 s at the 200-pass cap, on every storage change and alarm" }, async () => {
+test("breaker-34 (c): one blocking refresh with 150 live passes costs at most ~10x one with a single pass", async () => {
   process.env.TZ = "UTC";
   const now = Date.now();
   const mk = (n) => Array.from({ length: n }, (_, i) => Core.createPass({ presetId: "site10", target: `site${i}.example`, now }));

@@ -33,8 +33,8 @@ function installChrome(store, hooks) {
 }
 test.afterEach(() => { delete global.chrome; });
 
-test("breaker-34 (b): a wrapper or profile schema of Infinity (JSON 1e999) is refused like any newer format", { todo: "defect: Number.isFinite(Infinity) is false, so schema 1e999 skips the newer-format check and is re-stamped as the current schema" }, () => {
-  assert.throws(() => backup.parseBackup(WRAP({ enabled: true }, { schema: 1e999 }).replace('"schema":2', '"schema":1e999')), /newer version/);
+test("breaker-34 (b): a wrapper or profile schema of Infinity (JSON 1e999) is refused like any newer format", () => {
+  assert.throws(() => backup.parseBackup(WRAP({ enabled: true }).replace('"schema":2', '"schema":1e999')), /newer version/);
   assert.throws(() => backup.parseBackup('{"enabled":true,"schemaVersion":1e999}'), /newer version/);
 });
 
@@ -88,7 +88,7 @@ test("breaker-34 (b): numbers as strings are coerced, NaN/Infinity/negative/huge
   assert.throws(() => backup.parseBackup('{"timerSeconds":NaN}'), /valid JSON/);
 });
 
-test("breaker-34 (b): an imported schedule.until is bounded like the one the UI writes (at most the next local midnight, plus a DST day)", { todo: "defect: normalizeSchedule keeps any positive finite until, so a hand-edited or corrupt backup with until in year 2096 (or 9e15, which new Date() rejects) imports as a permanent 'Blocking everything until tomorrow' override that disables the schedule and refuses every all-scope pass" }, () => {
+test("breaker-34 (b): an imported schedule.until is bounded like the one the UI writes (at most the next local midnight, plus a DST day)", () => {
   for (const until of [4e12, 9e15, 1e300]) {
     const out = imp(JSON.stringify({ schedule: { mode: "windows", windows: [{ days: [1], start: "09:00", end: "17:00" }], until } }));
     const ceiling = Date.now() + 26 * 3600 * 1000;

@@ -94,7 +94,7 @@ test("breaker-34 (d): Back with history > 1 calls history.back() and falls to ab
   assert.equal(p.win.location.href, "about:blank");
 });
 
-test("breaker-34 (d): clicking Back twice counts ONE 'left' for the one interruption", { todo: "defect: ui.back is not guarded, so every click sends recordLeft and inflates stats.totals.left" }, async () => {
+test("breaker-34 (d): clicking Back twice counts ONE 'left' for the one interruption", { todo: "defect: ui.back is not guarded (ui-ux lane adds the page guard in warning.js); the worker side is deduped" }, async () => {
   const p = await renderWarning({ historyLength: 1 });
   p.$("back").click();
   p.$("back").click();
@@ -137,7 +137,7 @@ test("breaker-34 (d): worker side, a stale (wrong) token yields reason staleSurf
   assert.equal(bg.store.passes, undefined);
 });
 
-test("breaker-34 (d): worker side, three recordLeft messages from one block page add three to stats.totals.left", { todo: "defect: the worker has no per-page dedupe for recordLeft, so a double-click or a retry inflates the 'left' total" }, async () => {
+test("breaker-34 (d): worker side, three recordLeft messages from one block page add three to stats.totals.left", async () => {
   const bg = loadBackground({ schemaVersion: 2, enabled: true, fastFoodSitesEnabled: true, deliverySitesEnabled: true, enabledCountries: ["US"] });
   await bg.listeners.startup();
   const url = await bg.blockPageUrl();
