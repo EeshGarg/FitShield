@@ -17,6 +17,7 @@ const EXT = path.join(ROOT, "extension");
 const build = require("../build.js");
 const core = require("../extension/fitshield-core.js");
 const { stripComments } = require("./helpers/strip-comments");
+const { sentTypes } = require("./helpers/message-senders");
 
 // Every hand-authored .js the build ships, as [name, source].
 const shipped = build.FILES.map(([src, dest]) => [String(dest), src])
@@ -618,12 +619,16 @@ test("no message handler exists that no FitShield surface sends", () => {
   // not: it rebuilt every rule and rewrote passes and repeat history on demand,
   // reachable from the one FitShield page a website can cause to load, and no
   // page, shim or script anywhere sent it.
-  const senders = shipped
+  // A type counts only when it appears as a real message (test/helpers/
+  // message-senders.js), not as any string that happens to match, such as a DOM
+  // id.
+  const sent = new Set();
+  shipped
     .filter(([name]) => name !== "background.js")
-    .map(([, text]) => text)
-    .join("\n");
+    .forEach(([, text]) => sentTypes(text).forEach((type) => sent.add(type)));
+  shippedHtml.forEach(([, text]) => sentTypes(text, { html: true }).forEach((type) => sent.add(type)));
 
-  const orphans = handlers.filter((type) => !senders.includes(`"${type}"`));
+  const orphans = handlers.filter((type) => !sent.has(type));
   assert.deepEqual(orphans, [], `message handlers nothing sends: ${orphans.join(", ")}`);
 });
 
