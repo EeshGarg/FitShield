@@ -467,7 +467,7 @@ async function simulate(rng, options) {
       const now = oracleScheduleActive(model.schedule, clockMs);
       for (let t = clockMs + MIN; t < horizon; t += MIN) {
         if (oracleScheduleActive(model.schedule, t) !== now) {
-          assert.fail(`schedule changes at ${new RealDate(t).toISOString()} but the next alarm is ${alarm ? new RealDate(alarm.when).toISOString() : "absent"} (${ctx})`);
+          assert.fail(`schedule changes at ${new RealDate(t).toISOString()} but the next alarm is ${alarm ? new RealDate(alarm.when).toISOString() : "absent"}; schedule ${JSON.stringify(model.schedule)} (${ctx})`);
         }
       }
     }
@@ -606,9 +606,22 @@ async function simulate(rng, options) {
         const preset = pick(rng, ["siteDefault", "site10", "site30", "all30", "allTomorrow", "tab"]);
         const site = pick(rng, sites);
         const tabId = pick(rng, Array.from(openTabs));
+        const passesBefore = JSON.parse(JSON.stringify(bg.store.passes || []));
         const res = await bg.message({ type: "grantPass", site: customKey(site.domain), presetId: preset, tabId });
         await settle(bg);
-        dirty = false;
+        // A grant refreshes blocking state only when it commits. A refused grant
+        // (limit, or the first grant after a backward clock step, which revokes the
+        // passes first and so reports "revoked") runs no refresh, so it must not
+        // mark the state fresh. But the clock-step revoke does rewrite the passes,
+        // and the harness storage.set does not fire onChanged as the browser does,
+        // so deliver that change here exactly as the tab-closed event does.
+        if (res && res.granted) {
+          dirty = false;
+        } else if (JSON.stringify(passesBefore) !== JSON.stringify(bg.store.passes || [])) {
+          await bg.listeners.changed({ passes: { oldValue: passesBefore, newValue: bg.store.passes } }, "local");
+          await settle(bg);
+          dirty = false;
+        }
         if (res && res.granted) {
           counters.grants += 1;
           const pass = res.pass;
@@ -626,6 +639,12 @@ async function simulate(rng, options) {
             assert.equal(pass.expiresAt - clockMs, expectedMs, `${preset} granted ${(pass.expiresAt - clockMs) / MIN} min, expected ${expectedMs / MIN} (${where()})`);
           }
           assert.ok(pass.expiresAt - clockMs <= Math.max(core.MAX_PASS_DURATION_MINUTES * MIN, 720 * MIN, DAY + HOUR), `pass longer than any preset allows (${where()})`);
+          // The worker REPLACES a live pass with the same scope, target and tabId
+          // (grantPass: `kept` = live passes minus that key) and also rewrites the
+          // list from live passes only, so any older pass for the same key is gone
+          // from storage whether it was live or already dead. passesUsed still
+          // counts every grant; replacement does not refund or skip it.
+          passes = passes.filter((p) => !(p.scope === pass.scope && p.target === pass.target && p.tabId === pass.tabId));
           passes.push({
             target: pass.target,
             scope: pass.scope,
