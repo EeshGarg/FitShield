@@ -98,7 +98,6 @@ test("guard: firefoxManifest/chromeManifest never mutate the base, are idempoten
 
 test(
   "DEFECT (low, privacy-security-engineer, extension/background.js getDynamicRules ~line 605 / updateDynamicRules ~line 772): one getDynamicRules call that never calls back wedges the refresh chain, so later settings changes and passes never install",
-  { todo: "refresh path awaits an unbounded getDynamicRules; token adoption and diagnostics already bound the same call with withTimeout" },
   async () => {
     // Repro: the update-path getDynamicRules (the 2nd call; the 1st is the bounded token read) never invokes its callback (browser dropped it); the second would work.
     // Expected: a later refresh (the 15-minute safety alarm, a settings change) still installs rules.
@@ -161,7 +160,6 @@ test("guard: over the cap on a fresh install, custom sites are kept ahead of the
 
 test(
   "DEFECT (low and latent: the real cap is 5000 and the worst profile is 3000 rules, privacy-security-engineer, extension/background.js refreshBlockingState ~line 998): adding a custom site that tips the rule count over the cap is acknowledged ok but never blocked, while a fresh install of the same profile blocks it",
-  { todo: "over-cap with rules installed keeps the old set, so the newest custom site is dropped in favour of catalog brands; a fresh refresh keeps custom sites first" },
   async () => {
     // Repro: ruleCap = catalog + 1. Install, add one.example (fits), add two.example (over cap).
     // Expected: same rule set as a cold boot of the same storage (custom sites first), or the add is refused.

@@ -769,7 +769,8 @@ async function updateDynamicRules(addRules) {
     return undefined;
   }
 
-  const currentRules = await getDynamicRules();
+  // A read that never calls back must fail this refresh, not wedge the chain.
+  const currentRules = await withTimeout(getDynamicRules(), 1800, "Reading the installed rules");
 
   if (installedRuleSignature === signature && installedRulesMatch(currentRules, addRules)) {
     return undefined;
@@ -788,7 +789,8 @@ async function updateDynamicRules(addRules) {
     removeRuleIds = Array.from({ length: top }, (_, i) => i + 1);
   }
 
-  return new Promise((resolve, reject) => {
+  // Atomic in the browser: a timeout leaves the previous set, never half of a new one.
+  return withTimeout(new Promise((resolve, reject) => {
     chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules }, () => {
       if (chrome.runtime.lastError) {
         // Nothing is known about what is installed after a failure — the next
@@ -804,6 +806,10 @@ async function updateDynamicRules(addRules) {
       installedMaxRuleId = addRules.reduce((max, rule) => Math.max(max, rule.id || 0), 0);
       resolve();
     });
+  }), 10000, "Installing the rules").catch((error) => {
+    installedRuleSignature = null;
+    installedRuleCount = null;
+    throw error;
   });
 }
 
@@ -987,28 +993,15 @@ async function refreshBlockingState(attempt = 0) {
     return;
   }
 
-  // An over-cap batch is rejected whole by the browser. With rules already
-  // installed they are kept (never truncated). On a fresh install nothing would
-  // protect the user, so the highest-priority rules up to the cap are installed.
+  // An over-cap batch is rejected whole by the browser, so the rules are cut to
+  // the cap in one atomic update, the same way on a cold boot and an incremental
+  // refresh: custom sites first, then catalog priority.
   const dnr = chrome.declarativeNetRequest;
   const ruleCap =
     dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? dnr.MAX_NUMBER_OF_DYNAMIC_RULES ?? 5000;
   let capNote = "";
 
   if (rules.length > ruleCap) {
-    const fresh = (await getDynamicRules()).length === 0 && !getDynamicRules.unreadable;
-
-    if (!fresh) {
-      FS_DIAG.lastDecision = `rules NOT updated — ${rules.length} rules exceeds the browser limit of ${ruleCap}`;
-      fsError(
-        "Too many blocking rules for this browser; the previous rules were kept",
-        `${rules.length} > ${ruleCap}`
-      );
-      await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
-      return;
-    }
-
-    // Custom sites survive before catalog brands, then higher priority; stable sort.
     const mine = (rule) => rule.action.redirect.url.includes("?site=custom-");
     rules.sort((x, y) => mine(y) - mine(x) || y.priority - x.priority);
     rules.length = ruleCap;
