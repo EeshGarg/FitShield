@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Soek werf name or URL"
+    "message": "Soek werfnaam of URL"
   },
   "searchButton": {
     "message": "Soek"
@@ -799,5 +799,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Kon nie die opsomming kopieer nie. Kies die syfers hierbo en kopieer dit."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” is op jou eie blokkeerlys, so FitShield sou die blokkeerbladsy wys."
+  },
+  "diagReasonOff": {
+    "message": "“$1” is op die blokkeerlys, maar FitShield is afgeskakel, so dit sou normaal oopmaak."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” is op die blokkeerlys, maar dit is buite jou blokkeertye, so dit sou normaal oopmaak."
+  },
+  "diagReasonPass": {
+    "message": "“$1” het 'n tydelike pas tot $2, so dit sou tot dan normaal oopmaak."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” het 'n tydelike pas, so dit sou normaal oopmaak solank die pas duur."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” is op die blokkeerlys, maar sy hele groep is in Instellings afgeskakel, so dit sou normaal oopmaak."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” is op die blokkeerlys, maar jy het daardie werf afgeskakel, so dit sou normaal oopmaak."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” is nie 'n webadres nie. Probeer 'n naam soos example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” is 'n IP-adres. FitShield blokkeer werwe volgens naam, nie volgens IP-adres nie."
+  },
+  "customSitePublicSuffix": {
+    "message": "Dit is 'n hele domeinuitgang soos “.com”, wat veels te veel sou blokkeer. Voer 'n spesifieke werf in, soos example.com."
   }
 }

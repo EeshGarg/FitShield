@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Hae sivusto name or URL"
+    "message": "Hae sivuston nimeä tai URL-osoitetta"
   },
   "searchButton": {
     "message": "Hae"
@@ -802,5 +802,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Yhteenvetoa ei voitu kopioida. Valitse yllä olevat luvut ja kopioi ne."
+  },
+  "diagReasonCustom": {
+    "message": "”$1” on omalla estolistallasi, joten FitShield näyttäisi estosivun."
+  },
+  "diagReasonOff": {
+    "message": "”$1” on estolistalla, mutta FitShield on pois päältä, joten se avautuisi normaalisti."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "”$1” on estolistalla, mutta se on estoaikojesi ulkopuolella, joten se avautuisi normaalisti."
+  },
+  "diagReasonPass": {
+    "message": "Sivustolla ”$1” on väliaikainen kulkulupa kello $2 asti, joten se avautuisi siihen asti normaalisti."
+  },
+  "diagReasonPassNoTime": {
+    "message": "Sivustolla ”$1” on väliaikainen kulkulupa, joten se avautuisi normaalisti niin kauan kuin lupa on voimassa."
+  },
+  "diagReasonCategoryOff": {
+    "message": "”$1” on estolistalla, mutta sen koko ryhmä on kytketty pois päältä Asetuksissa, joten se avautuisi normaalisti."
+  },
+  "diagReasonBrandOff": {
+    "message": "”$1” on estolistalla, mutta olet kytkenyt kyseisen sivuston pois päältä, joten se avautuisi normaalisti."
+  },
+  "diagErrorNotHostname": {
+    "message": "”$1” ei ole verkkosivuston osoite. Kokeile nimeä, kuten example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "”$1” on IP-osoite. FitShield estää sivustoja nimen eikä IP-osoitteen perusteella."
+  },
+  "customSitePublicSuffix": {
+    "message": "Tämä on kokonainen verkkotunnuksen pääte, kuten ”.com”, joka estäisi aivan liikaa. Anna tietty sivusto, kuten example.com."
   }
 }

@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Kërko faqe name or URL"
+    "message": "Kërko emrin e faqes ose URL"
   },
   "searchButton": {
     "message": "Kërko"
@@ -802,5 +802,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Përmbledhja nuk u kopjua dot. Zgjidhni shifrat më sipër dhe kopjojini."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” është në listën tuaj të bllokimit, kështu që FitShield do të shfaqte faqen e bllokimit."
+  },
+  "diagReasonOff": {
+    "message": "“$1” është në listën e bllokimit, por FitShield është i çaktivizuar, kështu që do të hapej normalisht."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” është në listën e bllokimit, por është jashtë orëve tuaja të bllokimit, kështu që do të hapej normalisht."
+  },
+  "diagReasonPass": {
+    "message": "“$1” ka një leje të përkohshme deri në $2, kështu që deri atëherë do të hapej normalisht."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ka një leje të përkohshme, kështu që do të hapej normalisht sa kohë zgjat leja."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” është në listën e bllokimit, por e gjithë grupi i tij është çaktivizuar te Cilësimet, kështu që do të hapej normalisht."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” është në listën e bllokimit, por e keni çaktivizuar atë faqe, kështu që do të hapej normalisht."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” nuk është adresë faqeje interneti. Provoni një emër si example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” është adresë IP. FitShield bllokon faqet sipas emrit, jo sipas adresës IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Ky është një mbarim i plotë domeni si “.com”, që do të bllokonte shumë më tepër. Futni një faqe të veçantë si example.com."
   }
 }

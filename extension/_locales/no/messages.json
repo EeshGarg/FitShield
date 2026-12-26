@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Søk side name or URL"
+    "message": "Søk etter sidenavn eller URL"
   },
   "searchButton": {
     "message": "Søk"
@@ -802,5 +802,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Kunne ikke kopiere oppsummeringen. Marker tallene ovenfor og kopier dem."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» står på din egen blokkeringsliste, så FitShield ville vist blokkeringssiden."
+  },
+  "diagReasonOff": {
+    "message": "«$1» står på blokkeringslisten, men FitShield er slått av, så den ville åpnet seg som vanlig."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» står på blokkeringslisten, men er utenfor blokkeringstidene dine, så den ville åpnet seg som vanlig."
+  },
+  "diagReasonPass": {
+    "message": "«$1» har et midlertidig pass til $2, så den ville åpnet seg som vanlig fram til da."
+  },
+  "diagReasonPassNoTime": {
+    "message": "«$1» har et midlertidig pass, så den ville åpnet seg som vanlig mens passet varer."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» står på blokkeringslisten, men hele gruppen er slått av i Innstillinger, så den ville åpnet seg som vanlig."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» står på blokkeringslisten, men du har slått av det nettstedet, så den ville åpnet seg som vanlig."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» er ikke en nettadresse. Prøv et navn som example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» er en IP-adresse. FitShield blokkerer nettsteder etter navn, ikke etter IP-adresse."
+  },
+  "customSitePublicSuffix": {
+    "message": "Det er en hel domeneendelse som «.com», som ville blokkert alt for mye. Skriv inn et bestemt nettsted som example.com."
   }
 }

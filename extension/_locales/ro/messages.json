@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Caută site name or URL"
+    "message": "Caută numele site-ului sau URL"
   },
   "searchButton": {
     "message": "Caută"
@@ -802,5 +802,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Rezumatul nu a putut fi copiat. Selectați cifrele de mai sus și copiați-le."
+  },
+  "diagReasonCustom": {
+    "message": "„$1” se află în propria ta listă de blocare, așa că FitShield ar afișa pagina de blocare."
+  },
+  "diagReasonOff": {
+    "message": "„$1” se află în lista de blocare, dar FitShield este dezactivat, așa că s-ar deschide normal."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1” se află în lista de blocare, dar este în afara orelor tale de blocare, așa că s-ar deschide normal."
+  },
+  "diagReasonPass": {
+    "message": "„$1” are un permis temporar până la $2, așa că până atunci s-ar deschide normal."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1” are un permis temporar, așa că s-ar deschide normal cât timp permisul este valabil."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1” se află în lista de blocare, dar întregul grup este dezactivat în Setări, așa că s-ar deschide normal."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1” se află în lista de blocare, dar ai dezactivat acel site, așa că s-ar deschide normal."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1” nu este o adresă de site web. Încearcă un nume precum example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1” este o adresă IP. FitShield blochează site-urile după nume, nu după adresa IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Aceasta este o terminație de domeniu întreagă, precum „.com”, care ar bloca mult prea mult. Introdu un site anume, precum example.com."
   }
 }

@@ -333,14 +333,14 @@ transcription can go stale. If the two disagree, the tool is right — and the
 number to quote anywhere else (a store listing, a release note, a README badge)
 is the tool's, not this one's.
 
-After the honesty pass: **767 English keys across 83 locales**. No locale but
-English is complete. The other 82 (the non-English locales) sit between **30% and 45%**, median 36%,
-averaging 280 translated and 462 untranslated each — 37,922 untranslated strings
+After the honesty pass: **777 English keys across 83 locales**. No locale but
+English is complete. The other 82 (the non-English locales) sit between **33% and 47%**, median 39%,
+averaging 316 translated and 461 untranslated each — 37,817 untranslated strings
 across the corpus, every one of which renders in English. **405** of the English
 keys are translated in no locale at all: those are the strings added since the
 last translation pass, and they are the actionable half of the debt.
 
-Seven locales are lowest, at 30% — the six Cyrillic-script ones (be, bg, mk, ru,
+Seven locales are lowest, at 33% — the six Cyrillic-script ones (be, bg, mk, ru,
 sr, uk) and Greek (el) — because successive passes removed mangled
 machine-translated strings from them. That is the gap working as intended: a
 missing string reads in English, a mangled one reads as nonsense.

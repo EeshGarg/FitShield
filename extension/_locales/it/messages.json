@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Cerca sito name or URL"
+    "message": "Cerca nome del sito o URL"
   },
   "searchButton": {
     "message": "Cerca"
@@ -802,5 +802,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Impossibile copiare il riepilogo. Seleziona i numeri qui sopra e copiali."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» è nel tuo elenco di blocco personale, quindi FitShield mostrerebbe la pagina di blocco."
+  },
+  "diagReasonOff": {
+    "message": "«$1» è nell'elenco di blocco, ma FitShield è disattivato, quindi si aprirebbe normalmente."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» è nell'elenco di blocco, ma è fuori dai tuoi orari di blocco, quindi si aprirebbe normalmente."
+  },
+  "diagReasonPass": {
+    "message": "«$1» ha un pass temporaneo fino alle $2, quindi fino ad allora si aprirebbe normalmente."
+  },
+  "diagReasonPassNoTime": {
+    "message": "«$1» ha un pass temporaneo, quindi si aprirebbe normalmente finché il pass dura."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» è nell'elenco di blocco, ma l'intero gruppo è disattivato nelle Impostazioni, quindi si aprirebbe normalmente."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» è nell'elenco di blocco, ma hai disattivato quel sito, quindi si aprirebbe normalmente."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» non è un indirizzo web. Prova un nome come example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» è un indirizzo IP. FitShield blocca i siti per nome, non per indirizzo IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Questa è un'intera terminazione di dominio come «.com», che bloccherebbe decisamente troppo. Inserisci un sito specifico, come example.com."
   }
 }

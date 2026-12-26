@@ -1072,5 +1072,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Imeshindwa kunakili muhtasari. Chagua takwimu zilizo juu na uzinakili."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” iko kwenye orodha yako ya kuzuia, kwa hivyo FitShield ingeonyesha ukurasa wa kuzuia."
+  },
+  "diagReasonOff": {
+    "message": "“$1” iko kwenye orodha ya kuzuia, lakini FitShield imezimwa, kwa hivyo ingefunguka kawaida."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” iko kwenye orodha ya kuzuia, lakini iko nje ya saa zako za kuzuia, kwa hivyo ingefunguka kawaida."
+  },
+  "diagReasonPass": {
+    "message": "“$1” ina pasi ya muda hadi $2, kwa hivyo ingefunguka kawaida hadi wakati huo."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ina pasi ya muda, kwa hivyo ingefunguka kawaida wakati pasi inadumu."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” iko kwenye orodha ya kuzuia, lakini kundi lake lote limezimwa kwenye Mipangilio, kwa hivyo ingefunguka kawaida."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” iko kwenye orodha ya kuzuia, lakini ulizima tovuti hiyo, kwa hivyo ingefunguka kawaida."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” si anwani ya tovuti. Jaribu jina kama example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” ni anwani ya IP. FitShield huzuia tovuti kwa jina, si kwa anwani ya IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Hicho ni mwisho kamili wa kikoa kama “.com”, ambacho kingezuia vingi mno. Weka tovuti mahususi kama example.com."
   }
 }

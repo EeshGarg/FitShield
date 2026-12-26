@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Išči spletno mesto name or URL"
+    "message": "Išči ime spletnega mesta ali URL"
   },
   "searchButton": {
     "message": "Išči"
@@ -802,5 +802,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Povzetka ni bilo mogoče kopirati. Izberite številke zgoraj in jih kopirajte."
+  },
+  "diagReasonCustom": {
+    "message": "»$1« je na vašem lastnem seznamu blokiranja, zato bi FitShield prikazal stran za blokiranje."
+  },
+  "diagReasonOff": {
+    "message": "»$1« je na seznamu blokiranja, vendar je FitShield izklopljen, zato bi se odprl običajno."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "»$1« je na seznamu blokiranja, vendar je zunaj vaših ur blokiranja, zato bi se odprl običajno."
+  },
+  "diagReasonPass": {
+    "message": "»$1« ima začasno prepustnico do $2, zato bi se do takrat odprl običajno."
+  },
+  "diagReasonPassNoTime": {
+    "message": "»$1« ima začasno prepustnico, zato bi se, dokler prepustnica velja, odprl običajno."
+  },
+  "diagReasonCategoryOff": {
+    "message": "»$1« je na seznamu blokiranja, vendar je cela njegova skupina izklopljena v Nastavitvah, zato bi se odprl običajno."
+  },
+  "diagReasonBrandOff": {
+    "message": "»$1« je na seznamu blokiranja, vendar ste to spletno mesto izklopili, zato bi se odprlo običajno."
+  },
+  "diagErrorNotHostname": {
+    "message": "»$1« ni naslov spletnega mesta. Poskusite z imenom, kot je example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "»$1« je naslov IP. FitShield blokira spletna mesta po imenu, ne po naslovu IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "To je cel domenski konec, kot je ».com«, ki bi blokiral veliko preveč. Vnesite določeno spletno mesto, na primer example.com."
   }
 }

@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Chwilio gwefan name or URL"
+    "message": "Chwilio enw gwefan neu URL"
   },
   "searchButton": {
     "message": "Chwilio"
@@ -802,5 +802,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Methwyd copïo'r crynodeb. Dewiswch y ffigurau uchod a'u copïo."
+  },
+  "diagReasonCustom": {
+    "message": "Mae “$1” ar eich rhestr flocio eich hun, felly byddai FitShield yn dangos y dudalen flocio."
+  },
+  "diagReasonOff": {
+    "message": "Mae “$1” ar y rhestr flocio, ond mae FitShield wedi'i ddiffodd, felly byddai'n agor yn arferol."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Mae “$1” ar y rhestr flocio, ond mae y tu allan i'ch oriau blocio, felly byddai'n agor yn arferol."
+  },
+  "diagReasonPass": {
+    "message": "Mae gan “$1” docyn dros dro tan $2, felly byddai'n agor yn arferol tan hynny."
+  },
+  "diagReasonPassNoTime": {
+    "message": "Mae gan “$1” docyn dros dro, felly byddai'n agor yn arferol tra bydd y tocyn yn para."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Mae “$1” ar y rhestr flocio, ond mae ei grŵp cyfan wedi'i ddiffodd yn y Gosodiadau, felly byddai'n agor yn arferol."
+  },
+  "diagReasonBrandOff": {
+    "message": "Mae “$1” ar y rhestr flocio, ond rydych wedi diffodd y wefan honno, felly byddai'n agor yn arferol."
+  },
+  "diagErrorNotHostname": {
+    "message": "Nid yw “$1” yn gyfeiriad gwefan. Rhowch gynnig ar enw fel example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "Cyfeiriad IP yw “$1”. Mae FitShield yn blocio gwefannau yn ôl enw, nid yn ôl cyfeiriad IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Dyna ddiwedd parth cyfan fel “.com”, a fyddai'n blocio llawer gormod. Rhowch wefan benodol fel example.com."
   }
 }
