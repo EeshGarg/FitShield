@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Nuttig vir etebegrotings, laataandbestellings of werksure."
   },
+  "statusBypassActive": {
+    "message": "Tydelike pas is aktief. Blokkering hervat oor $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 afleweringswerwe enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokkeer volgens land"
+  },
+  "blockByCountryHint": {
+    "message": "Soek volgens landnaam of -kode, bv. „Verenigde” of „US”. Deur ’n land te aktiveer, word elke handelsmerk wat daar aktief is geblokkeer."
   },
   "countrySearchPlaceholder": {
     "message": "Soek lande…"

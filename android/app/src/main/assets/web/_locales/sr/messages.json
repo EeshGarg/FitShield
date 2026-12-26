@@ -74,6 +74,9 @@
   "popupCustomLabel": {
     "message": "Прилагођени сајтови"
   },
+  "statusBypassActive": {
+    "message": "Привремена пропусница је активна. Блокирање се наставља за $1."
+  },
   "warningBackButton": {
     "message": "Назад"
   },
@@ -145,6 +148,9 @@
   },
   "blockByCountryLabel": {
     "message": "Блокирај по земљи"
+  },
+  "blockByCountryHint": {
+    "message": "Претражите по називу или коду земље, нпр. „Уједињене“ или „US“. Омогућавањем земље блокира се сваки бренд активан у њој."
   },
   "countrySearchPlaceholder": {
     "message": "Претрага земље…"

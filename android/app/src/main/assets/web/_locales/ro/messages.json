@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Util pentru bugete de mese, comenzi târzii noaptea sau program de lucru."
   },
+  "statusBypassActive": {
+    "message": "Permisul temporar este activ. Blocarea se reia peste $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 site-uri de livrare enabled."
   },
@@ -120,7 +123,7 @@
     "message": "Customize Blocheazălist"
   },
   "customizeBlocklistIntro": {
-    "message": "Alege ce grupuri încorporate sunt active, activează sau dezactivează site-uri individuale și adaugă propriile domenii."
+    "message": "Alege ce grupuri încorporate se aplică, pornește sau oprește fiecare site în parte și adaugă propriile domenii."
   },
   "deliverySitesHeading": {
     "message": "Site-uri de livrare"
@@ -195,7 +198,7 @@
     "message": "Blochează după țară"
   },
   "blockByCountryHint": {
-    "message": "Caută by țară name or code, e.g. \"United\" or \"US\". Enabling a țară blocheazăs every brand active there."
+    "message": "Caută după numele sau codul țării, de ex. „Regatul” sau „US”. Activarea unei țări blochează toate mărcile care operează acolo."
   },
   "countrySearchPlaceholder": {
     "message": "Caută țări…"

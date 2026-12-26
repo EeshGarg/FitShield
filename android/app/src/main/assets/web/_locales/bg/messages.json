@@ -74,6 +74,9 @@
   "popupCustomLabel": {
     "message": "Собствени сайтове"
   },
+  "statusBypassActive": {
+    "message": "Временният пропуск е активен. Блокирането се възобновява след $1."
+  },
   "warningBackButton": {
     "message": "Назад"
   },
@@ -145,6 +148,9 @@
   },
   "blockByCountryLabel": {
     "message": "Блокиране по държава"
+  },
+  "blockByCountryHint": {
+    "message": "Търсете по име или код на държава, напр. „Съединени“ или „US“. Включването на държава блокира всяка марка, активна там."
   },
   "countrySearchPlaceholder": {
     "message": "Търсене държави…"

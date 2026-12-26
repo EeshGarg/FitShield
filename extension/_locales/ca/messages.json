@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Útil per a pressupostos de menjars, comandes de matinada o hores de feina."
   },
+  "statusBypassActive": {
+    "message": "El permís temporal és actiu. El bloqueig es reprèn d'aquí a $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 llocs de lliurament enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Bloqueja per país"
+  },
+  "blockByCountryHint": {
+    "message": "Cerca pel nom o el codi del país, p. ex. «Regne» o «US». Activar un país bloqueja totes les marques actives allà."
   },
   "countrySearchPlaceholder": {
     "message": "Cerca països…"

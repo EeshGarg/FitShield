@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Gagnlegt fyrir matarkostnaðaráætlanir, pantanir seint á kvöldin eða vinnutíma."
   },
+  "statusBypassActive": {
+    "message": "Tímabundið passi er virkt. Lokun hefst aftur eftir $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 afhendingarsíður enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Loka eftir landi"
+  },
+  "blockByCountryHint": {
+    "message": "Leitaðu eftir heiti eða kóða lands, t.d. „Bandaríkin“ eða „US“. Þegar land er virkjað er öllum vörumerkjum sem eru virk þar lokað."
   },
   "countrySearchPlaceholder": {
     "message": "Leita lönd…"

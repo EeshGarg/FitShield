@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Kasulik toidueelarvete, öiste tellimuste või tööaja jaoks."
   },
+  "statusBypassActive": {
+    "message": "Ajutine pääse on aktiivne. Blokeerimine jätkub $1 pärast."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 kohaletoimetamise saidid enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokeeri riigi järgi"
+  },
+  "blockByCountryHint": {
+    "message": "Otsi riigi nime või koodi järgi, nt „Ühend“ või „US“. Riigi lubamisel blokeeritakse kõik seal tegutsevad brändid."
   },
   "countrySearchPlaceholder": {
     "message": "Otsi riigid…"

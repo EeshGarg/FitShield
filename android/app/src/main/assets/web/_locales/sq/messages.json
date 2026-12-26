@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "E dobishme për buxhete vaktesh, porosi natën vonë ose orë pune."
   },
+  "statusBypassActive": {
+    "message": "Leja e përkohshme është aktive. Bllokimi rifillon pas $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 faqe dërgese enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blloko sipas shtetit"
+  },
+  "blockByCountryHint": {
+    "message": "Kërkoni sipas emrit ose kodit të shtetit, p.sh. „Bashkuar“ ose „US“. Aktivizimi i një shteti bllokon çdo markë aktive aty."
   },
   "countrySearchPlaceholder": {
     "message": "Kërko shtete…"

@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Yemek bütçeleri, gece geç saat siparişleri veya çalışma saatleri için kullanışlıdır."
   },
+  "statusBypassActive": {
+    "message": "Geçici geçiş etkin. Engelleme $1 sonra yeniden başlayacak."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 teslimat siteleri enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Ülkeye göre engelle"
+  },
+  "blockByCountryHint": {
+    "message": "Ülke adı veya koduyla arayın, ör. “Birleşik” veya “US”. Bir ülkeyi etkinleştirmek, orada etkin olan tüm markaları engeller."
   },
   "countrySearchPlaceholder": {
     "message": "Ara ülkeler…"

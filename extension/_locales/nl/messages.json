@@ -95,6 +95,9 @@
   "popupScheduleSubtitle": {
     "message": "Handig voor eetbudgetten, bestellingen laat op de avond of werktijden."
   },
+  "statusBypassActive": {
+    "message": "Tijdelijke pas is actief. Blokkeren wordt hervat over $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 bezorgsites enabled."
   },
@@ -187,6 +190,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokkeren op land"
+  },
+  "blockByCountryHint": {
+    "message": "Zoek op landnaam of -code, bijv. „Verenigde” of „US”. Als je een land inschakelt, worden alle merken die daar actief zijn geblokkeerd."
   },
   "countrySearchPlaceholder": {
     "message": "Zoeken landen…"

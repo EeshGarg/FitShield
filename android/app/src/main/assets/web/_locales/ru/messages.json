@@ -74,6 +74,9 @@
   "popupCustomLabel": {
     "message": "Свои сайты"
   },
+  "statusBypassActive": {
+    "message": "Временный пропуск активен. Блокировка возобновится через $1."
+  },
   "warningBackButton": {
     "message": "Назад"
   },
@@ -145,6 +148,9 @@
   },
   "blockByCountryLabel": {
     "message": "Блокировать по стране"
+  },
+  "blockByCountryHint": {
+    "message": "Ищите по названию или коду страны, например «Соединённые» или «US». Включение страны блокирует все бренды, работающие в ней."
   },
   "countrySearchPlaceholder": {
     "message": "Поиск страны…"

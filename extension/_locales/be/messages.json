@@ -74,6 +74,9 @@
   "popupCustomLabel": {
     "message": "Свае сайты"
   },
+  "statusBypassActive": {
+    "message": "Часовы пропуск актыўны. Блакіроўка аднавіцца праз $1."
+  },
   "warningBackButton": {
     "message": "Назад"
   },
@@ -145,6 +148,9 @@
   },
   "blockByCountryLabel": {
     "message": "Блакіраваць па краіне"
+  },
+  "blockByCountryHint": {
+    "message": "Шукайце па назве або коде краіны, напрыклад «Злучаныя» або «US». Уключэнне краіны блакіруе кожны брэнд, актыўны ў ёй."
   },
   "countrySearchPlaceholder": {
     "message": "Пошук краіны…"

@@ -95,6 +95,9 @@
   "popupScheduleSubtitle": {
     "message": "Útil para orçamentos de refeições, encomendas tardias ou horário de trabalho."
   },
+  "statusBypassActive": {
+    "message": "O passe temporário está ativo. O bloqueio é retomado dentro de $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 sites de entrega enabled."
   },
@@ -187,6 +190,9 @@
   },
   "blockByCountryLabel": {
     "message": "Bloquear por país"
+  },
+  "blockByCountryHint": {
+    "message": "Pesquise pelo nome ou código do país, p. ex. «Reino» ou «US». Ativar um país bloqueia todas as marcas ativas nesse país."
   },
   "countrySearchPlaceholder": {
     "message": "Pesquisar países…"

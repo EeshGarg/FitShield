@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Uporabno za proračune za obroke, pozna naročila ali delovni čas."
   },
+  "statusBypassActive": {
+    "message": "Začasna prepustnica je aktivna. Blokiranje se bo nadaljevalo čez $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 spletna mesta za dostavo enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokiraj po državi"
+  },
+  "blockByCountryHint": {
+    "message": "Iščite po imenu ali kodi države, npr. „Združene“ ali „US“. Z omogočitvijo države se blokira vsaka znamka, ki je tam dejavna."
   },
   "countrySearchPlaceholder": {
     "message": "Išči države…"

@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Przydatne przy budżetach na posiłki, nocnych zamówieniach lub w godzinach pracy."
   },
+  "statusBypassActive": {
+    "message": "Tymczasowa przepustka jest aktywna. Blokowanie wznowi się za $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 strony dostaw enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokuj według kraju"
+  },
+  "blockByCountryHint": {
+    "message": "Szukaj według nazwy lub kodu kraju, np. „Zjednoczone” lub „US”. Włączenie kraju blokuje każdą markę aktywną w tym kraju."
   },
   "countrySearchPlaceholder": {
     "message": "Szukaj kraje…"

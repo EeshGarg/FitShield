@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Užitočné pre rozpočty na jedlo, nočné objednávky alebo pracovný čas."
   },
+  "statusBypassActive": {
+    "message": "Dočasná priepustka je aktívna. Blokovanie sa obnoví o $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 doručovacie stránky enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokovať podľa krajiny"
+  },
+  "blockByCountryHint": {
+    "message": "Hľadajte podľa názvu alebo kódu krajiny, napr. „Spojené“ alebo „US“. Povolením krajiny zablokujete každú značku, ktorá v nej pôsobí."
   },
   "countrySearchPlaceholder": {
     "message": "Hľadať krajiny…"

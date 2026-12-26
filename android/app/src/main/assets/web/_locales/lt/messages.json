@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Naudinga maisto biudžetams, vėlyviems užsakymams ar darbo valandoms."
   },
+  "statusBypassActive": {
+    "message": "Laikinas leidimas aktyvus. Blokavimas bus tęsiamas po $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 pristatymo svetainės enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokuoti pagal šalį"
+  },
+  "blockByCountryHint": {
+    "message": "Ieškokite pagal šalies pavadinimą ar kodą, pvz., „Jungtin“ arba „US“. Įjungus šalį užblokuojami visi joje veikiantys prekių ženklai."
   },
   "countrySearchPlaceholder": {
     "message": "Ieškoti šalys…"

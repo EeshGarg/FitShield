@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Nyttigt til madbudgetter, bestillinger sent om natten eller arbejdstider."
   },
+  "statusBypassActive": {
+    "message": "Midlertidigt pas er aktivt. Blokeringen genoptages om $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 leveringssider enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Bloker efter land"
+  },
+  "blockByCountryHint": {
+    "message": "Søg efter landenavn eller -kode, f.eks. „Forenede“ eller „US“. Når du aktiverer et land, blokeres alle mærker, der er aktive der."
   },
   "countrySearchPlaceholder": {
     "message": "Søg lande…"

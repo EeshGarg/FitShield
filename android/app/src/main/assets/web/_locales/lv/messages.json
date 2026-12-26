@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Noderīgi ēdienu budžetiem, vēlām pasūtījumiem vai darba laikam."
   },
+  "statusBypassActive": {
+    "message": "Pagaidu caurlaide ir aktīva. Bloķēšana atsāksies pēc $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 piegādes vietnes enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Bloķēt pēc valsts"
+  },
+  "blockByCountryHint": {
+    "message": "Meklējiet pēc valsts nosaukuma vai koda, piemēram, „Apvienotie” vai „US”. Iespējojot valsti, tiek bloķēti visi tur darbojošies zīmoli."
   },
   "countrySearchPlaceholder": {
     "message": "Meklēt valstis…"

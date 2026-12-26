@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Hasznos étkezési költségvetéshez, késő esti rendelésekhez vagy munkaidőhöz."
   },
+  "statusBypassActive": {
+    "message": "Az ideiglenes belépő aktív. A blokkolás $1 múlva folytatódik."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 kiszállítási oldalak enabled."
   },
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokkolás ország szerint"
+  },
+  "blockByCountryHint": {
+    "message": "Keress az ország neve vagy kódja alapján, pl. „Egyesült” vagy „US”. Egy ország engedélyezésekor az ott működő összes márka blokkolva lesz."
   },
   "countrySearchPlaceholder": {
     "message": "Keresés országok…"

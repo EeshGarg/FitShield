@@ -104,6 +104,9 @@
   "popupScheduleSubtitle": {
     "message": "ଭୋଜନ ବଜେଟ୍, ବିଳମ୍ବିତ ରାତିର ଅର୍ଡର, କିମ୍ବା କାର୍ଯ୍ୟ ସମୟ ପାଇଁ ଉପଯୋଗୀ।"
   },
+  "statusBypassActive": {
+    "message": "ଅସ୍ଥାୟୀ ପାସ୍ ସକ୍ରିୟ ଅଛି। $1 ପରେ ଅବରୋଧ ପୁନଃଆରମ୍ଭ ହେବ।"
+  },
   "deliverySitesEnabledCount": {
     "message": "$2 ବିତରଣ ସାଇଟଗୁଡ଼ିକର $1 ସକ୍ଷମ ହୋଇଛି।"
   },

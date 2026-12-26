@@ -74,6 +74,9 @@
   "popupCustomLabel": {
     "message": "Προσαρμοσμένοι ιστότοποι"
   },
+  "statusBypassActive": {
+    "message": "Η προσωρινή άδεια είναι ενεργή. Ο αποκλεισμός συνεχίζεται σε $1."
+  },
   "warningBackButton": {
     "message": "Πίσω"
   },
@@ -145,6 +148,9 @@
   },
   "blockByCountryLabel": {
     "message": "Αποκλεισμός ανά χώρα"
+  },
+  "blockByCountryHint": {
+    "message": "Αναζητήστε με όνομα ή κωδικό χώρας, π.χ. «Ηνωμένο» ή «US». Η ενεργοποίηση μιας χώρας αποκλείει κάθε μάρκα που δραστηριοποιείται εκεί."
   },
   "countrySearchPlaceholder": {
     "message": "Αναζήτηση χώρες…"
