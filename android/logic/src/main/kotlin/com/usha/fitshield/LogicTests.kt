@@ -591,6 +591,23 @@ private fun breakerFixTests() {
 }
 
 private fun foregroundRecheckTests() {
+    check("ForegroundRecheck: a foreign overlay never drops the expiry recheck") {
+        yes(ForegroundRecheck.keepRecheckOnForeignWindow(false, false, null), "overlay")
+    }
+    check("ForegroundRecheck: a foreign Activity keeps the expiry recheck only while the unlocked app is still visible") {
+        yes(ForegroundRecheck.keepRecheckOnForeignWindow(false, true, true), "split-screen sibling")
+        yes(!ForegroundRecheck.keepRecheckOnForeignWindow(false, true, false), "app gone")
+        yes(!ForegroundRecheck.keepRecheckOnForeignWindow(false, true, null), "window list unavailable falls back to cancel")
+    }
+    check("ForegroundRecheck: any real window ends the debounce recheck") {
+        yes(!ForegroundRecheck.keepRecheckOnForeignWindow(true, true, true), "debounce activity")
+        yes(!ForegroundRecheck.keepRecheckOnForeignWindow(true, false, true), "debounce overlay")
+    }
+    check("ForegroundRecheck: the fired recheck skips only when the app is known to be off screen") {
+        yes(ForegroundRecheck.shouldReevaluate(true), "visible")
+        yes(ForegroundRecheck.shouldReevaluate(null), "unknown")
+        yes(!ForegroundRecheck.shouldReevaluate(false), "gone")
+    }
     val off = "18:00"; val end = "23:00"
     fun d(exp: Long?, sched: Boolean = false, nowMin: Int = 600, into: Long = 0L) =
         ForegroundRecheck.nextDelayMs(exp, 1_000_000L, sched, off, end, nowMin, into)

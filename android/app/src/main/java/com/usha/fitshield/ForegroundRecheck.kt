@@ -80,4 +80,25 @@ object ForegroundRecheck {
         }
         return best?.coerceIn(MIN_DELAY_MS, MAX_DELAY_MS)
     }
+
+    /**
+     * A window of ANOTHER package took focus while an app was let through. Keep the
+     * pending recheck (true) or drop it (false)?
+     *
+     * @param debounceWatch the pending recheck is the short re-entry debounce one; any real window ends it
+     * @param isActivity the foreign window is an Activity of its package (a real switch), not an overlay
+     * @param watchedVisible whether the watched app is still among the visible windows,
+     *        or null when the window list is unavailable (then today's behaviour: a real switch drops it)
+     */
+    fun keepRecheckOnForeignWindow(debounceWatch: Boolean, isActivity: Boolean, watchedVisible: Boolean?): Boolean {
+        if (debounceWatch) return false
+        if (!isActivity) return true
+        return watchedVisible == true
+    }
+
+    /**
+     * The recheck fired. False only when the window list is available and the watched
+     * app is no longer in it (nothing to block); unknown (null) re-evaluates as before.
+     */
+    fun shouldReevaluate(watchedVisible: Boolean?): Boolean = watchedVisible != false
 }

@@ -4,8 +4,8 @@
  *
  * There is no JDK here, so the Kotlin cannot be executed; these assertions read
  * the source and are weaker than behaviour tests. They pin invariants a
- * refactor could silently drop. One reproduced-by-reading gap is marked todo; it
- * has NOT been confirmed on a device.
+ * refactor could silently drop. The split-screen recheck gap is fixed and pinned below; it has NOT been
+ * confirmed on a device.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -59,11 +59,17 @@ test("guard: blocking matches the package NAME only, so a clone, work-profile co
   assert.doesNotMatch(svc, /userId|UserHandle|myUserId/);
 });
 
-test("an unlocked app in one split-screen pane keeps its unlock-expiry recheck when another pane's activity takes focus", {
-  todo: "breaker-31 (source-read, NOT confirmed on a device; no JDK here): FitShieldAccessibilityService.kt onAccessibilityEvent, RESET branch (~line 183): any window of another package that resolves to an Activity calls cancelRecheck(), which clears `watched` and the pending unlock-expiry Runnable. In split-screen or picture-in-picture the blocked app can still be visible in its pane, so after the unlock expires nothing re-evaluates it until that app emits a new window-state event"
-}, () => {
+test("an unlocked app in one split-screen pane keeps its unlock-expiry recheck when another pane's activity takes focus", () => {
   const svc = read("FitShieldAccessibilityService.kt");
-  // Expected: the RESET branch must not cancel an unlock-expiry recheck for a window that can coexist (multi-window).
   const reset = svc.slice(svc.indexOf("Action.RESET"), svc.indexOf("Action.INTERVENE ->"));
+  // The RESET branch must not cancel on "is an activity" alone; the decision is the pure,
+  // LogicTests-covered ForegroundRecheck.keepRecheckOnForeignWindow, fed by the visible windows.
   assert.doesNotMatch(reset, /isActivityWindow\(pkg[\s\S]*cancelRecheck\(\)/);
+  assert.match(reset, /!keepRecheckOnForeignWindow\([\s\S]*cancelRecheck\(\)/);
+  assert.match(svc, /ForegroundRecheck\.keepRecheckOnForeignWindow\(debounceWatch, isActivity, visible\)/);
+  const fired = svc.match(/private fun recheckForeground[\s\S]*?\n    }\n/)[0];
+  assert.match(fired, /ForegroundRecheck\.shouldReevaluate\(watchedVisible\(brand\)\)/);
+  // No new capability: window content stays unreadable, so an unavailable window list falls back to cancelling.
+  assert.match(svc, /windows\.orEmpty\(\)/);
+  assert.match(svc, /if \(out\.isEmpty\(\)\) null else out/);
 });

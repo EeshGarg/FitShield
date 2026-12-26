@@ -13,6 +13,7 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 
 /**
  * App-blocking AccessibilityService. Detects when a blocked food-delivery /
@@ -121,6 +122,31 @@ class FitShieldAccessibilityService : AccessibilityService() {
         return isActivity
     }
 
+    // Packages of the windows on screen right now, or null when that cannot be known.
+    // getWindows() needs canRetrieveWindowContent + flagRetrieveInteractiveWindows, which this
+    // service deliberately does not declare (it cannot read screen content), so on the shipped
+    // config the list is empty and every caller falls back to the plain behaviour.
+    @Suppress("DEPRECATION")
+    private fun visiblePackages(): Set<String>? = runCatching {
+        val out = HashSet<String>()
+        for (w in windows.orEmpty()) {
+            val root: AccessibilityNodeInfo? = w.root
+            root?.packageName?.toString()?.let { out.add(it) }
+            runCatching { root?.recycle() }
+        }
+        if (out.isEmpty()) null else out
+    }.getOrNull()
+
+    private fun watchedVisible(brand: PackageBlocklist.Brand): Boolean? = visiblePackages()?.contains(brand.packageId)
+
+    /** A foreign window took focus: should the pending unlock-expiry recheck survive it? */
+    private fun keepRecheckOnForeignWindow(pkg: String?, cls: String?): Boolean {
+        val brand = watched ?: return false
+        val isActivity = pkg != null && isActivityWindow(pkg, cls)
+        val visible = if (isActivity && !debounceWatch) watchedVisible(brand) else null
+        return ForegroundRecheck.keepRecheckOnForeignWindow(debounceWatch, isActivity, visible)
+    }
+
     private var matcherTries = 0
     private var matcherTriedAt = 0L
 
@@ -140,6 +166,8 @@ class FitShieldAccessibilityService : AccessibilityService() {
         // re-runs this when the user returns.
         val pm = getSystemService(POWER_SERVICE) as? android.os.PowerManager
         if (pm != null && !pm.isInteractive) return
+        // Split-screen / picture-in-picture: the unlocked app may no longer be on screen at all.
+        if (!ForegroundRecheck.shouldReevaluate(watchedVisible(brand))) { watched = null; debounceWatch = false; return }
         watched = null
         debounceWatch = false
         if (AppBlockPolicy.shouldBlock(this, brand)) {
@@ -210,7 +238,7 @@ class FitShieldAccessibilityService : AccessibilityService() {
                 // unlocked app is still in front, so it must not cancel the unlock-expiry
                 // recheck; that re-verifies the wall clock at fire time. A pending debounce
                 // recheck is about one switch, so any real window ends it.
-                if (debounceWatch || (pkg != null && isActivityWindow(pkg, event.className?.toString()))) cancelRecheck()
+                if (!keepRecheckOnForeignWindow(pkg, event.className?.toString())) cancelRecheck()
                 return
             }
             ForegroundEventFilter.Action.INTERVENE -> {}
