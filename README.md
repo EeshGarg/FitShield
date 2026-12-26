@@ -20,7 +20,7 @@ Welcome to FitShield 1.0 — a browser extension that helps you stay mindful of 
 6. Scheduled blocking hours (synced to your device's time settings).
 7. At-home recipe suggestions on the block screen — 88 alternatives, 46 full recipes and 42 quick fixes.
 8. Private, on-device stats — blocked visits, estimated money saved, and your most blocked sites, categories, and countries. Only aggregate counts are stored; no URLs or browsing history.
-9. Export & import all your data and settings as one local JSON file (settings, stats, layout, favorites, and preferences).
+9. Export & import your settings as one local JSON file, optionally encrypted with a passphrase (extension and Android), plus a spreadsheet (CSV) export of your stats history and custom sites from the extension.
 10. 83 display languages with a searchable picker.
 11. Full color and theme customization (system / light / dark).
 

@@ -115,7 +115,7 @@ Open the popup and choose Settings, or use your browser's extension options.
 | **Country and category blocking** | Block whole groups of brands by where they operate or what they serve (21 categories). |
 | **Language** | 83 display languages with a search box. |
 | **Theme** | System, light or dark, plus your own colors, corner radius and popup width. |
-| **Backup and restore** | Export everything to one JSON file; import it elsewhere. |
+| **Backup and restore** | Export your settings to one JSON file, optionally encrypted with a passphrase; import it elsewhere. Stats history and custom sites can also be exported as CSV spreadsheets. |
 | **Reset and data** | Reset blocking, appearance or preferences separately, or factory reset. |
 
 There is no domain "always allow" list in the extension. To stop a single site
@@ -153,7 +153,7 @@ at all.
 - FitShield never sends your data anywhere. The extension makes no network calls of its own and the Android app cannot connect to the internet.
 - No account, no analytics, no ads.
 - Stats are counts stored on your device. They are not tied to URLs or history.
-- Your settings are yours: export them to a file, or wipe them with a reset.
+- Your settings are yours: export them to a file (optionally encrypted with a passphrase FitShield never stores), or wipe them with a reset.
 - The extension asks only for the browser permissions `storage`, `declarativeNetRequest` and `alarms`.
 
 ## FAQ and troubleshooting
@@ -168,9 +168,9 @@ at all.
 
 **Can I skip the countdown?** No. The timer is the point. You can shorten it in Settings (Light friction), but you can't remove it.
 
-**How do I export my settings?** Settings, Backup and restore, Export. Import the file on another browser or after a reinstall. On Android the same buttons are at the bottom of the app.
+**How do I export my settings?** Settings, Backup and restore, Export. You can tick "Encrypt this backup with a passphrase"; FitShield cannot recover a lost passphrase. Import the file on another browser or after a reinstall; an encrypted file asks for its passphrase. On Android the same buttons are at the bottom of the app.
 
-**Will a reset delete my stats?** Reset statistics & estimates clears them (and your favorites); Reset blocking settings and Reset appearance keep them. Factory reset clears everything.
+**Will a reset delete my stats?** Reset statistics & estimates clears them (and your favorites); Reset blocking settings and Reset appearance keep them (a reset of blocking settings also leaves any pass limit in force until your next local midnight). Factory reset erases your settings, custom sites, stats and theme, but if you had set a daily pass limit or cooldown it stays in force until your next local midnight (it then returns to off), and today's pass count is kept, so a reset is not a way past the limit.
 
 ## Reporting a problem
 

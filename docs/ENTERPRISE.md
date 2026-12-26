@@ -173,7 +173,9 @@ preferences on Android ([`STORAGE.md`](STORAGE.md)). Android sets
 `allowBackup="false"` in `AndroidManifest.xml`, so the system backup does not
 copy it.
 
-A FitShield backup is a JSON file the user exports from Settings. It contains
+A FitShield backup is a JSON file the user exports from Settings, optionally
+encrypted with a passphrase the user chooses (never stored; format in
+[`STORAGE.md`](STORAGE.md#encrypted-backups)). It contains
 only the keys allowed in `DURABLE_KEYS` in `extension/backup.js`: blocking
 settings, schedule, custom sites and alternatives and similar durable choices.
 It does not contain active passes or the pass ledger. Import is validated

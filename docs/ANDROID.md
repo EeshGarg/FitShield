@@ -113,8 +113,9 @@ platform are the two boundaries; UI code targets those names, not raw APIs.
   midnight (`PassLimitChange.kt`), whether it comes from the settings page, the
   bridge or an imported backup, and a cooldown carries across midnight. The page
   cannot write `passLimitPending`. Residual limits: the master app-blocking
-  switch stays an immediate escape hatch, the factory reset turns the limits off
-  but keeps the ledger, moving the clock forward past midnight applies a pending
+  switch stays an immediate escape hatch, the factory reset (and "Reset
+  settings") records the reset to 0/0 as a loosening, so the limits in force
+  stay until the next local midnight and the ledger is kept, moving the clock forward past midnight applies a pending
   loosening early, and a backward step of more than 72 hours refunds the count.
 - Unlocks are anchored to the monotonic clock within a boot, so a small backward
   wall-clock step cannot stretch one. After a reboot the wall clock is used, and
@@ -223,7 +224,8 @@ dashboard says so rather than failing silently.
   consent timestamp and device-local keys are never exported. Import validates
   every key against one canonical table (`SettingsSchema.kt`): unknown keys are
   dropped and a wrong-type or out-of-range value is rejected per key (the device
-  keeps its current value). The file is read at most 2 MB (the extension's cap);
+  keeps its current value). A plain file is read at most 2 MB (the extension's
+  cap); an encrypted backup envelope (below) may be up to 4 MiB;
   nested values are limited to depth 8, 20,000 nodes and 2,000-character strings
   (a field over a limit is rejected whole); control and bidirectional-override
   characters are stripped; prototype-pollution keys are dropped; at most 500
@@ -236,6 +238,16 @@ dashboard says so rather than failing silently.
   `appassets.androidplatform.net/assets/` origin (`WebViewSecurity.kt`). Save,
   export, import and open-settings failures are reported to the page (and as a
   toast when the page cannot show them), never swallowed.
+- **Encrypted backups.** Export has an "Encrypt this backup with a passphrase"
+  option that writes `fitshield-settings-encrypted.json`, and import accepts
+  both plain files and the extension's encrypted ones (`BackupCrypto.kt`,
+  `BackupEnvelope.kt`; the format is in [STORAGE.md](STORAGE.md#encrypted-backups)).
+  An encrypted envelope may be up to 4 MiB (`BackupSizes.kt`), because base64
+  inflates the ciphertext of a plaintext that is itself within 2 MiB. Key
+  derivation and decryption run off the main thread on their own executor, and
+  a held encrypted file is dropped when the page navigates or the app stops. The
+  passphrase is never stored. After decryption the ordinary import validation
+  above applies unchanged. There is no CSV export on Android.
 - **Restricted setting (Android 13+).** An app installed outside Google Play has
   its accessibility toggle greyed out until the user allows restricted settings
   in the app's info screen. The dashboard shows step-by-step help for exactly
