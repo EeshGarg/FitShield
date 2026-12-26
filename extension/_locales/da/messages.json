@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Søg efter webstedsnavn eller URL"
+  },
   "searchButton": {
     "message": "Søg"
   },

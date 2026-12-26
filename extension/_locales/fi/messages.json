@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Hae sivuston nimeä tai URL-osoitetta"
+  },
   "searchButton": {
     "message": "Hae"
   },

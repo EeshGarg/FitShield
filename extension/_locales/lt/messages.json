@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Ieškoti svetainės pavadinimo arba URL"
+  },
   "searchButton": {
     "message": "Ieškoti"
   },

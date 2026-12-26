@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Cerca nome del sito o URL"
+  },
   "searchButton": {
     "message": "Cerca"
   },

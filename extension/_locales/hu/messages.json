@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Oldal nevének vagy URL-jének keresése"
+  },
   "searchButton": {
     "message": "Keresés"
   },

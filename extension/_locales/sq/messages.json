@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Kërko emrin e faqes ose URL"
+  },
   "searchButton": {
     "message": "Kërko"
   },

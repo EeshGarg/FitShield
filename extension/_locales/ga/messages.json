@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Cuardaigh ainm suímh nó URL"
+  },
   "searchButton": {
     "message": "Cuardaigh"
   },

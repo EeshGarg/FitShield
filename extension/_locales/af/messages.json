@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Soek werfnaam of URL"
+  },
   "searchButton": {
     "message": "Soek"
   },

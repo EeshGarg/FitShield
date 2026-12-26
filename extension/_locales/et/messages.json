@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Otsi saidi nime või URL-i"
+  },
   "searchButton": {
     "message": "Otsi"
   },

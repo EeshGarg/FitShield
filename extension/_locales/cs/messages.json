@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Hledat název webu nebo URL"
+  },
   "searchButton": {
     "message": "Hledat"
   },

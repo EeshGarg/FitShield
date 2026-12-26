@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Site adı veya URL ara"
+  },
   "searchButton": {
     "message": "Ara"
   },

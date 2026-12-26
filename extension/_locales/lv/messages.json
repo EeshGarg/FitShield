@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Meklēt vietnes nosaukumu vai URL"
+  },
   "searchButton": {
     "message": "Meklēt"
   },

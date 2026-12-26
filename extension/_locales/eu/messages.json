@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Bilatu guneko izena edo URLa"
+  },
   "searchButton": {
     "message": "Bilatu"
   },

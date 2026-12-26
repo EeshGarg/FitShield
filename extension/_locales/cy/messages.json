@@ -5,6 +5,9 @@
   "actionTitle": {
     "message": "FitShield"
   },
+  "searchSitePlaceholder": {
+    "message": "Chwilio enw gwefan neu URL"
+  },
   "searchButton": {
     "message": "Chwilio"
   },
