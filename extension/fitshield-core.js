@@ -1564,11 +1564,26 @@
   // IMPORT silently replaced every custom blocked domain with [] and reported
   // success. Anything readSettings does not know about, a backup loses.
 
-  function normalizeCustomDomainValue(value) {
+  // Multi-label public suffixes (the common ccTLD second levels). A rule for one
+  // would redirect every site under it ("co.uk" blocks all of *.co.uk), so a bare
+  // suffix is refused as custom-site input. Single-label TLDs never pass (>= 2 labels).
+  const PUBLIC_SUFFIXES = new Set(
+    ("co.uk org.uk ac.uk gov.uk me.uk net.uk ltd.uk plc.uk sch.uk com.au net.au org.au edu.au gov.au co.nz org.nz net.nz " +
+      "co.jp ne.jp or.jp ac.jp go.jp co.kr or.kr ne.kr com.br net.br org.br com.mx com.ar com.co com.tw com.hk com.sg " +
+      "com.my com.ph com.tr com.cn net.cn org.cn gov.cn co.in net.in org.in co.id co.th in.th co.za org.za co.il com.eg " +
+      "com.sa co.ke com.ng com.pk com.vn com.ua com.ru co.ve com.ve com.pe com.uy com.do com.gt com.sv com.hn com.ni " +
+      "com.pa com.ec com.bo com.py co.cr co.ao com.lb com.qa com.kw com.bd com.np com.lk com.kh com.la com.mm com.ge " +
+      "co.ug co.tz com.ar com.cy com.gr com.pt com.es com.fr com.de com.it co.at or.at co.hu co.ma co.zw co.bw com.gh " +
+      "com.et com.jo com.om com.bh com.mt com.mk com.ba com.al com.ee com.lv com.lt com.by com.kz com.uz com.az com.am").split(" ")
+  );
+
+  // Why a custom-site entry was refused, for the UI: "empty", "invalid" or
+  // "public-suffix"; { domain } when it is accepted.
+  function parseCustomDomain(value) {
     const text = str(value == null ? "" : value).trim().toLowerCase();
 
     if (!text) {
-      return "";
+      return { reason: "empty" };
     }
 
     // Accept a pasted URL as well as a bare domain.
@@ -1593,7 +1608,7 @@
       try {
         host = stripHost(new URL(`http://${host}`).hostname);
       } catch (error) {
-        return "";
+        return { reason: "invalid" };
       }
     }
 
@@ -1602,22 +1617,28 @@
     // as "xn--a.xn--b" while keeping valid "xn--bcher-kva.example").
     try {
       if (new URL(`http://${host}/`).hostname !== host) {
-        return "";
+        return { reason: "invalid" };
       }
     } catch (error) {
-      return "";
+      return { reason: "invalid" };
     }
 
     if (host.length > 253) {
-      return "";
+      return { reason: "invalid" };
     }
 
     const labels = host.split(".");
     const validLabels = labels.every((label) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
 
-    return validLabels && labels.length >= 2 && /^[a-z]{2,}$|^xn--[a-z0-9-]+$/.test(labels[labels.length - 1])
-      ? host
-      : "";
+    if (!(validLabels && labels.length >= 2 && /^[a-z]{2,}$|^xn--[a-z0-9-]+$/.test(labels[labels.length - 1]))) {
+      return { reason: "invalid" };
+    }
+
+    return PUBLIC_SUFFIXES.has(host) ? { reason: "public-suffix" } : { domain: host };
+  }
+
+  function normalizeCustomDomainValue(value) {
+    return parseCustomDomain(value).domain || "";
   }
 
   function normalizeCustomSites(value) {
@@ -2733,6 +2754,7 @@
     scheduleToLegacy,
     scheduleIsFlatExpressible,
     normalizeCustomSites,
+    parseCustomDomain,
     evaluateSchedule,
     scheduleOverrideActive,
     nextScheduleBoundary,

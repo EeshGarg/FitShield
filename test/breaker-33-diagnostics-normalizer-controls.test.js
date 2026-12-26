@@ -100,11 +100,15 @@ test("guard: lookalike spellings of one host (fullwidth, ideographic dot, soft h
 });
 
 test("a bare public suffix pasted as a custom site is refused (it would block every site under it)",
-  { todo: "breaker-33: fitshield-core.js normalizeCustomSites (and so Settings, popup quick add, import and the worker) accepts 'co.uk', 'com.au', 'co.jp'; the resulting requestDomains rule redirects every *.co.uk site, and the UI answers 'Added to blocklist'" },
   () => {
-    for (const v of ["co.uk", "com.au", "co.jp", "com.br", "org.uk"]) {
+    for (const v of ["co.uk", "com.au", "co.jp", "com.br", "org.uk", "https://www.co.uk/", "CO.UK."]) {
       assert.deepEqual(core.normalizeCustomSites([{ domain: v, enabled: true }]), [], v);
+      assert.equal(core.parseCustomDomain(v).reason, "public-suffix", v);
     }
+    assert.equal(core.parseCustomDomain("com").reason, "invalid");
+    assert.equal(core.parseCustomDomain("").reason, "empty");
+    assert.equal(core.parseCustomDomain("shop.co.uk").domain, "shop.co.uk");
+    assert.deepEqual(core.normalizeCustomSites([{ domain: "bbc.co.uk", enabled: true }]).map((s) => s.domain), ["bbc.co.uk"]);
   });
 
 // ---------------------------------------------------------------------------
