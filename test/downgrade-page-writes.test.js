@@ -81,7 +81,7 @@ test("welcome-page import onto a newer profile keeps unknown fields", async () =
 
 test("no page script writes stats, customSites or passes straight to storage", () => {
   const files = ["settings.js", "popup.js", "warning.js", "welcome.js", "whats-new.js", "diagnostics.js"];
-  const bad = /storage\.local\.set\(\s*\{[^}]*\b(stats|customSites|passes)\b\s*[:,}]/;
+  const bad = /storage\.local\.set\(\s*\{[^}]*\b(stats|customSites|passes|pendingAlternatives)\b\s*[:,}]/;
   for (const f of files) {
     const src = fs.readFileSync(path.join(ext, f), "utf8");
     assert.ok(!bad.test(src), f + " writes a record key directly");
@@ -89,6 +89,6 @@ test("no page script writes stats, customSites or passes straight to storage", (
   const web = path.join(__dirname, "..", "android", "app", "src", "main", "assets", "web");
   for (const f of ["app.js", "block.js", "theme.js"]) {
     const src = fs.readFileSync(path.join(web, f), "utf8");
-    assert.ok(!/storage\.set\(\s*\{[^}]*\b(stats|customSites|passes)\b\s*[:,}]/.test(src), f + " writes a record key directly");
+    assert.ok(!/storage\.set\(\s*\{[^}]*\b(stats|customSites|passes|pendingAlternatives)\b\s*[:,}]/.test(src), f + " writes a record key directly");
   }
 });
