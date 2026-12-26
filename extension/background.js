@@ -688,6 +688,8 @@ async function ensureBlockPageToken() {
 // each of which Chrome persists to disk and re-indexes in the matcher.
 let installedRuleSignature = null;
 let installedRuleCount = null;
+// Highest id ever installed by this worker; the unreadable-list fallback clears up to it.
+let installedMaxRuleId = 0;
 // Set by the safety alarm and onStartup: the next update asks the browser what
 // is installed before trusting the cache. Ordinary refreshes (every settings
 // change) keep the cache and add no read; the 15-minute alarm bounds how long
@@ -724,7 +726,11 @@ async function updateDynamicRules(addRules) {
   if (getDynamicRules.unreadable) {
     // Unknown contents: remove every id the old or new set could use (missing ids are ignored).
     const dnr = chrome.declarativeNetRequest;
-    const top = Math.max(installedRuleCount ?? dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? 5000, addRules.length);
+    const top = Math.max(
+      installedRuleCount ?? dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? 5000,
+      installedMaxRuleId,
+      addRules.length
+    );
     removeRuleIds = Array.from({ length: top }, (_, i) => i + 1);
   }
 
@@ -741,6 +747,7 @@ async function updateDynamicRules(addRules) {
 
       installedRuleSignature = signature;
       installedRuleCount = addRules.length;
+      installedMaxRuleId = addRules.reduce((max, rule) => Math.max(max, rule.id || 0), 0);
       resolve();
     });
   });
@@ -956,6 +963,8 @@ async function refreshBlockingState(attempt = 0) {
     const mine = (rule) => rule.action.redirect.url.includes("?site=custom-");
     rules.sort((x, y) => mine(y) - mine(x) || y.priority - x.priority);
     rules.length = ruleCap;
+    // Ids were assigned before the sort and cut; renumber so installed ids are dense 1..n.
+    rules.forEach((rule, index) => { rule.id = index + 1; });
     capNote = ` (browser limit ${ruleCap}: lower-priority rules left out)`;
   }
 

@@ -3,7 +3,7 @@
  * breaker-31 (b): the declarativeNetRequest rule build in background.js, driven
  * through the real worker (test/helpers/background-harness.js).
  *
- * Reproduced defect is marked { todo }. Guards assert invariants that hold.
+ * Guards assert invariants that hold.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -37,18 +37,17 @@ function makeListUnreadable(bg) {
   };
 }
 
-test("breaker-31: after an over-cap fresh install, an unreadable rule list leaves stale high-id rules installed", {
-  todo: "breaker-31: background.js buildRules assigns ids over the FULL catalog before the over-cap sort/truncate (rules.map index+1, ~line 548; truncation ~line 940), so a capped install holds ids up to 2502 with only 100 rules; updateDynamicRules' unreadable fallback (~line 727) removes only 1..max(installedRuleCount, addRules.length) = 1..100, leaving ids 2501/2502 (custom sites) installed after the user removed them"
-}, async () => {
+test("breaker-31: after an over-cap fresh install, ids are dense and an unreadable rule list leaves no stale rule", async () => {
   const bg = await boot({ customSites: ["mine.example", "two.example"] }, { ruleCap: 100 });
   const installed = bg.rules().map((r) => r.id);
   assert.equal(installed.length, 100);
+  assert.equal(JSON.stringify([...installed].sort((x, y) => x - y)), JSON.stringify(Array.from({ length: 100 }, (_, i) => i + 1)), "ids dense after truncation");
   makeListUnreadable(bg);
   await bg.evalIn("verifyInstalledRules = true");
   await bg.changeStorage({ deliverySitesEnabled: false, fastFoodSitesEnabled: false, customSites: ["mine.example"] });
   const call = bg.updateCalls().at(-1);
   const missed = installed.filter((id) => !call.removeRuleIds.includes(id));
-  assert.deepEqual(missed, [], "every previously installed id must be removed when the list is unreadable");
+  assert.equal(missed.length, 0, "every previously installed id must be removed when the list is unreadable");
 });
 
 test("guard: over-cap fresh install keeps custom sites first and never exceeds the cap; ids stay unique", async () => {
