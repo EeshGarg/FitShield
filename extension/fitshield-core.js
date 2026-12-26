@@ -2459,7 +2459,11 @@
   const MIGRATIONS = [[1, migrateV1toV2]];
 
   function storedVersion(state) {
-    const version = num(safeObject(state)[SCHEMA_KEY]);
+    // Only a finite number (or a canonical digit string such as "7", which round
+    // 10 pins as future) is a version. Number() would also read "0x10", " 7 ",
+    // "1e3" and [5] as versions, masking an unmigrated legacy profile.
+    const raw = safeObject(state)[SCHEMA_KEY];
+    const version = typeof raw === "number" || (typeof raw === "string" && /^[1-9]\d{0,8}$/.test(raw)) ? Number(raw) : NaN;
     // A finite version at or past ours (including a fractional 3.5) belongs to a
     // newer build and is reported as-is so nothing downgrades its stamp.
     if (Number.isFinite(version) && version >= SCHEMA_VERSION) {

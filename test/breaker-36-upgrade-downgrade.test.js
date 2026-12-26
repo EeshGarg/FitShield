@@ -239,7 +239,6 @@ test(
 
 test(
   "DEFECT (low, privacy-security-engineer, extension/fitshield-core.js storedVersion ~line 2430): a non-numeric schema stamp that coerces to a number masks an unmigrated legacy profile",
-  { todo: "storedVersion coerces strings and arrays with Number(): \"0x10\", \" 7 \", \"1e3\", [5] read as future versions, so migration is skipped and legacy counters never carry over" },
   () => {
     // Repro: core.migrateState({ schemaVersion: "0x10", blockedVisits: 4 }) -> changed:false, to:16.
     // Expected: only a finite number is a version (r10 says junk stamps are treated as v1), so the
