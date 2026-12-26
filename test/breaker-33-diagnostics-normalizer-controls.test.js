@@ -1,0 +1,124 @@
+"use strict";
+/**
+ * breaker-33: the diagnostics "test a domain" answer against the real worker,
+ * the custom-site normalizer on suffix-only input, and a dead-control audit of
+ * the Settings, popup and diagnostics buttons. `todo` = reproduced defect.
+ */
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const core = require("../extension/fitshield-core.js");
+const { loadBackground } = require("./helpers/background-harness.js");
+
+const EXT = path.join(__dirname, "..", "extension");
+const read = (f) => fs.readFileSync(path.join(EXT, f), "utf8");
+
+async function diagnose(store, domain) {
+  const bg = loadBackground(store);
+  await bg.context.queueRefreshBlockingState();
+  const r = await bg.message({ type: "getDiagnostics", domain });
+  return { r, bg };
+}
+const hasRuleFor = (bg, host) => bg.rules().some((rule) => JSON.stringify(rule).includes(host));
+
+test("guard: hostile test-a-domain input never throws, always names a host or an error, and a 1 MB string answers quickly", async () => {
+  const bg = loadBackground({});
+  await bg.context.queueRefreshBlockingState();
+  const inputs = [
+    "a".repeat(1 << 20), "x.".repeat(50000) + "com", "\u0000", "doordash.com\u0000.evil.com", "\u202edoordash.com",
+    "http://[::1]:99999/", "http://%zz", "😀.com", "doordash。com", "  \t\n ", "__proto__", "constructor", "a b c", "//", "?", "#"
+  ];
+  for (const input of inputs) {
+    const t0 = Date.now();
+    const r = await bg.message({ type: "getDiagnostics", domain: input });
+    assert.ok(r && r.ok === true, `diagnostics failed for ${JSON.stringify(input.slice(0, 30))}`);
+    assert.ok(Date.now() - t0 < 3000, "slow answer for hostile input");
+    if (r.test) assert.ok(r.test.error || typeof r.test.blocked === "boolean");
+  }
+});
+
+test("guard: a built-in brand is reported blocked however it is dressed (case, dot, userinfo, port, fullwidth, wildcard), and look-alikes are not", async () => {
+  const bg = loadBackground({});
+  await bg.context.queueRefreshBlockingState();
+  const ask = async (d) => (await bg.message({ type: "getDiagnostics", domain: d })).test;
+  for (const d of ["DoorDash.COM.", "http://user:pw@doordash.com:8080/x", "ｄoordash.com", "doordash。com", "*.doordash.com", "www.doordash.com"]) {
+    assert.equal((await ask(d)).blocked, true, d);
+  }
+  for (const d of ["notdoordash.com", "doordash.com.evil.com", "evil.com\\@doordash.com", "doordash.com\u0000.evil.com"]) {
+    assert.equal((await ask(d)).blocked, false, d);
+  }
+});
+
+test("test a domain: a custom site the user blocks is reported as blocked",
+  { todo: "breaker-33: background.js:2033 getDiagnostics tests only FitShieldBlocklist.isBlockedHost, so an enabled custom site gets 'is not on the blocklist - it would open normally' while a redirect rule for it is installed" },
+  async () => {
+    const { r, bg } = await diagnose({ customSites: [{ domain: "mycustom.fixture.test", enabled: true }] }, "mycustom.fixture.test");
+    assert.ok(hasRuleFor(bg, "mycustom.fixture.test"), "precondition: the worker blocks it");
+    assert.equal(r.test.blocked, true);
+  });
+
+test("test a domain: nothing is promised to be interrupted while the master switch or its group is off",
+  { todo: "breaker-33: background.js:2033 getDiagnostics ignores enabled / deliverySitesEnabled / fastFoodSitesEnabled, so with FitShield switched off it still says 'doordash.com would be interrupted' while no rule is installed" },
+  async () => {
+    for (const store of [{ enabled: false }, { deliverySitesEnabled: false }]) {
+      const { r, bg } = await diagnose(store, "doordash.com");
+      assert.equal(hasRuleFor(bg, "doordash.com"), false, "precondition: no rule for it with " + JSON.stringify(store));
+      assert.notEqual(r.test.blocked, true, `says blocked with ${JSON.stringify(store)}`);
+    }
+  });
+
+test("test a domain: input that is not a hostname is reported as such, not as 'would open normally'",
+  { todo: "breaker-33: background.js:2032 getDiagnostics returns {host:'', blocked:false} for file:///c:/x (and host 'data'/'about'/'settings' for data:/about:/chrome: URLs), which diagnostics.js:403 prints as '“” is not on the blocklist - it would open normally'" },
+  async () => {
+    const bg = loadBackground({});
+    await bg.context.queueRefreshBlockingState();
+    for (const d of ["file:///c:/x", "data:text/html,hi", "about:blank", "chrome://settings", "javascript:alert(1)"]) {
+      const r = await bg.message({ type: "getDiagnostics", domain: d });
+      assert.ok(r.test.error, `${d} -> ${JSON.stringify(r.test)}`);
+    }
+  });
+
+// ---------------------------------------------------------------------------
+// Custom-site normalizer: what the user's own extension URL, schemes and suffixes become
+// ---------------------------------------------------------------------------
+
+test("guard: the extension's own URL, internal schemes, blob/data/view-source wrappers and IPv6 never become custom sites", () => {
+  for (const v of [
+    "chrome-extension://abcdefghijklmnopabcdefghijklmnop/popup.html", "moz-extension://1234-abcd/settings.html",
+    "chrome://extensions", "about:debugging", "file:///c:/x", "view-source:https://doordash.com", "blob:https://doordash.com/uuid",
+    "data:text/html,doordash.com", "[2001:db8::1]:8080", "http://[::1]/", "javascript:alert(1)"
+  ]) {
+    assert.deepEqual(core.normalizeCustomSites([{ domain: v, enabled: true }]), [], v);
+  }
+});
+
+test("guard: lookalike spellings of one host (fullwidth, ideographic dot, soft hyphen, zero-width, #@ tricks) collapse to the host the browser would visit", () => {
+  const cases = { "ｄoordash.com": "doordash.com", "doordash。com": "doordash.com", "door\u00addash.com": "doordash.com", "doordash.com\u200b": "doordash.com", "https://doordash.com#@evil.com": "doordash.com", "https://evil.com\\@doordash.com": "evil.com" };
+  Object.entries(cases).forEach(([v, d]) => assert.deepEqual(core.normalizeCustomSites([{ domain: v, enabled: true }]).map((s) => s.domain), [d], v));
+});
+
+test("a bare public suffix pasted as a custom site is refused (it would block every site under it)",
+  { todo: "breaker-33: fitshield-core.js normalizeCustomSites (and so Settings, popup quick add, import and the worker) accepts 'co.uk', 'com.au', 'co.jp'; the resulting requestDomains rule redirects every *.co.uk site, and the UI answers 'Added to blocklist'" },
+  () => {
+    for (const v of ["co.uk", "com.au", "co.jp", "com.br", "org.uk"]) {
+      assert.deepEqual(core.normalizeCustomSites([{ domain: v, enabled: true }]), [], v);
+    }
+  });
+
+// ---------------------------------------------------------------------------
+// Dead controls: every static <button id> is wired by a script the page loads.
+// ---------------------------------------------------------------------------
+
+for (const page of ["settings", "popup", "diagnostics", "welcome", "warning", "whats-new"]) {
+  test(`guard: every button id on ${page}.html is referenced by a script that page loads`, () => {
+    if (!fs.existsSync(path.join(EXT, page + ".html"))) return;
+    const html = read(page + ".html");
+    const scripts = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]).filter((s) => fs.existsSync(path.join(EXT, s)));
+    const code = scripts.map(read).join("\n");
+    const ids = [...html.matchAll(/<button\b([^>]*)>/g)].filter((m) => !/type="submit"/.test(m[1])).map((m) => (/\sid="([^"]+)"/.exec(m[1]) || [])[1]).filter(Boolean);
+    const dead = ids.filter((id) => !code.includes(`"${id}"`) && !code.includes(`'${id}'`) && !code.includes("`" + id + "`"));
+    assert.deepEqual(dead, [], `buttons no loaded script mentions: ${dead.join(", ")}`);
+  });
+}
