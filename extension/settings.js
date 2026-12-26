@@ -1422,8 +1422,17 @@ async function unpinCountry(code) {
   renderCountryQuickAccess();
 }
 
+// A country's name in the user's language, the same one the most-blocked list
+// uses. The engine's list carries English names only, so the search rows and
+// quick chips said "Germany" on a French page that said "Allemagne" elsewhere,
+// and searching "Allemagne" found nothing.
+function countryLabel(country) {
+  const localized = countryDisplayName(country.code);
+  return localized && localized !== country.code ? localized : country.name;
+}
+
 function renderCountryResults() {
-  const query = countrySearchInput.value.trim().toLowerCase();
+  const query = countrySearchInput.value.trim().toLocaleLowerCase();
   countrySearchResults.replaceChildren();
 
   if (!query) {
@@ -1431,9 +1440,14 @@ function renderCountryResults() {
     return;
   }
 
+  // Matched against the name in the user's language AND the English one, so a
+  // French user finds Germany as "Allemagne" (what the page shows them) and
+  // still finds it by "Germany" or "DE".
   const matches = metadataBlocking.countries
     .filter((country) =>
-      country.name.toLowerCase().includes(query) || country.code.toLowerCase().includes(query)
+      countryLabel(country).toLocaleLowerCase().includes(query) ||
+      country.name.toLowerCase().includes(query) ||
+      country.code.toLowerCase().includes(query)
     )
     .slice(0, MB_MAX_RESULTS);
 
@@ -1447,7 +1461,7 @@ function renderCountryResults() {
       const enabled = metadataBlocking.enabledCountries.includes(country.code);
       countrySearchResults.appendChild(
         buildResultRow(
-          country.name,
+          countryLabel(country),
           `${country.code} · ${pluralizeSites(country.count)}`,
           enabled,
           () => setCountryEnabled(country.code, !enabled)
@@ -1466,7 +1480,7 @@ function renderCountryQuickAccess() {
 
   codes.forEach((code) => {
     const meta = metadataBlocking.countries.find((country) => country.code === code);
-    const label = meta ? `${meta.name} (${code})` : code;
+    const label = meta ? `${countryLabel(meta)} (${code})` : code;
     const enabled = metadataBlocking.enabledCountries.includes(code);
 
     countryQuickAccess.appendChild(
