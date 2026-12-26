@@ -1172,8 +1172,13 @@ async function grantPass(presetId, button, labelEl, original) {
 // Wiring
 // ---------------------------------------------------------------------------
 
+let leftRecorded = false;
+
 ui.back.addEventListener("click", () => {
-  send("recordLeft", {});
+  if (!leftRecorded) {
+    leftRecorded = true;
+    send("recordLeft", {});
+  }
 
   // history.back() does nothing when the blocked page was the first navigation
   // in the tab, which would leave the user stuck on the block screen.
