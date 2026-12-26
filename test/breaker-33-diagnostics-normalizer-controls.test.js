@@ -52,7 +52,6 @@ test("guard: a built-in brand is reported blocked however it is dressed (case, d
 });
 
 test("test a domain: a custom site the user blocks is reported as blocked",
-  { todo: "breaker-33: background.js:2033 getDiagnostics tests only FitShieldBlocklist.isBlockedHost, so an enabled custom site gets 'is not on the blocklist - it would open normally' while a redirect rule for it is installed" },
   async () => {
     const { r, bg } = await diagnose({ customSites: [{ domain: "mycustom.fixture.test", enabled: true }] }, "mycustom.fixture.test");
     assert.ok(hasRuleFor(bg, "mycustom.fixture.test"), "precondition: the worker blocks it");
@@ -60,7 +59,6 @@ test("test a domain: a custom site the user blocks is reported as blocked",
   });
 
 test("test a domain: nothing is promised to be interrupted while the master switch or its group is off",
-  { todo: "breaker-33: background.js:2033 getDiagnostics ignores enabled / deliverySitesEnabled / fastFoodSitesEnabled, so with FitShield switched off it still says 'doordash.com would be interrupted' while no rule is installed" },
   async () => {
     for (const store of [{ enabled: false }, { deliverySitesEnabled: false }]) {
       const { r, bg } = await diagnose(store, "doordash.com");
@@ -70,7 +68,6 @@ test("test a domain: nothing is promised to be interrupted while the master swit
   });
 
 test("test a domain: input that is not a hostname is reported as such, not as 'would open normally'",
-  { todo: "breaker-33: background.js:2032 getDiagnostics returns {host:'', blocked:false} for file:///c:/x (and host 'data'/'about'/'settings' for data:/about:/chrome: URLs), which diagnostics.js:403 prints as '“” is not on the blocklist - it would open normally'" },
   async () => {
     const bg = loadBackground({});
     await bg.context.queueRefreshBlockingState();
@@ -79,6 +76,22 @@ test("test a domain: input that is not a hostname is reported as such, not as 'w
       assert.ok(r.test.error, `${d} -> ${JSON.stringify(r.test)}`);
     }
   });
+
+test("test a domain: every answer names its reason, from the same catalog the rules are built from", async () => {
+  const ask = async (store, d) => (await diagnose(store, d)).r.test;
+  assert.deepEqual(
+    (({ blocked, reason, matchedDomain }) => ({ blocked, reason, matchedDomain }))(await ask({}, "order.doordash.com")),
+    { blocked: true, reason: "brand", matchedDomain: "doordash.com" }
+  );
+  assert.equal((await ask({ customSites: [{ domain: "mycustom.fixture.test", enabled: true }] }, "a.mycustom.fixture.test")).reason, "custom");
+  assert.equal((await ask({ enabled: false }, "doordash.com")).reason, "off");
+  assert.equal((await ask({ deliverySitesEnabled: false, fastFoodSitesEnabled: false }, "doordash.com")).reason, "category-off");
+  assert.equal((await ask({ customSitesEnabled: false, customSites: [{ domain: "mycustom.fixture.test", enabled: true }] }, "mycustom.fixture.test")).reason, "category-off");
+  assert.equal((await ask({ customSites: [{ domain: "mycustom.fixture.test", enabled: false }] }, "mycustom.fixture.test")).reason, "brand-off");
+  assert.equal((await ask({}, "example.org")).reason, "not-listed");
+  assert.equal((await ask({}, "1.2.3.4")).error, "ip-address");
+  assert.equal((await ask({}, "doordash.com:8080")).blocked, true);
+});
 
 // ---------------------------------------------------------------------------
 // Custom-site normalizer: what the user's own extension URL, schemes and suffixes become

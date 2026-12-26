@@ -445,6 +445,60 @@ function getRuleCatalog(settings) {
   return [...byDomain.values()];
 }
 
+// The one answer to "what would FitShield do with this host right now?". The
+// diagnostics page asks it; it is built from getRuleCatalog and siteHosts, the
+// same pieces createRules uses, so the two cannot drift. `ctx` carries the
+// instant, the open tab ids and the evaluated schedule (see getDiagnostics).
+//
+// reason: custom | brand (blocked) | off (master switch) | outside-schedule |
+// pass (a temporary pass covers it) | category-off (delivery / fast-food /
+// custom switch is off) | brand-off (that one site is switched off) | not-listed.
+function explainHost(settings, host, ctx) {
+  const covers = (site) => siteHosts(site).find((h) => host === h || host.endsWith(`.${h}`));
+  const catalog = getRuleCatalog(settings);
+  let hit = null;
+
+  for (const site of catalog) {
+    const matchedDomain = covers(site);
+
+    // The most specific listed domain wins, as the nested-rule priority does.
+    if (matchedDomain && (!hit || matchedDomain.length > hit.matchedDomain.length)) {
+      hit = { site, matchedDomain };
+    }
+  }
+
+  if (hit) {
+    const { site, matchedDomain } = hit;
+    const base = { host, matchedDomain, key: site.key, category: site.category };
+    const kind = site.category === "custom" ? "custom" : "brand";
+
+    if (!settings.enabled) return { ...base, blocked: false, reason: "off" };
+    if (!ctx.schedule.active) return { ...base, blocked: false, reason: "outside-schedule" };
+
+    const active = FitShieldCore.activePasses(settings.passes, ctx.now, { openTabIds: ctx.tabs });
+    const pass =
+      active.find((p) => p.scope === "all") ||
+      FitShieldCore.findCoveringPass(active, { domain: site.domain || site.match, category: site.category }, ctx.now, { openTabIds: ctx.tabs });
+
+    if (pass) return { ...base, blocked: false, reason: "pass", passExpiresAt: pass.expiresAt };
+    return { ...base, blocked: true, reason: kind };
+  }
+
+  // Not blocked: say which switch is responsible when the host IS listed.
+  const custom = settings.customSites.find((site) => covers({ match: site.domain }));
+  const brand = [...settings.deliverySites, ...settings.fastFoodSites].find((site) => covers(site));
+  const listed = custom || brand;
+
+  if (!listed) return { host, blocked: false, reason: "not-listed" };
+
+  const matchedDomain = custom ? covers({ match: custom.domain }) : covers(brand);
+  const base = { host, matchedDomain, key: custom ? getCustomSiteKey(custom.domain) : brand.key, category: custom ? "custom" : brand.type === "delivery" ? "delivery" : "fastfood" };
+
+  if (!settings.enabled) return { ...base, blocked: false, reason: "off" };
+  if (!listed.enabled) return { ...base, blocked: false, reason: "brand-off" };
+  return { ...base, blocked: false, reason: "category-off" };
+}
+
 // declarativeNetRequest requestDomains values must be ASCII. Convert IDN / unicode
 // hostnames to punycode so they still block, and drop anything that cannot be
 // made into a valid host — a single invalid rule makes Chrome reject the ENTIRE
@@ -2029,8 +2083,26 @@ async function getDiagnostics(testDomain) {
     } else {
       try {
         await withTimeout(ensureBlocklistsLoaded(), DIAGNOSTICS_DEADLINE_MS, "Loading blocklists");
-        const host = FitShieldBlocklist.normalizeHostname(domain);
-        result.test = { input: domain, host, blocked: FitShieldBlocklist.isBlockedHost(host) };
+        // A scheme that is not a web one ("file:", "data:", "about:", "javascript:")
+        // or a host that cannot be a domain is an error, never "would open normally".
+        // "host:8080" is a port, not a scheme.
+        const schemeless = /^[a-z][a-z0-9+.-]*:(?!\d|\/\/)/i.test(domain) || /^(?:file|data|blob|about|view-source|chrome|chrome-extension|moz-extension|javascript):/i.test(domain);
+        const host = schemeless ? "" : FitShieldBlocklist.normalizeHostname(domain).replace(/^\*\./, "");
+        const ipLiteral = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.startsWith("[");
+
+        if (!host || ipLiteral || !toUrlFilterHost(host)) {
+          result.test = { input: domain, host, blocked: false, error: ipLiteral ? "ip-address" : "not-a-hostname", reason: "invalid" };
+        } else {
+          const settings = await getSettingsObservingClock();
+          result.test = {
+            input: domain,
+            ...explainHost(settings, host, {
+              now: Date.now(),
+              tabs: await openTabIds(),
+              schedule: FitShieldCore.evaluateSchedule(settings.schedule)
+            })
+          };
+        }
       } catch (error) {
         result.test = { input: domain, error: String(error && error.message ? error.message : error) };
       }
