@@ -121,14 +121,27 @@ test("fresh install over the rule cap installs exactly the cap, custom sites fir
   assert.ok(rules.some((r) => requestDomains(r).includes("mine.example")), "the user's own site survives truncation");
 });
 
-test("over the cap with rules already installed: the previous rules are kept untouched and the decision says so", async () => {
+// Retired assertion: "previous rules kept untouched / NOT updated" (b728f2e, when an
+// over-cap update was rejected whole by the browser and would have disabled all
+// blocking). Since 0901b9a truncation exists and 8a6c110 applies it on incremental
+// refresh too, an over-cap update is never sent; it is cut to the cap, custom sites
+// first, and equals a cold boot of the same storage.
+test("over the cap with rules already installed: the update is truncated to the cap, custom sites kept, equal to a cold boot, decision says rules were left out", async () => {
   const bg = loadBackground({ ...ENABLED }, { ruleCap: 5000 });
   assert.equal(await refresh(bg), null);
-  const before = JSON.stringify(bg.rules());
+  assert.ok(bg.rules().length > 2000);
   bg.setRuleCap(2000);
   await bg.changeStorage({ customSites: ["new.example"] });
-  assert.equal(JSON.stringify(bg.rules()), before);
-  assert.match(bg.diag().lastDecision, /NOT updated/);
+  const rules = bg.rules();
+  assert.ok(rules.length > 0 && rules.length <= 2000, "never empty, never over the cap");
+  assert.deepEqual(rules.map((r) => r.id), rules.map((_, i) => i + 1), "ids dense");
+  assert.ok(rules.some((r) => requestDomains(r).includes("new.example")), "the user's own site survives");
+  assert.match(bg.diag().lastDecision, /active/);
+  assert.match(bg.diag().lastDecision, /lower-priority rules left out/);
+  assert.doesNotMatch(bg.diag().lastDecision, /NOT updated/);
+  const cold = loadBackground({ ...ENABLED, customSites: ["new.example"] }, { ruleCap: 2000 });
+  assert.equal(await refresh(cold), null);
+  assert.equal(JSON.stringify(rules).replace(/&k=[0-9a-f]+/g, ""), JSON.stringify(cold.rules()).replace(/&k=[0-9a-f]+/g, ""), "equals a cold boot of the same storage");
 });
 
 test("a rejected updateDynamicRules keeps the old rules, never leaks a rejection from the storage listener, and the next change recovers", async () => {

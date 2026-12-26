@@ -270,13 +270,22 @@ test("hostile custom sites: only valid lowercase ASCII hosts reach requestDomain
   assert.equal(blocked(bg, "example.com.evil.test"), false);
 });
 
-test("over the browser rule cap the previous rules are kept and the decision is reported", async () => {
+// Retired assertion: "earlier set kept / NOT updated" (b728f2e, when the browser rejected
+// an over-cap update whole and blocking would have stopped). 0901b9a added truncation
+// and 8a6c110 applies it on incremental refresh, so the update is cut to the cap.
+test("over the browser rule cap the update is truncated to the cap, custom site kept, and the decision is reported", async () => {
   const bg = loadBackground({}, { ruleCap: 5000 });
   await bg.context.queueRefreshBlockingState();
-  const installed = bg.rules().length;
+  assert.ok(bg.rules().length > 100);
   bg.setRuleCap(100);
   await bg.changeStorage({ customSites: [{ domain: "extra.example", enabled: true }] });
 
-  assert.equal(bg.rules().length, installed, "the earlier set is not truncated or dropped");
-  assert.match(bg.diag().lastDecision, /NOT updated/);
+  assert.equal(bg.rules().length, 100, "exactly the cap: neither dropped nor over");
+  assert.ok(blocked(bg, "extra.example"), "the user's own site survives the cut");
+  assert.match(bg.diag().lastDecision, /lower-priority rules left out/);
+  assert.doesNotMatch(bg.diag().lastDecision, /NOT updated/);
+  const cold = loadBackground({ customSites: [{ domain: "extra.example", enabled: true }] }, { ruleCap: 100 });
+  await cold.context.queueRefreshBlockingState();
+  const strip = (r) => JSON.stringify(r).replace(/&k=[0-9a-f]+/g, "");
+  assert.equal(strip(bg.rules()), strip(cold.rules()), "equals a cold boot of the same storage");
 });

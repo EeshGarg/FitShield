@@ -62,13 +62,23 @@ test("guard: over-cap fresh install keeps custom sites first and never exceeds t
   assert.ok(sites.size >= 60);
 });
 
-test("guard: over-cap with rules already installed keeps the old rules untouched (never truncates)", async () => {
+// Retired assertion: "old rules kept untouched, never truncates" (b728f2e, written when
+// an over-cap update was rejected whole by the browser). 0901b9a added truncation and
+// 8a6c110 applies it to incremental refreshes, so the over-cap set is never sent.
+test("guard: over-cap with rules already installed truncates to the cap (custom first), never empty, equal to a cold boot", async () => {
   const bg = await boot({}, { ruleCap: 5000 });
-  const before = JSON.stringify(bg.rules());
+  assert.ok(bg.rules().length > 100);
   bg.setRuleCap(100);
   await bg.changeStorage({ customSites: ["late.example"] });
-  assert.equal(JSON.stringify(bg.rules()), before);
-  assert.match(bg.diag().lastDecision, /NOT updated/);
+  const rules = bg.rules();
+  assert.equal(rules.length, 100, "exactly the cap: not empty, not over");
+  assert.equal(new Set(rules.map((r) => r.id)).size, 100);
+  assert.ok(rules.some((r) => r.condition.requestDomains.includes("late.example")), "custom site survives");
+  assert.match(bg.diag().lastDecision, /lower-priority rules left out/);
+  assert.doesNotMatch(bg.diag().lastDecision, /NOT updated/);
+  const cold = await boot({ customSites: ["late.example"] }, { ruleCap: 100 });
+  const strip = (r) => JSON.stringify(r).replace(/&k=[0-9a-f]+/g, "");
+  assert.equal(strip(rules), strip(cold.rules()), "equals a cold boot of the same storage");
 });
 
 test("guard: a rejected update leaves the cache cold so the next refresh retries (seeded storm)", async () => {

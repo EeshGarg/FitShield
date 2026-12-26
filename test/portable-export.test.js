@@ -154,11 +154,13 @@ const NOT_USER_DATA = {
 function persistedKeys() {
   const keys = new Set(Object.keys(core.defaultState ? core.defaultState() : {}));
   const bg = fs.readFileSync(path.join(__dirname, "../extension/background.js"), "utf8");
-  for (const m of bg.matchAll(/storage\.local\.set\(\s*\{\s*(\w+)\s*[:,}]/g)) keys.add(m[1]);
+  for (const m of bg.matchAll(/(?:storage\.local\.set|(?<!function\s)storageSet)\(\s*\{\s*(\w+)\s*[:,}]/g)) keys.add(m[1]);
   for (const m of bg.matchAll(/const (\w+_KEY) = "(\w+)"/g)) keys.add(m[2]);
   return [...keys];
 }
 
+// background.js writes through its storageSet wrapper (which deep-merges onto a newer
+// profile and then calls storage.local.set(changes)), so both spellings are discovered.
 // Calls that write storage through an identifier argument, so their keys cannot
 // be read off the call site. Each must be reasoned here; anything else fails the
 // test so discovery cannot pass vacuously.
@@ -179,7 +181,7 @@ function dynamicWriteSites() {
   const sites = [];
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".js"))) {
     const src = fs.readFileSync(path.join(dir, file), "utf8");
-    for (const m of src.matchAll(/(?:storage\.local\.set|storageSetChecked)\(\s*([A-Za-z_$][\w$]*)\s*[,)]/g)) {
+    for (const m of src.matchAll(/(?:storage\.local\.set|storageSetChecked|(?<!function\s)storageSet)\(\s*([A-Za-z_$][\w$]*)\s*[,)]/g)) {
       sites.push(`${file}:${m[1]}`);
     }
   }

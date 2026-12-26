@@ -55,19 +55,31 @@ test("over the browser's rule cap on a fresh install: the highest-priority subse
   assert.match(diag.lastDecision, /active/);
 });
 
-test("shrinking the cap after rules are installed keeps the previous rules untouched", async () => {
+// Retired assertions: "no update attempted / previous rules untouched / NOT updated"
+// (b728f2e, when the browser rejected an over-cap update whole). 0901b9a added truncation
+// and 8a6c110 applies it on incremental refresh: one atomic update, already within the cap.
+test("shrinking the cap after rules are installed installs a truncated set within the cap, equal to a cold boot", async () => {
   const bg = loadBackground();
   await bg.context.queueRefreshBlockingState();
-  const before = bg.rules();
   const callsBefore = bg.updateCalls().length;
-  assert.ok(before.length > 2000);
+  assert.ok(bg.rules().length > 2000);
 
   bg.setRuleCap(10);
-  await bg.changeStorage({ deliverySitesEnabled: false }); // would normally drop the delivery rules
+  await bg.changeStorage({ deliverySitesEnabled: false });
 
-  assert.equal(bg.updateCalls().length, callsBefore, "no update may be attempted over the cap");
-  assert.equal(bg.rules(), before, "the previously installed rules are kept as they were");
-  assert.match(bg.diag().lastDecision, /rules NOT updated/);
+  const calls = bg.updateCalls();
+  assert.equal(calls.length, callsBefore + 1, "one atomic update");
+  assert.ok(calls.at(-1).addRules.length <= 10, "the browser is never sent an over-cap batch");
+  const rules = Array.from(bg.rules());
+  assert.ok(rules.length > 0 && rules.length <= 10, "never empty, never over the cap");
+  assert.deepEqual(rules.map((r) => r.id), rules.map((_, i) => i + 1));
+  const diag = bg.diag();
+  assert.match(diag.lastDecision, /lower-priority rules left out/);
+  assert.doesNotMatch(diag.lastDecision, /NOT updated/);
+  const cold = loadBackground({ deliverySitesEnabled: false }, { ruleCap: 10 });
+  await cold.context.queueRefreshBlockingState();
+  const strip = (r) => JSON.stringify(r).replace(/&k=[0-9a-f]+/g, "");
+  assert.equal(strip(rules), strip(cold.rules()), "equals a cold boot of the same storage");
 });
 
 test("a browser that rejects dotted entries gets one retry without them, and blocking stays on", async () => {

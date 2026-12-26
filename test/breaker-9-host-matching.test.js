@@ -234,14 +234,22 @@ test("when the cap forces a cut, the user's own custom sites survive before cata
   for (const c of customs) assert.ok(blocked(bg, c.domain), `${c.domain} dropped by the cap (seed ${SEED})`);
   });
 
-test("over the cap with rules already installed: previous rules are kept, never truncated", async () => {
+// Retired assertion: "previous rules kept, never truncated / NOT updated" (b728f2e, from
+// when an over-cap update was rejected whole). 0901b9a added truncation; 8a6c110 applies
+// it on incremental refresh: the cap is honoured and custom sites come first.
+test("over the cap with rules already installed: truncated to the cap, both custom sites survive, equal to a cold boot", async () => {
   const bg = await rulesFor({ customSites: [{ domain: "one.example", enabled: true }] });
   const before = bg.rules().length;
   bg.setRuleCap(before);
-  await bg.changeStorage({ customSites: [{ domain: "one.example", enabled: true }, { domain: "two.example", enabled: true }] });
-  assert.equal(bg.rules().length, before);
-  assert.ok(blocked(bg, "one.example"));
-  assert.match(bg.diag().lastDecision, /NOT updated/);
+  const customs = [{ domain: "one.example", enabled: true }, { domain: "two.example", enabled: true }];
+  await bg.changeStorage({ customSites: customs });
+  assert.equal(bg.rules().length, before, "exactly the cap: not empty, not over");
+  assert.ok(blocked(bg, "one.example") && blocked(bg, "two.example"), "custom sites survive");
+  assert.match(bg.diag().lastDecision, /lower-priority rules left out/);
+  assert.doesNotMatch(bg.diag().lastDecision, /NOT updated/);
+  const cold = await rulesFor({ customSites: customs }, { ruleCap: before });
+  const strip = (r) => JSON.stringify(r).replace(/&k=[0-9a-f]+/g, "");
+  assert.equal(strip(bg.rules()), strip(cold.rules()), "equals a cold boot of the same storage");
 });
 
 test("seeded fuzz: random pasted junk as custom sites never throws, never produces an invalid rule host", async () => {
