@@ -28,6 +28,7 @@ const EXT = path.join(ROOT, "extension");
 const WEB = path.join(ROOT, "android", "app", "src", "main", "assets", "web");
 
 const { buildDocument, srcPath, settle } = require("./helpers/popup-dom.js");
+const { emulateAddCustomSite } = require("./helpers/add-custom-site.js");
 const { makeLazyDocument, settle: lazySettle } = require("./helpers/lazy-dom.js");
 const { loadPage, makeStorage } = require("./helpers/android-page.js");
 
@@ -71,7 +72,11 @@ function renderPopup(store, { onMessage, hooks = {} }) {
     runtime: {
       getURL: (p) => "chrome-extension://test/" + p,
       getManifest: () => ({ version: "0.55" }),
-      sendMessage: async (message) => { sent.push(message); return onMessage(message); }
+      sendMessage: async (message) => {
+        sent.push(message);
+        const reply = await onMessage(message);
+        return message.type === "addCustomSite" && !(reply && Array.isArray(reply.customSites)) ? emulateAddCustomSite(store, message.domain, (o) => chrome.storage.local.set(o)) : reply;
+      }
     },
     storage: {
       local: {
@@ -150,7 +155,7 @@ test("popup: a worker that never answers getBlockState is eventually reported, n
 test("popup: quick add whose follow-up state read never answers does not leave the Add button disabled forever", async () => {
   const store = { customSites: [] };
   let hang = false;
-  const page = renderPopup(store, { onMessage: async (m) => { if (hang) return NEVER(); return m.type === "getBlockState" ? blockState() : { ok: true }; } });
+  const page = renderPopup(store, { onMessage: async (m) => { if (hang && m.type !== "addCustomSite") return NEVER(); return m.type === "getBlockState" ? blockState() : { ok: true }; } });
   await settle(120);
   hang = true;
   page.byId.get("quickAddInput").value = "slow.example";

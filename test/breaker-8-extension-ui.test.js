@@ -23,6 +23,7 @@ const EXT = path.join(ROOT, "extension");
 const { renderSettings, waitFor } = require("./helpers/settings-dom.js");
 const { buildDocument, srcPath, settle } = require("./helpers/popup-dom.js");
 const { makeLazyDocument, settle: lazySettle } = require("./helpers/lazy-dom.js");
+const { emulateAddCustomSite } = require("./helpers/add-custom-site.js");
 
 const read = (f) => fs.readFileSync(path.join(EXT, f), "utf8");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -55,7 +56,8 @@ function renderPopupWith(store, { onMessage, hooks = {} }) {
       getManifest: () => ({ version: "0.55" }),
       sendMessage: async (message) => {
         sent.push(message);
-        return onMessage(message);
+        const reply = await onMessage(message);
+        return message.type === "addCustomSite" && !(reply && Array.isArray(reply.customSites)) ? emulateAddCustomSite(store, message.domain, (o) => chrome.storage.local.set(o)) : reply;
       }
     },
     storage: {
@@ -126,7 +128,7 @@ test("popup quick add: a site that was saved is not reported as 'not changed' be
   let workerUp = true;
   const page = renderPopupWith(store, {
     onMessage: async (m) => {
-      if (!workerUp) throw new Error("Could not establish connection. Receiving end does not exist.");
+      if (!workerUp && m.type !== "addCustomSite") throw new Error("Could not establish connection. Receiving end does not exist.");
       return m.type === "getBlockState" ? blockState() : { ok: true };
     }
   });

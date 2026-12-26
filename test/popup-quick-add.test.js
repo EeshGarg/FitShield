@@ -18,6 +18,7 @@ const vm = require("node:vm");
 const ROOT = path.join(__dirname, "..");
 const EXT = path.join(ROOT, "extension");
 const core = require("../extension/fitshield-core.js");
+const { emulateAddCustomSite } = require("./helpers/add-custom-site");
 
 function makeElement(tag) {
   const el = {
@@ -101,7 +102,8 @@ async function openPopup(store, hooks = {}) {
     runtime: {
       getURL: (p) => "chrome-extension://test/" + p,
       getManifest: () => ({ version: "0" }),
-      sendMessage: async (m) => (m.type === "getBlockState" ? state() : { ok: true })
+      sendMessage: async (m) => (m.type === "getBlockState" ? state()
+        : m.type === "addCustomSite" ? emulateAddCustomSite(store, m.domain, (o) => chrome.storage.local.set(o)) : { ok: true })
     },
     storage: {
       local: {

@@ -1325,7 +1325,12 @@ async function quickAddSite() {
 
   if (!record) {
     quickAddInput.setAttribute("aria-invalid", "true");
-    showQuickAddResult(t("invalidUrlNotice"), "error");
+    showQuickAddResult(
+      FitShieldCore.parseCustomDomain(quickAddInput.value).reason === "public-suffix"
+        ? tOr("customSitePublicSuffix", "That is a whole domain ending like \".com\", which would block far too much. Enter a specific site such as example.com.")
+        : t("invalidUrlNotice"),
+      "error"
+    );
     quickAddInput.focus();
     return;
   }
@@ -1335,28 +1340,34 @@ async function quickAddSite() {
   quickAddButton.disabled = true;
 
   try {
-    const stored = await chrome.storage.local.get(["customSites", "customSitesEnabled"]);
-    const sites = FitShieldCore.normalizeCustomSites(stored.customSites).map((site) => ({ ...site }));
-    const existing = sites.find((site) => site.domain === record.domain);
+    const stored = await chrome.storage.local.get(["customSitesEnabled"]);
     const wasEnabled = stored.customSitesEnabled !== false;
+    // The worker applies the add as one serialised read-modify-write, so a Settings
+    // tab or a second popup cannot overwrite it with a stale whole-list write.
+    const reply = await chrome.runtime.sendMessage({ type: "addCustomSite", domain: record.domain });
 
-    if (!existing) {
-      const cap = FitShieldCore.MAX_CUSTOM_SITES;
-      if (sites.length >= cap) {
-        showQuickAddResult(
-          tOr("customSitesLimitReached", `You've reached the limit of ${cap} custom sites. Remove one to add another.`, [String(cap)]),
-          "error"
-        );
-        return;
+    if (!reply || !reply.ok) {
+      const error = reply && reply.error;
+      const cap = String(FitShieldCore.MAX_CUSTOM_SITES);
+      if (error === "public-suffix" || error === "invalid-domain") {
+        quickAddInput.setAttribute("aria-invalid", "true");
       }
-      sites.push({ domain: record.domain, enabled: true });
-    } else {
-      existing.enabled = true;
+      showQuickAddResult(
+        error === "limit" ? tOr("customSitesLimitReached", `You've reached the limit of ${cap} custom sites. Remove one to add another.`, [cap])
+          : error === "public-suffix" ? tOr("customSitePublicSuffix", "That is a whole domain ending like \".com\", which would block far too much. Enter a specific site such as example.com.")
+          : error === "invalid-domain" ? t("invalidUrlNotice")
+          : tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."),
+        "error"
+      );
+      if (!error) {
+        await loadState();
+      }
+      return;
     }
 
     // A site the user just added must actually block: make sure the custom
     // bucket is on, as the Custom sites switch beside it would show.
-    await saveSettings({ customSites: sites, customSitesEnabled: true }, { rethrow: true });
+    await saveSettings({ customSitesEnabled: true }, { rethrow: true });
     customSitesEnabledInput.checked = true;
     quickAddInput.value = "";
 
@@ -1368,7 +1379,7 @@ async function quickAddSite() {
         [record.domain]
       );
     } else {
-      message = t(existing ? "alreadyOnBlocklist" : "addedToBlocklist", [record.domain]);
+      message = t(reply.existed ? "alreadyOnBlocklist" : "addedToBlocklist", [record.domain]);
     }
     showQuickAddResult(message, "ok");
   } catch (error) {
@@ -1376,6 +1387,7 @@ async function quickAddSite() {
       tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."),
       "error"
     );
+    await loadState();
   } finally {
     quickAddBusy = false;
     quickAddButton.disabled = false;
