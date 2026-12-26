@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Otsi sait name or URL"
+    "message": "Otsi saidi nime või URL-i"
   },
   "searchButton": {
     "message": "Otsi"
@@ -799,5 +799,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Kokkuvõtet ei õnnestunud kopeerida. Valige ülaltoodud arvud ja kopeerige need."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ on teie enda blokeerimisloendis, seega näitaks FitShield blokeerimislehte."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ on blokeerimisloendis, kuid FitShield on välja lülitatud, seega avaneks see tavapäraselt."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ on blokeerimisloendis, kuid jääb teie blokeerimisaegadest välja, seega avaneks see tavapäraselt."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ jaoks on ajutine pääse kuni $2, seega avaneks see selle ajani tavapäraselt."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ jaoks on ajutine pääse, seega avaneks see tavapäraselt seni, kuni pääse kehtib."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ on blokeerimisloendis, kuid kogu selle rühm on Seadetes välja lülitatud, seega avaneks see tavapäraselt."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ on blokeerimisloendis, kuid olete selle saidi välja lülitanud, seega avaneks see tavapäraselt."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ ei ole veebiaadress. Proovige nime, näiteks example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ on IP-aadress. FitShield blokeerib saite nime, mitte IP-aadressi järgi."
+  },
+  "customSitePublicSuffix": {
+    "message": "See on terve domeeni lõpp, näiteks „.com“, mis blokeeriks liiga palju. Sisestage konkreetne sait, näiteks example.com."
   }
 }

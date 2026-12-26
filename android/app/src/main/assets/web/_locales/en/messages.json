@@ -2575,5 +2575,45 @@
   },
   "popupRecapCopyFailed": {
     "message": "Could not copy the recap. Select the figures above and copy them."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” is on your own blocklist, so FitShield would show the block page.",
+    "description": "Diagnostics test result when the typed domain matches a site the user added. $1 is the host."
+  },
+  "diagReasonOff": {
+    "message": "“$1” is on the blocklist, but FitShield is turned off, so it would open normally.",
+    "description": "Diagnostics test result when the master switch is off. $1 is the host."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” is on the blocklist, but it is outside your blocking hours, so it would open normally.",
+    "description": "Diagnostics test result when a blocking schedule is not active right now. $1 is the host."
+  },
+  "diagReasonPass": {
+    "message": "“$1” has a temporary pass until $2, so it would open normally until then.",
+    "description": "Diagnostics test result when a pass covers the host. $1 is the host, $2 the local time the pass ends."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” has a temporary pass, so it would open normally while the pass lasts.",
+    "description": "Diagnostics test result when a pass covers the host but its end time is unknown or already over. $1 is the host. Used instead of the sentence that names the end time."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” is on the blocklist, but its whole group is switched off in Settings, so it would open normally.",
+    "description": "Diagnostics test result when the delivery, fast-food or custom group switch is off. $1 is the host."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” is on the blocklist, but you switched that site off, so it would open normally.",
+    "description": "Diagnostics test result when the individual site switch is off. $1 is the host."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” is not a website address. Try a name like example.com.",
+    "description": "Diagnostics test error when the typed text is not a hostname. $1 is what was typed."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” is an IP address. FitShield blocks sites by name, not by IP address.",
+    "description": "Diagnostics test error when an IP address is typed. $1 is what was typed."
+  },
+  "customSitePublicSuffix": {
+    "message": "That is a whole domain ending like “.com”, which would block far too much. Enter a specific site such as example.com.",
+    "description": "Shown in Settings and the popup when an added custom site is only a public suffix such as com or co.uk."
   }
 }

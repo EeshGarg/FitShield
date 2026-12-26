@@ -883,5 +883,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "无法复制摘要。请选中上方的数字后自行复制。"
+  },
+  "diagReasonCustom": {
+    "message": "“$1”在你自己的拦截列表中，因此 FitShield 会显示拦截页面。"
+  },
+  "diagReasonOff": {
+    "message": "“$1”在拦截列表中，但 FitShield 已关闭，因此会正常打开。"
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1”在拦截列表中，但目前不在你设定的拦截时段内，因此会正常打开。"
+  },
+  "diagReasonPass": {
+    "message": "“$1”有一张临时通行证，有效期至 $2，因此在此之前会正常打开。"
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1”有一张临时通行证，因此在通行证有效期间会正常打开。"
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1”在拦截列表中，但其整个分组已在设置中关闭，因此会正常打开。"
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1”在拦截列表中，但你已关闭该网站，因此会正常打开。"
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1”不是网站地址。请尝试 example.com 这样的名称。"
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1”是 IP 地址。FitShield 按名称拦截网站，而不是按 IP 地址。"
+  },
+  "customSitePublicSuffix": {
+    "message": "这是整个域名后缀，例如“.com”，会拦截过多内容。请输入具体的网站，例如 example.com。"
   }
 }

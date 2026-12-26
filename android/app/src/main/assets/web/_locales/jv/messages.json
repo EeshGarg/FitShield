@@ -1018,5 +1018,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Rekap ora bisa disalin. Pilih angka ing ndhuwur terus salinen."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” ana ing dhaptar blokir sampeyan dhewe, dadi FitShield bakal nuduhake kaca blokir."
+  },
+  "diagReasonOff": {
+    "message": "“$1” ana ing dhaptar blokir, nanging FitShield dipateni, dadi bakal dibukak kaya biasane."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” ana ing dhaptar blokir, nanging ana ing njaba jam pamblokiran sampeyan, dadi bakal dibukak kaya biasane."
+  },
+  "diagReasonPass": {
+    "message": "“$1” duwe pass sementara nganti $2, dadi nganti wektu iku bakal dibukak kaya biasane."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” duwe pass sementara, dadi salawase pass kuwi isih ana, bakal dibukak kaya biasane."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” ana ing dhaptar blokir, nanging sakabehe grupe dipateni ing Setelan, dadi bakal dibukak kaya biasane."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” ana ing dhaptar blokir, nanging sampeyan wis mateni situs iku, dadi bakal dibukak kaya biasane."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” udu alamat situs web. Cobanen jeneng kaya example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” iku alamat IP. FitShield mblokir situs adhedhasar jeneng, ora adhedhasar alamat IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Iku kabeh pungkasan domain kaya “.com”, sing bakal mblokir kakehan. Lebokna situs tartamtu kaya example.com."
   }
 }

@@ -1063,5 +1063,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "تعذّر نسخ الملخص. حدّد الأرقام أعلاه وانسخها."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» في قائمة الحظر الخاصة بك، لذا سيعرض FitShield صفحة الحظر."
+  },
+  "diagReasonOff": {
+    "message": "«$1» في قائمة الحظر، لكن FitShield متوقف، لذا سيُفتح بشكل طبيعي."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» في قائمة الحظر، لكنه خارج ساعات الحظر لديك، لذا سيُفتح بشكل طبيعي."
+  },
+  "diagReasonPass": {
+    "message": "لدى «$1» مرور مؤقت حتى $2، لذا سيُفتح بشكل طبيعي حتى ذلك الحين."
+  },
+  "diagReasonPassNoTime": {
+    "message": "لدى «$1» مرور مؤقت، لذا سيُفتح بشكل طبيعي ما دام المرور ساريًا."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» في قائمة الحظر، لكن مجموعته بالكامل متوقفة في الإعدادات، لذا سيُفتح بشكل طبيعي."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» في قائمة الحظر، لكنك أوقفت هذا الموقع، لذا سيُفتح بشكل طبيعي."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» ليس عنوان موقع ويب. جرّب اسمًا مثل example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» عنوان IP. يحظر FitShield المواقع بالاسم وليس بعنوان IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "هذا امتداد نطاق كامل مثل «.com»، وسيحظر عددًا كبيرًا جدًا من المواقع. أدخل موقعًا محددًا مثل example.com."
   }
 }

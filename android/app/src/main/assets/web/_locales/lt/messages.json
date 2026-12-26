@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Ieškoti svetainė name or URL"
+    "message": "Ieškoti svetainės pavadinimo arba URL"
   },
   "searchButton": {
     "message": "Ieškoti"
@@ -799,5 +799,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Nepavyko nukopijuoti suvestinės. Pažymėkite aukščiau esančius skaičius ir nukopijuokite juos."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ yra jūsų pačių blokavimo sąraše, todėl „FitShield“ parodytų blokavimo puslapį."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ yra blokavimo sąraše, bet „FitShield“ išjungtas, todėl jis atsivertų įprastai."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ yra blokavimo sąraše, bet nepatenka į jūsų blokavimo valandas, todėl jis atsivertų įprastai."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ turi laikiną leidimą iki $2, todėl iki tol jis atsivertų įprastai."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ turi laikiną leidimą, todėl kol leidimas galioja, jis atsivertų įprastai."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ yra blokavimo sąraše, bet visa jo grupė išjungta Nustatymuose, todėl jis atsivertų įprastai."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ yra blokavimo sąraše, bet jūs išjungėte tą svetainę, todėl ji atsivertų įprastai."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ nėra svetainės adresas. Išbandykite pavadinimą, pavyzdžiui, example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ yra IP adresas. „FitShield“ blokuoja svetaines pagal pavadinimą, o ne pagal IP adresą."
+  },
+  "customSitePublicSuffix": {
+    "message": "Tai visa domeno galūnė, pavyzdžiui, „.com“, kuri užblokuotų pernelyg daug. Įveskite konkrečią svetainę, pavyzdžiui, example.com."
   }
 }

@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Cerca lloc name or URL"
+    "message": "Cerca el nom del lloc o l'URL"
   },
   "searchButton": {
     "message": "Cerca"
@@ -799,5 +799,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "No s'ha pogut copiar el resum. Seleccioneu les xifres de dalt i copieu-les."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» és a la teva pròpia llista de bloqueig, així que FitShield mostraria la pàgina de bloqueig."
+  },
+  "diagReasonOff": {
+    "message": "«$1» és a la llista de bloqueig, però FitShield està desactivat, així que s'obriria amb normalitat."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» és a la llista de bloqueig, però és fora de les teves hores de bloqueig, així que s'obriria amb normalitat."
+  },
+  "diagReasonPass": {
+    "message": "«$1» té un permís temporal fins a les $2, així que fins aleshores s'obriria amb normalitat."
+  },
+  "diagReasonPassNoTime": {
+    "message": "«$1» té un permís temporal, així que s'obriria amb normalitat mentre duri el permís."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» és a la llista de bloqueig, però tot el seu grup està desactivat a Configuració, així que s'obriria amb normalitat."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» és a la llista de bloqueig, però has desactivat aquest lloc, així que s'obriria amb normalitat."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» no és una adreça web. Prova un nom com example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» és una adreça IP. FitShield bloqueja els llocs pel nom, no per l'adreça IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Això és una terminació de domini sencera com «.com», que bloquejaria massa coses. Introdueix un lloc concret, com example.com."
   }
 }

@@ -1048,5 +1048,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "ማጠቃለያውን መቅዳት አልተቻለም። ከላይ ያሉትን አሃዞች ይምረጡና ይቅዱ።"
+  },
+  "diagReasonCustom": {
+    "message": "“$1” በራስዎ የእገዳ ዝርዝር ላይ ነው፣ ስለዚህ FitShield የእገዳውን ገጽ ያሳያል።"
+  },
+  "diagReasonOff": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን FitShield ጠፍቷል፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን ከእገዳ ሰዓቶችዎ ውጭ ነው፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonPass": {
+    "message": "“$1” እስከ $2 ድረስ ጊዜያዊ ማለፊያ አለው፣ ስለዚህ እስከዚያ ድረስ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ጊዜያዊ ማለፊያ አለው፣ ስለዚህ ማለፊያው እስካለ ድረስ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን መላው ቡድኑ በቅንብሮች ውስጥ ጠፍቷል፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን ያንን ጣቢያ አጥፍተውታል፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” የድር ጣቢያ አድራሻ አይደለም። እንደ example.com ያለ ስም ይሞክሩ።"
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” የአይፒ አድራሻ ነው። FitShield ጣቢያዎችን የሚያግደው በስም እንጂ በአይፒ አድራሻ አይደለም።"
+  },
+  "customSitePublicSuffix": {
+    "message": "ያ እንደ “.com” ያለ ሙሉ የጎራ ማብቂያ ነው፣ ይህም እጅግ በጣም ብዙ ያግዳል። እንደ example.com ያለ የተወሰነ ጣቢያ ያስገቡ።"
   }
 }

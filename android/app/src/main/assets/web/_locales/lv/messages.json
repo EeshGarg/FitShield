@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Meklēt vietne name or URL"
+    "message": "Meklēt vietnes nosaukumu vai URL"
   },
   "searchButton": {
     "message": "Meklēt"
@@ -799,5 +799,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Kopsavilkumu neizdevās nokopēt. Atlasiet augstāk redzamos skaitļus un nokopējiet tos."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ ir jūsu paša bloķēšanas sarakstā, tāpēc FitShield parādītu bloķēšanas lapu."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet FitShield ir izslēgts, tāpēc tas atvērtos kā parasti."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet ir ārpus jūsu bloķēšanas stundām, tāpēc tas atvērtos kā parasti."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ ir pagaidu caurlaide līdz $2, tāpēc līdz tam tas atvērtos kā parasti."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ ir pagaidu caurlaide, tāpēc, kamēr caurlaide ir spēkā, tas atvērtos kā parasti."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet visa tā grupa ir izslēgta iestatījumos, tāpēc tas atvērtos kā parasti."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet jūs esat izslēguši šo vietni, tāpēc tā atvērtos kā parasti."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ nav vietnes adrese. Izmēģiniet nosaukumu, piemēram, example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ ir IP adrese. FitShield bloķē vietnes pēc nosaukuma, nevis pēc IP adreses."
+  },
+  "customSitePublicSuffix": {
+    "message": "Tas ir viss domēna beigu fragments, piemēram, „.com“, kas bloķētu pārāk daudz. Ievadiet konkrētu vietni, piemēram, example.com."
   }
 }

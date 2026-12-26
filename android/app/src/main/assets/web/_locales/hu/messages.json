@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Keresés oldal name or URL"
+    "message": "Oldal nevének vagy URL-jének keresése"
   },
   "searchButton": {
     "message": "Keresés"
@@ -799,5 +799,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Az összesítést nem sikerült másolni. Jelölje ki a fenti számokat, és másolja ki őket."
+  },
+  "diagReasonCustom": {
+    "message": "„$1” rajta van a saját blokkolólistádon, ezért a FitShield a blokkoló oldalt jelenítené meg."
+  },
+  "diagReasonOff": {
+    "message": "„$1” rajta van a blokkolólistán, de a FitShield ki van kapcsolva, ezért normálisan megnyílna."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1” rajta van a blokkolólistán, de kívül esik a blokkolási időszakodon, ezért normálisan megnyílna."
+  },
+  "diagReasonPass": {
+    "message": "„$1” ideiglenes belépővel rendelkezik eddig: $2, ezért addig normálisan megnyílna."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1” ideiglenes belépővel rendelkezik, ezért amíg a belépő érvényes, normálisan megnyílna."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1” rajta van a blokkolólistán, de a teljes csoportja ki van kapcsolva a Beállításokban, ezért normálisan megnyílna."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1” rajta van a blokkolólistán, de te kikapcsoltad azt az oldalt, ezért normálisan megnyílna."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1” nem weboldalcím. Próbálj meg egy olyan nevet, mint az example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1” egy IP-cím. A FitShield a webhelyeket név alapján blokkolja, nem IP-cím alapján."
+  },
+  "customSitePublicSuffix": {
+    "message": "Ez egy teljes tartományvégződés, például „.com”, amely túl sokat blokkolna. Adj meg egy konkrét webhelyet, például example.com."
   }
 }

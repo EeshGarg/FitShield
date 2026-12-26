@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Pesquisar site name or URL"
+    "message": "Pesquisar nome do site ou URL"
   },
   "searchButton": {
     "message": "Pesquisar"
@@ -72,7 +72,7 @@
     "message": "Bloqueio por país e categoria"
   },
   "popupMetadataSubtitle": {
-    "message": "Bloquear whole groups of sites by país or food categoria."
+    "message": "Bloqueie grupos inteiros de sites por país ou categoria de comida."
   },
   "popupDeliveryLabel": {
     "message": "Sites de entrega"
@@ -796,5 +796,35 @@
   },
   "popupRecapCopyFailed": {
     "message": "Não foi possível copiar o resumo. Selecione os números acima e copie-os."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» está na sua própria lista de bloqueio, por isso o FitShield mostraria a página de bloqueio."
+  },
+  "diagReasonOff": {
+    "message": "«$1» está na lista de bloqueio, mas o FitShield está desativado, por isso abriria normalmente."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» está na lista de bloqueio, mas fica fora das suas horas de bloqueio, por isso abriria normalmente."
+  },
+  "diagReasonPass": {
+    "message": "«$1» tem um passe temporário até às $2, por isso abriria normalmente até lá."
+  },
+  "diagReasonPassNoTime": {
+    "message": "«$1» tem um passe temporário, por isso abriria normalmente enquanto o passe durar."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» está na lista de bloqueio, mas todo o grupo está desativado nas Definições, por isso abriria normalmente."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» está na lista de bloqueio, mas desativou esse site, por isso abriria normalmente."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» não é um endereço de site. Experimente um nome como example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» é um endereço IP. O FitShield bloqueia sites pelo nome, não pelo endereço IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Isto é uma terminação de domínio inteira como «.com», que bloquearia demasiado. Introduza um site específico, como example.com."
   }
 }
