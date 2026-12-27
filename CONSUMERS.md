@@ -59,9 +59,10 @@ you want is website blocking on your phone, install Firefox for Android and add
 the extension.
 
 **Direct download (sideload) instead of a store:** the
-[GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0)
-carries `FitShield-1.0-chrome.zip` and `FitShield-1.0-firefox.zip`. Unzip the
-Chrome file, then in Chrome open `chrome://extensions`, switch on Developer mode,
+[GitHub Release 1.0.1](https://github.com/EeshGarg/FitShield/releases/tag/1.0.1)
+carries `FitShield-1.0.1-chrome.zip` and `FitShield-1.0.1-firefox.zip`. Version
+1.0.1 has not been uploaded to any store yet, so the stores do not offer it. Unzip
+the Chrome file, then in Chrome open `chrome://extensions`, switch on Developer mode,
 choose Load unpacked, and select the unzipped folder. The Firefox zip loads
 through `about:debugging#/runtime/this-firefox` (Load Temporary Add-on, pick the
 zip or its `manifest.json`); Firefox forgets temporary add-ons when it closes.

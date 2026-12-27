@@ -138,8 +138,8 @@ Use [STORE_LISTING_DRAFT.md](STORE_LISTING_DRAFT.md), which has been rewritten f
 
 Record the pair `versionName 1.0 ↔ versionCode 10` (already noted in
 `changelog/1.0.md`). Do not reuse versionCodes 9 or 10 for any other upload; if this
-bundle is rejected and you rebuild, use 11. (1.0.1, prepared on `main`, is the next
-upload planned for 11 and is not recorded as uploaded here; if 1.0.1 takes 11,
+bundle is rejected and you rebuild, use 11. (1.0.1, tagged `1.0.1`, is the next
+upload planned for 11; its bundle has not been built or uploaded; if 1.0.1 takes 11,
 a rebuild of 1.0 would need 12.)
 
 If Play rejects 1.0 for a different reason, read the message, fix it in the

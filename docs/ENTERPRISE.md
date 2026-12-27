@@ -130,12 +130,12 @@ machine. It covers the staged folders, not the zip archives. For the zips, hash
 them yourself as `MAINTAINING.md` describes:
 
 ```
-sha256sum dist/FitShield-1.0-chrome.zip
-certutil -hashfile dist\FitShield-1.0-chrome.zip SHA256
+sha256sum dist/FitShield-1.0.1-chrome.zip
+certutil -hashfile dist\FitShield-1.0.1-chrome.zip SHA256
 ```
 
 Compare against a hash you recorded when you built from the tagged source
-(tags are in the repository, for example `1.0`). The zips are not guaranteed
+(tags are in the repository, for example `1.0.1`). The zips are not guaranteed
 to be byte-identical across machines; this repository does not test
 reproducibility of the archives, so compare hashes only between copies you
 built once and then moved. A Chromium browser will load the unpacked

@@ -2,17 +2,34 @@
 
 _At a glance: the maintainer's guide. How to triage a report, how to cut an extension or Android patch
 release, what to do when a store rejects something, and what to check
-periodically. Accurate as of 1.0.1 (2026-12-26). Where this file and
+periodically. Accurate as of 1.0.1 (2026-12-27). Where this file and
 [`CLAUDE.md`](../CLAUDE.md) disagree, `CLAUDE.md` wins._
 
 FitShield is under active engineering (`CLAUDE.md` section 7). FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation)
 (versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact),
-1.0 is tagged `1.0` and its Chrome and Firefox zips are attached to
-the [GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0);
-`main` carries version 1.0.1, which is prepared but not yet tagged, uploaded or
-released (versionName 1.0.1 will use versionCode 11)
+1.0.1 is tagged `1.0.1`, and the
+[GitHub Release 1.0.1](https://github.com/EeshGarg/FitShield/releases/tag/1.0.1)
+(published 2026-12-27) carries its Chrome and Firefox zips. 1.0.1 has not been
+uploaded to the Chrome Web Store, Firefox Add-ons or Google Play, and its signed
+Android bundle (versionCode 11) has not been built
 (see [PLAY_1.0_RESUBMISSION.md](PLAY_1.0_RESUBMISSION.md) for the history).
+
+**Owner steps that remain for 1.0.1.** The tag and the GitHub Release already
+exist; do not re-tag or re-create them.
+
+1. Build the signed Android bundle from the `1.0.1` tag (needs the upload
+   keystore, section 5.1): `node tools/build-android.js --bundle --versionCode=11`.
+2. Verify it and record its size and SHA-256 (section 5.2, step 4).
+3. Upload the bundle to every active Google Play track, with the 1.0.1
+   "What's new" text from [STORE_LISTING_DRAFT.md](STORE_LISTING_DRAFT.md), and
+   send it for review.
+4. Upload `FitShield-1.0.1-chrome.zip` (from the GitHub Release) in the Chrome
+   Web Store developer dashboard.
+5. Upload `FitShield-1.0.1-firefox.zip` (from the GitHub Release) in the AMO
+   developer hub.
+6. Record each outcome (submitted, in review, published) as section 3.2, step 9
+   describes.
 
 Related: [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md) (Play
 Console steps and evidence), [ANDROID.md](ANDROID.md) (how the app works),
@@ -184,8 +201,8 @@ Manifest V3, `declarativeNetRequest`, service-worker lifetime, or add-on policy:
 ## 5. Android patch release
 
 Identifiers: `applicationId` `com.FitShield.UshaCorporation`; 1.0 is
-`versionName 1.0` / `versionCode 10`; 1.0.1 is prepared as `versionName 1.0.1`
-(`versionCode 11`, not yet uploaded). `versionName` comes from the extension
+`versionName 1.0` / `versionCode 10`; 1.0.1 is `versionName 1.0.1`
+(`versionCode 11`, bundle not yet built or uploaded). `versionName` comes from the extension
 manifest automatically. **`versionCode` is never defaulted.** Codes 8, 9 and 10
 are spent: 8 was the rejected 0.56 build, 9 was a superseded 1.0 build, 10 is
 1.0. **The next free code is 11**, then 12, and so on. Play never lets a code be
@@ -292,8 +309,8 @@ or published zip, rebuild from the matching source and compare SHA-256 with the
 value listed in the GitHub Release:
 
 ```bash
-sha256sum dist/FitShield-1.0-chrome.zip     # Linux, macOS, Git Bash
-certutil -hashfile dist\FitShield-1.0-chrome.zip SHA256    # Windows cmd
+sha256sum dist/FitShield-1.0.1-chrome.zip   # Linux, macOS, Git Bash
+certutil -hashfile dist\FitShield-1.0.1-chrome.zip SHA256  # Windows cmd
 ```
 
 **Android bundle.** `node tools/build-android.js --bundle --versionCode=N`
