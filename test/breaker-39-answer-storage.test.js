@@ -18,7 +18,7 @@ test("breaker-39: a 'Yes, I made it' whose count cannot be saved keeps the quest
   };
   const reply = await bg.message({ type: "markAlternativeMade", id: "naan-pizza" });
   assert.equal(reply.ok, false, "premise: the failure is reported");
-  assert.deepEqual(bg.store.pendingAlternatives.map((p) => p.id), ["naan-pizza"], "answer dropped and never counted");
+  assert.deepEqual(Array.from(bg.store.pendingAlternatives, (p) => p.id), ["naan-pizza"], "answer dropped and never counted");
 });
 
 for (const [type, key] of [["recordAlternativeDismissed", "dismissedAlternatives"], ["recordAlternativeShown", "recentAlternatives"]]) {

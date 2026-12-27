@@ -42,20 +42,24 @@ test("breaker-39: a tab closing while 'End all passes' runs must not bring passe
   assert.equal(bg.store.passes.length, 2, "premise: both passes live");
   const release = holdNextRead(bg);
   bg.listeners.tabRemoved(7);
-  const reply = await bg.message({ type: "revokeAllPasses" });
-  assert.equal(reply.ok, true);
+  const pending = bg.message({ type: "revokeAllPasses" });
+  await sleep(150); // a serialised fix queues this behind the held read, so release before awaiting
   release();
+  const reply = await pending;
+  assert.equal(reply.ok, true);
   await sleep(300);
-  assert.deepEqual(bg.store.passes.map((p) => p.target), [], "ended passes are back");
+  assert.deepEqual(Array.from(bg.store.passes, (p) => p.target), [], "ended passes are back");
 });
 
 test("breaker-39: a tab closing while a pass is granted must not erase the new pass", async () => {
   const bg = await boot([pass("a", "ubereats.com", 7)]);
   const release = holdNextRead(bg);
   bg.listeners.tabRemoved(7);
-  const reply = await bg.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "site10" });
-  assert.equal(reply.granted, true, JSON.stringify(reply));
+  const pending = bg.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "site10" });
+  await sleep(150); // a serialised fix queues this behind the held read, so release before awaiting
   release();
+  const reply = await pending;
+  assert.equal(reply.granted, true, JSON.stringify(reply));
   await sleep(300);
   assert.ok(bg.store.passes.some((p) => p.target === "doordash.com"), "granted pass was erased: " + JSON.stringify(bg.store.passes));
 });
