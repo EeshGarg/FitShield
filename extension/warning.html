@@ -586,6 +586,11 @@
            behaviour: if friction changed, it says so. -->
       <p class="repeat-note" id="repeatNote" hidden></p>
 
+      <!-- Opt-in pass limit: "X of Y passes left today". Only shown when the user
+           set a daily limit. The refusal itself (limit reached / cooldown) is
+           spoken through #hint, which is the continue button's description. -->
+      <p class="repeat-note" id="passLimitNote" hidden></p>
+
       <div class="actions">
         <button id="back" class="primary" type="button" data-i18n="warningBackButton">Go back</button>
         <!-- Static text matters here: if the scripts fail to run, this is the only

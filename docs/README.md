@@ -12,8 +12,10 @@ runbook for automation and agents is [`../DevOps.md`](../DevOps.md).
 | Doc | What it is for |
 | --- | --- |
 | [`../CONSUMERS.md`](../CONSUMERS.md) | Install, set up and use FitShield (end-user guide) |
+| [`ENTERPRISE.md`](ENTERPRISE.md) | Deploying in managed environments: browser policy, offline installs, Android, and what is not supported |
 | [`../README.md`](../README.md) | The project front page |
 | [`../SUPPORT.md`](../SUPPORT.md) | Getting help, and what the project accepts |
+| [`SUPPORT_POLICY.md`](SUPPORT_POLICY.md) | Which versions get fixes, minimum browser and Android versions, and the data-format compatibility the tests prove |
 
 ## Learning the codebase
 

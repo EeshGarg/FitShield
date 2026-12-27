@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Bilatu gune name or URL"
+    "message": "Bilatu guneko izena edo URLa"
   },
   "searchButton": {
     "message": "Bilatu"
@@ -95,14 +95,11 @@
   "popupCustomSubtitle": {
     "message": "Gehitu zure gune propioak eta desgaitu banan-banan."
   },
-  "popupScheduleLabel": {
-    "message": "Blokeatu only during ordutegiad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Janari-aurrekontuetarako, gaueko eskaeretarako edo lan-ordutarako erabilgarria."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Blokeoa resumes in $1."
+    "message": "Aldi baterako pasea aktibo dago. Blokeoa $1 barru berrekingo da."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 banaketa guneak enabled."
@@ -114,7 +111,7 @@
     "message": "Itzuli"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the gune. Please try again."
+    "message": "Zerbait gaizki atera da gunea irekitzean. Saiatu berriro."
   },
   "settingsTitle": {
     "message": "FitShield Ezarpenak"
@@ -201,7 +198,7 @@
     "message": "Blokeatu herrialdearen arabera"
   },
   "blockByCountryHint": {
-    "message": "Bilatu by herrialdea name or code, e.g. \"United\" or \"US\". Enabling a herrialdea blokeatus every brand active there."
+    "message": "Bilatu herrialdearen izenaren edo kodearen arabera, adibidez «Estatu» edo «US». Herrialde bat gaitzean, bertan aktibo dagoen marka guztia blokeatzen da."
   },
   "countrySearchPlaceholder": {
     "message": "Bilatu herrialdeak…"
@@ -326,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Esportatu datuak eta ezarpenak"
   },
@@ -393,7 +387,7 @@
     "message": "Fabrikako berrezartzea"
   },
   "factoryResetHint": {
-    "message": "Ezabatu dena eta itzuli FitShield instalazio berri batera."
+    "message": "Ezarpenak, estatistikak eta gaia ezabatzen ditu. Mugek gauerdira arte jarraituko dute indarrean."
   },
   "confirmCancelButton": {
     "message": "Utzi"
@@ -408,7 +402,7 @@
     "message": "Gaia eta itxura modu ilun lehenetsira berrezarri?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield fabrikako balioetara berrezarri? Honek gailu honetako ezarpen, gune pertsonalizatu eta estatistika guztiak ezabatzen ditu. Ezin da desegin."
+    "message": "FitShield fabrikako balioetara berrezarri? Honek gailu honetako ezarpen, gune pertsonalizatu eta estatistika guztiak ezabatzen ditu. Mugek gauerdira arte jarraituko dute indarrean. Ezin da desegin."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 zure gune pertsonalizatuetatik kendu nahi duzu?"
@@ -616,5 +610,236 @@
   },
   "customSitesLimitReached": {
     "message": "$1 gune pertsonalizatuen mugara iritsi zara. Kendu bat beste bat gehitzeko."
+  },
+  "passLimitHeading": {
+    "message": "Pase-mugak"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pase kopurua egunean"
+  },
+  "passDailyLimitHelp": {
+    "message": "Egunero zenbat aldi baterako pase har ditzakezun. 0 balioak mugarik ez dagoela esan nahi du."
+  },
+  "passCooldownLabel": {
+    "message": "Pase artean itxaron beharrekoa (minutu)"
+  },
+  "passCooldownHelp": {
+    "message": "Bi paseren arteko gutxieneko denbora. 0 balioak itxaronik ez dagoela esan nahi du."
+  },
+  "passesLeftToday": {
+    "message": "Gaur geratzen diren paseak: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Gaurko paseak erabili dituzu. Gehiago eskuragarri egongo dira: $1."
+  },
+  "passCooldownActive": {
+    "message": "Hurrengo pasea eskuragarri egongo da: $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Gaurko paseak erabili dituzu."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Hurrengo pasea ez dago oraindik eskuragarri."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield aktibo dago, baina hau programatutako orduetatik kanpo dago. Hurrengo programatutako tartean berriro blokeatuko du."
+  },
+  "passLimitLoosenNote": {
+    "message": "Muga handitzeak edo desaktibatzeak gauerdian izango du eragina. Muga zorrotzagoak berehala aplikatzen dira."
+  },
+  "passLimitPending": {
+    "message": "Zure muga malguagoa honako ordutik aurrera aplikatuko da: $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ezin izan da aldaketa hori gorde. Gordeta dagoena erakusten da."
+  },
+  "importNotCarriedTheme": {
+    "message": "Zure gaiaren koloreak ezin izan dira eraman."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Zure ordutegiak leiho bat baino gehiago edo egun batzuk soilik ditu, eta aplikazio honek ezin du hori jarraitu; beraz, blokeoa egun osoan aktibo dago. Eguneko leiho bat ezar dezakezu Ordutegia atalean."
+  },
+  "androidUnlockFailed": {
+    "message": "Ezin izan da aplikazioa ireki. Saiatu berriro."
+  },
+  "androidAppListShowing": {
+    "message": "$2 elementutik $1 erakusten dira. Bilatu zerrenda murrizteko."
+  },
+  "exportErrorNotice": {
+    "message": "FitShieldek ezin izan du babeskopia-fitxategia gorde. Egiaztatu deskargak baimenduta daudela nabigatzaile honetan eta saiatu berriro."
+  },
+  "exportCsvLabel": {
+    "message": "Esportatu kalkulu-orri gisa (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Estatistiken historia (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Gune pertsonalizatuak (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Estatistiken historia eta gune pertsonalizatuak soilik. Erabili «Esportatu datuak eta ezarpenak» babeskopia osoa egiteko."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 gorde da."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShieldek ezin izan du kalkulu-orriaren fitxategia gorde. Egiaztatu deskargak baimenduta daudela nabigatzaile honetan eta saiatu berriro."
+  },
+  "importCancelledNotice": {
+    "message": "Inportazioa bertan behera utzi da. Ez da ezer aldatu."
+  },
+  "confirmImportBackup": {
+    "message": "Ezarpen hauek ($1) fitxategi honetatik leheneratu? Profil honetan dagoena ordezkatuko dute, eta aktibo dagoen aldi baterako pasea eta erantzun gabeko «prestatu duzu?» galdera ezabatuko dira. Ezin da desegin."
+  },
+  "diagValueResponding": {
+    "message": "Erantzuten du"
+  },
+  "diagValueNotResponding": {
+    "message": "Ez du erantzuten"
+  },
+  "diagValueLoaded": {
+    "message": "Kargatuta"
+  },
+  "diagValueMissing": {
+    "message": "Falta da"
+  },
+  "diagValueNone": {
+    "message": "Bat ere ez"
+  },
+  "diagValueError": {
+    "message": "Errorea: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Ireki blokeo-orria"
+  },
+  "diagWorkerDown": {
+    "message": "FitShielden atzeko planoko zerbitzuak ez du erantzuten, beraz ez da ezer blokeatzen ari."
+  },
+  "diagAllGood": {
+    "message": "FitShield instalatuta dago eta martxan. Beheko errenkadek orain zer egiten ari den erakusten dute."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desaktibatu FitShield eta aktibatu berriro nabigatzailearen hedapen-orrian. Horrek laguntzen ez badu, berrabiarazi nabigatzailea."
+  },
+  "diagEngineDown": {
+    "message": "FitShielden zati bat ez da kargatu, beraz ez da ezer blokeatuko."
+  },
+  "diagDetails": {
+    "message": "Xehetasunak: $1"
+  },
+  "diagChecking": {
+    "message": "Egiaztatzen…"
+  },
+  "diagNoResult": {
+    "message": "Emaitzarik ez."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” eten egingo litzateke — FitShieldek blokeo-orria erakutsiko luke horren ordez."
+  },
+  "diagTestOpen": {
+    "message": "“$1” ez dago blokeo-zerrendan — ohiko moduan irekiko litzateke."
+  },
+  "diagCheckFailed": {
+    "message": "Ezin izan da “$1” egiaztatu: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShielden atzeko planoko zerbitzuak ez du erantzun: $1"
+  },
+  "backupHeading": {
+    "message": "Babeskopia eta leheneratzea"
+  },
+  "diagIncomplete": {
+    "message": "FitShieldek erantzun du, baina diagnostikoa osatu gabe dago, beraz orri honek ezin du baieztatu funtzionatzen ari denik. Sakatu Freskatu berriro saiatzeko."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ezin izan dira gordetako ezarpenak irakurri. Lehenetsiak erakusten ari dira."
+  },
+  "backupPassphraseLabel": {
+    "message": "Pasaesaldia"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Aukeratu pasaesaldi bat babeskopia hau zifratzeko. FitShieldek ezin du berreskuratu. Galtzen baduzu, babeskopia ezin izango da ireki."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Babeskopia hau zifratuta dago. Sartu bere pasaesaldia."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sartu pasaesaldi bat."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pasaesaldia okerra da, edo fitxategia hondatuta dago. Ez da ezer aldatu."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Zifratutako babeskopia hori hondatuta dago. Ez da ezer aldatu."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Zifratutako babeskopia hori FitShielden beste bertsio batek egin zuen. Eguneratu FitShield eta saiatu berriro."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Zifratzea ez dago erabilgarri hemen."
+  },
+  "backupEncryptToggle": {
+    "message": "Zifratu babeskopia hau pasaesaldi batekin"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Berretsi pasaesaldia"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Bi pasaesaldiak ez datoz bat."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Pasaesaldi horrek kodetu ezin den karaktere bat dauka. Erabili beste pasaesaldi bat."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ez da gailu honetan erregistratu"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiatu laburpena"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Ezin izan da laburpena kopiatu. Hautatu goiko zifrak eta kopiatu itzazu."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” zure blokeo-zerrenda propioan dago, beraz FitShieldek blokeo-orria erakutsiko luke."
+  },
+  "diagReasonOff": {
+    "message": "“$1” blokeo-zerrendan dago, baina FitShield desaktibatuta dago, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” blokeo-zerrendan dago, baina zure blokeo-orduetatik kanpo dago, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagReasonPass": {
+    "message": "“$1” gunearen aldi baterako pasea $2 arte dago indarrean, berazordura arte ohiko moduan irekiko litzateke."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” gunearen aldi baterako pasea dago, beraz pasea indarrean dagoen bitartean ohiko moduan irekiko litzateke."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” blokeo-zerrendan dago, baina bere talde osoa desaktibatuta dago Ezarpenak atalean, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” blokeo-zerrendan dago, baina gune hori desaktibatu duzu, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” ez da webgune baten helbidea. Saiatu example.com bezalako izen batekin."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” IP helbide bat da. FitShieldek guneak izenaren arabera blokeatzen ditu, ez IP helbidearen arabera."
+  },
+  "customSitePublicSuffix": {
+    "message": "Hori “.com” bezalako domeinu-amaiera oso bat da, eta gehiegi blokeatuko luke. Sartu gune zehatz bat, adibidez example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield-ek gordetzen duen kostu handiena $1 da, beraz hori gorde da."
+  },
+  "scheduleWindowDays": {
+    "message": "$1. leihoa: egunak"
+  },
+  "scheduleWindowStart": {
+    "message": "$1. leihoa: hasiera-ordua"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1. leihoa: amaiera-ordua"
   }
 }

@@ -330,23 +330,40 @@ test("blocking.isEnabled: only a stored false turns it off", async () => {
 });
 
 // The dashboard and the blocker must agree for EVERY stored value, not just the
-// well-formed ones: an imported backup can carry anything. AppBlockPolicy.bool()
-// reads absent -> default (true), otherwise `raw.trim('"').equals("true",
-// ignoreCase = true)`. The shim once read a malformed value as absent (ON) while
-// Kotlin read it as OFF, so the dashboard said "On" while nothing was blocked.
+// well-formed ones: an imported backup can carry anything. The Kotlin rule is
+// boolOf(raw, def) in SettingsRules.kt (executed by :logic:logicTest): for a
+// default-TRUE key like appBlockingEnabled, absent or unrecognised text means ON and
+// only a clear "false" (case-insensitive, quotes and whitespace ignored) means OFF.
+// `kotlin` below is the oracle for that rule; the source assertions pin that
+// AppBlockPolicy still routes through boolOf with default true. The loop over stored
+// values depends on the shim's readEnabled() using the same rule (ui-ux lane).
 test("blocking.isEnabled agrees with AppBlockPolicy for malformed stored values", async () => {
-  const policy = fs.readFileSync(
-    path.join(__dirname, "..", "android", "app", "src", "main", "java", "com", "usha", "fitshield", "AppBlockPolicy.kt"), "utf8");
-  assert.match(policy, /raw\.trim\('"'\)\.equals\("true", ignoreCase = true\)/,
-    "AppBlockPolicy.bool() changed — re-derive the expectations below from it");
-  assert.match(policy, /bool\(p, "appBlockingEnabled", true\)/);
+  const dir = path.join(__dirname, "..", "android", "app", "src", "main", "java", "com", "usha", "fitshield");
+  const policy = fs.readFileSync(path.join(dir, "AppBlockPolicy.kt"), "utf8");
+  const rules = fs.readFileSync(path.join(dir, "SettingsRules.kt"), "utf8");
+  assert.match(policy, /return boolOf\(raw, def\)/, "AppBlockPolicy.bool() no longer delegates to boolOf");
+  assert.match(policy, /bool\(prefs\(context\), "appBlockingEnabled", true\)/);
+  assert.match(rules, /if \(def\) !v\.equals\("false", ignoreCase = true\) else v\.equals\("true", ignoreCase = true\)/,
+    "boolOf changed - re-derive the oracle below from it");
 
-  const kotlin = (raw) => raw === undefined ? true : raw.replace(/^"+|"+$/g, "").toLowerCase() === "true";
-  for (const raw of ["true", "false", "TRUE", "\"false\"", "\"true\"", "banana", "0", "1", "null", "yes", ""]) {
-    const got = await loadShim({}, { raw: { appBlockingEnabled: raw } }).fs.blocking.isEnabled();
-    assert.equal(got, kotlin(raw), `stored ${JSON.stringify(raw)}: shim says ${got}, Kotlin says ${kotlin(raw)}`);
+  const { RAWS, boolOf } = require("./helpers/bool-of-table");
+  const show = (r) => (r === undefined ? "absent" : JSON.stringify(r));
+  const load = (key, raw) => loadShim({}, raw === undefined ? {} : { raw: { [key]: raw } }).fs.blocking;
+  for (const raw of RAWS) {
+    // master switch: default true
+    assert.equal(await load("appBlockingEnabled", raw).isEnabled(), boolOf(raw, true),
+      `isEnabled, stored ${show(raw)}`);
+    // category / schedule switches through flags(), both defaults
+    const gotT = await load("appBlockFastFood", raw).flags({ appBlockFastFood: true });
+    assert.equal(gotT.appBlockFastFood, boolOf(raw, true), `flags default true, stored ${show(raw)}`);
+    const gotF = await load("scheduleEnabled", raw).flags({ scheduleEnabled: false });
+    assert.equal(gotF.scheduleEnabled, boolOf(raw, false), `flags default false, stored ${show(raw)}`);
+    // both defaults in one call, other keys unaffected
+    const both = await loadShim({}, raw === undefined ? {} : { raw: { appBlockFastFood: raw, scheduleEnabled: raw } })
+      .fs.blocking.flags({ appBlockFastFood: true, scheduleEnabled: false });
+    assert.deepEqual({ ...both }, { appBlockFastFood: boolOf(raw, true), scheduleEnabled: boolOf(raw, false) },
+      `flags together, stored ${show(raw)}`);
   }
-  assert.equal(await loadShim().fs.blocking.isEnabled(), kotlin(undefined));
 });
 
 test("blocking.disable / enable write the JSON booleans and round-trip", async () => {
@@ -370,4 +387,18 @@ test("with no native bridge present the shim installs nothing", () => {
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(SHIM, "utf8"), sandbox, { filename: "android-shim.js" });
   assert.equal(sandbox.fitshield, undefined);
+});
+
+// LogicTests.kt carries the same boolOf table as literals (it cannot import JS). Pin that
+// those literals equal what the shared JS table computes, so the JVM check and the shim
+// check cannot drift apart.
+test("LogicTests.kt boolOf expectations equal the shared JS table", () => {
+  const { RAWS, boolOf } = require("./helpers/bool-of-table");
+  const src = fs.readFileSync(path.join(__dirname, "..", "android", "logic", "src", "main", "kotlin", "com", "usha", "fitshield", "LogicTests.kt"), "utf8");
+  const list = (name) => src.match(new RegExp("val " + name + " = listOf\\(([^)]*)\\)"))[1].split(",").map((x) => x.trim() === "true");
+  assert.deepEqual(list("onTrue"), RAWS.map((r) => boolOf(r, true)));
+  assert.deepEqual(list("onFalse"), RAWS.map((r) => boolOf(r, false)));
+  const kt = src.match(/val raws = listOf<String\?>\(([\s\S]*?)\)\r?\n/)[1].replace(/\s+/g, " ").trim();
+  const lit = (r) => r === undefined ? "null" : '"' + r.replace(/"/g, '\\"') + '"';
+  assert.equal(kt, RAWS.map(lit).join(", "));
 });

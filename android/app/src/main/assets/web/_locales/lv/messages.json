@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Meklēt vietne name or URL"
+    "message": "Meklēt vietnes nosaukumu vai URL"
   },
   "searchButton": {
     "message": "Meklēt"
@@ -95,14 +95,11 @@
   "popupCustomSubtitle": {
     "message": "Pievienojiet savas vietnes un atspējojiet tās atsevišķi."
   },
-  "popupScheduleLabel": {
-    "message": "Bloķēt only during grafiksd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Noderīgi ēdienu budžetiem, vēlām pasūtījumiem vai darba laikam."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Bloķēšana resumes in $1."
+    "message": "Pagaidu caurlaide ir aktīva. Bloķēšana atsāksies pēc $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 piegādes vietnes enabled."
@@ -114,7 +111,7 @@
     "message": "Atpakaļ"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the vietne. Please try again."
+    "message": "Atverot vietni, radās kļūda. Lūdzu, mēģiniet vēlreiz."
   },
   "settingsTitle": {
     "message": "FitShield Iestatījumi"
@@ -201,7 +198,7 @@
     "message": "Bloķēt pēc valsts"
   },
   "blockByCountryHint": {
-    "message": "Meklēt by valsts name or code, e.g. \"United\" or \"US\". Enabling a valsts bloķēts every brand active there."
+    "message": "Meklējiet pēc valsts nosaukuma vai koda, piemēram, „Apvienotie” vai „US”. Iespējojot valsti, tiek bloķēti visi tur darbojošies zīmoli."
   },
   "countrySearchPlaceholder": {
     "message": "Meklēt valstis…"
@@ -326,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksportēt datus un iestatījumus"
   },
@@ -393,7 +387,7 @@
     "message": "Rūpnīcas atiestatīšana"
   },
   "factoryResetHint": {
-    "message": "Dzēst visu un atjaunot FitShield uz jaunu instalāciju."
+    "message": "Izdzēš iestatījumus, statistiku un motīvu. Ierobežojumi paliek spēkā līdz pusnaktij."
   },
   "confirmCancelButton": {
     "message": "Atcelt"
@@ -408,7 +402,7 @@
     "message": "Atiestatīt motīvu un izskatu uz noklusējuma tumšo režīmu?"
   },
   "confirmFactoryReset": {
-    "message": "Atiestatīt FitShield uz rūpnīcas iestatījumiem? Tas izdzēš visus iestatījumus, pielāgotās vietnes un statistiku šajā ierīcē. To nevar atsaukt."
+    "message": "Atiestatīt FitShield uz rūpnīcas iestatījumiem? Tas izdzēš visus iestatījumus, pielāgotās vietnes un statistiku šajā ierīcē. Ierobežojumi paliek spēkā līdz pusnaktij. To nevar atsaukt."
   },
   "confirmRemoveCustomSite": {
     "message": "Vai noņemt $1 no jūsu pielāgotajām vietnēm?"
@@ -616,5 +610,236 @@
   },
   "customSitesLimitReached": {
     "message": "Jūs esat sasniedzis $1 pielāgoto vietņu ierobežojumu. Noņemiet vienu, lai pievienotu citu."
+  },
+  "passLimitHeading": {
+    "message": "Caurlaižu ierobežojumi"
+  },
+  "passDailyLimitLabel": {
+    "message": "Caurlaides dienā"
+  },
+  "passDailyLimitHelp": {
+    "message": "Cik pagaidu caurlaižu varat izmantot katru dienu. 0 nozīmē bez ierobežojuma."
+  },
+  "passCooldownLabel": {
+    "message": "Gaidīšana starp caurlaidēm (minūtes)"
+  },
+  "passCooldownHelp": {
+    "message": "Mazākais laiks starp divām caurlaidēm. 0 nozīmē bez gaidīšanas."
+  },
+  "passesLeftToday": {
+    "message": "Šodien atlikušās caurlaides: $1 no $2"
+  },
+  "passLimitReached": {
+    "message": "Esat izmantojis šodienas caurlaides. Vairāk būs pieejamas plkst. $1."
+  },
+  "passCooldownActive": {
+    "message": "Nākamā caurlaide būs pieejama plkst. $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Esat izmantojis šodienas caurlaides."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Nākamā caurlaide vēl nav pieejama."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ir ieslēgts, bet šobrīd ir ārpus jūsu ieplānotajām stundām. Tas atkal bloķēs nākamajā ieplānotajā laikā."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ierobežojuma palielināšana vai izslēgšana stājas spēkā pusnaktī. Stingrāki ierobežojumi stājas spēkā uzreiz."
+  },
+  "passLimitPending": {
+    "message": "Jūsu atvieglotais ierobežojums stāsies spēkā plkst. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Šīs izmaiņas neizdevās saglabāt. Tiek rādīts saglabātais."
+  },
+  "importNotCarriedTheme": {
+    "message": "Jūsu motīva krāsas nevarēja pārnest."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jūsu grafikā ir vairāk nekā viens laika logs vai tikai dažas dienas, ko šī lietotne nevar ievērot, tāpēc bloķēšana ir ieslēgta visu dienu. Ikdienas laika logu varat iestatīt sadaļā Grafiks."
+  },
+  "androidUnlockFailed": {
+    "message": "Neizdevās atvērt lietotni. Mēģiniet vēlreiz."
+  },
+  "androidAppListShowing": {
+    "message": "Rāda $1 no $2. Meklējiet, lai sašaurinātu sarakstu."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nevarēja saglabāt dublējuma failu. Pārbaudiet, vai šajā pārlūkā ir atļauta lejupielāde, un mēģiniet vēlreiz."
+  },
+  "exportCsvLabel": {
+    "message": "Eksportēt kā izklājlapu (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikas vēsture (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Pielāgotas vietnes (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Tikai statistikas vēsture un pielāgotas vietnes. Pilnai dublēšanai izmantojiet “Eksportēt datus un iestatījumus”."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Saglabāts: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nevarēja saglabāt izklājlapas failu. Pārbaudiet, vai šajā pārlūkā ir atļauta lejupielāde, un mēģiniet vēlreiz."
+  },
+  "importCancelledNotice": {
+    "message": "Imports atcelts. Nekas netika mainīts."
+  },
+  "confirmImportBackup": {
+    "message": "Vai atjaunot $1 iestatījumus no šī faila? Tie aizstās to, kas ir šajā profilā, un visas aktīvās pagaidu caurlaides un neatbildētie jautājumi „Vai jūs to pagatavojāt?“ tiks notīrīti. Šo darbību nevar atsaukt."
+  },
+  "diagValueResponding": {
+    "message": "Atbild"
+  },
+  "diagValueNotResponding": {
+    "message": "Neatbild"
+  },
+  "diagValueLoaded": {
+    "message": "Ielādēts"
+  },
+  "diagValueMissing": {
+    "message": "Trūkst"
+  },
+  "diagValueNone": {
+    "message": "Nav"
+  },
+  "diagValueError": {
+    "message": "Kļūda: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Atvērt bloķēšanas lapu"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield fona pakalpojums neatbild, tāpēc nekas netiek bloķēts."
+  },
+  "diagAllGood": {
+    "message": "FitShield ir instalēts un darbojas. Tālāk redzamās rindas parāda, ko tas dara pašlaik."
+  },
+  "diagWorkerDownFix": {
+    "message": "Izslēdziet FitShield un atkal ieslēdziet to pārlūka paplašinājumu lapā. Ja tas nepalīdz, restartējiet pārlūku."
+  },
+  "diagEngineDown": {
+    "message": "Daļa FitShield netika ielādēta, tāpēc nekas netiks bloķēts."
+  },
+  "diagDetails": {
+    "message": "Detalizēta informācija: $1"
+  },
+  "diagChecking": {
+    "message": "Notiek pārbaude…"
+  },
+  "diagNoResult": {
+    "message": "Nav rezultāta."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ tiktu pārtraukts — FitShield tā vietā parādītu bloķēšanas lapu."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ nav bloķēšanas sarakstā — tas atvērtos kā parasti."
+  },
+  "diagCheckFailed": {
+    "message": "Neizdevās pārbaudīt „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield fona pakalpojums neatbildēja: $1"
+  },
+  "backupHeading": {
+    "message": "Dublēšana un atjaunošana"
+  },
+  "diagIncomplete": {
+    "message": "FitShield atbildēja, taču diagnostika ir nepilnīga, tāpēc šī lapa nevar apstiprināt, ka tas darbojas. Nospiediet Atsvaidzināt, lai mēģinātu vēlreiz."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Neizdevās nolasīt jūsu saglabātos iestatījumus. Tiek rādīti noklusējuma iestatījumi."
+  },
+  "backupPassphraseLabel": {
+    "message": "Piekļuves frāze"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Izvēlieties piekļuves frāzi, lai šifrētu šo dublējumu. FitShield to nevar atgūt. Ja to pazaudēsiet, dublējumu nevarēs atvērt."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Šis dublējums ir šifrēts. Ievadiet tā piekļuves frāzi."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ievadiet piekļuves frāzi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Nepareiza piekļuves frāze, vai fails ir bojāts. Nekas netika mainīts."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Šis šifrētais dublējums ir bojāts. Nekas netika mainīts."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Šo šifrēto dublējumu izveidoja cita FitShield versija. Atjauniniet FitShield un mēģiniet vēlreiz."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifrēšana šeit nav pieejama."
+  },
+  "backupEncryptToggle": {
+    "message": "Šifrēt šo dublējumu ar piekļuves frāzi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Apstipriniet piekļuves frāzi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Abas piekļuves frāzes nesakrīt."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Šajā piekļuves frāzē ir rakstzīme, ko nevar kodēt. Izmantojiet citu piekļuves frāzi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Šajā ierīcē nav reģistrēts"
+  },
+  "androidRecapCopy": {
+    "message": "Kopēt kopsavilkumu"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kopsavilkumu neizdevās nokopēt. Atlasiet augstāk redzamos skaitļus un nokopējiet tos."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ ir jūsu paša bloķēšanas sarakstā, tāpēc FitShield parādītu bloķēšanas lapu."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet FitShield ir izslēgts, tāpēc tas atvērtos kā parasti."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet ir ārpus jūsu bloķēšanas stundām, tāpēc tas atvērtos kā parasti."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ ir pagaidu caurlaide līdz $2, tāpēc līdz tam tas atvērtos kā parasti."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ ir pagaidu caurlaide, tāpēc, kamēr caurlaide ir spēkā, tas atvērtos kā parasti."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet visa tā grupa ir izslēgta iestatījumos, tāpēc tas atvērtos kā parasti."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet jūs esat izslēguši šo vietni, tāpēc tā atvērtos kā parasti."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ nav vietnes adrese. Izmēģiniet nosaukumu, piemēram, example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ ir IP adrese. FitShield bloķē vietnes pēc nosaukuma, nevis pēc IP adreses."
+  },
+  "customSitePublicSuffix": {
+    "message": "Tas ir viss domēna beigu fragments, piemēram, „.com“, kas bloķētu pārāk daudz. Ievadiet konkrētu vietni, piemēram, example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Augstākā cena, ko FitShield saglabā, ir $1, tāpēc tika saglabāta tā."
+  },
+  "scheduleWindowDays": {
+    "message": "$1. logs: dienas"
+  },
+  "scheduleWindowStart": {
+    "message": "$1. logs: sākuma laiks"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1. logs: beigu laiks"
   }
 }

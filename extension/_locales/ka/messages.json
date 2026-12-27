@@ -588,7 +588,7 @@
     "message": "ნაბიჯები"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "სარეზერვო ასლი და აღდგენა"
   },
   "exportSettingsButton": {
     "message": "მონაცემებისა და პარამეტრების ექსპორტი"
@@ -654,7 +654,7 @@
     "message": "ქარხნული გადატვირთვა"
   },
   "factoryResetHint": {
-    "message": "წაშალეთ ყველაფერი და დააბრუნეთ FitShield ახალ ინსტალაციაზე."
+    "message": "შლის პარამეტრებს, სტატისტიკას და თემას. ლიმიტები ძალაში რჩება შუაღამემდე."
   },
   "confirmCancelButton": {
     "message": "გაუქმება"
@@ -669,7 +669,7 @@
     "message": "გადავტვირთო თემა და იერსახე ნაგულისხმევ მუქ რეჟიმზე?"
   },
   "confirmFactoryReset": {
-    "message": "ქარხნულად გადავტვირთო FitShield? ეს წაშლის ამ მოწყობილობის ყველა პარამეტრს, მორგებულ საიტებსა და სტატისტიკას. დაბრუნება შეუძლებელია."
+    "message": "ქარხნულად გადავტვირთო FitShield? ეს წაშლის ამ მოწყობილობის ყველა პარამეტრს, მორგებულ საიტებსა და სტატისტიკას. ლიმიტები ძალაში რჩება შუაღამემდე. დაბრუნება შეუძლებელია."
   },
   "confirmRemoveCustomSite": {
     "message": "წაიშალოს $1 თქვენი მორგებული საიტებიდან?"
@@ -871,5 +871,233 @@
   },
   "customSitesLimitReached": {
     "message": "მიაღწიეთ მორგებული საიტების $1-ის ლიმიტს. წაშალეთ ერთი, რომ სხვა დაამატოთ."
+  },
+  "passLimitHeading": {
+    "message": "საშვების ლიმიტი"
+  },
+  "passDailyLimitLabel": {
+    "message": "საშვები დღეში"
+  },
+  "passDailyLimitHelp": {
+    "message": "რამდენი დროებითი საშვის აღება შეგიძლიათ ყოველდღე. 0 ნიშნავს ლიმიტის გარეშე."
+  },
+  "passCooldownLabel": {
+    "message": "ლოდინი საშვებს შორის (წუთი)"
+  },
+  "passCooldownHelp": {
+    "message": "მინიმალური დრო ორ საშვს შორის. 0 ნიშნავს ლოდინის გარეშე."
+  },
+  "passesLeftToday": {
+    "message": "დღეს დარჩენილი საშვები: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "დღევანდელი საშვები გამოიყენეთ. მეტი ხელმისაწვდომი იქნება $1-ზე."
+  },
+  "passCooldownActive": {
+    "message": "შემდეგი საშვი ხელმისაწვდომი იქნება $1-ზე."
+  },
+  "passLimitReachedNoTime": {
+    "message": "დღევანდელი საშვები გამოიყენეთ."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "შემდეგი საშვი ჯერ არ არის ხელმისაწვდომი."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ჩართულია, მაგრამ ეს თქვენი დაგეგმილი საათების გარეთაა. ის კვლავ დაბლოკავს შემდეგ დაგეგმილ პერიოდში."
+  },
+  "passLimitLoosenNote": {
+    "message": "ლიმიტის გაზრდა ან გამორთვა ძალაში შედის შუაღამისას. უფრო მკაცრი ლიმიტები მაშინვე მოქმედებს."
+  },
+  "passLimitPending": {
+    "message": "თქვენი შერბილებული ლიმიტი ძალაში შევა $1-ზე."
+  },
+  "saveFailedNotice": {
+    "message": "ცვლილების შენახვა ვერ მოხერხდა. ნაჩვენებია შენახული მონაცემები."
+  },
+  "importNotCarriedTheme": {
+    "message": "თქვენი თემის ფერები ვერ გადმოვიდა."
+  },
+  "importNotCarriedSchedule": {
+    "message": "თქვენს განრიგში ერთზე მეტი ფანჯარაა ან მხოლოდ ზოგიერთი დღე, რასაც ეს აპი ვერ მიჰყვება, ამიტომ დაბლოკვა მთელი დღე ჩართულია. დღიური ფანჯრის დაყენება შეგიძლიათ განრიგში."
+  },
+  "androidUnlockFailed": {
+    "message": "აპის გახსნა ვერ მოხერხდა. სცადეთ ხელახლა."
+  },
+  "androidAppListShowing": {
+    "message": "ნაჩვენებია $1 $2-დან. სიის შესამცირებლად გამოიყენეთ ძებნა."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield-მა ვერ შეინახა სარეზერვო ფაილი. შეამოწმეთ, ნებადართულია თუ არა ჩამოტვირთვები ამ ბრაუზერში, და სცადეთ ხელახლა."
+  },
+  "exportCsvLabel": {
+    "message": "ექსპორტი ელცხრილის სახით (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "სტატისტიკის ისტორია (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "მორგებული საიტები (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "მხოლოდ სტატისტიკის ისტორია და მორგებული საიტები. სრული სარეზერვო ასლისთვის გამოიყენეთ „მონაცემებისა და პარამეტრების ექსპორტი“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "შენახულია: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield-მა ვერ შეინახა ელცხრილის ფაილი. შეამოწმეთ, ნებადართულია თუ არა ჩამოტვირთვები ამ ბრაუზერში, და სცადეთ ხელახლა."
+  },
+  "importCancelledNotice": {
+    "message": "იმპორტი გაუქმდა. არაფერი შეცვლილა."
+  },
+  "confirmImportBackup": {
+    "message": "აღვადგინოთ $1 პარამეტრი ამ ფაილიდან? ისინი ჩაანაცვლებენ ამ პროფილში არსებულს, ხოლო ნებისმიერი აქტიური დროებითი გაშვება და უპასუხო შეკითხვა «მოამზადეთ?» წაიშლება. ამის გაუქმება შეუძლებელია."
+  },
+  "diagValueResponding": {
+    "message": "პასუხობს"
+  },
+  "diagValueNotResponding": {
+    "message": "არ პასუხობს"
+  },
+  "diagValueLoaded": {
+    "message": "ჩატვირთულია"
+  },
+  "diagValueMissing": {
+    "message": "აკლია"
+  },
+  "diagValueNone": {
+    "message": "არცერთი"
+  },
+  "diagValueError": {
+    "message": "შეცდომა: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ბლოკირების გვერდის გახსნა"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-ის ფონური სერვისი არ პასუხობს, ამიტომ არაფერი იბლოკება."
+  },
+  "diagAllGood": {
+    "message": "FitShield დაყენებულია და მუშაობს. ქვემოთ მოცემული სტრიქონები აჩვენებს, რას აკეთებს ის ახლა."
+  },
+  "diagWorkerDownFix": {
+    "message": "გამორთეთ FitShield და ისევ ჩართეთ ბრაუზერის გაფართოებების გვერდიდან. თუ ეს არ დაგეხმარათ, გადატვირთეთ ბრაუზერი."
+  },
+  "diagEngineDown": {
+    "message": "FitShield-ის ნაწილი არ ჩაიტვირთა, ამიტომ არაფერი დაიბლოკება."
+  },
+  "diagDetails": {
+    "message": "დეტალები: $1"
+  },
+  "diagChecking": {
+    "message": "მოწმდება…"
+  },
+  "diagNoResult": {
+    "message": "შედეგი არ არის."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ შეწყდებოდა — ამის ნაცვლად FitShield აჩვენებდა ბლოკირების გვერდს."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ ბლოკირების სიაში არ არის — ის ჩვეულებრივად გაიხსნებოდა."
+  },
+  "diagCheckFailed": {
+    "message": "„$1“ ვერ შემოწმდა: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-ის ფონურმა სერვისმა არ უპასუხა: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield-მა უპასუხა, მაგრამ დიაგნოსტიკა არასრულია, ამიტომ ეს გვერდი ვერ ადასტურებს, რომ ის მუშაობს. ხელახლა საცდელად დააჭირეთ განახლებას."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "შენახული პარამეტრების წაკითხვა ვერ მოხერხდა. ნაჩვენებია ნაგულისხმევი პარამეტრები."
+  },
+  "backupPassphraseLabel": {
+    "message": "საიდუმლო ფრაზა"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "აირჩიეთ საიდუმლო ფრაზა ამ სარეზერვო ასლის დასაშიფრად. FitShield ვერ აღადგენს მას. თუ დაკარგავთ, სარეზერვო ასლის გახსნა შეუძლებელი იქნება."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ეს სარეზერვო ასლი დაშიფრულია. შეიყვანეთ მისი საიდუმლო ფრაზა."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "შეიყვანეთ საიდუმლო ფრაზა."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "საიდუმლო ფრაზა არასწორია, ან ფაილი დაზიანებულია. არაფერი შეცვლილა."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ეს დაშიფრული სარეზერვო ასლი დაზიანებულია. არაფერი შეცვლილა."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ეს დაშიფრული სარეზერვო ასლი შექმნილია FitShield-ის სხვა ვერსიით. განაახლეთ FitShield და სცადეთ ხელახლა."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "დაშიფვრა აქ მიუწვდომელია."
+  },
+  "backupEncryptToggle": {
+    "message": "ამ სარეზერვო ასლის დაშიფვრა საიდუმლო ფრაზით"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "დაადასტურეთ საიდუმლო ფრაზა"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ორი საიდუმლო ფრაზა არ ემთხვევა."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ამ საიდუმლო ფრაზაში არის სიმბოლო, რომლის კოდირებაც შეუძლებელია. გამოიყენეთ სხვა საიდუმლო ფრაზა."
+  },
+  "androidRecapNotRecorded": {
+    "message": "ამ მოწყობილობაზე არ არის ჩაწერილი"
+  },
+  "androidRecapCopy": {
+    "message": "შეჯამების კოპირება"
+  },
+  "popupRecapCopyFailed": {
+    "message": "შეჯამების კოპირება ვერ მოხერხდა. აირჩიეთ ზემოთ მოცემული მაჩვენებლები და დააკოპირეთ."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ თქვენს საკუთარ ბლოკირების სიაშია, ამიტომ FitShield აჩვენებდა ბლოკირების გვერდს."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ ბლოკირების სიაშია, მაგრამ FitShield გამორთულია, ამიტომ ის ჩვეულებრივად გაიხსნებოდა."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ ბლოკირების სიაშია, მაგრამ ის თქვენი ბლოკირების საათების გარეთაა, ამიტომ ჩვეულებრივად გაიხსნებოდა."
+  },
+  "diagReasonPass": {
+    "message": "„$1“-ს აქვს დროებითი საშვი $2-მდე, ამიტომ მანამდე ჩვეულებრივად გაიხსნებოდა."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“-ს აქვს დროებითი საშვი, ამიტომ საშვის მოქმედების განმავლობაში ჩვეულებრივად გაიხსნებოდა."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ ბლოკირების სიაშია, მაგრამ მისი მთელი ჯგუფი პარამეტრებში გამორთულია, ამიტომ ჩვეულებრივად გაიხსნებოდა."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ ბლოკირების სიაშია, მაგრამ ეს საიტი გამორთეთ, ამიტომ ჩვეულებრივად გაიხსნებოდა."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ არ არის ვებსაიტის მისამართი. სცადეთ სახელი, მაგალითად, example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ IP მისამართია. FitShield საიტებს ბლოკავს სახელით და არა IP მისამართით."
+  },
+  "customSitePublicSuffix": {
+    "message": "ეს მთლიანი დომენის დაბოლოებაა, როგორიცაა „.com“, რომელიც ზედმეტად ბევრს დაბლოკავდა. შეიყვანეთ კონკრეტული საიტი, მაგალითად, example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield-ის მიერ შენახული უმაღლესი ღირებულებაა $1, ამიტომ სწორედ ის შეინახა."
+  },
+  "scheduleWindowDays": {
+    "message": "ფანჯარა $1: დღეები"
+  },
+  "scheduleWindowStart": {
+    "message": "ფანჯარა $1: დაწყების დრო"
+  },
+  "scheduleWindowEnd": {
+    "message": "ფანჯარა $1: დასრულების დრო"
   }
 }

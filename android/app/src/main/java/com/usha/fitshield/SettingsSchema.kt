@@ -35,16 +35,13 @@ internal object SettingsSchema {
     const val MAX_NODES = 20_000
     const val MAX_STRING = 2_000
     private const val MAX_COUNT = 1.0e12
-    private val TIME_RE = Regex("^([01]\\d|2[0-3]):[0-5]\\d$")
     private val COLOR_RE = Regex("^#[0-9a-fA-F]{3,8}$")
     private val LANG_RE = Regex("^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,2}$")
     private val FORBIDDEN = setOf("__proto__", "constructor", "prototype")
 
-    /** Control characters (NUL included) and bidi override/isolate marks, which can disguise displayed text. */
-    private fun isHostileChar(c: Char): Boolean =
-        c.isISOControl() || c in '\u202A'..'\u202E' || c in '\u2066'..'\u2069' || c == '\u200E' || c == '\u200F' || c == '\uFEFF'
+    private fun isHostileChar(c: Char): Boolean = SettingsRules.isHostileChar(c)
 
-    private fun isClean(s: String): Boolean = s.none { isHostileChar(it) }
+    private fun isClean(s: String): Boolean = SettingsRules.isClean(s)
 
     private fun bool() = Spec(Kind.BOOL)
     private fun int(min: Int, max: Int) = Spec(Kind.INT, min.toDouble(), max.toDouble())
@@ -62,6 +59,8 @@ internal object SettingsSchema {
         "enabled" to bool(),
         "timerSeconds" to int(10, 900),
         "passDurationMinutes" to int(1, 240),
+        "passDailyLimit" to int(0, 20),
+        "passCooldownMinutes" to int(0, 240),
         "frictionProfile" to enumOf("light", "standard", "strict", "custom"),
         "askIntent" to bool(),
         "repeatFrictionEnabled" to bool(),
@@ -139,17 +138,17 @@ internal object SettingsSchema {
         return runCatching { check(spec, value) }.getOrNull()
     }
 
-    private fun finite(v: Any?): Double? = (v as? Number)?.toDouble()?.takeIf { it.isFinite() }
+    private fun finite(v: Any?): Double? = SettingsRules.finite(v)
 
     private fun check(spec: Spec, v: Any?): Any? {
         if (v == null || v == JSONObject.NULL) return null
         return when (spec.kind) {
             Kind.BOOL -> v as? Boolean
-            Kind.INT -> finite(v)?.coerceIn(spec.min, spec.max)?.let { Math.round(it) }
-            Kind.NUMBER -> finite(v)?.coerceIn(spec.min, spec.max)
+            Kind.INT -> SettingsRules.clampInt(v, spec.min, spec.max)
+            Kind.NUMBER -> SettingsRules.clampNumber(v, spec.min, spec.max)
             Kind.ENUM -> (v as? String)?.takeIf { it in spec.values }
             Kind.TEXT -> (v as? String)?.takeIf { it.length <= spec.maxLen && isClean(it) }
-            Kind.TIME -> (v as? String)?.takeIf { TIME_RE.matches(it) }
+            Kind.TIME -> (v as? String)?.takeIf { SettingsRules.isTime(it) }
             Kind.TEXT_LIST -> {
                 val arr = v as? JSONArray ?: return null
                 val out = JSONArray()

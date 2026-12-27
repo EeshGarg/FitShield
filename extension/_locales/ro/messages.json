@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Caută site name or URL"
+    "message": "Caută numele site-ului sau URL"
   },
   "searchButton": {
     "message": "Caută"
@@ -95,14 +95,11 @@
   "popupCustomSubtitle": {
     "message": "Adaugă propriile site-uri și dezactivează-le individual."
   },
-  "popupScheduleLabel": {
-    "message": "Blochează only during programd hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Util pentru bugete de mese, comenzi târzii noaptea sau program de lucru."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Blocare resumes in $1."
+    "message": "Permisul temporar este activ. Blocarea se reia peste $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 site-uri de livrare enabled."
@@ -112,6 +109,9 @@
   },
   "warningBackButton": {
     "message": "Înapoi"
+  },
+  "warningErrorHint": {
+    "message": "A apărut o problemă la deschiderea site-ului. Încercați din nou."
   },
   "settingsTitle": {
     "message": "FitShield Setări"
@@ -123,7 +123,7 @@
     "message": "Customize Blocheazălist"
   },
   "customizeBlocklistIntro": {
-    "message": "Alege ce grupuri încorporate sunt active, activează sau dezactivează site-uri individuale și adaugă propriile domenii."
+    "message": "Alege ce grupuri încorporate se aplică, pornește sau oprește fiecare site în parte și adaugă propriile domenii."
   },
   "deliverySitesHeading": {
     "message": "Site-uri de livrare"
@@ -198,7 +198,7 @@
     "message": "Blochează după țară"
   },
   "blockByCountryHint": {
-    "message": "Caută by țară name or code, e.g. \"United\" or \"US\". Enabling a țară blocheazăs every brand active there."
+    "message": "Caută după numele sau codul țării, de ex. „Regatul” sau „US”. Activarea unei țări blochează toate mărcile care operează acolo."
   },
   "countrySearchPlaceholder": {
     "message": "Caută țări…"
@@ -323,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exportă datele și setările"
   },
@@ -390,7 +387,7 @@
     "message": "Resetare din fabrică"
   },
   "factoryResetHint": {
-    "message": "Șterge tot și readu FitShield la o instalare nouă."
+    "message": "Șterge setările, statisticile și tema. Limitele rămân în vigoare până la miezul nopții."
   },
   "confirmCancelButton": {
     "message": "Anulează"
@@ -405,7 +402,7 @@
     "message": "Resetezi tema și aspectul la modul întunecat implicit?"
   },
   "confirmFactoryReset": {
-    "message": "Resetezi FitShield din fabrică? Aceasta șterge toate setările, site-urile personalizate și statisticile de pe acest dispozitiv. Nu poate fi anulată."
+    "message": "Resetezi FitShield din fabrică? Aceasta șterge toate setările, site-urile personalizate și statisticile de pe acest dispozitiv. Limitele rămân în vigoare până la miezul nopții. Nu poate fi anulată."
   },
   "confirmRemoveCustomSite": {
     "message": "Elimini $1 din site-urile tale personalizate?"
@@ -616,5 +613,236 @@
   },
   "customSitesLimitReached": {
     "message": "Ai atins limita de $1 site-uri personalizate. Elimină unul pentru a adăuga altul."
+  },
+  "passLimitHeading": {
+    "message": "Limite pentru permise"
+  },
+  "passDailyLimitLabel": {
+    "message": "Permise pe zi"
+  },
+  "passDailyLimitHelp": {
+    "message": "Câte permise temporare poți lua în fiecare zi. 0 înseamnă fără limită."
+  },
+  "passCooldownLabel": {
+    "message": "Așteptare între permise (minute)"
+  },
+  "passCooldownHelp": {
+    "message": "Timpul minim între două permise. 0 înseamnă fără așteptare."
+  },
+  "passesLeftToday": {
+    "message": "Permise rămase azi: $1 din $2"
+  },
+  "passLimitReached": {
+    "message": "Ai folosit permisele de azi. Mai multe vor fi disponibile la $1."
+  },
+  "passCooldownActive": {
+    "message": "Următorul permis va fi disponibil la $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Ai folosit permisele de azi."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Următorul permis nu este încă disponibil."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield este pornit, dar acesta este în afara orelor tale programate. Va bloca din nou în următoarea fereastră programată."
+  },
+  "passLimitLoosenNote": {
+    "message": "Creșterea sau dezactivarea unei limite se aplică de la miezul nopții. Limitele mai stricte se aplică imediat."
+  },
+  "passLimitPending": {
+    "message": "Limita ta mai relaxată se va aplica la $1."
+  },
+  "saveFailedNotice": {
+    "message": "Nu s-a putut salva modificarea. Se afișează ce este salvat."
+  },
+  "importNotCarriedTheme": {
+    "message": "Culorile temei tale nu au putut fi transferate."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Programul tău are mai multe intervale sau doar anumite zile, ceea ce această aplicație nu poate urma, așa că blocarea este activă toată ziua. Poți seta un interval zilnic în Program."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplicația nu a putut fi deschisă. Încearcă din nou."
+  },
+  "androidAppListShowing": {
+    "message": "Se afișează $1 din $2. Caută pentru a restrânge lista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nu a putut salva fișierul de rezervă. Verifică dacă descărcările sunt permise în acest browser și încearcă din nou."
+  },
+  "exportCsvLabel": {
+    "message": "Exportă ca foaie de calcul (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Istoricul statisticilor (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Site-uri personalizate (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Doar istoricul statisticilor și site-urile personalizate. Folosește „Exportă datele și setările” pentru o copie de rezervă completă."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 a fost salvat."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nu a putut salva fișierul foii de calcul. Verifică dacă descărcările sunt permise în acest browser și încearcă din nou."
+  },
+  "importCancelledNotice": {
+    "message": "Importul a fost anulat. Nu s-a modificat nimic."
+  },
+  "confirmImportBackup": {
+    "message": "Restaurezi $1 setări din acest fișier? Ele înlocuiesc ce există în acest profil, iar orice permisiune temporară activă și orice întrebare „Ai făcut-o?” fără răspuns vor fi șterse. Acțiunea nu poate fi anulată."
+  },
+  "diagValueResponding": {
+    "message": "Răspunde"
+  },
+  "diagValueNotResponding": {
+    "message": "Nu răspunde"
+  },
+  "diagValueLoaded": {
+    "message": "Încărcat"
+  },
+  "diagValueMissing": {
+    "message": "Lipsă"
+  },
+  "diagValueNone": {
+    "message": "Niciuna"
+  },
+  "diagValueError": {
+    "message": "Eroare: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Deschide pagina de blocare"
+  },
+  "diagWorkerDown": {
+    "message": "Serviciul de fundal al FitShield nu răspunde, așa că nu se blochează nimic."
+  },
+  "diagAllGood": {
+    "message": "FitShield este instalat și rulează. Rândurile de mai jos arată ce face acum."
+  },
+  "diagWorkerDownFix": {
+    "message": "Dezactivează FitShield și activează-l din nou din pagina de extensii a browserului. Dacă nu ajută, repornește browserul."
+  },
+  "diagEngineDown": {
+    "message": "O parte din FitShield nu s-a încărcat, așa că nu se va bloca nimic."
+  },
+  "diagDetails": {
+    "message": "Detalii: $1"
+  },
+  "diagChecking": {
+    "message": "Se verifică…"
+  },
+  "diagNoResult": {
+    "message": "Niciun rezultat."
+  },
+  "diagTestBlocked": {
+    "message": "„$1” ar fi întrerupt — FitShield ar afișa în schimb pagina de blocare."
+  },
+  "diagTestOpen": {
+    "message": "„$1” nu este în lista de blocare — s-ar deschide normal."
+  },
+  "diagCheckFailed": {
+    "message": "Nu s-a putut verifica „$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Serviciul de fundal al FitShield nu a răspuns: $1"
+  },
+  "backupHeading": {
+    "message": "Copiere de rezervă și restaurare"
+  },
+  "diagIncomplete": {
+    "message": "FitShield a răspuns, dar diagnosticarea este incompletă, așa că această pagină nu poate confirma că funcționează. Apasă Reîmprospătează pentru a încerca din nou."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Setările salvate nu au putut fi citite. Se afișează setările implicite."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frază secretă"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Alege o frază secretă pentru a cripta această copie de rezervă. FitShield nu o poate recupera. Dacă o pierzi, copia de rezervă nu poate fi deschisă."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Această copie de rezervă este criptată. Introdu fraza ei secretă."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Introdu o frază secretă."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frază secretă greșită sau fișier deteriorat. Nu s-a modificat nimic."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Acea copie de rezervă criptată este deteriorată. Nu s-a modificat nimic."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Acea copie de rezervă criptată a fost creată de altă versiune de FitShield. Actualizează FitShield, apoi încearcă din nou."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Criptarea nu este disponibilă aici."
+  },
+  "backupEncryptToggle": {
+    "message": "Criptează această copie de rezervă cu o frază secretă"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmă fraza secretă"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Cele două fraze secrete nu se potrivesc."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Fraza secretă conține un caracter care nu poate fi codificat. Folosește altă frază secretă."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Neînregistrat pe acest dispozitiv"
+  },
+  "androidRecapCopy": {
+    "message": "Copiază rezumatul"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Rezumatul nu a putut fi copiat. Selectați cifrele de mai sus și copiați-le."
+  },
+  "diagReasonCustom": {
+    "message": "„$1” se află în propria ta listă de blocare, așa că FitShield ar afișa pagina de blocare."
+  },
+  "diagReasonOff": {
+    "message": "„$1” se află în lista de blocare, dar FitShield este dezactivat, așa că s-ar deschide normal."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1” se află în lista de blocare, dar este în afara orelor tale de blocare, așa că s-ar deschide normal."
+  },
+  "diagReasonPass": {
+    "message": "„$1” are un permis temporar până la $2, așa că până atunci s-ar deschide normal."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1” are un permis temporar, așa că s-ar deschide normal cât timp permisul este valabil."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1” se află în lista de blocare, dar întregul grup este dezactivat în Setări, așa că s-ar deschide normal."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1” se află în lista de blocare, dar ai dezactivat acel site, așa că s-ar deschide normal."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1” nu este o adresă de site web. Încearcă un nume precum example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1” este o adresă IP. FitShield blochează site-urile după nume, nu după adresa IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Aceasta este o terminație de domeniu întreagă, precum „.com”, care ar bloca mult prea mult. Introdu un site anume, precum example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Cel mai mare cost pe care FitShield îl păstrează este $1, așa că aceasta a fost valoarea salvată."
+  },
+  "scheduleWindowDays": {
+    "message": "Interval $1: zile"
+  },
+  "scheduleWindowStart": {
+    "message": "Interval $1: ora de început"
+  },
+  "scheduleWindowEnd": {
+    "message": "Interval $1: ora de sfârșit"
   }
 }

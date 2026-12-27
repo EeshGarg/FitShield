@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Otsi sait name or URL"
+    "message": "Otsi saidi nime või URL-i"
   },
   "searchButton": {
     "message": "Otsi"
@@ -95,14 +95,11 @@
   "popupCustomSubtitle": {
     "message": "Lisa oma saidid ja keela need eraldi."
   },
-  "popupScheduleLabel": {
-    "message": "Blokeeri only during ajakavad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Kasulik toidueelarvete, öiste tellimuste või tööaja jaoks."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Blokeerimine resumes in $1."
+    "message": "Ajutine pääse on aktiivne. Blokeerimine jätkub $1 pärast."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 kohaletoimetamise saidid enabled."
@@ -114,7 +111,7 @@
     "message": "Tagasi"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the sait. Please try again."
+    "message": "Saidi avamisel läks midagi valesti. Proovige uuesti."
   },
   "settingsTitle": {
     "message": "FitShield Seaded"
@@ -201,7 +198,7 @@
     "message": "Blokeeri riigi järgi"
   },
   "blockByCountryHint": {
-    "message": "Otsi by riik name or code, e.g. \"United\" or \"US\". Enabling a riik blokeeris every brand active there."
+    "message": "Otsi riigi nime või koodi järgi, nt „Ühend“ või „US“. Riigi lubamisel blokeeritakse kõik seal tegutsevad brändid."
   },
   "countrySearchPlaceholder": {
     "message": "Otsi riigid…"
@@ -326,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ekspordi andmed ja sätted"
   },
@@ -393,7 +387,7 @@
     "message": "Tehaseseadete taastamine"
   },
   "factoryResetHint": {
-    "message": "Kustuta kõik ja taasta FitShield värske paigaldusena."
+    "message": "Kustutab seaded, statistika ja teema. Piirangud kehtivad keskööni."
   },
   "confirmCancelButton": {
     "message": "Tühista"
@@ -408,7 +402,7 @@
     "message": "Kas lähtestada teema ja välimus vaikimisi tumedale režiimile?"
   },
   "confirmFactoryReset": {
-    "message": "Kas taastada FitShieldi tehaseseaded? See kustutab kõik seaded, kohandatud saidid ja statistika selles seadmes. Seda ei saa tagasi võtta."
+    "message": "Kas taastada FitShieldi tehaseseaded? See kustutab kõik seaded, kohandatud saidid ja statistika selles seadmes. Piirangud kehtivad keskööni. Seda ei saa tagasi võtta."
   },
   "confirmRemoveCustomSite": {
     "message": "Kas eemaldada $1 sinu kohandatud saitidelt?"
@@ -616,5 +610,236 @@
   },
   "customSitesLimitReached": {
     "message": "Olete jõudnud kohandatud saitide piirmäärani ($1). Eemaldage üks, et lisada uus."
+  },
+  "passLimitHeading": {
+    "message": "Pääsmete piirangud"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pääsmeid päevas"
+  },
+  "passDailyLimitHelp": {
+    "message": "Mitu ajutist pääset saad päevas võtta. 0 tähendab piiranguta."
+  },
+  "passCooldownLabel": {
+    "message": "Ooteaeg pääsmete vahel (minutit)"
+  },
+  "passCooldownHelp": {
+    "message": "Lühim aeg kahe pääsme vahel. 0 tähendab, et ooteaega pole."
+  },
+  "passesLeftToday": {
+    "message": "Pääsmeid täna alles: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Oled tänased pääsmed ära kasutanud. Rohkem on saadaval kell $1."
+  },
+  "passCooldownActive": {
+    "message": "Järgmine pääse on saadaval kell $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Oled tänased pääsmed ära kasutanud."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Järgmine pääse pole veel saadaval."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield on sees, kuid see on väljaspool sinu ajastatud tunde. See blokeerib uuesti sinu järgmisel ajastatud ajavahemikul."
+  },
+  "passLimitLoosenNote": {
+    "message": "Piirangu tõstmine või väljalülitamine jõustub keskööl. Rangemad piirangud kehtivad kohe."
+  },
+  "passLimitPending": {
+    "message": "Sinu leebem piirang jõustub kell $1."
+  },
+  "saveFailedNotice": {
+    "message": "Seda muudatust ei õnnestunud salvestada. Kuvatakse salvestatud sisu."
+  },
+  "importNotCarriedTheme": {
+    "message": "Teie teema värve ei õnnestunud üle võtta."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Teie ajakavas on rohkem kui üks ajaaken või ainult mõned päevad, mida see rakendus järgida ei oska, seetõttu on blokeerimine sisse lülitatud terveks päevaks. Päevase ajaakna saate määrata jaotises Ajakava."
+  },
+  "androidUnlockFailed": {
+    "message": "Rakendust ei saanud avada. Proovige uuesti."
+  },
+  "androidAppListShowing": {
+    "message": "Kuvatakse $1 / $2. Loendi kitsendamiseks kasutage otsingut."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ei saanud varukoopia faili salvestada. Veendu, et allalaadimised on selles brauseris lubatud, ja proovi uuesti."
+  },
+  "exportCsvLabel": {
+    "message": "Ekspordi arvutustabelina (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikaajalugu (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Kohandatud saidid (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Ainult statistikaajalugu ja kohandatud saidid. Täieliku varukoopia jaoks kasuta valikut „Ekspordi andmed ja sätted“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 salvestatud."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ei saanud arvutustabeli faili salvestada. Veendu, et allalaadimised on selles brauseris lubatud, ja proovi uuesti."
+  },
+  "importCancelledNotice": {
+    "message": "Importimine tühistati. Midagi ei muudetud."
+  },
+  "confirmImportBackup": {
+    "message": "Kas taastada sellest failist $1 sätet? Need asendavad selle profiili praeguse sisu ning kõik aktiivsed ajutised pääsmed ja vastamata küsimused „Kas valmistasid selle?“ tühistatakse. Seda ei saa tagasi võtta."
+  },
+  "diagValueResponding": {
+    "message": "Vastab"
+  },
+  "diagValueNotResponding": {
+    "message": "Ei vasta"
+  },
+  "diagValueLoaded": {
+    "message": "Laaditud"
+  },
+  "diagValueMissing": {
+    "message": "Puudub"
+  },
+  "diagValueNone": {
+    "message": "Puudub"
+  },
+  "diagValueError": {
+    "message": "Viga: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Ava blokeerimisleht"
+  },
+  "diagWorkerDown": {
+    "message": "FitShieldi taustateenus ei vasta, seega ei blokeerita midagi."
+  },
+  "diagAllGood": {
+    "message": "FitShield on installitud ja töötab. Allolevad read näitavad, mida see praegu teeb."
+  },
+  "diagWorkerDownFix": {
+    "message": "Lülita FitShield oma brauseri laienduste lehel välja ja uuesti sisse. Kui see ei aita, taaskäivita brauser."
+  },
+  "diagEngineDown": {
+    "message": "Osa FitShieldist ei laadinud, seega ei blokeerita midagi."
+  },
+  "diagDetails": {
+    "message": "Üksikasjad: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrollimine…"
+  },
+  "diagNoResult": {
+    "message": "Tulemust pole."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ katkestataks — FitShield näitaks selle asemel blokeerimislehte."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ pole blokeerimisloendis — see avaneks tavapäraselt."
+  },
+  "diagCheckFailed": {
+    "message": "„$1“ kontrollimine ebaõnnestus: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShieldi taustateenus ei vastanud: $1"
+  },
+  "backupHeading": {
+    "message": "Varundamine ja taastamine"
+  },
+  "diagIncomplete": {
+    "message": "FitShield vastas, kuid diagnostika on poolik, seega ei saa see leht kinnitada, et see töötab. Proovimiseks vajuta Värskenda."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Salvestatud seadeid ei õnnestunud lugeda. Kuvatakse vaikeseaded."
+  },
+  "backupPassphraseLabel": {
+    "message": "Paroolifraas"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Valige paroolifraas selle varukoopia krüptimiseks. FitShield ei saa seda taastada. Kui kaotate selle, ei saa varukoopiat avada."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "See varukoopia on krüptitud. Sisestage selle paroolifraas."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sisestage paroolifraas."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Vale paroolifraas või fail on rikutud. Midagi ei muudetud."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "See krüptitud varukoopia on rikutud. Midagi ei muudetud."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Selle krüptitud varukoopia tegi FitShieldi teine versioon. Värskendage FitShieldi ja proovige uuesti."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Krüptimine pole siin saadaval."
+  },
+  "backupEncryptToggle": {
+    "message": "Krüpti see varukoopia paroolifraasiga"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Kinnitage paroolifraas"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kaks paroolifraasi ei ühti."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "See paroolifraas sisaldab märki, mida ei saa kodeerida. Kasutage teist paroolifraasi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Selles seadmes salvestamata"
+  },
+  "androidRecapCopy": {
+    "message": "Kopeeri kokkuvõte"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kokkuvõtet ei õnnestunud kopeerida. Valige ülaltoodud arvud ja kopeerige need."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ on teie enda blokeerimisloendis, seega näitaks FitShield blokeerimislehte."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ on blokeerimisloendis, kuid FitShield on välja lülitatud, seega avaneks see tavapäraselt."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ on blokeerimisloendis, kuid jääb teie blokeerimisaegadest välja, seega avaneks see tavapäraselt."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ jaoks on ajutine pääse kuni $2, seega avaneks see selle ajani tavapäraselt."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ jaoks on ajutine pääse, seega avaneks see tavapäraselt seni, kuni pääse kehtib."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ on blokeerimisloendis, kuid kogu selle rühm on Seadetes välja lülitatud, seega avaneks see tavapäraselt."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ on blokeerimisloendis, kuid olete selle saidi välja lülitanud, seega avaneks see tavapäraselt."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ ei ole veebiaadress. Proovige nime, näiteks example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ on IP-aadress. FitShield blokeerib saite nime, mitte IP-aadressi järgi."
+  },
+  "customSitePublicSuffix": {
+    "message": "See on terve domeeni lõpp, näiteks „.com“, mis blokeeriks liiga palju. Sisestage konkreetne sait, näiteks example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Kõrgeim hind, mida FitShield salvestab, on $1, seega salvestati see."
+  },
+  "scheduleWindowDays": {
+    "message": "Ajaaken $1: päevad"
+  },
+  "scheduleWindowStart": {
+    "message": "Ajaaken $1: algusaeg"
+  },
+  "scheduleWindowEnd": {
+    "message": "Ajaaken $1: lõppaeg"
   }
 }

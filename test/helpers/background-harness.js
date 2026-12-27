@@ -61,6 +61,11 @@ function srcPath(rel) {
  * @param {Function} [options.rejectUpdate] Called with each updateDynamicRules config; return a
  *   message string to make the browser reject that batch (chrome.runtime.lastError is set for the
  *   callback and nothing is installed), anything else to accept it.
+ * @param {string[]} [options.engineScripts] Firefox mode: no importScripts is defined and
+ *   these packaged scripts are evaluated in order before background.js (the manifest's
+ *   background.scripts), instead of the worker pulling them in itself.
+ * @param {Function} [options.importScripts] Chrome mode override: called as (file, run) for each
+ *   importScripts call; run(file) loads the real file, so a test can make one load throw.
  * @param {Function} [options.onStorageGet] Called before every storage read with
  *   the requested keys. Throw from it to simulate an unreadable profile.
  * @param {Function} [options.onFetch] Called before every fetch with the packaged
@@ -191,8 +196,17 @@ function loadBackground(initialStore, options) {
   sandbox.globalThis = sandbox;
 
   const context = vm.createContext(sandbox);
-  sandbox.importScripts = (file) =>
+  const runScript = (file) =>
     vm.runInContext(fs.readFileSync(srcPath(file), "utf8"), context, { filename: file });
+  if (Array.isArray(opts.engineScripts)) {
+    // Firefox event page: no importScripts; the manifest's background.scripts
+    // evaluate these first, in order.
+    opts.engineScripts.forEach(runScript);
+  } else if (typeof opts.importScripts === "function") {
+    sandbox.importScripts = (file) => opts.importScripts(file, runScript);
+  } else {
+    sandbox.importScripts = runScript;
+  }
 
   vm.runInContext(fs.readFileSync(srcPath("background.js"), "utf8"), context, { filename: "background.js" });
 

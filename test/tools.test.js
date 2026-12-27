@@ -315,3 +315,66 @@ test("the console output is the reporter plain node --test prints, so the CI log
     fs.rmSync(work, { recursive: true, force: true });
   }
 });
+
+// ---- per-file duration summary printed by `npm test` (tools/run-tests.js) ----
+{
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+  const reporter = require("../tools/lib/file-durations-reporter.js");
+  const { slowestFiles } = require("../tools/run-tests.js");
+
+  function tmpFile(body) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fs-durations-"));
+    const file = path.join(dir, "d.json");
+    if (body !== undefined) fs.writeFileSync(file, body);
+    return { dir, file };
+  }
+
+  test("slowestFiles lists the slowest first, ties by path, capped at the count", () => {
+    const files = {};
+    for (let i = 0; i < 20; i++) files[`test/f${String(i).padStart(2, "0")}.test.js`] = i * 10;
+    files["test/a-tie.test.js"] = 190;
+    const { dir, file } = tmpFile(JSON.stringify({ files }));
+    try {
+      const rows = slowestFiles(file);
+      assert.equal(rows.length, 15);
+      assert.match(rows[0], /^\s*190 ms  test\/a-tie\.test\.js$/);
+      assert.match(rows[1], /^\s*190 ms  test\/f19\.test\.js$/);
+      assert.match(rows[14], /60 ms  test\/f06\.test\.js$/);
+      assert.deepEqual(slowestFiles(file), rows, "output must be deterministic");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("slowestFiles is empty for a missing or malformed record", () => {
+    const missing = tmpFile();
+    const bad = tmpFile("not json");
+    try {
+      assert.deepEqual(slowestFiles(missing.file), []);
+      assert.deepEqual(slowestFiles(bad.file), []);
+    } finally {
+      fs.rmSync(missing.dir, { recursive: true, force: true });
+      fs.rmSync(bad.dir, { recursive: true, force: true });
+    }
+  });
+
+  test("the reporter sums top-level test durations per file and ignores nested ones", async () => {
+    const root = path.join(__dirname, "..");
+    const at = (name) => path.join(root, name);
+    async function* events() {
+      yield { type: "test:pass", data: { nesting: 0, file: at("test/a.test.js"), details: { duration_ms: 10.4 } } };
+      yield { type: "test:fail", data: { nesting: 0, file: at("test/a.test.js"), details: { duration_ms: 5 } } };
+      yield { type: "test:pass", data: { nesting: 1, file: at("test/a.test.js"), details: { duration_ms: 999 } } };
+      yield { type: "test:pass", data: { nesting: 0, file: at("test/b.test.js"), details: {} } };
+      yield { type: "test:start", data: { nesting: 0, file: at("test/c.test.js") } };
+    }
+    let out = "";
+    for await (const chunk of reporter(events())) out += chunk;
+    const { files } = JSON.parse(out);
+    assert.deepEqual(Object.keys(files).sort(), ["test/a.test.js", "test/b.test.js"]);
+    assert.equal(Math.round(files["test/a.test.js"] * 10) / 10, 15.4);
+    assert.equal(files["test/b.test.js"], 0);
+  });
+}

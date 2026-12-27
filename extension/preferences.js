@@ -31,8 +31,24 @@
   const has = (id) => !!el(id);
 
   let settings = null;
-  // The POSITION of the entry being edited, not its id — see the delete handler.
-  let editingIndex = null;
+  // The entry being edited, by id plus its content and last-rendered position
+  // ({ id, key, index }). A bare position goes stale the moment a row before it
+  // is removed, and Save would then overwrite a different recipe; an id alone is
+  // not unique in a hand-edited backup. Resolved against fresh storage on Save.
+  let editingId = null;
+
+  function findRecipe(target) {
+    let found = -1;
+
+    settings.customAlternatives.forEach((candidate, position) => {
+      if (candidate.id === target.id && JSON.stringify(candidate) === target.key &&
+          (found === -1 || Math.abs(position - target.index) < Math.abs(found - target.index))) {
+        found = position;
+      }
+    });
+
+    return found;
+  }
 
   async function load() {
     // Fetch exactly the keys readSettings reads, not the whole profile. `get(null)`
@@ -45,9 +61,41 @@
     return settings;
   }
 
+  // English until used with a locale that carries the key; the key exists in en.
+  const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
+
+  function announceSaveFailed() {
+    const message = t("saveFailedNotice");
+    const text = message === "saveFailedNotice" ? SAVE_FAILED_NOTICE : message;
+    const region = el("blocklistNotice") || el("customAltNotice") || el("scheduleStatus");
+
+    if (region) {
+      region.textContent = text;
+    }
+  }
+
+  // Resolves true when the write landed. A rejected write (quota, a closing
+  // profile) reloads what storage really holds, announces the failure and
+  // resolves false; every caller re-renders from `settings` afterwards, so the
+  // control cannot keep showing a value storage does not hold.
   async function save(partial) {
-    await chrome.storage.local.set(partial);
+    try {
+      await chrome.storage.local.set(partial);
+    } catch (error) {
+      console.error("FitShield: could not save settings", error);
+
+      try {
+        await load();
+      } catch (loadError) {
+        console.error("FitShield: could not reload settings", loadError);
+      }
+
+      announceSaveFailed();
+      return false;
+    }
+
     await load();
+    return true;
   }
 
   // ---------------------------------------------------------------------------
@@ -178,6 +226,95 @@
     renderSchedule();
   }
 
+  // English until used with a locale that carries the key.
+  const windowName = (key, fallback, number) => {
+    const text = t(key, [number]);
+    return text === key ? fallback.replace("$1", number) : text;
+  };
+
+  // Every schedule write is a read-modify-write against STORAGE, never against
+  // this tab's render-time copy: another tab may have added a window, or a
+  // factory reset may have removed the schedule, since this tab drew itself, and
+  // writing the whole list back from memory would undo that silently (dropping a
+  // window loosens blocking; resurrecting one re-arms a reset schedule). Edits
+  // queue behind each other, so two quick edits in this tab also apply in order.
+  // `build(stored)` returns the schedule to write, or null for "nothing to do".
+  //
+  // Two tabs committing at the very same instant can still interleave between
+  // the read and the write (storage.local has no compare-and-set), but the
+  // window is the few milliseconds of one get plus one set, not the time since
+  // the tab was drawn, so it is not routed through the worker.
+  let scheduleQueue = Promise.resolve();
+
+  function editSchedule(build, failure) {
+    scheduleQueue = scheduleQueue
+      .then(async () => {
+        await load();
+
+        const next = build(settings.schedule);
+
+        if (!next) {
+          renderSchedule();
+          return;
+        }
+
+        await saveSchedule(next);
+      })
+      .catch((error) => console.error(failure || "FitShield: could not edit the schedule", error));
+
+    return scheduleQueue;
+  }
+
+  // A window has no id, so it is identified by its content, choosing the stored
+  // match nearest the rendered position. -1 when it no longer exists.
+  function findWindow(schedule, target, renderedIndex) {
+    const key = JSON.stringify(target);
+    let found = -1;
+
+    schedule.windows.forEach((candidate, position) => {
+      if (JSON.stringify(candidate) === key &&
+          (found === -1 || Math.abs(position - renderedIndex) < Math.abs(found - renderedIndex))) {
+        found = position;
+      }
+    });
+
+    return found;
+  }
+
+  // Edits and removals of a row act on `row.window`, which each applied edit
+  // advances, so a second quick edit still finds the window the first one
+  // changed. A window that no longer exists in storage (removed in another tab,
+  // or the schedule was reset) is NOT recreated: nothing is written and the list
+  // is re-rendered from storage so the stale row disappears.
+  function removeWindow(row, renderedIndex) {
+    return editSchedule((schedule) => {
+      const found = findWindow(schedule, row.window, renderedIndex);
+
+      if (found === -1) {
+        return null;
+      }
+
+      const windows = schedule.windows.filter((_, position) => position !== found);
+      return { mode: windows.length > 0 ? "windows" : "always", windows, until: schedule.until };
+    }, "FitShield: could not remove the schedule window");
+  }
+
+  function updateWindow(row, index, patchOf) {
+    return editSchedule((schedule) => {
+      const found = findWindow(schedule, row.window, index);
+      const patch = found === -1 ? null : patchOf(schedule.windows[found]);
+
+      if (!patch) {
+        return null;
+      }
+
+      const windows = schedule.windows.slice();
+      windows[found] = { ...schedule.windows[found], ...patch };
+      row.window = windows[found];
+      return { mode: "windows", windows, until: schedule.until };
+    }, "FitShield: could not update the schedule window");
+  }
+
   function describeSchedule(schedule) {
     if (schedule.until && schedule.until > Date.now()) {
       return t("scheduleOverrideActive");
@@ -204,13 +341,15 @@
     container.replaceChildren();
 
     settings.schedule.windows.forEach((window, index) => {
+      const rowState = { window };
+      const number = String(index + 1);
       const row = document.createElement("div");
       row.className = "pref-window";
 
       const days = document.createElement("div");
       days.className = "days";
       days.setAttribute("role", "group");
-      days.setAttribute("aria-label", t("scheduleDaysLabel"));
+      days.setAttribute("aria-label", windowName("scheduleWindowDays", "Window $1: days", number));
 
       core.ALL_DAYS.forEach((day) => {
         const button = document.createElement("button");
@@ -219,19 +358,17 @@
         button.textContent = t(DAY_KEYS[day]);
         button.setAttribute("aria-pressed", String(window.days.includes(day)));
         button.addEventListener("click", () => {
-          const next = window.days.includes(day)
-            ? window.days.filter((value) => value !== day)
-            : [...window.days, day];
+          // The change is computed from the window as stored when this click's
+          // turn comes (see updateWindow), never from the render-time object.
+          updateWindow(rowState, index, (current) => {
+            const next = current.days.includes(day)
+              ? current.days.filter((value) => value !== day)
+              : [...current.days, day];
 
-          // A window with no days would silently never fire, so the last day
-          // cannot be removed.
-          if (next.length === 0) {
-            return;
-          }
-
-          const windows = settings.schedule.windows.slice();
-          windows[index] = { ...window, days: next };
-          saveSchedule({ mode: "windows", windows, until: settings.schedule.until });
+            // A window with no days would silently never fire, so the last day
+            // cannot be removed.
+            return next.length === 0 ? null : { days: next };
+          });
         });
         days.appendChild(button);
       });
@@ -246,11 +383,11 @@
         const input = document.createElement("input");
         input.type = "time";
         input.id = id;
+        input.setAttribute("aria-label", windowName(key === "start" ? "scheduleWindowStart" : "scheduleWindowEnd", key === "start" ? "Window $1: start time" : "Window $1: end time", number));
         input.value = value;
         input.addEventListener("change", () => {
-          const windows = settings.schedule.windows.slice();
-          windows[index] = { ...window, [key]: core.normalizeTime(input.value, window[key]) };
-          saveSchedule({ mode: "windows", windows, until: settings.schedule.until });
+          const typed = input.value;
+          updateWindow(rowState, index, (current) => ({ [key]: core.normalizeTime(typed, current[key]) }));
         });
 
         wrapper.append(label, input);
@@ -265,8 +402,10 @@
       copy.className = "secondary";
       copy.textContent = t("scheduleCopyToAll");
       copy.addEventListener("click", () => {
-        const source = window.days[0];
-        saveSchedule(core.copyScheduleDay(settings.schedule, source, core.ALL_DAYS));
+        editSchedule((schedule) => {
+          const found = findWindow(schedule, rowState.window, index);
+          return found === -1 ? null : core.copyScheduleDay(schedule, schedule.windows[found].days[0], core.ALL_DAYS);
+        }, "FitShield: could not copy the schedule day");
       });
 
       const remove = document.createElement("button");
@@ -274,9 +413,15 @@
       remove.className = "secondary";
       remove.textContent = t("removeButton");
       remove.setAttribute("aria-label", t("scheduleRemoveWindow", [String(index + 1)]));
+      let removeRequested = false;
       remove.addEventListener("click", () => {
-        const windows = settings.schedule.windows.filter((_, position) => position !== index);
-        saveSchedule({ mode: windows.length > 0 ? "windows" : "always", windows, until: settings.schedule.until });
+        // One click is one removal: a double click must not remove a second,
+        // identical-looking window.
+        if (removeRequested) {
+          return;
+        }
+        removeRequested = true;
+        removeWindow(rowState, index);
       });
 
       actions.append(copy, remove);
@@ -306,7 +451,7 @@
         return JSON.stringify(core.normalizeSchedule(preset).windows) === JSON.stringify(current.windows) &&
           preset.mode === current.mode;
       },
-      (value) => saveSchedule({ ...core.schedulePresetValues(value), until: current.until })
+      (value) => editSchedule((schedule) => ({ ...core.schedulePresetValues(value), until: schedule.until }))
     );
 
     el("scheduleStatus").textContent = describeSchedule(current);
@@ -353,19 +498,26 @@
         return;
       }
 
-      saveSchedule({
-        mode: "windows",
-        windows: [...settings.schedule.windows, { days: core.ALL_DAYS.slice(), start: "18:00", end: "23:00" }],
-        until: settings.schedule.until
+      editSchedule((schedule) => {
+        // The cap is re-checked against what is stored now.
+        if (schedule.windows.length >= core.MAX_WINDOWS) {
+          return null;
+        }
+
+        return {
+          mode: "windows",
+          windows: [...schedule.windows, { days: core.ALL_DAYS.slice(), start: "18:00", end: "23:00" }],
+          until: schedule.until
+        };
       });
     });
 
     el("blockUntilTomorrow").addEventListener("click", () => {
-      saveSchedule({ ...settings.schedule, until: core.nextLocalMidnight(new Date()) });
+      editSchedule((schedule) => ({ ...schedule, until: core.nextLocalMidnight(new Date()) }));
     });
 
     el("clearScheduleOverride").addEventListener("click", () => {
-      saveSchedule({ ...settings.schedule, until: null });
+      editSchedule((schedule) => ({ ...schedule, until: null }));
     });
   }
 
@@ -389,6 +541,10 @@
       option.selected = settings.dietPreference === value;
       diet.appendChild(option);
     });
+
+    // Set the value explicitly too: after a rejected write the select must show
+    // what storage holds, not the choice the user just made.
+    diet.value = settings.dietPreference;
 
     renderChips(
       el("allergenChips"),
@@ -498,17 +654,13 @@
       remove.className = "secondary";
       remove.textContent = t("removeButton");
       remove.setAttribute("aria-label", `${t("removeButton")}: ${entry.title}`);
-      remove.addEventListener("click", async () => {
-        // By POSITION, not by id. Filtering on `item.id !== entry.id` deleted
-        // every entry sharing that id, and ids are not guaranteed unique: a
-        // hand-edited or third-party backup can carry several with the same one.
-        // backup.js now re-issues collisions on import, but deleting the wrong
-        // recipe is unrecoverable, so this removes exactly the row that was
-        // clicked regardless of what the ids say.
-        await save({
-          customAlternatives: settings.customAlternatives.filter((_, position) => position !== index)
-        });
-        renderCustomAlternatives();
+      let removeRequested = false;
+      remove.addEventListener("click", () => {
+        if (removeRequested) {
+          return;
+        }
+        removeRequested = true;
+        removeRecipe(entry, index);
       });
 
       actions.append(edit, remove);
@@ -552,14 +704,44 @@
       }
     );
 
-    el("customAltCancel").hidden = editingIndex === null;
-    el("customAltSave").textContent = editingIndex === null ? t("customAltSave") : t("customAltUpdate");
+    el("customAltCancel").hidden = editingId === null;
+    el("customAltSave").textContent = editingId === null ? t("customAltSave") : t("customAltUpdate");
+  }
+
+  // Remove one recipe against storage as it is now. The row is identified by id
+  // AND content (ids are not guaranteed unique, and filtering on id alone would
+  // take every sibling sharing it), nearest the rendered position. If another
+  // tab already removed it, nothing is written.
+  let recipeQueue = Promise.resolve();
+
+  function removeRecipe(entry, renderedIndex) {
+    recipeQueue = recipeQueue
+      .then(async () => {
+        await load();
+
+        const found = findRecipe({ id: entry.id, key: JSON.stringify(entry), index: renderedIndex });
+
+        if (found !== -1) {
+          await save({
+            customAlternatives: settings.customAlternatives.filter((_, position) => position !== found)
+          });
+
+          if (editingId !== null && findRecipe(editingId) === -1) {
+            editingId = null;
+          }
+        }
+
+        renderCustomAlternatives();
+      })
+      .catch((error) => console.error("FitShield: could not remove the recipe", error));
+
+    return recipeQueue;
   }
 
   const formDraft = { equipment: ["stove"], cravings: [] };
 
   function resetForm() {
-    editingIndex = null;
+    editingId = null;
     formDraft.equipment = ["stove"];
     formDraft.cravings = [];
     el("customAltForm").reset();
@@ -568,7 +750,7 @@
   }
 
   function startEditing(entry, index) {
-    editingIndex = index;
+    editingId = { id: entry.id, key: JSON.stringify(entry), index };
     formDraft.equipment = entry.equipment.slice();
     formDraft.cravings = entry.cravings.slice();
 
@@ -597,7 +779,18 @@
     el("customAltForm").addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      const editing = editingIndex === null ? null : settings.customAlternatives[editingIndex] || null;
+      // Fresh storage, and the edited recipe found by id: if it was removed in
+      // the meantime the edit is saved as a new recipe, never over another one.
+      try {
+        await load();
+      } catch (error) {
+        console.error("FitShield: could not reload settings", error);
+      }
+
+      const editingPosition = editingId === null
+        ? -1
+        : findRecipe(editingId);
+      const editing = editingPosition === -1 ? null : settings.customAlternatives[editingPosition];
 
       const result = core.sanitizeCustomAlternative({
         id: editing ? editing.id : undefined,
@@ -630,12 +823,15 @@
       const next = settings.customAlternatives.slice();
 
       if (editing) {
-        next[editingIndex] = result.value;
+        next[editingPosition] = result.value;
       } else {
         next.push(result.value);
       }
 
-      await save({ customAlternatives: next });
+      if (!(await save({ customAlternatives: next }))) {
+        renderCustomAlternatives();
+        return;
+      }
 
       el("customAltNotice").textContent = t("customAltSaved", [result.value.title]);
       resetForm();
@@ -820,7 +1016,7 @@
     const redacted = core.redactReportSubject(value);
 
     if (DOMAIN_SHAPE.test(redacted)) {
-      return redacted;
+      return redacted.slice(0, 253);
     }
 
     return core.cleanText(redacted.replace(/[?#][\s\S]*$/, ""), 120);
@@ -848,6 +1044,9 @@
     return lines.join("\n");
   }
 
+  let copySequence = 0;
+  const COPY_DEADLINE_MS = 2000;
+
   function renderReport() {
     if (!has("reportPreview")) {
       return;
@@ -855,6 +1054,12 @@
 
     // Shown verbatim, so what the user sees IS what would be sent.
     el("reportPreview").textContent = buildReport();
+
+    // Any earlier "Copied" notice described the old text.
+    copySequence += 1;
+    if (has("reportNotice")) {
+      el("reportNotice").textContent = "";
+    }
   }
 
   function wireReport() {
@@ -878,15 +1083,27 @@
 
     el("reportCopy").addEventListener("click", async () => {
       const text = buildReport();
+      const mine = ++copySequence;
+      el("reportNotice").textContent = "";
+      let timer;
 
       try {
-        await navigator.clipboard.writeText(text);
-        el("reportNotice").textContent = t("reportCopied");
+        const deadline = new Promise((resolve, reject) => {
+          timer = setTimeout(() => reject(new Error("clipboard timeout")), COPY_DEADLINE_MS);
+        });
+        await Promise.race([Promise.resolve().then(() => navigator.clipboard.writeText(text)), deadline]);
+        if (mine === copySequence) {
+          el("reportNotice").textContent = t("reportCopied");
+        }
       } catch (error) {
-        // Clipboard access can be refused; the text is already on screen and
-        // selectable, so say that rather than failing silently.
-        el("reportNotice").textContent = t("reportCopyFailed");
-        el("reportPreview").focus();
+        // Clipboard access can be refused or hang; the text is already on screen
+        // and selectable, so say that rather than failing silently.
+        if (mine === copySequence) {
+          el("reportNotice").textContent = t("reportCopyFailed");
+          el("reportPreview").focus();
+        }
+      } finally {
+        clearTimeout(timer);
       }
     });
 

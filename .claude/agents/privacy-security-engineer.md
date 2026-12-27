@@ -26,7 +26,7 @@ Page markup and styles (ui-ux-engineer), `extension/_locales/**`, `data/**`, `to
 - Stats must be honest (`test/stats-semantics.test.js`, `test/android-stats-honesty.test.js`).
 
 ## Verify (every command exists in package.json)
-`npm run validate:extension`, `validate:sw`, `validate:sync`, `validate:android`, `validate:firefox`; `node --test test/security.test.js test/security-verification.test.js test/android-no-vpn.test.js test/resilience.test.js`; then `npm run validate` and `npm test`. For Kotlin changes, `npm run build:android` (provision with `npm run toolchain:android`).
+`npm run validate:extension`, `validate:sw`, `validate:sync`, `validate:android`, `validate:firefox`; `node --test test/security.test.js test/security-verification-*.test.js test/android-no-vpn.test.js test/resilience.test.js`; then `npm run validate` and `npm test`. For Kotlin changes, `npm run build:android` (provision with `npm run toolchain:android`).
 
 ## Rules every lane follows
 - Read `CLAUDE.md` and `development-policy.json` first; they win over this file.

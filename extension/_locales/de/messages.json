@@ -663,7 +663,7 @@
     "message": "Auf Werkseinstellungen zurücksetzen"
   },
   "factoryResetHint": {
-    "message": "Alles löschen und FitShield auf eine Neuinstallation zurücksetzen."
+    "message": "Löscht Einstellungen, Statistiken und Design. Limits gelten weiter bis Mitternacht."
   },
   "confirmCancelButton": {
     "message": "Abbrechen"
@@ -678,7 +678,7 @@
     "message": "Design und Darstellung auf den standardmäßigen Dunkelmodus zurücksetzen?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield auf Werkseinstellungen zurücksetzen? Dies löscht alle Einstellungen, eigenen Seiten und Statistiken auf diesem Gerät. Das kann nicht rückgängig gemacht werden."
+    "message": "FitShield auf Werkseinstellungen zurücksetzen? Dies löscht alle Einstellungen, eigenen Seiten und Statistiken auf diesem Gerät. Limits gelten weiter bis Mitternacht. Das kann nicht rückgängig gemacht werden."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 aus deinen eigenen Seiten entfernen?"
@@ -886,5 +886,233 @@
   },
   "customSitesLimitReached": {
     "message": "Du hast das Limit von $1 eigenen Websites erreicht. Entferne eine, um eine weitere hinzuzufügen."
+  },
+  "passLimitHeading": {
+    "message": "Zugangslimits"
+  },
+  "passDailyLimitLabel": {
+    "message": "Zugänge pro Tag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Wie viele temporäre Zugänge du pro Tag nehmen kannst. 0 bedeutet kein Limit."
+  },
+  "passCooldownLabel": {
+    "message": "Wartezeit zwischen Zugängen (Minuten)"
+  },
+  "passCooldownHelp": {
+    "message": "Mindestzeit zwischen zwei Zugängen. 0 bedeutet keine Wartezeit."
+  },
+  "passesLeftToday": {
+    "message": "Heute übrige Zugänge: $1 von $2"
+  },
+  "passLimitReached": {
+    "message": "Du hast die Zugänge für heute aufgebraucht. Weitere gibt es um $1."
+  },
+  "passCooldownActive": {
+    "message": "Der nächste Zugang ist um $1 verfügbar."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Du hast die Zugänge für heute aufgebraucht."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Der nächste Zugang ist noch nicht verfügbar."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ist an, aber es ist außerhalb deiner geplanten Zeiten. Es blockiert wieder in deinem nächsten geplanten Zeitfenster."
+  },
+  "passLimitLoosenNote": {
+    "message": "Das Erhöhen oder Ausschalten eines Limits gilt ab Mitternacht. Strengere Limits gelten sofort."
+  },
+  "passLimitPending": {
+    "message": "Dein gelockertes Limit gilt ab $1."
+  },
+  "saveFailedNotice": {
+    "message": "Diese Änderung konnte nicht gespeichert werden. Angezeigt wird, was gespeichert ist."
+  },
+  "importNotCarriedTheme": {
+    "message": "Deine Designfarben konnten nicht übernommen werden."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Dein Zeitplan hat mehr als ein Zeitfenster oder nur einzelne Tage, was diese App nicht umsetzen kann, daher ist das Blockieren ganztägig aktiv. Ein tägliches Zeitfenster kannst du unter Zeitplan festlegen."
+  },
+  "androidUnlockFailed": {
+    "message": "Die App konnte nicht geöffnet werden. Versuche es erneut."
+  },
+  "androidAppListShowing": {
+    "message": "$1 von $2 werden angezeigt. Suche, um die Liste einzugrenzen."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield konnte die Sicherungsdatei nicht speichern. Prüfe, ob Downloads in diesem Browser erlaubt sind, und versuche es erneut."
+  },
+  "exportCsvLabel": {
+    "message": "Als Tabelle exportieren (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikverlauf (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eigene Seiten (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Nur Statistikverlauf und eigene Seiten. Für eine vollständige Sicherung nutze „Daten & Einstellungen exportieren“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 gespeichert."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield konnte die Tabellendatei nicht speichern. Prüfe, ob Downloads in diesem Browser erlaubt sind, und versuche es erneut."
+  },
+  "importCancelledNotice": {
+    "message": "Importieren abgebrochen. Es wurde nichts geändert."
+  },
+  "confirmImportBackup": {
+    "message": "$1 Einstellungen aus dieser Datei wiederherstellen? Sie ersetzen, was in diesem Profil vorhanden ist, und jeder aktive temporäre Zugang sowie jede unbeantwortete Abfrage „Hast du es gemacht?“ wird gelöscht. Das lässt sich nicht rückgängig machen."
+  },
+  "diagValueResponding": {
+    "message": "Reagiert"
+  },
+  "diagValueNotResponding": {
+    "message": "Reagiert nicht"
+  },
+  "diagValueLoaded": {
+    "message": "Geladen"
+  },
+  "diagValueMissing": {
+    "message": "Fehlt"
+  },
+  "diagValueNone": {
+    "message": "Keine"
+  },
+  "diagValueError": {
+    "message": "Fehler: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Blockierseite öffnen"
+  },
+  "diagWorkerDown": {
+    "message": "Der Hintergrunddienst von FitShield reagiert nicht, daher wird nichts blockiert."
+  },
+  "diagAllGood": {
+    "message": "FitShield ist installiert und läuft. Die Zeilen unten zeigen, was es gerade tut."
+  },
+  "diagWorkerDownFix": {
+    "message": "Schalte FitShield auf der Erweiterungsseite deines Browsers aus und wieder ein. Hilft das nicht, starte deinen Browser neu."
+  },
+  "diagEngineDown": {
+    "message": "Ein Teil von FitShield wurde nicht geladen, daher wird nichts blockiert."
+  },
+  "diagDetails": {
+    "message": "Details: $1"
+  },
+  "diagChecking": {
+    "message": "Wird geprüft…"
+  },
+  "diagNoResult": {
+    "message": "Kein Ergebnis."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ würde unterbrochen — FitShield würde stattdessen die Blockierseite anzeigen."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ steht nicht auf der Blockliste — die Seite würde normal geöffnet."
+  },
+  "diagCheckFailed": {
+    "message": "„$1“ konnte nicht geprüft werden: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Der Hintergrunddienst von FitShield hat nicht geantwortet: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield hat geantwortet, aber die Diagnose ist unvollständig, daher kann diese Seite nicht bestätigen, dass es funktioniert. Klicke auf Aktualisieren, um es erneut zu versuchen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Deine gespeicherten Einstellungen konnten nicht gelesen werden. Es werden die Standardeinstellungen angezeigt."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Wähle eine Passphrase, um dieses Backup zu verschlüsseln. FitShield kann sie nicht wiederherstellen. Wenn du sie verlierst, lässt sich das Backup nicht mehr öffnen."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Dieses Backup ist verschlüsselt. Gib seine Passphrase ein."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Gib eine Passphrase ein."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Falsche Passphrase oder die Datei ist beschädigt. Es wurde nichts geändert."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Dieses verschlüsselte Backup ist beschädigt. Es wurde nichts geändert."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Dieses verschlüsselte Backup wurde mit einer anderen Version von FitShield erstellt. Aktualisiere FitShield und versuche es erneut."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Verschlüsselung ist hier nicht verfügbar."
+  },
+  "backupEncryptToggle": {
+    "message": "Dieses Backup mit einer Passphrase verschlüsseln"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Passphrase bestätigen"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Die beiden Passphrasen stimmen nicht überein."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Diese Passphrase enthält ein Zeichen, das nicht kodiert werden kann. Verwende eine andere Passphrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Auf diesem Gerät nicht erfasst"
+  },
+  "androidRecapCopy": {
+    "message": "Rückblick kopieren"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Die Zusammenfassung konnte nicht kopiert werden. Markiere die Zahlen oben und kopiere sie."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ steht auf deiner eigenen Blockliste, daher würde FitShield die Blockierseite anzeigen."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ steht auf der Blockliste, aber FitShield ist ausgeschaltet, daher würde die Seite normal geöffnet."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ steht auf der Blockliste, liegt aber außerhalb deiner Blockierzeiten, daher würde die Seite normal geöffnet."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ hat einen temporären Zugang bis $2, daher würde die Seite bis dahin normal geöffnet."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ hat einen temporären Zugang, daher würde die Seite normal geöffnet, solange der Zugang gilt."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ steht auf der Blockliste, aber die ganze Gruppe ist in den Einstellungen ausgeschaltet, daher würde die Seite normal geöffnet."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ steht auf der Blockliste, aber du hast diese Website ausgeschaltet, daher würde sie normal geöffnet."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ ist keine Website-Adresse. Versuche einen Namen wie example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ ist eine IP-Adresse. FitShield blockiert Websites nach Namen, nicht nach IP-Adresse."
+  },
+  "customSitePublicSuffix": {
+    "message": "Das ist eine ganze Domain-Endung wie „.com“, die viel zu viel blockieren würde. Gib eine bestimmte Website wie example.com ein."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Die höchsten Kosten, die FitShield speichert, betragen $1, daher wurde dieser Betrag gespeichert."
+  },
+  "scheduleWindowDays": {
+    "message": "Zeitfenster $1: Tage"
+  },
+  "scheduleWindowStart": {
+    "message": "Zeitfenster $1: Startzeit"
+  },
+  "scheduleWindowEnd": {
+    "message": "Zeitfenster $1: Endzeit"
   }
 }
