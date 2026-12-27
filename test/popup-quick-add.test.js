@@ -18,6 +18,7 @@ const vm = require("node:vm");
 const ROOT = path.join(__dirname, "..");
 const EXT = path.join(ROOT, "extension");
 const core = require("../extension/fitshield-core.js");
+const { handleCustomSiteMessage } = require("./helpers/custom-site-worker.js");
 
 function makeElement(tag) {
   const el = {
@@ -101,7 +102,8 @@ async function openPopup(store, hooks = {}) {
     runtime: {
       getURL: (p) => "chrome-extension://test/" + p,
       getManifest: () => ({ version: "0" }),
-      sendMessage: async (m) => (m.type === "getBlockState" ? state() : { ok: true })
+      sendMessage: async (m) => (m.type === "getBlockState" ? state()
+        : handleCustomSiteMessage(store, m, (o) => chrome.storage.local.set(o)) || { ok: true })
     },
     storage: {
       local: {
@@ -343,4 +345,35 @@ test("at the 500-site cap a quick add never claims success for a site the engine
     kept || !/was added/i.test(page.result.textContent),
     "popup says extra.com was added, but normalizeCustomSites (slice 500) discards it on the next read"
   );
+});
+
+// Error replies from the worker contract (test/helpers/custom-site-worker.js), seen by the user.
+test("a whole public suffix is refused with the public-suffix message and nothing is written", async () => {
+  for (const raw of ["co.uk", "com.au"]) {
+    const page = await openPopup({ uiLanguage: "en", customSites: [{ domain: "keep.com", enabled: true }] });
+    await page.add(raw);
+    assert.equal(page.sets.length, 0, raw);
+    assert.match(page.result.textContent, /whole domain ending like/, raw);
+    assert.equal(page.input.getAttribute("aria-invalid"), "true", raw);
+  }
+});
+
+test("at the cap the worker's limit reply shows the limit message, keeps the list and does not touch the switch", async () => {
+  const many = Array.from({ length: core.MAX_CUSTOM_SITES }, (_, i) => ({ domain: `site${i}.com`, enabled: true }));
+  const page = await openPopup({ uiLanguage: "en", customSites: many, customSitesEnabled: false });
+  await page.add("extra.com");
+  assert.match(page.result.textContent, new RegExp(`limit of ${core.MAX_CUSTOM_SITES} custom sites`));
+  assert.equal(page.store.customSites.length, core.MAX_CUSTOM_SITES);
+  assert.ok(!page.store.customSites.some((s) => s.domain === "extra.com"));
+  assert.equal(page.store.customSitesEnabled, false, "a refused add must not switch Custom sites on");
+  assert.equal(page.sets.length, 0);
+});
+
+test("at the cap an existing site is still accepted and reported as already on the list", async () => {
+  const many = Array.from({ length: core.MAX_CUSTOM_SITES }, (_, i) => ({ domain: `site${i}.com`, enabled: true }));
+  const page = await openPopup({ uiLanguage: "en", customSites: many });
+  await page.add("site0.com");
+  assert.doesNotMatch(page.result.textContent, /limit of/);
+  assert.match(page.result.textContent, /site0\.com/);
+  assert.equal(page.store.customSites.length, core.MAX_CUSTOM_SITES);
 });

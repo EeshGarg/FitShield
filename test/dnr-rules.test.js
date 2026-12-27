@@ -43,31 +43,43 @@ test("every bare domain has a dotted copy, and nothing ends in two dots", async 
   }
 });
 
-test("over the browser's rule cap: nothing is written, the previous rules stay, diagnostics say why", async () => {
+test("over the browser's rule cap on a fresh install: the highest-priority subset up to the cap is installed", async () => {
   const bg = loadBackground({}, { ruleCap: 5 });
-  await bg.context.queueRefreshBlockingState().catch(() => {});
+  await bg.context.queueRefreshBlockingState();
 
-  assert.equal(bg.updateCalls().length, 0, "updateDynamicRules must not be called over the cap");
-  assert.equal(bg.rules().length, 0);
+  const rules = Array.from(bg.rules());
+  assert.equal(rules.length, 5, "exactly the cap is installed, not zero and not over");
+  assert.equal(bg.updateCalls().length, 1);
   const diag = bg.diag();
-  assert.match(diag.lastDecision, /rules NOT updated .* exceeds the browser limit of 5/);
-  assert.ok(diag.lastError && /Too many blocking rules/.test(diag.lastError.message));
-
+  assert.match(diag.lastDecision, /browser limit/);
+  assert.match(diag.lastDecision, /active/);
 });
 
-test("shrinking the cap after rules are installed keeps the previous rules untouched", async () => {
+// Retired assertions: "no update attempted / previous rules untouched / NOT updated"
+// (b728f2e, when the browser rejected an over-cap update whole). 0901b9a added truncation
+// and 8a6c110 applies it on incremental refresh: one atomic update, already within the cap.
+test("shrinking the cap after rules are installed installs a truncated set within the cap, equal to a cold boot", async () => {
   const bg = loadBackground();
   await bg.context.queueRefreshBlockingState();
-  const before = bg.rules();
   const callsBefore = bg.updateCalls().length;
-  assert.ok(before.length > 2000);
+  assert.ok(bg.rules().length > 2000);
 
   bg.setRuleCap(10);
-  await bg.changeStorage({ deliverySitesEnabled: false }); // would normally drop the delivery rules
+  await bg.changeStorage({ deliverySitesEnabled: false });
 
-  assert.equal(bg.updateCalls().length, callsBefore, "no update may be attempted over the cap");
-  assert.equal(bg.rules(), before, "the previously installed rules are kept as they were");
-  assert.match(bg.diag().lastDecision, /rules NOT updated/);
+  const calls = bg.updateCalls();
+  assert.equal(calls.length, callsBefore + 1, "one atomic update");
+  assert.ok(calls.at(-1).addRules.length <= 10, "the browser is never sent an over-cap batch");
+  const rules = Array.from(bg.rules());
+  assert.ok(rules.length > 0 && rules.length <= 10, "never empty, never over the cap");
+  assert.deepEqual(rules.map((r) => r.id), rules.map((_, i) => i + 1));
+  const diag = bg.diag();
+  assert.match(diag.lastDecision, /lower-priority rules left out/);
+  assert.doesNotMatch(diag.lastDecision, /NOT updated/);
+  const cold = loadBackground({ deliverySitesEnabled: false }, { ruleCap: 10 });
+  await cold.context.queueRefreshBlockingState();
+  const strip = (r) => JSON.stringify(r).replace(/&k=[0-9a-f]+/g, "");
+  assert.equal(strip(rules), strip(cold.rules()), "equals a cold boot of the same storage");
 });
 
 test("a browser that rejects dotted entries gets one retry without them, and blocking stays on", async () => {
@@ -86,14 +98,23 @@ test("a browser that rejects dotted entries gets one retry without them, and blo
   assert.ok(diag.lastError && /trailing-dot/.test(diag.lastError.message), "the first error is recorded");
 });
 
-test("when the retry fails too, the error is rethrown, recorded, and nothing is installed", async () => {
+test("a non-requestDomains error (quota) fails after one update call and records the real error", async () => {
   const bg = loadBackground({}, { rejectUpdate: () => "quota exceeded" });
   await assert.rejects(() => bg.context.queueRefreshBlockingState(), /quota exceeded/);
 
-  assert.equal(bg.updateCalls().length, 2);
+  assert.equal(bg.updateCalls().length, 1, "only requestDomains-shaped errors are retried");
   assert.equal(bg.rules().length, 0);
   const diag = bg.diag();
   assert.equal(diag.lastDecision, "rules NOT updated — the browser rejected the rule update");
   assert.ok(diag.lastError && /Failed to install blocking rules/.test(diag.lastError.message));
   assert.match(diag.lastError.detail, /quota exceeded/);
+});
+
+test("a requestDomains-shaped error that also fails on retry still retries once, then fails", async () => {
+  const bg = loadBackground({}, { rejectUpdate: () => "invalid requestDomains entry" });
+  await assert.rejects(() => bg.context.queueRefreshBlockingState(), /requestDomains/);
+
+  assert.equal(bg.updateCalls().length, 2, "exactly one retry without the dotted entries");
+  assert.equal(bg.rules().length, 0);
+  assert.equal(bg.diag().lastDecision, "rules NOT updated — the browser rejected the rule update");
 });

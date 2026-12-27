@@ -18,6 +18,7 @@ import org.json.JSONObject
 internal object BackupExport {
 
     const val FILE_NAME = "fitshield-settings.json"
+    const val ENCRYPTED_FILE_NAME = "fitshield-settings-encrypted.json"
     const val MIME = "application/json"
 
     fun build(context: Context): String {

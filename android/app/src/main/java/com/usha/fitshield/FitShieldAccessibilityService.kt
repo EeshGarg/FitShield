@@ -1,7 +1,13 @@
 package com.usha.fitshield
 
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
+import android.content.ComponentName
+import android.content.pm.PackageManager
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -35,26 +41,107 @@ class FitShieldAccessibilityService : AccessibilityService() {
     private var watched: PackageBlocklist.Brand? = null
     private val recheck = Runnable { recheckForeground() }
 
+    // True while the pending recheck is the short debounce one (a re-entry inside the
+    // cooldown). That one is about a single app switch, so the NEXT real window event
+    // ends it. The unlock-expiry recheck is not: a foreign window (assistant, bubble,
+    // autofill, split-screen sibling) must never cancel it.
+    private var debounceWatch = false
+
     private fun cancelRecheck() {
         handler.removeCallbacks(recheck)
         watched = null
+        debounceWatch = false
     }
 
-    private fun scheduleRecheck(brand: PackageBlocklist.Brand) {
+    /**
+     * The one place a recheck is posted. [delayOverride] is the short debounce wait;
+     * otherwise the policy says when the unlock or schedule next changes the answer.
+     */
+    private fun scheduleRecheck(brand: PackageBlocklist.Brand, delayOverride: Long? = null) {
         handler.removeCallbacks(recheck)
-        val delay = runCatching { AppBlockPolicy.recheckDelayMs(this, brand) }.getOrNull()
+        debounceWatch = delayOverride != null
+        val delay = delayOverride ?: runCatching { AppBlockPolicy.recheckDelayMs(this, brand) }.getOrNull()
         if (delay == null) { watched = null; return }
         watched = brand
         handler.postDelayed(recheck, delay)
     }
 
+    /** Re-entry of a blocked app inside the cooldown: look again when the cooldown ends. */
+    private fun scheduleDebounceRecheck(brand: PackageBlocklist.Brand, remainingMs: Long) =
+        scheduleRecheck(brand, remainingMs.coerceIn(0L, COOLDOWN_MS) + ForegroundRecheck.SLACK_MS)
+
+    // The recheck cannot run while the screen is off, and a plain uptime delay does not
+    // advance in deep sleep. The screen coming back (keyguard dismissed) re-runs it, and
+    // the decision itself reads the wall clock at that moment, never the delay.
+    private val userPresent = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val brand = watched ?: return
+            scheduleRecheck(brand, USER_PRESENT_DELAY_MS)
+        }
+    }
+    private var userPresentRegistered = false
+
+    private fun registerUserPresent() {
+        if (userPresentRegistered) return
+        userPresentRegistered = runCatching {
+            val filter = IntentFilter(Intent.ACTION_USER_PRESENT)
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(userPresent, filter, Context.RECEIVER_NOT_EXPORTED)
+            else registerReceiver(userPresent, filter)
+        }.isSuccess
+    }
+
+    private fun unregisterUserPresent() {
+        if (!userPresentRegistered) return
+        userPresentRegistered = false
+        runCatching { unregisterReceiver(userPresent) }
+    }
+
+    // The matcher is cached for the service's life, but PackageBlocklist.shared() deliberately
+    // does not cache an empty (failed) load. So an empty matcher is re-fetched on events, a
+    // bounded number of times and no faster than MATCHER_RETRY_MS, never on every event.
+    // Is this window an Activity of its package, as opposed to an overlay, bubble, assistant
+    // panel, autofill popup or a dialog a service shows? canRetrieveWindowContent is false, so
+    // the event's className is all we have: a className that resolves through
+    // PackageManager.getActivityInfo to an Activity of that package is a real foreground
+    // switch (the launcher counts); anything else (no className, a View/Dialog class, an
+    // unresolvable or package-invisible component) is treated as an overlay and must not
+    // cancel enforcement. Cached per component: the lookup is a binder call.
+    private val activityCache = HashMap<String, Boolean>()
+
+    private fun isActivityWindow(pkg: String, cls: String?): Boolean {
+        if (cls.isNullOrEmpty()) return false
+        val key = "$pkg/$cls"
+        activityCache[key]?.let { return it }
+        val isActivity = try {
+            packageManager.getActivityInfo(ComponentName(pkg, cls), 0); true
+        } catch (e: PackageManager.NameNotFoundException) { false }
+        catch (e: Exception) { false }
+        if (activityCache.size >= 256) activityCache.clear()
+        activityCache[key] = isActivity
+        return isActivity
+    }
+
+    private var matcherTries = 0
+    private var matcherTriedAt = 0L
+
+    private fun refreshMatcher(now: Long) {
+        if (matcherTries >= MATCHER_MAX_TRIES) return
+        if (matcherTries > 0 && now - matcherTriedAt < MATCHER_RETRY_MS) return
+        matcherTries++
+        matcherTriedAt = now
+        matcher = PackageBlocklist.shared(this)
+    }
+
     private fun recheckForeground() {
         val brand = watched ?: return
-        watched = null
-        if (!AppBlockPolicy.isEnabled(this)) return
-        // Screen off: nothing is on screen to block. Returning to the app fires a new event.
+        if (!AppBlockPolicy.isEnabled(this)) { watched = null; return }
+        // Screen off: nothing is on screen to block, and the same app window comes back
+        // with no new window event. Keep `watched`; the ACTION_USER_PRESENT receiver
+        // re-runs this when the user returns.
         val pm = getSystemService(POWER_SERVICE) as? android.os.PowerManager
         if (pm != null && !pm.isInteractive) return
+        watched = null
+        debounceWatch = false
         if (AppBlockPolicy.shouldBlock(this, brand)) {
             lastPkg = brand.packageId
             lastAt = SystemClock.uptimeMillis()
@@ -66,7 +153,11 @@ class FitShieldAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        matcherTries = 0
         matcher = PackageBlocklist.shared(this)
+        matcherTries = 1
+        matcherTriedAt = SystemClock.uptimeMillis()
+        registerUserPresent()
         // Consent: the in-app disclosure records WebAppBridge.ACCESSIBILITY_CONSENT_KEY
         // before it opens the system Accessibility screen, so a service that connects
         // with no record was enabled some other way (system settings directly, or a
@@ -81,12 +172,14 @@ class FitShieldAccessibilityService : AccessibilityService() {
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
+        unregisterUserPresent()
         cancelRecheck()
         handler.removeCallbacksAndMessages(null)   // a pending block screen must not outlive the service
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
+        unregisterUserPresent()
         cancelRecheck()
         handler.removeCallbacksAndMessages(null)
         super.onDestroy()
@@ -98,12 +191,28 @@ class FitShieldAccessibilityService : AccessibilityService() {
         // Pure, tested decision (see ForegroundEventFilter): ignores our own UI,
         // system UI and the keyboard; debounces repeats; only the package NAME is used.
         // The in-memory lookup is the cheap test and goes before any prefs read.
+        val now = SystemClock.uptimeMillis()
+        if (matcher == null || matcher?.size == 0) refreshMatcher(now)
         val m = matcher
         val brand = if (pkg != null) m?.match(pkg) else null
-        val now = SystemClock.uptimeMillis()
         when (ForegroundEventFilter.decide(pkg, self, imePackage(now), brand != null, lastPkg, lastAt, now, COOLDOWN_MS)) {
-            ForegroundEventFilter.Action.IGNORE, ForegroundEventFilter.Action.DEBOUNCED -> return
-            ForegroundEventFilter.Action.RESET -> { lastPkg = null; cancelRecheck(); return }
+            ForegroundEventFilter.Action.IGNORE -> return
+            ForegroundEventFilter.Action.DEBOUNCED -> {
+                // A quick return via recents is not a free pass: look again when the cooldown ends.
+                if (brand != null) scheduleDebounceRecheck(brand, COOLDOWN_MS - (now - lastAt))
+                return
+            }
+            ForegroundEventFilter.Action.RESET -> {
+                lastPkg = null
+                // A window of another package that is an Activity is a real foreground switch:
+                // stop watching the unlocked app (no false block over the new app). Anything
+                // else (overlay, assistant, bubble, autofill) says nothing about whether the
+                // unlocked app is still in front, so it must not cancel the unlock-expiry
+                // recheck; that re-verifies the wall clock at fire time. A pending debounce
+                // recheck is about one switch, so any real window ends it.
+                if (debounceWatch || (pkg != null && isActivityWindow(pkg, event.className?.toString()))) cancelRecheck()
+                return
+            }
             ForegroundEventFilter.Action.INTERVENE -> {}
         }
         if (brand == null || pkg == null) return
@@ -172,5 +281,8 @@ class FitShieldAccessibilityService : AccessibilityService() {
         private const val COOLDOWN_MS = 1500L
         private const val IME_TTL_MS = 30_000L
         private const val LAUNCH_DELAY_MS = 300L   // let the home transition settle
+        private const val USER_PRESENT_DELAY_MS = 400L
+        private const val MATCHER_RETRY_MS = 15_000L
+        private const val MATCHER_MAX_TRIES = 6
     }
 }

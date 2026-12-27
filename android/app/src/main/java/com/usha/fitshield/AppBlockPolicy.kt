@@ -6,7 +6,6 @@ import android.os.SystemClock
 import android.provider.Settings
 import org.json.JSONArray
 import org.json.JSONObject
-import java.util.Calendar
 
 /**
  * Decides whether a blocked app should be intervened on *right now*, from the
@@ -48,7 +47,8 @@ object AppBlockPolicy {
 
     private fun bool(p: SharedPreferences, key: String, def: Boolean): Boolean {
         val raw = p.getString(key, null) ?: return def
-        return raw.trim('"').equals("true", ignoreCase = true)
+        // Fail closed: a default-true key is off only for a clear "false" (see boolOf).
+        return boolOf(raw, def)
     }
 
     private fun str(p: SharedPreferences, key: String, def: String): String {
@@ -122,11 +122,12 @@ object AppBlockPolicy {
 
     /** True only during the scheduled window when scheduling is on; always true
      *  otherwise. The arithmetic is [Schedule], which the suite can execute. */
-    private fun withinSchedule(p: SharedPreferences): Boolean = Schedule.withinWindow(
+    private fun withinSchedule(p: SharedPreferences): Boolean = Schedule.withinWindowAt(
         bool(p, "scheduleEnabled", false),
         str(p, "scheduleStart", "18:00"),
         str(p, "scheduleEnd", "23:00"),
-        Calendar.getInstance().let { it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE) }
+        System.currentTimeMillis(),
+        java.time.ZoneId.systemDefault()
     )
 
     // ---- temporary unlock ----------------------------------------------------
@@ -170,12 +171,10 @@ object AppBlockPolicy {
     fun recheckDelayMs(context: Context, brand: PackageBlocklist.Brand): Long? {
         val p = prefs(context)
         val now = System.currentTimeMillis()
-        val cal = Calendar.getInstance().apply { timeInMillis = now }
         return ForegroundRecheck.nextDelayMs(
             unlockExpiry(context, brand.brandId), now,
             bool(p, "scheduleEnabled", false), str(p, "scheduleStart", "18:00"), str(p, "scheduleEnd", "23:00"),
-            cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE),
-            (cal.get(Calendar.SECOND) * 1000 + cal.get(Calendar.MILLISECOND)).toLong())
+            java.time.ZoneId.systemDefault())
     }
 
     /** When [brandId]'s temporary unlock expires, or null when it has none. */

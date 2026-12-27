@@ -9,6 +9,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { handleCustomSiteMessage } = require("./custom-site-worker.js");
 
 const ROOT = path.join(__dirname, "..", "..");
 const EXT = path.join(ROOT, "extension");
@@ -37,6 +38,8 @@ function renderPopup(store, blockState) {
         if (message.type === "getBlockState") {
           return { ok: true, ...blockState };
         }
+        const custom = handleCustomSiteMessage(store, message, (o) => chrome.storage.local.set(o));
+        if (custom) { return custom; }
         if (message.type === "revokeAllPasses") {
           store.passes = [];
           return { ok: true };

@@ -74,8 +74,14 @@
   "popupCustomLabel": {
     "message": "Сопствени сајтови"
   },
+  "statusBypassActive": {
+    "message": "Привремената пропусница е активна. Блокирањето продолжува за $1."
+  },
   "warningBackButton": {
     "message": "Назад"
+  },
+  "warningErrorHint": {
+    "message": "Нешто тргна наопаку при отворањето на сајтот. Обидете се повторно."
   },
   "settingsTitle": {
     "message": "FitShield Поставки"
@@ -142,6 +148,9 @@
   },
   "blockByCountryLabel": {
     "message": "Блокирај по земја"
+  },
+  "blockByCountryHint": {
+    "message": "Пребарувајте по име или код на земја, на пр. „Обединет“ или „US“. Со овозможување земја се блокира секој бренд активен во неа."
   },
   "countrySearchPlaceholder": {
     "message": "Пребарај земји…"
@@ -252,7 +261,7 @@
     "message": "Чекори"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "Резервна копија и враќање"
   },
   "exportSettingsButton": {
     "message": "Извези податоци и поставки"
@@ -318,7 +327,7 @@
     "message": "Фабричко ресетирање"
   },
   "factoryResetHint": {
-    "message": "Избриши сѐ и врати го FitShield на нова инсталација."
+    "message": "Ги брише поставките, статистиката и темата. Ограничувањата остануваат на сила до полноќ."
   },
   "confirmCancelButton": {
     "message": "Откажи"
@@ -333,7 +342,7 @@
     "message": "Да се ресетираат темата и изгледот на стандардниот темен режим?"
   },
   "confirmFactoryReset": {
-    "message": "Фабричко ресетирање на FitShield? Ова брише сите поставки, прилагодени сајтови и статистика на овој уред. Не може да се врати."
+    "message": "Фабричко ресетирање на FitShield? Ова брише сите поставки, прилагодени сајтови и статистика на овој уред. Ограничувањата остануваат на сила до полноќ. Не може да се врати."
   },
   "confirmRemoveCustomSite": {
     "message": "Да се отстрани ли $1 од вашите сопствени сајтови?"
@@ -569,6 +578,12 @@
   "passCooldownActive": {
     "message": "Следната пропусница ќе биде достапна во $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Ги искористивте денешните пропусници."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Следната пропусница сè уште не е достапна."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield е вклучен, но ова е надвор од вашите закажани часови. Ќе блокира повторно во следниот закажан период."
   },
@@ -577,5 +592,194 @@
   },
   "passLimitPending": {
     "message": "Вашето полабаво ограничување стапува на сила во $1."
+  },
+  "saveFailedNotice": {
+    "message": "Таа промена не можеше да се зачува. Се прикажува она што е зачувано."
+  },
+  "importNotCarriedTheme": {
+    "message": "Боите на вашата тема не можеа да се пренесат."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Вашиот распоред има повеќе од еден прозорец или само некои денови, што оваа апликација не може да го следи, па блокирањето е вклучено цел ден. Дневен прозорец можете да поставите во Распоред."
+  },
+  "androidUnlockFailed": {
+    "message": "Апликацијата не можеше да се отвори. Обидете се повторно."
+  },
+  "androidAppListShowing": {
+    "message": "Прикажани се $1 од $2. Пребарајте за да го стесните списокот."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield не можеше да ја зачува датотеката за резервна копија. Проверете дали преземањата се дозволени во овој прелистувач и обидете се повторно."
+  },
+  "exportCsvLabel": {
+    "message": "Извези како табела (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Историја на статистиката (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Сопствени сајтови (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Само историјата на статистиката и сопствените сајтови. За целосна резервна копија користете „Извези податоци и поставки“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Зачувано: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield не можеше да ја зачува датотеката со табелата. Проверете дали преземањата се дозволени во овој прелистувач и обидете се повторно."
+  },
+  "importCancelledNotice": {
+    "message": "Увозот е откажан. Ништо не е променето."
+  },
+  "confirmImportBackup": {
+    "message": "Да се вратат ли $1 поставки од оваа датотека? Тие го заменуваат она што е во овој профил, а секој активен привремен пропуст и неодговорено прашање „Дали го приготвивте?“ се бришат. Ова не може да се поништи."
+  },
+  "diagValueResponding": {
+    "message": "Одговара"
+  },
+  "diagValueNotResponding": {
+    "message": "Не одговара"
+  },
+  "diagValueLoaded": {
+    "message": "Вчитано"
+  },
+  "diagValueMissing": {
+    "message": "Недостасува"
+  },
+  "diagValueNone": {
+    "message": "Нема"
+  },
+  "diagValueError": {
+    "message": "Грешка: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Отвори ја страницата за блокирање"
+  },
+  "diagWorkerDown": {
+    "message": "Позадинската услуга на FitShield не одговара, па ништо не се блокира."
+  },
+  "diagAllGood": {
+    "message": "FitShield е инсталиран и работи. Редовите подолу покажуваат што прави во моментов."
+  },
+  "diagWorkerDownFix": {
+    "message": "Исклучете го FitShield и повторно вклучете го од страницата со додатоци во прелистувачот. Ако тоа не помогне, рестартирајте го прелистувачот."
+  },
+  "diagEngineDown": {
+    "message": "Дел од FitShield не се вчита, па ништо нема да се блокира."
+  },
+  "diagDetails": {
+    "message": "Детали: $1"
+  },
+  "diagChecking": {
+    "message": "Се проверува…"
+  },
+  "diagNoResult": {
+    "message": "Нема резултат."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ би бил прекинат — наместо тоа FitShield би ја прикажал страницата за блокирање."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ не е на списокот за блокирање — би се отворил нормално."
+  },
+  "diagCheckFailed": {
+    "message": "Не можеше да се провери „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Позадинската услуга на FitShield не одговори: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield одговори, но дијагностиката е нецелосна, па оваа страница не може да потврди дека работи. Притиснете Освежи за да обидете повторно."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Зачуваните поставки не можеа да се прочитаат. Се прикажуваат стандардните."
+  },
+  "backupPassphraseLabel": {
+    "message": "Лозинка-фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Изберете лозинка-фраза за шифрирање на оваа резервна копија. FitShield не може да ја врати. Ако ја изгубите, резервната копија не може да се отвори."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Оваа резервна копија е шифрирана. Внесете ја нејзината лозинка-фраза."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Внесете лозинка-фраза."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Погрешна лозинка-фраза или датотеката е оштетена. Ништо не е променето."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Таа шифрирана резервна копија е оштетена. Ништо не е променето."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Таа шифрирана резервна копија е направена од друга верзија на FitShield. Ажурирајте го FitShield и обидете се повторно."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шифрирањето не е достапно тука."
+  },
+  "backupEncryptToggle": {
+    "message": "Шифрирај ја оваа резервна копија со лозинка-фраза"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Потврдете ја лозинка-фразата"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Двете лозинки-фрази не се совпаѓаат."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Таа лозинка-фраза содржи знак што не може да се кодира. Користете друга лозинка-фраза."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не е забележано на овој уред"
+  },
+  "androidRecapCopy": {
+    "message": "Копирај резиме"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Не успеа копирањето на прегледот. Означете ги бројките погоре и копирајте ги."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ е на вашиот личен список за блокирање, па FitShield би ја прикажал страницата за блокирање."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ е на списокот за блокирање, но FitShield е исклучен, па би се отворил нормално."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ е на списокот за блокирање, но е надвор од вашите часови за блокирање, па би се отворил нормално."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ има привремена пропусница до $2, па до тогаш би се отворил нормално."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ има привремена пропусница, па додека пропусницата трае, би се отворил нормално."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ е на списокот за блокирање, но целата негова група е исклучена во Поставки, па би се отворил нормално."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ е на списокот за блокирање, но ја исклучивте таа страница, па би се отворила нормално."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ не е адреса на веб-страница. Обидете се со име како example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ е IP-адреса. FitShield блокира страници по име, а не по IP-адреса."
+  },
+  "customSitePublicSuffix": {
+    "message": "Тоа е цел домен-наставка како „.com“, што би блокирало премногу. Внесете конкретна страница, на пример example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Највисоката цена што ја чува FitShield е $1, па затоа е зачувана таа."
+  },
+  "scheduleWindowDays": {
+    "message": "Прозорец $1: денови"
+  },
+  "scheduleWindowStart": {
+    "message": "Прозорец $1: време на почеток"
+  },
+  "scheduleWindowEnd": {
+    "message": "Прозорец $1: време на крај"
   }
 }

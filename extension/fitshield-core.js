@@ -90,7 +90,11 @@
   }
 
   function clampInt(value, min, max, fallback) {
-    const parsed = Number.parseInt(str(value), 10);
+    // A number is read as a number. parseInt(String(1e21)) reads the TEXT "1e+21" as 1
+    // (and 1e-7 as 1), so a huge value silently became the smallest one; the Android
+    // adapter clamps the whole double, and the two must agree. Strings keep the
+    // parseInt reading ("5", "5px"); non-finite numbers are not usable and fall back.
+    const parsed = typeof value === "number" ? Math.trunc(value) : Number.parseInt(str(value), 10);
 
     if (!Number.isFinite(parsed)) {
       return fallback;
@@ -171,6 +175,14 @@
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (dayOffset || 0)).getTime();
   }
 
+  // A clock that can date a grant: finite, after the epoch, and no later than
+  // the year 9999 (so a pass or day arithmetic can never leave Date's range).
+  const MAX_SANE_CLOCK_MS = 253402300799999;
+
+  function isSaneClock(value) {
+    return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= MAX_SANE_CLOCK_MS;
+  }
+
   function normalizePassLedger(value) {
     const list = Array.isArray(value) ? value : [];
     const out = [];
@@ -234,9 +246,22 @@
   // (future ones are kept, see the clock rule), newest PASS_LEDGER_MAX.
   function appendPassLedger(ledger, now) {
     const at = Number.isFinite(num(now)) ? num(now) : Date.now();
-    const keepFrom = localMidnight(at, -1);
+    const kept = normalizePassLedger(ledger);
 
-    return normalizePassLedger(ledger)
+    // A grant that cannot be dated is not counted and nothing is pruned for it.
+    if (!isSaneClock(at)) {
+      return kept;
+    }
+
+    // Prune from the older of "yesterday by this clock" and "yesterday by the
+    // ledger's own newest entry": a clock stepped forward must not erase the
+    // grants the real day already holds, which would defeat the daily limit.
+    const newest = kept.length ? Math.max(...kept) : at;
+    const fromClock = localMidnight(at, -1);
+    const fromLedger = localMidnight(newest, -1);
+    const keepFrom = Math.min(Number.isFinite(fromClock) ? fromClock : 0, Number.isFinite(fromLedger) ? fromLedger : 0);
+
+    return kept
       .filter((stamp) => stamp >= keepFrom)
       .concat([Math.floor(at)])
       .slice(-PASS_LEDGER_MAX);
@@ -305,16 +330,16 @@
    *             the user just asked for): { passDailyLimit, passCooldownMinutes }
    *   enforced  the values last put in force (absent = adopt `stored`)
    *   pending   the stored passLimitPending (any shape; malformed reads as none)
-   *   explicit  true when `stored` is an explicit request (setPassLimits, an
-   *             import): a field equal to the one in force then also cancels a
-   *             pending change for that field.
+   *   explicit  true or { limit, cooldown } booleans: `stored` is a request
+   *             (setPassLimits, import); a requested field equal to the one in
+   *             force cancels its pending change, an unrequested one is left.
    * Returns { effective: {passDailyLimit, passCooldownMinutes}, pending, changed }
    * where `changed` says storage should be rewritten.
    */
   function resolvePassLimits(input) {
     const o = safeObject(input);
     const at = Number.isFinite(num(o.now)) ? num(o.now) : Date.now();
-    const explicit = o.explicit === true;
+    const ex = o.explicit === true ? { limit: true, cooldown: true } : safeObject(o.explicit);
     let stored = passLimitPair(o.stored);
     let eff = isPassLimitPairShape(o.enforced) ? passLimitPair(o.enforced) : { ...stored };
     let pending = normalizePassLimitPending(o.pending, at);
@@ -341,7 +366,7 @@
         eff.limit = stored.limit;
         if (held) held.limit = eff.limit;
       }
-    } else if (explicit && held) {
+    } else if (ex.limit === true && held) {
       held.limit = eff.limit;
     }
 
@@ -353,7 +378,7 @@
         eff.cooldown = stored.cooldown;
         if (held) held.cooldown = eff.cooldown;
       }
-    } else if (explicit && held) {
+    } else if (ex.cooldown === true && held) {
       held.cooldown = eff.cooldown;
     }
 
@@ -601,6 +626,8 @@
     return { days: normalizeDays(value.days), start, end };
   }
 
+  const MAX_SCHEDULE_UNTIL_MS = 26 * 60 * 60 * 1000;
+
   // Accepts anything (missing, malformed, legacy) and always returns a usable
   // schedule. Unparseable windows are dropped rather than crashing evaluation.
   function normalizeSchedule(value) {
@@ -611,7 +638,10 @@
       .slice(0, MAX_WINDOWS);
 
     const mode = source.mode === "windows" && windows.length > 0 ? "windows" : "always";
-    const until = Number.isFinite(num(source.until)) && num(source.until) > 0 ? num(source.until) : null;
+    // The UI only writes the next local midnight, so anything beyond a day plus a
+    // DST margin is corrupt or hand-edited and would override the schedule for years.
+    const rawUntil = num(source.until);
+    const until = Number.isFinite(rawUntil) && rawUntil > 0 && rawUntil <= Date.now() + MAX_SCHEDULE_UNTIL_MS ? rawUntil : null;
 
     return { mode, windows, until };
   }
@@ -680,24 +710,32 @@
     }
 
     const day = now.getDay();
-    const minutes = now.getHours() * 60 + now.getMinutes();
-    const yesterday = (day + 6) % 7;
 
     if (startMinutes === endMinutes) {
       return window.days.includes(day);
     }
 
-    if (startMinutes < endMinutes) {
-      return window.days.includes(day) && minutes >= startMinutes && minutes < endMinutes;
+    // Decided on the INSTANT, not on wall minutes: an occurrence that started on
+    // a listed day runs from its first start moment to its last end moment, so a
+    // window that has begun stays active through a repeated (fall-back) hour.
+    // Today's occurrence, and yesterday's for an overnight window.
+    const t = now.getTime();
+    const overnight = endMinutes < startMinutes;
+
+    for (let back = 0; back <= (overnight ? 1 : 0); back += 1) {
+      if (!window.days.includes((day + 7 - back) % 7)) {
+        continue;
+      }
+
+      const begins = localMomentAt(now, -back, startMinutes);
+      const ends = lastLocalMomentAt(now, overnight ? 1 - back : -back, endMinutes);
+
+      if (begins <= t && t < ends) {
+        return true;
+      }
     }
 
-    // Overnight: the tail belongs to YESTERDAY's window, so a Friday-night
-    // window keeps blocking at 01:00 on Saturday without also blocking Saturday
-    // night.
-    return (
-      (window.days.includes(day) && minutes >= startMinutes) ||
-      (window.days.includes(yesterday) && minutes < endMinutes)
-    );
+    return false;
   }
 
   /**
@@ -790,7 +828,14 @@
     let low = dayStart.getTime();
     let high = moment.getTime();
 
-    if (reached(low) || low >= high) {
+    // The whole prefix of the day was skipped (a zone whose clock jumps at
+    // midnight): the first real instant of the day is already past the
+    // requested time, and it is the instant the clock jumped.
+    if (reached(low)) {
+      return low;
+    }
+
+    if (low >= high) {
       return moment.getTime();
     }
 
@@ -810,6 +855,40 @@
     }
 
     return high;
+  }
+
+  /**
+   * The LAST instant on that local day whose wall clock reads `minutes`. Equal
+   * to localMomentAt except in a repeated (fall-back) hour, where the wall time
+   * occurs twice: a window that has started ends at the later occurrence, so
+   * blocking never lifts for the repeated stretch (more friction, not less).
+   */
+  function lastLocalMomentAt(at, offsetDays, minutes) {
+    const first = localMomentAt(at, offsetDays, minutes);
+
+    if (!Number.isFinite(first)) {
+      return first;
+    }
+
+    const probe = (ms) => new Date(ms).getTimezoneOffset();
+
+    // No offset change within the next 3 hours means no repeat.
+    if (probe(first) === probe(first + 3 * 60 * 60 * 1000)) {
+      return first;
+    }
+
+    const wall = (ms) => localWallMinutes(new Date(ms));
+    let last = first;
+
+    for (let step = 1; step <= 180; step += 1) {
+      const candidate = first + step * 60 * 1000;
+
+      if (wall(candidate) === minutes) {
+        last = candidate;
+      }
+    }
+
+    return last;
   }
 
   // The next moment the answer from evaluateSchedule could change, so the worker
@@ -845,7 +924,11 @@
               return;
             }
 
-            const moment = localMomentAt(at, offset, minutes);
+            // The start's first occurrence and the end's last one are the only
+            // instants evaluateSchedule can flip at (see windowCoversMoment).
+            const moment = time === window.end && time !== window.start
+              ? lastLocalMomentAt(at, offset, minutes)
+              : localMomentAt(at, offset, minutes);
 
             if (moment > at.getTime()) {
               candidates.push(moment);
@@ -1041,7 +1124,9 @@
 
     // No pass lasts longer than createPass allows (1440 minutes; "until
     // tomorrow" is at most ~25h on a DST day, so it is clamped, not dropped).
-    const maxLifetimeMs = 1440 * 60 * 1000;
+    // The until-tomorrow preset alone may run to the real next midnight, which
+    // is 25 hours away on a fall-back day.
+    const maxLifetimeMs = (value.preset === "allTomorrow" ? 1500 : 1440) * 60 * 1000;
     const storedMax = num(value.maxDurationMs);
     const lifetimeMs = Math.min(maxLifetimeMs, Math.max(60 * 1000, expiresAt - createdAt));
 
@@ -1118,12 +1203,18 @@
    * @returns {object|null} the covering pass
    */
   function findCoveringPass(passes, target, now, options) {
+    return findCoveringActivePass(activePasses(passes, now, options), target);
+  }
+
+  // Match against a list ALREADY filtered by activePasses (callers that test many
+  // targets filter once, not once per target).
+  function findCoveringActivePass(active, target) {
     const info = safeObject(target);
     const domain = str(info.domain || "").trim().toLowerCase();
     const category = str(info.category || "").trim().toLowerCase();
 
     return (
-      activePasses(passes, now, options).find((pass) => {
+      active.find((pass) => {
         if (pass.tabId !== null && Number.isInteger(info.tabId) && pass.tabId !== info.tabId) {
           return false;
         }
@@ -1293,6 +1384,10 @@
   // a second observation.
 
   const MAX_HISTORY_DAYS = 70;
+  // Shared with the worker's write-side cap so reader and writer agree.
+  const MAX_COUNT_KEYS = 2000;
+  // A counter that reaches 2^53 stops moving (+= 1 is a no-op); cap far below.
+  const MAX_STAT_TOTAL = 1e9;
 
   function localDayKey(now) {
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
@@ -1313,7 +1408,7 @@
 
     STAT_EVENTS.forEach((event) => {
       const count = num(source[event]);
-      totals[event] = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
+      totals[event] = Number.isFinite(count) && count > 0 ? Math.min(MAX_STAT_TOTAL, Math.floor(count)) : 0;
     });
 
     return totals;
@@ -1326,30 +1421,63 @@
     const out = {};
 
     Object.keys(source)
-      .slice(0, 2000)
+      .slice(0, MAX_COUNT_KEYS)
       .forEach((key) => {
         // Floor first, then keep only counts >= 1: 0.4 floors to 0 and is
         // dropped now, so re-reading stored data is a fixed point.
         const count = Math.floor(num(source[key]));
 
         if (key.trim() && Number.isFinite(count) && count >= 1) {
-          out[key] = count;
+          out[key] = Math.min(MAX_STAT_TOTAL, count);
         }
       });
 
     return out;
   }
 
-  function normalizeStatHistory(value) {
-    return (Array.isArray(value) ? value : [])
-      .map((entry) => {
-        if (!isPlainObject(entry) || typeof entry.day !== "string") {
-          return null;
-        }
+  // The latest day a stored row may carry: tomorrow, local. A forward-skewed
+  // clock once wrote rows (2099...) that sorted last, were never pruned and
+  // evicted real days when the list filled. One day of slack covers timezone
+  // travel and a clock that is a little fast.
+  function latestHistoryDay(now) {
+    const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
+    const next = new Date(at);
+    next.setDate(next.getDate() + 1);
+    return localDayKey(next);
+  }
 
-        return { day: entry.day.slice(0, 10), ...normalizeStatTotals(entry) };
-      })
-      .filter(Boolean)
+  // Duplicate day rows SUM (no data loss), matching Android's sanitize. When
+  // `now` is given (READ paths: recap, display), rows later than tomorrow are
+  // excluded. Write paths omit it: a backward clock jump makes the user's real
+  // rows look "future", and a write must never delete rows based on the clock.
+  function normalizeStatHistory(value, now) {
+    const limit = now === undefined ? null : latestHistoryDay(now);
+    const byDay = new Map();
+
+    (Array.isArray(value) ? value : []).forEach((entry) => {
+      if (!isPlainObject(entry) || typeof entry.day !== "string") {
+        return;
+      }
+
+      const day = entry.day.slice(0, 10);
+
+      if (limit !== null && /^\d{4}-\d{2}-\d{2}$/.test(day) && day > limit) {
+        return;
+      }
+
+      const totals = normalizeStatTotals(entry);
+      const into = byDay.get(day);
+
+      if (into) {
+        STAT_EVENTS.forEach((event) => {
+          into[event] = Math.min(MAX_STAT_TOTAL, into[event] + totals[event]);
+        });
+      } else {
+        byDay.set(day, { day, ...totals });
+      }
+    });
+
+    return Array.from(byDay.values())
       .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
       .slice(-MAX_HISTORY_DAYS);
   }
@@ -1370,14 +1498,19 @@
     const by = Number.isFinite(num(amount)) ? Math.max(1, Math.floor(num(amount))) : 1;
     const day = localDayKey(now);
 
-    totals[event] += by;
+    totals[event] = Math.min(MAX_STAT_TOTAL, totals[event] + by);
 
     const existing = history.find((entry) => entry.day === day);
 
     if (existing) {
-      existing[event] += by;
+      existing[event] = Math.min(MAX_STAT_TOTAL, existing[event] + by);
+    } else if (history.length >= MAX_HISTORY_DAYS && day < history[0].day) {
+      // Older than the whole window (a bad clock or a stale event): the lifetime
+      // total counts it, but it must not evict a real day.
     } else {
       history.push({ day, ...emptyStatTotals(), [event]: by });
+      // A backward clock step lands inside the window: keep the rows ordered.
+      history.sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0));
     }
 
     return { totals, history: history.slice(-MAX_HISTORY_DAYS) };
@@ -1401,21 +1534,20 @@
    */
   function weeklyRecap(stats, now) {
     const source = safeObject(stats);
-    const history = normalizeStatHistory(source.history);
+    const history = normalizeStatHistory(source.history, now === undefined ? Date.now() : now);
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
 
+    // Seven days ending today, plus tomorrow's row (time-zone travel slack): counted, never invisible.
     const days = [];
-    for (let offset = 6; offset >= 0; offset -= 1) {
+    for (let offset = 6; offset >= -1; offset -= 1) {
       const day = new Date(at);
       day.setDate(day.getDate() - offset);
       days.push(localDayKey(day));
     }
 
     const totals = emptyStatTotals();
-    days.forEach((day) => {
-      const entry = history.find((item) => item.day === day);
-
-      if (entry) {
+    history.forEach((entry) => {
+      if (days.includes(entry.day)) {
         STAT_EVENTS.forEach((event) => {
           totals[event] += entry[event];
         });
@@ -1424,7 +1556,7 @@
 
     return {
       from: days[0],
-      to: days[days.length - 1],
+      to: days[6],
       totals,
       hasActivity: STAT_EVENTS.some((event) => totals[event] > 0)
     };
@@ -1443,17 +1575,32 @@
   // IMPORT silently replaced every custom blocked domain with [] and reported
   // success. Anything readSettings does not know about, a backup loses.
 
-  function normalizeCustomDomainValue(value) {
+  // Multi-label public suffixes (the common ccTLD second levels). A rule for one
+  // would redirect every site under it ("co.uk" blocks all of *.co.uk), so a bare
+  // suffix is refused as custom-site input. Single-label TLDs never pass (>= 2 labels).
+  const PUBLIC_SUFFIXES = new Set(
+    ("co.uk org.uk ac.uk gov.uk me.uk net.uk ltd.uk plc.uk sch.uk com.au net.au org.au edu.au gov.au co.nz org.nz net.nz " +
+      "co.jp ne.jp or.jp ac.jp go.jp co.kr or.kr ne.kr com.br net.br org.br com.mx com.ar com.co com.tw com.hk com.sg " +
+      "com.my com.ph com.tr com.cn net.cn org.cn gov.cn co.in net.in org.in co.id co.th in.th co.za org.za co.il com.eg " +
+      "com.sa co.ke com.ng com.pk com.vn com.ua com.ru co.ve com.ve com.pe com.uy com.do com.gt com.sv com.hn com.ni " +
+      "com.pa com.ec com.bo com.py co.cr co.ao com.lb com.qa com.kw com.bd com.np com.lk com.kh com.la com.mm com.ge " +
+      "co.ug co.tz com.ar com.cy com.gr com.pt com.es com.fr com.de com.it co.at or.at co.hu co.ma co.zw co.bw com.gh " +
+      "com.et com.jo com.om com.bh com.mt com.mk com.ba com.al com.ee com.lv com.lt com.by com.kz com.uz com.az com.am").split(" ")
+  );
+
+  // Why a custom-site entry was refused, for the UI: "empty", "invalid" or
+  // "public-suffix"; { domain } when it is accepted.
+  function parseCustomDomain(value) {
     const text = str(value == null ? "" : value).trim().toLowerCase();
 
     if (!text) {
-      return "";
+      return { reason: "empty" };
     }
 
     // Accept a pasted URL as well as a bare domain.
     const withoutScheme = text.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
-    // Drop path/query/fragment, then userinfo ("user:pw@") and a trailing ":port".
-    let host = withoutScheme.split(/[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
+    // Drop path/query/fragment (and "\\" after a scheme, per WHATWG), userinfo, ":port".
+    let host = withoutScheme.split(withoutScheme !== text ? /[/\\?#]/ : /[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
     // Same fixed-point rule as the canonical normalizeHostname (FS Engine/
     // hostnames.js): "www.www.a.com" must settle in one call, so strip repeated
     // "www." prefixes and trailing dots until nothing changes.
@@ -1472,7 +1619,7 @@
       try {
         host = stripHost(new URL(`http://${host}`).hostname);
       } catch (error) {
-        return "";
+        return { reason: "invalid" };
       }
     }
 
@@ -1481,22 +1628,28 @@
     // as "xn--a.xn--b" while keeping valid "xn--bcher-kva.example").
     try {
       if (new URL(`http://${host}/`).hostname !== host) {
-        return "";
+        return { reason: "invalid" };
       }
     } catch (error) {
-      return "";
+      return { reason: "invalid" };
     }
 
     if (host.length > 253) {
-      return "";
+      return { reason: "invalid" };
     }
 
     const labels = host.split(".");
     const validLabels = labels.every((label) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
 
-    return validLabels && labels.length >= 2 && /^[a-z]{2,}$|^xn--[a-z0-9-]+$/.test(labels[labels.length - 1])
-      ? host
-      : "";
+    if (!(validLabels && labels.length >= 2 && /^[a-z]{2,}$|^xn--[a-z0-9-]+$/.test(labels[labels.length - 1]))) {
+      return { reason: "invalid" };
+    }
+
+    return PUBLIC_SUFFIXES.has(host) ? { reason: "public-suffix" } : { domain: host };
+  }
+
+  function normalizeCustomDomainValue(value) {
+    return parseCustomDomain(value).domain || "";
   }
 
   function normalizeCustomSites(value) {
@@ -1602,12 +1755,24 @@
   };
 
   function cleanText(value, max) {
-    return str(value == null ? "" : value)
-      // Control characters have no place in a recipe name and can break logs.
-      .replace(/[\u0000-\u001f\u007f]/g, " ")
+    const text = str(value == null ? "" : value)
+      // C0, DEL and C1 controls become spaces.
+      .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+      // Bidi controls and invisible format characters go; ZWJ/ZWNJ stay (Persian, emoji).
+      .replace(/[\u061C\u180E\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\u206A-\u206F\uFEFF]/g, "")
+      // Tag characters smuggle invisible ASCII: kept only in an emoji tag sequence (flags).
+      .replace(/(\u{1F3F4}[\u{E0020}-\u{E007E}]+\u{E007F})|[\u{E0000}-\u{E007F}]/gu, (m, seq) => seq || "")
       .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, max);
+      .trim();
+
+    if (!(text.length > max)) {
+      return text;
+    }
+
+    // Cut without a lone surrogate, half a tag sequence or a trailing space.
+    let out = text.slice(0, Math.max(0, max)).replace(/[\ud800-\udbff]$/, "");
+    out = out.replace(/(?:\u{1F3F4})?[\u{E0020}-\u{E007E}]+$/u, "");
+    return out.replace(/[\u200C\u200D\s]+$/, "");
   }
 
   /**
@@ -1750,7 +1915,95 @@
   // make the settings page and popup fetch a remote resource — a beacon on a
   // product that promises it makes no network requests. Only literal colours and
   // the two numeric layout values survive; anything else falls back.
-  const COLOR_PATTERN = /^(#[0-9a-f]{3,8}|rgba?\([0-9.,\s%]+\)|hsla?\([0-9.,\s%deg]+\))$/i;
+  const MAX_COLOR_LENGTH = 64;
+  const CSS_NUMBER = "[+-]?(?:\\d+\\.?\\d*|\\.\\d+)";
+  const RGB_PATTERN = new RegExp("^rgba?\\(\\s*(" + CSS_NUMBER + "%?)\\s*,\\s*(" + CSS_NUMBER + "%?)\\s*,\\s*(" + CSS_NUMBER + "%?)\\s*(?:,\\s*(" + CSS_NUMBER + "%?)\\s*)?\\)$", "i");
+  const HSL_PATTERN = new RegExp("^hsla?\\(\\s*(" + CSS_NUMBER + ")(?:deg)?\\s*,\\s*(" + CSS_NUMBER + ")%\\s*,\\s*(" + CSS_NUMBER + ")%\\s*(?:,\\s*(" + CSS_NUMBER + "%?)\\s*)?\\)$", "i");
+
+  function channel(token) {
+    const percent = token.endsWith("%");
+    const n = Number.parseFloat(token);
+    if (!Number.isFinite(n)) return null;
+    const v = percent ? (n * 255) / 100 : n;
+    return v >= 0 && v <= 255 ? Math.round(v) : null;
+  }
+
+  function alphaOf(token) {
+    if (token === undefined) return 1;
+    const percent = token.endsWith("%");
+    const n = Number.parseFloat(token);
+    const v = percent ? n / 100 : n;
+    return Number.isFinite(v) && v >= 0 && v <= 1 ? v : null;
+  }
+
+  /**
+   * Parse the colour forms the theme accepts into {r,g,b,a}, or null when CSS
+   * would not parse it: #rgb, #rgba, #rrggbb, #rrggbbaa, and comma-separated
+   * rgb()/rgba()/hsl()/hsla() with every component in range.
+   */
+  function parseColor(value) {
+    if (typeof value !== "string") return null;
+    const text = value.trim();
+    if (!text || text.length > MAX_COLOR_LENGTH) return null;
+    let m = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(text);
+    if (m) {
+      let h = m[1];
+      if (h.length <= 4) h = h.split("").map((c) => c + c).join("");
+      const at = (i) => Number.parseInt(h.slice(i, i + 2), 16);
+      return { r: at(0), g: at(2), b: at(4), a: h.length === 8 ? Math.round((at(6) / 255) * 1000) / 1000 : 1 };
+    }
+    m = RGB_PATTERN.exec(text);
+    if (m) {
+      const r = channel(m[1]), g = channel(m[2]), b = channel(m[3]), a = alphaOf(m[4]);
+      return r === null || g === null || b === null || a === null ? null : { r, g, b, a };
+    }
+    m = HSL_PATTERN.exec(text);
+    if (m) {
+      const hue = ((Number.parseFloat(m[1]) % 360) + 360) % 360;
+      const sat = Number.parseFloat(m[2]), lig = Number.parseFloat(m[3]), a = alphaOf(m[4]);
+      if (sat < 0 || sat > 100 || lig < 0 || lig > 100 || a === null) return null;
+      const s1 = sat / 100, l1 = lig / 100;
+      const k = (n) => (n + hue / 30) % 12;
+      const f = (n) => l1 - s1 * Math.min(l1, 1 - l1) * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+      return { r: Math.round(f(0) * 255), g: Math.round(f(8) * 255), b: Math.round(f(4) * 255), a };
+    }
+    return null;
+  }
+
+  function relLuminance(c) {
+    const lin = (v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+  }
+
+  function contrastRatio(a, b) {
+    const x = relLuminance(a), y = relLuminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+
+  function toHex6(c) {
+    return "#" + [c.r, c.g, c.b].map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0")).join("");
+  }
+
+  const MIN_TEXT_CONTRAST = 4.5;
+
+  // Text equal to its background hides every label. Pull the text toward
+  // black or white in 5% steps until the ROUNDED colour clears 4.5:1 on every
+  // surface; when no colour can (mid-tone surfaces), use the best extreme.
+  function readableTextColor(text, surfaces) {
+    const min = (c) => Math.min(...surfaces.map((s) => contrastRatio(c, s)));
+    if (min(text) >= MIN_TEXT_CONTRAST) return null;
+    const black = { r: 0, g: 0, b: 0 }, white = { r: 255, g: 255, b: 255 };
+    const ext = min(black) >= min(white) ? black : white;
+    for (let w = 0.95; w >= 0; w -= 0.05) {
+      const mixed = {
+        r: Math.round(text.r * w + ext.r * (1 - w)),
+        g: Math.round(text.g * w + ext.g * (1 - w)),
+        b: Math.round(text.b * w + ext.b * (1 - w))
+      };
+      if (min(mixed) >= MIN_TEXT_CONTRAST) return mixed;
+    }
+    return ext;
+  }
 
   function normalizeTheme(value) {
     const source = safeObject(value);
@@ -1779,10 +2032,18 @@
         return;
       }
 
-      if (typeof raw === "string" && COLOR_PATTERN.test(raw.trim())) {
+      if (parseColor(raw)) {
         out[key] = raw.trim();
       }
     });
+
+    // Pages apply the theme verbatim; keep the text readable on its surfaces.
+    const text = parseColor(out.text);
+    const surfaces = [out.bg, out.panel].map(parseColor).filter(Boolean);
+    if (text && surfaces.length) {
+      const lifted = readableTextColor(text, surfaces);
+      if (lifted) out.text = toHex6(lifted);
+    }
 
     return out;
   }
@@ -1815,14 +2076,8 @@
   }
 
   function hexToRgba(hex, alpha) {
-    const normalized = str(hex || "").replace("#", "");
-    const expanded = normalized.length === 3
-      ? normalized.split("").map((char) => char + char).join("")
-      : normalized;
-    const red = Number.parseInt(expanded.slice(0, 2), 16);
-    const green = Number.parseInt(expanded.slice(2, 4), 16);
-    const blue = Number.parseInt(expanded.slice(4, 6), 16);
-    return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+    const c = parseColor(hex);
+    return c ? `rgba(${c.r}, ${c.g}, ${c.b}, ${alpha})` : `rgba(0, 0, 0, ${alpha})`;
   }
 
   // ===========================================================================
@@ -1855,7 +2110,10 @@
         .toLowerCase();
 
       if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) {
-        return host;
+        // A real hostname is at most 253 characters. Longer is bounded by
+        // truncating the host itself (never falling back to the raw input, which
+        // could still carry a path or token), so the redaction guarantee holds.
+        return host.length > 253 ? cleanText(host, 120) : host;
       }
 
       // Anything carrying a scheme, a path, a query, or a fragment is a URL,
@@ -2062,6 +2320,7 @@
 
     // Custom sites: the oldest profiles stored bare strings.
     if (Array.isArray(next.customSites)) {
+      const dropped = [];
       next.customSites = next.customSites
         .map((entry) => {
           if (typeof entry === "string") {
@@ -2074,7 +2333,28 @@
 
           return null;
         })
-        .filter((entry) => entry && entry.domain);
+        .filter((entry, index) => {
+          if (entry && entry.domain) {
+            return true;
+          }
+          dropped.push(state.customSites[index]);
+          return false;
+        });
+
+      // Entries that could not be interpreted are kept, not discarded. Merging
+      // by serialized value keeps a repeated run from duplicating them.
+      if (dropped.length > 0) {
+        const kept = Array.isArray(legacy.customSites) ? legacy.customSites.slice() : [];
+        const seen = new Set(kept.map((entry) => JSON.stringify(entry)));
+        dropped.forEach((entry) => {
+          const key = JSON.stringify(entry);
+          if (key !== undefined && !seen.has(key)) {
+            seen.add(key);
+            kept.push(entry);
+          }
+        });
+        legacy.customSites = kept;
+      }
     }
 
     // Schedule: three flat keys become one structured object. The flat keys are
@@ -2179,7 +2459,16 @@
   const MIGRATIONS = [[1, migrateV1toV2]];
 
   function storedVersion(state) {
-    const version = num(safeObject(state)[SCHEMA_KEY]);
+    // Only a finite number (or a canonical digit string such as "7", which round
+    // 10 pins as future) is a version. Number() would also read "0x10", " 7 ",
+    // "1e3" and [5] as versions, masking an unmigrated legacy profile.
+    const raw = safeObject(state)[SCHEMA_KEY];
+    const version = typeof raw === "number" || (typeof raw === "string" && /^[1-9]\d{0,8}$/.test(raw)) ? Number(raw) : NaN;
+    // A finite version at or past ours (including a fractional 3.5) belongs to a
+    // newer build and is reported as-is so nothing downgrades its stamp.
+    if (Number.isFinite(version) && version >= SCHEMA_VERSION) {
+      return version;
+    }
     return Number.isInteger(version) && version >= 1 ? version : 1;
   }
 
@@ -2397,7 +2686,7 @@
       // `undefined` and the matcher's hard allergen filter never ran. A user who
       // ticked "peanut" was still shown peanut recipes.
       avoidAllergens: normalizeAllergens(get("avoidAllergens")),
-      alternativeFavorites: normalizeIdList(get("alternativeFavorites"), 200),
+      alternativeFavorites: normalizeIdList(get("alternativeFavorites")).slice(-200),
       recentAlternatives: normalizeIdList(get("recentAlternatives"), MAX_RECENT_SHOWN),
       dismissedAlternatives: normalizeIdList(get("dismissedAlternatives"), MAX_DISMISSED),
       customAlternatives: normalizeCustomAlternatives(get("customAlternatives")),
@@ -2451,8 +2740,10 @@
     normalizePassLedger,
     evaluatePassLimit,
     resolvePassLimits,
+    isPassLimitPairShape,
     normalizePassLimitPending,
     appendPassLedger,
+    isSaneClock,
 
     // friction
     FRICTION_PROFILES,
@@ -2478,6 +2769,7 @@
     scheduleToLegacy,
     scheduleIsFlatExpressible,
     normalizeCustomSites,
+    parseCustomDomain,
     evaluateSchedule,
     scheduleOverrideActive,
     nextScheduleBoundary,
@@ -2492,6 +2784,7 @@
     createPass,
     activePasses,
     findCoveringPass,
+    findCoveringActivePass,
 
     // repeat friction
     DEFAULT_REPEAT_WINDOW_MINUTES,
@@ -2508,6 +2801,8 @@
     emptyStatTotals,
     normalizeStatTotals,
     normalizeCountMap,
+    MAX_COUNT_KEYS,
+    MAX_STAT_TOTAL,
     normalizeStatHistory,
     applyStatEvent,
     weeklyRecap,
@@ -2535,6 +2830,7 @@
     themeMatchesPreset,
     shouldUseResolvedPreset,
     hexToRgba,
+    parseColor,
 
     // custom alternatives
     CUSTOM_LIMITS,

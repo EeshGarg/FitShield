@@ -30,7 +30,7 @@ takes a minute or more; run focused files while iterating.
 | **Localization** | `locales` |
 | **Android** | `android`, `android-block`, `android-controls`, `android-alternatives`, `android-performance`, `android-shim`, `android-stats-honesty`, `android-no-vpn`, `android-release-hardening`, `play-release` |
 | **Packaging and sync** | `package-integrity`, `extension-synced`, `build-gate`, `firefox-gate`, `verify-unpacked` |
-| **Security and privacy** | `security`, `security-verification` |
+| **Security and privacy** | `security`, `security-verification-1..4` |
 | **Docs, governance, tooling** | `docs-claims`, `doc-links`, `governance`, `tools`, `validator-contract`, `validate-all-skip` |
 
 Several tests assert **behaviour** by running real code rather than grepping
@@ -57,7 +57,7 @@ Some checks drive an actual Chromium or Firefox. All of them **warn and skip**
 | Computed accessibility tree | `npm run validate:a11y` (`tools/browser-a11y-audit.js`) | a built `dist/chrome/` (`node build.js`) and Chrome/Chromium; set `FS_CHROME` to its binary if not auto-discovered |
 | Announcement order for screen readers | `npm run validate:announce` | same as above |
 | Built Firefox package blocks a real brand | `npm run validate:firefox` (`tools/firefox-audit.js`) | a built `dist/firefox/` and Firefox; set `FS_FIREFOX` |
-| Framing/CSP and page behaviour in Chrome | `security-verification.test.js`, `layout-contract.test.js` | Chrome/Chromium; they `skip` without one |
+| Framing/CSP and page behaviour in Chrome | `security-verification-{1..4}-*.test.js`, `layout-contract.test.js` | Chrome/Chromium; they `skip` without one |
 | Kotlin logic (`Schedule.kt`) | `android-no-vpn.test.js` via `kotlin-runner.js` | JDK + Kotlin compiler (above) |
 
 CI (`.github/workflows/verify.yml`) runs the suite on Node 22 and 24, builds both

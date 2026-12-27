@@ -250,7 +250,8 @@ function applyAccentContrast(root, theme) {
 }
 
 function applyTheme(theme, options) {
-  const merged = { ...DEFAULT_THEME, ...(theme || {}) };
+  const engine = typeof FitShieldCore !== "undefined" ? FitShieldCore : null;
+  const merged = { ...DEFAULT_THEME, ...(engine && engine.normalizeTheme ? engine.normalizeTheme(theme) : (theme || {})) };
   const root = document.documentElement;
 
   root.style.setProperty("--bg", merged.bg);
@@ -327,7 +328,23 @@ function tOr(key, fallback, subs) {
   return fallback.replace(/\$([1-9])/g, (m, n) => (list[Number(n) - 1] == null ? "" : String(list[Number(n) - 1])));
 }
 
-const formatClock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+// Time of day in the pinned UI language (like settings.js), else the browser's.
+const clockText = (when) => {
+  const options = { hour: "numeric", minute: "2-digit" };
+  try {
+    const language = String(FitShieldI18n.getLanguage() || "").replace(/_/g, "-");
+    return when.toLocaleTimeString(language || [], options);
+  } catch (error) {
+    return when.toLocaleTimeString([], options);
+  }
+};
+
+// "" for a time outside the Date range (a device clock set absurdly far ahead):
+// "Invalid Date" must never reach the page.
+const formatClock = (ms) => {
+  const when = new Date(Number(ms) || 0);
+  return Number.isNaN(when.getTime()) ? "" : clockText(when);
+};
 
 // "" when a pass is available (or no limit is set), else "daily-limit" / "cooldown".
 function rawPassLimitReason() {
@@ -348,6 +365,12 @@ function passLimitMessage() {
     return "";
   }
   const at = formatClock(state.context.nextPassAt);
+  if (!at) {
+    // Still refused (so Continue stays locked), just without a time to name.
+    return reason === "daily-limit"
+      ? tOr("passLimitReachedNoTime", "You've used today's passes.", [])
+      : tOr("passCooldownActiveNoTime", "The next pass is not available yet.", []);
+  }
   return reason === "daily-limit"
     ? tOr("passLimitReached", "You've used today's passes. More are available at $1.", [at])
     : tOr("passCooldownActive", "Next pass available at $1.", [at]);
@@ -875,11 +898,10 @@ function renderAlternative(entry, reasons, relaxed, position) {
   if (entry.storage) {
     notes.push(entry.storage);
   }
-  if (Array.isArray(entry.substitutions) && entry.substitutions.length > 0) {
-    notes.push(
-      `${t("substitutionsLabel")}: ` +
-        entry.substitutions.map((swap) => `${swap.for} → ${swap.use}`).join("; ")
-    );
+  const swaps = (Array.isArray(entry.substitutions) ? entry.substitutions : [])
+    .filter((swap) => swap && typeof swap.for === "string" && typeof swap.use === "string");
+  if (swaps.length > 0) {
+    notes.push(`${t("substitutionsLabel")}: ` + swaps.map((swap) => `${swap.for} → ${swap.use}`).join("; "));
   }
   ui.altNote.textContent = notes.join(" ");
 
@@ -1029,7 +1051,7 @@ function renderPassOptions() {
     // the button itself would collapse both spans into one string, so restoring
     // it after a preview or a failure would fuse the option and its scope into
     // "For 10 minutesThis site only".
-    button.addEventListener("click", () => grantPass(option.presetId, button, label));
+    button.addEventListener("click", () => requestPass(option.presetId, button, label));
     ui.passOptions.appendChild(button);
   });
 }
@@ -1058,10 +1080,34 @@ function showPassChooser() {
   }
 }
 
-async function grantPass(presetId, button, labelEl) {
-  button.disabled = true;
+// One decision mints one pass: while a grant is in flight every option and
+// "Never mind" is locked, so a second option cannot request a second pass.
+let grantPending = false;
+
+function setGrantControlsDisabled(disabled) {
+  Array.from(ui.passOptions.children).forEach((b) => { b.disabled = disabled; });
+  ui.passCancel.disabled = disabled;
+}
+
+async function requestPass(presetId, button, labelEl) {
+  if (grantPending) {
+    return;
+  }
+
+  grantPending = true;
+  setGrantControlsDisabled(true);
   const original = labelEl.textContent;
   labelEl.textContent = t("passOpening");
+
+  try {
+    await grantPass(presetId, button, labelEl, original);
+  } finally {
+    grantPending = false;
+    ui.passCancel.disabled = false;
+  }
+}
+
+async function grantPass(presetId, button, labelEl, original) {
 
   if (isPreview) {
     // Preview mode grants nothing on purpose, so saying so belongs beside the
@@ -1069,7 +1115,7 @@ async function grantPass(presetId, button, labelEl) {
     // #altAnnounce inside the ALTERNATIVE card, which is hidden entirely when a
     // preview is opened straight to the chooser — the press looked ignored.
     setPassNote(t("previewPassNote"));
-    button.disabled = false;
+    setGrantControlsDisabled(false);
     labelEl.textContent = original;
     return;
   }
@@ -1104,7 +1150,7 @@ async function grantPass(presetId, button, labelEl) {
         passLimitReason: response.reason
       };
       labelEl.textContent = original;
-      ui.passOptions.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+      Array.from(ui.passOptions.children).forEach((b) => { b.disabled = true; });
       renderStaticText();
       renderPassLimit();
       setPassNote(passLimitMessage());
@@ -1113,7 +1159,7 @@ async function grantPass(presetId, button, labelEl) {
       return;
     }
 
-    button.disabled = false;
+    setGrantControlsDisabled(false);
     labelEl.textContent = original;
     setPassNote(t(response && response.reason === "staleSurface" ? "warningStaleHint" : "warningErrorHint"));
     return;
@@ -1126,8 +1172,13 @@ async function grantPass(presetId, button, labelEl) {
 // Wiring
 // ---------------------------------------------------------------------------
 
+let leftRecorded = false;
+
 ui.back.addEventListener("click", () => {
-  send("recordLeft", {});
+  if (!leftRecorded) {
+    leftRecorded = true;
+    send("recordLeft", {});
+  }
 
   // history.back() does nothing when the blocked page was the first navigation
   // in the tab, which would leave the user stuck on the block screen.
@@ -1286,6 +1337,47 @@ function markTabCountedThisSite() {
 // Boot
 // ---------------------------------------------------------------------------
 
+async function fallbackTimerSeconds() {
+  const engine = typeof FitShieldCore !== "undefined" ? FitShieldCore : null;
+  const longest = engine && Number(engine.MAX_TIMER_SECONDS) > 0 ? Number(engine.MAX_TIMER_SECONDS) : 900;
+
+  try {
+    const { timerSeconds } = await chrome.storage.local.get(["timerSeconds"]);
+
+    if (timerSeconds === undefined || timerSeconds === null) {
+      // Never configured: the engine's default applies.
+      return engine && Number(engine.DEFAULT_TIMER_SECONDS) > 0 ? Number(engine.DEFAULT_TIMER_SECONDS) : 60;
+    }
+
+    const value = engine && typeof engine.normalizeTimerSeconds === "function"
+      ? engine.normalizeTimerSeconds(timerSeconds)
+      : Number(timerSeconds);
+
+    return Number.isFinite(value) && value > 0 ? value : longest;
+  } catch (error) {
+    return longest;
+  }
+}
+
+// A block page restored from the back/forward cache keeps its old DOM, which
+// can be frozen mid-grant ("Opening…", every option disabled). Start the
+// chooser over rather than leave controls that do nothing.
+if (typeof window.addEventListener === "function") window.addEventListener("pageshow", (event) => {
+  if (!event || !event.persisted) {
+    return;
+  }
+
+  grantPending = false;
+  ui.passCancel.disabled = false;
+
+  if (!ui.passPanel.hidden) {
+    renderPassOptions();
+    setPassNote("");
+  }
+});
+
+const CONTEXT_DEADLINE_MS = 3000;
+
 async function initialize() {
   try {
     const { theme, themeMode } = await chrome.storage.local.get(["theme", "themeMode"]);
@@ -1295,7 +1387,12 @@ async function initialize() {
     applyTheme(null, { light: false });
   }
 
-  const context = await send("getBlockContext", { site: siteKey });
+  // A worker that hangs (rather than rejecting) takes the same road as one that
+  // fails: the fallback pause, never a blank page.
+  const context = await Promise.race([
+    send("getBlockContext", { site: siteKey }),
+    new Promise((resolve) => { window.setTimeout(() => resolve(null), CONTEXT_DEADLINE_MS); })
+  ]);
 
   if (context && context.ok) {
     state.context = context;
@@ -1304,7 +1401,17 @@ async function initialize() {
     state.favorites = Array.isArray(state.preferences.alternativeFavorites)
       ? state.preferences.alternativeFavorites.slice()
       : [];
-    state.secondsLeft = Number(context.timerSeconds) || 60;
+    // Fail closed, as Android's pauseSeconds(): a value that is not a finite
+    // number >= 0 (or is absent or zero) means the default pause, never no pause.
+    const given = context.timerSeconds;
+    const parsed = given === null || given === undefined || given === "" ? NaN : Number(given);
+    state.secondsLeft = Number.isFinite(parsed) && parsed > 0 ? parsed : 60;
+    state.totalSeconds = state.secondsLeft;
+  } else {
+    // The worker did not answer. The countdown is the product, so fail toward
+    // MORE friction, never less: use the stored value, or the longest the
+    // settings allow when even storage cannot be read.
+    state.secondsLeft = await fallbackTimerSeconds();
     state.totalSeconds = state.secondsLeft;
   }
 

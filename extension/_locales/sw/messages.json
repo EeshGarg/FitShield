@@ -596,9 +596,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Hamisha data na mipangilio"
   },
@@ -663,7 +660,7 @@
     "message": "Weka upya kiwandani"
   },
   "factoryResetHint": {
-    "message": "Futa kila kitu na urejeshe FitShield kuwa usakinishaji mpya."
+    "message": "Hufuta mipangilio, takwimu na mandhari. Vikomo hubaki kutumika hadi usiku wa manane."
   },
   "confirmCancelButton": {
     "message": "Ghairi"
@@ -678,7 +675,7 @@
     "message": "Uweke upya mandhari na muonekano kwa hali ya giza ya chaguo-msingi?"
   },
   "confirmFactoryReset": {
-    "message": "Uweke upya FitShield kiwandani? Hii hufuta mipangilio yote, tovuti maalum, na takwimu kwenye kifaa hiki. Haiwezi kutenduliwa."
+    "message": "Uweke upya FitShield kiwandani? Hii hufuta mipangilio yote, tovuti maalum, na takwimu kwenye kifaa hiki. Vikomo hubaki kutumika hadi usiku wa manane. Haiwezi kutenduliwa."
   },
   "confirmRemoveCustomSite": {
     "message": "Ondoa $1 kwenye tovuti zako maalum?"
@@ -911,6 +908,12 @@
   "passCooldownActive": {
     "message": "Pasi inayofuata itapatikana saa $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Umetumia pasi za leo."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pasi inayofuata bado haipatikani."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield imewashwa, lakini hii ni nje ya saa ulizopanga. Itazuia tena katika kipindi chako kijacho kilichopangwa."
   },
@@ -919,5 +922,197 @@
   },
   "passLimitPending": {
     "message": "Kikomo chako kilicholegezwa kitaanza kutumika saa $1."
+  },
+  "saveFailedNotice": {
+    "message": "Imeshindwa kuhifadhi badiliko hilo. Inaonyesha kilichohifadhiwa."
+  },
+  "importNotCarriedTheme": {
+    "message": "Rangi za mandhari yako hazikuweza kuhamishwa."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Ratiba yako ina dirisha zaidi ya moja au siku fulani tu, jambo ambalo programu hii haiwezi kufuata, kwa hivyo kuzuia kumewashwa siku nzima. Unaweza kuweka dirisha la kila siku katika Ratiba."
+  },
+  "androidUnlockFailed": {
+    "message": "Imeshindwa kufungua programu. Jaribu tena."
+  },
+  "androidAppListShowing": {
+    "message": "Inaonyesha $1 kati ya $2. Tafuta ili kupunguza orodha."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield haikuweza kuhifadhi faili ya nakala rudufu. Hakikisha upakuaji unaruhusiwa kwenye kivinjari hiki, kisha ujaribu tena."
+  },
+  "exportCsvLabel": {
+    "message": "Hamisha kama lahajedwali (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historia ya takwimu (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Tovuti maalum (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Historia ya takwimu na tovuti maalum pekee. Tumia \"Hamisha data na mipangilio\" kwa nakala rudufu kamili."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 imehifadhiwa."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield haikuweza kuhifadhi faili ya lahajedwali. Hakikisha upakuaji unaruhusiwa kwenye kivinjari hiki, kisha ujaribu tena."
+  },
+  "importCancelledNotice": {
+    "message": "Uingizaji umeghairiwa. Hakuna kilichobadilishwa."
+  },
+  "confirmImportBackup": {
+    "message": "Rejesha mipangilio $1 kutoka faili hii? Itachukua nafasi ya iliyopo kwenye wasifu huu, na pasi yoyote ya muda inayotumika pamoja na swali lolote la «je, uliipika?» lisilojibiwa litafutwa. Hili haliwezi kutenduliwa."
+  },
+  "diagValueResponding": {
+    "message": "Inajibu"
+  },
+  "diagValueNotResponding": {
+    "message": "Haijibu"
+  },
+  "diagValueLoaded": {
+    "message": "Imepakiwa"
+  },
+  "diagValueMissing": {
+    "message": "Haipo"
+  },
+  "diagValueNone": {
+    "message": "Hakuna"
+  },
+  "diagValueError": {
+    "message": "Hitilafu: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Fungua ukurasa wa kuzuia"
+  },
+  "diagWorkerDown": {
+    "message": "Huduma ya mandharinyuma ya FitShield haijibu, kwa hivyo hakuna kinachozuiwa."
+  },
+  "diagAllGood": {
+    "message": "FitShield imesakinishwa na inafanya kazi. Safu zilizo hapa chini zinaonyesha inachofanya sasa hivi."
+  },
+  "diagWorkerDownFix": {
+    "message": "Zima FitShield kisha uiwashe tena kutoka ukurasa wa viendelezi wa kivinjari chako. Ikiwa hilo halisaidii, anzisha upya kivinjari."
+  },
+  "diagEngineDown": {
+    "message": "Sehemu ya FitShield haikupakiwa, kwa hivyo hakuna kitakachozuiwa."
+  },
+  "diagDetails": {
+    "message": "Maelezo: $1"
+  },
+  "diagChecking": {
+    "message": "Inakagua…"
+  },
+  "diagNoResult": {
+    "message": "Hakuna matokeo."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ingekatizwa — FitShield ingeonyesha ukurasa wa kuzuia badala yake."
+  },
+  "diagTestOpen": {
+    "message": "“$1” haipo kwenye orodha ya kuzuia — ingefunguka kawaida."
+  },
+  "diagCheckFailed": {
+    "message": "Imeshindwa kukagua “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Huduma ya mandharinyuma ya FitShield haikujibu: $1"
+  },
+  "backupHeading": {
+    "message": "Hifadhi nakala na urejeshaji"
+  },
+  "diagIncomplete": {
+    "message": "FitShield imejibu, lakini uchunguzi haujakamilika, kwa hivyo ukurasa huu hauwezi kuthibitisha kuwa inafanya kazi. Bonyeza Onyesha upya ili ujaribu tena."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Imeshindwa kusoma mipangilio yako iliyohifadhiwa. Inaonyesha mipangilio chaguomsingi."
+  },
+  "backupPassphraseLabel": {
+    "message": "Kaulisiri"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Chagua kaulisiri ili kusimba nakala hii ya akiba kwa njia fiche. FitShield haiwezi kuirejesha. Ukiipoteza, nakala ya akiba haiwezi kufunguliwa."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Nakala hii ya akiba imesimbwa kwa njia fiche. Ingiza kaulisiri yake."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ingiza kaulisiri."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Kaulisiri si sahihi, au faili imeharibika. Hakuna kilichobadilishwa."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Nakala hiyo ya akiba iliyosimbwa imeharibika. Hakuna kilichobadilishwa."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Nakala hiyo ya akiba iliyosimbwa ilitengenezwa na toleo tofauti la FitShield. Sasisha FitShield, kisha ujaribu tena."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Usimbaji fiche haupatikani hapa."
+  },
+  "backupEncryptToggle": {
+    "message": "Simba nakala hii ya akiba kwa kaulisiri"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Thibitisha kaulisiri"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kaulisiri hizo mbili hazilingani."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Kaulisiri hiyo ina herufi ambayo haiwezi kusimbwa. Tumia kaulisiri tofauti."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Haijarekodiwa kwenye kifaa hiki"
+  },
+  "androidRecapCopy": {
+    "message": "Nakili muhtasari"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Imeshindwa kunakili muhtasari. Chagua takwimu zilizo juu na uzinakili."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” iko kwenye orodha yako ya kuzuia, kwa hivyo FitShield ingeonyesha ukurasa wa kuzuia."
+  },
+  "diagReasonOff": {
+    "message": "“$1” iko kwenye orodha ya kuzuia, lakini FitShield imezimwa, kwa hivyo ingefunguka kawaida."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” iko kwenye orodha ya kuzuia, lakini iko nje ya saa zako za kuzuia, kwa hivyo ingefunguka kawaida."
+  },
+  "diagReasonPass": {
+    "message": "“$1” ina pasi ya muda hadi $2, kwa hivyo ingefunguka kawaida hadi wakati huo."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ina pasi ya muda, kwa hivyo ingefunguka kawaida wakati pasi inadumu."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” iko kwenye orodha ya kuzuia, lakini kundi lake lote limezimwa kwenye Mipangilio, kwa hivyo ingefunguka kawaida."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” iko kwenye orodha ya kuzuia, lakini ulizima tovuti hiyo, kwa hivyo ingefunguka kawaida."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” si anwani ya tovuti. Jaribu jina kama example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” ni anwani ya IP. FitShield huzuia tovuti kwa jina, si kwa anwani ya IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Hicho ni mwisho kamili wa kikoa kama “.com”, ambacho kingezuia vingi mno. Weka tovuti mahususi kama example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Gharama ya juu zaidi ambayo FitShield huhifadhi ni $1, kwa hiyo hiyo ndiyo iliyohifadhiwa."
+  },
+  "scheduleWindowDays": {
+    "message": "Dirisha $1: siku"
+  },
+  "scheduleWindowStart": {
+    "message": "Dirisha $1: saa ya kuanza"
+  },
+  "scheduleWindowEnd": {
+    "message": "Dirisha $1: saa ya kumaliza"
   }
 }

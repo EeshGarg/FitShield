@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Hledat web name or URL"
+    "message": "Hledat název webu nebo URL"
   },
   "searchButton": {
     "message": "Hledat"
@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Užitečné pro rozpočty na jídlo, noční objednávky nebo pracovní dobu."
   },
+  "statusBypassActive": {
+    "message": "Dočasná propustka je aktivní. Blokování se obnoví za $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 doručovací weby enabled."
   },
@@ -108,7 +111,7 @@
     "message": "Zpět"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the web. Please try again."
+    "message": "Při otevírání webu se něco pokazilo. Zkuste to prosím znovu."
   },
   "settingsTitle": {
     "message": "FitShield Nastavení"
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokovat podle země"
+  },
+  "blockByCountryHint": {
+    "message": "Hledejte podle názvu nebo kódu země, např. „Spojené“ nebo „US“. Povolením země zablokujete všechny značky, které v ní působí."
   },
   "countrySearchPlaceholder": {
     "message": "Hledat země…"
@@ -317,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exportovat data a nastavení"
   },
@@ -384,7 +387,7 @@
     "message": "Tovární nastavení"
   },
   "factoryResetHint": {
-    "message": "Smazat vše a vrátit FitShield do stavu po instalaci."
+    "message": "Smaže nastavení, statistiky a motiv. Limity zůstanou v platnosti do půlnoci."
   },
   "confirmCancelButton": {
     "message": "Zrušit"
@@ -399,7 +402,7 @@
     "message": "Obnovit motiv a vzhled na výchozí tmavý režim?"
   },
   "confirmFactoryReset": {
-    "message": "Obnovit FitShield do továrního nastavení? Smaže to všechna nastavení, vlastní weby a statistiky v tomto zařízení. Nelze vrátit zpět."
+    "message": "Obnovit FitShield do továrního nastavení? Smaže to všechna nastavení, vlastní weby a statistiky v tomto zařízení. Limity zůstanou v platnosti do půlnoci. Nelze vrátit zpět."
   },
   "confirmRemoveCustomSite": {
     "message": "Odebrat $1 z vašich vlastních webů?"
@@ -635,6 +638,12 @@
   "passCooldownActive": {
     "message": "Další propustka bude k dispozici v $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Dnešní propustky jste vyčerpali."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Další propustka zatím není k dispozici."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield je zapnutý, ale je mimo vaše naplánované hodiny. Znovu začne blokovat v příštím naplánovaném okně."
   },
@@ -643,5 +652,197 @@
   },
   "passLimitPending": {
     "message": "Vaše uvolněné omezení začne platit od $1."
+  },
+  "saveFailedNotice": {
+    "message": "Tuto změnu se nepodařilo uložit. Zobrazuje se to, co je uloženo."
+  },
+  "importNotCarriedTheme": {
+    "message": "Barvy vašeho motivu se nepodařilo převzít."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Váš plán má více než jedno okno nebo jen některé dny, což tato aplikace neumí sledovat, takže blokování je zapnuté celý den. Denní okno můžete nastavit v části Plán."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikaci se nepodařilo otevřít. Zkuste to znovu."
+  },
+  "androidAppListShowing": {
+    "message": "Zobrazeno $1 z $2. Seznam zúžíte vyhledáváním."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nemohl uložit soubor zálohy. Zkontrolujte, zda jsou v tomto prohlížeči povolena stahování, a zkuste to znovu."
+  },
+  "exportCsvLabel": {
+    "message": "Exportovat jako tabulku (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historie statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Vlastní weby (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Pouze historie statistik a vlastní weby. Pro úplnou zálohu použijte „Exportovat data a nastavení“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Uloženo: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nemohl uložit soubor tabulky. Zkontrolujte, zda jsou v tomto prohlížeči povolena stahování, a zkuste to znovu."
+  },
+  "importCancelledNotice": {
+    "message": "Importování bylo zrušeno. Nic se nezměnilo."
+  },
+  "confirmImportBackup": {
+    "message": "Obnovit nastavení ($1) z tohoto souboru? Nahradí to, co je v tomto profilu, a vymažou se i všechny aktivní dočasné propustky a nezodpovězené dotazy „Připravili jste to?“. Tento krok nelze vrátit zpět."
+  },
+  "diagValueResponding": {
+    "message": "Odpovídá"
+  },
+  "diagValueNotResponding": {
+    "message": "Neodpovídá"
+  },
+  "diagValueLoaded": {
+    "message": "Načteno"
+  },
+  "diagValueMissing": {
+    "message": "Chybí"
+  },
+  "diagValueNone": {
+    "message": "Žádná"
+  },
+  "diagValueError": {
+    "message": "Chyba: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Otevřít blokovací stránku"
+  },
+  "diagWorkerDown": {
+    "message": "Služba FitShield na pozadí neodpovídá, takže se nic neblokuje."
+  },
+  "diagAllGood": {
+    "message": "FitShield je nainstalován a běží. Řádky níže ukazují, co právě dělá."
+  },
+  "diagWorkerDownFix": {
+    "message": "Vypněte FitShield a znovu jej zapněte na stránce rozšíření v prohlížeči. Pokud to nepomůže, restartujte prohlížeč."
+  },
+  "diagEngineDown": {
+    "message": "Část FitShieldu se nenačetla, takže se nic nebude blokovat."
+  },
+  "diagDetails": {
+    "message": "Podrobnosti: $1"
+  },
+  "diagChecking": {
+    "message": "Kontroluje se…"
+  },
+  "diagNoResult": {
+    "message": "Žádný výsledek."
+  },
+  "diagTestBlocked": {
+    "message": "Web „$1“ by byl přerušen — FitShield by místo něj zobrazil blokovací stránku."
+  },
+  "diagTestOpen": {
+    "message": "Web „$1“ není v seznamu blokování — otevřel by se normálně."
+  },
+  "diagCheckFailed": {
+    "message": "Nelze zkontrolovat „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Služba FitShield na pozadí neodpověděla: $1"
+  },
+  "backupHeading": {
+    "message": "Zálohování a obnovení"
+  },
+  "diagIncomplete": {
+    "message": "FitShield odpověděl, ale diagnostika je neúplná, takže tato stránka nemůže potvrdit, že funguje. Zkuste to znovu stisknutím tlačítka Obnovit."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Uložené nastavení se nepodařilo načíst. Zobrazuje se výchozí nastavení."
+  },
+  "backupPassphraseLabel": {
+    "message": "Přístupová fráze"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Zvolte přístupovou frázi pro zašifrování této zálohy. FitShield ji nemůže obnovit. Pokud ji ztratíte, zálohu nelze otevřít."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Tato záloha je zašifrovaná. Zadejte její přístupovou frázi."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Zadejte přístupovou frázi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Nesprávná přístupová fráze, nebo je soubor poškozený. Nic se nezměnilo."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Tato zašifrovaná záloha je poškozená. Nic se nezměnilo."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tuto zašifrovanou zálohu vytvořila jiná verze FitShield. Aktualizujte FitShield a zkuste to znovu."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifrování tady není dostupné."
+  },
+  "backupEncryptToggle": {
+    "message": "Zašifrovat tuto zálohu přístupovou frází"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potvrďte přístupovou frázi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obě přístupové fráze se neshodují."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Tato přístupová fráze obsahuje znak, který nelze zakódovat. Použijte jinou přístupovou frázi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "V tomto zařízení nezaznamenáno"
+  },
+  "androidRecapCopy": {
+    "message": "Kopírovat přehled"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Souhrn se nepodařilo zkopírovat. Vyberte čísla výše a zkopírujte je."
+  },
+  "diagReasonCustom": {
+    "message": "Web „$1“ je ve vašem vlastním seznamu blokování, takže by FitShield zobrazil blokovací stránku."
+  },
+  "diagReasonOff": {
+    "message": "Web „$1“ je v seznamu blokování, ale FitShield je vypnutý, takže by se otevřel normálně."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Web „$1“ je v seznamu blokování, ale je mimo vaše hodiny blokování, takže by se otevřel normálně."
+  },
+  "diagReasonPass": {
+    "message": "Web „$1“ má dočasnou propustku do $2, takže by se do té doby otevřel normálně."
+  },
+  "diagReasonPassNoTime": {
+    "message": "Web „$1“ má dočasnou propustku, takže by se po dobu její platnosti otevřel normálně."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Web „$1“ je v seznamu blokování, ale celá jeho skupina je v Nastavení vypnutá, takže by se otevřel normálně."
+  },
+  "diagReasonBrandOff": {
+    "message": "Web „$1“ je v seznamu blokování, ale tento web jste vypnuli, takže by se otevřel normálně."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ není adresa webu. Zkuste název jako example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ je adresa IP. FitShield blokuje weby podle názvu, ne podle adresy IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "To je celá koncovka domény jako „.com“, která by blokovala příliš mnoho. Zadejte konkrétní web, například example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Nejvyšší cena, kterou FitShield uchovává, je $1, proto se uložila ta."
+  },
+  "scheduleWindowDays": {
+    "message": "Okno $1: dny"
+  },
+  "scheduleWindowStart": {
+    "message": "Okno $1: čas zahájení"
+  },
+  "scheduleWindowEnd": {
+    "message": "Okno $1: čas ukončení"
   }
 }

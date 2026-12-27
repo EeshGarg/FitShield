@@ -393,7 +393,7 @@
     "message": "步驟"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "備份同還原"
   },
   "exportSettingsButton": {
     "message": "匯出資料同設定"
@@ -459,7 +459,7 @@
     "message": "還原原廠"
   },
   "factoryResetHint": {
-    "message": "清除晒所有嘢，令 FitShield 返到全新安裝狀態。"
+    "message": "清除設定、統計同主題。上限會維持到午夜。"
   },
   "confirmCancelButton": {
     "message": "取消"
@@ -474,7 +474,7 @@
     "message": "將主題同外觀重設做預設深色模式？"
   },
   "confirmFactoryReset": {
-    "message": "將 FitShield 還原原廠設定？呢個會清除本機所有設定、自訂網站同統計。冇得復原。"
+    "message": "將 FitShield 還原原廠設定？呢個會清除本機所有設定、自訂網站同統計。上限會維持到午夜。冇得復原。"
   },
   "confirmRemoveCustomSite": {
     "message": "要將 $1 從你嘅自訂網站移除嗎？"
@@ -710,6 +710,12 @@
   "passCooldownActive": {
     "message": "下一個通行證會喺 $1 提供。"
   },
+  "passLimitReachedNoTime": {
+    "message": "你已經用晒今日嘅通行證。"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "下一個通行證暫時未有。"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield 已開啟,不過依家喺你設定嘅時段以外。下一個設定時段嘅時候會再封鎖。"
   },
@@ -718,5 +724,194 @@
   },
   "passLimitPending": {
     "message": "你放寬咗嘅上限會喺 $1 生效。"
+  },
+  "saveFailedNotice": {
+    "message": "儲存唔到嗰個更改。而家顯示緊已儲存嘅內容。"
+  },
+  "importNotCarriedTheme": {
+    "message": "你嘅主題顏色未能帶過嚟。"
+  },
+  "importNotCarriedSchedule": {
+    "message": "你嘅時間表有多過一個時段或者淨係得部分日子，呢個App跟唔到，所以封鎖會成日開住。你可以喺「時間表」設定每日時段。"
+  },
+  "androidUnlockFailed": {
+    "message": "打唔開個App。請再試一次。"
+  },
+  "androidAppListShowing": {
+    "message": "顯示緊 $2 個入面嘅 $1 個。搜尋嚟收窄清單。"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield 儲存唔到備份檔案。請檢查呢個瀏覽器有冇允許下載，然後再試一次。"
+  },
+  "exportCsvLabel": {
+    "message": "匯出做試算表 (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "統計記錄 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "自訂網站 (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "只包括統計記錄同自訂網站。要完整備份，請用「匯出資料同設定」。"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "已儲存 $1。"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield 儲存唔到試算表檔案。請檢查呢個瀏覽器有冇允許下載，然後再試一次。"
+  },
+  "importCancelledNotice": {
+    "message": "已取消匯入。冇任何嘢被更改。"
+  },
+  "confirmImportBackup": {
+    "message": "要由呢個檔案還原 $1 項設定嗎？佢哋會取代呢個設定檔而家嘅內容，而任何生效中嘅臨時通行同未回答嘅「你整咗未？」提示都會被清除。呢個動作無法復原。"
+  },
+  "diagValueResponding": {
+    "message": "有回應"
+  },
+  "diagValueNotResponding": {
+    "message": "冇回應"
+  },
+  "diagValueLoaded": {
+    "message": "已載入"
+  },
+  "diagValueMissing": {
+    "message": "缺少"
+  },
+  "diagValueNone": {
+    "message": "無"
+  },
+  "diagValueError": {
+    "message": "錯誤：$1"
+  },
+  "diagOpenBlockPage": {
+    "message": "開啟封鎖頁面"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield 嘅背景服務冇回應，所以暫時冇封鎖任何嘢。"
+  },
+  "diagAllGood": {
+    "message": "FitShield 已安裝並運行中。下面嘅列顯示佢而家做緊乜嘢。"
+  },
+  "diagWorkerDownFix": {
+    "message": "請喺瀏覽器嘅擴充功能頁面關閉 FitShield，再重新開啟。如果仍然唔得，請重新啟動瀏覽器。"
+  },
+  "diagEngineDown": {
+    "message": "FitShield 有一部分冇載入，所以唔會封鎖任何嘢。"
+  },
+  "diagDetails": {
+    "message": "詳情：$1"
+  },
+  "diagChecking": {
+    "message": "檢查緊…"
+  },
+  "diagNoResult": {
+    "message": "冇結果。"
+  },
+  "diagTestBlocked": {
+    "message": "「$1」會被中斷——FitShield 會改為顯示封鎖頁面。"
+  },
+  "diagTestOpen": {
+    "message": "「$1」唔喺封鎖清單入面——會正常開啟。"
+  },
+  "diagCheckFailed": {
+    "message": "無法檢查「$1」：$2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield 嘅背景服務冇回應：$1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield 有回應，但診斷資料唔齊全，所以呢頁確認唔到佢有冇正常運作。㩒「重新整理」再試一次。"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "讀唔到你儲存咗嘅設定，而家顯示預設值。"
+  },
+  "backupPassphraseLabel": {
+    "message": "密語句"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "揀一個密語句嚟加密呢個備份。FitShield 冇辦法還原佢。如果你搞丟咗，個備份就打唔開。"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "呢個備份已經加密。輸入佢嘅密語句。"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "輸入密語句。"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "密語句唔啱，或者檔案已經損壞。冇任何嘢被改動。"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "嗰個加密備份已經損壞。冇任何嘢被改動。"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "嗰個加密備份係由另一個版本嘅 FitShield 建立嘅。請更新 FitShield，再試一次。"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "呢度用唔到加密功能。"
+  },
+  "backupEncryptToggle": {
+    "message": "用密語句加密呢個備份"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "確認密語句"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "兩個密語句唔一致。"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "嗰個密語句有個字元冇辦法編碼。請用另一個密語句。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "呢部裝置冇記錄"
+  },
+  "androidRecapCopy": {
+    "message": "複製摘要"
+  },
+  "popupRecapCopyFailed": {
+    "message": "複製唔到摘要。請揀選上面嘅數字再自行複製。"
+  },
+  "diagReasonCustom": {
+    "message": "「$1」喺你自己嘅封鎖清單入面，所以 FitShield 會顯示封鎖頁面。"
+  },
+  "diagReasonOff": {
+    "message": "「$1」喺封鎖清單入面，不過 FitShield 已經關咗，所以會正常開啟。"
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "「$1」喺封鎖清單入面，不過而家唔喺你設定嘅封鎖時間內，所以會正常開啟。"
+  },
+  "diagReasonPass": {
+    "message": "「$1」有一張暫時通行證，去到 $2，所以喺嗰個時間之前會正常開啟。"
+  },
+  "diagReasonPassNoTime": {
+    "message": "「$1」有一張暫時通行證，所以通行證有效期間會正常開啟。"
+  },
+  "diagReasonCategoryOff": {
+    "message": "「$1」喺封鎖清單入面，不過佢成個群組喺設定入面已經關咗，所以會正常開啟。"
+  },
+  "diagReasonBrandOff": {
+    "message": "「$1」喺封鎖清單入面，不過你已經關咗呢個網站，所以會正常開啟。"
+  },
+  "diagErrorNotHostname": {
+    "message": "「$1」唔係網站地址。試吓輸入好似 example.com 嘅名。"
+  },
+  "diagErrorIpAddress": {
+    "message": "「$1」係 IP 地址。FitShield 係按名稱封鎖網站，唔係按 IP 地址。"
+  },
+  "customSitePublicSuffix": {
+    "message": "嗰個係成個網域結尾，例如「.com」，會封鎖得太多。請輸入特定網站，例如 example.com。"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield 保留嘅最高使費係 $1，所以已經儲存咗呢個數。"
+  },
+  "scheduleWindowDays": {
+    "message": "時段 $1：日子"
+  },
+  "scheduleWindowStart": {
+    "message": "時段 $1：開始時間"
+  },
+  "scheduleWindowEnd": {
+    "message": "時段 $1：結束時間"
   }
 }

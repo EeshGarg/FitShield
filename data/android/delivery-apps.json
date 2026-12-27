@@ -201,12 +201,6 @@
       ]
     },
     {
-      "brandId": "bolt.eu",
-      "packageIds": [
-        "ee.mtakso.client"
-      ]
-    },
-    {
       "brandId": "boltfood.com",
       "packageIds": [
         "com.bolt.deliveryclient"
@@ -319,15 +313,9 @@
       ]
     },
     {
-      "brandId": "careem.com",
-      "packageIds": [
-        "com.careem.acma"
-      ]
-    },
-    {
       "brandId": "careemfood.com",
       "packageIds": [],
-      "packageStatus": "shared_app"
+      "packageStatus": "no_app"
     },
     {
       "brandId": "carriage.com.my",
@@ -1246,13 +1234,7 @@
     {
       "brandId": "gofood.co.id",
       "packageIds": [],
-      "packageStatus": "shared_app"
-    },
-    {
-      "brandId": "gojek.com",
-      "packageIds": [
-        "com.gojek.app"
-      ]
+      "packageStatus": "no_app"
     },
     {
       "brandId": "goldbelly.com",
@@ -1797,25 +1779,15 @@
       ]
     },
     {
-      "brandId": "meituan.com",
-      "packageIds": [
-        "com.sankuai.meituan"
-      ]
-    },
-    {
       "brandId": "meituan.hk",
       "packageIds": [],
       "packageStatus": "shared_app"
     },
     {
-      "brandId": "meituan.net",
-      "packageIds": [],
-      "packageStatus": "shared_app"
-    },
-    {
       "brandId": "meituanwaimai.com",
-      "packageIds": [],
-      "packageStatus": "shared_app"
+      "packageIds": [
+        "com.sankuai.meituan"
+      ]
     },
     {
       "brandId": "menu.ca",
@@ -2717,9 +2689,8 @@
     },
     {
       "brandId": "yassir.app",
-      "packageIds": [
-        "com.yatechnologies.yassir_rider"
-      ]
+      "packageIds": [],
+      "packageStatus": "no_app"
     },
     {
       "brandId": "yassir.com",

@@ -184,8 +184,7 @@ test("worker: limit refuses with daily-limit, exposes state, ending passes does 
   assert.equal((await grant(bg)).granted, true);
   assert.equal((await bg.message({ type: "getBlockState" })).passesLeftToday, 1);
   assert.equal((await grant(bg)).granted, true);
-  await bg.message({ type: "revokePasses" }).catch(() => {});
-  bg.store.passes = [];
+  assert.equal((await bg.message({ type: "revokeAllPasses" })).ok, true);
   const refused = await grant(bg);
   assert.equal(refused.ok, false);
   assert.equal(refused.reason, "daily-limit");

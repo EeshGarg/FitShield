@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Kërko faqe name or URL"
+    "message": "Kërko emrin e faqes ose URL"
   },
   "searchButton": {
     "message": "Kërko"
@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "E dobishme për buxhete vaktesh, porosi natën vonë ose orë pune."
   },
+  "statusBypassActive": {
+    "message": "Leja e përkohshme është aktive. Bllokimi rifillon pas $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 faqe dërgese enabled."
   },
@@ -108,7 +111,7 @@
     "message": "Kthehu"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the faqe. Please try again."
+    "message": "Diçka shkoi keq gjatë hapjes së sajtit. Provoni përsëri."
   },
   "settingsTitle": {
     "message": "FitShield Cilësimet"
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blloko sipas shtetit"
+  },
+  "blockByCountryHint": {
+    "message": "Kërkoni sipas emrit ose kodit të shtetit, p.sh. „Bashkuar“ ose „US“. Aktivizimi i një shteti bllokon çdo markë aktive aty."
   },
   "countrySearchPlaceholder": {
     "message": "Kërko shtete…"
@@ -317,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksporto të dhënat dhe cilësimet"
   },
@@ -384,7 +387,7 @@
     "message": "Rivendosje në fabrikë"
   },
   "factoryResetHint": {
-    "message": "Fshi gjithçka dhe ktheje FitShield në një instalim të ri."
+    "message": "Fshin cilësimet, statistikat dhe temën. Kufijtë mbeten në fuqi deri në mesnatë."
   },
   "confirmCancelButton": {
     "message": "Anulo"
@@ -399,7 +402,7 @@
     "message": "Të rivendosen tema dhe pamja në modalitetin e errët të parazgjedhur?"
   },
   "confirmFactoryReset": {
-    "message": "Të rivendoset FitShield në fabrikë? Kjo fshin të gjitha cilësimet, sajtet e personalizuara dhe statistikat në këtë pajisje. Nuk mund të zhbëhet."
+    "message": "Të rivendoset FitShield në fabrikë? Kjo fshin të gjitha cilësimet, sajtet e personalizuara dhe statistikat në këtë pajisje. Kufijtë mbeten në fuqi deri në mesnatë. Nuk mund të zhbëhet."
   },
   "confirmRemoveCustomSite": {
     "message": "Të hiqet $1 nga sajtet tuaja të personalizuara?"
@@ -635,6 +638,12 @@
   "passCooldownActive": {
     "message": "Leja tjetër do të jetë e disponueshme në $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "I keni përdorur lejet e sotme."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Leja tjetër nuk është ende e disponueshme."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield është i ndezur, por kjo është jashtë orëve të tua të planifikuara. Do të bllokojë përsëri në dritaren e radhës të planifikuar."
   },
@@ -643,5 +652,197 @@
   },
   "passLimitPending": {
     "message": "Kufiri juaj më i lehtë do të hyjë në fuqi në $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ky ndryshim nuk u ruajt dot. Po shfaqet ajo që është e ruajtur."
+  },
+  "importNotCarriedTheme": {
+    "message": "Ngjyrat e temës suaj nuk mund të barteshin."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Orari juaj ka më shumë se një dritare ose vetëm disa ditë, gjë që kjo aplikacion nuk mund ta ndjekë, ndaj bllokimi është i aktivizuar gjithë ditën. Mund të caktoni një dritare ditore te Orari."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikacioni nuk u hap dot. Provo përsëri."
+  },
+  "androidAppListShowing": {
+    "message": "Po shfaqen $1 nga $2. Kërko për ta ngushtuar listën."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nuk mundi ta ruante skedarin e kopjes rezervë. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
+  },
+  "exportCsvLabel": {
+    "message": "Eksporto si fletë llogaritëse (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historiku i statistikave (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sajte të personalizuara (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Vetëm historiku i statistikave dhe sajtet e personalizuara. Përdor «Eksporto të dhënat dhe cilësimet» për një kopje rezervë të plotë."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "U ruajt $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nuk mundi ta ruante skedarin e fletës llogaritëse. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
+  },
+  "importCancelledNotice": {
+    "message": "Importimi u anulua. Asgjë nuk u ndryshua."
+  },
+  "confirmImportBackup": {
+    "message": "Të rikthehen $1 cilësime nga ky skedar? Ato zëvendësojnë ato që ka ky profil, dhe çdo kalim i përkohshëm aktiv dhe çdo pyetje «e bëre?» pa përgjigje do të pastrohet. Kjo nuk mund të zhbëhet."
+  },
+  "diagValueResponding": {
+    "message": "Përgjigjet"
+  },
+  "diagValueNotResponding": {
+    "message": "Nuk përgjigjet"
+  },
+  "diagValueLoaded": {
+    "message": "U ngarkua"
+  },
+  "diagValueMissing": {
+    "message": "Mungon"
+  },
+  "diagValueNone": {
+    "message": "Asnjë"
+  },
+  "diagValueError": {
+    "message": "Gabim: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Hap faqen e bllokimit"
+  },
+  "diagWorkerDown": {
+    "message": "Shërbimi i FitShield në prapavijë nuk përgjigjet, ndaj asgjë nuk po bllokohet."
+  },
+  "diagAllGood": {
+    "message": "FitShield është i instaluar dhe po funksionon. Rreshtat më poshtë tregojnë çfarë po bën tani."
+  },
+  "diagWorkerDownFix": {
+    "message": "Çaktivizo FitShield dhe aktivizoje përsëri nga faqja e shtesave të shfletuesit. Nëse nuk ndihmon, rinise shfletuesin."
+  },
+  "diagEngineDown": {
+    "message": "Një pjesë e FitShield nuk u ngarkua, ndaj asgjë nuk do të bllokohet."
+  },
+  "diagDetails": {
+    "message": "Detaje: $1"
+  },
+  "diagChecking": {
+    "message": "Po kontrollohet…"
+  },
+  "diagNoResult": {
+    "message": "Pa rezultat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” do të ndërpritej — FitShield do të shfaqte në vend të tij faqen e bllokimit."
+  },
+  "diagTestOpen": {
+    "message": "“$1” nuk është në listën e bllokimit — do të hapej normalisht."
+  },
+  "diagCheckFailed": {
+    "message": "Nuk mund të kontrollohej “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Shërbimi i FitShield në prapavijë nuk u përgjigj: $1"
+  },
+  "backupHeading": {
+    "message": "Kopje rezervë dhe rikthim"
+  },
+  "diagIncomplete": {
+    "message": "FitShield u përgjigj, por diagnostikimi është i paplotë, ndaj kjo faqe nuk mund të konfirmojë se po funksionon. Shtyp Rifresko për të provuar përsëri."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Cilësimet e ruajtura nuk u lexuan dot. Po shfaqen ato të parazgjedhura."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frazëkalim"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Zgjidh një frazëkalim për ta enkriptuar këtë kopje rezervë. FitShield nuk mund ta rikuperojë. Nëse e humb, kopja rezervë nuk mund të hapet."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Kjo kopje rezervë është e enkriptuar. Fut frazëkalimin e saj."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Fut një frazëkalim."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frazëkalim i gabuar, ose skedari është i dëmtuar. Asgjë nuk u ndryshua."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ajo kopje rezervë e enkriptuar është e dëmtuar. Asgjë nuk u ndryshua."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ajo kopje rezervë e enkriptuar u krijua nga një version tjetër i FitShield. Përditëso FitShield, pastaj provo përsëri."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkriptimi nuk është i disponueshëm këtu."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripto këtë kopje rezervë me një frazëkalim"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmo frazëkalimin"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dy frazëkalimet nuk përputhen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ai frazëkalim përmban një karakter që nuk mund të kodohet. Përdor një frazëkalim tjetër."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nuk është regjistruar në këtë pajisje"
+  },
+  "androidRecapCopy": {
+    "message": "Kopjo përmbledhjen"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Përmbledhja nuk u kopjua dot. Zgjidhni shifrat më sipër dhe kopjojini."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” është në listën tuaj të bllokimit, kështu që FitShield do të shfaqte faqen e bllokimit."
+  },
+  "diagReasonOff": {
+    "message": "“$1” është në listën e bllokimit, por FitShield është i çaktivizuar, kështu që do të hapej normalisht."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” është në listën e bllokimit, por është jashtë orëve tuaja të bllokimit, kështu që do të hapej normalisht."
+  },
+  "diagReasonPass": {
+    "message": "“$1” ka një leje të përkohshme deri në $2, kështu që deri atëherë do të hapej normalisht."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ka një leje të përkohshme, kështu që do të hapej normalisht sa kohë zgjat leja."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” është në listën e bllokimit, por e gjithë grupi i tij është çaktivizuar te Cilësimet, kështu që do të hapej normalisht."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” është në listën e bllokimit, por e keni çaktivizuar atë faqe, kështu që do të hapej normalisht."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” nuk është adresë faqeje interneti. Provoni një emër si example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” është adresë IP. FitShield bllokon faqet sipas emrit, jo sipas adresës IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Ky është një mbarim i plotë domeni si “.com”, që do të bllokonte shumë më tepër. Futni një faqe të veçantë si example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Kostoja më e lartë që ruan FitShield është $1, prandaj u ruajt kjo."
+  },
+  "scheduleWindowDays": {
+    "message": "Dritarja $1: ditët"
+  },
+  "scheduleWindowStart": {
+    "message": "Dritarja $1: ora e fillimit"
+  },
+  "scheduleWindowEnd": {
+    "message": "Dritarja $1: ora e mbarimit"
   }
 }

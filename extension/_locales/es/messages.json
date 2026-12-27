@@ -465,7 +465,7 @@
     "message": "Restablecer de fábrica"
   },
   "factoryResetHint": {
-    "message": "Borra todo y deja FitShield como recién instalado."
+    "message": "Borra tus ajustes, estadísticas y tema. Los límites siguen vigentes hasta la medianoche."
   },
   "confirmCancelButton": {
     "message": "Cancelar"
@@ -480,7 +480,7 @@
     "message": "¿Restablecer el tema y la apariencia al modo oscuro predeterminado?"
   },
   "confirmFactoryReset": {
-    "message": "¿Restablecer FitShield de fábrica? Esto borra todos los ajustes, sitios personalizados y estadísticas de este dispositivo. No se puede deshacer."
+    "message": "¿Restablecer FitShield de fábrica? Esto borra todos los ajustes, sitios personalizados y estadísticas de este dispositivo. Los límites siguen vigentes hasta la medianoche. No se puede deshacer."
   },
   "confirmRemoveCustomSite": {
     "message": "¿Quitar $1 de tus sitios personalizados?"
@@ -713,6 +713,12 @@
   "passCooldownActive": {
     "message": "El próximo pase estará disponible a las $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Has usado los pases de hoy."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "El próximo pase aún no está disponible."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield está activado, pero esto queda fuera de tu horario programado. Volverá a bloquear en tu próxima franja programada."
   },
@@ -721,5 +727,194 @@
   },
   "passLimitPending": {
     "message": "Tu límite más flexible entrará en vigor a las $1."
+  },
+  "saveFailedNotice": {
+    "message": "No se pudo guardar ese cambio. Se muestra lo que está guardado."
+  },
+  "importNotCarriedTheme": {
+    "message": "No se pudieron trasladar los colores de tu tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Tu horario tiene más de una franja o solo algunos días, algo que esta aplicación no puede seguir, así que el bloqueo está activado todo el día. Puedes definir una franja diaria en Horario."
+  },
+  "androidUnlockFailed": {
+    "message": "No se pudo abrir la app. Inténtalo de nuevo."
+  },
+  "androidAppListShowing": {
+    "message": "Mostrando $1 de $2. Busca para acotar la lista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield no pudo guardar el archivo de copia de seguridad. Comprueba que las descargas estén permitidas en este navegador e inténtalo de nuevo."
+  },
+  "exportCsvLabel": {
+    "message": "Exportar como hoja de cálculo (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historial de estadísticas (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sitios personalizados (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Solo el historial de estadísticas y los sitios personalizados. Usa «Exportar datos y ajustes» para una copia de seguridad completa."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Se guardó $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield no pudo guardar el archivo de la hoja de cálculo. Comprueba que las descargas estén permitidas en este navegador e inténtalo de nuevo."
+  },
+  "importCancelledNotice": {
+    "message": "Importación cancelada. No se cambió nada."
+  },
+  "confirmImportBackup": {
+    "message": "¿Restaurar $1 ajustes de este archivo? Sustituyen lo que hay en este perfil, y se borrarán cualquier pase temporal activo y cualquier pregunta «¿lo preparaste?» sin responder. Esto no se puede deshacer."
+  },
+  "diagValueResponding": {
+    "message": "Responde"
+  },
+  "diagValueNotResponding": {
+    "message": "No responde"
+  },
+  "diagValueLoaded": {
+    "message": "Cargado"
+  },
+  "diagValueMissing": {
+    "message": "Falta"
+  },
+  "diagValueNone": {
+    "message": "Ninguno"
+  },
+  "diagValueError": {
+    "message": "Error: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Abrir la página de bloqueo"
+  },
+  "diagWorkerDown": {
+    "message": "El servicio en segundo plano de FitShield no responde, así que no se está bloqueando nada."
+  },
+  "diagAllGood": {
+    "message": "FitShield está instalado y en funcionamiento. Las filas siguientes muestran lo que está haciendo ahora mismo."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desactiva FitShield y vuelve a activarlo desde la página de extensiones del navegador. Si no ayuda, reinicia el navegador."
+  },
+  "diagEngineDown": {
+    "message": "Una parte de FitShield no se cargó, así que no se bloqueará nada."
+  },
+  "diagDetails": {
+    "message": "Detalles: $1"
+  },
+  "diagChecking": {
+    "message": "Comprobando…"
+  },
+  "diagNoResult": {
+    "message": "Sin resultado."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» se interrumpiría: FitShield mostraría en su lugar la página de bloqueo."
+  },
+  "diagTestOpen": {
+    "message": "«$1» no está en la lista de bloqueo: se abriría con normalidad."
+  },
+  "diagCheckFailed": {
+    "message": "No se pudo comprobar «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "El servicio en segundo plano de FitShield no respondió: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ha respondido, pero el diagnóstico está incompleto, así que esta página no puede confirmar que funcione. Pulsa Actualizar para volver a intentarlo."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "No se han podido leer tus ajustes guardados. Se muestran los ajustes predeterminados."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase de contraseña"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Elige una frase de contraseña para cifrar esta copia de seguridad. FitShield no puede recuperarla. Si la pierdes, la copia de seguridad no se podrá abrir."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Esta copia de seguridad está cifrada. Introduce su frase de contraseña."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Introduce una frase de contraseña."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "La frase de contraseña es incorrecta o el archivo está dañado. No se ha cambiado nada."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Esa copia de seguridad cifrada está dañada. No se ha cambiado nada."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Esa copia de seguridad cifrada la creó una versión distinta de FitShield. Actualiza FitShield y vuelve a intentarlo."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "El cifrado no está disponible aquí."
+  },
+  "backupEncryptToggle": {
+    "message": "Cifrar esta copia de seguridad con una frase de contraseña"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmar frase de contraseña"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Las dos frases de contraseña no coinciden."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Esa frase de contraseña contiene un carácter que no se puede codificar. Usa otra frase de contraseña."
+  },
+  "androidRecapNotRecorded": {
+    "message": "No registrado en este dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copiar resumen"
+  },
+  "popupRecapCopyFailed": {
+    "message": "No se pudo copiar el resumen. Selecciona las cifras de arriba y cópialas."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» está en tu propia lista de bloqueo, así que FitShield mostraría la página de bloqueo."
+  },
+  "diagReasonOff": {
+    "message": "«$1» está en la lista de bloqueo, pero FitShield está desactivado, así que se abriría con normalidad."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» está en la lista de bloqueo, pero queda fuera de tus horas de bloqueo, así que se abriría con normalidad."
+  },
+  "diagReasonPass": {
+    "message": "«$1» tiene un pase temporal hasta las $2, así que hasta entonces se abriría con normalidad."
+  },
+  "diagReasonPassNoTime": {
+    "message": "«$1» tiene un pase temporal, así que se abriría con normalidad mientras dure el pase."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» está en la lista de bloqueo, pero todo su grupo está desactivado en Ajustes, así que se abriría con normalidad."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» está en la lista de bloqueo, pero has desactivado ese sitio, así que se abriría con normalidad."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» no es una dirección web. Prueba con un nombre como example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» es una dirección IP. FitShield bloquea sitios por nombre, no por dirección IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Eso es una terminación de dominio completa como «.com», y bloquearía muchísimo. Introduce un sitio concreto, como example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "El coste más alto que guarda FitShield es $1, así que eso es lo que se ha guardado."
+  },
+  "scheduleWindowDays": {
+    "message": "Franja $1: días"
+  },
+  "scheduleWindowStart": {
+    "message": "Franja $1: hora de inicio"
+  },
+  "scheduleWindowEnd": {
+    "message": "Franja $1: hora de fin"
   }
 }

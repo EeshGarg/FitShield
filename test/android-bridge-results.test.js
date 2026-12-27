@@ -37,6 +37,7 @@ function appBridge(o = {}) {
     storage,
     blocking: {
       isEnabled: async () => state.enabled,
+      flags: async (spec) => ({ ...spec }), // every key absent: its default
       enable: async () => { state.enabled = true; },
       disable: async () => { state.enabled = false; },
       rulesVersion: async () => "1.0.0"

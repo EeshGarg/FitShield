@@ -52,6 +52,11 @@
   // either corrupt or hostile, and parsing it would be the first thing to hurt.
   const MAX_BYTES = 2 * 1024 * 1024;
 
+  /** Pure: true when a file of `size` bytes is within the import limit (check BEFORE reading it). */
+  function checkFileSize(size) {
+    return Number.isFinite(size) && size >= 0 && size <= MAX_BYTES;
+  }
+
   // Everything FitShield owns and is worth carrying between installs. An
   // allowlist rather than a blocklist: a key nobody here recognises is dropped
   // instead of being written into the store the worker reads.
@@ -155,6 +160,18 @@
   // normalized result. A symbol so that Object.keys, JSON.stringify and
   // chrome.storage.local.set all step straight over it.
   const SOURCE_COUNT = Symbol("fitshield.backup.sourceCount");
+  // Settings the file carried that this build cannot represent exactly (never written, never counted).
+  const NOT_CARRIED = Symbol("fitshield.backup.notCarried");
+
+  // Android's `themeColors` ({bg, panel, text, accent, radius}) is not a durable key here, but it
+  // is read on import and mapped onto the extension's `theme` object (normalizeImported).
+  const CROSS_PLATFORM_KEYS = ["themeColors"];
+  // Android's untouched light/dark presets: a themeColors equal to one is just "the default look",
+  // which `themeMode` already carries, so it is not written as a custom theme.
+  const ANDROID_THEME_PRESETS = [
+    { bg: "#0d1117", panel: "#161c25" },
+    { bg: "#f5f7fa", panel: "#ffffff" }
+  ];
 
   function isPlainObject(value) {
     return !!value && typeof value === "object" && !Array.isArray(value);
@@ -286,7 +303,7 @@
     }
 
     // A schema newer than this build understands would be written blind.
-    if (wrapped && Number.isFinite(safeNumber(parsed.schema)) && safeNumber(parsed.schema) > SCHEMA_VERSION) {
+    if (wrapped && safeNumber(parsed.schema) > SCHEMA_VERSION) {
       throw backupError(
         "backupErrorNewerFormat",
         `That backup was written by a newer version of FitShield (format ${parsed.schema}). Update FitShield, then import it.`,
@@ -300,7 +317,7 @@
     const coreForSchema = getCore();
     const schemaKey = (coreForSchema && coreForSchema.SCHEMA_KEY) || "schemaVersion";
     const profileSchema = safeNumber(settings[schemaKey]);
-    if (Number.isFinite(profileSchema) && profileSchema > SCHEMA_VERSION) {
+    if (profileSchema > SCHEMA_VERSION) {
       throw backupError(
         "backupErrorNewerFormat",
         `That backup was written by a newer version of FitShield (format ${settings[schemaKey]}). Update FitShield, then import it.`,
@@ -309,7 +326,7 @@
     }
 
     const known = Object.keys(settings).filter(
-      (key) => DURABLE_KEYS.includes(key) && !EXCLUDED_KEYS.includes(key)
+      (key) => (DURABLE_KEYS.includes(key) || CROSS_PLATFORM_KEYS.includes(key)) && !EXCLUDED_KEYS.includes(key)
     );
 
     if (known.length === 0) {
@@ -329,7 +346,7 @@
    * malformed input with a message a person can act on.
    */
   function parseBackup(text) {
-    const source = safeString(text == null ? "" : text);
+    const source = stripBom(safeString(text == null ? "" : text));
 
     if (source.length === 0) {
       throw backupError("backupErrorEmptyFile", "That file is empty.");
@@ -437,6 +454,47 @@
     // adopting those would let a two-key backup overwrite the current profile's
     // schedule, passes and statistics.
     const keys = new Set(Object.keys(settings));
+    const notCarried = [];
+    let uncounted = 0;
+
+    // Android writes `theme` as a short text and its colours as `themeColors`; this build stores
+    // an object. A non-object `theme` would normalize to {} and wipe the user's own theme, so it
+    // is left out and reported instead of being counted as restored.
+    if (keys.has("theme") && !isPlainObject(settings.theme)) {
+      keys.delete("theme");
+      notCarried.push("theme");
+      uncounted += 1;
+    }
+
+    let mappedTheme = null;
+
+    if (keys.has("themeColors")) {
+      keys.delete("themeColors");
+      const colors = isPlainObject(settings.themeColors) ? settings.themeColors : {};
+      const hex = (v) => (typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v.trim()) ? v.trim().toLowerCase() : null);
+      const isPreset = ANDROID_THEME_PRESETS.some(
+        (preset) => hex(colors.bg) === preset.bg && (colors.panel === undefined || hex(colors.panel) === preset.panel)
+      );
+      const candidate = core.normalizeTheme({
+        bg: colors.bg,
+        panel: colors.panel,
+        text: colors.text,
+        accent: colors.accent,
+        radius: colors.radius
+      });
+
+      if (isPlainObject(settings.theme)) {
+        notCarried.push("themeColors");
+        uncounted += 1;
+      } else if (isPreset) {
+        uncounted += 1;
+      } else if (candidate.bg) {
+        mappedTheme = candidate;
+      } else {
+        notCarried.push("themeColors");
+        uncounted += 1;
+      }
+    }
 
     // …with one exception per legacy translation: a key the migration DERIVED
     // from something the file carried belongs to that file's data, and dropping
@@ -467,11 +525,36 @@
       }
     });
 
+    // Presentation keys core.readSettings does not know are copied raw by the
+    // loop above. Validate each to the type and range the page that writes it
+    // uses; an invalid value is dropped (never stored, never replaced by a
+    // default), so the importing profile keeps whatever it already has.
+    const PASS_THROUGH = {
+      uiLanguage: (v) => typeof v === "string" && (v === "" || v === "system" || /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v)),
+      currency: (v) => typeof v === "string" && (v === "" || /^[A-Za-z]{3}$/.test(v)),
+      avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e6,
+      avgMealCalories: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e5,
+      mealStatsCustomized: (v) => typeof v === "boolean",
+      cardOrder: (v) =>
+        Array.isArray(v) && v.length <= 64 &&
+        v.every((id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id))
+    };
+
+    Object.keys(PASS_THROUGH).forEach((key) => {
+      if (Object.prototype.hasOwnProperty.call(out, key) && !PASS_THROUGH[key](out[key])) {
+        delete out[key];
+      }
+    });
+
     // Custom alternatives are re-validated individually: a hostile entry is
     // dropped rather than allowed to reach the renderer, and duplicate ids are
     // re-issued so deleting one entry cannot delete several.
     if (Object.prototype.hasOwnProperty.call(settings, "customAlternatives")) {
       out.customAlternatives = withUniqueIds(core.normalizeCustomAlternatives(settings.customAlternatives));
+    }
+
+    if (mappedTheme) {
+      out.theme = mappedTheme;
     }
 
     out[core.SCHEMA_KEY] = core.SCHEMA_VERSION;
@@ -485,9 +568,10 @@
     Object.defineProperty(out, SOURCE_COUNT, {
       // The marker is FitShield's bookkeeping even when the file carried one,
       // so it is not one of "your settings" in either direction.
-      value: Object.keys(settings).filter((key) => key !== core.SCHEMA_KEY).length,
+      value: Math.max(0, Object.keys(settings).filter((key) => key !== core.SCHEMA_KEY).length - uncounted),
       enumerable: false
     });
+    Object.defineProperty(out, NOT_CARRIED, { value: notCarried, enumerable: false });
 
     return out;
   }
@@ -545,18 +629,12 @@
    * Returns the count of the user's settings restored.
    */
   async function applyImport(settings) {
-    // Clear the install-local keys a restore should not inherit — most
-    // importantly any active pass, which would otherwise unblock a site the user
-    // is not currently looking at. The caller is expected to have said so.
-    await chrome.storage.local.remove(EXCLUDED_KEYS);
-
     // An imported limit or cooldown goes through the same rule as any other
     // change: stricter values apply now, looser ones are held until the next
     // local midnight (passLimitPending). A file can never carry the pending or
     // enforced record itself (neither is a DURABLE key).
     const toWrite = { ...settings };
     let pendingToWrite = null;
-    let clearPending = false;
     const core = getCore();
     const hasLimitKey = "passDailyLimit" in toWrite || "passCooldownMinutes" in toWrite;
 
@@ -585,43 +663,96 @@
         enforced: settled.effective,
         pending: settled.pending,
         now,
-        explicit: true
+        explicit: { limit: given(toWrite.passDailyLimit), cooldown: given(toWrite.passCooldownMinutes) }
       });
 
       toWrite.passDailyLimit = result.effective.passDailyLimit;
       toWrite.passCooldownMinutes = result.effective.passCooldownMinutes;
       toWrite[PASS_LIMIT_ENFORCED_KEY] = { ...result.effective };
       pendingToWrite = result.pending;
-      clearPending = !result.pending;
       if (pendingToWrite) {
         toWrite[PASS_LIMIT_PENDING_KEY] = pendingToWrite;
       }
     }
 
+    // A stale pending change is dropped BEFORE the new limits are written: a crash
+    // between the two leaves the old limit, never a new limit beside a stale
+    // loosening that would win at midnight. It is derived limit state, not user
+    // data, so losing it on a rejected write only means the loosening is re-asked.
+    if (!toWrite[PASS_LIMIT_PENDING_KEY] && toWrite[PASS_LIMIT_ENFORCED_KEY]) {
+      await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
+    }
+
+    // WRITE FIRST for everything else. Nothing is removed until the new settings are safely stored,
+    // so a rejected write (quota, storage fault) leaves the user's passes and
+    // every existing setting exactly as they were.
+    // A newer build's profile keeps the fields this build does not know: merge
+    // the restored records onto the stored ones (see mergeOntoNewer).
+    const records = typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : null;
+    if (records && core && core.storedVersion(await chrome.storage.local.get(["schemaVersion"])) > core.SCHEMA_VERSION) {
+      const keys = records.NEWER_MERGE_KEYS.filter((key) => key in toWrite);
+      const stored = await chrome.storage.local.get(keys);
+      keys.forEach((key) => { toWrite[key] = records.mergeOntoNewer(key, stored[key], toWrite[key]); });
+    }
     await chrome.storage.local.set(toWrite);
 
-    if (clearPending) {
-      await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
+    // Only now clear the install-local keys a restore should not inherit (most
+    // importantly any active pass, which would otherwise unblock a site the user
+    // is not looking at) in one removal call.
+    const doomed = EXCLUDED_KEYS.filter((key) => !(key in toWrite));
+    if (doomed.length > 0) {
+      try {
+        await chrome.storage.local.remove(doomed);
+      } catch (error) {
+        const detail = error && error.message ? error.message : String(error);
+        const failure = new Error(
+          "Your settings were restored, but the old passes and temporary state could not be cleared (" + detail + "). Import again to finish."
+        );
+        failure.settingsWritten = true;
+        failure.restored = restoredCount(settings);
+        throw failure;
+      }
     }
 
     return restoredCount(settings);
   }
 
   /**
-   * Erase every FitShield key EXCEPT the pass ledger ("Reset everything").
-   * `storage.local.clear()` would take today's grant record with it, and a reset
-   * would then be a one-click way past the daily pass limit. Only uninstalling
-   * clears the ledger. The limit and cooldown SETTINGS are ordinary settings and
-   * do reset. A failed removal leaves what it could not erase, never half a ledger.
+   * Erase every FitShield key EXCEPT the pass ledger and the pass-limit hold records
+   * ("Reset everything"). `storage.local.clear()` would take today's grant record with
+   * it, and a reset would then be a one-click way past the daily pass limit; erasing the
+   * enforced and pending records would be the same bypass for the limit itself. The
+   * limit and cooldown VALUES are removed (the reset to the defaults, 0/0), and the worker
+   * treats that as the loosening it is: it keeps the enforced limits in force and holds
+   * the change until the next local midnight, exactly as for "Reset blocking options".
+   * Only uninstalling clears the ledger. A failed removal leaves what it could not erase.
    */
   async function resetAll() {
-    // Remove every key except the ledger, rather than clear() then restore it:
-    // there is no instant at which the ledger is absent from storage, so a
-    // failed write or a worker killed midway cannot refund the day's passes.
-    // Resetting also turns the limit and cooldown off (and drops any pending
-    // change): an explicit, separately confirmed, destructive action.
-    const all = await chrome.storage.local.get(null);
-    const doomed = Object.keys(all || {}).filter((key) => key !== PASS_LEDGER_KEY);
+    // Remove every key except the kept ones, rather than clear() then restore: there is
+    // no instant at which the ledger is absent from storage, so a failed write or a
+    // worker killed midway cannot refund the day's passes.
+    const all = (await chrome.storage.local.get(null)) || {};
+    const kept = [PASS_LEDGER_KEY, PASS_LIMIT_ENFORCED_KEY, PASS_LIMIT_PENDING_KEY];
+    const doomed = Object.keys(all).filter((key) => kept.indexOf(key) === -1);
+
+    // A limit the worker has not yet recorded as enforced must still be held: record it
+    // before the values are removed, or the reset would read as "no limit was ever set".
+    const limit = Number(all.passDailyLimit);
+    const cooldown = Number(all.passCooldownMinutes);
+    // "Recorded" means well-formed: the worker reads a malformed record as absent, so a
+    // corrupt one must be rewritten here too or the reset would release the limits at once.
+    const core = getCore();
+    const recorded = core && typeof core.isPassLimitPairShape === "function"
+      ? core.isPassLimitPairShape(all[PASS_LIMIT_ENFORCED_KEY])
+      : all[PASS_LIMIT_ENFORCED_KEY] !== undefined;
+    if (!recorded && ((limit > 0) || (cooldown > 0))) {
+      await chrome.storage.local.set({
+        [PASS_LIMIT_ENFORCED_KEY]: {
+          passDailyLimit: Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 20) : 0,
+          passCooldownMinutes: Number.isFinite(cooldown) && cooldown > 0 ? Math.min(Math.floor(cooldown), 240) : 0
+        }
+      });
+    }
 
     if (doomed.length > 0) {
       await chrome.storage.local.remove(doomed);
@@ -639,11 +770,345 @@
     return applyImport(normalizeImported(parseBackup(text)));
   }
 
+  /**
+   * Pure: the settings a validated import could not carry exactly (for example Android's text
+   * `theme`), so a surface can say so instead of implying everything was restored.
+   */
+  function notCarried(settings) {
+    return isPlainObject(settings) && Array.isArray(settings[NOT_CARRIED]) ? settings[NOT_CARRIED].slice() : [];
+  }
+
+  /** importFromText that also says what was not carried: { count, notCarried }. */
+  async function importFromTextDetailed(text) {
+    const settings = normalizeImported(parseBackup(text));
+    return { count: await applyImport(settings), notCarried: notCarried(settings) };
+  }
+
+  // ---- Optional passphrase-encrypted backups -------------------------------
+  // Envelope: { format, v:1, kdf:{name:"PBKDF2-SHA256",iterations,salt}, cipher:{name:"AES-GCM-256",iv}, data }
+  // (salt, iv, data are base64; data is ciphertext||tag). The plaintext is the ordinary backup
+  // JSON, so every existing import check runs after decryption. Android writes the same envelope.
+  // The passphrase and plaintext live only in local variables: never stored, never logged.
+  const ENC_FORMAT = "fitshield-backup-encrypted";
+  const ENC_VERSION = 1;
+  const ENC_KDF = "PBKDF2-SHA256";
+  const ENC_CIPHER = "AES-GCM-256";
+  const ENC_AAD = ENC_FORMAT + ":" + ENC_VERSION;
+  const KDF_ITERATIONS = 600000;
+  const KDF_MIN_ITERATIONS = 100000;
+  const KDF_MAX_ITERATIONS = 5000000;
+  const SALT_BYTES = 16;
+  const IV_BYTES = 12;
+  const TAG_BYTES = 16;
+
+  // Literal key names so static scanners (and grep) see every key.
+  const ENC_KEYS = {
+    passphraseEmpty: "backupError_passphraseEmpty",
+    wrongPassphraseOrCorrupt: "backupError_wrongPassphraseOrCorrupt",
+    invalidEnvelope: "backupError_invalidEnvelope",
+    unsupportedVersion: "backupError_unsupportedVersion",
+    passphraseInvalid: "backupError_passphraseInvalid",
+    cryptoUnavailable: "backupError_cryptoUnavailable"
+  };
+
+  function encError(code, message) {
+    const error = backupError(ENC_KEYS[code], message);
+    error.code = code;
+    return error;
+  }
+
+  function webCrypto() {
+    const c = typeof globalThis !== "undefined" ? globalThis.crypto : null;
+    if (!c || !c.subtle || !c.getRandomValues) {
+      throw encError("cryptoUnavailable", "Encryption is not available in this browser.");
+    }
+    return c;
+  }
+
+  function toBase64(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+
+  function fromBase64(text) {
+    if (typeof text !== "string" || text.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(text)) {
+      throw encError("invalidEnvelope", "That encrypted backup is damaged.");
+    }
+    const bin = atob(text);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) {
+      out[i] = bin.charCodeAt(i);
+    }
+    return out;
+  }
+
+  // "Blank" is one explicit code-point list shared with BackupCrypto.kt (BLANK_RANGES): Unicode
+  // White_Space + U+FEFF + U+001C-001F. A passphrase of only these is refused on both platforms.
+  const BLANK_RE = /^[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]*$/;
+  // A lone surrogate has no UTF-8 form: TextEncoder maps every one to U+FFFD while Java does not.
+  const LONE_SURROGATE_RE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;
+
+  function stripBom(text) {
+    return typeof text === "string" && text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  }
+
+  function cleanPassphrase(passphrase) {
+    if (typeof passphrase !== "string" || BLANK_RE.test(passphrase)) {
+      throw encError("passphraseEmpty", "Enter a passphrase.");
+    }
+    if (LONE_SURROGATE_RE.test(passphrase)) {
+      throw encError("passphraseInvalid", "That passphrase contains a character that cannot be encoded. Use a different passphrase.");
+    }
+    return passphrase.normalize("NFC");
+  }
+
+  async function deriveKey(c, passphrase, salt, iterations) {
+    const material = await c.subtle.importKey("raw", new TextEncoder().encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+    return c.subtle.deriveKey(
+      { name: "PBKDF2", hash: "SHA-256", salt, iterations },
+      material,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"]
+    );
+  }
+
+  /** Pure: true when text parses as an encrypted-backup envelope (cheap sniff, no crypto). */
+  function isEncrypted(text) {
+    try {
+      const raw = stripBom(safeString(text));
+      if (raw.length > MAX_BYTES * 2 || raw.trimStart().charAt(0) !== "{") return false;
+      const parsed = JSON.parse(raw);
+      return isPlainObject(parsed) && parsed.format === ENC_FORMAT;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  /**
+   * Encrypt a backup object (or ready JSON text; omit/null to collect the current one) into
+   * envelope JSON text. `options.iterations` is for tests only.
+   */
+  async function exportEncrypted(state, passphrase, options) {
+    const pass = cleanPassphrase(passphrase);
+    const c = webCrypto();
+    const floor = options && Number.isInteger(options.minIterations) ? options.minIterations : KDF_MIN_ITERATIONS;
+    const iterations = options && options.iterations !== undefined ? options.iterations : KDF_ITERATIONS;
+    const bytesOk = (v, n) => v === undefined || (v instanceof Uint8Array && v.length === n);
+    if (!Number.isInteger(iterations) || iterations < floor || iterations > KDF_MAX_ITERATIONS ||
+        !bytesOk(options && options.salt, SALT_BYTES) || !bytesOk(options && options.iv, IV_BYTES)) {
+      throw encError("invalidEnvelope", "That encrypted backup is damaged.");
+    }
+    const plaintext = typeof state === "string" ? state : JSON.stringify(state == null ? await collectBackup() : state);
+    const salt = options && options.salt instanceof Uint8Array ? options.salt : c.getRandomValues(new Uint8Array(SALT_BYTES));
+    const iv = options && options.iv instanceof Uint8Array ? options.iv : c.getRandomValues(new Uint8Array(IV_BYTES));
+    const key = await deriveKey(c, pass, salt, iterations);
+    const sealed = new Uint8Array(
+      await c.subtle.encrypt({ name: "AES-GCM", iv, additionalData: new TextEncoder().encode(ENC_AAD) }, key, new TextEncoder().encode(plaintext))
+    );
+
+    return JSON.stringify({
+      format: ENC_FORMAT,
+      v: ENC_VERSION,
+      kdf: { name: ENC_KDF, iterations, salt: toBase64(salt) },
+      cipher: { name: ENC_CIPHER, iv: toBase64(iv) },
+      data: toBase64(sealed)
+    });
+  }
+
+  /** Decrypt envelope text to the inner backup JSON text. Never touches storage. */
+  async function decryptEnvelope(text, passphrase, options) {
+    const damaged = () => encError("invalidEnvelope", "That encrypted backup is damaged.");
+    const source = stripBom(safeString(text == null ? "" : text));
+    if (source.length === 0 || source.length > MAX_BYTES * 2) {
+      throw damaged();
+    }
+    let env;
+    try {
+      env = JSON.parse(source);
+    } catch (error) {
+      throw damaged();
+    }
+    if (!isPlainObject(env) || env.format !== ENC_FORMAT) {
+      throw damaged();
+    }
+    if (env.v !== ENC_VERSION) {
+      throw encError("unsupportedVersion", "That encrypted backup was made by a different version of FitShield. Update FitShield, then import it.");
+    }
+    const kdf = env.kdf;
+    const cipher = env.cipher;
+    const minIterations = options && Number.isInteger(options.minIterations) ? options.minIterations : KDF_MIN_ITERATIONS;
+    if (!isPlainObject(kdf) || !isPlainObject(cipher) || kdf.name !== ENC_KDF || cipher.name !== ENC_CIPHER) {
+      throw encError("unsupportedVersion", "That encrypted backup uses a method this FitShield does not know.");
+    }
+    if (!Number.isInteger(kdf.iterations) || kdf.iterations < minIterations || kdf.iterations > KDF_MAX_ITERATIONS) {
+      throw damaged();
+    }
+    const salt = fromBase64(kdf.salt);
+    const iv = fromBase64(cipher.iv);
+    const data = fromBase64(env.data);
+    if (salt.length !== SALT_BYTES || iv.length !== IV_BYTES || data.length < TAG_BYTES) {
+      throw damaged();
+    }
+    const pass = cleanPassphrase(passphrase);
+    const c = webCrypto();
+    const key = await deriveKey(c, pass, salt, kdf.iterations);
+    try {
+      const plain = await c.subtle.decrypt({ name: "AES-GCM", iv, additionalData: new TextEncoder().encode(ENC_AAD) }, key, data);
+      return new TextDecoder("utf-8", { fatal: true }).decode(plain);
+    } catch (error) {
+      throw encError("wrongPassphraseOrCorrupt", "Wrong passphrase, or the file is damaged.");
+    }
+  }
+
+  /**
+   * Import plain or encrypted backup text. Returns { count, notCarried }, or
+   * { needsPassphrase: true } when the file is encrypted and no passphrase was given.
+   * Decryption and all validation finish before anything is written.
+   */
+  async function importAny(text, passphrase, options) {
+    if (!isEncrypted(text)) {
+      return importFromTextDetailed(text);
+    }
+    if (typeof passphrase !== "string" || passphrase.length === 0) {
+      return { needsPassphrase: true };
+    }
+    return importFromTextDetailed(await decryptEnvelope(text, passphrase, options));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Portable export: spreadsheet-readable CSV of the user's own data
+  // ---------------------------------------------------------------------------
+  //
+  // Two files, because the two tables have different shapes (one row per day vs
+  // one row per site); a single CSV would need a type column and mostly-empty
+  // cells. A UTF-8 BOM is prepended because Excel otherwise opens UTF-8 as the
+  // legacy ANSI code page and garbles non-ASCII text. Every other reader strips
+  // or tolerates it. Cell text is capped, lone surrogates become U+FFFD, and a
+  // cell that starts with = + - @ TAB or CR gets a leading apostrophe so a
+  // spreadsheet never evaluates it as a formula. Row order is deterministic
+  // (days ascending, sites in stored order). Never throws: malformed or missing
+  // state yields the header row only.
+
+  const CSV_BOM = "\uFEFF";
+  const CSV_MAX_CELL = 4096;
+  const CSV_STAT_COLUMNS = [
+    "interruptions",
+    "left",
+    "continued",
+    "passesUsed",
+    "alternativesViewed",
+    "alternativesSelected",
+    "alternativesMade"
+  ];
+
+  function csvCell(value) {
+    let text = typeof value === "string" ? value : value == null ? "" : String(value);
+    if (text.length > CSV_MAX_CELL) {
+      text = text.slice(0, CSV_MAX_CELL);
+    }
+    text = text.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "\uFFFD");
+    if (/^[=+\-@\t\r]/.test(text)) {
+      text = "'" + text;
+    }
+    return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  function csvTable(header, rows) {
+    return CSV_BOM + [header].concat(rows).map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+  }
+
+  function exportCsv(state, now) {
+    let source = {};
+    try {
+      source = state && typeof state === "object" ? state : {};
+      if (source.settings && typeof source.settings === "object" && !Array.isArray(source.settings)) {
+        source = source.settings;
+      }
+    } catch (error) {
+      source = {};
+    }
+
+    const historyRows = [];
+    try {
+      const stats = source.stats && typeof source.stats === "object" ? source.stats : {};
+      // Mirrors the engine's normalizeStatHistory and Android's sanitize so the
+      // CSV shows exactly what the recap counts: duplicate days SUM per key
+      // (capped at 1e9), days later than local tomorrow are dropped, and the
+      // newest 70 days are kept. Only valid recorded values are summed; a key no
+      // duplicate recorded stays an empty cell, never 0.
+      const at = now instanceof Date ? now : new Date(Number.isFinite(now) ? now : Date.now());
+      const tomorrow = new Date(at);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const pad = (n) => String(n).padStart(2, "0");
+      const limit = tomorrow.getFullYear() + "-" + pad(tomorrow.getMonth() + 1) + "-" + pad(tomorrow.getDate());
+      const byDay = new Map();
+      (Array.isArray(stats.history) ? stats.history : []).forEach((entry) => {
+        if (!entry || typeof entry !== "object" || typeof entry.day !== "string") {
+          return;
+        }
+        const day = entry.day.slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day > limit) {
+          return;
+        }
+        const into = byDay.get(day) || {};
+        CSV_STAT_COLUMNS.forEach((key) => {
+          const value = Object.prototype.hasOwnProperty.call(entry, key) ? entry[key] : undefined;
+          // Same coercion as the engine's normalizeStatTotals (Number(), so a numeric
+          // string counts); NaN, negative and infinite values are dropped.
+          const count = value === undefined ? NaN : Number(value);
+          if (Number.isFinite(count) && count >= 0) {
+            into[key] = Math.min(1e9, (into[key] || 0) + Math.floor(count));
+          }
+        });
+        byDay.set(day, into);
+      });
+      Array.from(byDay.keys()).sort().slice(-70).forEach((day) => {
+        const into = byDay.get(day);
+        historyRows.push([day].concat(CSV_STAT_COLUMNS.map((key) => (key in into ? String(into[key]) : ""))));
+      });
+    } catch (error) {
+      historyRows.length = 0;
+    }
+
+    const siteRows = [];
+    try {
+      (Array.isArray(source.customSites) ? source.customSites : []).forEach((entry) => {
+        const isString = typeof entry === "string";
+        const domain = isString ? entry : entry && typeof entry === "object" ? entry.domain : "";
+        if (typeof domain !== "string" || !domain.trim()) {
+          return;
+        }
+        siteRows.push([domain, !isString && entry.enabled === false ? "false" : "true"]);
+      });
+    } catch (error) {
+      siteRows.length = 0;
+    }
+
+    return {
+      files: {
+        "stats-history.csv": csvTable(["day"].concat(CSV_STAT_COLUMNS), historyRows),
+        "custom-sites.csv": csvTable(["domain", "enabled"], siteRows)
+      }
+    };
+  }
+
   const api = {
+    exportCsv,
+    CSV_STAT_COLUMNS,
     FILE_NAME,
+    exportEncrypted,
+    decryptEnvelope,
+    importAny,
+    isEncrypted,
+    ENC_FORMAT,
     BACKUP_TYPE,
     SCHEMA_VERSION,
     MAX_BYTES,
+    checkFileSize,
     DURABLE_KEYS,
     EXCLUDED_KEYS,
     collectBackup,
@@ -652,6 +1117,8 @@
     normalizeImported,
     withUniqueIds,
     restoredCount,
+    notCarried,
+    importFromTextDetailed,
     downloadBackup,
     applyImport,
     resetAll,

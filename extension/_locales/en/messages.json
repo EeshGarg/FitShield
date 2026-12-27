@@ -739,6 +739,26 @@
     "message": "FitShield could not save the backup file. Check that downloads are allowed for this browser, then try again.",
     "description": "Shown when WRITING a backup fails. Nothing the user chose was at fault and no file exists yet, so this must not blame the file."
   },
+  "exportCsvLabel": {
+    "message": "Export as spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Stats history (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Custom sites (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Stats history and custom sites only. Use Export data & settings for a full backup."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Saved $1.",
+    "description": "$1 is the file name that was saved."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield could not save the spreadsheet file. Check that downloads are allowed for this browser, then try again.",
+    "description": "Shown when WRITING a spreadsheet (CSV) file fails. Nothing the user chose was at fault, so this must not blame them."
+  },
   "importSuccessNotice": {
     "message": "Restored $1 settings from the backup.",
     "description": "$1 is the number of settings restored."
@@ -809,6 +829,10 @@
   "estimateBasisOne": {
     "message": "1 alternative you marked as made, at $1 each.",
     "description": "Singular form of estimateBasis, for exactly one alternative. $1 is the price; the count is written out, so this takes ONE placeholder where the plural takes two."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "The highest cost FitShield keeps is $1, so that is what was saved.",
+    "description": "Notice shown when the typed average meal cost was above the maximum a backup can hold and was reduced to it. $1 is that maximum, formatted as money in the chosen currency."
   },
   "statsMostBlockedSites": {
     "message": "Most blocked sites"
@@ -975,7 +999,7 @@
     "message": "Factory reset"
   },
   "factoryResetHint": {
-    "message": "Erase everything and return FitShield to a fresh install."
+    "message": "Erase your settings, stats and theme. Pass limits stay in force until midnight."
   },
   "confirmCancelButton": {
     "message": "Cancel"
@@ -993,7 +1017,7 @@
     "message": "Reset every statistic, your favorites, and the estimate settings? Your blocklist, schedule, kitchen, and the alternatives you wrote yourself are kept."
   },
   "confirmFactoryReset": {
-    "message": "Factory reset FitShield? This erases all settings, custom sites, and stats on this device. This cannot be undone."
+    "message": "Factory reset FitShield? This erases all settings, custom sites, and stats on this device. Pass limits stay in force until midnight. This cannot be undone."
   },
   "confirmRemoveCustomSite": {
     "message": "Remove $1 from your custom sites?",
@@ -1368,8 +1392,17 @@
   "scheduleOvernightHint": {
     "message": "A window whose end time is earlier than its start crosses midnight, and belongs to the day it starts on."
   },
-  "scheduleDaysLabel": {
-    "message": "Days this window applies to"
+  "scheduleWindowDays": {
+    "message": "Window $1: days",
+    "description": "Accessible name of one schedule window's group of day buttons. $1 is the window's number in the list (1, 2, ...), the same number the Remove button uses."
+  },
+  "scheduleWindowStart": {
+    "message": "Window $1: start time",
+    "description": "Accessible name of the start-time field of one schedule window. $1 is the window's number in the list."
+  },
+  "scheduleWindowEnd": {
+    "message": "Window $1: end time",
+    "description": "Accessible name of the end-time field of one schedule window. $1 is the window's number in the list."
   },
   "scheduleCopyToAll": {
     "message": "Copy to every day"
@@ -2294,7 +2327,7 @@
     "description": "Android Reset & data section: tap-again confirmation text. $1 is the button label."
   },
   "androidResetRemovesFactory": {
-    "message": "everything FitShield stores on this device: stats, settings, theme and the welcome screen choice",
+    "message": "your stats, settings, theme and the welcome screen choice; pass limits stay in force until midnight",
     "description": "Android Reset & data section: tap-again confirmation text."
   },
   "androidResetRemovesSettings": {
@@ -2449,6 +2482,14 @@
     "message": "Next pass available at $1.",
     "description": "Shown while the wait between passes is running. $1 is a clock time when the next pass can be taken."
   },
+  "passLimitReachedNoTime": {
+    "message": "You've used today's passes.",
+    "description": "Time-less fallback shown when the daily pass limit is reached and no reset time is known. No placeholders."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "The next pass is not available yet.",
+    "description": "Time-less fallback shown while the wait between passes is running and no time is known. No placeholders."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield is on, but this is outside your scheduled hours. It will block again in your next scheduled window.",
     "description": "Hour-free variant of statusOutsideSchedule, used when the schedule can't be shown as a single start/end pair. No placeholders. The subject is always \"FitShield\"."
@@ -2460,5 +2501,132 @@
   "passLimitPending": {
     "message": "Your looser limit takes effect at $1.",
     "description": "Shown when a loosened pass limit is waiting for midnight. $1 is a clock time when the looser limit takes effect."
+  },
+  "saveFailedNotice": {
+    "message": "Could not save that change. Showing what is stored.",
+    "description": "Shown in the live region when saving a setting or quick-add change fails and the page re-renders from stored state. No placeholders."
+  },
+  "importNotCarriedTheme": {
+    "message": "Your theme colors couldn’t be carried over.",
+    "description": "Appended to the import-success notice (Settings, welcome wizard, Android) when a backup from the other platform held theme colors this one cannot represent."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Your schedule has more than one window or only some days, which this app can’t follow, so blocking is on all day. You can set a daily window in Schedule.",
+    "description": "Android: shown after importing a backup whose schedule (several windows, or only some days) the Android app cannot follow; blocking is set to all day instead. \"Schedule\" is the name of the Android schedule section."
+  },
+  "androidUnlockFailed": {
+    "message": "Couldn't open the app. Try again.",
+    "description": "Block screen: shown when FitShield could not open the app from the block screen (the unlock bridge failed)."
+  },
+  "androidAppListShowing": {
+    "message": "Showing $1 of $2. Search to narrow the list.",
+    "description": "Android app-blocking panel: the list is capped, so only part of it is shown. $1 is the number of apps shown. $2 is the total number of apps. Search narrows the list."
+  },
+  "diagIncomplete": {
+    "message": "FitShield answered, but the diagnostics are incomplete, so this page cannot confirm it is working. Press Refresh to try again.",
+    "description": "Diagnostics page. Shown when the background service answered but its snapshot lacks a version or rule count. \"FitShield\" is the product name and stays as-is. \"Refresh\" must match the diagnostics Refresh button label."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Could not read your saved settings. Showing defaults.",
+    "description": "Welcome page. Notice shown when reading saved settings from storage fails and defaults are displayed instead."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase",
+    "description": "Label of the passphrase field for an encrypted backup. A passphrase is a long phrase, not a short password."
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Choose a passphrase to encrypt this backup. FitShield cannot recover it. If you lose it, the backup cannot be opened.",
+    "description": "Shown when exporting with encryption. Must keep the warning that FitShield cannot recover a lost passphrase."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "This backup is encrypted. Enter its passphrase.",
+    "description": "Shown when the chosen backup file is encrypted and needs its passphrase."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Enter a passphrase.",
+    "description": "Validation message: the passphrase field was left empty."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Wrong passphrase, or the file is damaged. Nothing was changed.",
+    "description": "Import failure: decryption failed. Deliberately does not say which of the two causes it is. Nothing was changed."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "That encrypted backup is damaged. Nothing was changed.",
+    "description": "Import failure: the encrypted backup's wrapper is malformed. Nothing was changed."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "That encrypted backup was made by a different version of FitShield. Update FitShield, then try again.",
+    "description": "Import failure: the encrypted backup uses a format from a different FitShield version. The file is valid; tell the user to update FitShield."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Encryption is not available here.",
+    "description": "Shown when encryption (Web Crypto) is unavailable. Used by both the browser extension and the Android app, so the text must not name a browser."
+  },
+  "backupEncryptToggle": {
+    "message": "Encrypt this backup with a passphrase",
+    "description": "Checkbox label on the export form: encrypt the backup with a passphrase."
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirm passphrase",
+    "description": "Label of the second passphrase field on export, used to catch typos. Same word for passphrase as backupPassphraseLabel."
+  },
+  "backupError_passphraseMismatch": {
+    "message": "The two passphrases do not match.",
+    "description": "Validation message: the passphrase and its confirmation differ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "That passphrase contains a character that cannot be encoded. Use a different passphrase.",
+    "description": "Validation message: the passphrase has a character the encoder rejects (for example an unpaired surrogate). Ask for a different passphrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Not recorded on this device",
+    "description": "Android WebView UI string. Shown in the 'Last 7 days' recap in place of a figure when this phone has no data for it."
+  },
+  "androidRecapCopy": {
+    "message": "Copy recap",
+    "description": "Android WebView UI string. Button that copies the weekly recap to the clipboard as text."
+  },
+  "popupRecapCopyFailed": {
+    "message": "Could not copy the recap. Select the figures above and copy them."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” is on your own blocklist, so FitShield would show the block page.",
+    "description": "Diagnostics test result when the typed domain matches a site the user added. $1 is the host."
+  },
+  "diagReasonOff": {
+    "message": "“$1” is on the blocklist, but FitShield is turned off, so it would open normally.",
+    "description": "Diagnostics test result when the master switch is off. $1 is the host."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” is on the blocklist, but it is outside your blocking hours, so it would open normally.",
+    "description": "Diagnostics test result when a blocking schedule is not active right now. $1 is the host."
+  },
+  "diagReasonPass": {
+    "message": "“$1” has a temporary pass until $2, so it would open normally until then.",
+    "description": "Diagnostics test result when a pass covers the host. $1 is the host, $2 the local time the pass ends."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” has a temporary pass, so it would open normally while the pass lasts.",
+    "description": "Diagnostics test result when a pass covers the host but its end time is unknown or already over. $1 is the host. Used instead of the sentence that names the end time."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” is on the blocklist, but its whole group is switched off in Settings, so it would open normally.",
+    "description": "Diagnostics test result when the delivery, fast-food or custom group switch is off. $1 is the host."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” is on the blocklist, but you switched that site off, so it would open normally.",
+    "description": "Diagnostics test result when the individual site switch is off. $1 is the host."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” is not a website address. Try a name like example.com.",
+    "description": "Diagnostics test error when the typed text is not a hostname. $1 is what was typed."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” is an IP address. FitShield blocks sites by name, not by IP address.",
+    "description": "Diagnostics test error when an IP address is typed. $1 is what was typed."
+  },
+  "customSitePublicSuffix": {
+    "message": "That is a whole domain ending like “.com”, which would block far too much. Enter a specific site such as example.com.",
+    "description": "Shown in Settings and the popup when an added custom site is only a public suffix such as com or co.uk."
   }
 }

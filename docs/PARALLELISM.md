@@ -59,7 +59,7 @@ loaded machine, which is the case for bounding rather than maximising.
 ### Serialising the browser files: not done
 
 The files that launch Firefox (`bidi-newpage-after-close`, `firefox-gate`,
-`firefox-todays-flows`, `layout-contract`, `security-verification`, and
+`firefox-todays-flows`, `layout-contract`, `security-verification-1..4`, and
 `chromium-suspension`, which does not launch Chromium) could be run in a
 second, lower-concurrency pass. That was not implemented: Chromium and Firefox
 launches are forbidden on this machine for now, so no before/after number
@@ -67,8 +67,15 @@ exists, and a two-pass run would split the TAP record and the tree guard. Node
 already serialises the subtests inside those files (`concurrency: 1`), and
 `tools/lib/bidi.js` gives each session its own profile and port. The memory
 bound above is the control that applies today. Measure on a quiet CI runner
-before adding a second pass: run the five files with `FS_TEST_CONCURRENCY=1`
+before adding a second pass: run the eight files with `FS_TEST_CONCURRENCY=1`
 against the default and compare step time.
+
+Note: the security-verification browser file was measured above as a single
+file, so that one file set a floor the browser group could not split below. It
+has since been split into `security-verification-1..4` (see
+`test/security-verification-*.test.js`), which removes that one-file floor. No
+timing for the split files is recorded here, so the serialising question above
+is still unmeasured.
 
 ## 2. Product hot paths
 

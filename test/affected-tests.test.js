@@ -15,13 +15,16 @@ const pick = (changed) => select({ changed }).files;
 
 test("a settings.js change selects the tests that walk the shipped tree", () => {
   const files = pick(["extension/settings.js"]);
-  assert.ok(files.includes("test/security-verification.test.js"), "walks extension/** for message senders");
+  for (const n of [1, 2, 3, 4]) {
+    assert.ok(files.some((f) => f.startsWith(`test/security-verification-${n}-`)), `security-verification part ${n} walks extension/** for message senders`);
+  }
   assert.ok(files.includes("test/security.test.js"), "reads build.FILES");
 });
 
 test("a background.js change selects the storage-key allowlist and budget tests", () => {
   const files = pick(["extension/background.js"]);
-  assert.ok(files.includes("test/property-longrun.test.js"), "loads background through the harness helper");
+  assert.ok(files.includes("test/property-longrun-weeks.test.js"), "loads background through the harness helper");
+  assert.ok(files.includes("test/property-longrun-clock-and-restart.test.js"), "loads background through the harness helper");
   assert.ok(files.includes("test/performance-budgets.test.js"));
 });
 

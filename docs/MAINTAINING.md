@@ -2,14 +2,16 @@
 
 _At a glance: the maintainer's guide. How to triage a report, how to cut an extension or Android patch
 release, what to do when a store rejects something, and what to check
-periodically. Accurate as of 1.0 (2026-11-25). Where this file and
+periodically. Accurate as of 1.0.1 (2026-12-26). Where this file and
 [`CLAUDE.md`](../CLAUDE.md) disagree, `CLAUDE.md` wins._
 
 FitShield is under active engineering (`CLAUDE.md` section 7). FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation)
 (versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact),
-`main` is at 1.0 and tagged `1.0`, and the Chrome and Firefox zips are attached to
-the [GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0)
+1.0 is tagged `1.0` and its Chrome and Firefox zips are attached to
+the [GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0);
+`main` carries version 1.0.1, which is prepared but not yet tagged, uploaded or
+released (versionName 1.0.1 will use versionCode 11)
 (see [PLAY_1.0_RESUBMISSION.md](PLAY_1.0_RESUBMISSION.md) for the history).
 
 Related: [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md) (Play
@@ -93,9 +95,9 @@ they really ran.
 
 | File | Field | Rule |
 | --- | --- | --- |
-| `extension/manifest.json` | `"version"` (currently `"1.0"`) | The canonical version. Both browser manifests and the Android `versionName` derive from it |
-| `package.json` | `"version"` (currently `"1.0.0"`) | Must start with the manifest version (`tools/changelog-validator.js` fails otherwise) |
-| `FS Engine/package.json` | `"version"` (currently `"1.0.0"`) | Must equal `package.json` exactly (`tools/changelog-validator.js` fails otherwise) |
+| `extension/manifest.json` | `"version"` (currently `"1.0.1"`) | The canonical version. Both browser manifests and the Android `versionName` derive from it |
+| `package.json` | `"version"` (currently `"1.0.1"`) | Must start with the manifest version (`tools/changelog-validator.js` fails otherwise) |
+| `FS Engine/package.json` | `"version"` (currently `"1.0.1"`) | Must equal `package.json` exactly (`tools/changelog-validator.js` fails otherwise) |
 | `changelog.json` (repo root) | newest `entries[]` item | Must contain an entry whose `version` equals the manifest version |
 | `extension/changelog.json` | copy of the root file | Generated: run `npm run sync`. `tools/sync-audit.js` fails on drift |
 | `changelog/<version>.md` | one file per release | Required by `tools/changelog-validator.js` |
@@ -182,7 +184,8 @@ Manifest V3, `declarativeNetRequest`, service-worker lifetime, or add-on policy:
 ## 5. Android patch release
 
 Identifiers: `applicationId` `com.FitShield.UshaCorporation`; 1.0 is
-`versionName 1.0` / `versionCode 10`. `versionName` comes from the extension
+`versionName 1.0` / `versionCode 10`; 1.0.1 is prepared as `versionName 1.0.1`
+(`versionCode 11`, not yet uploaded). `versionName` comes from the extension
 manifest automatically. **`versionCode` is never defaulted.** Codes 8, 9 and 10
 are spent: 8 was the rejected 0.56 build, 9 was a superseded 1.0 build, 10 is
 1.0. **The next free code is 11**, then 12, and so on. Play never lets a code be
@@ -370,9 +373,27 @@ permissions are exactly `storage`, `declarativeNetRequest`, `alarms`.
   the few lines yourself.
 - The Android build uses a JDK and Gradle/Android SDK. That toolchain is
   provisioned outside the repository (`npm run toolchain:android`); the Gradle
-  wrapper pins Gradle and the Android Gradle Plugin versions in `android/`. Upgrade
-  them only for a compatibility or Play requirement, and rebuild and verify the
-  bundle afterwards.
+  wrapper pins Gradle and the Android Gradle Plugin versions in `android/`, and
+  `android/gradle/wrapper/gradle-wrapper.properties` carries a
+  `distributionSha256Sum`, so the downloaded Gradle distribution is verified
+  against a pinned checksum. Upgrade them only for a compatibility or Play
+  requirement, update the version and the checksum together, and rebuild and
+  verify the bundle afterwards.
+- `npm run sbom` (`tools/sbom.js`) writes a deterministic CycloneDX 1.5 software
+  bill of materials to `dist/sbom/fitshield.cdx.json` (gitignored build output).
+  It lists the Android Gradle plugins and libraries, the Gradle wrapper and its
+  checksum, the bundled data and brand assets, and fails if `package.json`
+  declares any npm dependency. Licences appear only where the repository states
+  them. `test/sbom.test.js` re-parses the Gradle files so it cannot drift;
+  regenerate it after any change to a Gradle build file. Details in
+  [`tools/README.md`](../tools/README.md).
+- `npm run bench:history` (`tools/bench-history.js`) runs fixed-seed
+  micro-benchmarks and appends one JSON line per run to the untracked
+  `.local/bench/history.jsonl`. Run `npm run bench:history -- --compare` before
+  and after a change to the engine, backup or text-cleaning code to see any
+  metric more than 15% slower; `-- --fail-on-regress` exits 1 on a flag. It
+  records no hostname, user name or paths and makes no network call. One-off
+  numbers come from `npm run bench:hotpaths`.
 - Node: floor 22, also run on 24 in CI. Raise the floor only if a Node release
   forces it.
 - No telemetry, network calls, accounts or cloud, and no migration that silently

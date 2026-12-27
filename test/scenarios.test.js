@@ -636,26 +636,28 @@ test("scope: the statistics vocabulary still only names observed events", () => 
 });
 
 test("scope: no visible control is dead", () => {
-  // Every id the block page and settings markup expose as a button is wired up
-  // in the matching script.
-  const pairs = [
-    ["warning.html", "warning.js"],
-    ["settings.html", "preferences.js"],
-    ["welcome.html", "welcome.js"]
-  ];
-
-  pairs.forEach(([page, script]) => {
+  // Every button a page renders must be wired by a script that page actually
+  // loads (its <script src> list, not a guessed file). A submit button counts as
+  // wired only when a loaded script references its enclosing form's id.
+  ["warning.html", "settings.html", "welcome.html"].forEach((page) => {
     const html = fs.readFileSync(path.join(ROOT, "extension", page), "utf8");
-    const js = fs.readFileSync(path.join(ROOT, "extension", script), "utf8");
-    const settingsJs = page === "settings.html"
-      ? fs.readFileSync(path.join(ROOT, "extension", "settings.js"), "utf8")
-      : "";
+    const scripts = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(scripts.length > 0, `${page} loads no scripts`);
+    const js = scripts.map((src) => fs.readFileSync(path.join(ROOT, "extension", src), "utf8")).join("\n");
+    const mentions = (id) => js.includes(`"${id}"`) || js.includes(`'${id}'`);
 
-    const ids = [...html.matchAll(/<button[^>]*id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]);
+    const forms = [...html.matchAll(/<form[^>]*\sid="([A-Za-z0-9_-]+)"[^>]*>([\s\S]*?)<\/form>/g)];
+    const buttons = [...html.matchAll(/<button([^>]*)\sid="([A-Za-z0-9_-]+)"([^>]*)>/g)];
+    assert.ok(buttons.length > 0, `${page}: no buttons found; the scan is not reaching the markup`);
 
-    ids.forEach((id) => {
-      const referenced = js.includes(`"${id}"`) || settingsJs.includes(`"${id}"`);
-      assert.ok(referenced, `${page}: #${id} is rendered but never wired up in ${script}`);
+    buttons.forEach((m) => {
+      const id = m[2];
+      if (mentions(id)) return;
+      const attrs = m[1] + m[3];
+      const isSubmit = /\btype="submit"/.test(attrs) || !/\btype=/.test(attrs);
+      const form = forms.find((f) => f[2].includes(`id="${id}"`));
+      assert.ok(isSubmit && form && mentions(form[1]),
+        `${page}: #${id} is rendered but no script the page loads (${scripts.join(", ")}) wires it${form ? ` or its form #${form[1]}` : ""}`);
     });
   });
 });

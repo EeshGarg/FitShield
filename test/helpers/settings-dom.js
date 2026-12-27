@@ -9,6 +9,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { handleCustomSiteMessage } = require("./custom-site-worker.js");
 
 const ROOT = path.join(__dirname, "..", "..");
 const build = require("../../build.js");
@@ -28,7 +29,13 @@ function renderSettings(store, workerResponse) {
     runtime: {
       getURL: (p) => "chrome-extension://test/" + p,
       getManifest: () => ({ version: "0.54" }),
-      sendMessage: async (m) => (typeof workerResponse === "function" ? workerResponse(m) : workerResponse)
+      // Custom-site messages go to the contract stand-in (test/helpers/custom-site-worker.js,
+      // checked against the real worker by custom-site-worker-contract.test.js).
+      sendMessage: async (m) => {
+        const custom = handleCustomSiteMessage(store, m, (o) => chrome.storage.local.set(o));
+        if (custom) { return custom; }
+        return typeof workerResponse === "function" ? workerResponse(m) : workerResponse;
+      }
     },
     storage: {
       local: {

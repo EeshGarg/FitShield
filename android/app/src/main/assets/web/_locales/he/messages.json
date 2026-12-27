@@ -114,7 +114,7 @@
     "message": "שימושי עבור תקציבי ארוחות, הזמנת לילה מאוחרת או שעות עבודה."
   },
   "statusBypassActive": {
-    "message": "הכרטיס הזמני פעיל. חסימת קורות חיים ב-$1."
+    "message": "כרטיס זמני פעיל. החסימה תתחדש בעוד $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 של אתרי משלוח $2 מופעלים."
@@ -588,7 +588,7 @@
     "message": "שלבים"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "גיבוי ושחזור"
   },
   "exportSettingsButton": {
     "message": "ייצוא נתונים והגדרות"
@@ -654,7 +654,7 @@
     "message": "איפוס להגדרות יצרן"
   },
   "factoryResetHint": {
-    "message": "מחיקת הכול והחזרת FitShield להתקנה חדשה."
+    "message": "מוחק את ההגדרות, הסטטיסטיקה והערכה. המגבלות נשארות בתוקף עד חצות."
   },
   "confirmCancelButton": {
     "message": "ביטול"
@@ -669,7 +669,7 @@
     "message": "לאפס את הערכה והמראה למצב הכהה כברירת מחדל?"
   },
   "confirmFactoryReset": {
-    "message": "לאפס את FitShield להגדרות יצרן? פעולה זו מוחקת את כל ההגדרות, האתרים המותאמים והסטטיסטיקה במכשיר הזה. אי אפשר לבטל."
+    "message": "לאפס את FitShield להגדרות יצרן? פעולה זו מוחקת את כל ההגדרות, האתרים המותאמים והסטטיסטיקה במכשיר הזה. המגבלות נשארות בתוקף עד חצות. אי אפשר לבטל."
   },
   "confirmRemoveCustomSite": {
     "message": "להסיר את ‏$1 מהאתרים המותאמים אישית שלך?"
@@ -899,6 +899,12 @@
   "passCooldownActive": {
     "message": "הכרטיס הבא יהיה זמין ב-$1."
   },
+  "passLimitReachedNoTime": {
+    "message": "השתמשת בכרטיסים של היום."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "הכרטיס הבא עדיין אינו זמין."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield פועל, אך זה מחוץ לשעות המתוזמנות שלך. הוא יחסום שוב בחלון המתוזמן הבא."
   },
@@ -907,5 +913,194 @@
   },
   "passLimitPending": {
     "message": "המגבלה המקלה שלך תיכנס לתוקף ב-$1."
+  },
+  "saveFailedNotice": {
+    "message": "לא ניתן היה לשמור את השינוי. מוצג מה ששמור."
+  },
+  "importNotCarriedTheme": {
+    "message": "לא ניתן היה להעביר את צבעי ערכת הנושא שלך."
+  },
+  "importNotCarriedSchedule": {
+    "message": "ללוח הזמנים שלך יש יותר מחלון אחד או רק ימים מסוימים, ואפליקציה זו אינה יכולה לעקוב אחרי זה, ולכן החסימה פעילה כל היום. אפשר להגדיר חלון יומי בלוח זמנים."
+  },
+  "androidUnlockFailed": {
+    "message": "לא ניתן היה לפתוח את האפליקציה. נסו שוב."
+  },
+  "androidAppListShowing": {
+    "message": "מוצגים $1 מתוך $2. חפשו כדי לצמצם את הרשימה."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield לא הצליח לשמור את קובץ הגיבוי. ודאו שההורדות מותרות בדפדפן הזה ונסו שוב."
+  },
+  "exportCsvLabel": {
+    "message": "ייצוא כגיליון אלקטרוני (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "היסטוריית סטטיסטיקה (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "אתרים מותאמים אישית (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "היסטוריית הסטטיסטיקה והאתרים המותאמים אישית בלבד. לגיבוי מלא השתמשו ב\"ייצוא נתונים והגדרות\"."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "‏$1 נשמר."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield לא הצליח לשמור את קובץ הגיליון האלקטרוני. ודאו שההורדות מותרות בדפדפן הזה ונסו שוב."
+  },
+  "importCancelledNotice": {
+    "message": "הייבוא בוטל. דבר לא השתנה."
+  },
+  "confirmImportBackup": {
+    "message": "לשחזר $1 הגדרות מהקובץ הזה? הן יחליפו את מה שקיים בפרופיל הזה, וכל כרטיס זמני פעיל וכל שאלה «הכנתם את זה?» שלא נענתה יימחקו. אי אפשר לבטל פעולה זו."
+  },
+  "diagValueResponding": {
+    "message": "מגיב"
+  },
+  "diagValueNotResponding": {
+    "message": "לא מגיב"
+  },
+  "diagValueLoaded": {
+    "message": "נטען"
+  },
+  "diagValueMissing": {
+    "message": "חסר"
+  },
+  "diagValueNone": {
+    "message": "אין"
+  },
+  "diagValueError": {
+    "message": "שגיאה: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "פתיחת דף החסימה"
+  },
+  "diagWorkerDown": {
+    "message": "שירות הרקע של FitShield אינו מגיב, ולכן שום דבר אינו נחסם."
+  },
+  "diagAllGood": {
+    "message": "FitShield מותקן ופועל. השורות שלהלן מראות מה הוא עושה כרגע."
+  },
+  "diagWorkerDownFix": {
+    "message": "כבו את FitShield והפעילו אותו מחדש מדף ההרחבות של הדפדפן. אם זה לא עוזר, הפעילו מחדש את הדפדפן."
+  },
+  "diagEngineDown": {
+    "message": "חלק מ-FitShield לא נטען, ולכן שום דבר לא ייחסם."
+  },
+  "diagDetails": {
+    "message": "פרטים: $1"
+  },
+  "diagChecking": {
+    "message": "בודק…"
+  },
+  "diagNoResult": {
+    "message": "אין תוצאה."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» היה מופרע — FitShield היה מציג במקומו את דף החסימה."
+  },
+  "diagTestOpen": {
+    "message": "«$1» אינו ברשימת החסימה — הוא היה נפתח כרגיל."
+  },
+  "diagCheckFailed": {
+    "message": "לא ניתן היה לבדוק את «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "שירות הרקע של FitShield לא הגיב: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield הגיב, אך האבחון חלקי, ולכן הדף הזה אינו יכול לאשר שהוא פועל. לחץ על רענון כדי לנסות שוב."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "לא ניתן היה לקרוא את ההגדרות השמורות שלך. מוצגות הגדרות ברירת המחדל."
+  },
+  "backupPassphraseLabel": {
+    "message": "ביטוי סיסמה"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "בחרו ביטוי סיסמה להצפנת הגיבוי הזה. FitShield לא יכול לשחזר אותו. אם תאבדו אותו, אי אפשר יהיה לפתוח את הגיבוי."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "הגיבוי הזה מוצפן. הזינו את ביטוי הסיסמה שלו."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "הזינו ביטוי סיסמה."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ביטוי הסיסמה שגוי, או שהקובץ פגום. דבר לא שונה."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "הגיבוי המוצפן הזה פגום. דבר לא שונה."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "הגיבוי המוצפן הזה נוצר על ידי גרסה אחרת של FitShield. עדכנו את FitShield ונסו שוב."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ההצפנה אינה זמינה כאן."
+  },
+  "backupEncryptToggle": {
+    "message": "הצפנת הגיבוי הזה באמצעות ביטוי סיסמה"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "אישור ביטוי הסיסמה"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "שני ביטויי הסיסמה אינם תואמים."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ביטוי הסיסמה הזה מכיל תו שלא ניתן לקודד. השתמשו בביטוי סיסמה אחר."
+  },
+  "androidRecapNotRecorded": {
+    "message": "לא נרשם במכשיר הזה"
+  },
+  "androidRecapCopy": {
+    "message": "העתקת הסיכום"
+  },
+  "popupRecapCopyFailed": {
+    "message": "לא ניתן היה להעתיק את הסיכום. בחרו את המספרים שלמעלה והעתיקו אותם."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» נמצא ברשימת החסימה שלך, ולכן FitShield היה מציג את דף החסימה."
+  },
+  "diagReasonOff": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל FitShield כבוי, ולכן הוא היה נפתח כרגיל."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל הוא מחוץ לשעות החסימה שלך, ולכן הוא היה נפתח כרגיל."
+  },
+  "diagReasonPass": {
+    "message": "יש ל-«$1» כרטיס זמני עד $2, ולכן הוא היה נפתח כרגיל עד אז."
+  },
+  "diagReasonPassNoTime": {
+    "message": "יש ל-«$1» כרטיס זמני, ולכן הוא היה נפתח כרגיל כל עוד הכרטיס בתוקף."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל כל הקבוצה שלו כבויה בהגדרות, ולכן הוא היה נפתח כרגיל."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל כיבית את האתר הזה, ולכן הוא היה נפתח כרגיל."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» אינו כתובת אתר. נסה שם כמו example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» היא כתובת IP. FitShield חוסם אתרים לפי שם, לא לפי כתובת IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "זו סיומת דומיין שלמה כמו «.com», והיא הייתה חוסמת הרבה יותר מדי. הזן אתר ספציפי כמו example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "העלות הגבוהה ביותר ש-FitShield שומר היא $1, ולכן זה מה שנשמר."
+  },
+  "scheduleWindowDays": {
+    "message": "חלון $1: ימים"
+  },
+  "scheduleWindowStart": {
+    "message": "חלון $1: שעת התחלה"
+  },
+  "scheduleWindowEnd": {
+    "message": "חלון $1: שעת סיום"
   }
 }

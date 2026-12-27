@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Soek werf name or URL"
+    "message": "Soek werfnaam of URL"
   },
   "searchButton": {
     "message": "Soek"
@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Nuttig vir etebegrotings, laataandbestellings of werksure."
   },
+  "statusBypassActive": {
+    "message": "Tydelike pas is aktief. Blokkering hervat oor $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 afleweringswerwe enabled."
   },
@@ -108,7 +111,7 @@
     "message": "Gaan terug"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the werf. Please try again."
+    "message": "Iets het verkeerd gegaan terwyl die werf oopgemaak is. Probeer asseblief weer."
   },
   "settingsTitle": {
     "message": "FitShield Instellings"
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokkeer volgens land"
+  },
+  "blockByCountryHint": {
+    "message": "Soek volgens landnaam of -kode, bv. „Verenigde” of „US”. Deur ’n land te aktiveer, word elke handelsmerk wat daar aktief is geblokkeer."
   },
   "countrySearchPlaceholder": {
     "message": "Soek lande…"
@@ -317,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Voer data en instellings uit"
   },
@@ -384,7 +387,7 @@
     "message": "Fabriekherstel"
   },
   "factoryResetHint": {
-    "message": "Vee alles uit en stel FitShield terug na ’n vars installasie."
+    "message": "Vee jou instellings, statistiek en tema uit. Beperkings bly tot middernag van krag."
   },
   "confirmCancelButton": {
     "message": "Kanselleer"
@@ -399,7 +402,7 @@
     "message": "Herstel die tema en voorkoms na die verstek donker modus?"
   },
   "confirmFactoryReset": {
-    "message": "Fabriekherstel FitShield? Dit vee alle instellings, pasgemaakte werwe en statistiek op hierdie toestel uit. Dit kan nie ongedaan gemaak word nie."
+    "message": "Fabriekherstel FitShield? Dit vee alle instellings, pasgemaakte werwe en statistiek op hierdie toestel uit. Beperkings bly tot middernag van krag. Dit kan nie ongedaan gemaak word nie."
   },
   "confirmRemoveCustomSite": {
     "message": "Verwyder $1 van jou eie werwe?"
@@ -632,6 +635,12 @@
   "passCooldownActive": {
     "message": "Volgende pas beskikbaar om $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Jy het vandag se passe gebruik."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Die volgende pas is nog nie beskikbaar nie."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield is aan, maar dit is buite jou geskeduleerde ure. Dit sal weer blokkeer in jou volgende geskeduleerde venster."
   },
@@ -640,5 +649,197 @@
   },
   "passLimitPending": {
     "message": "Jou ruimer beperking tree om $1 in werking."
+  },
+  "saveFailedNotice": {
+    "message": "Kon nie daardie verandering stoor nie. Wys wat gestoor is."
+  },
+  "importNotCarriedTheme": {
+    "message": "Jou temakleure kon nie oorgedra word nie."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jou skedule het meer as een venster of net sekere dae, wat hierdie toepassing nie kan volg nie, so blokkering is heeldag aan. Jy kan in Skedule ’n daaglikse venster stel."
+  },
+  "androidUnlockFailed": {
+    "message": "Kon nie die app oopmaak nie. Probeer weer."
+  },
+  "androidAppListShowing": {
+    "message": "Wys $1 van $2. Soek om die lys te verklein."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kon nie die rugsteunlêer stoor nie. Kontroleer dat aflaaie in hierdie blaaier toegelaat word en probeer weer."
+  },
+  "exportCsvLabel": {
+    "message": "Voer uit as sigblad (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistiekgeskiedenis (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eie werwe (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Net statistiekgeskiedenis en eie werwe. Gebruik Voer data en instellings uit vir 'n volledige rugsteun."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 is gestoor."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kon nie die sigblaanlêer stoor nie. Kontroleer dat aflaaie in hierdie blaaier toegelaat word en probeer weer."
+  },
+  "importCancelledNotice": {
+    "message": "Invoer gekanselleer. Niks is verander nie."
+  },
+  "confirmImportBackup": {
+    "message": "Herstel $1 instellings uit hierdie lêer? Hulle vervang wat op hierdie profiel is, en enige aktiewe tydelike deurgang en onbeantwoorde «het jy dit gemaak?»-vraag word uitgevee. Dit kan nie ongedaan gemaak word nie."
+  },
+  "diagValueResponding": {
+    "message": "Reageer"
+  },
+  "diagValueNotResponding": {
+    "message": "Reageer nie"
+  },
+  "diagValueLoaded": {
+    "message": "Gelaai"
+  },
+  "diagValueMissing": {
+    "message": "Ontbreek"
+  },
+  "diagValueNone": {
+    "message": "Geen"
+  },
+  "diagValueError": {
+    "message": "Fout: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Maak die blokkeerbladsy oop"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield se agtergronddiens reageer nie, so niks word geblokkeer nie."
+  },
+  "diagAllGood": {
+    "message": "FitShield is geïnstalleer en loop. Die rye hieronder wys wat dit nou doen."
+  },
+  "diagWorkerDownFix": {
+    "message": "Skakel FitShield af en weer aan op jou blaaier se uitbreidingsbladsy. As dit nie help nie, herbegin jou blaaier."
+  },
+  "diagEngineDown": {
+    "message": "Deel van FitShield het nie gelaai nie, so niks sal geblokkeer word nie."
+  },
+  "diagDetails": {
+    "message": "Besonderhede: $1"
+  },
+  "diagChecking": {
+    "message": "Kyk tans…"
+  },
+  "diagNoResult": {
+    "message": "Geen resultaat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” sou onderbreek word — FitShield sou eerder die blokkeerbladsy wys."
+  },
+  "diagTestOpen": {
+    "message": "“$1” is nie op die blokkeerlys nie — dit sou normaal oopmaak."
+  },
+  "diagCheckFailed": {
+    "message": "Kon nie “$1” nagaan nie: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield se agtergronddiens het nie gereageer nie: $1"
+  },
+  "backupHeading": {
+    "message": "Rugsteun en herstel"
+  },
+  "diagIncomplete": {
+    "message": "FitShield het geantwoord, maar die diagnostiek is onvolledig, so hierdie bladsy kan nie bevestig dat dit werk nie. Druk Herlaai om weer te probeer."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Kon nie jou gestoorde instellings lees nie. Verstekwaardes word gewys."
+  },
+  "backupPassphraseLabel": {
+    "message": "Wagfrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Kies 'n wagfrase om hierdie rugsteun te enkripteer. FitShield kan dit nie herstel nie. As jy dit verloor, kan die rugsteun nie oopgemaak word nie."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Hierdie rugsteun is geënkripteer. Voer sy wagfrase in."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Voer 'n wagfrase in."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Verkeerde wagfrase, of die lêer is beskadig. Niks is verander nie."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Daardie geënkripteerde rugsteun is beskadig. Niks is verander nie."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Daardie geënkripteerde rugsteun is deur 'n ander weergawe van FitShield gemaak. Werk FitShield op en probeer dan weer."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkripsie is nie hier beskikbaar nie."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripteer hierdie rugsteun met 'n wagfrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bevestig wagfrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Die twee wagfrases stem nie ooreen nie."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Daardie wagfrase bevat 'n karakter wat nie gekodeer kan word nie. Gebruik 'n ander wagfrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nie op hierdie toestel aangeteken nie"
+  },
+  "androidRecapCopy": {
+    "message": "Kopieer opsomming"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kon nie die opsomming kopieer nie. Kies die syfers hierbo en kopieer dit."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” is op jou eie blokkeerlys, so FitShield sou die blokkeerbladsy wys."
+  },
+  "diagReasonOff": {
+    "message": "“$1” is op die blokkeerlys, maar FitShield is afgeskakel, so dit sou normaal oopmaak."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” is op die blokkeerlys, maar dit is buite jou blokkeertye, so dit sou normaal oopmaak."
+  },
+  "diagReasonPass": {
+    "message": "“$1” het 'n tydelike pas tot $2, so dit sou tot dan normaal oopmaak."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” het 'n tydelike pas, so dit sou normaal oopmaak solank die pas duur."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” is op die blokkeerlys, maar sy hele groep is in Instellings afgeskakel, so dit sou normaal oopmaak."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” is op die blokkeerlys, maar jy het daardie werf afgeskakel, so dit sou normaal oopmaak."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” is nie 'n webadres nie. Probeer 'n naam soos example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” is 'n IP-adres. FitShield blokkeer werwe volgens naam, nie volgens IP-adres nie."
+  },
+  "customSitePublicSuffix": {
+    "message": "Dit is 'n hele domeinuitgang soos “.com”, wat veels te veel sou blokkeer. Voer 'n spesifieke werf in, soos example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Die hoogste koste wat FitShield behou is $1, so dit is wat gestoor is."
+  },
+  "scheduleWindowDays": {
+    "message": "Venster $1: dae"
+  },
+  "scheduleWindowStart": {
+    "message": "Venster $1: begintyd"
+  },
+  "scheduleWindowEnd": {
+    "message": "Venster $1: eindtyd"
   }
 }

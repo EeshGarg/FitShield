@@ -588,7 +588,7 @@
     "message": "Алхмууд"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "Нөөцлөлт ба сэргээлт"
   },
   "exportSettingsButton": {
     "message": "Өгөгдөл ба тохиргоог экспортлох"
@@ -654,7 +654,7 @@
     "message": "Үйлдвэрийн тохиргоо"
   },
   "factoryResetHint": {
-    "message": "Бүгдийг устгаж FitShield-ийг шинэ суулгацад буцаа."
+    "message": "Тохиргоо, статистик, загварыг устгана. Хязгаар шөнө дунд хүртэл хүчинтэй хэвээр байна."
   },
   "confirmCancelButton": {
     "message": "Цуцлах"
@@ -669,7 +669,7 @@
     "message": "Загвар, харагдацыг анхдагч харанхуй горим руу шинэчлэх үү?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield-ийг үйлдвэрийн тохиргоо руу шинэчлэх үү? Энэ нь энэ төхөөрөмж дээрх бүх тохиргоо, захиалгат сайт, статистикийг устгана. Буцаах боломжгүй."
+    "message": "FitShield-ийг үйлдвэрийн тохиргоо руу шинэчлэх үү? Энэ нь энэ төхөөрөмж дээрх бүх тохиргоо, захиалгат сайт, статистикийг устгана. Хязгаар шөнө дунд хүртэл хүчинтэй хэвээр байна. Буцаах боломжгүй."
   },
   "confirmRemoveCustomSite": {
     "message": "$1-г таны тусгай сайтуудаас хасах уу?"
@@ -896,6 +896,12 @@
   "passCooldownActive": {
     "message": "Дараагийн тасалбар $1-д боломжтой болно."
   },
+  "passLimitReachedNoTime": {
+    "message": "Та өнөөдрийн тасалбараа ашиглаж дууссан."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Дараагийн тасалбар хараахан боломжгүй байна."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield асаалттай боловч одоо таны товлосон цагаас гадуур байна. Дараагийн товлосон цонхонд дахин хориглоно."
   },
@@ -904,5 +910,194 @@
   },
   "passLimitPending": {
     "message": "Таны сулруулсан хязгаар $1-д хүчинтэй болно."
+  },
+  "saveFailedNotice": {
+    "message": "Энэ өөрчлөлтийг хадгалж чадсангүй. Хадгалагдсан зүйлийг харуулж байна."
+  },
+  "importNotCarriedTheme": {
+    "message": "Таны сэдвийн өнгийг шилжүүлж чадсангүй."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Таны хуваарьт нэгээс олон цонх эсвэл зөвхөн зарим өдөр байгаа бөгөөд энэ апп үүнийг дагаж чадахгүй тул блоклолт өдөржин асаалттай байна. Өдөр бүрийн цонхыг Хуваарь хэсэгт тохируулж болно."
+  },
+  "androidUnlockFailed": {
+    "message": "Аппыг нээж чадсангүй. Дахин оролдоно уу."
+  },
+  "androidAppListShowing": {
+    "message": "$2-аас $1-г харуулж байна. Жагсаалтыг нарийсгахын тулд хайна уу."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield нөөцлөх файлыг хадгалж чадсангүй. Энэ хөтөч дээр татаж авахыг зөвшөөрсөн эсэхийг шалгаад дахин оролдоно уу."
+  },
+  "exportCsvLabel": {
+    "message": "Хүснэгт (CSV) болгон экспортлох"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Статистикийн түүх (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Тусгай сайтууд (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Зөвхөн статистикийн түүх болон тусгай сайтууд. Бүрэн нөөцлөхийн тулд «Өгөгдөл ба тохиргоог экспортлох»-г ашиглана уу."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 хадгалагдлаа."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield хүснэгтийн файлыг хадгалж чадсангүй. Энэ хөтөч дээр татаж авахыг зөвшөөрсөн эсэхийг шалгаад дахин оролдоно уу."
+  },
+  "importCancelledNotice": {
+    "message": "Импортыг цуцаллаа. Юу ч өөрчлөгдөөгүй."
+  },
+  "confirmImportBackup": {
+    "message": "Энэ файлаас $1 тохиргоог сэргээх үү? Тэд энэ профайл дахь байгаа тохиргоог солих бөгөөд идэвхтэй түр нэвтрэх эрх болон хариулаагүй «Та үүнийг хийсэн үү?» асуулт устгагдана. Үүнийг буцаах боломжгүй."
+  },
+  "diagValueResponding": {
+    "message": "Хариу өгч байна"
+  },
+  "diagValueNotResponding": {
+    "message": "Хариу өгөхгүй байна"
+  },
+  "diagValueLoaded": {
+    "message": "Ачаалсан"
+  },
+  "diagValueMissing": {
+    "message": "Алга"
+  },
+  "diagValueNone": {
+    "message": "Байхгүй"
+  },
+  "diagValueError": {
+    "message": "Алдаа: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Хаах хуудсыг нээх"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield-ийн арын үйлчилгээ хариу өгөхгүй байгаа тул юу ч хаагдахгүй байна."
+  },
+  "diagAllGood": {
+    "message": "FitShield суулгагдсан бөгөөд ажиллаж байна. Доорх мөрүүд одоо юу хийж байгааг харуулна."
+  },
+  "diagWorkerDownFix": {
+    "message": "Хөтчийнхөө өргөтгөлийн хуудаснаас FitShield-ийг унтраагаад дахин асаана уу. Үүнээс тус болохгүй бол хөтчөө дахин эхлүүлнэ үү."
+  },
+  "diagEngineDown": {
+    "message": "FitShield-ийн нэг хэсэг ачаалагдсангүй тул юу ч хаагдахгүй."
+  },
+  "diagDetails": {
+    "message": "Дэлгэрэнгүй: $1"
+  },
+  "diagChecking": {
+    "message": "Шалгаж байна…"
+  },
+  "diagNoResult": {
+    "message": "Үр дүн алга."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” тасалдах байсан — оронд нь FitShield хаах хуудсыг харуулах байсан."
+  },
+  "diagTestOpen": {
+    "message": "“$1” хаах жагсаалтад байхгүй — энэ хэвийн нээгдэх байсан."
+  },
+  "diagCheckFailed": {
+    "message": "“$1”-г шалгаж чадсангүй: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield-ийн арын үйлчилгээ хариу өгсөнгүй: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield хариу өгсөн боловч оношилгоо дутуу байгаа тул энэ хуудас түүнийг ажиллаж байгааг баталгаажуулж чадахгүй. Дахин оролдохын тулд Сэргээх товчийг дарна уу."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Хадгалсан тохиргоог уншиж чадсангүй. Үндсэн тохиргоог харуулж байна."
+  },
+  "backupPassphraseLabel": {
+    "message": "Нууц хэллэг"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Энэ нөөцлөлтийг шифрлэх нууц хэллэг сонгоно уу. FitShield үүнийг сэргээж чадахгүй. Хэрэв алдвал нөөцлөлтийг нээх боломжгүй."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Энэ нөөцлөлт шифрлэгдсэн. Түүний нууц хэллэгийг оруулна уу."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Нууц хэллэг оруулна уу."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Нууц хэллэг буруу, эсвэл файл гэмтсэн. Юу ч өөрчлөгдөөгүй."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Тэр шифрлэгдсэн нөөцлөлт гэмтсэн. Юу ч өөрчлөгдөөгүй."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Тэр шифрлэгдсэн нөөцлөлтийг FitShield-ийн өөр хувилбар үүсгэсэн. FitShield-ийг шинэчлээд дахин оролдоно уу."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Энд шифрлэлт боломжгүй."
+  },
+  "backupEncryptToggle": {
+    "message": "Энэ нөөцлөлтийг нууц хэллэгээр шифрлэх"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Нууц хэллэгийг баталгаажуулах"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Хоёр нууц хэллэг таарахгүй байна."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Тэр нууц хэллэгт кодлох боломжгүй тэмдэгт байна. Өөр нууц хэллэг ашиглана уу."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Энэ төхөөрөмж дээр бүртгэгдээгүй"
+  },
+  "androidRecapCopy": {
+    "message": "Хураангуйг хуулах"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Хураангуйг хуулж чадсангүй. Дээрх тоонуудыг сонгоод хуулна уу."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” таны өөрийн хаах жагсаалтад байгаа тул FitShield хаах хуудсыг харуулах байсан."
+  },
+  "diagReasonOff": {
+    "message": "“$1” хаах жагсаалтад байгаа ч FitShield унтарсан тул хэвийн нээгдэх байсан."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” хаах жагсаалтад байгаа ч таны хаах цагаас гадуур байгаа тул хэвийн нээгдэх байсан."
+  },
+  "diagReasonPass": {
+    "message": "“$1” $2 хүртэл түр зуурын тасалбартай тул тэр болтол хэвийн нээгдэх байсан."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” түр зуурын тасалбартай тул тасалбар хүчинтэй байх хугацаанд хэвийн нээгдэх байсан."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” хаах жагсаалтад байгаа ч түүний бүх бүлэг Тохиргоонд унтарсан тул хэвийн нээгдэх байсан."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” хаах жагсаалтад байгаа ч та тэр сайтыг унтраасан тул хэвийн нээгдэх байсан."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” вэбсайтын хаяг биш байна. example.com шиг нэр оролдоно уу."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” бол IP хаяг юм. FitShield сайтуудыг IP хаягаар биш, нэрээр нь хаадаг."
+  },
+  "customSitePublicSuffix": {
+    "message": "Энэ нь “.com” шиг домайны бүтэн төгсгөл бөгөөд хэт олныг хаах байсан. example.com шиг тодорхой сайтыг оруулна уу."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield-ийн хадгалдаг хамгийн өндөр зардал $1 тул тэр дүнг хадгаллаа."
+  },
+  "scheduleWindowDays": {
+    "message": "Цонх $1: өдрүүд"
+  },
+  "scheduleWindowStart": {
+    "message": "Цонх $1: эхлэх цаг"
+  },
+  "scheduleWindowEnd": {
+    "message": "Цонх $1: дуусах цаг"
   }
 }

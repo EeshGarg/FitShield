@@ -28,6 +28,7 @@ global.setTimeout = (...args) => {
 
 const { makeLazyDocument, settle } = require("./helpers/lazy-dom.js");
 const web = require("./helpers/android-webview.js");
+const { waitFor } = require("./helpers/wait-for.js");
 const core = require("../extension/fitshield-core.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -251,7 +252,7 @@ test("popup: the pass-limit line is info only, hidden when no limit is set", () 
 async function renderPopupLine(state) {
   const document = makeLazyDocument(read("popup.html"));
   const fn = /function renderPassLimitLine\(state\) \{[\s\S]*?\n\}\n\nfunction tOrFallback[\s\S]*?\n\}\n/.exec(read("popup.js").replace(/\r\n/g, "\n"))[0];
-  const sandbox = { document, Date, Number, String, t: (k, s) => (state.__catalog && KEYS[k] ? sub(KEYS[k], s || []) : k) };
+  const sandbox = { document, Date, Number, String, clockText: clock, t: (k, s) => (state.__catalog && KEYS[k] ? sub(KEYS[k], s || []) : k) };
   vm.createContext(sandbox);
   vm.runInContext(fn + "; this.run = renderPassLimitLine;", sandbox);
   sandbox.run(state);
@@ -345,11 +346,17 @@ test("android block.js: unlock() refusing in a race disables the button and anno
 });
 
 test("android block.js: a refusal from unlock() clears itself when nextPassAt arrives", async () => {
-  const at = Date.now() + 300;
-  const p = await pause({}, () => JSON.stringify({ ok: false, reason: "cooldown", availableAt: at, passesLeftToday: 1, nextPassAt: at }));
+  // nextPassAt is taken when unlock() answers, not before the page loads: on a
+  // loaded runner page setup can outlast a fixed offset, which would hand the page
+  // a refusal that has already expired (a separate defect, see
+  // test/block-refusal-countdown.test.js).
+  const p = await pause({}, () => {
+    const at = Date.now() + 300;
+    return JSON.stringify({ ok: false, reason: "cooldown", availableAt: at, passesLeftToday: 1, nextPassAt: at });
+  });
   await p.btn.dispatch("click");
   assert.equal(p.btn.disabled, true);
-  await new Promise((r) => setTimeout(r, 700));
+  await waitFor(() => p.btn.disabled === false);
   assert.equal(p.btn.disabled, false, "the cooldown ended; the button comes back");
   assert.equal(p.msg.textContent, "");
   assert.equal(p.msg.hidden, true);

@@ -10,8 +10,9 @@ const assert = require("node:assert/strict");
 const bidi = require(process.env.FS_BIDI_LIB || "../tools/lib/bidi.js");
 
 const binary = bidi.findFirefox();
+const NO_BINARY = (bidi.realBrowserRefusal && bidi.realBrowserRefusal()) || "Firefox not found";
 
-test("newPage works after the previous page was closed", { skip: binary ? false : "Firefox not found", timeout: 240000 }, async () => {
+test("newPage works after the previous page was closed", { skip: binary ? false : NO_BINARY, timeout: 240000 }, async () => {
   const ff = await bidi.launchFirefox({ binary });
   try {
     for (let i = 0; i < 4; i += 1) {
@@ -32,7 +33,7 @@ test("newPage works after the previous page was closed", { skip: binary ? false 
   }
 });
 
-test("six concurrent sessions never share a Firefox or each other's contexts", { skip: binary ? false : "Firefox not found", timeout: 280000 }, async () => {
+test("six concurrent sessions never share a Firefox or each other's contexts", { skip: binary ? false : NO_BINARY, timeout: 280000 }, async () => {
   const sessions = await Promise.all(Array.from({ length: 6 }, async () => {
     // A launch can land on a wedged Firefox under load; the harness fails it, a caller retries.
     for (let attempt = 1; ; attempt += 1) {

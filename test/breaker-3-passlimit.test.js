@@ -541,7 +541,9 @@ test("Android: no page-facing bridge method can write or erase the unlock ledger
   assert.match(clear, /editor\.commit\(\)/);
   for (const file of fs.readdirSync(KT_DIR)) {
     const src = kt(file);
-    if (/\.clear\(\)/.test(src) && file !== "WebAppBridge.kt" && /prefs|SharedPreferences|edit\(\)/.test(src)) {
+    // Only a clear() on a preferences editor wipes stored state; `cache.clear()` on a HashMap does not
+    // (the old file-wide "mentions prefs somewhere" heuristic flagged the service's activityCache).
+    if (file !== "WebAppBridge.kt" && /(?:edit\(\)|\beditor|\bprefs\w*|\bp)\s*\.clear\(\)/.test(src)) {
       assert.match(src, /KEY_UNLOCK_LEDGER|DEVICE_LOCAL_KEYS/, `${file} clears preferences without sparing the ledger`);
     }
   }

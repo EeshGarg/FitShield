@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Sök webbplats name or URL"
+    "message": "Sök webbplatsens namn eller URL"
   },
   "searchButton": {
     "message": "Sök"
@@ -98,9 +98,6 @@
   "popupScheduleSubtitle": {
     "message": "Användbart för matbudgetar, sena beställningar eller arbetstider."
   },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blockeraerareing resumes in $1."
-  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 leveranssidor enabled."
   },
@@ -111,7 +108,7 @@
     "message": "Gå tillbaka"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the webbplats. Please try again."
+    "message": "Något gick fel när webbplatsen skulle öppnas. Försök igen."
   },
   "settingsTitle": {
     "message": "FitShield Inställningar"
@@ -196,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blockera efter land"
-  },
-  "blockByCountryHint": {
-    "message": "Sök by land name or code, e.g. \"United\" or \"US\". Enabling a land blockeras every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Sök länder…"
@@ -323,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exportera data och inställningar"
   },
@@ -390,7 +381,7 @@
     "message": "Fabriksåterställning"
   },
   "factoryResetHint": {
-    "message": "Radera allt och återställ FitShield till en ny installation."
+    "message": "Raderar inställningar, statistik och tema. Gränser gäller kvar till midnatt."
   },
   "confirmCancelButton": {
     "message": "Avbryt"
@@ -405,7 +396,7 @@
     "message": "Återställa tema och utseende till standardmörkt läge?"
   },
   "confirmFactoryReset": {
-    "message": "Fabriksåterställa FitShield? Detta raderar alla inställningar, egna webbplatser och statistik på den här enheten. Kan inte ångras."
+    "message": "Fabriksåterställa FitShield? Detta raderar alla inställningar, egna webbplatser och statistik på den här enheten. Gränser gäller kvar till midnatt. Kan inte ångras."
   },
   "confirmRemoveCustomSite": {
     "message": "Ta bort $1 från dina egna webbplatser?"
@@ -641,6 +632,12 @@
   "passCooldownActive": {
     "message": "Nästa pass är tillgängligt kl. $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Du har använt dagens pass."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Nästa pass är inte tillgängligt än."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield är på, men det är utanför dina schemalagda timmar. Det blockerar igen i ditt nästa schemalagda fönster."
   },
@@ -649,5 +646,203 @@
   },
   "passLimitPending": {
     "message": "Din lösare gräns börjar gälla kl. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ändringen kunde inte sparas. Visar det som är sparat."
+  },
+  "importNotCarriedTheme": {
+    "message": "Dina temafärger kunde inte överföras."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Ditt schema har fler än ett tidsfönster eller bara vissa dagar, vilket den här appen inte kan följa, så blockeringen är på hela dagen. Du kan ställa in ett dagligt tidsfönster under Schema."
+  },
+  "androidUnlockFailed": {
+    "message": "Det gick inte att öppna appen. Försök igen."
+  },
+  "androidAppListShowing": {
+    "message": "Visar $1 av $2. Sök för att begränsa listan."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kunde inte spara säkerhetskopian. Kontrollera att nedladdningar är tillåtna i den här webbläsaren och försök igen."
+  },
+  "exportCsvLabel": {
+    "message": "Exportera som kalkylblad (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikhistorik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Egna webbplatser (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Endast statistikhistorik och egna webbplatser. Använd \"Exportera data och inställningar\" för en fullständig säkerhetskopia."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 sparades."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kunde inte spara kalkylbladsfilen. Kontrollera att nedladdningar är tillåtna i den här webbläsaren och försök igen."
+  },
+  "importCancelledNotice": {
+    "message": "Importen avbröts. Inget har ändrats."
+  },
+  "confirmImportBackup": {
+    "message": "Återställa $1 inställningar från den här filen? De ersätter det som finns i den här profilen, och alla aktiva tillfälliga pass och obesvarade «gjorde du den?»-frågor rensas. Det går inte att ångra."
+  },
+  "diagValueResponding": {
+    "message": "Svarar"
+  },
+  "diagValueNotResponding": {
+    "message": "Svarar inte"
+  },
+  "diagValueLoaded": {
+    "message": "Inläst"
+  },
+  "diagValueMissing": {
+    "message": "Saknas"
+  },
+  "diagValueNone": {
+    "message": "Inga"
+  },
+  "diagValueError": {
+    "message": "Fel: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Öppna blockeringssidan"
+  },
+  "diagWorkerDown": {
+    "message": "FitShields bakgrundstjänst svarar inte, så ingenting blockeras."
+  },
+  "diagAllGood": {
+    "message": "FitShield är installerat och körs. Raderna nedan visar vad det gör just nu."
+  },
+  "diagWorkerDownFix": {
+    "message": "Stäng av FitShield och slå på det igen på webbläsarens tilläggssida. Hjälper inte det, starta om webbläsaren."
+  },
+  "diagEngineDown": {
+    "message": "En del av FitShield lästes inte in, så ingenting kommer att blockeras."
+  },
+  "diagDetails": {
+    "message": "Information: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrollerar…"
+  },
+  "diagNoResult": {
+    "message": "Inget resultat."
+  },
+  "diagTestBlocked": {
+    "message": "”$1” skulle avbrytas – FitShield skulle visa blockeringssidan i stället."
+  },
+  "diagTestOpen": {
+    "message": "”$1” finns inte på blocklistan – den skulle öppnas som vanligt."
+  },
+  "diagCheckFailed": {
+    "message": "Det gick inte att kontrollera ”$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShields bakgrundstjänst svarade inte: $1"
+  },
+  "statusBypassActive": {
+    "message": "Det tillfälliga passet är aktivt. Blockeringen återupptas om $1."
+  },
+  "blockByCountryHint": {
+    "message": "Sök efter landets namn eller kod, t.ex. \"United\" eller \"US\". Om du aktiverar ett land blockeras alla varumärken som är aktiva där."
+  },
+  "backupHeading": {
+    "message": "Säkerhetskopiering och återställning"
+  },
+  "diagIncomplete": {
+    "message": "FitShield svarade, men diagnostiken är ofullständig, så den här sidan kan inte bekräfta att det fungerar. Tryck på Uppdatera för att försöka igen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Det gick inte att läsa dina sparade inställningar. Standardinställningar visas."
+  },
+  "backupPassphraseLabel": {
+    "message": "Lösenfras"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Välj en lösenfras för att kryptera den här säkerhetskopian. FitShield kan inte återställa den. Om du tappar bort den går det inte att öppna säkerhetskopian."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Den här säkerhetskopian är krypterad. Ange dess lösenfras."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ange en lösenfras."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Fel lösenfras, eller så är filen skadad. Inget ändrades."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Den krypterade säkerhetskopian är skadad. Inget ändrades."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Den krypterade säkerhetskopian skapades av en annan version av FitShield. Uppdatera FitShield och försök igen."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Kryptering är inte tillgänglig här."
+  },
+  "backupEncryptToggle": {
+    "message": "Kryptera den här säkerhetskopian med en lösenfras"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bekräfta lösenfras"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "De två lösenfraserna matchar inte."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Den lösenfrasen innehåller ett tecken som inte kan kodas. Använd en annan lösenfras."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Inte registrerat på den här enheten"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiera sammanfattning"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Sammanfattningen kunde inte kopieras. Markera siffrorna ovan och kopiera dem."
+  },
+  "diagReasonCustom": {
+    "message": "”$1” finns på din egen blocklista, så FitShield skulle visa blockeringssidan."
+  },
+  "diagReasonOff": {
+    "message": "”$1” finns på blocklistan, men FitShield är avstängt, så den skulle öppnas som vanligt."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "”$1” finns på blocklistan, men ligger utanför dina blockeringstider, så den skulle öppnas som vanligt."
+  },
+  "diagReasonPass": {
+    "message": "”$1” har ett tillfälligt pass till $2, så den skulle öppnas som vanligt fram till dess."
+  },
+  "diagReasonPassNoTime": {
+    "message": "”$1” har ett tillfälligt pass, så den skulle öppnas som vanligt så länge passet gäller."
+  },
+  "diagReasonCategoryOff": {
+    "message": "”$1” finns på blocklistan, men hela gruppen är avstängd i Inställningar, så den skulle öppnas som vanligt."
+  },
+  "diagReasonBrandOff": {
+    "message": "”$1” finns på blocklistan, men du har stängt av den webbplatsen, så den skulle öppnas som vanligt."
+  },
+  "diagErrorNotHostname": {
+    "message": "”$1” är inte en webbadress. Prova ett namn som example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "”$1” är en IP-adress. FitShield blockerar webbplatser efter namn, inte efter IP-adress."
+  },
+  "customSitePublicSuffix": {
+    "message": "Det är en hel domänändelse som ”.com”, vilket skulle blockera alldeles för mycket. Ange en specifik webbplats, till exempel example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Den högsta kostnaden FitShield behåller är $1, så det är den som sparades."
+  },
+  "scheduleWindowDays": {
+    "message": "Tidsfönster $1: dagar"
+  },
+  "scheduleWindowStart": {
+    "message": "Tidsfönster $1: starttid"
+  },
+  "scheduleWindowEnd": {
+    "message": "Tidsfönster $1: sluttid"
   }
 }

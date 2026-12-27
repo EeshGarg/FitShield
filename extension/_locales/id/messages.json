@@ -584,9 +584,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ekspor data dan pengaturan"
   },
@@ -651,7 +648,7 @@
     "message": "Reset pabrik"
   },
   "factoryResetHint": {
-    "message": "Hapus semuanya dan kembalikan FitShield seperti baru dipasang."
+    "message": "Menghapus setelan, statistik, dan tema. Batas tetap berlaku hingga tengah malam."
   },
   "confirmCancelButton": {
     "message": "Batal"
@@ -666,7 +663,7 @@
     "message": "Reset tema dan tampilan ke mode gelap bawaan?"
   },
   "confirmFactoryReset": {
-    "message": "Reset pabrik FitShield? Ini menghapus semua setelan, situs khusus, dan statistik di perangkat ini. Tidak bisa dibatalkan."
+    "message": "Reset pabrik FitShield? Ini menghapus semua setelan, situs khusus, dan statistik di perangkat ini. Batas tetap berlaku hingga tengah malam. Tidak bisa dibatalkan."
   },
   "confirmRemoveCustomSite": {
     "message": "Hapus $1 dari situs khusus Anda?"
@@ -896,6 +893,12 @@
   "passCooldownActive": {
     "message": "Pass berikutnya tersedia pukul $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Anda sudah memakai pass hari ini."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pass berikutnya belum tersedia."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield aktif, tetapi saat ini di luar jam terjadwal Anda. FitShield akan memblokir lagi pada jadwal Anda berikutnya."
   },
@@ -904,5 +907,197 @@
   },
   "passLimitPending": {
     "message": "Batas Anda yang lebih longgar berlaku mulai pukul $1."
+  },
+  "saveFailedNotice": {
+    "message": "Perubahan itu tidak dapat disimpan. Menampilkan data yang tersimpan."
+  },
+  "importNotCarriedTheme": {
+    "message": "Warna tema Anda tidak dapat dibawa."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadwal Anda memiliki lebih dari satu jendela atau hanya hari tertentu, yang tidak dapat diikuti aplikasi ini, jadi pemblokiran aktif sepanjang hari. Anda dapat mengatur jendela harian di Jadwal."
+  },
+  "androidUnlockFailed": {
+    "message": "Tidak dapat membuka aplikasi. Coba lagi."
+  },
+  "androidAppListShowing": {
+    "message": "Menampilkan $1 dari $2. Cari untuk mempersempit daftar."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield tidak dapat menyimpan berkas cadangan. Pastikan unduhan diizinkan di browser ini, lalu coba lagi."
+  },
+  "exportCsvLabel": {
+    "message": "Ekspor sebagai spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Riwayat statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Situs khusus (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Hanya riwayat statistik dan situs khusus. Gunakan \"Ekspor data dan pengaturan\" untuk cadangan lengkap."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 disimpan."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield tidak dapat menyimpan berkas spreadsheet. Pastikan unduhan diizinkan di browser ini, lalu coba lagi."
+  },
+  "importCancelledNotice": {
+    "message": "Impor dibatalkan. Tidak ada yang diubah."
+  },
+  "confirmImportBackup": {
+    "message": "Pulihkan $1 pengaturan dari berkas ini? Pengaturan ini menggantikan yang ada di profil ini, dan semua izin sementara yang aktif serta pertanyaan «apakah kamu membuatnya?» yang belum dijawab akan dihapus. Tindakan ini tidak dapat dibatalkan."
+  },
+  "diagValueResponding": {
+    "message": "Merespons"
+  },
+  "diagValueNotResponding": {
+    "message": "Tidak merespons"
+  },
+  "diagValueLoaded": {
+    "message": "Dimuat"
+  },
+  "diagValueMissing": {
+    "message": "Hilang"
+  },
+  "diagValueNone": {
+    "message": "Tidak ada"
+  },
+  "diagValueError": {
+    "message": "Kesalahan: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Buka halaman blokir"
+  },
+  "diagWorkerDown": {
+    "message": "Layanan latar belakang FitShield tidak merespons, jadi tidak ada yang diblokir."
+  },
+  "diagAllGood": {
+    "message": "FitShield terpasang dan berjalan. Baris di bawah menunjukkan apa yang sedang dilakukannya sekarang."
+  },
+  "diagWorkerDownFix": {
+    "message": "Matikan FitShield lalu aktifkan kembali dari halaman ekstensi browser Anda. Jika tidak membantu, mulai ulang browser."
+  },
+  "diagEngineDown": {
+    "message": "Sebagian FitShield tidak dimuat, jadi tidak ada yang akan diblokir."
+  },
+  "diagDetails": {
+    "message": "Detail: $1"
+  },
+  "diagChecking": {
+    "message": "Memeriksa…"
+  },
+  "diagNoResult": {
+    "message": "Tidak ada hasil."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” akan diinterupsi — FitShield akan menampilkan halaman blokir sebagai gantinya."
+  },
+  "diagTestOpen": {
+    "message": "“$1” tidak ada dalam daftar blokir — situs itu akan terbuka seperti biasa."
+  },
+  "diagCheckFailed": {
+    "message": "Tidak dapat memeriksa “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Layanan latar belakang FitShield tidak merespons: $1"
+  },
+  "backupHeading": {
+    "message": "Pencadangan & pemulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield merespons, tetapi diagnostiknya tidak lengkap, sehingga halaman ini tidak dapat memastikan bahwa FitShield berfungsi. Tekan Segarkan untuk mencoba lagi."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Tidak dapat membaca pengaturan tersimpan Anda. Menampilkan pengaturan default."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frasa sandi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pilih frasa sandi untuk mengenkripsi cadangan ini. FitShield tidak dapat memulihkannya. Jika hilang, cadangan tidak dapat dibuka."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Cadangan ini terenkripsi. Masukkan frasa sandinya."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Masukkan frasa sandi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frasa sandi salah, atau file rusak. Tidak ada yang diubah."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Cadangan terenkripsi itu rusak. Tidak ada yang diubah."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Cadangan terenkripsi itu dibuat oleh versi FitShield yang berbeda. Perbarui FitShield, lalu coba lagi."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkripsi tidak tersedia di sini."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripsi cadangan ini dengan frasa sandi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmasi frasa sandi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kedua frasa sandi tidak cocok."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa sandi itu berisi karakter yang tidak dapat dikodekan. Gunakan frasa sandi lain."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Tidak tercatat di perangkat ini"
+  },
+  "androidRecapCopy": {
+    "message": "Salin rekap"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Tidak dapat menyalin rekap. Pilih angka di atas lalu salin."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” ada di daftar blokir Anda sendiri, jadi FitShield akan menampilkan halaman blokir."
+  },
+  "diagReasonOff": {
+    "message": "“$1” ada di daftar blokir, tetapi FitShield dimatikan, jadi situs itu akan terbuka seperti biasa."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” ada di daftar blokir, tetapi berada di luar jam pemblokiran Anda, jadi situs itu akan terbuka seperti biasa."
+  },
+  "diagReasonPass": {
+    "message": "“$1” memiliki pass sementara hingga $2, jadi situs itu akan terbuka seperti biasa sampai saat itu."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” memiliki pass sementara, jadi situs itu akan terbuka seperti biasa selama pass berlaku."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” ada di daftar blokir, tetapi seluruh grupnya dimatikan di Pengaturan, jadi situs itu akan terbuka seperti biasa."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” ada di daftar blokir, tetapi Anda telah mematikan situs itu, jadi situs itu akan terbuka seperti biasa."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” bukan alamat situs web. Coba nama seperti example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” adalah alamat IP. FitShield memblokir situs berdasarkan nama, bukan alamat IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Itu adalah akhiran domain utuh seperti “.com”, yang akan memblokir terlalu banyak. Masukkan situs tertentu seperti example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Biaya tertinggi yang disimpan FitShield adalah $1, jadi itulah yang disimpan."
+  },
+  "scheduleWindowDays": {
+    "message": "Jendela $1: hari"
+  },
+  "scheduleWindowStart": {
+    "message": "Jendela $1: waktu mulai"
+  },
+  "scheduleWindowEnd": {
+    "message": "Jendela $1: waktu selesai"
   }
 }

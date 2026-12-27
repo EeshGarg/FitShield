@@ -74,8 +74,14 @@
   "popupCustomLabel": {
     "message": "Свои сайты"
   },
+  "statusBypassActive": {
+    "message": "Временный пропуск активен. Блокировка возобновится через $1."
+  },
   "warningBackButton": {
     "message": "Назад"
+  },
+  "warningErrorHint": {
+    "message": "Что-то пошло не так при открытии сайта. Попробуйте ещё раз."
   },
   "settingsTitle": {
     "message": "FitShield Настройки"
@@ -142,6 +148,9 @@
   },
   "blockByCountryLabel": {
     "message": "Блокировать по стране"
+  },
+  "blockByCountryHint": {
+    "message": "Ищите по названию или коду страны, например «Соединённые» или «US». Включение страны блокирует все бренды, работающие в ней."
   },
   "countrySearchPlaceholder": {
     "message": "Поиск страны…"
@@ -252,7 +261,7 @@
     "message": "Шаги"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "Резервное копирование и восстановление"
   },
   "exportSettingsButton": {
     "message": "Экспорт данных и настроек"
@@ -318,7 +327,7 @@
     "message": "Сброс к заводским"
   },
   "factoryResetHint": {
-    "message": "Стереть всё и вернуть FitShield к новой установке."
+    "message": "Стирает настройки, статистику и тему. Лимиты действуют до полуночи."
   },
   "confirmCancelButton": {
     "message": "Отмена"
@@ -333,7 +342,7 @@
     "message": "Сбросить тему и оформление к тёмному режиму по умолчанию?"
   },
   "confirmFactoryReset": {
-    "message": "Сбросить FitShield к заводским настройкам? Это сотрёт все настройки, свои сайты и статистику на этом устройстве. Отменить нельзя."
+    "message": "Сбросить FitShield к заводским настройкам? Это сотрёт все настройки, свои сайты и статистику на этом устройстве. Лимиты действуют до полуночи. Отменить нельзя."
   },
   "confirmRemoveCustomSite": {
     "message": "Удалить $1 из «Свои сайты»?"
@@ -569,6 +578,12 @@
   "passCooldownActive": {
     "message": "Следующий пропуск будет доступен в $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Вы использовали пропуски на сегодня."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Следующий пропуск пока недоступен."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield включён, но сейчас вне ваших запланированных часов. Он снова начнёт блокировать в следующем запланированном окне."
   },
@@ -577,5 +592,194 @@
   },
   "passLimitPending": {
     "message": "Ваш смягчённый лимит вступит в силу в $1."
+  },
+  "saveFailedNotice": {
+    "message": "Не удалось сохранить это изменение. Показано то, что сохранено."
+  },
+  "importNotCarriedTheme": {
+    "message": "Не удалось перенести цвета вашей темы."
+  },
+  "importNotCarriedSchedule": {
+    "message": "В вашем расписании больше одного окна или только некоторые дни, а это приложение так не умеет, поэтому блокировка включена на весь день. Ежедневное окно можно задать в разделе «Расписание»."
+  },
+  "androidUnlockFailed": {
+    "message": "Не удалось открыть приложение. Повторите попытку."
+  },
+  "androidAppListShowing": {
+    "message": "Показано $1 из $2. Воспользуйтесь поиском, чтобы сузить список."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield не удалось сохранить файл резервной копии. Проверьте, разрешены ли загрузки в этом браузере, и повторите попытку."
+  },
+  "exportCsvLabel": {
+    "message": "Экспорт в виде таблицы (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "История статистики (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Свои сайты (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Только история статистики и свои сайты. Для полной резервной копии используйте «Экспорт данных и настроек»."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Сохранено: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield не удалось сохранить файл таблицы. Проверьте, разрешены ли загрузки в этом браузере, и повторите попытку."
+  },
+  "importCancelledNotice": {
+    "message": "Импорт отменён. Ничего не изменено."
+  },
+  "confirmImportBackup": {
+    "message": "Восстановить настройки ($1) из этого файла? Они заменят то, что есть в этом профиле, а любой активный временный пропуск и вопрос «Вы это приготовили?», оставшийся без ответа, будут очищены. Это действие нельзя отменить."
+  },
+  "diagValueResponding": {
+    "message": "Отвечает"
+  },
+  "diagValueNotResponding": {
+    "message": "Не отвечает"
+  },
+  "diagValueLoaded": {
+    "message": "Загружен"
+  },
+  "diagValueMissing": {
+    "message": "Отсутствует"
+  },
+  "diagValueNone": {
+    "message": "Нет"
+  },
+  "diagValueError": {
+    "message": "Ошибка: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Открыть страницу блокировки"
+  },
+  "diagWorkerDown": {
+    "message": "Фоновая служба FitShield не отвечает, поэтому ничего не блокируется."
+  },
+  "diagAllGood": {
+    "message": "FitShield установлен и работает. Строки ниже показывают, что он делает сейчас."
+  },
+  "diagWorkerDownFix": {
+    "message": "Отключите FitShield и снова включите его на странице расширений браузера. Если это не поможет, перезапустите браузер."
+  },
+  "diagEngineDown": {
+    "message": "Часть FitShield не загрузилась, поэтому ничего не будет блокироваться."
+  },
+  "diagDetails": {
+    "message": "Подробности: $1"
+  },
+  "diagChecking": {
+    "message": "Проверка…"
+  },
+  "diagNoResult": {
+    "message": "Нет результата."
+  },
+  "diagTestBlocked": {
+    "message": "Сайт «$1» был бы прерван — вместо него FitShield показал бы страницу блокировки."
+  },
+  "diagTestOpen": {
+    "message": "Сайта «$1» нет в списке блокировки — он открылся бы как обычно."
+  },
+  "diagCheckFailed": {
+    "message": "Не удалось проверить «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Фоновая служба FitShield не ответила: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ответил, но диагностика неполная, поэтому эта страница не может подтвердить, что он работает. Нажмите «Обновить», чтобы повторить попытку."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Не удалось прочитать сохранённые настройки. Показаны настройки по умолчанию."
+  },
+  "backupPassphraseLabel": {
+    "message": "Парольная фраза"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Выберите парольную фразу для шифрования этой резервной копии. FitShield не может её восстановить. Если вы её потеряете, резервную копию нельзя будет открыть."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Эта резервная копия зашифрована. Введите её парольную фразу."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Введите парольную фразу."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Неверная парольная фраза, или файл повреждён. Ничего не изменено."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Эта зашифрованная резервная копия повреждена. Ничего не изменено."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Эта зашифрованная резервная копия создана другой версией FitShield. Обновите FitShield и повторите попытку."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Шифрование здесь недоступно."
+  },
+  "backupEncryptToggle": {
+    "message": "Зашифровать эту резервную копию парольной фразой"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Подтвердите парольную фразу"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Две парольные фразы не совпадают."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Эта парольная фраза содержит символ, который нельзя закодировать. Используйте другую парольную фразу."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Не записано на этом устройстве"
+  },
+  "androidRecapCopy": {
+    "message": "Скопировать сводку"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Не удалось скопировать сводку. Выделите цифры выше и скопируйте их."
+  },
+  "diagReasonCustom": {
+    "message": "Сайт «$1» есть в вашем собственном списке блокировки, поэтому FitShield показал бы страницу блокировки."
+  },
+  "diagReasonOff": {
+    "message": "Сайт «$1» есть в списке блокировки, но FitShield выключен, поэтому он открылся бы как обычно."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Сайт «$1» есть в списке блокировки, но сейчас вне ваших часов блокировки, поэтому он открылся бы как обычно."
+  },
+  "diagReasonPass": {
+    "message": "У сайта «$1» есть временный пропуск до $2, поэтому до этого времени он открылся бы как обычно."
+  },
+  "diagReasonPassNoTime": {
+    "message": "У сайта «$1» есть временный пропуск, поэтому пока он действует, сайт открылся бы как обычно."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Сайт «$1» есть в списке блокировки, но вся его группа выключена в Настройках, поэтому он открылся бы как обычно."
+  },
+  "diagReasonBrandOff": {
+    "message": "Сайт «$1» есть в списке блокировки, но вы выключили этот сайт, поэтому он открылся бы как обычно."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» — не адрес сайта. Попробуйте название вроде example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» — это IP-адрес. FitShield блокирует сайты по названию, а не по IP-адресу."
+  },
+  "customSitePublicSuffix": {
+    "message": "Это целое окончание домена, например «.com», и оно заблокировало бы слишком многое. Введите конкретный сайт, например example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Самая высокая цена, которую хранит FitShield, — $1, поэтому сохранена именно она."
+  },
+  "scheduleWindowDays": {
+    "message": "Окно $1: дни"
+  },
+  "scheduleWindowStart": {
+    "message": "Окно $1: время начала"
+  },
+  "scheduleWindowEnd": {
+    "message": "Окно $1: время окончания"
   }
 }

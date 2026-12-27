@@ -222,9 +222,10 @@ on a calm day holds a little longer on a bad one.
 
 Limits that remain, because an offline, permission-free tool cannot tell them
 from real time passing: the master on/off switch stays an immediate escape hatch,
-by design; the factory reset (separately confirmed) turns the limit and cooldown
-off but keeps the day's ledger, and removes every other key rather than clearing
-storage, so the ledger is never absent mid-reset; stepping the clock **forward** past local midnight starts
+by design; the factory reset (separately confirmed) keeps the limit and cooldown
+in force until the next local midnight (the reset to 0/0 is recorded as a held
+loosening, like any other) and keeps the day's ledger, and removes every other
+key rather than clearing storage, so the ledger is never absent mid-reset; stepping the clock **forward** past local midnight starts
 a new day for the counter, and applies a pending loosening early; a backward step of more than 72 hours refunds the
 count (so a mis-set clock cannot lock the limit for years); and after a reboot
 Android falls back to the wall clock with a 240-minute cap on an unlock.
@@ -401,7 +402,7 @@ Export uses an **allowlist** (`DURABLE_KEYS`). Import treats the file as hostile
 input, because it is — it is written straight into the store the service worker
 trusts:
 
-- capped at 2 MB and rejected before parsing if larger;
+- capped at 2 MB and rejected before parsing if larger (an encrypted envelope may be up to 4 MiB; its decrypted contents are held to the same 2 MB);
 - rejected if `_type` is foreign, if the format version is newer than this build
   understands, or if it carries nothing FitShield recognises;
 - every key outside the allowlist is **dropped**, not stored;
@@ -424,6 +425,82 @@ excluded key that no longer exists is simply never seen.
 
 Backups written by 0.54 and earlier still import, including the pre-wrapper bare
 form.
+
+### Encrypted backups
+
+Export can optionally wrap the backup in a passphrase-encrypted envelope
+(`extension/backup.js`, `exportEncrypted` and `decryptEnvelope`; Android writes
+and reads the same envelope in `BackupCrypto.kt`). The plaintext inside is the
+ordinary backup JSON above, so every import check runs after decryption. An
+envelope is one JSON object:
+
+```jsonc
+{
+  "format": "fitshield-backup-encrypted",
+  "v": 1,
+  "kdf": { "name": "PBKDF2-SHA256", "iterations": 600000, "salt": "<base64, 16 bytes>" },
+  "cipher": { "name": "AES-GCM-256", "iv": "<base64, 12 bytes>" },
+  "data": "<base64: ciphertext followed by the 16-byte GCM tag>"
+}
+```
+
+- The key is derived with PBKDF2 using HMAC-SHA-256, **600,000 iterations** by
+  default, a fresh random 16-byte salt per file, and a 256-bit output used as
+  the AES-GCM key. Import accepts 100,000 to 5,000,000 iterations and refuses
+  anything outside that range.
+- Encryption is AES-256-GCM with a fresh random 12-byte iv per file and a 16-byte
+  tag. The additional authenticated data is the ASCII text
+  `fitshield-backup-encrypted:1` (format and version), so a file cannot be
+  relabelled as another version without failing authentication.
+- The passphrase must not be blank (a passphrase made only of Unicode white
+  space, U+FEFF or U+001C to U+001F is refused) and must not contain a lone
+  surrogate; it is not trimmed, but it is NFC-normalised and UTF-8 encoded before derivation, the
+  same on the extension and on Android.
+- **The passphrase is never stored**, logged or written anywhere: it exists
+  only in local variables while a backup is made or opened. FitShield cannot
+  recover it; a lost passphrase means the file cannot be opened. A wrong
+  passphrase and a damaged file are reported identically ("Wrong passphrase, or
+  the file is damaged. Nothing was changed.").
+- An unknown `v`, KDF name or cipher name is refused as made by a different
+  version. The envelope is limited to 4 MiB (`MAX_BYTES * 2`); the decrypted
+  text is then held to the 2 MB import cap.
+- Web Crypto must be available. It is a local operation: no network, no key
+  escrow, no account.
+
+### CSV export (extension only)
+
+Settings can export two spreadsheet files, `stats-history.csv` (one row per day:
+`day`, `interruptions`, `left`, `continued`, `passesUsed`,
+`alternativesViewed`, `alternativesSelected`, `alternativesMade`; duplicate days
+are summed and the same window as the recap applies) and `custom-sites.csv`
+(`domain`, `enabled`). They are a readable copy of your own data, not a backup:
+nothing imports them. Both start with a UTF-8 byte order mark so Excel reads
+non-ASCII text correctly, use CRLF line ends and quote cells containing commas,
+quotes or line breaks.
+
+**Formula-injection protection.** A cell whose text starts with `=`, `+`, `-`,
+`@`, a tab or a carriage return gets a leading apostrophe, so a spreadsheet
+shows it as text instead of evaluating it (a custom site named
+`=HYPERLINK(...)` stays inert). Cells are cut at 4,096 characters and lone
+surrogates become U+FFFD. Malformed or missing data yields the header row only.
+
+### Resets
+
+What each reset does to pass limits matters because a reset must not be a way
+past them. Pass-limit keys are `passDailyLimit`, `passCooldownMinutes`,
+`passLimitEnforced`, `passLimitPending` and the ledger (`passLedger`;
+`appUnlockLedger` on Android).
+
+| Reset | Removes | Pass limits |
+| --- | --- | --- |
+| Reset blocking settings (extension) | timers, schedule, site toggles, custom sites, category and country blocks and the live pass list | The limit and cooldown values go back to off, which is a loosening: the limits in force stay until the next local midnight, then return to off. |
+| Reset appearance, Reset statistics and estimates | theme and layout; or stats, estimates and favorites | Untouched. |
+| Factory reset (extension) | every key except `passLedger`, `passLimitEnforced` and `passLimitPending` (keys are removed one by one, never `clear()`, so the ledger is never absent mid-reset) | Same hold: the limits in force stay until the next local midnight, then return to off. A malformed `passLimitEnforced` is rewritten from the stored limits first so the hold still applies. The ledger survives, so today's passes are still counted. |
+| Factory reset (Android) | all app preferences except the accessibility consent record and the unlock ledger | Same hold, written in the same commit through `PassLimitChange.apply`. A reset that did not reach disk reports `save_failed`. |
+
+A reset therefore erases settings, custom sites, stats and theme, but does not
+erase the unlock record or end the day's limits. Only uninstalling clears the
+ledger.
 
 ## What is never stored
 

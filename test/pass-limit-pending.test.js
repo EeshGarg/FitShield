@@ -242,12 +242,33 @@ test("a file cannot carry the pending or enforced record", () => {
   assert.ok(!backup.DURABLE_KEYS.includes("passLimitEnforced"));
 });
 
-test("resetAll keeps the ledger without ever clearing storage, and drops the limits", async () => {
-  const store = { passLedger: [1, 2], passDailyLimit: 3, passLimitPending: { x: 1 }, stats: {} };
+test("resetAll keeps the ledger and the limits in force; the default 0/0 takes effect at the next local midnight", async () => {
+  process.env.TZ = "UTC";
+  const store = {
+    passLedger: [1, 2], passDailyLimit: 3, passCooldownMinutes: 30,
+    passLimitEnforced: { passDailyLimit: 3, passCooldownMinutes: 30 }, stats: {}
+  };
   global.chrome = fakeChrome(store);
   try {
     await backup.resetAll();
-    assert.deepEqual(store, { passLedger: [1, 2] });
+    assert.deepEqual(store, {
+      passLedger: [1, 2],
+      passLimitEnforced: { passDailyLimit: 3, passCooldownMinutes: 30 }
+    }, "ledger and the enforced record survive; the limit values are reset");
+    const now = local(2026, 3, 4, 12);
+    const at = (t) => resolve({}, store.passLimitEnforced, store.passLimitPending, t);
+    const same = at(now);
+    assert.deepEqual(plain(same.effective), L(3, 30), "unchanged straight after the reset");
+    assert.equal(same.pending.effectiveAt, local(2026, 3, 5));
+    const later = resolve({}, same.effective, same.pending, local(2026, 3, 5, 0, 1));
+    assert.deepEqual(plain(later.effective), L(0, 0), "falls to the defaults at midnight");
+    assert.equal(later.pending, null);
+
+    // A limit the worker never recorded as enforced is recorded before it is removed.
+    const fresh = { passLedger: [9], passDailyLimit: 2, passCooldownMinutes: 0 };
+    global.chrome = fakeChrome(fresh);
+    await backup.resetAll();
+    assert.deepEqual(fresh, { passLedger: [9], passLimitEnforced: { passDailyLimit: 2, passCooldownMinutes: 0 } });
   } finally {
     delete global.chrome;
   }

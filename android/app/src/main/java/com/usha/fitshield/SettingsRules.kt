@@ -1,6 +1,18 @@
 package com.usha.fitshield
 
 /**
+ * A stored switch value as a Boolean. [raw] is the stored text (JSON-quoted or not) or null
+ * when absent. A default-true switch FAILS CLOSED: only a clear "false" turns it off, so
+ * null / 1 / yes / garbage never silently stops blocking. A default-false switch is strict:
+ * only a clear "true" turns it on.
+ */
+internal fun boolOf(raw: String?, def: Boolean): Boolean {
+    if (raw == null) return def
+    val v = raw.trim().trim('"').trim()
+    return if (def) !v.equals("false", ignoreCase = true) else v.equals("true", ignoreCase = true)
+}
+
+/**
  * The scalar rules [SettingsSchema] applies to an imported value, with no Android
  * or org.json in them so the :logic:logicTest task can execute them. The schema
  * keeps the table of keys and the JSON containers; the decisions on numbers,

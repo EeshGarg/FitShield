@@ -27,7 +27,20 @@
   }
 
   function info() {
-    try { return AB ? JSON.parse(AB.getInfo()) : {}; } catch (e) { return {}; }
+    try {
+      const parsed = AB ? JSON.parse(AB.getInfo()) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) { return {}; }
+  }
+  // The pause when the bridge cannot say what the user configured: friction
+  // fails closed, so an unreadable setting never means "no pause".
+  const DEFAULT_TIMER_SECONDS = 60;
+  function pauseSeconds(meta) {
+    if (!AB) return 0;
+    const n = Number(meta.timerSeconds);
+    const t = meta.timerSeconds;
+    const usable = (typeof t === "number" || (typeof t === "string" && t.trim() !== "")) && Number.isFinite(n) && n >= 0;
+    return usable ? n : DEFAULT_TIMER_SECONDS;
   }
 
   // What was blocked, in CURATED terms — the same vocabulary the extension's
@@ -266,28 +279,50 @@
   let counting = false; // the pause countdown is still running
   let refusalTimer = 0;
   const MAX_WAIT_MS = 6 * 60 * 60 * 1000; // setTimeout caps near 24.8 days; re-armed when it fires early
+  const REQUERY_MS = 60 * 1000; // a refusal with no known end time is re-checked this often
+  // Ends the refusal: message gone, button usable unless the pause still counts.
+  function clearRefusal() {
+    clearTimeout(refusalTimer);
+    refused = false;
+    const msg = $("passLimitMsg");
+    if (msg) { msg.textContent = ""; msg.hidden = true; }
+    const btn = $("openAnyway");
+    if (!counting) btn.disabled = false;
+  }
   // Clears the refusal once nextPassAt has passed, so a user who waited out the
-  // cooldown on this screen is not stuck until they reopen it.
+  // cooldown on this screen is not stuck until they reopen it. With no usable end
+  // time it asks the bridge again after REQUERY_MS instead, so it cannot stick.
   function armRefusalTimer(at) {
     clearTimeout(refusalTimer);
     const left = Number(at) - Date.now();
-    if (!(left > 0)) return;
+    if (!(Number(at) > 0)) {
+      refusalTimer = setTimeout(() => {
+        const next = Number(info().nextPassAt) || 0;
+        if (next > Date.now()) showRefusal(refusalReason, next);
+        else clearRefusal();
+      }, REQUERY_MS);
+      return;
+    }
+    if (!(left > 0)) { clearRefusal(); return; }
     refusalTimer = setTimeout(() => {
       if (Number(at) > Date.now()) { armRefusalTimer(at); return; }
-      refused = false;
-      const msg = $("passLimitMsg");
-      if (msg) { msg.textContent = ""; msg.hidden = true; }
-      const btn = $("openAnyway");
-      if (!counting) btn.disabled = false;
+      clearRefusal();
     }, Math.min(left, MAX_WAIT_MS));
   }
   const clock = (ms) => new Date(Number(ms) || 0).toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit" });
+  let refusalReason = "cooldown";
   function showRefusal(reason, at) {
+    // A time that has already passed means the refusal is over: nothing to show.
+    if (Number(at) > 0 && Number(at) <= Date.now()) { clearRefusal(); return; }
     refused = true;
+    refusalReason = reason;
+    const known = Number(at) > 0;
     const time = clock(at);
     const text = reason === "daily-limit"
-      ? tr("passLimitReached", "You've used today's passes. More are available at $1.", [time])
-      : tr("passCooldownActive", "Next pass available at $1.", [time]);
+      ? (known ? tr("passLimitReached", "You've used today's passes. More are available at $1.", [time])
+               : tr("passLimitReachedNoTime", "You've used today's passes."))
+      : (known ? tr("passCooldownActive", "Next pass available at $1.", [time])
+               : tr("passCooldownActiveNoTime", "The next pass is not available yet."));
     const msg = $("passLimitMsg");
     if (msg) { msg.hidden = false; msg.textContent = ""; msg.textContent = text; }
     const btn = $("openAnyway");
@@ -299,7 +334,7 @@
   // passesLeftToday === 0 means the daily limit; otherwise it is the cooldown.
   function applyInfoLimit(meta) {
     const at = Number(meta.nextPassAt) || 0;
-    if (at > Date.now()) showRefusal(Number(meta.passesLeftToday) === 0 ? "daily-limit" : "cooldown", at);
+    if (at > Date.now()) showRefusal((typeof meta.passesLeftToday === "number" && meta.passesLeftToday === 0) ? "daily-limit" : "cooldown", at);
   }
   // unlock() answers a JSON string. Anything that is not a parsable refusal
   // (an older bridge returned nothing) is treated as granted, as before.
@@ -360,19 +395,37 @@
     renderSchedule();
     renderRecipe();
     applyInfoLimit(meta);
-    startTimer(Number(meta.timerSeconds), Number(meta.unlockMinutes) || 5, name);
+    startTimer(pauseSeconds(meta), Number(meta.unlockMinutes) || 5, name);
 
     // The buttons carry data-i18n in block.html, so they are already localized by
     // the time this runs ("Go back" is the extension's own key).
 
     $("notNow").addEventListener("click", () => { if (AB) AB.leave(); });
+    let unlocking = false; // one tap spends one pass: a second tap must not reach native
     $("openAnyway").addEventListener("click", () => {
-      if (!AB || $("openAnyway").disabled || refused) return;
-      const r = parseUnlock(AB.unlock(Number(meta.unlockMinutes) || 5));
+      const btn = $("openAnyway");
+      if (!AB || unlocking || btn.disabled || refused) return;
+      unlocking = true;
+      btn.disabled = true;
+      let r;
+      try {
+        r = parseUnlock(AB.unlock(Number(meta.unlockMinutes) || 5));
+      } catch (e) {
+        unlocking = false;
+        if (!counting && !refused) btn.disabled = false;
+        const msg = $("passLimitMsg");
+        if (msg) { msg.hidden = false; msg.textContent = tr("androidUnlockFailed", "Couldn't open the app. Try again."); }
+        return;
+      }
       if (r.ok === false) {
         // Raced a pass used elsewhere, or a cooldown began: nothing unlocked.
+        unlocking = false;
         showRefusal(r.reason === "daily-limit" ? "daily-limit" : "cooldown", r.resetsAt || r.availableAt || r.nextPassAt);
-        $("openAnyway").textContent = tr("androidOpenAnyway", "Open anyway");
+        btn.textContent = tr("androidOpenAnyway", "Open anyway");
+      } else {
+        // Granted: the activity is closing. The latch stays set so a second tap
+        // cannot spend another pass; the button is not left looking dead.
+        btn.disabled = false;
       }
     });
     $("openFs").addEventListener("click", () => { if (AB) AB.openFitShield(); });

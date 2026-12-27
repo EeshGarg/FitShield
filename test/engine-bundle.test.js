@@ -87,11 +87,17 @@ test("the engine's package version tracks the product it ships in", () => {
   const enginePkg = JSON.parse(fs.readFileSync(path.join(ROOT, "FS Engine", "package.json"), "utf8"));
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "manifest.json"), "utf8"));
 
-  // The manifest carries x.y; the engine carries semver x.y.z. They must agree on
-  // the release, not on the patch field.
+  // The manifest carries x.y or x.y.z; the engine carries semver x.y.z. A two-part
+  // manifest version x.y is the same release as x.y.0.
+  const full = (v) => {
+    const parts = String(v).split(".");
+    while (parts.length < 3) parts.push("0");
+    return parts.join(".");
+  };
   assert.equal(
-    enginePkg.version.split(".").slice(0, 2).join("."),
-    manifest.version,
+    full(enginePkg.version),
+    full(manifest.version),
     `FS Engine/package.json says ${enginePkg.version} but this release is ${manifest.version}`
   );
+
 });
