@@ -27,6 +27,12 @@ const { loadBackground } = require("./helpers/background-harness.js");
 
 const ROOT = path.join(__dirname, "..");
 const manifestBase = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "manifest.json"), "utf8"));
+// Live brand count, read from the data so a curated removal or addition does not
+// silently turn a floor into a stale constant.
+const CATALOG_BRANDS = ["delivery", "fast-food"].reduce(
+  (n, f) => n + JSON.parse(fs.readFileSync(path.join(ROOT, "data", "blocklists", `${f}.json`), "utf8")).entries.length,
+  0
+);
 const REPORT = process.env.FS_PERF_REPORT === "1";
 const report = (label, value) => { if (REPORT) console.log(`PERF ${label} = ${value}`); };
 
@@ -60,8 +66,13 @@ test.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
 // size depends on the zlib build.
 // ---------------------------------------------------------------------------
 const PACKAGE_BUDGET = {
-  // Measured 2,830,673 bytes (Firefox, the larger) -> +12%.
-  totalBytes: 3170000,
+  // Measured 2,830,673 bytes (Firefox, the larger) -> +12%. Raised 2026-12-24: the settings and
+  // diagnostics page-script strings were translated in all 82 locales (+~160 KB of message text,
+  // previously English-only); measured 3,248,176 (Chrome) -> +10%.
+  // Raised 2026-12-25: encrypted-backup, weekly-recap and CSV-export strings translated in
+  // all 83 locales (packaged locales 1,825,701 -> 2,102,197) plus backup-passphrase.js and
+  // backup-csv.js; measured 3,604,351 (Firefox) -> +10%.
+  totalBytes: 3965000,
   // Measured 117 files -> +11%.
   fileCount: 130,
   // Measured 349,989 (blocklists/fast-food.json) -> +15%.
@@ -92,12 +103,18 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 
 // Per-file budgets for the files whose growth is the most likely regression.
 // Measured 349,989 / 108,797 / 85,206 / 80,542 / 96,342 bytes -> +15% each.
+// Raised 2026-12-24: fitshield-core.js 99,010 and background.js 93,677 after the
+// breaker rounds 6-10 resilience fixes (DNR retries, host parsing, migration
+// failure guards) -> +10%. Raised 2026-12-26: fitshield-core.js 108,970 -> 110,579 for the
+// public-suffix list that keeps "co.uk" out of custom sites (budget 109,000 -> 111,500, +2.3%);
+// background.js 102,031 -> 108,193 for the shared explainHost decision behind diagnostics and the
+// atomic custom-site worker messages (budget 103,000 -> 109,000, +5.8%). Raised 2026-12-26: settings.js 109,994 -> 111,320 for the atomic custom-site toggle/remove, the public-suffix notice, the cross-tab refresh of pass limits and group switches, and the drag guard (budget 110,000 -> 112,000, +1.8%). Raised 2026-12-26: background.js 108,914 -> 109,758 for the per-page "left" dedupe and the same-target pass replacement (budget 109,000 -> 110,000, +6.8% over the original 103,000). Raised 2026-12-26: background.js 109,997 -> 110,335 for the downgrade-safe storageSet and the bounded DNR reads/updates (budget 110,000 -> 110,500, +7.3% over the original 103,000). Raised 2026-12-26: background.js 110,335 -> 110,869 for the shared serialised write chain behind pendingAlternatives and the count-once markAlternativeMade (budget 110,500 -> 111,000, +7.8% over the original 103,000). Raised 2026-12-26: background.js 110,869 -> 111,287 for the dismissAlternative worker message and the shared takePending step (budget 111,000 -> 111,500, +8.3% over the original 103,000). Grow these for real fixes, never by minifying source.
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
-  "fitshield-core.js": 98000,
-  "background.js": 92500,
-  "settings.js": 110000
+  "fitshield-core.js": 111500,
+  "background.js": 111500,
+  "settings.js": 112000
 };
 
 test("hot shipped files stay inside their per-file byte budgets", () => {
@@ -110,7 +127,14 @@ test("hot shipped files stay inside their per-file byte budgets", () => {
 });
 
 // Measured 46,187 bytes largest (en), 1,474,730 total, 83 locales -> +15%, +12%, +7 locales.
-const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 1650000, count: 90 };
+// Raised 2026-12-24 for the same translation work: measured 1,825,701 total -> +10%.
+// Raised 2026-12-25: the 12 encrypted-backup strings (passphrase prompts and error
+// codes) translated in all 83 locales; measured 2,017,030 total -> +10%.
+// Raised 2026-12-26 (batch 60): 10 new keys (diagReason*, diagError*, diagReasonPassNoTime,
+// customSitePublicSuffix) translated in all 83 locales (830 entries) plus 28 restored
+// translations; shipped catalogs grew about 145,000 bytes (+6.8%) over main and no
+// description or android* key is stored in non-en locales. Measured 2,264,165 total -> +9.5%.
+const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 2480000, count: 90 };
 
 test("locale files stay inside their size budget", () => {
   const locales = packages.chrome.filter((f) => /^_locales\/[^/]+\/messages\.json$/.test(f.rel));
@@ -129,7 +153,9 @@ test("locale files stay inside their size budget", () => {
 // notes and the android* keys that only the Android WebView reads (the Android
 // build copies extension/_locales as-is). Measured 83,881 bytes (en, indented)
 // -> +12%. The packaged copy drops both, so the browser user never downloads them.
-const SOURCE_EN_BUDGET = 94000;
+// Raised 2026-12-25 for the same encrypted-backup, recap and CSV-export strings:
+// measured 94,973 bytes -> +10%.
+const SOURCE_EN_BUDGET = 104500;
 
 test("source en catalog stays inside its own ceiling", () => {
   const size = fs.statSync(path.join(ROOT, "extension", "_locales", "en", "messages.json")).size;
@@ -201,7 +227,7 @@ test("everything enabled still fits under the browser cap with margin", async ()
   await bg.context.queueRefreshBlockingState();
   const rules = Array.from(bg.rules());
   report("everything.rules", rules.length);
-  assert.ok(rules.length >= 2505 + 200, "datasets and custom sites must all be installed");
+  assert.ok(rules.length >= CATALOG_BRANDS + 200, "datasets and custom sites must all be installed");
   assert.equal(bg.updateCalls().length, 1, "a single rule replacement installs everything");
   assert.ok(rules.length <= BROWSER_RULE_CAP * 0.6, `${rules.length} rules leaves under 40% of the ${BROWSER_RULE_CAP} cap free`);
 });

@@ -35,6 +35,15 @@ object UnlockRules {
         if (bootCount >= 0) "c$bootCount" else "w" + ((wallNow - elapsedNow) / 60_000L)
 
     /**
+     * [expiry] is in the future and no further out than a grant can make it. Overflow-safe:
+     * `expiry - now` wraps for a hostile expiry (Long.MAX_VALUE) with a negative [now], so
+     * the subtraction only happens once [now] is known non-negative; a negative clock
+     * reads as expired.
+     */
+    fun withinGrant(expiry: Long, now: Long): Boolean =
+        now >= 0L && expiry > now && expiry <= now + MAX_UNLOCK_MS.coerceAtMost(Long.MAX_VALUE - now)
+
+    /**
      * Is the unlock for a brand still in force? [expiry] is its stored wall-clock
      * expiry (null when it has none).
      *
@@ -48,7 +57,7 @@ object UnlockRules {
      */
     fun isUnlocked(expiry: Long?, now: Long, anchor: Anchor?, bootId: String, elapsedNow: Long): Boolean {
         if (expiry == null) return false
-        if (!(expiry > now && expiry - now <= MAX_UNLOCK_MS)) return false
+        if (!withinGrant(expiry, now)) return false
         if (anchor == null) return true
         if (anchor.expiry != expiry) return true
         if (anchor.bootId != bootId) return true

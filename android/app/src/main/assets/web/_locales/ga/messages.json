@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Cuardaigh suíomh name or URL"
+    "message": "Cuardaigh ainm suímh nó URL"
   },
   "searchButton": {
     "message": "Cuardaigh"
@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Úsáideach le haghaidh buiséid béilí, ordú déanach san oíche, nó uaireanta oibre."
   },
+  "statusBypassActive": {
+    "message": "Tá pas sealadach gníomhach. Atosóidh blocáil i gceann $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 suíomhanna seachadta enabled."
   },
@@ -108,7 +111,7 @@
     "message": "Téigh siar"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the suíomh. Please try again."
+    "message": "Chuaigh rud éigin cearr agus an suíomh á oscailt. Bain triail eile as le do thoil."
   },
   "settingsTitle": {
     "message": "FitShield Socruithe"
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blocáil de réir tíre"
+  },
+  "blockByCountryHint": {
+    "message": "Cuardaigh de réir ainm nó cód tíre, m.sh. “Aontaithe” nó “US”. Má chumasaíonn tú tír, blocálfar gach branda atá gníomhach inti."
   },
   "countrySearchPlaceholder": {
     "message": "Cuardaigh tíortha…"
@@ -317,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Easpórtáil sonraí agus socruithe"
   },
@@ -384,7 +387,7 @@
     "message": "Athshocrú monarchan"
   },
   "factoryResetHint": {
-    "message": "Scrios gach rud agus cuir FitShield ar ais go suiteáil úr."
+    "message": "Scriosann sé do shocruithe, staitisticí agus téama. Fanann teorainneacha i bhfeidhm go meán oíche."
   },
   "confirmCancelButton": {
     "message": "Cealaigh"
@@ -399,7 +402,7 @@
     "message": "Athshocraigh an téama agus an chuma go dtí an mód dorcha réamhshocraithe?"
   },
   "confirmFactoryReset": {
-    "message": "Athshocrú monarchan FitShield? Scriosann sé seo gach socrú, suíomh saincheaptha agus staitistic ar an ngléas seo. Ní féidir é a chealú."
+    "message": "Athshocrú monarchan FitShield? Scriosann sé seo gach socrú, suíomh saincheaptha agus staitistic ar an ngléas seo. Fanann teorainneacha i bhfeidhm go meán oíche. Ní féidir é a chealú."
   },
   "confirmRemoveCustomSite": {
     "message": "Bain $1 de do shuíomhanna saincheaptha?"
@@ -635,6 +638,12 @@
   "passCooldownActive": {
     "message": "Beidh an chéad phas eile ar fáil ag $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "D'úsáid tú pasanna an lae inniu."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Níl an chéad phas eile ar fáil go fóill."
+  },
   "statusOutsideScheduleWindows": {
     "message": "Tá FitShield ar siúl, ach tá sé seo lasmuigh de do chuid uaireanta sceidealta. Blocálfaidh sé arís i do chéad fhuinneog sceidealta eile."
   },
@@ -643,5 +652,197 @@
   },
   "passLimitPending": {
     "message": "Tiocfaidh do theorainn níos scaoilte i bhfeidhm ag $1."
+  },
+  "saveFailedNotice": {
+    "message": "Níorbh fhéidir an t-athrú sin a shábháil. Á thaispeáint an méid atá sábháilte."
+  },
+  "importNotCarriedTheme": {
+    "message": "Níorbh fhéidir dathanna do théama a aistriú."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Tá níos mó ná fuinneog amháin nó laethanta áirithe amháin i d’sceideal, rud nach féidir leis an aip seo a leanúint, mar sin tá blocáil ar siúl an lá ar fad. Is féidir leat fuinneog laethúil a shocrú in Sceideal."
+  },
+  "androidUnlockFailed": {
+    "message": "Níorbh fhéidir an aip a oscailt. Bain triail eile as."
+  },
+  "androidAppListShowing": {
+    "message": "Ag taispeáint $1 as $2. Cuardaigh chun an liosta a chúngú."
+  },
+  "exportErrorNotice": {
+    "message": "Níorbh fhéidir le FitShield an comhad cúltaca a shábháil. Seiceáil go bhfuil íoslódálacha ceadaithe sa bhrabhsálaí seo, ansin bain triail eile as."
+  },
+  "exportCsvLabel": {
+    "message": "Easpórtáil mar scarbhileog (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Stair staitisticí (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Suíomhanna saincheaptha (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Stair staitisticí agus suíomhanna saincheaptha amháin. Úsáid \"Easpórtáil sonraí agus socruithe\" le haghaidh cúltaca iomlán."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Sábháladh $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "Níorbh fhéidir le FitShield comhad na scarbhileoige a shábháil. Seiceáil go bhfuil íoslódálacha ceadaithe sa bhrabhsálaí seo, ansin bain triail eile as."
+  },
+  "importCancelledNotice": {
+    "message": "Cealaíodh an t-allmhairiú. Níor athraíodh aon rud."
+  },
+  "confirmImportBackup": {
+    "message": "An bhfuil tú ag iarraidh $1 socruithe a athchóiriú ón gcomhad seo? Cuireann siad ionad an méid atá ar an bpróifíl seo, agus glanfar aon phas sealadach gníomhach agus aon cheist «ar chócaráil tú é?» gan freagra. Ní féidir é seo a chur ar ceal."
+  },
+  "diagValueResponding": {
+    "message": "Ag freagairt"
+  },
+  "diagValueNotResponding": {
+    "message": "Gan freagairt"
+  },
+  "diagValueLoaded": {
+    "message": "Luchtaithe"
+  },
+  "diagValueMissing": {
+    "message": "Ar iarraidh"
+  },
+  "diagValueNone": {
+    "message": "Aon cheann"
+  },
+  "diagValueError": {
+    "message": "Earráid: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Oscail an leathanach blocála"
+  },
+  "diagWorkerDown": {
+    "message": "Níl seirbhís chúlra FitShield ag freagairt, mar sin níl aon rud á bhlocáil."
+  },
+  "diagAllGood": {
+    "message": "Tá FitShield suiteáilte agus ag rith. Taispeánann na sraitheanna thíos cad atá á dhéanamh aige anois."
+  },
+  "diagWorkerDownFix": {
+    "message": "Casadh FitShield as agus ar ais air ó leathanach eisínteachtaí do bhrabhsálaí. Mura gcabhraíonn sin, atosaigh do bhrabhsálaí."
+  },
+  "diagEngineDown": {
+    "message": "Níor luchtaíodh cuid de FitShield, mar sin ní bhlocálfar aon rud."
+  },
+  "diagDetails": {
+    "message": "Mionsonraí: $1"
+  },
+  "diagChecking": {
+    "message": "Á sheiceáil…"
+  },
+  "diagNoResult": {
+    "message": "Gan toradh."
+  },
+  "diagTestBlocked": {
+    "message": "Bheadh “$1” idirbhriste — thaispeánfadh FitShield an leathanach blocála ina ionad."
+  },
+  "diagTestOpen": {
+    "message": "Níl “$1” ar an liosta blocála — d'osclódh sé go hiondúil."
+  },
+  "diagCheckFailed": {
+    "message": "Níorbh fhéidir “$1” a sheiceáil: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Níor fhreagair seirbhís chúlra FitShield: $1"
+  },
+  "backupHeading": {
+    "message": "Cúltaca agus athchóiriú"
+  },
+  "diagIncomplete": {
+    "message": "D'fhreagair FitShield, ach tá an diagnóisic neamhiomlán, mar sin ní féidir leis an leathanach seo a dheimhniú go bhfuil sé ag obair. Brúigh Athnuaigh chun triail eile a bhaint as."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Níorbh fhéidir do shocruithe sábháilte a léamh. Á dtaispeáint na réamhshocruithe."
+  },
+  "backupPassphraseLabel": {
+    "message": "Pasfhrása"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Roghnaigh pasfhrása chun an cúltaca seo a chriptiú. Ní féidir le FitShield é a aisghabháil. Má chailleann tú é, ní féidir an cúltaca a oscailt."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Tá an cúltaca seo criptithe. Cuir isteach a phasfhrása."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Cuir isteach pasfhrása."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pasfhrása mícheart, nó tá an comhad damáistithe. Níor athraíodh aon rud."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Tá an cúltaca criptithe sin damáistithe. Níor athraíodh aon rud."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Rinne leagan eile de FitShield an cúltaca criptithe sin. Nuashonraigh FitShield, ansin bain triail eile as."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Níl criptiú ar fáil anseo."
+  },
+  "backupEncryptToggle": {
+    "message": "Criptigh an cúltaca seo le pasfhrása"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Deimhnigh an pasfhrása"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Ní hionann an dá phasfhrása."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Tá carachtar sa phasfhrása sin nach féidir a ionchódú. Úsáid pasfhrása eile."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Níor taifeadadh ar an ngléas seo"
+  },
+  "androidRecapCopy": {
+    "message": "Cóipeáil an achoimre"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Níorbh fhéidir an achoimre a chóipeáil. Roghnaigh na figiúirí thuas agus cóipeáil iad."
+  },
+  "diagReasonCustom": {
+    "message": "Tá “$1” ar do liosta blocála féin, mar sin thaispeánfadh FitShield an leathanach blocála."
+  },
+  "diagReasonOff": {
+    "message": "Tá “$1” ar an liosta blocála, ach tá FitShield múchta, mar sin d'osclódh sé go hiondúil."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Tá “$1” ar an liosta blocála, ach tá sé lasmuigh de d'uaireanta blocála, mar sin d'osclódh sé go hiondúil."
+  },
+  "diagReasonPass": {
+    "message": "Tá pas sealadach ag “$1” go dtí $2, mar sin d'osclódh sé go hiondúil go dtí sin."
+  },
+  "diagReasonPassNoTime": {
+    "message": "Tá pas sealadach ag “$1”, mar sin d'osclódh sé go hiondúil fad a mhaireann an pas."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Tá “$1” ar an liosta blocála, ach tá a ghrúpa iomlán múchta sna Socruithe, mar sin d'osclódh sé go hiondúil."
+  },
+  "diagReasonBrandOff": {
+    "message": "Tá “$1” ar an liosta blocála, ach mhúch tú an suíomh sin, mar sin d'osclódh sé go hiondúil."
+  },
+  "diagErrorNotHostname": {
+    "message": "Ní seoladh suímh gréasáin é “$1”. Bain triail as ainm cosúil le example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "Seoladh IP é “$1”. Blocálann FitShield suíomhanna de réir ainm, ní de réir seoladh IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Is deireadh fearainn iomlán é sin cosúil le “.com”, a bhlocálfadh i bhfad an iomarca. Cuir isteach suíomh ar leith mar example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Is é $1 an costas is airde a choinníonn FitShield, mar sin sin an méid a sábháladh."
+  },
+  "scheduleWindowDays": {
+    "message": "Fuinneog $1: laethanta"
+  },
+  "scheduleWindowStart": {
+    "message": "Fuinneog $1: am tosaigh"
+  },
+  "scheduleWindowEnd": {
+    "message": "Fuinneog $1: am deiridh"
   }
 }

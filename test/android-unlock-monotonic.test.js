@@ -1,7 +1,7 @@
 "use strict";
-// SOURCE-LEVEL check only: no JVM test harness exists, so this asserts the
-// presence and shape of the monotonic unlock check in the Kotlin sources. The
-// behaviour itself is verified by reasoning and by CI's Android build.
+// SOURCE-LEVEL shape checks. The unlock decision itself (cap, monotonic anchor, overflow) is
+// executed on a JVM by `:logic:logicTest` (android/logic/.../LogicTests.kt); this file only
+// pins the wiring that harness cannot see (what AppBlockPolicy reads and who delegates).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -27,7 +27,15 @@ test("isUnlocked keeps the wall-clock cap and adds the same-boot monotonic check
   const body = s.slice(s.indexOf("fun isUnlocked("), s.indexOf("/** When [brandId]"));
   assert.match(body, /UnlockRules\.isUnlocked\(expiry, System\.currentTimeMillis\(\), anchor, bootId\(context\), SystemClock\.elapsedRealtime\(\)\)/);
   const rules = read("UnlockRules.kt");
-  assert.match(rules, /expiry > now && expiry - now <= MAX_UNLOCK_MS/);
+  // The 240-minute cap is behaviour-tested in android/logic LogicTests.kt (UnlockRules.withinGrant,
+  // including Long.MAX_VALUE / negative-clock overflow). Here only the delegation is pinned: the
+  // old inline `expiry - now <= MAX_UNLOCK_MS` wrapped on overflow, so no caller may re-inline it.
+  assert.match(rules, /fun isUnlocked\([^)]*\): Boolean \{[\s\S]*?if \(!withinGrant\(expiry, now\)\) return false/);
+  assert.doesNotMatch(rules, /expiry\s*-\s*now\s*<=/);
+  const recheck = read("ForegroundRecheck.kt");
+  assert.equal((recheck.match(/UnlockRules\.withinGrant\(unlockExpiry, now\)/g) || []).length, 2,
+    "both nextDelayMs overloads delegate to withinGrant");
+  assert.doesNotMatch(recheck, /unlockExpiry\s*-\s*now\s*<=/);
   assert.match(rules, /anchor\.bootId != bootId\) return true/);
   assert.match(rules, /return delta < anchor\.duration/);
 });

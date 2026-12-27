@@ -588,7 +588,7 @@
     "message": "पायऱ्या"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "बॅकअप आणि पुनर्संचयित करा"
   },
   "exportSettingsButton": {
     "message": "डेटा आणि सेटिंग्ज निर्यात करा"
@@ -654,7 +654,7 @@
     "message": "फॅक्टरी रीसेट"
   },
   "factoryResetHint": {
-    "message": "सर्व पुसून FitShield नवीन इंस्टॉलसारखे करा."
+    "message": "सेटिंग्ज, आकडेवारी आणि थीम पुसते. मर्यादा मध्यरात्रीपर्यंत लागू राहतात."
   },
   "confirmCancelButton": {
     "message": "रद्द करा"
@@ -669,7 +669,7 @@
     "message": "थीम आणि देखावा डीफॉल्ट डार्क मोडवर रीसेट करायचा?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield फॅक्टरी रीसेट करायचे? हे या डिव्हाइसवरील सर्व सेटिंग्ज, सानुकूल साइट्स आणि आकडेवारी पुसून टाकेल. हे पूर्ववत करता येत नाही."
+    "message": "FitShield फॅक्टरी रीसेट करायचे? हे या डिव्हाइसवरील सर्व सेटिंग्ज, सानुकूल साइट्स आणि आकडेवारी पुसून टाकेल. मर्यादा मध्यरात्रीपर्यंत लागू राहतात. हे पूर्ववत करता येत नाही."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 तुमच्या सानुकूल साइट्समधून काढायचे?"
@@ -899,6 +899,12 @@
   "passCooldownActive": {
     "message": "पुढील पास $1 वाजता उपलब्ध होईल."
   },
+  "passLimitReachedNoTime": {
+    "message": "तुम्ही आजचे पास वापरले आहेत."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "पुढील पास अजून उपलब्ध नाही."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield चालू आहे, पण हे तुमच्या ठरवलेल्या वेळेच्या बाहेर आहे. पुढील ठरवलेल्या वेळेत ते पुन्हा ब्लॉक करेल."
   },
@@ -907,5 +913,194 @@
   },
   "passLimitPending": {
     "message": "तुमची शिथिल केलेली मर्यादा $1 वाजता लागू होईल."
+  },
+  "saveFailedNotice": {
+    "message": "तो बदल जतन करता आला नाही. जे जतन केलेले आहे ते दाखवले जात आहे."
+  },
+  "importNotCarriedTheme": {
+    "message": "तुमच्या थीमचे रंग हस्तांतरित करता आले नाहीत."
+  },
+  "importNotCarriedSchedule": {
+    "message": "तुमच्या वेळापत्रकात एकापेक्षा जास्त विंडो किंवा फक्त काही दिवस आहेत, जे हे अ‍ॅप पाळू शकत नाही, म्हणून ब्लॉकिंग दिवसभर चालू आहे. तुम्ही वेळापत्रकात दैनिक विंडो सेट करू शकता."
+  },
+  "androidUnlockFailed": {
+    "message": "अ‍ॅप उघडता आले नाही. पुन्हा प्रयत्न करा."
+  },
+  "androidAppListShowing": {
+    "message": "$2 पैकी $1 दाखवत आहे. यादी मर्यादित करण्यासाठी शोधा."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield बॅकअप फाइल सेव्ह करू शकले नाही. या ब्राउझरमध्ये डाउनलोडला परवानगी आहे का ते तपासा, मग पुन्हा प्रयत्न करा."
+  },
+  "exportCsvLabel": {
+    "message": "स्प्रेडशीट (CSV) म्हणून निर्यात करा"
+  },
+  "exportCsvHistoryButton": {
+    "message": "आकडेवारीचा इतिहास (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "सानुकूल साइट्स (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "फक्त आकडेवारीचा इतिहास आणि सानुकूल साइट्स. संपूर्ण बॅकअपसाठी \"डेटा आणि सेटिंग्ज निर्यात करा\" वापरा."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 सेव्ह केली."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield स्प्रेडशीट फाइल सेव्ह करू शकले नाही. या ब्राउझरमध्ये डाउनलोडला परवानगी आहे का ते तपासा, मग पुन्हा प्रयत्न करा."
+  },
+  "importCancelledNotice": {
+    "message": "आयात रद्द केले. काहीही बदललेले नाही."
+  },
+  "confirmImportBackup": {
+    "message": "या फाइलमधून $1 सेटिंग्ज पुनर्संचयित करायच्या का? त्या या प्रोफाइलमधील सेटिंग्जची जागा घेतील, आणि कोणताही सक्रिय तात्पुरता पास व अनुत्तरित «तुम्ही ते बनवले का?» प्रश्न साफ केला जाईल. हे पूर्ववत करता येणार नाही."
+  },
+  "diagValueResponding": {
+    "message": "प्रतिसाद देत आहे"
+  },
+  "diagValueNotResponding": {
+    "message": "प्रतिसाद देत नाही"
+  },
+  "diagValueLoaded": {
+    "message": "लोड झाले"
+  },
+  "diagValueMissing": {
+    "message": "गहाळ"
+  },
+  "diagValueNone": {
+    "message": "काहीही नाही"
+  },
+  "diagValueError": {
+    "message": "त्रुटी: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ब्लॉक पेज उघडा"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield ची बॅकग्राउंड सेवा प्रतिसाद देत नाही, त्यामुळे काहीही ब्लॉक होत नाही."
+  },
+  "diagAllGood": {
+    "message": "FitShield इंस्टॉल केलेले आहे आणि चालू आहे. खालील ओळी ते आत्ता काय करत आहे ते दाखवतात."
+  },
+  "diagWorkerDownFix": {
+    "message": "तुमच्या ब्राउझरच्या एक्स्टेंशन पेजवरून FitShield बंद करून पुन्हा चालू करा. त्याने मदत झाली नाही तर ब्राउझर रीस्टार्ट करा."
+  },
+  "diagEngineDown": {
+    "message": "FitShield चा एक भाग लोड झाला नाही, त्यामुळे काहीही ब्लॉक केले जाणार नाही."
+  },
+  "diagDetails": {
+    "message": "तपशील: $1"
+  },
+  "diagChecking": {
+    "message": "तपासत आहे…"
+  },
+  "diagNoResult": {
+    "message": "निकाल नाही."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” मध्ये व्यत्यय आला असता — FitShield ने त्याऐवजी ब्लॉक पेज दाखवले असते."
+  },
+  "diagTestOpen": {
+    "message": "“$1” ब्लॉकलिस्टमध्ये नाही — ते सामान्यपणे उघडले असते."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” तपासता आले नाही: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield च्या बॅकग्राउंड सेवेने प्रतिसाद दिला नाही: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ने प्रतिसाद दिला, परंतु डायग्नोस्टिक्स अपूर्ण आहेत, त्यामुळे हे पेज ते कार्य करत असल्याची पुष्टी करू शकत नाही. पुन्हा प्रयत्न करण्यासाठी रिफ्रेश दाबा."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "तुमची जतन केलेली सेटिंग्ज वाचता आली नाहीत. डिफॉल्ट दाखवत आहे."
+  },
+  "backupPassphraseLabel": {
+    "message": "पासफ्रेज"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "हा बॅकअप एन्क्रिप्ट करण्यासाठी पासफ्रेज निवडा. FitShield तो पुनर्प्राप्त करू शकत नाही. तुम्ही तो गमावला तर बॅकअप उघडता येणार नाही."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "हा बॅकअप एन्क्रिप्टेड आहे. त्याचा पासफ्रेज प्रविष्ट करा."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "पासफ्रेज प्रविष्ट करा."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "पासफ्रेज चुकीचा आहे, किंवा फाइल खराब झाली आहे. काहीही बदलले नाही."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "तो एन्क्रिप्टेड बॅकअप खराब झाला आहे. काहीही बदलले नाही."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "तो एन्क्रिप्टेड बॅकअप FitShield च्या वेगळ्या आवृत्तीने तयार केला होता. FitShield अपडेट करा, मग पुन्हा प्रयत्न करा."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "येथे एन्क्रिप्शन उपलब्ध नाही."
+  },
+  "backupEncryptToggle": {
+    "message": "हा बॅकअप पासफ्रेजने एन्क्रिप्ट करा"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "पासफ्रेजची पुष्टी करा"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "दोन्ही पासफ्रेज जुळत नाहीत."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "त्या पासफ्रेजमध्ये एन्कोड करता न येणारे अक्षर आहे. वेगळा पासफ्रेज वापरा."
+  },
+  "androidRecapNotRecorded": {
+    "message": "या डिव्हाइसवर नोंदवलेले नाही"
+  },
+  "androidRecapCopy": {
+    "message": "सारांश कॉपी करा"
+  },
+  "popupRecapCopyFailed": {
+    "message": "सारांश कॉपी करता आला नाही. वरील आकडे निवडा आणि कॉपी करा."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” तुमच्या स्वतःच्या ब्लॉकलिस्टमध्ये आहे, त्यामुळे FitShield ने ब्लॉक पेज दाखवले असते."
+  },
+  "diagReasonOff": {
+    "message": "“$1” ब्लॉकलिस्टमध्ये आहे, परंतु FitShield बंद आहे, त्यामुळे ते सामान्यपणे उघडले असते."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” ब्लॉकलिस्टमध्ये आहे, परंतु ते तुमच्या ब्लॉकिंगच्या वेळेबाहेर आहे, त्यामुळे ते सामान्यपणे उघडले असते."
+  },
+  "diagReasonPass": {
+    "message": "“$1” साठी $2 पर्यंत तात्पुरता पास आहे, त्यामुळे तोपर्यंत ते सामान्यपणे उघडले असते."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” साठी तात्पुरता पास आहे, त्यामुळे पास असेपर्यंत ते सामान्यपणे उघडले असते."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” ब्लॉकलिस्टमध्ये आहे, परंतु त्याचा संपूर्ण गट सेटिंग्जमध्ये बंद आहे, त्यामुळे ते सामान्यपणे उघडले असते."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” ब्लॉकलिस्टमध्ये आहे, परंतु तुम्ही ती साइट बंद केली आहे, त्यामुळे ती सामान्यपणे उघडली असती."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” हा वेबसाइटचा पत्ता नाही. example.com सारखे नाव वापरून पहा."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” हा IP पत्ता आहे. FitShield साइट्स नावाने ब्लॉक करते, IP पत्त्याने नाही."
+  },
+  "customSitePublicSuffix": {
+    "message": "तो “.com” सारखा संपूर्ण डोमेन शेवट आहे, जो खूप जास्त ब्लॉक करेल. example.com सारखी विशिष्ट साइट टाका."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield जो सर्वाधिक खर्च ठेवतो तो $1 आहे, म्हणून तोच जतन केला आहे."
+  },
+  "scheduleWindowDays": {
+    "message": "विंडो $1: दिवस"
+  },
+  "scheduleWindowStart": {
+    "message": "विंडो $1: सुरू होण्याची वेळ"
+  },
+  "scheduleWindowEnd": {
+    "message": "विंडो $1: संपण्याची वेळ"
   }
 }

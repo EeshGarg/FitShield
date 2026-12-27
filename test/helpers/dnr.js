@@ -25,15 +25,19 @@ const blocksDomain = (rule, domain) => {
 /**
  * Model of declarativeNetRequest requestDomains matching: the request host (a single
  * trailing dot stripped) equals a listed domain or ends with ".<listed domain>".
+ * A host equal to or under an excludedRequestDomains entry never matches.
  * Listed entries are compared as written, so the dotted copies also match a dotted host.
  */
 const ruleMatchesHost = (rule, host) => {
   const h = String(host).toLowerCase();
   const hosts = h.endsWith(".") ? [h, h.slice(0, -1)] : [h];
-  return requestDomains(rule).some((d) => {
+  const within = (list) => Array.from(list || []).some((d) => {
     const dom = String(d).toLowerCase();
     return hosts.some((x) => x === dom || x.endsWith(`.${dom}`));
   });
+  // excludedRequestDomains wins: equal-or-subdomain of an entry is not matched.
+  if (within(rule && rule.condition && rule.condition.excludedRequestDomains)) return false;
+  return within(requestDomains(rule));
 };
 
 const hasDomain = (rules, domain) => Array.from(rules).some((rule) => blocksDomain(rule, domain));

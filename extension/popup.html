@@ -443,6 +443,10 @@
       margin: 0;
       font-size: 0.86rem;
     }
+    .popup-recap-copy { margin-top: 8px; min-height: 40px; width: 100%; }
+    .popup-recap-notice { font-size: 0.8rem; margin-top: 6px; }
+    .popup-recap-notice:empty { display: none; }
+    .popup-recap-notice.is-error { color: var(--danger, #b3261e); }
     .popup-recap-grid dt { color: var(--muted); margin: 0; }
     .popup-recap-grid dd { margin: 0; font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
   </style>
@@ -506,6 +510,8 @@
       <div id="popupRecap" class="popup-recap" hidden>
         <div class="popup-recap-title" data-i18n="popupRecapTitle">Last 7 days</div>
         <dl class="popup-recap-grid" id="popupRecapGrid"></dl>
+        <button id="popupRecapCopy" class="button secondary popup-recap-copy" type="button" data-i18n="androidRecapCopy">Copy recap</button>
+        <div id="popupRecapNotice" class="popup-recap-notice muted" role="status" aria-live="polite"></div>
       </div>
 
       <div class="field">
@@ -526,7 +532,7 @@
               <div class="muted" id="deliveryCount" data-i18n="popupDeliveryDefault">Delivery ordering domains.</div>
             </div>
             <div class="category-actions">
-              <button id="toggleDeliveryList" class="button secondary" type="button" data-i18n="viewBlocklistButton">View blocklist</button>
+              <button id="toggleDeliveryList" class="button secondary" type="button" aria-describedby="deliveryTitle" data-i18n="viewBlocklistButton">View blocklist</button>
               <label class="toggle">
                 <input id="deliverySitesEnabled" type="checkbox" aria-labelledby="deliveryTitle">
                 <span class="slider"></span>
@@ -542,7 +548,7 @@
               <div class="muted" id="fastFoodCount" data-i18n="popupFastFoodDefault">Major chain ordering domains.</div>
             </div>
             <div class="category-actions">
-              <button id="toggleFastFoodList" class="button secondary" type="button" data-i18n="viewBlocklistButton">View blocklist</button>
+              <button id="toggleFastFoodList" class="button secondary" type="button" aria-describedby="fastFoodTitle" data-i18n="viewBlocklistButton">View blocklist</button>
               <label class="toggle">
                 <input id="fastFoodSitesEnabled" type="checkbox" aria-labelledby="fastFoodTitle">
                 <span class="slider"></span>
@@ -558,7 +564,7 @@
               <div class="muted" data-i18n="popupCustomSubtitle">Add your own sites and disable them individually.</div>
             </div>
             <div class="category-actions">
-              <button id="toggleCustomList" class="button secondary" type="button" data-i18n="viewBlocklistButton">View blocklist</button>
+              <button id="toggleCustomList" class="button secondary" type="button" aria-describedby="customTitle" data-i18n="viewBlocklistButton">View blocklist</button>
               <label class="toggle">
                 <input id="customSitesEnabled" type="checkbox" aria-labelledby="customTitle">
                 <span class="slider"></span>

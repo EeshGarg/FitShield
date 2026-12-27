@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Pesquisar site name or URL"
+    "message": "Pesquisar nome do site ou URL"
   },
   "searchButton": {
     "message": "Pesquisar"
@@ -72,7 +72,7 @@
     "message": "Bloqueio por país e categoria"
   },
   "popupMetadataSubtitle": {
-    "message": "Bloquear whole groups of sites by país or food categoria."
+    "message": "Bloqueie grupos inteiros de sites por país ou categoria de comida."
   },
   "popupDeliveryLabel": {
     "message": "Sites de entrega"
@@ -95,6 +95,9 @@
   "popupScheduleSubtitle": {
     "message": "Útil para orçamentos de refeições, encomendas tardias ou horário de trabalho."
   },
+  "statusBypassActive": {
+    "message": "O passe temporário está ativo. O bloqueio é retomado dentro de $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 sites de entrega enabled."
   },
@@ -103,6 +106,9 @@
   },
   "warningBackButton": {
     "message": "Voltar"
+  },
+  "warningErrorHint": {
+    "message": "Ocorreu um erro ao abrir o site. Tente novamente."
   },
   "settingsTitle": {
     "message": "FitShield Definições"
@@ -184,6 +190,9 @@
   },
   "blockByCountryLabel": {
     "message": "Bloquear por país"
+  },
+  "blockByCountryHint": {
+    "message": "Pesquise pelo nome ou código do país, p. ex. «Reino» ou «US». Ativar um país bloqueia todas as marcas ativas nesse país."
   },
   "countrySearchPlaceholder": {
     "message": "Pesquisar países…"
@@ -308,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exportar dados e definições"
   },
@@ -375,7 +381,7 @@
     "message": "Reposição de fábrica"
   },
   "factoryResetHint": {
-    "message": "Apaga tudo e deixa o FitShield como acabado de instalar."
+    "message": "Apaga as configurações, estatísticas e tema. Os limites mantêm-se em vigor até à meia-noite."
   },
   "confirmCancelButton": {
     "message": "Cancelar"
@@ -390,7 +396,7 @@
     "message": "Repor o tema e a aparência para o modo escuro predefinido?"
   },
   "confirmFactoryReset": {
-    "message": "Restaurar o FitShield de fábrica? Isso apaga todas as configurações, sites personalizados e estatísticas neste dispositivo. Não dá para desfazer."
+    "message": "Restaurar o FitShield de fábrica? Isso apaga todas as configurações, sites personalizados e estatísticas neste dispositivo. Os limites mantêm-se em vigor até à meia-noite. Não dá para desfazer."
   },
   "confirmRemoveCustomSite": {
     "message": "Remover $1 dos seus sites personalizados?"
@@ -626,6 +632,12 @@
   "passCooldownActive": {
     "message": "O próximo passe estará disponível às $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Utilizou os passes de hoje."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "O próximo passe ainda não está disponível."
+  },
   "statusOutsideScheduleWindows": {
     "message": "O FitShield está ativado, mas isto está fora dos seus horários programados. Voltará a bloquear na sua próxima janela programada."
   },
@@ -634,5 +646,197 @@
   },
   "passLimitPending": {
     "message": "O seu limite mais flexível entra em vigor às $1."
+  },
+  "saveFailedNotice": {
+    "message": "Não foi possível guardar essa alteração. A mostrar o que está guardado."
+  },
+  "importNotCarriedTheme": {
+    "message": "Não foi possível transferir as cores do seu tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "O seu horário tem mais do que uma janela ou apenas alguns dias, o que esta aplicação não consegue seguir, pelo que o bloqueio fica ativo durante todo o dia. Pode definir uma janela diária em Horário."
+  },
+  "androidUnlockFailed": {
+    "message": "Não foi possível abrir a aplicação. Tente novamente."
+  },
+  "androidAppListShowing": {
+    "message": "A mostrar $1 de $2. Pesquise para restringir a lista."
+  },
+  "exportErrorNotice": {
+    "message": "O FitShield não conseguiu guardar o ficheiro de cópia de segurança. Verifique se as transferências estão permitidas neste navegador e tente novamente."
+  },
+  "exportCsvLabel": {
+    "message": "Exportar como folha de cálculo (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Histórico de estatísticas (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sites personalizados (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Apenas o histórico de estatísticas e os sites personalizados. Utilize \"Exportar dados e definições\" para uma cópia de segurança completa."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 guardado."
+  },
+  "exportCsvErrorNotice": {
+    "message": "O FitShield não conseguiu guardar o ficheiro da folha de cálculo. Verifique se as transferências estão permitidas neste navegador e tente novamente."
+  },
+  "importCancelledNotice": {
+    "message": "Importação cancelada. Nada foi alterado."
+  },
+  "confirmImportBackup": {
+    "message": "Restaurar $1 definições a partir deste ficheiro? Substituem o que está neste perfil, e qualquer passe temporário ativo e qualquer pergunta «fez isto?» sem resposta serão apagados. Isto não pode ser anulado."
+  },
+  "diagValueResponding": {
+    "message": "A responder"
+  },
+  "diagValueNotResponding": {
+    "message": "Não responde"
+  },
+  "diagValueLoaded": {
+    "message": "Carregado"
+  },
+  "diagValueMissing": {
+    "message": "Em falta"
+  },
+  "diagValueNone": {
+    "message": "Nenhum"
+  },
+  "diagValueError": {
+    "message": "Erro: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Abrir a página de bloqueio"
+  },
+  "diagWorkerDown": {
+    "message": "O serviço em segundo plano do FitShield não está a responder, por isso nada está a ser bloqueado."
+  },
+  "diagAllGood": {
+    "message": "O FitShield está instalado e em execução. As linhas abaixo mostram o que está a fazer neste momento."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desative o FitShield e volte a ativá-lo na página de extensões do navegador. Se isso não ajudar, reinicie o navegador."
+  },
+  "diagEngineDown": {
+    "message": "Uma parte do FitShield não foi carregada, por isso nada será bloqueado."
+  },
+  "diagDetails": {
+    "message": "Detalhes: $1"
+  },
+  "diagChecking": {
+    "message": "A verificar…"
+  },
+  "diagNoResult": {
+    "message": "Sem resultado."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» seria interrompido — o FitShield mostraria a página de bloqueio em vez disso."
+  },
+  "diagTestOpen": {
+    "message": "«$1» não está na lista de bloqueio — abriria normalmente."
+  },
+  "diagCheckFailed": {
+    "message": "Não foi possível verificar «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "O serviço em segundo plano do FitShield não respondeu: $1"
+  },
+  "backupHeading": {
+    "message": "Cópia de segurança e restauro"
+  },
+  "diagIncomplete": {
+    "message": "O FitShield respondeu, mas o diagnóstico está incompleto, pelo que esta página não consegue confirmar que está a funcionar. Prima Atualizar para tentar novamente."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Não foi possível ler as suas definições guardadas. A mostrar as predefinições."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase secreta"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Escolha uma frase secreta para cifrar esta cópia de segurança. O FitShield não a consegue recuperar. Se a perder, a cópia de segurança não poderá ser aberta."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Esta cópia de segurança está cifrada. Introduza a respetiva frase secreta."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Introduza uma frase secreta."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frase secreta incorreta ou ficheiro danificado. Nada foi alterado."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Essa cópia de segurança cifrada está danificada. Nada foi alterado."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Essa cópia de segurança cifrada foi criada por outra versão do FitShield. Atualize o FitShield e tente novamente."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "A cifragem não está disponível aqui."
+  },
+  "backupEncryptToggle": {
+    "message": "Cifrar esta cópia de segurança com uma frase secreta"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmar frase secreta"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "As duas frases secretas não coincidem."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Essa frase secreta contém um carater que não pode ser codificado. Utilize outra frase secreta."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Não registado neste dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copiar resumo"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Não foi possível copiar o resumo. Selecione os números acima e copie-os."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» está na sua própria lista de bloqueio, por isso o FitShield mostraria a página de bloqueio."
+  },
+  "diagReasonOff": {
+    "message": "«$1» está na lista de bloqueio, mas o FitShield está desativado, por isso abriria normalmente."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» está na lista de bloqueio, mas fica fora das suas horas de bloqueio, por isso abriria normalmente."
+  },
+  "diagReasonPass": {
+    "message": "«$1» tem um passe temporário até às $2, por isso abriria normalmente até lá."
+  },
+  "diagReasonPassNoTime": {
+    "message": "«$1» tem um passe temporário, por isso abriria normalmente enquanto o passe durar."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» está na lista de bloqueio, mas todo o grupo está desativado nas Definições, por isso abriria normalmente."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» está na lista de bloqueio, mas desativou esse site, por isso abriria normalmente."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» não é um endereço de site. Experimente um nome como example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» é um endereço IP. O FitShield bloqueia sites pelo nome, não pelo endereço IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Isto é uma terminação de domínio inteira como «.com», que bloquearia demasiado. Introduza um site específico, como example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "O custo mais alto que o FitShield guarda é $1, por isso foi isso que ficou guardado."
+  },
+  "scheduleWindowDays": {
+    "message": "Janela $1: dias"
+  },
+  "scheduleWindowStart": {
+    "message": "Janela $1: hora de início"
+  },
+  "scheduleWindowEnd": {
+    "message": "Janela $1: hora de fim"
   }
 }

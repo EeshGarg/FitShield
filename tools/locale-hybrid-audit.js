@@ -316,6 +316,10 @@ const LATIN_ALLOWED = {
   // locale -> words the language uses natively as loanwords in compounds
   words: {
     de: ["restaurant", "food"],
+    // "pass" is the native Norwegian and Swedish word ("Pass per dag", "Passgrenser"),
+    // identical to the English spelling; it is not a leftover.
+    no: ["pass"],
+    sv: ["pass"],
     // Filipino writes these English interface words natively ("Mga custom na site",
     // "Default ng system", "Mga setting"); the catalog uses them throughout.
     tl: ["custom", "default", "settings", "system"]

@@ -396,7 +396,7 @@
     "message": "ਕਦਮ"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "ਬੈਕਅੱਪ ਅਤੇ ਬਹਾਲੀ"
   },
   "exportSettingsButton": {
     "message": "ਡਾਟਾ ਅਤੇ ਸੈਟਿੰਗਾਂ ਨਿਰਯਾਤ ਕਰੋ"
@@ -462,7 +462,7 @@
     "message": "ਫੈਕਟਰੀ ਰੀਸੈਟ"
   },
   "factoryResetHint": {
-    "message": "ਸਭ ਕੁਝ ਮਿਟਾਓ ਅਤੇ FitShield ਨੂੰ ਨਵੀਂ ਇੰਸਟਾਲ ਵਾਂਗ ਕਰੋ।"
+    "message": "ਸੈਟਿੰਗਾਂ, ਅੰਕੜੇ ਅਤੇ ਥੀਮ ਮਿਟਾਉਂਦਾ ਹੈ। ਸੀਮਾਵਾਂ ਅੱਧੀ ਰਾਤ ਤੱਕ ਲਾਗੂ ਰਹਿੰਦੀਆਂ ਹਨ।"
   },
   "confirmCancelButton": {
     "message": "ਰੱਦ ਕਰੋ"
@@ -477,7 +477,7 @@
     "message": "ਥੀਮ ਤੇ ਦਿੱਖ ਨੂੰ ਮੂਲ ਡਾਰਕ ਮੋਡ ਉੱਤੇ ਰੀਸੈਟ ਕਰੀਏ?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield ਨੂੰ ਫੈਕਟਰੀ ਰੀਸੈਟ ਕਰੀਏ? ਇਹ ਇਸ ਡਿਵਾਈਸ ਦੀਆਂ ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ, ਕਸਟਮ ਸਾਈਟਾਂ ਅਤੇ ਅੰਕੜੇ ਮਿਟਾ ਦੇਵੇਗਾ। ਇਸ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
+    "message": "FitShield ਨੂੰ ਫੈਕਟਰੀ ਰੀਸੈਟ ਕਰੀਏ? ਇਹ ਇਸ ਡਿਵਾਈਸ ਦੀਆਂ ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ, ਕਸਟਮ ਸਾਈਟਾਂ ਅਤੇ ਅੰਕੜੇ ਮਿਟਾ ਦੇਵੇਗਾ। ਸੀਮਾਵਾਂ ਅੱਧੀ ਰਾਤ ਤੱਕ ਲਾਗੂ ਰਹਿੰਦੀਆਂ ਹਨ। ਇਸ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ਨੂੰ ਆਪਣੀਆਂ ਕਸਟਮ ਸਾਈਟਾਂ ਵਿੱਚੋਂ ਹਟਾਉਣਾ ਹੈ?"
@@ -707,6 +707,12 @@
   "passCooldownActive": {
     "message": "ਅਗਲਾ ਪਾਸ $1 ਵਜੇ ਉਪਲਬਧ ਹੋਵੇਗਾ।"
   },
+  "passLimitReachedNoTime": {
+    "message": "ਤੁਸੀਂ ਅੱਜ ਦੇ ਪਾਸ ਵਰਤ ਲਏ ਹਨ।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ਅਗਲਾ ਪਾਸ ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ਚਾਲੂ ਹੈ, ਪਰ ਇਹ ਤੁਹਾਡੇ ਨਿਰਧਾਰਤ ਸਮੇਂ ਤੋਂ ਬਾਹਰ ਹੈ। ਅਗਲੇ ਨਿਰਧਾਰਤ ਸਮੇਂ ਵਿੱਚ ਇਹ ਦੁਬਾਰਾ ਬਲਾਕ ਕਰੇਗਾ।"
   },
@@ -715,5 +721,194 @@
   },
   "passLimitPending": {
     "message": "ਤੁਹਾਡੀ ਢਿੱਲੀ ਕੀਤੀ ਸੀਮਾ $1 ਵਜੇ ਲਾਗੂ ਹੋਵੇਗੀ।"
+  },
+  "saveFailedNotice": {
+    "message": "ਉਹ ਤਬਦੀਲੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਜੋ ਸੰਭਾਲਿਆ ਹੋਇਆ ਹੈ, ਉਹ ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।"
+  },
+  "importNotCarriedTheme": {
+    "message": "ਤੁਹਾਡੇ ਥੀਮ ਦੇ ਰੰਗ ਟ੍ਰਾਂਸਫਰ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕੇ।"
+  },
+  "importNotCarriedSchedule": {
+    "message": "ਤੁਹਾਡੀ ਸਮਾਂ-ਸਾਰਣੀ ਵਿੱਚ ਇੱਕ ਤੋਂ ਵੱਧ ਵਿੰਡੋ ਜਾਂ ਸਿਰਫ਼ ਕੁਝ ਦਿਨ ਹਨ, ਜਿਸ ਨੂੰ ਇਹ ਐਪ ਨਹੀਂ ਮੰਨ ਸਕਦੀ, ਇਸ ਲਈ ਬਲੌਕਿੰਗ ਪੂਰਾ ਦਿਨ ਚਾਲੂ ਹੈ। ਤੁਸੀਂ ਸਮਾਂ-ਸਾਰਣੀ ਵਿੱਚ ਰੋਜ਼ਾਨਾ ਵਿੰਡੋ ਸੈੱਟ ਕਰ ਸਕਦੇ ਹੋ।"
+  },
+  "androidUnlockFailed": {
+    "message": "ਐਪ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "androidAppListShowing": {
+    "message": "$2 ਵਿੱਚੋਂ $1 ਦਿਖਾਏ ਜਾ ਰਹੇ ਹਨ। ਸੂਚੀ ਨੂੰ ਸੀਮਤ ਕਰਨ ਲਈ ਖੋਜੋ।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਸੰਭਾਲ ਨਹੀਂ ਸਕਿਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "exportCsvLabel": {
+    "message": "ਸਪ੍ਰੈਡਸ਼ੀਟ (CSV) ਵਜੋਂ ਨਿਰਯਾਤ ਕਰੋ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ਅੰਕੜਿਆਂ ਦਾ ਇਤਿਹਾਸ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ਕਸਟਮ ਸਾਈਟਾਂ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "ਸਿਰਫ਼ ਅੰਕੜਿਆਂ ਦਾ ਇਤਿਹਾਸ ਅਤੇ ਕਸਟਮ ਸਾਈਟਾਂ। ਪੂਰੇ ਬੈਕਅੱਪ ਲਈ \"ਡਾਟਾ ਅਤੇ ਸੈਟਿੰਗਾਂ ਨਿਰਯਾਤ ਕਰੋ\" ਵਰਤੋ।"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ਸੰਭਾਲੀ ਗਈ।"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ਸਪ੍ਰੈਡਸ਼ੀਟ ਫ਼ਾਈਲ ਸੰਭਾਲ ਨਹੀਂ ਸਕਿਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "importCancelledNotice": {
+    "message": "ਆਯਾਤ ਰੱਦ ਕੀਤਾ ਗਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।"
+  },
+  "confirmImportBackup": {
+    "message": "ਇਸ ਫ਼ਾਈਲ ਤੋਂ $1 ਸੈਟਿੰਗਾਂ ਬਹਾਲ ਕਰਨੀਆਂ ਹਨ? ਇਹ ਇਸ ਪ੍ਰੋਫ਼ਾਈਲ ਵਿੱਚ ਮੌਜੂਦ ਸੈਟਿੰਗਾਂ ਦੀ ਥਾਂ ਲੈ ਲੈਣਗੀਆਂ, ਅਤੇ ਕੋਈ ਵੀ ਸਰਗਰਮ ਆਰਜ਼ੀ ਪਾਸ ਤੇ ਜਵਾਬ ਨਾ ਦਿੱਤਾ ਗਿਆ «ਕੀ ਤੁਸੀਂ ਇਹ ਬਣਾਇਆ?» ਸਵਾਲ ਸਾਫ਼ ਹੋ ਜਾਵੇਗਾ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
+  },
+  "diagValueResponding": {
+    "message": "ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ"
+  },
+  "diagValueNotResponding": {
+    "message": "ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ"
+  },
+  "diagValueLoaded": {
+    "message": "ਲੋਡ ਹੋ ਗਿਆ"
+  },
+  "diagValueMissing": {
+    "message": "ਗੁੰਮ ਹੈ"
+  },
+  "diagValueNone": {
+    "message": "ਕੋਈ ਨਹੀਂ"
+  },
+  "diagValueError": {
+    "message": "ਗਲਤੀ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ਬਲਾਕ ਪੰਨਾ ਖੋਲ੍ਹੋ"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield ਦੀ ਬੈਕਗ੍ਰਾਊਂਡ ਸੇਵਾ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਹੀ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਬਲਾਕ ਨਹੀਂ ਹੋ ਰਿਹਾ।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ਇੰਸਟਾਲ ਹੈ ਅਤੇ ਚੱਲ ਰਿਹਾ ਹੈ। ਹੇਠਲੀਆਂ ਕਤਾਰਾਂ ਦਿਖਾਉਂਦੀਆਂ ਹਨ ਕਿ ਇਹ ਹੁਣ ਕੀ ਕਰ ਰਿਹਾ ਹੈ।"
+  },
+  "diagWorkerDownFix": {
+    "message": "ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਐਕਸਟੈਂਸ਼ਨ ਪੰਨੇ ਤੋਂ FitShield ਨੂੰ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ। ਜੇ ਇਸ ਨਾਲ ਮਦਦ ਨਾ ਮਿਲੇ, ਤਾਂ ਬ੍ਰਾਊਜ਼ਰ ਮੁੜ ਚਾਲੂ ਕਰੋ।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield ਦਾ ਇੱਕ ਹਿੱਸਾ ਲੋਡ ਨਹੀਂ ਹੋਇਆ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਬਲਾਕ ਨਹੀਂ ਹੋਵੇਗਾ।"
+  },
+  "diagDetails": {
+    "message": "ਵੇਰਵੇ: $1"
+  },
+  "diagChecking": {
+    "message": "ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…"
+  },
+  "diagNoResult": {
+    "message": "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ਵਿੱਚ ਰੁਕਾਵਟ ਪੈਂਦੀ — FitShield ਇਸਦੀ ਥਾਂ ਬਲਾਕ ਪੰਨਾ ਦਿਖਾਉਂਦਾ।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ਬਲਾਕਲਿਸਟ ਵਿੱਚ ਨਹੀਂ ਹੈ — ਇਹ ਆਮ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield ਦੀ ਬੈਕਗ੍ਰਾਊਂਡ ਸੇਵਾ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ਨੇ ਜਵਾਬ ਦਿੱਤਾ, ਪਰ ਡਾਇਗਨੌਸਟਿਕਸ ਅਧੂਰੇ ਹਨ, ਇਸ ਲਈ ਇਹ ਪੰਨਾ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰ ਸਕਦਾ ਕਿ ਇਹ ਕੰਮ ਕਰ ਰਿਹਾ ਹੈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਰੀਫ੍ਰੈਸ਼ ਦਬਾਓ।"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ਤੁਹਾਡੀਆਂ ਸੰਭਾਲੀਆਂ ਸੈਟਿੰਗਾਂ ਪੜ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। ਡਿਫੌਲਟ ਦਿਖਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ।"
+  },
+  "backupPassphraseLabel": {
+    "message": "ਪਾਸਫ਼੍ਰੇਜ਼"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ਇਸ ਬੈਕਅੱਪ ਨੂੰ ਐਨਕ੍ਰਿਪਟ ਕਰਨ ਲਈ ਪਾਸਫ਼੍ਰੇਜ਼ ਚੁਣੋ। FitShield ਇਸ ਨੂੰ ਮੁੜ ਪ੍ਰਾਪਤ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਜੇ ਤੁਸੀਂ ਇਸ ਨੂੰ ਗੁਆ ਦਿੱਤਾ, ਤਾਂ ਬੈਕਅੱਪ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕੇਗਾ।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ਇਹ ਬੈਕਅੱਪ ਐਨਕ੍ਰਿਪਟ ਕੀਤਾ ਹੋਇਆ ਹੈ। ਇਸ ਦਾ ਪਾਸਫ਼੍ਰੇਜ਼ ਦਾਖਲ ਕਰੋ।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ਪਾਸਫ਼੍ਰੇਜ਼ ਦਾਖਲ ਕਰੋ।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ਪਾਸਫ਼੍ਰੇਜ਼ ਗਲਤ ਹੈ, ਜਾਂ ਫ਼ਾਈਲ ਖਰਾਬ ਹੈ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ਉਹ ਐਨਕ੍ਰਿਪਟ ਕੀਤਾ ਬੈਕਅੱਪ ਖਰਾਬ ਹੈ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ਉਹ ਐਨਕ੍ਰਿਪਟ ਕੀਤਾ ਬੈਕਅੱਪ FitShield ਦੇ ਕਿਸੇ ਹੋਰ ਸੰਸਕਰਨ ਨੇ ਬਣਾਇਆ ਸੀ। FitShield ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ਇੱਥੇ ਐਨਕ੍ਰਿਪਸ਼ਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+  },
+  "backupEncryptToggle": {
+    "message": "ਇਸ ਬੈਕਅੱਪ ਨੂੰ ਪਾਸਫ਼੍ਰੇਜ਼ ਨਾਲ ਐਨਕ੍ਰਿਪਟ ਕਰੋ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ਪਾਸਫ਼੍ਰੇਜ਼ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ਦੋਵੇਂ ਪਾਸਫ਼੍ਰੇਜ਼ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ਉਸ ਪਾਸਫ਼੍ਰੇਜ਼ ਵਿੱਚ ਅਜਿਹਾ ਅੱਖਰ ਹੈ ਜਿਸ ਨੂੰ ਇਨਕੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਕੋਈ ਹੋਰ ਪਾਸਫ਼੍ਰੇਜ਼ ਵਰਤੋ।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ਇਸ ਡੀਵਾਈਸ 'ਤੇ ਦਰਜ ਨਹੀਂ ਹੈ"
+  },
+  "androidRecapCopy": {
+    "message": "ਸਾਰ ਕਾਪੀ ਕਰੋ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "ਸਾਰਾਂਸ਼ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਉੱਪਰ ਦਿੱਤੇ ਅੰਕੜੇ ਚੁਣੋ ਅਤੇ ਕਾਪੀ ਕਰੋ।"
+  },
+  "diagReasonCustom": {
+    "message": "“$1” ਤੁਹਾਡੀ ਆਪਣੀ ਬਲਾਕਲਿਸਟ ਵਿੱਚ ਹੈ, ਇਸ ਲਈ FitShield ਬਲਾਕ ਪੰਨਾ ਦਿਖਾਉਂਦਾ।"
+  },
+  "diagReasonOff": {
+    "message": "“$1” ਬਲਾਕਲਿਸਟ ਵਿੱਚ ਹੈ, ਪਰ FitShield ਬੰਦ ਹੈ, ਇਸ ਲਈ ਇਹ ਆਮ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ।"
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” ਬਲਾਕਲਿਸਟ ਵਿੱਚ ਹੈ, ਪਰ ਇਹ ਤੁਹਾਡੇ ਬਲਾਕ ਕਰਨ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ ਹੈ, ਇਸ ਲਈ ਇਹ ਆਮ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ।"
+  },
+  "diagReasonPass": {
+    "message": "“$1” ਲਈ $2 ਤੱਕ ਅਸਥਾਈ ਪਾਸ ਹੈ, ਇਸ ਲਈ ਉਦੋਂ ਤੱਕ ਇਹ ਆਮ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ।"
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ਲਈ ਅਸਥਾਈ ਪਾਸ ਹੈ, ਇਸ ਲਈ ਜਦੋਂ ਤੱਕ ਪਾਸ ਰਹੇਗਾ ਇਹ ਆਮ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ।"
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” ਬਲਾਕਲਿਸਟ ਵਿੱਚ ਹੈ, ਪਰ ਇਸਦਾ ਪੂਰਾ ਸਮੂਹ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਹੈ, ਇਸ ਲਈ ਇਹ ਆਮ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ।"
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” ਬਲਾਕਲਿਸਟ ਵਿੱਚ ਹੈ, ਪਰ ਤੁਸੀਂ ਉਹ ਸਾਈਟ ਬੰਦ ਕੀਤੀ ਹੋਈ ਹੈ, ਇਸ ਲਈ ਇਹ ਆਮ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ।"
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” ਵੈੱਬਸਾਈਟ ਦਾ ਪਤਾ ਨਹੀਂ ਹੈ। example.com ਵਰਗਾ ਨਾਮ ਅਜ਼ਮਾਓ।"
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” ਇੱਕ IP ਪਤਾ ਹੈ। FitShield ਸਾਈਟਾਂ ਨੂੰ ਨਾਮ ਨਾਲ ਬਲਾਕ ਕਰਦਾ ਹੈ, IP ਪਤੇ ਨਾਲ ਨਹੀਂ।"
+  },
+  "customSitePublicSuffix": {
+    "message": "ਇਹ “.com” ਵਰਗਾ ਪੂਰਾ ਡੋਮੇਨ ਅੰਤ ਹੈ, ਜੋ ਬਹੁਤ ਜ਼ਿਆਦਾ ਬਲਾਕ ਕਰ ਦੇਵੇਗਾ। example.com ਵਰਗੀ ਕੋਈ ਖਾਸ ਸਾਈਟ ਦਾਖਲ ਕਰੋ।"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield ਜੋ ਸਭ ਤੋਂ ਵੱਧ ਲਾਗਤ ਰੱਖਦਾ ਹੈ ਉਹ $1 ਹੈ, ਇਸ ਲਈ ਉਹੀ ਸੰਭਾਲੀ ਗਈ ਹੈ।"
+  },
+  "scheduleWindowDays": {
+    "message": "ਵਿੰਡੋ $1: ਦਿਨ"
+  },
+  "scheduleWindowStart": {
+    "message": "ਵਿੰਡੋ $1: ਸ਼ੁਰੂ ਹੋਣ ਦਾ ਸਮਾਂ"
+  },
+  "scheduleWindowEnd": {
+    "message": "ਵਿੰਡੋ $1: ਖਤਮ ਹੋਣ ਦਾ ਸਮਾਂ"
   }
 }

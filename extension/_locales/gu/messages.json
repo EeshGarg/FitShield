@@ -588,7 +588,7 @@
     "message": "પગલાં"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "બેકઅપ અને પુનઃસ્થાપના"
   },
   "exportSettingsButton": {
     "message": "ડેટા અને સેટિંગ્સ નિકાસ કરો"
@@ -654,7 +654,7 @@
     "message": "ફેક્ટરી રીસેટ"
   },
   "factoryResetHint": {
-    "message": "બધું ભૂંસી FitShield ને નવા ઇન્સ્ટોલ જેવું કરો."
+    "message": "તમારી સેટિંગ્સ, આંકડા અને થીમ ભૂંસે છે. મર્યાદા મધ્યરાત્રિ સુધી અમલમાં રહે છે."
   },
   "confirmCancelButton": {
     "message": "રદ કરો"
@@ -669,7 +669,7 @@
     "message": "થીમ અને દેખાવ ડિફોલ્ટ ડાર્ક મોડ પર રીસેટ કરવો?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield ફેક્ટરી રીસેટ કરવું? આ આ ઉપકરણ પરની બધી સેટિંગ્સ, કસ્ટમ સાઇટ્સ અને આંકડા ભૂંસી નાખશે. આ પૂર્વવત્ કરી શકાતું નથી."
+    "message": "FitShield ફેક્ટરી રીસેટ કરવું? આ આ ઉપકરણ પરની બધી સેટિંગ્સ, કસ્ટમ સાઇટ્સ અને આંકડા ભૂંસી નાખશે. મર્યાદા મધ્યરાત્રિ સુધી અમલમાં રહે છે. આ પૂર્વવત્ કરી શકાતું નથી."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 ને તમારી કસ્ટમ સાઇટ્સમાંથી દૂર કરવું?"
@@ -899,6 +899,12 @@
   "passCooldownActive": {
     "message": "આગલો પાસ $1 વાગ્યે ઉપલબ્ધ થશે."
   },
+  "passLimitReachedNoTime": {
+    "message": "તમે આજના પાસ વાપરી લીધા છે."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "આગલો પાસ હજી ઉપલબ્ધ નથી."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield ચાલુ છે, પરંતુ આ તમારા નિર્ધારિત કલાકોની બહાર છે. તે આગામી નિર્ધારિત સમયમાં ફરી અવરોધશે."
   },
@@ -907,5 +913,194 @@
   },
   "passLimitPending": {
     "message": "તમારી હળવી મર્યાદા $1 વાગ્યે અમલમાં આવશે."
+  },
+  "saveFailedNotice": {
+    "message": "તે ફેરફાર સાચવી શકાયો નથી. જે સાચવેલું છે તે બતાવવામાં આવી રહ્યું છે."
+  },
+  "importNotCarriedTheme": {
+    "message": "તમારા થીમના રંગો ટ્રાન્સફર કરી શકાયા નથી."
+  },
+  "importNotCarriedSchedule": {
+    "message": "તમારા શેડ્યૂલમાં એક કરતાં વધુ વિન્ડો અથવા ફક્ત અમુક દિવસો છે, જેને આ એપ અનુસરી શકતી નથી, તેથી બ્લૉકિંગ આખો દિવસ ચાલુ છે. તમે શેડ્યૂલમાં દૈનિક વિન્ડો સેટ કરી શકો છો."
+  },
+  "androidUnlockFailed": {
+    "message": "એપ ખોલી શકાઈ નથી. ફરી પ્રયાસ કરો."
+  },
+  "androidAppListShowing": {
+    "message": "$2 માંથી $1 બતાવી રહ્યા છીએ. યાદી સંકુચિત કરવા શોધો."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield બેકઅપ ફાઇલ સાચવી શક્યું નહીં. આ બ્રાઉઝરમાં ડાઉનલોડની મંજૂરી છે કે નહીં તે તપાસો, પછી ફરી પ્રયાસ કરો."
+  },
+  "exportCsvLabel": {
+    "message": "સ્પ્રેડશીટ (CSV) તરીકે નિકાસ કરો"
+  },
+  "exportCsvHistoryButton": {
+    "message": "આંકડાનો ઇતિહાસ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "કસ્ટમ સાઇટ્સ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "ફક્ત આંકડાનો ઇતિહાસ અને કસ્ટમ સાઇટ્સ. સંપૂર્ણ બેકઅપ માટે \"ડેટા અને સેટિંગ્સ નિકાસ કરો\" વાપરો."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 સાચવ્યું."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield સ્પ્રેડશીટ ફાઇલ સાચવી શક્યું નહીં. આ બ્રાઉઝરમાં ડાઉનલોડની મંજૂરી છે કે નહીં તે તપાસો, પછી ફરી પ્રયાસ કરો."
+  },
+  "importCancelledNotice": {
+    "message": "આયાત રદ કરી. કંઈ બદલાયું નથી."
+  },
+  "confirmImportBackup": {
+    "message": "આ ફાઇલમાંથી $1 સેટિંગ પુનઃસ્થાપિત કરવા છે? તે આ પ્રોફાઇલ પરની સેટિંગ્સને બદલી નાખશે, અને કોઈપણ સક્રિય અસ્થાયી પાસ તથા જવાબ ન અપાયેલ «શું તમે તે બનાવ્યું?» પ્રશ્ન સાફ થઈ જશે. આ પાછું લઈ શકાશે નહીં."
+  },
+  "diagValueResponding": {
+    "message": "પ્રતિસાદ આપે છે"
+  },
+  "diagValueNotResponding": {
+    "message": "પ્રતિસાદ આપતું નથી"
+  },
+  "diagValueLoaded": {
+    "message": "લોડ થયું"
+  },
+  "diagValueMissing": {
+    "message": "ગુમ છે"
+  },
+  "diagValueNone": {
+    "message": "કંઈ નહીં"
+  },
+  "diagValueError": {
+    "message": "ભૂલ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "બ્લોક પેજ ખોલો"
+  },
+  "diagWorkerDown": {
+    "message": "FitShieldની બેકગ્રાઉન્ડ સેવા પ્રતિસાદ આપી રહી નથી, તેથી કંઈ બ્લોક થઈ રહ્યું નથી."
+  },
+  "diagAllGood": {
+    "message": "FitShield ઇન્સ્ટોલ થયેલું છે અને ચાલી રહ્યું છે. નીચેની હરોળો બતાવે છે કે તે અત્યારે શું કરી રહ્યું છે."
+  },
+  "diagWorkerDownFix": {
+    "message": "તમારા બ્રાઉઝરના એક્સ્ટેંશન પેજ પરથી FitShield બંધ કરીને ફરી ચાલુ કરો. તેનાથી મદદ ન મળે તો બ્રાઉઝર ફરી શરૂ કરો."
+  },
+  "diagEngineDown": {
+    "message": "FitShieldનો એક ભાગ લોડ થયો નથી, તેથી કંઈ બ્લોક થશે નહીં."
+  },
+  "diagDetails": {
+    "message": "વિગતો: $1"
+  },
+  "diagChecking": {
+    "message": "તપાસી રહ્યું છે…"
+  },
+  "diagNoResult": {
+    "message": "કોઈ પરિણામ નથી."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” માં વિક્ષેપ પડત — FitShield તેના બદલે બ્લોક પેજ બતાવત."
+  },
+  "diagTestOpen": {
+    "message": "“$1” બ્લોકલિસ્ટમાં નથી — તે સામાન્ય રીતે ખૂલત."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” તપાસી શકાયું નહીં: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShieldની બેકગ્રાઉન્ડ સેવાએ પ્રતિસાદ આપ્યો નહીં: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield એ પ્રતિસાદ આપ્યો, પરંતુ ડાયગ્નોસ્ટિક્સ અધૂરું છે, તેથી આ પૃષ્ઠ પુષ્ટિ કરી શકતું નથી કે તે કામ કરી રહ્યું છે. ફરી પ્રયાસ કરવા રીફ્રેશ દબાવો."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "તમારા સાચવેલા સેટિંગ્સ વાંચી શકાયા નથી. ડિફોલ્ટ બતાવાઈ રહ્યા છે."
+  },
+  "backupPassphraseLabel": {
+    "message": "પાસફ્રેઝ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "આ બેકઅપને એન્ક્રિપ્ટ કરવા માટે પાસફ્રેઝ પસંદ કરો. FitShield તેને પુનઃપ્રાપ્ત કરી શકતું નથી. જો તમે તે ગુમાવો, તો બેકઅપ ખોલી શકાશે નહીં."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "આ બેકઅપ એન્ક્રિપ્ટેડ છે. તેનો પાસફ્રેઝ દાખલ કરો."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "પાસફ્રેઝ દાખલ કરો."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "પાસફ્રેઝ ખોટો છે, અથવા ફાઇલ બગડેલી છે. કંઈ બદલાયું નથી."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "તે એન્ક્રિપ્ટેડ બેકઅપ બગડેલું છે. કંઈ બદલાયું નથી."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "તે એન્ક્રિપ્ટેડ બેકઅપ FitShieldના અલગ વર્ઝન દ્વારા બનાવાયું હતું. FitShield અપડેટ કરો, પછી ફરી પ્રયાસ કરો."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "અહીં એન્ક્રિપ્શન ઉપલબ્ધ નથી."
+  },
+  "backupEncryptToggle": {
+    "message": "આ બેકઅપને પાસફ્રેઝથી એન્ક્રિપ્ટ કરો"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "પાસફ્રેઝની પુષ્ટિ કરો"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "બંને પાસફ્રેઝ મેળ ખાતા નથી."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "તે પાસફ્રેઝમાં એવો અક્ષર છે જેને એન્કોડ કરી શકાતો નથી. અલગ પાસફ્રેઝનો ઉપયોગ કરો."
+  },
+  "androidRecapNotRecorded": {
+    "message": "આ ઉપકરણ પર નોંધાયેલ નથી"
+  },
+  "androidRecapCopy": {
+    "message": "સારાંશ કૉપિ કરો"
+  },
+  "popupRecapCopyFailed": {
+    "message": "સારાંશ કોપી કરી શકાયો નથી. ઉપરના આંકડા પસંદ કરો અને કોપી કરો."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” તમારી પોતાની બ્લોકલિસ્ટમાં છે, તેથી FitShield બ્લોક પેજ બતાવત."
+  },
+  "diagReasonOff": {
+    "message": "“$1” બ્લોકલિસ્ટમાં છે, પરંતુ FitShield બંધ છે, તેથી તે સામાન્ય રીતે ખૂલત."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” બ્લોકલિસ્ટમાં છે, પરંતુ તે તમારા બ્લોકિંગના સમયની બહાર છે, તેથી તે સામાન્ય રીતે ખૂલત."
+  },
+  "diagReasonPass": {
+    "message": "“$1” માટે $2 સુધી હંગામી પાસ છે, તેથી ત્યાં સુધી તે સામાન્ય રીતે ખૂલત."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” માટે હંગામી પાસ છે, તેથી પાસ ચાલુ હોય ત્યાં સુધી તે સામાન્ય રીતે ખૂલત."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” બ્લોકલિસ્ટમાં છે, પરંતુ તેનું આખું જૂથ સેટિંગ્સમાં બંધ છે, તેથી તે સામાન્ય રીતે ખૂલત."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” બ્લોકલિસ્ટમાં છે, પરંતુ તમે તે સાઇટ બંધ કરી છે, તેથી તે સામાન્ય રીતે ખૂલત."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” વેબસાઇટનું સરનામું નથી. example.com જેવું નામ અજમાવો."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” એ IP સરનામું છે. FitShield સાઇટ્સને નામથી બ્લોક કરે છે, IP સરનામાથી નહીં."
+  },
+  "customSitePublicSuffix": {
+    "message": "તે “.com” જેવો સમગ્ર ડોમેન અંત છે, જે ખૂબ જ વધારે બ્લોક કરશે. example.com જેવી કોઈ ચોક્કસ સાઇટ દાખલ કરો."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield જે સૌથી વધુ ખર્ચ રાખે છે તે $1 છે, તેથી તે જ સાચવવામાં આવ્યો છે."
+  },
+  "scheduleWindowDays": {
+    "message": "વિન્ડો $1: દિવસો"
+  },
+  "scheduleWindowStart": {
+    "message": "વિન્ડો $1: શરૂ થવાનો સમય"
+  },
+  "scheduleWindowEnd": {
+    "message": "વિન્ડો $1: પૂર્ણ થવાનો સમય"
   }
 }

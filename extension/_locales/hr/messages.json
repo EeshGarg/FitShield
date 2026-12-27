@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Pretraži stranica name or URL"
+    "message": "Pretraži naziv stranice ili URL"
   },
   "searchButton": {
     "message": "Pretraži"
@@ -98,6 +98,9 @@
   "popupScheduleSubtitle": {
     "message": "Korisno za proračune za obroke, noćne narudžbe ili radno vrijeme."
   },
+  "statusBypassActive": {
+    "message": "Privremena propusnica je aktivna. Blokiranje se nastavlja za $1."
+  },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 stranice dostave enabled."
   },
@@ -108,7 +111,7 @@
     "message": "Natrag"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the stranica. Please try again."
+    "message": "Nešto je pošlo po zlu pri otvaranju stranice. Pokušajte ponovno."
   },
   "settingsTitle": {
     "message": "FitShield Postavke"
@@ -193,6 +196,9 @@
   },
   "blockByCountryLabel": {
     "message": "Blokiraj po državi"
+  },
+  "blockByCountryHint": {
+    "message": "Pretražite po nazivu ili kodu države, npr. „Ujedinjene“ ili „US“. Omogućavanjem države blokira se svaka marka aktivna u njoj."
   },
   "countrySearchPlaceholder": {
     "message": "Pretraži države…"
@@ -317,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Izvezi podatke i postavke"
   },
@@ -384,7 +387,7 @@
     "message": "Tvorničke postavke"
   },
   "factoryResetHint": {
-    "message": "Izbriši sve i vrati FitShield na stanje nakon instalacije."
+    "message": "Briše postavke, statistiku i temu. Ograničenja ostaju na snazi do ponoći."
   },
   "confirmCancelButton": {
     "message": "Odustani"
@@ -399,7 +402,7 @@
     "message": "Resetirati temu i izgled na zadani tamni način?"
   },
   "confirmFactoryReset": {
-    "message": "Vratiti FitShield na tvorničke postavke? Ovo briše sve postavke, prilagođene stranice i statistiku na ovom uređaju. Ne može se poništiti."
+    "message": "Vratiti FitShield na tvorničke postavke? Ovo briše sve postavke, prilagođene stranice i statistiku na ovom uređaju. Ograničenja ostaju na snazi do ponoći. Ne može se poništiti."
   },
   "confirmRemoveCustomSite": {
     "message": "Ukloniti $1 iz vaših prilagođenih stranica?"
@@ -635,6 +638,12 @@
   "passCooldownActive": {
     "message": "Sljedeća propusnica dostupna je u $1."
   },
+  "passLimitReachedNoTime": {
+    "message": "Iskoristili ste današnje propusnice."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Sljedeća propusnica još nije dostupna."
+  },
   "statusOutsideScheduleWindows": {
     "message": "FitShield je uključen, ali ovo je izvan vaših zakazanih sati. Ponovno će blokirati u vašem sljedećem zakazanom razdoblju."
   },
@@ -643,5 +652,197 @@
   },
   "passLimitPending": {
     "message": "Vaše blaže ograničenje stupa na snagu u $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ta se promjena nije mogla spremiti. Prikazuje se ono što je spremljeno."
+  },
+  "importNotCarriedTheme": {
+    "message": "Boje vaše teme nisu mogle biti prenesene."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Vaš raspored ima više od jednog prozora ili samo neke dane, što ova aplikacija ne može pratiti, pa je blokiranje uključeno cijeli dan. Dnevni prozor možete postaviti u Rasporedu."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikaciju nije moguće otvoriti. Pokušajte ponovno."
+  },
+  "androidAppListShowing": {
+    "message": "Prikazano $1 od $2. Pretražite kako biste suzili popis."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nije mogao spremiti datoteku sigurnosne kopije. Provjerite jesu li preuzimanja dopuštena u ovom pregledniku i pokušajte ponovno."
+  },
+  "exportCsvLabel": {
+    "message": "Izvezi kao proračunsku tablicu (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Povijest statistike (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Prilagođene stranice (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Samo povijest statistike i prilagođene stranice. Za potpunu sigurnosnu kopiju upotrijebite „Izvezi podatke i postavke”."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Spremljeno: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nije mogao spremiti datoteku proračunske tablice. Provjerite jesu li preuzimanja dopuštena u ovom pregledniku i pokušajte ponovno."
+  },
+  "importCancelledNotice": {
+    "message": "Uvoz je otkazan. Ništa nije promijenjeno."
+  },
+  "confirmImportBackup": {
+    "message": "Vratiti $1 postavki iz ove datoteke? Zamijenit će ono što je u ovom profilu, a svaka aktivna privremena propusnica i neodgovoreno pitanje „Jeste li to napravili?“ bit će izbrisani. Ovo se ne može poništiti."
+  },
+  "diagValueResponding": {
+    "message": "Odgovara"
+  },
+  "diagValueNotResponding": {
+    "message": "Ne odgovara"
+  },
+  "diagValueLoaded": {
+    "message": "Učitano"
+  },
+  "diagValueMissing": {
+    "message": "Nedostaje"
+  },
+  "diagValueNone": {
+    "message": "Nema"
+  },
+  "diagValueError": {
+    "message": "Pogreška: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Otvori stranicu blokiranja"
+  },
+  "diagWorkerDown": {
+    "message": "Pozadinska usluga FitShielda ne odgovara pa se ništa ne blokira."
+  },
+  "diagAllGood": {
+    "message": "FitShield je instaliran i radi. Retci u nastavku prikazuju što trenutačno radi."
+  },
+  "diagWorkerDownFix": {
+    "message": "Isključite FitShield i ponovno ga uključite na stranici proširenja u pregledniku. Ako to ne pomogne, ponovno pokrenite preglednik."
+  },
+  "diagEngineDown": {
+    "message": "Dio FitShielda nije se učitao pa se ništa neće blokirati."
+  },
+  "diagDetails": {
+    "message": "Pojedinosti: $1"
+  },
+  "diagChecking": {
+    "message": "Provjera…"
+  },
+  "diagNoResult": {
+    "message": "Nema rezultata."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ bi bio prekinut — FitShield bi umjesto njega prikazao stranicu blokiranja."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ nije na popisu blokiranja — otvorio bi se normalno."
+  },
+  "diagCheckFailed": {
+    "message": "Nije moguće provjeriti „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Pozadinska usluga FitShielda nije odgovorila: $1"
+  },
+  "backupHeading": {
+    "message": "Sigurnosna kopija i vraćanje"
+  },
+  "diagIncomplete": {
+    "message": "FitShield je odgovorio, ali je dijagnostika nepotpuna, pa ova stranica ne može potvrditi da radi. Pritisnite Osvježi za novi pokušaj."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Spremljene postavke nije bilo moguće pročitati. Prikazuju se zadane postavke."
+  },
+  "backupPassphraseLabel": {
+    "message": "Zaporka"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Odaberite zaporku za šifriranje ove sigurnosne kopije. FitShield je ne može povratiti. Ako je izgubite, sigurnosna kopija neće se moći otvoriti."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Ova je sigurnosna kopija šifrirana. Unesite njezinu zaporku."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Unesite zaporku."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pogrešna zaporka ili je datoteka oštećena. Ništa nije promijenjeno."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ta je šifrirana sigurnosna kopija oštećena. Ništa nije promijenjeno."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Tu je šifriranu sigurnosnu kopiju izradila druga verzija FitShielda. Ažurirajte FitShield pa pokušajte ponovno."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifriranje ovdje nije dostupno."
+  },
+  "backupEncryptToggle": {
+    "message": "Šifriraj ovu sigurnosnu kopiju zaporkom"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potvrdite zaporku"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dvije zaporke se ne podudaraju."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ta zaporka sadrži znak koji se ne može kodirati. Upotrijebite drugu zaporku."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nije zabilježeno na ovom uređaju"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiraj sažetak"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Sažetak nije moguće kopirati. Odaberite brojke iznad i kopirajte ih."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ je na vašem vlastitom popisu blokiranja, pa bi FitShield prikazao stranicu blokiranja."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ je na popisu blokiranja, ali je FitShield isključen, pa bi se otvorio normalno."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ je na popisu blokiranja, ali je izvan vaših sati blokiranja, pa bi se otvorio normalno."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ ima privremenu propusnicu do $2, pa bi se do tada otvorio normalno."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ ima privremenu propusnicu, pa bi se dok propusnica traje otvorio normalno."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ je na popisu blokiranja, ali je cijela njegova skupina isključena u Postavkama, pa bi se otvorio normalno."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ je na popisu blokiranja, ali ste isključili to web-mjesto, pa bi se otvorilo normalno."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ nije adresa web-mjesta. Pokušajte s imenom poput example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ je IP adresa. FitShield blokira web-mjesta prema imenu, a ne prema IP adresi."
+  },
+  "customSitePublicSuffix": {
+    "message": "To je cijeli nastavak domene poput „.com“, što bi blokiralo previše toga. Unesite određeno web-mjesto, na primjer example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Najveća cijena koju FitShield čuva je $1, pa je spremljena ona."
+  },
+  "scheduleWindowDays": {
+    "message": "Prozor $1: dani"
+  },
+  "scheduleWindowStart": {
+    "message": "Prozor $1: vrijeme početka"
+  },
+  "scheduleWindowEnd": {
+    "message": "Prozor $1: vrijeme završetka"
   }
 }

@@ -1,5 +1,9 @@
 package com.usha.fitshield
 
+import java.time.Instant
+import java.time.ZoneId
+import java.time.zone.ZoneOffsetTransition
+import java.time.zone.ZoneRulesProvider
 import java.util.Calendar
 import java.util.TimeZone
 import kotlin.system.exitProcess
@@ -319,6 +323,31 @@ private fun passLimitChangeTests() {
             eq(a.limit, 3, "the limit in force is still 3")
             eq(PassLimitChange.applyRaw(a, "3", null, now + MIN)!!, st(3, 0), "back to 3 cancels the pending change")
         }
+        check("PassLimitChange: a Settings reset (both limit keys removed) replaces a held pending loosening with the defaults") {
+            val held = st(5, 30, PassLimitChange.Pending(8, 10, midnight))
+            val a = PassLimitChange.applyRaw(held, "0", null, now)!!
+            val b = PassLimitChange.applyRaw(a, null, "0", now)!!
+            eq(b, st(5, 30, PassLimitChange.Pending(0, 0, midnight)), "in force unchanged, pending is the defaults")
+        }
+        check("PassLimitChange: a reset with in-force 0/0 clears any pending record") {
+            val held = st(0, 0, PassLimitChange.Pending(3, 3, midnight))
+            val a = PassLimitChange.applyRaw(held, "0", null, now)!!
+            val b = PassLimitChange.applyRaw(a, null, "0", now)!!
+            eq(b, st(0, 0), "no pending record")
+        }
+        check("PassLimitChange: a factory reset (limit and cooldown 0/0 in one write) keeps the limits and holds the defaults until midnight") {
+            val a = PassLimitChange.applyRaw(st(3, 30), "0", "0", now)!!
+            eq(a, st(3, 30, PassLimitChange.Pending(0, 0, midnight)), "in force unchanged, defaults pending")
+            eq(PassLimitChange.applyRaw(a, "0", "0", now), a, "a second reset keeps the one pending record")
+            eq(PassLimitChange.settle(a, midnight), st(0, 0), "the defaults take effect at midnight")
+            eq(PassLimitChange.applyRaw(st(0, 0), "0", "0", now), st(0, 0), "nothing in force: no pending record")
+            eq(PassLimitChange.applyRaw(st(3, 30, PassLimitChange.Pending(0, 0, now - HOUR)), "0", "0", now), st(0, 0), "a due change settles first")
+        }
+        check("BackupSizes: plaintext keeps 2 MiB, an encrypted envelope may be 4 MiB") {
+            eq(BackupSizes.importByteCap(false), 2 * 1024 * 1024, "plaintext")
+            eq(BackupSizes.importByteCap(true), 4 * 1024 * 1024, "envelope")
+            yes(BackupSizes.importByteCap(true) == 2 * BackupSizes.MAX_IMPORT_BYTES, "envelope cap is twice the plaintext cap")
+        }
         check("PassLimitChange.limitLooser: 0 is the loosest and a first limit is never looser") {
             yes(PassLimitChange.limitLooser(3, 0), "3 -> 0")
             yes(PassLimitChange.limitLooser(3, 4), "3 -> 4")
@@ -473,6 +502,29 @@ private fun scheduleTests() {
     check("Schedule: start == end is the whole day, as the engine's windowActive reads it") {
         for (m in listOf(0, 359, 360, 1080, 1439)) yes(Schedule.withinWindow(true, "06:00", "06:00", m), "minute $m")
     }
+    // DST cases decided on the instant; expected values computed by the JS engine
+    // (evaluateSchedule) in a child process with TZ set to each zone.
+    check("Schedule.withinWindowAt: DST transitions match the engine on the instant") {
+        val cases = listOf(
+            Triple("America/New_York", "01:30-06:00", listOf(1793510400000L to false, 1793511600000L to true, 1793513400000L to true, 1793515200000L to true, 1793530740000L to true, 1793530800000L to false)),
+            Triple("America/New_York", "02:30-04:00", listOf(1772951400000L to false, 1772953140000L to false, 1772953200000L to true)),
+            Triple("America/New_York", "22:00-02:00", listOf(1793511000000L to true, 1793514600000L to true, 1793516400000L to false)),
+            Triple("Europe/London", "01:30-03:00", listOf(1792888800000L to true, 1792890600000L to true, 1792892400000L to true, 1792897200000L to false)),
+            Triple("Australia/Lord_Howe", "01:45-03:00", listOf(1775313600000L to false, 1775314200000L to true, 1775316000000L to true, 1775320200000L to false))
+        )
+        for ((zone, window, points) in cases) {
+            val (start, end) = window.split("-")
+            for ((ms, expected) in points) {
+                eq(Schedule.withinWindowAt(true, start, end, ms, java.time.ZoneId.of(zone)), expected, "$zone $window at $ms")
+            }
+        }
+    }
+    check("Schedule.momentAt: a repeated wall time resolves to its first or last occurrence") {
+        val ny = java.time.ZoneId.of("America/New_York")
+        val day = java.time.LocalDate.of(2026, 11, 1)
+        eq(Schedule.momentAt(ny, day, 90, false), 1793511000000L, "01:30 first (EDT)")
+        eq(Schedule.momentAt(ny, day, 90, true), 1793514600000L, "01:30 last (EST)")
+    }
     check("Schedule: a malformed window fails toward blocking, never toward off") {
         yes(Schedule.withinWindow(true, "bogus", "23:00", at(3, 0)), "bad start")
         yes(Schedule.withinWindow(true, "18:00", "24:00", at(3, 0)), "bad end")
@@ -502,13 +554,38 @@ private fun breakerFixTests() {
         eq(PassLimitChange.clampNumber(-3L, 20), 0, "negative")
         eq(PassLimitChange.clampNumber(Double.NaN, 20), 0, "NaN")
     }
+    check("PassLimitChange: an out-of-range limit in force reads clamped, as core's passLimitPair") {
+        val out = PassLimitChange.applyRaw(PassLimitChange.State(21, 300, null), null, "60", 1_000L)!!
+        eq(out.limit, 20, "limit 21 clamps to 20")
+        eq(out.cooldown, 300.coerceAtMost(PassLimit.MAX_COOLDOWN_MINUTES), "cooldown clamps to 240")
+        // 60 is below the clamped 240 in force, so it is a loosening: held to midnight.
+        val p = out.pending
+        eq(p != null, true, "the lower cooldown is held, not applied")
+        eq("${p!!.limit},${p.cooldown},${p.effectiveAt}", "20,60,${PassLimit.localMidnight(1_000L, 1)}", "held at the clamped limit, until the next local midnight")
+    }
+    check("PassLimitChange: an out-of-range limit in force does not keep a pending change alive") {
+        val p = PassLimitChange.pendingFrom(20.0, 20.0, -1.0, 4_102_444_800_000L)
+        val out = PassLimitChange.applyRaw(PassLimitChange.State(21, 0, p), null, "1000000000000000", 4_102_444_800_000L)!!
+        eq("${out.limit},${out.cooldown},${out.pending}", "20,240,null", "pending (20,240) equals in force (20,240), so it is dropped")
+    }
+    check("PassLimitChange: a fractional effectiveAt below 1 is already due, not 'missing'") {
+        val p = PassLimitChange.pendingFrom(4294967296.0, 25.0, 0.5, 0L)!!
+        eq(p.effectiveAt, 0L, "floor(0.5) = 0, as core's Math.floor")
+        val out = PassLimitChange.applyRaw(PassLimitChange.State(17, 68, p), "-1000000000000", "-1000000000000", 0L)!!
+        eq(out.limit, 20, "pending limit settled and clamped")
+        eq(out.cooldown, 25, "pending cooldown settled")
+    }
     check("Schedule: parseMinutes accepts only core's TIME_PATTERN shapes") {
         eq(Schedule.parseMinutes("7:05"), 425, "7:05")
         eq(Schedule.parseMinutes("07:05"), 425, "07:05")
         eq(Schedule.parseMinutes("23:59"), 1439, "23:59")
-        listOf("7:5", "+7:+5", "-0:-0", "07:005", "7:+5", "24:00", "7:60", "007:05", "7:05\n", "").forEach {
+        listOf("7:5", "+7:+5", "-0:-0", "07:005", "7:+5", "24:00", "7:60", "007:05", "7:05:", "").forEach {
             yes(Schedule.parseMinutes(it) == null, "rejects '$it'")
         }
+        // core trims before matching (String.trim), so surrounding whitespace is accepted.
+        eq(Schedule.parseMinutes("7:05\n"), 425, "trailing newline")
+        eq(Schedule.parseMinutes("\u00a07:05\u3000"), 425, "no-break space and ideographic space")
+        yes(Schedule.parseMinutes("\u180e7:05") == null, "U+180E is not whitespace to ES2016+")
         yes(Schedule.withinWindow(true, "7:5", "23:00", 180), "malformed keeps blocking")
     }
 }
@@ -543,15 +620,451 @@ private fun foregroundRecheckTests() {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Cross-engine parity: replays tools/gen-logic-parity.js's fixture (the JS engine's
+// answers) against the Kotlin functions. Format and input mappings are documented
+// there. A case that fails is named by fixture line number and its input.
+// ---------------------------------------------------------------------------
+
+private fun unescapeField(s: String): String {
+    if (s.indexOf('\\') < 0) return s
+    val sb = StringBuilder()
+    var i = 0
+    while (i < s.length) {
+        val c = s[i]
+        if (c != '\\') { sb.append(c); i++; continue }
+        when (val n = s[i + 1]) {
+            '\\' -> { sb.append('\\'); i += 2 }
+            't' -> { sb.append('\t'); i += 2 }
+            'n' -> { sb.append('\n'); i += 2 }
+            'r' -> { sb.append('\r'); i += 2 }
+            'u' -> { sb.append(s.substring(i + 2, i + 6).toInt(16).toChar()); i += 6 }
+            else -> throw AssertionError("bad escape \\$n in fixture")
+        }
+    }
+    return sb.toString()
+}
+
+private fun ledgerFrom(field: String): List<Any?> =
+    if (field == "-") emptyList() else field.split(",").map {
+        when (it) {
+            "!str" -> "123"
+            "!null" -> null
+            "!bool" -> true
+            "!obj" -> emptyMap<String, Any>()
+            else -> it.toDouble()
+        }
+    }
+
+// SCHED_WINDOW_AT rows are the JS engine's answers under the GENERATOR's tzdata (Node's ICU),
+// while Kotlin answers under the JVM's tzdb. When the two disagree about a zone's UTC-offset
+// transitions, a row mismatch no longer separates a logic bug from a rules difference, so
+// the TZ_RULES fingerprint row (the generator's transitions for that zone) is compared with
+// the JVM's own first. Equal transitions: every row of the zone must agree, exactly as
+// strict as before. Different transitions: that zone's rows are skipped with a notice and
+// not counted as passes. Only zones listed here may diverge, and at most one of them at a
+// time; anything else fails. Havana is listed because Cuba changes its DST rules often and
+// JDK point releases ship tzdata at different dates (a CI Temurin 17.0.21 run disagreed
+// with the generating JDK's 2026b on 30 Havana rows around the November fall-back). The
+// CI JDK's actual Cuba rules were not determined; the notice printed on a diverging run
+// names the exact transitions. An entry for a zone that is not in the fixture is stale.
+private val PARITY_MAY_DIVERGE = setOf("America/Havana")
+
+/** The JVM's offset transitions of [zone] in (fromMs, toMs), in the TZ_RULES row format. */
+private fun jvmTransitions(zone: String, fromMs: Long, toMs: Long): String {
+    val rules = ZoneId.of(zone).rules
+    val out = ArrayList<String>()
+    var t: ZoneOffsetTransition? = rules.nextTransition(Instant.ofEpochMilli(fromMs))
+    while (t != null && t.instant.toEpochMilli() < toMs) {
+        out.add("${t.instant.toEpochMilli()}:${t.offsetBefore.totalSeconds / 60}:${t.offsetAfter.totalSeconds / 60}")
+        t = rules.nextTransition(t.instant)
+    }
+    return if (out.isEmpty()) "-" else out.joinToString(",")
+}
+
+private fun parityTests() {
+    val stream = Schedule::class.java.classLoader.getResourceAsStream("parity-cases.txt")
+        ?: run { check("parity: parity-cases.txt is on the :logic classpath") { yes(false, "resource missing; run npm run gen:parity") }; return }
+    val raw = stream.bufferedReader(Charsets.UTF_8).use { it.readLines() }
+    val expectedCounts = HashMap<String, Int>()
+    val cases = HashMap<String, MutableList<Pair<Int, List<String>>>>()
+    raw.forEachIndexed { idx, line ->
+        if (line.startsWith("# count ")) {
+            val p = line.split(" ")
+            expectedCounts[p[2]] = p[3].toInt()
+        } else if (line.isNotEmpty() && !line.startsWith("#")) {
+            val f = line.split("\t")
+            cases.getOrPut(f[0]) { ArrayList() }.add((idx + 1) to f)
+        }
+    }
+
+    // Replays every case of one kind; collects every failure so one run names them all.
+    // `skip` names rows left out of the comparison (never counted as passes).
+    var skippedRows = 0
+    fun replay(kind: String, skip: (List<String>) -> Boolean = { false }, body: (List<String>) -> String?) {
+        check("parity $kind: Kotlin matches the JS engine on every fixture case") {
+            val list = cases[kind] ?: emptyList()
+            eq(list.size, expectedCounts[kind] ?: -1, "fixture case count for $kind")
+            yes(list.isNotEmpty(), "no $kind cases")
+            val bad = ArrayList<String>()
+            for ((lineNo, f) in list) {
+                if (skip(f)) { skippedRows++; continue }
+                val msg = try { body(f) } catch (t: Throwable) { "threw ${t.javaClass.simpleName}: ${t.message}" }
+                if (msg != null) bad.add("line $lineNo [${f.drop(1).take(8).joinToString(" | ")}]: $msg")
+            }
+            if (bad.isNotEmpty()) {
+                throw AssertionError("${bad.size} of ${list.size} disagree; first ones:\n    " + bad.take(8).joinToString("\n    "))
+            }
+        }
+    }
+
+    // Fingerprints first: which zones' SCHED_WINDOW_AT rows are comparable under this JVM's tzdb.
+    val divergent = LinkedHashMap<String, String>() // zone -> notice
+    val atZones = (cases["SCHED_WINDOW_AT"] ?: emptyList()).map { it.second[1] }.toSortedSet()
+    check("parity TZ_RULES: the JVM's tzdb agrees with the generator's, or only an allowed zone differs") {
+        val rows = cases["TZ_RULES"] ?: emptyList()
+        eq(rows.size, expectedCounts["TZ_RULES"] ?: -1, "fixture case count for TZ_RULES")
+        yes(rows.isNotEmpty(), "TZ_RULES fingerprint rows are missing; run npm run gen:parity")
+        val fingerprinted = rows.map { it.second[1] }.toSortedSet()
+        eq(fingerprinted, atZones, "every SCHED_WINDOW_AT zone has exactly one TZ_RULES row")
+        eq(rows.size, fingerprinted.size, "no zone has two TZ_RULES rows")
+        val stale = PARITY_MAY_DIVERGE.filter { it !in fingerprinted }
+        yes(stale.isEmpty(), "PARITY_MAY_DIVERGE lists $stale, which the fixture does not cover (stale allowance)")
+        for ((_, f) in rows) {
+            val zone = f[1]
+            val mine = jvmTransitions(zone, f[3].toLong(), f[4].toLong())
+            if (mine != f[5]) {
+                val version = try { ZoneRulesProvider.getVersions(zone).lastKey() } catch (t: Exception) { "unknown" }
+                divergent[zone] = "tzdata mismatch for $zone: generator tzdata ${f[2]} has [${f[5]}], JVM tzdb $version has [$mine]"
+            }
+        }
+        divergent.values.forEach { println("  # NOTICE ${it}; this zone's SCHED_WINDOW_AT rows are skipped, not passed") }
+        val jvmVersion = try { ZoneRulesProvider.getVersions("UTC").lastKey() } catch (t: Exception) { "unknown" }
+        println("  # parity tzdata: JVM tzdb $jvmVersion, generator ${rows.map { it.second[2] }.toSortedSet().joinToString("/")}, diverging zones: ${divergent.keys}")
+        val notAllowed = divergent.keys.filter { it !in PARITY_MAY_DIVERGE }
+        yes(notAllowed.isEmpty(), "zones whose tz rules changed without being allowed to: $notAllowed")
+        yes(divergent.size <= 1, "more than one zone diverges (${divergent.keys}); that is a logic or fixture problem, not one rules change")
+    }
+    // Zones that diverge but may not (or more than one) are still compared strictly below.
+    val skippedZones: Set<String> =
+        if (divergent.size <= 1 && divergent.keys.all { it in PARITY_MAY_DIVERGE }) divergent.keys else emptySet()
+
+    replay("SCHED_PARSE") { f ->
+        val got = Schedule.parseMinutes(unescapeField(f[1]))?.toString() ?: "null"
+        if (got == f[2]) null else "Kotlin $got, JS ${f[2]}"
+    }
+    replay("SCHED_WINDOW") { f ->
+        val got = if (Schedule.withinWindow(f[1] == "1", unescapeField(f[2]), unescapeField(f[3]), f[4].toInt())) "1" else "0"
+        if (got == f[5]) null else "Kotlin $got, JS ${f[5]}"
+    }
+    replay("SCHED_WINDOW_AT", skip = { f -> f[1] in skippedZones }) { f ->
+        val got = if (Schedule.withinWindowAt(true, unescapeField(f[2]), unescapeField(f[3]), f[4].toLong(), java.time.ZoneId.of(f[1]))) "1" else "0"
+        if (got == f[5]) null else "Kotlin $got, JS ${f[5]}"
+    }
+    if (skippedRows > 0) println("  # parity SCHED_WINDOW_AT: $skippedRows rows of $skippedZones skipped (tzdata differs); not counted as passes")
+    replay("SETTINGS_TIME") { f ->
+        val got = if (SettingsRules.isTime(unescapeField(f[1]))) "1" else "0"
+        if (got == f[2]) null else "Kotlin $got, JS ${f[2]}"
+    }
+    replay("CLAMP_INT") { f ->
+        val got = SettingsRules.clampInt(f[3].toDouble(), f[1].toDouble(), f[2].toDouble())?.toString() ?: "null"
+        if (got == f[4]) null else "Kotlin $got, JS ${f[4]}"
+    }
+    replay("PASS_EVAL") { f ->
+        var msg: String? = null
+        withZone(f[1]) {
+            val now = f[4].toLong()
+            val v = PassLimit.evaluate(
+                PassLimit.parseValues(ledgerFrom(f[5])),
+                PassLimitChange.storedInt(f[2], PassLimit.MAX_DAILY_LIMIT),
+                PassLimitChange.storedInt(f[3], PassLimit.MAX_COOLDOWN_MINUTES), now
+            )
+            val got = listOf(if (v.ok) "1" else "0", v.reason.ifEmpty { "-" }, v.resetsAt, v.availableAt, v.used, v.left, v.nextAt).joinToString("\t")
+            val want = f.subList(6, 13).joinToString("\t")
+            if (got != want) msg = "Kotlin [$got], JS [$want] (ok, reason, resetsAt, availableAt, used, left, nextAt)"
+        }
+        msg
+    }
+    replay("PASS_APPEND") { f ->
+        var msg: String? = null
+        withZone(f[1]) {
+            val got = PassLimit.append(PassLimit.parseValues(ledgerFrom(f[3])), f[2].toLong()).joinToString(",").ifEmpty { "-" }
+            if (got != f[4]) msg = "Kotlin [$got], JS [${f[4]}]"
+        }
+        msg
+    }
+    replay("PASS_REQUEST") { f ->
+        var msg: String? = null
+        withZone(f[1]) {
+            val now = f[2].toLong()
+            fun pv(t: String): Any? = when (t) { "-" -> null; "!str" -> "x"; else -> t.toDouble() }
+            val state = PassLimitChange.State(f[3].toInt(), f[4].toInt(), PassLimitChange.pendingFrom(pv(f[5]), pv(f[6]), pv(f[7]), now))
+            val out = PassLimitChange.applyRaw(state, f[8].takeIf { it != "-" }, f[9].takeIf { it != "-" }, now)
+            val got = if (out == null) "rejected" else listOf(
+                out.limit, out.cooldown,
+                out.pending?.let { "${it.limit},${it.cooldown},${it.effectiveAt}" } ?: "-"
+            ).joinToString("\t")
+            val want = f.subList(10, 13).joinToString("\t")
+            if (got != want) msg = "Kotlin [$got], JS [$want] (limit, cooldown, pending)"
+        }
+        msg
+    }
+}
+
+private fun crossPlatformTests() {
+    val all = listOf(0, 1, 2, 3, 4, 5, 6)
+    fun w(days: List<Int>?, s: String?, e: String?) = CrossPlatformImport.Window(days, s, e)
+    check("CrossPlatform: one daily window maps exactly") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(all, "19:30", "02:00"))),
+            CrossPlatformImport.Flat(true, "19:30", "02:00", true))
+    }
+    check("CrossPlatform: a window with no days means every day, times are zero-padded") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(null, "9:05", "17:00"))),
+            CrossPlatformImport.Flat(true, "09:05", "17:00", true))
+    }
+    check("CrossPlatform: two windows are not carried and fail toward blocking all day") {
+        val f = CrossPlatformImport.scheduleToFlat("windows", listOf(w(all, "11:00", "14:00"), w(all, "18:00", "22:00")))
+        eq(f, CrossPlatformImport.Flat(false, null, null, false))
+    }
+    check("CrossPlatform: a weekdays-only window is not carried") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(listOf(1, 2, 3, 4, 5), "18:00", "23:00"))).carried, false)
+    }
+    check("CrossPlatform: always mode is exact and keeps a lone daily window's hours") {
+        eq(CrossPlatformImport.scheduleToFlat("always", listOf(w(all, "20:00", "23:00"))),
+            CrossPlatformImport.Flat(false, "20:00", "23:00", true))
+        eq(CrossPlatformImport.scheduleToFlat("always", emptyList()), CrossPlatformImport.Flat(false, null, null, true))
+    }
+    check("CrossPlatform: windows that do not parse are dropped like core, leaving always") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(all, "25:00", "23:00"), null)),
+            CrossPlatformImport.Flat(false, null, null, true))
+    }
+    check("CrossPlatform: out-of-range and duplicate days collapse like normalizeDays") {
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(listOf(0, 1, 2, 3, 4, 5, 6, 6, 9), "18:00", "23:00"))).carried, true)
+        eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(listOf(9), "18:00", "23:00"))).enabled, true)
+    }
+    check("CrossPlatform: theme maps hex colours and clamps radius") {
+        val m = CrossPlatformImport.themeColors("#101820", "rgb(1,2,3)", "#fff", null, 999.0)!!
+        eq(m["bg"], "#101820"); eq(m["text"], "#fff"); eq(m["radius"], 48L)
+        yes(!m.containsKey("panel") && !m.containsKey("accent"), "non-hex colours are dropped")
+    }
+    check("CrossPlatform: theme without a hex background is not carried") {
+        eq(CrossPlatformImport.themeColors("rgb(1,2,3)", "#fff", "#000", "#123", 10.0), null)
+        eq(CrossPlatformImport.themeColors(null, null, null, null, null), null)
+    }
+}
+
+private fun unlockLatchTests() {
+    val ok = { r: String -> r.startsWith("ok") }
+    check("UnlockLatch: a second call returns the first grant without granting again") {
+        val l = UnlockLatch(); var spent = 0
+        val a = l.once(ok) { spent++; "ok1" }
+        val b = l.once(ok) { spent++; "ok2" }
+        eq(a, "ok1"); eq(b, "ok1"); eq(spent, 1, "passes spent")
+    }
+    check("UnlockLatch: a refusal is not latched and spends nothing") {
+        val l = UnlockLatch(); var calls = 0
+        eq(l.once(ok) { calls++; "no" }, "no")
+        yes(!l.isGranted(), "refusal must not latch")
+        eq(l.once(ok) { calls++; "ok" }, "ok")
+        eq(l.once(ok) { calls++; "ok-again" }, "ok")
+        eq(calls, 2, "grant attempts")
+    }
+    check("UnlockLatch: reset opens the latch for a new block event") {
+        val l = UnlockLatch()
+        l.once(ok) { "ok1" }; l.reset()
+        eq(l.once(ok) { "ok2" }, "ok2")
+    }
+    check("UnlockLatch: snapshot/restore survives recreation") {
+        val a = UnlockLatch(); a.once(ok) { "ok1" }
+        val b = UnlockLatch(); b.restore(a.snapshot())
+        var spent = 0
+        eq(b.once(ok) { spent++; "ok2" }, "ok1"); eq(spent, 0, "passes spent")
+        val c = UnlockLatch(); c.restore(null)
+        yes(!c.isGranted(), "null snapshot restores nothing")
+    }
+}
+
+private fun round21Tests() {
+    check("boolOf default true fails closed: only a clear false turns it off") {
+        for (raw in listOf<String?>(null, "1", "yes", "banana", "", "null", "true", "\"true\""))
+            yes(boolOf(raw, true), "default true, raw=$raw")
+        for (raw in listOf("false", "\"false\"", " FALSE ", "\" false\""))
+            yes(!boolOf(raw, true), "default true, raw=$raw")
+    }
+    check("boolOf default false is strict: only a clear true turns it on") {
+        for (raw in listOf("true", "\"true\"", " TRUE "))
+            yes(boolOf(raw, false), "default false, raw=$raw")
+        for (raw in listOf<String?>(null, "1", "yes", "false", "", "banana"))
+            yes(!boolOf(raw, false), "default false, raw=$raw")
+    }
+    check("boolOf agrees with the shared JS table (test/helpers/bool-of-table.js) for both defaults") {
+        val raws = listOf<String?>("1", "yes", "", "null", "banana", "0", "\"false\"", " FALSE ", "false", "\" false\"",
+            "true", "\"true\"", " TRUE ", null)
+        // expected: default true -> not "false"; default false -> only "true" (quotes/space/case ignored)
+        val onTrue = listOf(true, true, true, true, true, true, false, false, false, false, true, true, true, true)
+        val onFalse = listOf(false, false, false, false, false, false, false, false, false, false, true, true, true, false)
+        raws.forEachIndexed { i, r ->
+            eq(boolOf(r, true), onTrue[i], "default true, raw=$r")
+            eq(boolOf(r, false), onFalse[i], "default false, raw=$r")
+        }
+    }
+    check("UnlockRules.withinGrant cannot overflow and holds the 240 minute cap") {
+        val now = 1_700_000_000_000L
+        yes(!UnlockRules.withinGrant(Long.MAX_VALUE, -1L), "MAX expiry, now -1")
+        yes(!UnlockRules.withinGrant(Long.MAX_VALUE, Long.MIN_VALUE), "MAX expiry, now MIN")
+        yes(UnlockRules.withinGrant(now + 1, now), "now+1")
+        yes(UnlockRules.withinGrant(now + UnlockRules.MAX_UNLOCK_MS, now), "exactly the cap")
+        yes(!UnlockRules.withinGrant(now + UnlockRules.MAX_UNLOCK_MS + 1, now), "one over the cap")
+        yes(!UnlockRules.withinGrant(now, now), "expiring this instant")
+        yes(!UnlockRules.withinGrant(5L, Long.MAX_VALUE), "now = MAX")
+        yes(!UnlockRules.withinGrant(Long.MAX_VALUE, Long.MAX_VALUE), "both MAX")
+    }
+    check("isUnlocked reads a hostile Long.MAX_VALUE expiry with a negative clock as locked") {
+        yes(!UnlockRules.isUnlocked(Long.MAX_VALUE, -5L, null, "c1", 0L), "hostile record")
+    }
+    check("ForegroundRecheck.nextDelayMs ignores a hostile unlock expiry (both overloads)") {
+        // No schedule: nothing to wait for.
+        eq(ForegroundRecheck.nextDelayMs(Long.MAX_VALUE, -5L, false, "22:00", "06:00", 0, 0L), null, "minutes overload, no schedule")
+        eq(ForegroundRecheck.nextDelayMs(Long.MAX_VALUE, -5L, false, "22:00", "06:00", java.time.ZoneOffset.UTC), null, "instant overload, no schedule")
+        // With a schedule the delay is bounded by the schedule, never by the wrapped expiry.
+        val max = ForegroundRecheck.MAX_DELAY_MS
+        val a = ForegroundRecheck.nextDelayMs(Long.MAX_VALUE, -5L, true, "22:00", "06:00", 12 * 60, 0L)
+        yes(a == null || a in ForegroundRecheck.MIN_DELAY_MS..max, "minutes overload bounded: $a")
+        val b = ForegroundRecheck.nextDelayMs(Long.MAX_VALUE, -5L, true, "22:00", "06:00", java.time.ZoneOffset.UTC)
+        yes(b == null || b in ForegroundRecheck.MIN_DELAY_MS..max, "instant overload bounded: $b")
+    }
+}
+
+private fun backupCryptoTests() {
+    // Vector produced by extension/backup.js exportEncrypted (see test/backup-encrypted.test.js).
+    val fixture = "{\"format\":\"fitshield-backup-encrypted\",\"v\":1,\"kdf\":{\"name\":\"PBKDF2-SHA256\",\"iterations\":100000,\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"},\"cipher\":{\"name\":\"AES-GCM-256\",\"iv\":\"ZGVmZ2hpamtsbW5v\"},\"data\":\"L3zyIwwxmwhWxBz+iufjnvXB9BH4tCs=\"}"
+    val salt = ByteArray(16) { it.toByte() }
+    val iv = ByteArray(12) { (100 + it).toByte() }
+    check("backup crypto: same inputs reproduce the extension envelope byte for byte") {
+        yes(BackupCrypto.encrypt("{\"a\":1}", "correct horse", 100_000, salt, iv) == fixture, "envelope differs from the JS vector")
+    }
+    check("backup crypto: blank and lone-surrogate passphrases match the JS lists") {
+        val blank = listOf(0x9, 0xD, 0x1C, 0x1F, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2007, 0x200A, 0x2028, 0x202F, 0x205F, 0x3000, 0xFEFF)
+        val notBlank = listOf(0x0, 0x1B, 0x21, 0x180E, 0x200B, 0x2060, 0x3001, 0xFFFE)
+        blank.forEach { yes(BackupCrypto.isBlankPassphrase(it.toChar().toString()), "U+" + it.toString(16) + " blank") }
+        notBlank.forEach { yes(!BackupCrypto.isBlankPassphrase(it.toChar().toString()), "U+" + it.toString(16) + " not blank") }
+        yes(BackupCrypto.hasLoneSurrogate("a\uD800b") && BackupCrypto.hasLoneSurrogate("\uDFFF") && BackupCrypto.hasLoneSurrogate("\uD800"), "lone")
+        yes(!BackupCrypto.hasLoneSurrogate("a\uD83D\uDD10b"), "valid pair is fine")
+    }
+    check("backup crypto: round trip and wrong passphrase") {
+        val enc = BackupCrypto.encrypt("{\"a\":1}", "pw one", 100_000, salt, iv)
+        val b64 = java.util.Base64.getDecoder()
+        val data = b64.decode(Regex("\"data\":\"([^\"]+)\"").find(enc)!!.groupValues[1])
+        val env = BackupCrypto.Envelope(100_000, salt, iv, data)
+        yes(BackupCrypto.decrypt(env, "pw one") == "{\"a\":1}", "round trip")
+        val code = try { BackupCrypto.decrypt(env, "pw two"); "none" } catch (e: BackupCrypto.CryptoException) { e.code }
+        yes(code == "wrongPassphraseOrCorrupt", "wrong passphrase code: $code")
+    }
+    check("backup crypto: a leading BOM is stripped once, as the extension does before detecting an envelope") {
+        yes(BackupCrypto.stripBom("\uFEFF{\"format\":1}") == "{\"format\":1}", "BOM stripped")
+        yes(BackupCrypto.stripBom("\uFEFF\uFEFFx") == "\uFEFFx", "only one BOM")
+        yes(BackupCrypto.stripBom("{}") == "{}" && BackupCrypto.stripBom("") == "", "no BOM is unchanged")
+    }
+    check("backup crypto: header rules map an unknown version, KDF or cipher to unsupportedVersion") {
+        yes(BackupCrypto.headerError(1.0, "PBKDF2-SHA256", "AES-GCM-256") == null, "known header")
+        yes(BackupCrypto.headerError(2.0, "PBKDF2-SHA256", "AES-GCM-256") == "unsupportedVersion", "v2")
+        yes(BackupCrypto.headerError(null, "PBKDF2-SHA256", "AES-GCM-256") == "unsupportedVersion", "missing v")
+        yes(BackupCrypto.headerError(1.0, "scrypt", "AES-GCM-256") == "unsupportedVersion", "kdf")
+        yes(BackupCrypto.headerError(1.0, "PBKDF2-SHA256", null) == "unsupportedVersion", "cipher")
+    }
+    check("backup crypto: passphraseError applies the blank then lone-surrogate rule before any derivation") {
+        yes(BackupCrypto.passphraseError("   ") == "passphraseEmpty", "blank")
+        yes(BackupCrypto.passphraseError("a\uD800") == "passphraseInvalid", "lone surrogate")
+        yes(BackupCrypto.passphraseError("correct horse") == null, "fine")
+    }
+    check("backup crypto: an iteration count above the cap is refused before key derivation") {
+        val env = BackupCrypto.Envelope(BackupCrypto.MAX_ITERATIONS + 1, salt, iv, ByteArray(32))
+        val t0 = System.nanoTime()
+        val code = try { BackupCrypto.decrypt(env, "pw"); "none" } catch (e: BackupCrypto.CryptoException) { e.code }
+        yes(code == "invalidEnvelope", "code: $code")
+        yes((System.nanoTime() - t0) < 2_000_000_000L, "must not spend time deriving a key")
+    }
+}
+
+private fun statsHistoryTests() {
+    val R = StatsHistoryRules
+    fun row(day: String, vararg kv: Pair<String, Any?>) = HashMap<String, Any?>(mapOf(*kv)).also { it["day"] = day }
+    check("history increment creates today's row with the four recorded events, no alternatives") {
+        val h = R.increment(emptyList(), "2026-12-24", "interruptions")
+        eq(h.size, 1, "rows")
+        eq(h[0].counts.keys.toList(), listOf("interruptions", "left", "continued", "passesUsed"), "keys")
+        eq(h[0].counts["interruptions"], 1L, "count")
+        val h2 = R.increment(h, "2026-12-24", "left")
+        eq(h2.size, 1, "same day merges"); eq(h2[0].counts["left"], 1L, "left")
+        yes(!h2[0].counts.containsKey("alternativesViewed"), "alternatives stay absent")
+    }
+    check("history rolls over to a new day and keeps rows sorted") {
+        var h = R.increment(emptyList(), "2026-12-24", "interruptions")
+        h = R.increment(h, "2026-12-23", "interruptions")
+        h = R.increment(h, "2026-12-25", "continued")
+        eq(h.map { it.day }, listOf("2026-12-23", "2026-12-24", "2026-12-25"), "sorted")
+    }
+    check("history is capped at MAX_HISTORY_DAYS (70) and a stale day does not evict a real one") {
+        eq(R.MAX_HISTORY_DAYS, 70, "cap")
+        var h = emptyList<StatsHistoryRules.Row>()
+        for (i in 0 until 80) h = R.increment(h, java.time.LocalDate.of(2026, 1, 1).plusDays(i.toLong()).toString(), "interruptions")
+        eq(h.size, 70, "size"); eq(h.first().day, java.time.LocalDate.of(2026, 1, 1).plusDays(10).toString(), "oldest dropped")
+        eq(R.increment(h, "2025-01-01", "left").map { it.day }, h.map { it.day }, "stale ignored")
+    }
+    check("history sanitize drops junk without wiping good rows") {
+        eq(R.sanitize("nope").size, 0, "non-list")
+        val raw = listOf(
+            row("2026-12-24", "interruptions" to 3, "left" to -2, "continued" to Double.NaN, "passesUsed" to "4"),
+            row("2026-13-45", "interruptions" to 9), row("bad", "left" to 1), "x", null,
+            row("2026-12-24", "interruptions" to 2)
+        )
+        val s = R.sanitize(raw)
+        eq(s.size, 1, "one valid day")
+        eq(s[0].counts["interruptions"], 5L, "duplicates merge")
+        eq(s[0].counts["passesUsed"], 4L, "numeric string")
+        yes(!s[0].counts.containsKey("left") && !s[0].counts.containsKey("continued"), "negative and NaN dropped")
+        eq(R.sanitize(List(100) { row(java.time.LocalDate.of(2026, 1, 1).plusDays(it.toLong()).toString(), "left" to 1) }).size, 70, "cap")
+    }
+    check("history day key follows the device zone across a DST day") {
+        val ny = java.time.ZoneId.of("America/New_York")
+        val start = java.time.LocalDate.of(2026, 3, 8).atStartOfDay(ny)
+        eq(R.dayKey(start.toInstant().toEpochMilli(), ny), "2026-03-08", "midnight")
+        eq(R.dayKey(start.plusHours(23).toInstant().toEpochMilli() - 1, ny), "2026-03-08", "last ms of the 23 hour day")
+        eq(R.dayKey(start.plusHours(23).toInstant().toEpochMilli(), ny), "2026-03-09", "next day")
+        val fall = java.time.LocalDate.of(2026, 11, 1).atStartOfDay(ny)
+        eq(R.dayKey(fall.plusHours(24).toInstant().toEpochMilli(), ny), "2026-11-01", "25 hour day still the 1st")
+    }
+    check("history keeps future rows on write; only the read filter excludes them") {
+        val raw = listOf(row("2026-12-24", "left" to 1), row("2026-12-26", "left" to 2), row("2099-01-01", "left" to 9))
+        eq(R.sanitize(raw, "2026-12-25").map { it.day }, listOf("2026-12-24", "2026-12-26"), "read filter drops far future")
+        eq(R.sanitize(raw).size, 3, "write-side sanitize keeps all")
+        var h = emptyList<StatsHistoryRules.Row>()
+        for (i in 0 until 5) h = R.increment(h, java.time.LocalDate.of(2026, 6, 1).plusDays(i.toLong()).toString(), "interruptions")
+        val back = R.increment(h, "2025-06-01", "left")
+        yes(h.all { r -> back.any { it.day == r.day } }, "backward clock jump deletes nothing")
+        eq(back.size, 6, "new row added")
+    }
+    check("incrementAll bumps several fields of one row at once") {
+        val h = R.incrementAll(emptyList(), "2026-12-24", listOf("continued", "passesUsed"))
+        eq(h.size, 1, "rows"); eq(h[0].counts["continued"], 1L, "continued"); eq(h[0].counts["passesUsed"], 1L, "passesUsed")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
     passLimitChangeTests()
     unlockTests()
+    unlockLatchTests()
     settingsTests()
     scheduleTests()
+    crossPlatformTests()
     foregroundRecheckTests()
     breakerFixTests()
+    round21Tests()
+    backupCryptoTests()
+    statsHistoryTests()
+    parityTests()
     println("1..$total")
     println("# tests $total")
     println("# pass ${total - failures}")

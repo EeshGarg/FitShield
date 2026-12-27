@@ -12,6 +12,17 @@
 const t = (key, subs) =>
   (typeof FitShieldI18n !== "undefined" ? FitShieldI18n.t(key, subs) : key);
 
+// Time of day in the pinned UI language (like settings.js), else the browser's.
+function clockText(when) {
+  const options = { hour: "numeric", minute: "2-digit" };
+  try {
+    const language = String(FitShieldI18n.getLanguage() || "").replace(/_/g, "-");
+    return when.toLocaleTimeString(language || [], options);
+  } catch (error) {
+    return when.toLocaleTimeString([], options);
+  }
+}
+
 function minuteUnit(value) {
   return t(value === 1 ? "unitMinute" : "unitMinutes");
 }
@@ -168,7 +179,8 @@ function applyAccentContrast(root, theme) {
 }
 
 function applyTheme(theme = {}) {
-  const mergedTheme = buildTheme(theme);
+  // Render only the validated, readable theme; storage keeps what the user chose.
+  const mergedTheme = buildTheme(core.normalizeTheme(theme));
   const root = document.documentElement;
 
   root.style.setProperty("--bg", mergedTheme.bg);
@@ -208,7 +220,10 @@ async function loadTheme() {
 // time. The rollover is the same arithmetic in both directions, so a 90-second
 // pause still reads "1m 30s" and a 30-second one still reads "30s".
 function formatTimeRemaining(ms) {
-  const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+  // NaN renders as 0s; Infinity and anything past a year are capped, so a
+  // corrupted expiry never prints "Infinityh" or scientific notation.
+  const capped = Number.isNaN(ms) ? 0 : Math.min(ms, 365 * 24 * 3600 * 1000);
+  const totalSeconds = Math.max(0, Math.ceil(capped / 1000));
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
@@ -235,8 +250,8 @@ function formatScheduleText(start, end) {
   endDate.setHours(endHour, endMinute, 0, 0);
 
   return t("scheduleRange", [
-    startDate.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-    endDate.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+    clockText(startDate),
+    clockText(endDate)
   ]);
 }
 
@@ -571,14 +586,24 @@ function ensureEndPassButton() {
   button.addEventListener("click", async () => {
     button.disabled = true;
 
+    let ended = false;
+
     try {
-      await chrome.runtime.sendMessage({ type: "revokeAllPasses" });
+      const response = await chrome.runtime.sendMessage({ type: "revokeAllPasses" });
+      ended = Boolean(response && response.ok);
     } catch (error) {
       console.error("Failed to end the temporary pass:", error);
     }
 
     button.disabled = false;
     await loadState();
+
+    if (!ended) {
+      showQuickAddResult(
+        tOr("saveFailedNotice", SAVE_FAILED_NOTICE),
+        "error"
+      );
+    }
   });
 
   status.parentNode.insertBefore(button, status.nextSibling);
@@ -675,6 +700,8 @@ const markMadeButton = document.getElementById("markMade");
 const dismissMadeButton = document.getElementById("dismissMade");
 const popupRecap = document.getElementById("popupRecap");
 const popupRecapGrid = document.getElementById("popupRecapGrid");
+const popupRecapCopy = document.getElementById("popupRecapCopy");
+const popupRecapNotice = document.getElementById("popupRecapNotice");
 
 // Counts only — no score, no streak, no ranking, no projection.
 const RECAP_FIGURES = [
@@ -699,17 +726,134 @@ function renderRecap(state) {
 
   popupRecapGrid.replaceChildren();
 
+  const totals = recap.totals && typeof recap.totals === "object" ? recap.totals : {};
   RECAP_FIGURES.forEach(([event, labelKey]) => {
     const label = document.createElement("dt");
     label.textContent = t(labelKey);
 
     const value = document.createElement("dd");
-    value.textContent = String(recap.totals[event] || 0);
+    const n = totals[event];
+    value.textContent = typeof n === "number" && Number.isFinite(n) && n >= 0
+      ? String(Math.floor(n))
+      : t("androidRecapNotRecorded") !== "androidRecapNotRecorded" && t("androidRecapNotRecorded")
+        ? t("androidRecapNotRecorded")
+        : "Not recorded on this device";
 
     popupRecapGrid.append(label, value);
   });
 
+  currentRecap = recap;
+  if (popupRecapNotice) {
+    popupRecapNotice.textContent = "";
+  }
   popupRecap.hidden = false;
+}
+
+// "Copy recap": the same plain text the Android app copies. A figure the engine
+// did not give us is reported as not recorded, never as a zero. The extension
+// records every figure, so in practice each line carries a number.
+let currentRecap = null;
+
+function recapLabel(key, fallback) {
+  const text = t(key);
+  return text && text !== key ? text : fallback;
+}
+
+function buildRecapText(recap, translate) {
+  const say = translate || recapLabel;
+  const lines = [say("popupRecapTitle", "Last 7 days") + (recap && recap.from && recap.to ? ` (${recap.from} \u2013 ${recap.to})` : "")];
+  const fallbacks = {
+    recapInterrupted: "Ordering pages interrupted",
+    recapLeft: "Times you left",
+    recapContinued: "Times you continued",
+    recapSelected: "Alternatives you chose",
+    recapMade: "Alternatives you marked as made"
+  };
+  const totals = recap && recap.totals && typeof recap.totals === "object" ? recap.totals : {};
+  RECAP_FIGURES.forEach(([event, labelKey]) => {
+    const n = totals[event];
+    const value = typeof n === "number" && Number.isFinite(n) && n >= 0
+      ? String(Math.floor(n))
+      : say("androidRecapNotRecorded", "Not recorded on this device");
+    lines.push(say(labelKey, fallbacks[labelKey]) + ": " + value);
+  });
+  return lines.join("\n");
+}
+
+const CLIPBOARD_DEADLINE_MS = 2000;
+
+function clipboardDeadline(promise) {
+  if (typeof setTimeout !== "function") {
+    return promise;
+  }
+  // A clipboard promise that never settles must not hang the button.
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("clipboard timeout")), CLIPBOARD_DEADLINE_MS);
+    promise.then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (error) => { clearTimeout(timer); reject(error); }
+    );
+  });
+}
+
+async function writeClipboardText(text, nav, doc) {
+  try {
+    if (nav && nav.clipboard && nav.clipboard.writeText) {
+      await clipboardDeadline(Promise.resolve(nav.clipboard.writeText(text)));
+      return true;
+    }
+  } catch (error) {
+    // fall through to the legacy path
+  }
+  let area = null;
+  try {
+    area = doc.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    doc.body.appendChild(area);
+    area.select();
+    return !!(doc.execCommand && doc.execCommand("copy"));
+  } catch (error) {
+    return false;
+  } finally {
+    try {
+      if (area) {
+        area.remove();
+      }
+    } catch (error) {
+      // already gone
+    }
+  }
+}
+
+let copyRecapSequence = 0;
+
+async function copyRecap() {
+  if (!currentRecap || !popupRecapNotice) {
+    return;
+  }
+  const mine = ++copyRecapSequence;
+  const ok = await writeClipboardText(buildRecapText(currentRecap), typeof navigator !== "undefined" ? navigator : null, document);
+  if (mine !== copyRecapSequence) {
+    return; // a newer click owns the notice
+  }
+  // Clear first, then set on the next tick, so the polite live region
+  // announces an identical message again.
+  popupRecapNotice.textContent = "";
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  if (mine !== copyRecapSequence) {
+    return;
+  }
+  popupRecapNotice.textContent = ok
+    ? recapLabel("reportCopied", "Copied. Nothing has been sent \u2014 paste it wherever you want to.")
+    : recapLabel("popupRecapCopyFailed", "Could not copy the recap. Select the figures above and copy them.");
+  popupRecapNotice.classList.toggle("is-error", !ok);
+}
+
+if (popupRecapCopy) {
+  popupRecapCopy.addEventListener("click", copyRecap);
 }
 
 /**
@@ -839,10 +983,15 @@ async function renderMadePrompt() {
   madePrompt.hidden = false;
 }
 
+// The worker owns pendingAlternatives; a page-side read-filter-write would race
+// its serialised chain, so the dismissal is a message.
 async function clearPending(id) {
-  const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
-  const pending = Array.isArray(pendingAlternatives) ? pendingAlternatives : [];
-  await chrome.storage.local.set({ pendingAlternatives: pending.filter((item) => item && item.id !== id) });
+  try {
+    await chrome.runtime.sendMessage({ type: "dismissAlternative", id });
+  } catch (error) {
+    console.error("Failed to dismiss the alternative:", error);
+  }
+  await loadState();
 }
 
 if (markMadeButton) {
@@ -875,6 +1024,10 @@ if (dismissMadeButton) {
 // is available. The popup grants nothing itself, so this is information only.
 let passLimitLineExpiresAt = 0;
 
+// Used only when the time to name is outside the Date range.
+const noTimeLimitSentence = () => tOrFallback("passLimitReachedNoTime", "You've used today's passes.", []);
+const noTimeCooldownSentence = () => tOrFallback("passCooldownActiveNoTime", "The next pass is not available yet.", []);
+
 function renderPassLimitLine(state) {
   const line = document.getElementById("passLimitLine");
   if (!line) {
@@ -892,10 +1045,14 @@ function renderPassLimitLine(state) {
     parts.push(tOrFallback("passesLeftToday", "$1 of $2 passes left today", [String(state.passesLeftToday), String(limit)]));
   }
   if (reason === "daily-limit" || reason === "cooldown") {
-    const at = new Date(Number(state.nextPassAt) || 0).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    const when = new Date(Number(state.nextPassAt) || 0);
+    // A clock beyond the Date range gives "Invalid Date": say the sentence without a time.
+    const at = Number.isNaN(when.getTime()) ? "" : clockText(when);
     parts.push(reason === "daily-limit"
-      ? tOrFallback("passLimitReached", "You've used today's passes. More are available at $1.", [at])
-      : tOrFallback("passCooldownActive", "Next pass available at $1.", [at]));
+      ? (at ? tOrFallback("passLimitReached", "You've used today's passes. More are available at $1.", [at])
+        : noTimeLimitSentence())
+      : (at ? tOrFallback("passCooldownActive", "Next pass available at $1.", [at])
+        : noTimeCooldownSentence()));
   }
 
   line.textContent = parts.join(" ");
@@ -910,7 +1067,26 @@ function tOrFallback(key, fallback, subs) {
   return fallback.replace(/\$([1-9])/g, (m, n) => (subs[Number(n) - 1] == null ? "" : String(subs[Number(n) - 1])));
 }
 
-function updateUI(state) {
+// A worker answer is data from another context: lists that are not arrays and
+// schedule times that are not "HH:MM" strings fall back to defaults instead of
+// throwing inside the render.
+function sanitizeState(state) {
+  const list = (value) => (Array.isArray(value) ? value : []);
+  const time = (value, fallback) => (typeof value === "string" && /^\d{1,2}:\d{2}$/.test(value) ? value : fallback);
+
+  return {
+    ...state,
+    deliverySites: list(state.deliverySites),
+    fastFoodSites: list(state.fastFoodSites),
+    customSites: list(state.customSites),
+    passes: list(state.passes),
+    scheduleStart: time(state.scheduleStart, DEFAULT_SCHEDULE_START),
+    scheduleEnd: time(state.scheduleEnd, DEFAULT_SCHEDULE_END)
+  };
+}
+
+function updateUI(rawState) {
+  const state = sanitizeState(rawState);
   latestState = state;
   renderPassLimitLine(state);
 
@@ -988,17 +1164,106 @@ function updateUI(state) {
   refreshStatusOnly(true);
 }
 
-async function loadState() {
-  const response = await chrome.runtime.sendMessage({ type: "getBlockState" });
+// Never rejects: a restarting worker must not turn into an unhandled rejection,
+// and must not be mistaken for a failed write by the callers that follow one.
+// Returns true when the worker answered with a state.
+const STATE_DEADLINE_MS = 3000;
+let stateRequestSeq = 0;
 
-  if (response?.ok) {
-    updateUI(response);
+async function loadState() {
+  const seq = (stateRequestSeq += 1);
+  let response = null;
+  let timer = null;
+
+  try {
+    // A worker that hangs (rather than rejecting) must still end in a sentence.
+    response = await Promise.race([
+      chrome.runtime.sendMessage({ type: "getBlockState" }),
+      new Promise((resolve) => { timer = setTimeout(() => resolve(null), STATE_DEADLINE_MS); })
+    ]);
+  } catch (error) {
+    response = null;
   }
+
+  clearTimeout(timer);
+
+  // A newer request has been issued since: its answer wins, this one is dropped.
+  if (seq !== stateRequestSeq) {
+    return Boolean(response && response.ok);
+  }
+
+  if (response && response.ok) {
+    try {
+      updateUI(response);
+      return true;
+    } catch (error) {
+      console.error("Could not render the state:", error);
+      await renderUnreachable();
+      return false;
+    }
+  }
+
+  if (!latestState) {
+    await renderUnreachable();
+  }
+
+  return false;
 }
 
-async function saveSettings(partialState) {
-  await chrome.storage.local.set(partialState);
+// The worker did not answer and nothing has ever rendered: say so, and show the
+// stored master switch instead of the HTML default (which reads OFF).
+async function renderUnreachable() {
+  try {
+    const stored = await chrome.storage.local.get(["enabled"]);
+
+    if (stored && typeof stored.enabled === "boolean") {
+      toggle.checked = stored.enabled;
+    }
+  } catch (error) {
+    // Storage unreadable too: the sentence below is still true.
+  }
+
+  status.textContent = tOr(
+    "diagWorkerDown",
+    "FitShield's background service is not responding, so nothing is being blocked."
+  );
+}
+
+// English until localization adds a "saveFailedNotice" message (no locale key yet).
+const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
+
+// A rejected write must not leave a control showing a state storage does not
+// hold: re-render from what is stored and say so in the existing live region.
+async function reportSaveFailure(error) {
+  console.error("Failed to save settings:", error);
+  try {
+    await loadState();
+  } catch (reloadError) {
+    // The worker is unreachable; the next tick repaints from the last state.
+  }
+  showQuickAddResult(tOr("saveFailedNotice", SAVE_FAILED_NOTICE), "error");
+}
+
+// `rethrow` lets a caller with its own error reporting (quick add) keep it.
+async function saveSettings(partialState, { rethrow = false } = {}) {
+  try {
+    await chrome.storage.local.set(partialState);
+  } catch (error) {
+    if (rethrow) {
+      throw error;
+    }
+    await reportSaveFailure(error);
+    return false;
+  }
+
   await loadState();
+  return true;
+}
+
+function saveLiveValue(partialState) {
+  Promise.resolve()
+    .then(() => chrome.storage.local.set(partialState))
+    .catch(reportSaveFailure);
 }
 
 function openSettings(path = "settings.html") {
@@ -1068,7 +1333,12 @@ async function quickAddSite() {
 
   if (!record) {
     quickAddInput.setAttribute("aria-invalid", "true");
-    showQuickAddResult(t("invalidUrlNotice"), "error");
+    showQuickAddResult(
+      FitShieldCore.parseCustomDomain(quickAddInput.value).reason === "public-suffix"
+        ? tOr("customSitePublicSuffix", "That is a whole domain ending like \".com\", which would block far too much. Enter a specific site such as example.com.")
+        : t("invalidUrlNotice"),
+      "error"
+    );
     quickAddInput.focus();
     return;
   }
@@ -1078,28 +1348,34 @@ async function quickAddSite() {
   quickAddButton.disabled = true;
 
   try {
-    const stored = await chrome.storage.local.get(["customSites", "customSitesEnabled"]);
-    const sites = FitShieldCore.normalizeCustomSites(stored.customSites).map((site) => ({ ...site }));
-    const existing = sites.find((site) => site.domain === record.domain);
+    const stored = await chrome.storage.local.get(["customSitesEnabled"]);
     const wasEnabled = stored.customSitesEnabled !== false;
+    // The worker applies the add as one serialised read-modify-write, so a Settings
+    // tab or a second popup cannot overwrite it with a stale whole-list write.
+    const reply = await chrome.runtime.sendMessage({ type: "addCustomSite", domain: record.domain });
 
-    if (!existing) {
-      const cap = FitShieldCore.MAX_CUSTOM_SITES;
-      if (sites.length >= cap) {
-        showQuickAddResult(
-          tOr("customSitesLimitReached", `You've reached the limit of ${cap} custom sites. Remove one to add another.`, [String(cap)]),
-          "error"
-        );
-        return;
+    if (!reply || !reply.ok) {
+      const error = reply && reply.error;
+      const cap = String(FitShieldCore.MAX_CUSTOM_SITES);
+      if (error === "public-suffix" || error === "invalid-domain") {
+        quickAddInput.setAttribute("aria-invalid", "true");
       }
-      sites.push({ domain: record.domain, enabled: true });
-    } else {
-      existing.enabled = true;
+      showQuickAddResult(
+        error === "limit" ? tOr("customSitesLimitReached", `You've reached the limit of ${cap} custom sites. Remove one to add another.`, [cap])
+          : error === "public-suffix" ? tOr("customSitePublicSuffix", "That is a whole domain ending like \".com\", which would block far too much. Enter a specific site such as example.com.")
+          : error === "invalid-domain" ? t("invalidUrlNotice")
+          : tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."),
+        "error"
+      );
+      if (!error) {
+        await loadState();
+      }
+      return;
     }
 
     // A site the user just added must actually block: make sure the custom
     // bucket is on, as the Custom sites switch beside it would show.
-    await saveSettings({ customSites: sites, customSitesEnabled: true });
+    await saveSettings({ customSitesEnabled: true }, { rethrow: true });
     customSitesEnabledInput.checked = true;
     quickAddInput.value = "";
 
@@ -1111,7 +1387,7 @@ async function quickAddSite() {
         [record.domain]
       );
     } else {
-      message = t(existing ? "alreadyOnBlocklist" : "addedToBlocklist", [record.domain]);
+      message = t(reply.existed ? "alreadyOnBlocklist" : "addedToBlocklist", [record.domain]);
     }
     showQuickAddResult(message, "ok");
   } catch (error) {
@@ -1119,6 +1395,7 @@ async function quickAddSite() {
       tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."),
       "error"
     );
+    await loadState();
   } finally {
     quickAddBusy = false;
     quickAddButton.disabled = false;
@@ -1161,7 +1438,16 @@ const FRICTION_VALUE_KEYS = Object.keys(core.frictionProfileValues("standard")).
 const frictionProfileFor = (values) => core.detectFrictionProfile(values);
 
 async function saveFrictionValues(partial) {
-  const stored = await chrome.storage.local.get(FRICTION_VALUE_KEYS);
+  let stored;
+
+  try {
+    stored = await chrome.storage.local.get(FRICTION_VALUE_KEYS);
+  } catch (error) {
+    // Say so and re-render from what is stored, which reverts the control.
+    await reportSaveFailure(error);
+    return;
+  }
+
   const next = { ...core.readSettings(stored), ...partial };
 
   await saveSettings({ ...partial, frictionProfile: frictionProfileFor(next) });
@@ -1174,7 +1460,7 @@ timerSlider.addEventListener("input", () => {
   const timerSeconds = normalizeTimerSeconds(timerSlider.value);
   timerSecondsInput.value = timerSeconds;
   setTimerDisplay(timerSeconds);
-  chrome.storage.local.set({ timerSeconds });
+  saveLiveValue({ timerSeconds });
 });
 
 timerSlider.addEventListener("change", async () => {
@@ -1193,7 +1479,7 @@ passDurationSlider.addEventListener("input", () => {
   const passDurationMinutes = normalizePassDurationMinutes(passDurationSlider.value);
   passDurationMinutesInput.value = passDurationMinutes;
   setPassDisplay(passDurationMinutes);
-  chrome.storage.local.set({ passDurationMinutes });
+  saveLiveValue({ passDurationMinutes });
 });
 
 passDurationSlider.addEventListener("change", async () => {
@@ -1255,7 +1541,10 @@ const i18nReady = (typeof FitShieldI18n !== "undefined" && FitShieldI18n.ready)
   ? FitShieldI18n.ready
   : Promise.resolve();
 
-i18nReady.then(loadState).then(renderMadePrompt);
+i18nReady.then(loadState).then(renderMadePrompt).catch((error) => {
+  console.error("Popup start-up failed:", error);
+  return renderUnreachable();
+}).catch(() => {});
 loadTheme();
 // Called with no argument on purpose: the ticker never forces a render past the
 // guard inside refreshStatusOnly, so an idle popup costs one comparison a second.

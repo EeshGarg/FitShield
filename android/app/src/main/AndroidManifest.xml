@@ -70,6 +70,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FitShield">
 
+        <!--
+          android:configChanges deliberately omits fontScale, locale and
+          layoutDirection. The page picks its language, direction and text size
+          when it loads; handling those changes in place would leave a stale
+          direction/font until a reload, so the system recreation (a reload) is
+          the one path that cannot show a stale UI. Saves are written through the
+          native bridge synchronously (SharedPreferences), so a reload does not
+          drop a persisted setting.
+        -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -130,6 +139,13 @@
           then a rotation put it back to 57s. Turning the phone should not reset
           the thing the user is waiting out. Handling these configurations here
           keeps the WebView alive; it reflows through CSS.
+
+          fontScale, locale and layoutDirection are deliberately NOT handled: the
+          page fixes its language, direction and text size at load, so in-place
+          handling would show a stale UI. They are rare system actions, so the
+          recreation they cause (a restarted countdown) is accepted; it is not a
+          way around the pause, since a restart only lengthens the wait. The
+          unlock latch survives recreation, so it cannot be used to double-grant.
         -->
         <activity
             android:name=".BlockActivity"
