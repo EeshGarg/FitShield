@@ -2686,7 +2686,7 @@
       // `undefined` and the matcher's hard allergen filter never ran. A user who
       // ticked "peanut" was still shown peanut recipes.
       avoidAllergens: normalizeAllergens(get("avoidAllergens")),
-      alternativeFavorites: normalizeIdList(get("alternativeFavorites"), 200),
+      alternativeFavorites: normalizeIdList(get("alternativeFavorites")).slice(-200),
       recentAlternatives: normalizeIdList(get("recentAlternatives"), MAX_RECENT_SHOWN),
       dismissedAlternatives: normalizeIdList(get("dismissedAlternatives"), MAX_DISMISSED),
       customAlternatives: normalizeCustomAlternatives(get("customAlternatives")),

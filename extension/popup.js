@@ -983,10 +983,15 @@ async function renderMadePrompt() {
   madePrompt.hidden = false;
 }
 
+// The worker owns pendingAlternatives; a page-side read-filter-write would race
+// its serialised chain, so the dismissal is a message.
 async function clearPending(id) {
-  const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
-  const pending = Array.isArray(pendingAlternatives) ? pendingAlternatives : [];
-  await chrome.storage.local.set({ pendingAlternatives: pending.filter((item) => item && item.id !== id) });
+  try {
+    await chrome.runtime.sendMessage({ type: "dismissAlternative", id });
+  } catch (error) {
+    console.error("Failed to dismiss the alternative:", error);
+  }
+  await loadState();
 }
 
 if (markMadeButton) {
