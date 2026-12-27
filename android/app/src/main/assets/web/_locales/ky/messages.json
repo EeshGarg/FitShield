@@ -1087,5 +1087,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Бул «.com» сыяктуу доменнин бүтүндөй аягы, ал өтө көп нерсени бөгөттөйт. example.com сыяктуу так сайтты киргизиңиз."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield сактай турган эң жогорку баа — $1, ошондуктан ошол сакталды."
   }
 }

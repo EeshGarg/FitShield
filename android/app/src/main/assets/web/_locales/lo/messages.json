@@ -1045,5 +1045,8 @@
   },
   "customSitePublicSuffix": {
     "message": "ນັ້ນແມ່ນສ່ວນທ້າຍໂດເມນທັງໝົດເຊັ່ນ “.com” ເຊິ່ງຈະບລັອກຫຼາຍເກີນໄປ. ໃສ່ເວັບໄຊສະເພາະເຊັ່ນ example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "ຄ່າໃຊ້ຈ່າຍສູງສຸດທີ່ FitShield ເກັບໄວ້ແມ່ນ $1, ສະນັ້ນຈຶ່ງບັນທຶກຈຳນວນນັ້ນ."
   }
 }

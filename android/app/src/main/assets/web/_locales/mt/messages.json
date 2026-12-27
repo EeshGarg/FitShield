@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Dik hija tmiem sħiħ ta' dominju bħal “.com”, li jimblokka wisq. Daħħal sit speċifiku bħal example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "L-ogħla spiża li FitShield iżomm hija $1, għalhekk dak hu l-ammont li ġie maħżun."
   }
 }

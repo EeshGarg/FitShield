@@ -829,5 +829,8 @@
   },
   "customSitePublicSuffix": {
     "message": "See on terve domeeni lõpp, näiteks „.com“, mis blokeeriks liiga palju. Sisestage konkreetne sait, näiteks example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Kõrgeim hind, mida FitShield salvestab, on $1, seega salvestati see."
   }
 }

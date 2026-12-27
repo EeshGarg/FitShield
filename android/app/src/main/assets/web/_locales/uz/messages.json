@@ -1090,5 +1090,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Bu “.com” kabi domenning butun oxiri bo‘lib, juda ko‘p narsani bloklab qo‘yadi. example.com kabi aniq saytni kiriting."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield saqlaydigan eng yuqori narx $1, shuning uchun aynan shu saqlandi."
   }
 }

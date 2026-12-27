@@ -1048,5 +1048,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Iku kabeh pungkasan domain kaya “.com”, sing bakal mblokir kakehan. Lebokna situs tartamtu kaya example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Biaya paling dhuwur sing disimpen FitShield yaiku $1, dadi kuwi sing disimpen."
   }
 }

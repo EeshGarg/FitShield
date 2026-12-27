@@ -901,5 +901,8 @@
   },
   "customSitePublicSuffix": {
     "message": "嗰個係成個網域結尾，例如「.com」，會封鎖得太多。請輸入特定網站，例如 example.com。"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield 保留嘅最高使費係 $1，所以已經儲存咗呢個數。"
   }
 }

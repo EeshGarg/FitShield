@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Is deireadh fearainn iomlán é sin cosúil le “.com”, a bhlocálfadh i bhfad an iomarca. Cuir isteach suíomh ar leith mar example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Is é $1 an costas is airde a choinníonn FitShield, mar sin sin an méid a sábháladh."
   }
 }

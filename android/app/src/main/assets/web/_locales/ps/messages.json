@@ -1042,5 +1042,8 @@
   },
   "customSitePublicSuffix": {
     "message": "دا د «.com» په څیر د ډومین بشپړ پای دی، چې ډېر ډېر به بلاک کړي. د example.com په څیر ځانګړی سایټ داخل کړئ."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "تر ټولو لوړ لګښت چې FitShield یې ساتي $1 دی، نو همدا خوندي شو."
   }
 }

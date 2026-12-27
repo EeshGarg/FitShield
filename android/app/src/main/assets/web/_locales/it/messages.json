@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Questa è un'intera terminazione di dominio come «.com», che bloccherebbe decisamente troppo. Inserisci un sito specifico, come example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Il costo più alto che FitShield conserva è $1, quindi è quello che è stato salvato."
   }
 }

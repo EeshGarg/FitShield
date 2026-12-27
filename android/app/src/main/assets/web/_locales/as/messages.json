@@ -1057,5 +1057,8 @@
   },
   "customSitePublicSuffix": {
     "message": "সেয়া “.com”ৰ দৰে এটা সম্পূৰ্ণ ডমেইনৰ অন্ত, যিয়ে বহুতো বেছি ব্লক কৰিব। example.com ৰ দৰে এটা নিৰ্দিষ্ট ছাইট দিয়ক।"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield-এ ৰাখিব পৰা সৰ্বোচ্চ খৰচ $1, সেয়ে সেয়াই সংৰক্ষণ কৰা হ'ল।"
   }
 }

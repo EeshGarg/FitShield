@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Det er en hel domæneendelse som “.com”, som ville blokere alt for meget. Indtast et bestemt websted som example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Den højeste pris, FitShield gemmer, er $1, så det er den, der blev gemt."
   }
 }

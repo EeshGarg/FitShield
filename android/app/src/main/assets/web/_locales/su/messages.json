@@ -1042,5 +1042,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Éta mangrupa tungtung domain lengkep siga “.com”, nu bakal meungpeuk kabeurangan. Asupkeun situs husus siga example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Waragad pangluhurna anu disimpen ku FitShield nyaéta $1, jadi éta anu disimpen."
   }
 }
