@@ -1238,27 +1238,89 @@ ui.chooseAlt.addEventListener("click", () => {
   send("recordAlternativeSelected", { id: state.current.id });
 });
 
-ui.favAlt.addEventListener("click", async () => {
+// Favourites are shared by every open block page, so this page never writes back
+// the copy it loaded with: each save re-reads the stored list and changes only
+// the one id that was pressed. Saves run one at a time, so quick presses cannot
+// overtake each other.
+let favoriteQueue = Promise.resolve();
+// id -> { wanted: the latest press, stored: what storage last confirmed }, held
+// while a save for that id is still in flight.
+const favoritePending = new Map();
+
+function setFavorite(id, on) {
+  const others = state.favorites.filter((item) => item !== id);
+  state.favorites = on ? [...others, id] : others;
+  state.preferences.alternativeFavorites = state.favorites;
+
+  if (state.current) {
+    ui.favAlt.setAttribute("aria-pressed", String(state.favorites.includes(state.current.id)));
+  }
+}
+
+async function writeFavorite(id, wanted) {
+  const data = await chrome.storage.local.get("alternativeFavorites");
+  const fresh = Array.isArray(data && data.alternativeFavorites) ? data.alternativeFavorites : [];
+  const others = fresh.filter((item) => item !== id);
+  // Newest 200, the cap the engine applies when it reads this list.
+  const next = (wanted ? [...others, id] : others).slice(-200);
+  await chrome.storage.local.set({ alternativeFavorites: next });
+}
+
+ui.favAlt.addEventListener("click", () => {
   if (!state.current) {
-    return;
+    return undefined;
   }
 
   const id = state.current.id;
-  const next = state.favorites.includes(id)
-    ? state.favorites.filter((item) => item !== id)
-    : [...state.favorites, id];
+  const wanted = !state.favorites.includes(id);
 
-  state.favorites = next;
-  state.preferences.alternativeFavorites = next;
-  ui.favAlt.setAttribute("aria-pressed", String(next.includes(id)));
+  if (isPreview) {
+    setFavorite(id, wanted);
+    return undefined;
+  }
 
-  if (!isPreview) {
+  const entry = favoritePending.get(id) || { stored: !wanted };
+  entry.wanted = wanted;
+  const press = (entry.press = {});
+  favoritePending.set(id, entry);
+
+  // A retry clears the previous failure message.
+  if (ui.chosenNote.textContent === t("saveFailedNotice")) {
+    ui.chosenNote.textContent = "";
+    ui.chosenNote.hidden = true;
+  }
+
+  setFavorite(id, wanted);
+
+  favoriteQueue = favoriteQueue.then(async () => {
+    let failed = false;
+
     try {
-      await chrome.storage.local.set({ alternativeFavorites: next });
+      await writeFavorite(id, wanted);
+      entry.stored = wanted;
     } catch (error) {
+      failed = true;
       console.error("FitShield: could not save favourite", error);
     }
-  }
+
+    // A later press of the same star is still queued; it has the last word.
+    if (entry.press !== press) {
+      return;
+    }
+
+    favoritePending.delete(id);
+
+    if (failed) {
+      setFavorite(id, entry.stored);
+      // Shown for the eye and spoken for a screen reader: the star alone
+      // flicking back would explain neither.
+      ui.chosenNote.textContent = t("saveFailedNotice");
+      ui.chosenNote.hidden = false;
+      ui.altAnnounce.textContent = t("saveFailedNotice");
+    }
+  });
+
+  return favoriteQueue;
 });
 
 ui.intentSkip.addEventListener("click", () => {
