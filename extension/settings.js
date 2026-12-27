@@ -307,6 +307,16 @@ async function loadTheme() {
   applyThemeMode(normalizedMode);
 }
 
+// A theme saved in another tab shows here too, so this tab's next edit starts
+// from it instead of writing its old colours back (not while a control is held).
+chrome.storage.onChanged?.addListener((changes, area) => {
+  const held = [bgColorInput, panelColorInput, borderColorInput, textColorInput, mutedColorInput,
+    accentColorInput, radiusRange, popupWidthRange].includes(document.activeElement);
+  if (area === "local" && (changes.theme || changes.themeMode) && !held) {
+    loadTheme().catch(() => {});
+  }
+});
+
 
 
 function formatTimerDisplay(seconds) {
@@ -1289,6 +1299,8 @@ const categorySearchResults = document.getElementById("categorySearchResults");
 const categoryQuickAccess = document.getElementById("categoryQuickAccess");
 const categoryQuickEmpty = document.getElementById("categoryQuickEmpty");
 
+const MB_KEYS = ["enabledCountries", "enabledCategories", "quickAccessCountries", "quickAccessCategories"];
+
 const metadataBlocking = {
   countries: [], // [{ code, name, count }]
   categories: [], // [{ category, count, specialties }]
@@ -1397,16 +1409,7 @@ async function persistMetadataBlocking(partial) {
   } catch (error) {
     console.error("Failed to save settings:", error);
     try {
-      const stored = await chrome.storage.local.get([
-        "enabledCountries",
-        "enabledCategories",
-        "quickAccessCountries",
-        "quickAccessCategories"
-      ]);
-      metadataBlocking.enabledCountries = asStringArray(stored.enabledCountries);
-      metadataBlocking.enabledCategories = asStringArray(stored.enabledCategories);
-      metadataBlocking.quickAccessCountries = asStringArray(stored.quickAccessCountries);
-      metadataBlocking.quickAccessCategories = asStringArray(stored.quickAccessCategories);
+      await readMbSelections();
     } catch (reloadError) {
       // Storage unreadable; keep what is shown and say the save failed.
     }
@@ -1417,30 +1420,43 @@ async function persistMetadataBlocking(partial) {
 
 // --- Country actions ---
 
-async function setCountryEnabled(code, enabled) {
-  // Toggle = enable/disable the block. Enabling also pins it to quick access.
-  metadataBlocking.enabledCountries = enabled
-    ? addUnique(metadataBlocking.enabledCountries, code)
-    : removeValue(metadataBlocking.enabledCountries, code);
+// Every toggle re-reads storage and changes only its own id, so a tab that went
+// stale (another tab blocked, or Reset ran) cannot write an old list back.
+async function readMbSelections() {
+  const stored = await chrome.storage.local.get(MB_KEYS);
+  MB_KEYS.forEach((key) => { metadataBlocking[key] = asStringArray(stored[key]); });
+}
 
-  if (enabled) {
-    metadataBlocking.quickAccessCountries = addUnique(metadataBlocking.quickAccessCountries, code);
+async function changeMbSelection(kind, id, enabled, pin) {
+  const on = "enabled" + kind;
+  const quick = "quickAccess" + kind;
+  try {
+    await readMbSelections();
+  } catch (error) {
+    // Storage unreadable: fall through to the in-memory lists; persist reports a failed write.
   }
+  const partial = {};
+  if (pin !== false) {
+    metadataBlocking[on] = enabled ? addUnique(metadataBlocking[on], id) : removeValue(metadataBlocking[on], id);
+    partial[on] = metadataBlocking[on];
+  }
+  if (enabled || pin === false) {
+    metadataBlocking[quick] = pin === false ? removeValue(metadataBlocking[quick], id) : addUnique(metadataBlocking[quick], id);
+    partial[quick] = metadataBlocking[quick];
+  }
+  await persistMetadataBlocking(partial);
+}
 
-  await persistMetadataBlocking({
-    enabledCountries: metadataBlocking.enabledCountries,
-    quickAccessCountries: metadataBlocking.quickAccessCountries
-  });
-
+// Toggle = enable/disable the block. Enabling also pins it to quick access.
+async function setCountryEnabled(code, enabled) {
+  await changeMbSelection("Countries", code, enabled);
   renderCountryResults();
   renderCountryQuickAccess();
 }
 
+// X = remove the shortcut only; the block itself stays and remains searchable.
 async function unpinCountry(code) {
-  // X = remove the shortcut only; the block itself stays as-is and remains
-  // discoverable through search.
-  metadataBlocking.quickAccessCountries = removeValue(metadataBlocking.quickAccessCountries, code);
-  await persistMetadataBlocking({ quickAccessCountries: metadataBlocking.quickAccessCountries });
+  await changeMbSelection("Countries", code, false, false);
   renderCountryQuickAccess();
 }
 
@@ -1505,26 +1521,13 @@ function renderCountryQuickAccess() {
 // --- Category actions ---
 
 async function setCategoryEnabled(category, enabled) {
-  metadataBlocking.enabledCategories = enabled
-    ? addUnique(metadataBlocking.enabledCategories, category)
-    : removeValue(metadataBlocking.enabledCategories, category);
-
-  if (enabled) {
-    metadataBlocking.quickAccessCategories = addUnique(metadataBlocking.quickAccessCategories, category);
-  }
-
-  await persistMetadataBlocking({
-    enabledCategories: metadataBlocking.enabledCategories,
-    quickAccessCategories: metadataBlocking.quickAccessCategories
-  });
-
+  await changeMbSelection("Categories", category, enabled);
   renderCategoryResults();
   renderCategoryQuickAccess();
 }
 
 async function unpinCategory(category) {
-  metadataBlocking.quickAccessCategories = removeValue(metadataBlocking.quickAccessCategories, category);
-  await persistMetadataBlocking({ quickAccessCategories: metadataBlocking.quickAccessCategories });
+  await changeMbSelection("Categories", category, false, false);
   renderCategoryQuickAccess();
 }
 
@@ -1602,23 +1605,23 @@ async function initMetadataBlocking() {
     console.error("Failed to load blocklist metadata:", error);
   }
 
-  const stored = await chrome.storage.local.get([
-    "enabledCountries",
-    "enabledCategories",
-    "quickAccessCountries",
-    "quickAccessCategories"
-  ]);
+  await readMbSelections();
+  renderMbAll();
+}
 
-  metadataBlocking.enabledCountries = asStringArray(stored.enabledCountries);
-  metadataBlocking.enabledCategories = asStringArray(stored.enabledCategories);
-  metadataBlocking.quickAccessCountries = asStringArray(stored.quickAccessCountries);
-  metadataBlocking.quickAccessCategories = asStringArray(stored.quickAccessCategories);
-
+function renderMbAll() {
   renderCountryResults();
   renderCategoryResults();
   renderCountryQuickAccess();
   renderCategoryQuickAccess();
 }
+
+// Another tab (or a reset) changed the selections: show them, so the next toggle starts from them.
+chrome.storage.onChanged?.addListener((changes, area) => {
+  if (area === "local" && MB_KEYS.some((key) => changes[key])) {
+    readMbSelections().then(renderMbAll, () => {});
+  }
+});
 
 countrySearchInput.addEventListener("input", renderCountryResults);
 categorySearchInput.addEventListener("input", renderCategoryResults);

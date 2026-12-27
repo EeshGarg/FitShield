@@ -249,7 +249,6 @@ async function pickCountryRows(tab) {
 }
 
 test("a country blocked in tab B (stale) must not undo a country blocked in tab A",
-  { todo: "settings.js setCountryEnabled()/setCategoryEnabled() write the whole in-memory enabledCountries/enabledCategories array (settings.js:1420-1432, ~1510-1520), and the storage.onChanged listener (settings.js:1264) never refreshes metadataBlocking. A stale tab drops another tab's block, and after a reset in another tab resurrects the old list. Severity medium (silent loosening). Owner: ui-ux-engineer (extension/settings.js)." },
   async () => {
     const profile = newProfile({});
     const A = openTab(profile); const B = openTab(profile);
