@@ -1241,7 +1241,8 @@ ui.chooseAlt.addEventListener("click", () => {
 // Favourites are shared by every open block page, so this page never writes back
 // the copy it loaded with: each save re-reads the stored list and changes only
 // the one id that was pressed. Saves run one at a time, so quick presses cannot
-// overtake each other.
+// overtake each other, and under a shared Web Lock where there is one, so two
+// block pages cannot both read before either has written.
 let favoriteQueue = Promise.resolve();
 // id -> { wanted: the latest press, stored: what storage last confirmed }, held
 // while a save for that id is still in flight.
@@ -1257,10 +1258,12 @@ function setFavorite(id, on) {
   }
 }
 
-async function writeFavorite(id, wanted) {
+async function writeFavorite(id, wanted, entry) {
   const data = await chrome.storage.local.get("alternativeFavorites");
   const fresh = Array.isArray(data && data.alternativeFavorites) ? data.alternativeFavorites : [];
   const others = fresh.filter((item) => item !== id);
+  // What a failed write must revert to: storage now, not this page's old copy.
+  entry.stored = fresh.includes(id);
   // Newest 200, the cap the engine applies when it reads this list.
   const next = (wanted ? [...others, id] : others).slice(-200);
   await chrome.storage.local.set({ alternativeFavorites: next });
@@ -1296,7 +1299,10 @@ ui.favAlt.addEventListener("click", () => {
     let failed = false;
 
     try {
-      await writeFavorite(id, wanted);
+      const save = () => writeFavorite(id, wanted, entry);
+      await (globalThis.navigator && navigator.locks
+        ? navigator.locks.request("fitshield-favorites", save)
+        : save());
       entry.stored = wanted;
     } catch (error) {
       failed = true;
