@@ -1393,7 +1393,8 @@ function isRepeatLeft(message, sender) {
   return false;
 }
 
-async function recordEvent(event, options) {
+// `also`: keys that land in the same write as the count, or not at all.
+async function recordEvent(event, options, also) {
   const opts = options && typeof options === "object" ? options : {};
 
   if (opts.preview === true) {
@@ -1412,7 +1413,7 @@ async function recordEvent(event, options) {
     const stored = (await chrome.storage.local.get(["stats"])).stats;
     const stats = migratedFallback && migratedFallback.stats ? migratedFallback.stats : stored;
     const next = FitShieldCore.applyStatEvent(stats, event, Date.now());
-    await storageSet({ stats: next });
+    await storageSet({ ...also, stats: next });
     if (migratedFallback && migratedFallback.stats) {
       migratedFallback.stats = next;
     }
@@ -1567,6 +1568,13 @@ async function recordBlockedBrand(meta, options) {
   });
 }
 
+function pushHistory(key, id) {
+  return serialised(async () => {
+    const stored = await chrome.storage.local.get([key]);
+    await storageSet({ [key]: FitShieldCore.pushRecent(stored[key], id) });
+  });
+}
+
 // Remember what was shown so "show another" can move on, and what was dismissed
 // so it stops coming back for a while. Local ids only.
 async function recordAlternativeShown(id, options) {
@@ -1577,8 +1585,7 @@ async function recordAlternativeShown(id, options) {
   }
 
   await ensureMigrated();
-  const { recentAlternatives } = await chrome.storage.local.get(["recentAlternatives"]);
-  await storageSet({ recentAlternatives: FitShieldCore.pushRecent(recentAlternatives, id) });
+  await pushHistory("recentAlternatives", id);
   return recordEvent("alternativesViewed", opts);
 }
 
@@ -1590,10 +1597,7 @@ async function recordAlternativeDismissed(id, options) {
   }
 
   await ensureMigrated();
-  const { dismissedAlternatives } = await chrome.storage.local.get(["dismissedAlternatives"]);
-  await storageSet({
-    dismissedAlternatives: FitShieldCore.pushRecent(dismissedAlternatives, id)
-  });
+  await pushHistory("dismissedAlternatives", id);
   return { ok: true, recorded: true };
 }
 
@@ -1664,12 +1668,13 @@ async function markAlternativeMade(id, options) {
     return { ok: true, preview: true };
   }
 
-  // Counted only if this id is still pending, and removed in the same step, so a
-  // repeat or an id that was never chosen cannot inflate the estimate.
-  return (await takePending(id)) ? recordEvent("alternativesMade") : { ok: true, counted: false };
+  // Counted only if this id is still pending, and removed in the same write, so a
+  // repeat cannot inflate the estimate and a failed count keeps the question.
+  return (await takePending(id, "alternativesMade")) || { ok: true, counted: false };
 }
 
-async function takePending(id) {
+// Falsy when the id was not pending. `event` is counted with the removal.
+async function takePending(id, event) {
   await ensureMigrated();
   const cleanId = String(id || "").slice(0, 64);
 
@@ -1678,8 +1683,13 @@ async function takePending(id) {
     const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
     const rest = pending.filter((item) => item.id !== cleanId);
 
+    const found = rest.length !== pending.length;
+
+    if (found && event) {
+      return recordEvent(event, null, { pendingAlternatives: rest });
+    }
     await storageSet({ pendingAlternatives: rest });
-    return rest.length !== pending.length;
+    return found;
   });
 }
 
@@ -2388,18 +2398,14 @@ chrome.runtime.onStartup.addListener(() => {
 
 // Tab-scoped passes end when their tab does.
 chrome.tabs.onRemoved.addListener((tabId) => {
-  chrome.storage.local
-    .get(["passes"])
-    .then(({ passes }) => {
-      const list = Array.isArray(passes) ? passes : [];
+  queuePassUpdate(async () => {
+    const { passes } = await chrome.storage.local.get(["passes"]);
+    const list = Array.isArray(passes) ? passes : [];
 
-      if (!list.some((pass) => pass && pass.tabId === tabId)) {
-        return null;
-      }
-
-      return storageSet({ passes: list.filter((pass) => !pass || pass.tabId !== tabId) });
-    })
-    .catch((error) => fsError("Failed to clear tab-scoped passes", error));
+    if (list.some((pass) => pass && pass.tabId === tabId)) {
+      await storageSet({ passes: list.filter((pass) => !pass || pass.tabId !== tabId) });
+    }
+  }).catch((error) => fsError("Failed to clear tab-scoped passes", error));
 });
 
 // Keys whose change requires the rule set to be rebuilt. Adding one that is not

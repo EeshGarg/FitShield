@@ -120,7 +120,8 @@
         button.title = option.title;
       }
 
-      button.addEventListener("click", () => onToggle(option.value));
+      // The second argument is what the user asked for, judged by what they saw.
+      button.addEventListener("click", () => onToggle(option.value, button.getAttribute("aria-pressed") !== "true"));
       container.appendChild(button);
     });
   }
@@ -527,6 +528,36 @@
 
   const ALLERGENS = ["gluten", "dairy", "egg", "peanut", "tree-nut", "soy", "fish", "shellfish", "sesame"];
 
+  // Like editSchedule: each chip edit re-reads storage and changes only the
+  // clicked item, so a stale tab cannot drop what another tab added.
+  let kitchenQueue = Promise.resolve();
+
+  function toggleKitchenItem(key, value, wanted) {
+    kitchenQueue = kitchenQueue
+      .then(async () => {
+        await load();
+
+        const current = settings[key] || [];
+        let next = current.filter((item) => item !== value);
+
+        if (wanted) {
+          next = [...next, value];
+        }
+
+        // normalizeEquipment falls back to the default set when the list empties,
+        // which would silently re-enable everything — so keep at least one.
+        if (key === "equipment" && next.length === 0) {
+          next = [value];
+        }
+
+        await save({ [key]: next });
+        renderKitchen();
+      })
+      .catch((error) => console.error("FitShield: could not edit the kitchen", error));
+
+    return kitchenQueue;
+  }
+
   function renderKitchen() {
     if (!has("dietSelect")) {
       return;
@@ -550,41 +581,21 @@
       el("allergenChips"),
       toOptions(ALLERGENS, (value) => t(`allergen_${value.replace("-", "")}`)),
       (value) => (settings.avoidAllergens || []).includes(value),
-      async (value) => {
-        const current = settings.avoidAllergens || [];
-        const next = current.includes(value) ? current.filter((item) => item !== value) : [...current, value];
-        await save({ avoidAllergens: next });
-        renderKitchen();
-      }
+      (value, wanted) => toggleKitchenItem("avoidAllergens", value, wanted)
     );
 
     renderChips(
       el("equipmentChips"),
       toOptions(core.EQUIPMENT_ITEMS),
       (value) => settings.equipment.includes(value),
-      async (value) => {
-        const next = settings.equipment.includes(value)
-          ? settings.equipment.filter((item) => item !== value)
-          : [...settings.equipment, value];
-
-        // normalizeEquipment falls back to the default set when the list empties,
-        // which would silently re-enable everything — so keep at least one.
-        await save({ equipment: next.length > 0 ? next : [value] });
-        renderKitchen();
-      }
+      (value, wanted) => toggleKitchenItem("equipment", value, wanted)
     );
 
     renderChips(
       el("pantryChips"),
       toOptions(core.PANTRY_ITEMS),
       (value) => settings.pantry.includes(value),
-      async (value) => {
-        const next = settings.pantry.includes(value)
-          ? settings.pantry.filter((item) => item !== value)
-          : [...settings.pantry, value];
-        await save({ pantry: next });
-        renderKitchen();
-      }
+      (value, wanted) => toggleKitchenItem("pantry", value, wanted)
     );
   }
 
