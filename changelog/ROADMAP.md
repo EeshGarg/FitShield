@@ -4,7 +4,7 @@ Living documentation of where FitShield is and where it's heading. This file is
 meant to evolve with the project — update it whenever direction changes. It
 avoids speculative promises: it names the kinds of work in scope, not features or dates.
 
-_Last updated: 2026-12-26 (1.0.1 is prepared on `main`; 1.0 is the last release tagged)_
+_Last updated: 2026-12-27 (1.0.1 is released on GitHub; no store upload of it yet)_
 
 ## Current version
 
@@ -14,9 +14,11 @@ blocking engine, the extension pages and the Android app (corrupt data cannot
 disable blocking, failed saves are reported and reverted, clock and pass
 hardening), opt-in daily pass limits, optional passphrase-encrypted backups, and
 a catalog correction that leaves it at 2,500 brands across 111 markets in 21
-categories, answered by 88 alternatives. Permissions are unchanged. It is
-prepared on `main`: it has not been tagged, uploaded to a store or released, and
-no store approval is claimed.
+categories, answered by 88 alternatives. Permissions are unchanged. It is tagged
+`1.0.1` and
+[released on GitHub](https://github.com/EeshGarg/FitShield/releases/tag/1.0.1)
+(2026-12-27). It has not been uploaded to any store, and no store approval is
+claimed.
 
 **1.0 — Google Play compliance.** See [1.0.md](1.0.md). Google Play
 rejected 0.56 because the Android app used `VpnService`, which is not a permitted
@@ -37,9 +39,9 @@ release has been cut for them.
 FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation);
 versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact; 1.0.1
-will need versionCode 11.
-1.0 is tagged `1.0`, and the Chrome and Firefox zips are attached to the
-[GitHub Release](https://github.com/EeshGarg/FitShield/releases/tag/1.0).
+will use versionCode 11, and that bundle has not been built or uploaded.
+1.0.1 is tagged `1.0.1`, and its Chrome and Firefox zips are attached to the
+[GitHub Release](https://github.com/EeshGarg/FitShield/releases/tag/1.0.1).
 
 ## Previous version
 
