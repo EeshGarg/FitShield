@@ -93,7 +93,6 @@ const settle = (ms = 120) => sleep(ms);
 // -------------------------------------------------------------------------
 
 test("a day toggled in a stale tab must not delete a window another tab added",
-  { todo: "preferences.js updateWindow() builds from the in-memory settings.schedule (no load(), unlike removeWindow) and saveSchedule writes the whole list, so a stale tab silently drops other tabs' windows. Severity medium (silent loss of a blocking window = looser blocking). Owner: privacy-security-engineer (extension/preferences.js:268-285)." },
   async () => {
     const profile = newProfile({ schedule: SCHED([W([1, 2], "09:00", "10:00")]) });
     const A = openTab(profile); const B = openTab(profile);
@@ -108,7 +107,6 @@ test("a day toggled in a stale tab must not delete a window another tab added",
   });
 
 test("a time typed in a stale tab must not delete a window another tab added",
-  { todo: "Same root cause as the day-toggle case (updateWindow on a time input). Severity medium. Owner: privacy-security-engineer (extension/preferences.js:268-285)." },
   async () => {
     const profile = newProfile({ schedule: SCHED([W([1], "09:00", "10:00")]) });
     const A = openTab(profile); const B = openTab(profile);
@@ -123,7 +121,6 @@ test("a time typed in a stale tab must not delete a window another tab added",
   });
 
 test("after a factory reset in one tab, a schedule edit in another tab must not bring the old schedule back",
-  { todo: "Factory reset removes `schedule`, but tab B keeps the old windows in memory and updateWindow() writes them back with the edit (preferences.js:268-285). Severity medium: the user reset FitShield and a stale tab re-arms the old schedule. Owner: privacy-security-engineer." },
   async () => {
     const profile = newProfile({ schedule: SCHED([W([1, 2], "09:00", "10:00")]), scheduleEnabled: true, scheduleStart: "09:00", scheduleEnd: "10:00" });
     const A = openTab(profile); const B = openTab(profile);
@@ -210,7 +207,6 @@ test("guard: a stored window with an empty days list fails closed (every day), n
 });
 
 test("each window's controls are distinguishable to a screen reader (day group and time labels carry the window number)",
-  { todo: "preferences.js renderScheduleWindows(): every window's day group has the identical aria-label (scheduleDaysLabel) and every start/end label is the same text, so with two or more windows a screen-reader user cannot tell which window a control edits (only Remove carries the number). Severity low (accessibility). Owner: privacy-security-engineer for preferences.js with ui-ux-engineer/localization-engineer for the message." },
   async () => {
     const profile = newProfile({ schedule: SCHED([W([1], "09:00", "10:00"), W([2], "11:00", "12:00")]) });
     const A = openTab(profile);

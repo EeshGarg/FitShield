@@ -226,63 +226,93 @@
     renderSchedule();
   }
 
-  // Window edits are serialized. `settings` only reflects a write once its
-  // round trip finishes, so two quick edits (Mon then Tue, start then end) that
-  // each built their change from the render-time window would write the stale
-  // list back and undo the first. Each edit queues behind the previous one and
-  // reads the stored window when its turn comes. `patchOf(current)` returns the
-  // fields to change, or null for no change.
+  // English until used with a locale that carries the key.
+  const windowName = (key, fallback, number) => {
+    const text = t(key, [number]);
+    return text === key ? fallback.replace("$1", number) : text;
+  };
+
+  // Every schedule write is a read-modify-write against STORAGE, never against
+  // this tab's render-time copy: another tab may have added a window, or a
+  // factory reset may have removed the schedule, since this tab drew itself, and
+  // writing the whole list back from memory would undo that silently (dropping a
+  // window loosens blocking; resurrecting one re-arms a reset schedule). Edits
+  // queue behind each other, so two quick edits in this tab also apply in order.
+  // `build(stored)` returns the schedule to write, or null for "nothing to do".
+  //
+  // Two tabs committing at the very same instant can still interleave between
+  // the read and the write (storage.local has no compare-and-set), but the
+  // window is the few milliseconds of one get plus one set, not the time since
+  // the tab was drawn, so it is not routed through the worker.
   let scheduleQueue = Promise.resolve();
 
-  // Remove, queued behind every other window edit. The window is identified by
-  // its content (a window has no id), choosing the stored match nearest the
-  // rendered position, against storage as it is at this turn. If it is gone
-  // (another tab removed it) nothing is written.
-  function removeWindow(target, renderedIndex) {
+  function editSchedule(build, failure) {
     scheduleQueue = scheduleQueue
       .then(async () => {
         await load();
 
-        const key = JSON.stringify(target);
-        let found = -1;
+        const next = build(settings.schedule);
 
-        settings.schedule.windows.forEach((candidate, position) => {
-          if (JSON.stringify(candidate) === key &&
-              (found === -1 || Math.abs(position - renderedIndex) < Math.abs(found - renderedIndex))) {
-            found = position;
-          }
-        });
-
-        if (found === -1) {
+        if (!next) {
           renderSchedule();
           return;
         }
 
-        const windows = settings.schedule.windows.filter((_, position) => position !== found);
-        await saveSchedule({ mode: windows.length > 0 ? "windows" : "always", windows, until: settings.schedule.until });
+        await saveSchedule(next);
       })
-      .catch((error) => console.error("FitShield: could not remove the schedule window", error));
+      .catch((error) => console.error(failure || "FitShield: could not edit the schedule", error));
 
     return scheduleQueue;
   }
 
-  function updateWindow(index, patchOf) {
-    scheduleQueue = scheduleQueue
-      .then(async () => {
-        const current = settings.schedule.windows[index];
-        const patch = current ? patchOf(current) : null;
+  // A window has no id, so it is identified by its content, choosing the stored
+  // match nearest the rendered position. -1 when it no longer exists.
+  function findWindow(schedule, target, renderedIndex) {
+    const key = JSON.stringify(target);
+    let found = -1;
 
-        if (!patch) {
-          return;
-        }
+    schedule.windows.forEach((candidate, position) => {
+      if (JSON.stringify(candidate) === key &&
+          (found === -1 || Math.abs(position - renderedIndex) < Math.abs(found - renderedIndex))) {
+        found = position;
+      }
+    });
 
-        const windows = settings.schedule.windows.slice();
-        windows[index] = { ...current, ...patch };
-        await saveSchedule({ mode: "windows", windows, until: settings.schedule.until });
-      })
-      .catch((error) => console.error("FitShield: could not update the schedule window", error));
+    return found;
+  }
 
-    return scheduleQueue;
+  // Edits and removals of a row act on `row.window`, which each applied edit
+  // advances, so a second quick edit still finds the window the first one
+  // changed. A window that no longer exists in storage (removed in another tab,
+  // or the schedule was reset) is NOT recreated: nothing is written and the list
+  // is re-rendered from storage so the stale row disappears.
+  function removeWindow(row, renderedIndex) {
+    return editSchedule((schedule) => {
+      const found = findWindow(schedule, row.window, renderedIndex);
+
+      if (found === -1) {
+        return null;
+      }
+
+      const windows = schedule.windows.filter((_, position) => position !== found);
+      return { mode: windows.length > 0 ? "windows" : "always", windows, until: schedule.until };
+    }, "FitShield: could not remove the schedule window");
+  }
+
+  function updateWindow(row, index, patchOf) {
+    return editSchedule((schedule) => {
+      const found = findWindow(schedule, row.window, index);
+      const patch = found === -1 ? null : patchOf(schedule.windows[found]);
+
+      if (!patch) {
+        return null;
+      }
+
+      const windows = schedule.windows.slice();
+      windows[found] = { ...schedule.windows[found], ...patch };
+      row.window = windows[found];
+      return { mode: "windows", windows, until: schedule.until };
+    }, "FitShield: could not update the schedule window");
   }
 
   function describeSchedule(schedule) {
@@ -311,13 +341,15 @@
     container.replaceChildren();
 
     settings.schedule.windows.forEach((window, index) => {
+      const rowState = { window };
+      const number = String(index + 1);
       const row = document.createElement("div");
       row.className = "pref-window";
 
       const days = document.createElement("div");
       days.className = "days";
       days.setAttribute("role", "group");
-      days.setAttribute("aria-label", t("scheduleDaysLabel"));
+      days.setAttribute("aria-label", windowName("scheduleWindowDays", "Window $1: days", number));
 
       core.ALL_DAYS.forEach((day) => {
         const button = document.createElement("button");
@@ -328,7 +360,7 @@
         button.addEventListener("click", () => {
           // The change is computed from the window as stored when this click's
           // turn comes (see updateWindow), never from the render-time object.
-          updateWindow(index, (current) => {
+          updateWindow(rowState, index, (current) => {
             const next = current.days.includes(day)
               ? current.days.filter((value) => value !== day)
               : [...current.days, day];
@@ -351,10 +383,11 @@
         const input = document.createElement("input");
         input.type = "time";
         input.id = id;
+        input.setAttribute("aria-label", windowName(key === "start" ? "scheduleWindowStart" : "scheduleWindowEnd", key === "start" ? "Window $1: start time" : "Window $1: end time", number));
         input.value = value;
         input.addEventListener("change", () => {
           const typed = input.value;
-          updateWindow(index, (current) => ({ [key]: core.normalizeTime(typed, current[key]) }));
+          updateWindow(rowState, index, (current) => ({ [key]: core.normalizeTime(typed, current[key]) }));
         });
 
         wrapper.append(label, input);
@@ -369,8 +402,10 @@
       copy.className = "secondary";
       copy.textContent = t("scheduleCopyToAll");
       copy.addEventListener("click", () => {
-        const source = window.days[0];
-        saveSchedule(core.copyScheduleDay(settings.schedule, source, core.ALL_DAYS));
+        editSchedule((schedule) => {
+          const found = findWindow(schedule, rowState.window, index);
+          return found === -1 ? null : core.copyScheduleDay(schedule, schedule.windows[found].days[0], core.ALL_DAYS);
+        }, "FitShield: could not copy the schedule day");
       });
 
       const remove = document.createElement("button");
@@ -386,7 +421,7 @@
           return;
         }
         removeRequested = true;
-        removeWindow(window, index);
+        removeWindow(rowState, index);
       });
 
       actions.append(copy, remove);
@@ -416,7 +451,7 @@
         return JSON.stringify(core.normalizeSchedule(preset).windows) === JSON.stringify(current.windows) &&
           preset.mode === current.mode;
       },
-      (value) => saveSchedule({ ...core.schedulePresetValues(value), until: current.until })
+      (value) => editSchedule((schedule) => ({ ...core.schedulePresetValues(value), until: schedule.until }))
     );
 
     el("scheduleStatus").textContent = describeSchedule(current);
@@ -463,19 +498,26 @@
         return;
       }
 
-      saveSchedule({
-        mode: "windows",
-        windows: [...settings.schedule.windows, { days: core.ALL_DAYS.slice(), start: "18:00", end: "23:00" }],
-        until: settings.schedule.until
+      editSchedule((schedule) => {
+        // The cap is re-checked against what is stored now.
+        if (schedule.windows.length >= core.MAX_WINDOWS) {
+          return null;
+        }
+
+        return {
+          mode: "windows",
+          windows: [...schedule.windows, { days: core.ALL_DAYS.slice(), start: "18:00", end: "23:00" }],
+          until: schedule.until
+        };
       });
     });
 
     el("blockUntilTomorrow").addEventListener("click", () => {
-      saveSchedule({ ...settings.schedule, until: core.nextLocalMidnight(new Date()) });
+      editSchedule((schedule) => ({ ...schedule, until: core.nextLocalMidnight(new Date()) }));
     });
 
     el("clearScheduleOverride").addEventListener("click", () => {
-      saveSchedule({ ...settings.schedule, until: null });
+      editSchedule((schedule) => ({ ...schedule, until: null }));
     });
   }
 

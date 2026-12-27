@@ -1392,8 +1392,17 @@
   "scheduleOvernightHint": {
     "message": "A window whose end time is earlier than its start crosses midnight, and belongs to the day it starts on."
   },
-  "scheduleDaysLabel": {
-    "message": "Days this window applies to"
+  "scheduleWindowDays": {
+    "message": "Window $1: days",
+    "description": "Accessible name of one schedule window's group of day buttons. $1 is the window's number in the list (1, 2, ...), the same number the Remove button uses."
+  },
+  "scheduleWindowStart": {
+    "message": "Window $1: start time",
+    "description": "Accessible name of the start-time field of one schedule window. $1 is the window's number in the list."
+  },
+  "scheduleWindowEnd": {
+    "message": "Window $1: end time",
+    "description": "Accessible name of the end-time field of one schedule window. $1 is the window's number in the list."
   },
   "scheduleCopyToAll": {
     "message": "Copy to every day"
