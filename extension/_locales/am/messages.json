@@ -99,7 +99,7 @@
     "message": "ፈጣን ምግብ ጣቢያዎች"
   },
   "popupCustomLabel": {
-    "message": "ብጁ URLs"
+    "message": "ብጁ ጣቢያዎች"
   },
   "popupCustomSubtitle": {
     "message": "የራስዎን ጣቢያዎች ያክሉ እና በተናጥል ያሰናክሏቸው።"
@@ -141,7 +141,7 @@
     "message": "የማገጃ መዝገብ ያብጁ"
   },
   "customUrlsHeading": {
-    "message": "ብጁ URLs"
+    "message": "ብጁ ጣቢያዎች"
   },
   "customizeBlocklistIntro": {
     "message": "የትኛዎቹ አብሮገነብ ቡድኖች ንቁ እንደሆኑ ይምረጡ፣ ነጠላ ጣቢያዎችን ያብሩ ወይም ያጥፉ እና የራስዎን ጎራዎች ያክሉ።"
@@ -159,31 +159,31 @@
     "message": "የራስዎን ጎራዎች ያክሉ እና በተናጥል ያሰናክሏቸው።"
   },
   "hideUrlsButton": {
-    "message": "URLs ደብቅ"
+    "message": "ጣቢያዎችን ደብቅ"
   },
   "hideSitesButton": {
     "message": "ጣቢያዎችን ደብቅ"
   },
   "showUrlsButton": {
-    "message": "URLs አሳይ"
+    "message": "ጣቢያዎችን አሳይ"
   },
   "deliveryToggleTitle": {
     "message": "የመላኪያ ቦታን ማገድን አንቃ"
   },
   "addCustomUrlLabel": {
-    "message": "ብጁ የታገደ URL ያክሉ"
+    "message": "ለማገድ ብጁ ጣቢያ ያክሉ"
   },
   "fastFoodToggleTitle": {
     "message": "ፈጣን ምግብ ጣቢያን ማገድን አንቃ"
   },
   "customToggleTitle": {
-    "message": "ብጁ URL እገዳን አንቃ"
+    "message": "ብጁ ጣቢያ እገዳን አንቃ"
   },
   "customSitePlaceholder": {
     "message": "example.com ወይም https://example.com"
   },
   "customNoMatch": {
-    "message": "ምንም ብጁ URLs ከዚህ ፍለጋ ጋር አይዛመድም።"
+    "message": "ምንም ብጁ ጣቢያዎች ከዚህ ፍለጋ ጋር አይዛመዱም።"
   },
   "emptyDeliverySearch": {
     "message": "ምንም የመላኪያ ጣቢያዎች ከዚህ ፍለጋ ጋር አይዛመዱም።"
@@ -204,16 +204,16 @@
     "message": "ያ URL እስካሁን የሚሰራ አይመስልም። እንደ example.com ያለ ጎራ ይሞክሩ።"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 አስቀድሞ በብሎክ ዝርዝሩ ውስጥ አለ፣ ስለዚህ እንደገና ነቅቷል።"
+    "message": "$1 አስቀድሞ በብጁ ጣቢያዎችዎ ውስጥ አለ፣ ስለዚህ እንደገና ነቅቷል።"
   },
   "metadataIntro": {
-    "message": "አንድ የምርት ስም የሚሠራበትን ወይም የሚያቀርበውን የምግብ ዓይነት በአገሩ ያግዱ። እነዚህ ብሎኮች ወደ እርስዎ ጣቢያ እና ብጁ-URL ብሎኮች ይጨምራሉ።"
+    "message": "አንድ የምርት ስም የሚሠራበትን ወይም የሚያቀርበውን የምግብ ዓይነት በአገሩ ያግዱ። እነዚህ ብሎኮች ወደ እርስዎ ጣቢያ እና ብጁ ጣቢያ ብሎኮች ይጨምራሉ።"
   },
   "addedToBlocklist": {
-    "message": "$1 ወደ ብጁ የማገጃ ዝርዝሩ ታክሏል።"
+    "message": "$1 ወደ ብጁ ጣቢያዎችዎ ታክሏል።"
   },
   "removedFromBlocklist": {
-    "message": "$1 ከብጁ የማገጃ ዝርዝሩ ተወግዷል።"
+    "message": "$1 ከብጁ ጣቢያዎችዎ ተወግዷል።"
   },
   "metadataHeading": {
     "message": "አገር እና ምድብ ማገድ"
@@ -596,9 +596,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "ውሂብ እና ቅንብሮችን ላክ"
   },
@@ -606,7 +603,7 @@
     "message": "ውሂብ እና ቅንብሮችን አስገባ"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "ቅንብሮች ወደ ውጭ ተልከዋል።"
   },
   "blockReasonDomain": {
     "message": "ድረ-ገጽ"
@@ -651,7 +648,7 @@
     "message": "ማገድን ዳግም አስጀምር"
   },
   "resetBlockingHint": {
-    "message": "ቆጣሪዎች፣ መርሐ ግብር፣ የጣቢያ መቀየሪያዎች፣ ብጁ URLዎች እና የአገር/ምድብ እገዳዎች።"
+    "message": "ቆጣሪዎች፣ መርሐ ግብር፣ የጣቢያ መቀየሪያዎች፣ ብጁ ጣቢያዎች እና የአገር/ምድብ እገዳዎች።"
   },
   "resetAppearanceButton": {
     "message": "መልክን ዳግም አስጀምር"
@@ -663,7 +660,7 @@
     "message": "የፋብሪካ ዳግም አስጀምር"
   },
   "factoryResetHint": {
-    "message": "ሁሉንም ሰርዝ እና FitShield ወደ አዲስ ጭነት መልስ።"
+    "message": "ቅንብሮችዎን፣ ስታትስቲክስዎን እና ገጽታዎን ይሰርዙ። ገደቦች እስከ እኩለ ሌሊት ድረስ ተግባራዊ ሆነው ይቆያሉ።"
   },
   "confirmCancelButton": {
     "message": "ሰርዝ"
@@ -678,10 +675,10 @@
     "message": "ገጽታውን እና መልክን ወደ ነባሪ ጨለማ ሁነታ ዳግም ይጀምሩ?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield የፋብሪካ ዳግም ይጀምሩ? ይህ በዚህ መሣሪያ ላይ ያሉትን ሁሉንም ቅንብሮች፣ ብጁ ጣቢያዎች እና ስታትስቲክስ ይሰርዛል። መቀልበስ አይቻልም።"
+    "message": "FitShield የፋብሪካ ዳግም ይጀምሩ? ይህ በዚህ መሣሪያ ላይ ያሉትን ሁሉንም ቅንብሮች፣ ብጁ ጣቢያዎች እና ስታትስቲክስ ይሰርዛል። ገደቦች እስከ እኩለ ሌሊት ድረስ ተግባራዊ ሆነው ይቆያሉ። መቀልበስ አይቻልም።"
   },
   "confirmRemoveCustomSite": {
-    "message": "$1ን ከብጁ የእገዳ ዝርዝርዎ ያስወግዱ?"
+    "message": "$1ን ከብጁ ጣቢያዎችዎ ይወገድ?"
   },
   "resetDoneNotice": {
     "message": "ተጠናቋል። እንደገና በመጫን ላይ…"
@@ -699,7 +696,7 @@
     "message": "ቋንቋዎን ይምረጡ"
   },
   "welcomeLangBody": {
-    "message": "ይህ ለFitShield ብቅ-ባይ፣ ቅንብሮች እና የእገዳ ማያ ገጽ ቋንቋን ያዘጋጃል።"
+    "message": "ይህ ለFitShield ብቅ-ባይ፣ ቅንብሮች እና የእገዳ ገጽ ቋንቋን ያዘጋጃል።"
   },
   "welcomeThemeTitle": {
     "message": "ገጽታ ይምረጡ"
@@ -798,10 +795,10 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "የኮሪያ ምግብ"
   },
   "catLabelFastCasual": {
-    "message": "Fast Casual"
+    "message": "ፈጣን ተራ ምግብ ቤት"
   },
   "catLabelGrocery": {
     "message": "Grocery"
@@ -855,12 +852,243 @@
     "message": "የምግብ ቤት ሶፍትዌር"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ URLs ተከፍቷል።"
+    "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ ጣቢያዎች ተከፍተዋል።"
   },
   "customSiteSaveFailed": {
     "message": "ያንን ጣቢያ ማስቀመጥ አልተቻለም። የማገጃ ዝርዝርዎ አልተለወጠም።"
   },
   "customSitesLimitReached": {
     "message": "የ$1 ብጁ ጣቢያዎች ገደብ ላይ ደርሰዋል። ሌላ ለመጨመር አንዱን ያስወግዱ።"
+  },
+  "passLimitHeading": {
+    "message": "የማለፊያ ገደቦች"
+  },
+  "passDailyLimitLabel": {
+    "message": "በቀን የማለፊያዎች ብዛት"
+  },
+  "passDailyLimitHelp": {
+    "message": "በየቀኑ ስንት ጊዜያዊ ማለፊያዎችን መውሰድ እንደሚችሉ። 0 ማለት ገደብ የለም ማለት ነው።"
+  },
+  "passCooldownLabel": {
+    "message": "በማለፊያዎች መካከል የሚቆይበት ጊዜ (ደቂቃዎች)"
+  },
+  "passCooldownHelp": {
+    "message": "በሁለት ማለፊያዎች መካከል ዝቅተኛው ጊዜ። 0 ማለት መጠበቅ የለም ማለት ነው።"
+  },
+  "passesLeftToday": {
+    "message": "ዛሬ የቀሩ ማለፊያዎች፡ ከ$2 ውስጥ $1"
+  },
+  "passLimitReached": {
+    "message": "የዛሬውን ማለፊያዎች ተጠቅመዋል። ተጨማሪ በ$1 ይገኛል።"
+  },
+  "passCooldownActive": {
+    "message": "ቀጣዩ ማለፊያ በ$1 ይገኛል።"
+  },
+  "passLimitReachedNoTime": {
+    "message": "የዛሬውን ማለፊያዎች ተጠቅመዋል።"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ቀጣዩ ማለፊያ እስካሁን አይገኝም።"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield በርቷል፣ ነገር ግን ይህ ከተያዘለት ሰዓትዎ ውጭ ነው። በሚቀጥለው የተያዘለት ጊዜ እንደገና ያግዳል።"
+  },
+  "passLimitLoosenNote": {
+    "message": "ገደብን ማሳደግ ወይም ማጥፋት እኩለ ሌሊት ላይ ተግባራዊ ይሆናል። ጥብቅ ገደቦች ወዲያውኑ ተግባራዊ ይሆናሉ።"
+  },
+  "passLimitPending": {
+    "message": "የላላው ገደብዎ በ$1 ተግባራዊ ይሆናል።"
+  },
+  "saveFailedNotice": {
+    "message": "ያንን ለውጥ ማስቀመጥ አልተቻለም። የተቀመጠው ይታያል።"
+  },
+  "importNotCarriedTheme": {
+    "message": "የገጽታ ቀለሞችዎ ሊተላለፉ አልቻሉም።"
+  },
+  "importNotCarriedSchedule": {
+    "message": "መርሐግብርዎ ከአንድ በላይ መስኮት ወይም የተወሰኑ ቀናት ብቻ አለው፤ ይህ መተግበሪያ ይህን መከተል አይችልም፣ ስለዚህ ማገድ ቀኑን ሙሉ በርቷል። በመርሐግብር ውስጥ ዕለታዊ መስኮት ማዘጋጀት ይችላሉ።"
+  },
+  "androidUnlockFailed": {
+    "message": "መተግበሪያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።"
+  },
+  "androidAppListShowing": {
+    "message": "ከ$2 ውስጥ $1 ይታያሉ። ዝርዝሩን ለማጥበብ ይፈልጉ።"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield የመጠባበቂያ ፋይሉን ማስቀመጥ አልቻለም። በዚህ አሳሽ ውስጥ ውርዶች እንደተፈቀዱ ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።"
+  },
+  "exportCsvLabel": {
+    "message": "እንደ ተመን ሉህ (CSV) ላክ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "የስታትስቲክስ ታሪክ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "ብጁ ጣቢያዎች (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "የስታትስቲክስ ታሪክ እና ብጁ ጣቢያዎች ብቻ። ሙሉ መጠባበቂያ ለማግኘት ውሂብ እና ቅንብሮችን ላክ ይጠቀሙ።"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ተቀምጧል።"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield የተመን ሉህ ፋይሉን ማስቀመጥ አልቻለም። በዚህ አሳሽ ውስጥ ውርዶች እንደተፈቀዱ ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።"
+  },
+  "importCancelledNotice": {
+    "message": "ማስመጣት ተሰርዟል። ምንም አልተለወጠም።"
+  },
+  "confirmImportBackup": {
+    "message": "ከዚህ ፋይል $1 ቅንብሮችን ወደነበሩበት ይመልሱ? በዚህ መገለጫ ላይ ያሉትን ይተካሉ፣ እና ማንኛውም ንቁ ጊዜያዊ ማለፊያ እና ያልተመለሰ «አዘጋጀኸው?» ጥያቄ ይጸዳል። ይህ ወደ ኋላ ሊመለስ አይችልም።"
+  },
+  "diagValueResponding": {
+    "message": "ምላሽ እየሰጠ ነው"
+  },
+  "diagValueNotResponding": {
+    "message": "ምላሽ አይሰጥም"
+  },
+  "diagValueLoaded": {
+    "message": "ተጭኗል"
+  },
+  "diagValueMissing": {
+    "message": "ጠፍቷል"
+  },
+  "diagValueNone": {
+    "message": "ምንም"
+  },
+  "diagValueError": {
+    "message": "ስህተት፦ $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "የእገዳውን ገጽ ክፈት"
+  },
+  "diagWorkerDown": {
+    "message": "የFitShield ዳራ አገልግሎት ምላሽ አይሰጥም፣ ስለዚህ ምንም እየታገደ አይደለም።"
+  },
+  "diagAllGood": {
+    "message": "FitShield ተጭኖ እየሰራ ነው። ከታች ያሉት ረድፎች አሁን ምን እያደረገ እንደሆነ ያሳያሉ።"
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShieldን ከአሳሽዎ የቅጥያዎች ገጽ ያጥፉና እንደገና ያብሩት። ይህ ካልረዳ አሳሽዎን እንደገና ያስጀምሩ።"
+  },
+  "diagEngineDown": {
+    "message": "የFitShield አንድ ክፍል አልተጫነም፣ ስለዚህ ምንም አይታገድም።"
+  },
+  "diagDetails": {
+    "message": "ዝርዝሮች፦ $1"
+  },
+  "diagChecking": {
+    "message": "በመፈተሽ ላይ…"
+  },
+  "diagNoResult": {
+    "message": "ምንም ውጤት የለም።"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ይቋረጣል — FitShield በምትኩ የእገዳውን ገጽ ያሳያል።"
+  },
+  "diagTestOpen": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ የለም — በመደበኛነት ይከፈታል።"
+  },
+  "diagCheckFailed": {
+    "message": "“$1”ን መፈተሽ አልተቻለም፦ $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "የFitShield ዳራ አገልግሎት ምላሽ አልሰጠም፦ $1"
+  },
+  "backupHeading": {
+    "message": "ምትኬ እና እነበረበት መልስ"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ምላሽ ሰጥቷል፣ ነገር ግን ምርመራው ያልተሟላ ስለሆነ ይህ ገጽ እየሠራ መሆኑን ማረጋገጥ አይችልም። እንደገና ለመሞከር አድስን ይጫኑ።"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "የተቀመጡ ቅንብሮችዎን ማንበብ አልተቻለም። ነባሪዎች እየታዩ ነው።"
+  },
+  "backupPassphraseLabel": {
+    "message": "የይለፍ ሐረግ"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ይህን ምትኬ ለማመስጠር የይለፍ ሐረግ ይምረጡ። FitShield መልሶ ማግኘት አይችልም። ካጡት ምትኬው ሊከፈት አይችልም።"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ይህ ምትኬ የተመሰጠረ ነው። የይለፍ ሐረጉን ያስገቡ።"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "የይለፍ ሐረግ ያስገቡ።"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "የይለፍ ሐረጉ ትክክል አይደለም፣ ወይም ፋይሉ ተጎድቷል። ምንም አልተቀየረም።"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ያ የተመሰጠረ ምትኬ ተጎድቷል። ምንም አልተቀየረም።"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ያ የተመሰጠረ ምትኬ የተሰራው በተለየ የFitShield ስሪት ነው። FitShieldን ያዘምኑና እንደገና ይሞክሩ።"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ምስጠራ እዚህ አይገኝም።"
+  },
+  "backupEncryptToggle": {
+    "message": "ይህን ምትኬ በይለፍ ሐረግ አመስጥር"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "የይለፍ ሐረጉን ያረጋግጡ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ሁለቱ የይለፍ ሐረጎች አይመሳሰሉም።"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ያ የይለፍ ሐረግ ሊመሰጠር የማይችል ቁምፊ ይዟል። ሌላ የይለፍ ሐረግ ይጠቀሙ።"
+  },
+  "androidRecapNotRecorded": {
+    "message": "በዚህ መሣሪያ ላይ አልተመዘገበም"
+  },
+  "androidRecapCopy": {
+    "message": "ማጠቃለያውን ቅዳ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "ማጠቃለያውን መቅዳት አልተቻለም። ከላይ ያሉትን አሃዞች ይምረጡና ይቅዱ።"
+  },
+  "diagReasonCustom": {
+    "message": "“$1” በራስዎ የእገዳ ዝርዝር ላይ ነው፣ ስለዚህ FitShield የእገዳውን ገጽ ያሳያል።"
+  },
+  "diagReasonOff": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን FitShield ጠፍቷል፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን ከእገዳ ሰዓቶችዎ ውጭ ነው፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonPass": {
+    "message": "“$1” እስከ $2 ድረስ ጊዜያዊ ማለፊያ አለው፣ ስለዚህ እስከዚያ ድረስ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ጊዜያዊ ማለፊያ አለው፣ ስለዚህ ማለፊያው እስካለ ድረስ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን መላው ቡድኑ በቅንብሮች ውስጥ ጠፍቷል፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን ያንን ጣቢያ አጥፍተውታል፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” የድር ጣቢያ አድራሻ አይደለም። እንደ example.com ያለ ስም ይሞክሩ።"
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” የአይፒ አድራሻ ነው። FitShield ጣቢያዎችን የሚያግደው በስም እንጂ በአይፒ አድራሻ አይደለም።"
+  },
+  "customSitePublicSuffix": {
+    "message": "ያ እንደ “.com” ያለ ሙሉ የጎራ ማብቂያ ነው፣ ይህም እጅግ በጣም ብዙ ያግዳል። እንደ example.com ያለ የተወሰነ ጣቢያ ያስገቡ።"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield የሚይዘው ከፍተኛው ወጪ $1 ነው፣ ስለዚህ የተቀመጠው ይሄ ነው።"
+  },
+  "scheduleWindowDays": {
+    "message": "መስኮት $1፡ ቀናት"
+  },
+  "scheduleWindowStart": {
+    "message": "መስኮት $1፡ የመጀመሪያ ሰዓት"
+  },
+  "scheduleWindowEnd": {
+    "message": "መስኮት $1፡ የማብቂያ ሰዓት"
   }
 }

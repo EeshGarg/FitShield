@@ -102,7 +102,7 @@
     "message": "د عمده سلسلې ترتیب کولو ډومینونه."
   },
   "popupCustomLabel": {
-    "message": "دودیز URLs"
+    "message": "دودیز سایټونه"
   },
   "popupCustomSubtitle": {
     "message": "خپل سایټونه اضافه کړئ او په انفرادي ډول یې غیر فعال کړئ."
@@ -150,7 +150,7 @@
     "message": "د فاسټ فوډ سایټونه"
   },
   "customUrlsHeading": {
-    "message": "دودیز URLs"
+    "message": "دودیز سایټونه"
   },
   "customUrlsSettingsSubtitle": {
     "message": "خپل ډومینونه اضافه کړئ او په انفرادي ډول یې غیر فعال کړئ."
@@ -162,10 +162,10 @@
     "message": "سایټونه پټ کړئ"
   },
   "showUrlsButton": {
-    "message": "URLs ښکاره کړئ"
+    "message": "سایټونه ښکاره کړئ"
   },
   "hideUrlsButton": {
-    "message": "URLs پټ کړئ"
+    "message": "سایټونه پټ کړئ"
   },
   "deliveryToggleTitle": {
     "message": "د تحویلي سایټ بلاک کول فعال کړئ"
@@ -174,10 +174,10 @@
     "message": "د فاسټ فوډ سایټ بلاک کول فعال کړئ"
   },
   "customToggleTitle": {
-    "message": "د دودیز URL بلاک کول فعال کړئ"
+    "message": "د دودیز سایټونو بلاک کول فعال کړئ"
   },
   "addCustomUrlLabel": {
-    "message": "یو دودیز بلاک شوی URL اضافه کړئ"
+    "message": "د بلاک کولو لپاره یو دودیز سایټ اضافه کړئ"
   },
   "customSitePlaceholder": {
     "message": "example.com یا https://example.com"
@@ -189,7 +189,7 @@
     "message": "تر اوسه هیڅ دودیز بند شوي سایټونه نشته. د بندولو پیل لپاره پورته example.com په څیر ډومین اضافه کړئ."
   },
   "customNoMatch": {
-    "message": "هیڅ دودیز URLs د دې لټون سره سمون نه خوري."
+    "message": "هیڅ دودیز سایټ د دې لټون سره سمون نه خوري."
   },
   "emptyDeliverySearch": {
     "message": "د تحویلۍ هیڅ سایټ د دې لټون سره سمون نلري."
@@ -204,19 +204,19 @@
     "message": "دا URL لا تر اوسه معتبر نه ښکاري. د example.com په څیر یو ډومین هڅه وکړئ."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 لا دمخه په بلاک لیست کې دی، نو دا بیا فعال شوی."
+    "message": "$1 دمخه ستاسو په دودیز سایټونو کې دی، نو بیا فعال شو."
   },
   "addedToBlocklist": {
-    "message": "$1 د دودیز بلاک لیست کې اضافه شوی."
+    "message": "$1 ستاسو دودیز سایټونو ته اضافه شو."
   },
   "removedFromBlocklist": {
-    "message": "$1 د دودیز بلاک لیست څخه لیرې شوی."
+    "message": "$1 ستاسو له دودیز سایټونو لرې شو."
   },
   "metadataHeading": {
     "message": "هیواد او کټګورۍ بندول"
   },
   "metadataIntro": {
-    "message": "د هغه هیواد لخوا د سایټونو ټول ګروپونه بند کړئ چې یو برانډ په کې فعالیت کوي یا هغه ډول خواړه چې ورته خدمت کوي. دا بلاکونه ستاسو موجوده سایټ او دودیز URL بلاکونو ته اضافه کوي."
+    "message": "د هغه هیواد لخوا د سایټونو ټول ګروپونه بند کړئ چې یو برانډ په کې فعالیت کوي یا هغه ډول خواړه چې ورته خدمت کوي. دا بلاکونه ستاسو موجوده سایټ او دودیز سایټ بلاکونو ته اضافه کوي."
   },
   "blockByCountryLabel": {
     "message": "د هیواد لخوا بلاک کول"
@@ -585,7 +585,7 @@
     "message": "ګامونه"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "بیکاپ او بیا رغونه"
   },
   "exportSettingsButton": {
     "message": "ډاټا او تنظیمات صادر کړئ"
@@ -639,7 +639,7 @@
     "message": "بندول بیا تنظیم کړئ"
   },
   "resetBlockingHint": {
-    "message": "ټایمرونه، مهالویش، د سایټ بدلونونه، دودیز URL، او د هیواد/کټګورۍ بندونه."
+    "message": "ټایمرونه، مهالویش، د سایټ بدلونونه، دودیز سایټونه، او د هیواد/کټګورۍ بندونه."
   },
   "resetAppearanceButton": {
     "message": "بڼه بیا تنظیم کړئ"
@@ -651,7 +651,7 @@
     "message": "د فابریکې بیا تنظیم"
   },
   "factoryResetHint": {
-    "message": "هرڅه پاک کړئ او FitShield نوي نصب ته بیرته راولئ."
+    "message": "ترتیبات، احصایه او تیم پاکوي. محدودیتونه تر نیمې شپې پورې پلی پاتې کېږي."
   },
   "confirmCancelButton": {
     "message": "لغوه"
@@ -666,10 +666,10 @@
     "message": "تیم او بڼه اصلي تیاره حالت ته بیا تنظیم شي؟"
   },
   "confirmFactoryReset": {
-    "message": "FitShield د فابریکې بیا تنظیم شي؟ دا په دې وسیله کې ټول ترتیبات، دودیز سایټونه او احصایه پاکوي. بیرته نشي راګرځیدلی."
+    "message": "FitShield د فابریکې بیا تنظیم شي؟ دا په دې وسیله کې ټول ترتیبات، دودیز سایټونه او احصایه پاکوي. محدودیتونه تر نیمې شپې پورې پلی پاتې کېږي. بیرته نشي راګرځیدلی."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 ستاسو د دودیز بندولو لیست څخه لرې شي؟"
+    "message": "ایا $1 ستاسو له دودیز سایټونو لرې کړو؟"
   },
   "resetDoneNotice": {
     "message": "بشپړ شو. بیا لوډ کیږي…"
@@ -687,7 +687,7 @@
     "message": "خپله ژبه وټاکئ"
   },
   "welcomeLangBody": {
-    "message": "دا د FitShield پاپ اپ، ترتیبات او د بندولو سکرین ژبه ټاکي."
+    "message": "دا د FitShield پاپ اپ، ترتیبات او د بندولو پاڼې ژبه ټاکي."
   },
   "welcomeThemeTitle": {
     "message": "یو تیم وټاکئ"
@@ -819,12 +819,240 @@
     "message": "د رستورانتونو ډله"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 اضافه شو او دودیز URLs فعال شول څو بلاک شي."
+    "message": "$1 اضافه شو او دودیز سایټونه فعال شول څو بلاک شي."
   },
   "customSiteSaveFailed": {
     "message": "دا سایټ خوندي نه شو. ستاسو د بلاک لیست نه دی بدل شوی."
   },
   "customSitesLimitReached": {
     "message": "تاسو د $1 دودیزو سایټونو حد ته رسېدلي یاست. بل اضافه کولو لپاره یو لرې کړئ."
+  },
+  "passLimitHeading": {
+    "message": "د پاس محدودیتونه"
+  },
+  "passDailyLimitLabel": {
+    "message": "په ورځ کې پاسونه"
+  },
+  "passDailyLimitHelp": {
+    "message": "هره ورځ څو لنډمهاله پاسونه اخیستلی شئ. 0 یعنې بې حده."
+  },
+  "passCooldownLabel": {
+    "message": "د پاسونو ترمنځ انتظار (دقیقې)"
+  },
+  "passCooldownHelp": {
+    "message": "د دوو پاسونو ترمنځ لږ تر لږه وخت. 0 یعنې انتظار نشته."
+  },
+  "passesLeftToday": {
+    "message": "نن پاتې پاسونه: $1 له $2 څخه"
+  },
+  "passLimitReached": {
+    "message": "تاسو د نن پاسونه کارولي دي. نور به په $1 کې شتون ولري."
+  },
+  "passCooldownActive": {
+    "message": "بل پاس به په $1 کې شتون ولري."
+  },
+  "passLimitReachedNoTime": {
+    "message": "تاسو د نن پاسونه کارولي دي."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "بل پاس لا نه دی شتون لري."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield فعال دی، خو دا ستاسو د ټاکل شویو ساعتونو بهر دی. په راتلونکې ټاکل شوې موده کې به بیا بلاک کړي."
+  },
+  "passLimitLoosenNote": {
+    "message": "د محدودیت لوړول یا بندول په نیمه شپه کې اغیزمن کېږي. سخت محدودیتونه سمدستي پلی کېږي."
+  },
+  "passLimitPending": {
+    "message": "ستاسو نرم شوی محدودیت به په $1 کې اغیزمن شي."
+  },
+  "saveFailedNotice": {
+    "message": "دا بدلون ثبت نشو. هغه څه ښودل کیږي چې ثبت شوي دي."
+  },
+  "importNotCarriedTheme": {
+    "message": "ستاسو د موضوع رنګونه نه شول لیږدول کېدای."
+  },
+  "importNotCarriedSchedule": {
+    "message": "ستاسو مهالویش له یوې کړکۍ ډېرې یا یوازې ځینې ورځې لري، چې دا اپ نشي تعقیبولای، نو بلاکول ټوله ورځ فعال دی. تاسو په مهالویش کې ورځنۍ کړکۍ تنظیمولای شئ."
+  },
+  "androidUnlockFailed": {
+    "message": "اپ خلاص نه شو. بیا هڅه وکړئ."
+  },
+  "androidAppListShowing": {
+    "message": "د $2 څخه $1 ښودل کېږي. د لیست د کمولو لپاره پلټنه وکړئ."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield د بیک اپ فایل ذخیره نه کړای شو. وګورئ چې په دې براوزر کې ډاونلوډونه اجازه لري، بیا بیا هڅه وکړئ."
+  },
+  "exportCsvLabel": {
+    "message": "د سپریډشیټ (CSV) په توګه صادر کړئ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "د احصایې تاریخچه (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "دودیز سایټونه (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "یوازې د احصایې تاریخچه او دودیز سایټونه. د بشپړ بیک اپ لپاره \"ډاټا او تنظیمات صادر کړئ\" وکاروئ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ذخیره شو."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield د سپریډشیټ فایل ذخیره نه کړای شو. وګورئ چې په دې براوزر کې ډاونلوډونه اجازه لري، بیا بیا هڅه وکړئ."
+  },
+  "importCancelledNotice": {
+    "message": "واردول لغوه شو. هیڅ شی بدل نه شو."
+  },
+  "confirmImportBackup": {
+    "message": "له دې فایل څخه $1 تنظیمات بیرته راوړئ؟ دا به په دې پروفایل کې شته تنظیمات ځای په ځای کړي، او هر فعال لنډمهاله پاس او بې ځوابه «ایا تاسو دا جوړ کړ؟» پوښتنه به پاکه شي. دا نشي بیرته کیدی."
+  },
+  "diagValueResponding": {
+    "message": "ځواب ورکوي"
+  },
+  "diagValueNotResponding": {
+    "message": "ځواب نه ورکوي"
+  },
+  "diagValueLoaded": {
+    "message": "پورته شو"
+  },
+  "diagValueMissing": {
+    "message": "ورک دی"
+  },
+  "diagValueNone": {
+    "message": "هیڅ"
+  },
+  "diagValueError": {
+    "message": "تېروتنه: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "د بلاک پاڼه خلاصه کړئ"
+  },
+  "diagWorkerDown": {
+    "message": "د FitShield شاليد خدمت ځواب نه ورکوي، نو هیڅ شی نه بلاکیږي."
+  },
+  "diagAllGood": {
+    "message": "FitShield نصب شوی او چلیږي. لاندې کرښې ښيي چې دا اوس څه کوي."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield د خپل براوزر د پراخوالو له پاڼې بند کړئ او بیا یې چالان کړئ. که دا مرسته ونکړي، براوزر بیا پیل کړئ."
+  },
+  "diagEngineDown": {
+    "message": "د FitShield یوه برخه پورته نه شوه، نو هیڅ شی به نه بلاکیږي."
+  },
+  "diagDetails": {
+    "message": "جزئیات: $1"
+  },
+  "diagChecking": {
+    "message": "چک کیږي…"
+  },
+  "diagNoResult": {
+    "message": "پایله نشته."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» به مداخله شوی وای — FitShield به پر ځای یې د بلاک پاڼه ښوولې وای."
+  },
+  "diagTestOpen": {
+    "message": "«$1» د بلاک لیست کې نشته — دا به په نورمال ډول خلاص شوی وای."
+  },
+  "diagCheckFailed": {
+    "message": "«$1» چک نه شو: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "د FitShield شاليد خدمت ځواب نه ورکړ: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ځواب ورکړ، خو تشخیص نیمګړی دی، نو دا پاڼه نشي تایید کولای چې دا کار کوي. د بیا هڅې لپاره تازه کړئ ته ټک ورکړئ."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ستاسو خوندي شوي ترتیبات ولوستل نشول. ډیفالټ ښودل کیږي."
+  },
+  "backupPassphraseLabel": {
+    "message": "پاسفریز"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "د دې بیکاپ د کوډولو لپاره یو پاسفریز غوره کړئ. FitShield یې نه شي ترلاسه کولای. که یې ورک کړئ، بیکاپ نه شي پرانستل کېدای."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "دا بیکاپ کوډ شوی دی. خپل پاسفریز ولیکئ."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "یو پاسفریز ولیکئ."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "پاسفریز ناسم دی، یا فایل زیانمن دی. هېڅ شی نه دی بدل شوی."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "هغه کوډ شوی بیکاپ زیانمن دی. هېڅ شی نه دی بدل شوی."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "هغه کوډ شوی بیکاپ د FitShield د بل نسخې لخوا جوړ شوی و. FitShield تازه کړئ، بیا یې وازمایئ."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "دلته کوډونه شتون نلري."
+  },
+  "backupEncryptToggle": {
+    "message": "دا بیکاپ د پاسفریز سره کوډ کړئ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "پاسفریز تایید کړئ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دوه پاسفریزونه سره نه برابرېږي."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "په دې پاسفریز کې یو توری شته چې کوډ نه شي کېدای. بل پاسفریز وکاروئ."
+  },
+  "androidRecapNotRecorded": {
+    "message": "پر دې وسیله ثبت شوی نه دی"
+  },
+  "androidRecapCopy": {
+    "message": "لنډیز کاپي کړئ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "لنډیز کاپي نه شو. پورتنۍ شمیرې وټاکئ او کاپي یې کړئ."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» ستاسو په خپل بلاک لیست کې دی، نو FitShield به د بلاک پاڼه ښوولې وای."
+  },
+  "diagReasonOff": {
+    "message": "«$1» په بلاک لیست کې دی، خو FitShield بند دی، نو دا به په نورمال ډول خلاص شوی وای."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» په بلاک لیست کې دی، خو ستاسو د بلاک کولو له وختونو بهر دی، نو دا به په نورمال ډول خلاص شوی وای."
+  },
+  "diagReasonPass": {
+    "message": "«$1» ته تر $2 پورې لنډمهاله پاس شته، نو تر هغه وخته به په نورمال ډول خلاص شوی وای."
+  },
+  "diagReasonPassNoTime": {
+    "message": "«$1» ته لنډمهاله پاس شته، نو تر څو چې پاس وي، په نورمال ډول به خلاص شوی وای."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» په بلاک لیست کې دی، خو ټوله ډله یې په ترتیباتو کې بنده ده، نو دا به په نورمال ډول خلاص شوی وای."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» په بلاک لیست کې دی، خو تاسو دا سایټ بند کړی دی، نو دا به په نورمال ډول خلاص شوی وای."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» د ویب پاڼې پته نه ده. د example.com په څیر نوم هڅه کړئ."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» یوه IP پته ده. FitShield سایټونه په نوم بلاکوي، نه د IP پتې په اساس."
+  },
+  "customSitePublicSuffix": {
+    "message": "دا د «.com» په څیر د ډومین بشپړ پای دی، چې ډېر ډېر به بلاک کړي. د example.com په څیر ځانګړی سایټ داخل کړئ."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "تر ټولو لوړ لګښت چې FitShield یې ساتي $1 دی، نو همدا خوندي شو."
+  },
+  "scheduleWindowDays": {
+    "message": "کړکۍ $1: ورځې"
+  },
+  "scheduleWindowStart": {
+    "message": "کړکۍ $1: د پیل وخت"
+  },
+  "scheduleWindowEnd": {
+    "message": "کړکۍ $1: د پای وخت"
   }
 }

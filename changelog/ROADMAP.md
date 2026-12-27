@@ -4,9 +4,19 @@ Living documentation of where FitShield is and where it's heading. This file is
 meant to evolve with the project — update it whenever direction changes. It
 avoids speculative promises: it names the kinds of work in scope, not features or dates.
 
-_Last updated: 2026-12-23 (1.0 is the current release)_
+_Last updated: 2026-12-26 (1.0.1 is prepared on `main`; 1.0 is the last release tagged)_
 
 ## Current version
+
+**1.0.1 — Safer defaults, honest failures.** See [1.0.1.md](1.0.1.md). The first
+release after 1.0: a broad correctness, reliability and privacy pass on the
+blocking engine, the extension pages and the Android app (corrupt data cannot
+disable blocking, failed saves are reported and reverted, clock and pass
+hardening), opt-in daily pass limits, optional passphrase-encrypted backups, and
+a catalog correction that leaves it at 2,500 brands across 111 markets in 21
+categories, answered by 88 alternatives. Permissions are unchanged. It is
+prepared on `main`: it has not been tagged, uploaded to a store or released, and
+no store approval is claimed.
 
 **1.0 — Google Play compliance.** See [1.0.md](1.0.md). Google Play
 rejected 0.56 because the Android app used `VpnService`, which is not a permitted
@@ -18,14 +28,16 @@ and is unchanged. App blocking, schedules, the pause timer, categories, per-app
 allow, the keep-alive, 83 locales, export/import and stored data are unchanged.
 The catalog is unchanged: 2,505 brands across 111 markets, in 21 curated
 categories, answered by 88 alternatives. After 1.0 the project returned to active engineering
-(next section).
+(next section). 1.0.1 changed the catalog (2,505 to 2,500 brands); see
+[1.0.1.md](1.0.1.md).
 
-Changes made on `main` since 1.0 are listed in [UNRELEASED.md](UNRELEASED.md); no
+Changes made on `main` since 1.0.1 are listed in [UNRELEASED.md](UNRELEASED.md); no
 release has been cut for them.
 
 FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation);
-versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact.
+versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact; 1.0.1
+will need versionCode 11.
 1.0 is tagged `1.0`, and the Chrome and Firefox zips are attached to the
 [GitHub Release](https://github.com/EeshGarg/FitShield/releases/tag/1.0).
 

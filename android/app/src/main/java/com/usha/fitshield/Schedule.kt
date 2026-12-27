@@ -1,5 +1,9 @@
 package com.usha.fitshield
 
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
 /**
  * The "block only during scheduled hours" window, with no Android in it.
  *
@@ -29,13 +33,24 @@ object Schedule {
 
     /** "18:30" -> 1110 minutes past midnight. Null when it is not a time. */
     fun parseMinutes(hhmm: String): Int? {
-        val parts = hhmm.split(":")
-        if (parts.size != 2) return null
+        // core's normalizeTime: String.trim() first, then TIME_PATTERN, so no sign, no padding
+        // and no one-digit minutes get through, but surrounding whitespace does. Kotlin's own
+        // trim() has a different whitespace set (no no-break space, but control chars), so the
+        // JS set is spelled out; tools/gen-logic-parity.js pins the two together.
+        val text = hhmm.trim { isJsSpace(it) }
+        if (!TIME.matches(text)) return null
+        val parts = text.split(":")
         val h = parts[0].toIntOrNull() ?: return null
         val m = parts[1].toIntOrNull() ?: return null
-        if (h !in 0..23 || m !in 0..59) return null
         return h * 60 + m
     }
+
+    /** ECMAScript WhiteSpace and LineTerminator, which is what String.prototype.trim strips. */
+    private fun isJsSpace(c: Char): Boolean =
+        c in '\u0009'..'\u000D' || c == ' ' || c == '\u00A0' || c == '\u1680' || c in '\u2000'..'\u200A' ||
+            c == '\u2028' || c == '\u2029' || c == '\u202F' || c == '\u205F' || c == '\u3000' || c == '\uFEFF'
+
+    private val TIME = Regex("([01]?[0-9]|2[0-3]):([0-5][0-9])")
 
     /**
      * True when blocking should be active at [nowMinutes].
@@ -67,5 +82,67 @@ object Schedule {
         // window closes AT 23:00, rather than running through 23:00:59.
         return if (from < to) nowMinutes >= from && nowMinutes < to
         else nowMinutes >= from || nowMinutes < to
+    }
+
+    /**
+     * [withinWindow] decided on the INSTANT, which is what core's `windowCoversMoment`
+     * does. Wall minutes alone are wrong on a fall-back day: a 01:30-06:00 window
+     * that has started would read inactive for the repeated 01:30-02:00 hour. An
+     * occurrence that began today (or yesterday, for an overnight window) is active
+     * from its FIRST start instant until its LAST end instant, so blocking never
+     * lifts across a repeated hour (more friction, not less). A start inside a
+     * spring-forward gap resolves to the transition instant.
+     *
+     * Same fail-closed rules as [withinWindow]: off, unparseable, or start == end
+     * (the whole day) all mean active.
+     */
+    fun withinWindowAt(enabled: Boolean, start: String, end: String, nowMs: Long, zone: ZoneId): Boolean {
+        if (!enabled) return true
+        val from = parseMinutes(start) ?: return true
+        val to = parseMinutes(end) ?: return true
+        if (from == to) return true
+        val today = Instant.ofEpochMilli(nowMs).atZone(zone).toLocalDate()
+        val overnight = to < from
+        for (back in 0..(if (overnight) 1 else 0)) {
+            val begins = momentAt(zone, today.minusDays(back.toLong()), from, last = false)
+            val ends = momentAt(zone, today.plusDays((if (overnight) 1 - back else -back).toLong()), to, last = true)
+            if (begins <= nowMs && nowMs < ends) return true
+        }
+        return false
+    }
+
+    /**
+     * The next instant after [nowMs] at which a window START occurs (the first
+     * occurrence of the start time, the transition instant when it is skipped), or
+     * null when the window cannot be parsed or is the whole day. Searches today and
+     * the next two days, which is enough for a daily window.
+     */
+    fun nextStartAfter(start: String, end: String, nowMs: Long, zone: ZoneId): Long? {
+        val from = parseMinutes(start) ?: return null
+        val to = parseMinutes(end) ?: return null
+        if (from == to) return null
+        val today = Instant.ofEpochMilli(nowMs).atZone(zone).toLocalDate()
+        for (offset in 0L..2L) {
+            val m = momentAt(zone, today.plusDays(offset), from, last = false)
+            if (m > nowMs) return m
+        }
+        return null
+    }
+
+    /**
+     * Epoch millis of [minutes] past local midnight on [date]. In a repeated
+     * (fall-back) hour the wall time occurs twice: the earlier instant, or the
+     * later when [last]. A skipped (spring-forward) time resolves to the instant
+     * of the transition, which is when the schedule actually flips.
+     */
+    fun momentAt(zone: ZoneId, date: LocalDate, minutes: Int, last: Boolean): Long {
+        val local = date.atTime(minutes / 60, minutes % 60)
+        val rules = zone.rules
+        val offsets = rules.getValidOffsets(local)
+        return when (offsets.size) {
+            1 -> local.toInstant(offsets[0]).toEpochMilli()
+            2 -> local.toInstant(offsets[if (last) 1 else 0]).toEpochMilli()
+            else -> (rules.getTransition(local)?.instant ?: local.atZone(zone).toInstant()).toEpochMilli()
+        }
     }
 }

@@ -85,7 +85,7 @@ platform are the two boundaries; UI code targets those names, not raw APIs.
   schedule, pause timer, temporary-unlock duration, keep-alive, theme, language,
   settings export/import, statistics.
 - **Controls gone:** the site-blocking status row, "Always-allow domains",
-  "Custom URLs" and the domain tester — they only ever fed the connection filter.
+  "Custom sites" and the domain tester — they only ever fed the connection filter.
 - **Statistics** are one counter — ordering pages interrupted — plus a per-app
   count (`blockedByApp`; the counter is `blockedVisits`), kept in the app's private
   `SharedPreferences`. No savings and no calorie figure is computed or stored.
@@ -93,7 +93,7 @@ platform are the two boundaries; UI code targets those names, not raw APIs.
 ### Intentional Android deviations from the extension
 
 - No website blocking on Android (see above); the extension blocks sites.
-- No block page for websites, no country-based site policy, no Custom URLs.
+- No block page for websites, no country-based site policy, no custom sites.
 - The pause screen suggests an alternative matched to the blocked **brand**; it
   does not know the user's diet, allergens or kitchen (the Android app asks for
   none), and it shows title, total time and description rather than the
@@ -104,6 +104,24 @@ platform are the two boundaries; UI code targets those names, not raw APIs.
   end, and `start == end` means all day (`Schedule.withinWindow`).
 - `timerSeconds` is held to 10–900 and the pass length to 1–240 minutes, the same
   ranges the extension's core enforces.
+- Opt-in pass limit: `passDailyLimit` (0–20) and `passCooldownMinutes` (0–240)
+  are the same settings as in the extension and are off by default. When set,
+  one device-local count (`appUnlockLedger`) covers unlocks across every app, so
+  switching brands does not get around it. It survives the app's factory reset
+  and is not exported. Tightening applies at once; loosening (a higher limit, off,
+  or a shorter cooldown) is held as `passLimitPending` until the next local
+  midnight (`PassLimitChange.kt`), whether it comes from the settings page, the
+  bridge or an imported backup, and a cooldown carries across midnight. The page
+  cannot write `passLimitPending`. Residual limits: the master app-blocking
+  switch stays an immediate escape hatch, the factory reset (and "Reset
+  settings") records the reset to 0/0 as a loosening, so the limits in force
+  stay until the next local midnight and the ledger is kept, moving the clock forward past midnight applies a pending
+  loosening early, and a backward step of more than 72 hours refunds the count.
+- Unlocks are anchored to the monotonic clock within a boot, so a small backward
+  wall-clock step cannot stretch one. After a reboot the wall clock is used, and
+  an unlock is never longer than 240 minutes. Stepping the clock forward past
+  midnight starts a new day for the counter. See
+  [STORAGE.md](STORAGE.md#clock-changes-and-passes).
 
 ---
 
@@ -132,8 +150,8 @@ data/generated/android-packages.json ── bundled ──▶ assets/android-pac
   with empty `packageIds` (**never guessed**). Terminal statuses: `active`
   (confirmed packages), `no_app` (verified no official Android app) and
   `shared_app` (the brand's official app is another blocked brand's package).
-- **Coverage:** 2,505 curated brands; 1,512 unique package IDs across 1,446
-  brands; 757 `no_app`; 266 `shared_app`; 36 `needs_review`. These are re-derived
+- **Coverage:** 2,500 curated brands; 1,508 unique package IDs across 1,442
+  brands; 760 `no_app`; 262 `shared_app`; 36 `needs_review`. These are re-derived
   from the data by `test/play-release.test.js`; the full table is in
   [PLAY_STORE_RELEASE_CHECKLIST.md §9](PLAY_STORE_RELEASE_CHECKLIST.md#9-app-blocking-coverage-numbers-re-derived).
   `shared_app` and `needs_review` brands carry no package, so on Android they are
@@ -166,8 +184,10 @@ data/generated/android-packages.json ── bundled ──▶ assets/android-pac
    scoped `<queries>` (MAIN/LAUNCHER only, **not** `QUERY_ALL_PACKAGES`) lets the
    launch intent resolve.
 
-**Loop and battery safety:** own-package events are ignored; a per-package
-cooldown debounces repeats; the service exits early when app blocking is off;
+**Loop and battery safety:** own-package, system UI and keyboard (input
+method) windows are ignored without resetting the repeat guard, so a keyboard
+opening over a blocked app does not trigger the pause screen again; a
+per-package cooldown debounces repeats; the service exits early when app blocking is off;
 `BlockActivity` is its own task, excluded from recents.
 
 **Overlay permission (opt-in):** `SYSTEM_ALERT_WINDOW` lets the pause screen
@@ -203,9 +223,31 @@ dashboard says so rather than failing silently.
   confirm, and falls back to the share sheet only when no picker exists. The
   consent timestamp and device-local keys are never exported. Import validates
   every key against one canonical table (`SettingsSchema.kt`): unknown keys are
-  dropped and a wrong-type or out-of-range value is rejected per key. Save,
+  dropped and a wrong-type or out-of-range value is rejected per key (the device
+  keeps its current value). A plain file is read at most 2 MB (the extension's
+  cap); an encrypted backup envelope (below) may be up to 4 MiB;
+  nested values are limited to depth 8, 20,000 nodes and 2,000-character strings
+  (a field over a limit is rejected whole); control and bidirectional-override
+  characters are stripped; prototype-pollution keys are dropped; at most 500
+  keys are accepted; and a `customSites` list over 500 entries is truncated to
+  500, not rejected. Export is read back and compared byte for byte, and a
+  failed or partial file is deleted. Both bridges (`WebAppBridge`,
+  `BlockPageBridge`) refuse page writes to the consent record, `appUnlocks`,
+  `keepAliveEnabled` and the interruption counters, to keys over 200 characters
+  and to values over 2 MB; the WebView loads only the bundled
+  `appassets.androidplatform.net/assets/` origin (`WebViewSecurity.kt`). Save,
   export, import and open-settings failures are reported to the page (and as a
   toast when the page cannot show them), never swallowed.
+- **Encrypted backups.** Export has an "Encrypt this backup with a passphrase"
+  option that writes `fitshield-settings-encrypted.json`, and import accepts
+  both plain files and the extension's encrypted ones (`BackupCrypto.kt`,
+  `BackupEnvelope.kt`; the format is in [STORAGE.md](STORAGE.md#encrypted-backups)).
+  An encrypted envelope may be up to 4 MiB (`BackupSizes.kt`), because base64
+  inflates the ciphertext of a plaintext that is itself within 2 MiB. Key
+  derivation and decryption run off the main thread on their own executor, and
+  a held encrypted file is dropped when the page navigates or the app stops. The
+  passphrase is never stored. After decryption the ordinary import validation
+  above applies unchanged. There is no CSV export on Android.
 - **Restricted setting (Android 13+).** An app installed outside Google Play has
   its accessibility toggle greyed out until the user allows restricted settings
   in the app's info screen. The dashboard shows step-by-step help for exactly
@@ -273,7 +315,7 @@ validation-gated (it includes the Android audit).
   described in [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md) §3.
 - **Version:** every output uses the single `extension/manifest.json` version
   (`-PfitshieldVersionName` is injected), so the platforms never diverge.
-  Recorded pairs: 0.54 ↔ 1, 0.56 ↔ 8 (rejected), **1.0 ↔ 10** (an earlier 1.0 build used 9 and is superseded; never reuse 9 or 10).
+  Recorded pairs: 0.54 ↔ 1, 0.56 ↔ 8 (rejected), **1.0 ↔ 10** (an earlier 1.0 build used 9 and is superseded; never reuse 9 or 10). 1.0.1 is prepared on `main` for versionCode 11 and is not recorded as uploaded.
 - Install a debug build: `adb install -r dist/android/FitShield-<version>-debug.apk`.
 
 ### Manual device test checklist (native app)

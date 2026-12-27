@@ -120,7 +120,7 @@ Use [STORE_LISTING_DRAFT.md](STORE_LISTING_DRAFT.md), which has been rewritten f
    website blocking is available in the FitShield browser extension.
 2. Screenshots and feature graphic: remove or replace every image that shows
    website blocking, a "Site blocking (VPN)" row, the VPN consent dialog, or the
-   always-allow domain or custom URL screens. Capture fresh ones from the 1.0
+   always-allow domain or custom site screens. Capture fresh ones from the 1.0
    build.
 3. "What's new" for versionCode 10: use the 1.0 text in the draft.
 4. Check any translated listings for the same claims.
@@ -138,7 +138,9 @@ Use [STORE_LISTING_DRAFT.md](STORE_LISTING_DRAFT.md), which has been rewritten f
 
 Record the pair `versionName 1.0 ↔ versionCode 10` (already noted in
 `changelog/1.0.md`). Do not reuse versionCodes 9 or 10 for any other upload; if this
-bundle is rejected and you rebuild, use 11.
+bundle is rejected and you rebuild, use 11. (1.0.1, prepared on `main`, is the next
+upload planned for 11 and is not recorded as uploaded here; if 1.0.1 takes 11,
+a rebuild of 1.0 would need 12.)
 
 If Play rejects 1.0 for a different reason, read the message, fix it in the
 repository (fixes are welcome), and upload

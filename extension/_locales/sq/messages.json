@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Kërko faqe name or URL"
+    "message": "Kërko emrin e faqes ose URL"
   },
   "searchButton": {
     "message": "Kërko"
@@ -27,28 +27,28 @@
     "message": "View Bllokolist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Kohëzgjatja e kohëmatësit"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Vazhdo appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Sekonda të personalizuara"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long faqe stay open after the timer ends."
+    "message": "Zgjidh sa kohë mbeten të hapura sajtet pasi mbaron kohëmatësi."
   },
   "customMinutesLabel": {
-    "message": "Custom minuta"
+    "message": "Minuta të personalizuara"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Koha e fillimit"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Koha e përfundimit"
   },
   "scheduleDefaultSummary": {
-    "message": "Bllokimi will follow your daily orari when this is enabled."
+    "message": "Bllokimi do të ndjekë orarin tuaj ditor kur kjo është aktive."
   },
   "currentScheduleSummary": {
     "message": "Aktuale orari: $1."
@@ -72,37 +72,34 @@
     "message": "FitShield bllokuesi"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategori bllokoing"
+    "message": "Bllokim sipas vendit dhe kategorisë"
   },
   "popupMetadataSubtitle": {
-    "message": "Blloko whole groups of faqe by shtet or food kategori."
+    "message": "Blloko grupe të plota sajtesh sipas vendit ose kategorisë së ushqimit."
   },
   "popupDeliveryLabel": {
     "message": "Faqe dërgese"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Domene për porositë me dërgesë."
   },
   "popupFastFoodLabel": {
     "message": "Faqe fast food"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Domene porosish të zinxhirëve të mëdhenj."
   },
   "popupCustomLabel": {
-    "message": "URL të personalizuara"
+    "message": "Sajte të personalizuara"
   },
   "popupCustomSubtitle": {
-    "message": "Shto your own faqe and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Blloko only during orarid hours"
+    "message": "Shtoni sajtet tuaja dhe çaktivizojini një nga një."
   },
   "popupScheduleSubtitle": {
-    "message": "Përdorful for meal budgets, late-night ordering, or work hours."
+    "message": "E dobishme për buxhete vaktesh, porosi natën vonë ose orë pune."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Bllokimi resumes in $1."
+    "message": "Leja e përkohshme është aktive. Bllokimi rifillon pas $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 faqe dërgese enabled."
@@ -114,7 +111,7 @@
     "message": "Kthehu"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the faqe. Please try again."
+    "message": "Diçka shkoi keq gjatë hapjes së sajtit. Provoni përsëri."
   },
   "settingsTitle": {
     "message": "FitShield Cilësimet"
@@ -126,7 +123,7 @@
     "message": "Customize Bllokolist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual faqe on or off, and add your own domains."
+    "message": "Zgjidhni cilat grupe të integruara janë aktive, ndizni ose fikni sajte individuale dhe shtoni domenet tuaja."
   },
   "deliverySitesHeading": {
     "message": "Faqe dërgese"
@@ -135,73 +132,73 @@
     "message": "Faqe fast food"
   },
   "customUrlsHeading": {
-    "message": "URL të personalizuara"
+    "message": "Sajte të personalizuara"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Shto your own domains and disable them individually."
+    "message": "Shtoni domenet tuaja dhe çaktivizojini një nga një."
   },
   "showSitesButton": {
-    "message": "Shfaq Sites"
+    "message": "Shfaq sajtet"
   },
   "hideSitesButton": {
-    "message": "Fshih Sites"
+    "message": "Fshih sajtet"
   },
   "showUrlsButton": {
-    "message": "Shfaq URLs"
+    "message": "Shfaq sajtet"
   },
   "hideUrlsButton": {
-    "message": "Fshih URLs"
+    "message": "Fshih sajtet"
   },
   "deliveryToggleTitle": {
-    "message": "Aktivizo delivery faqe bllokoing"
+    "message": "Aktivizo bllokimin e sajteve të dërgesës"
   },
   "fastFoodToggleTitle": {
     "message": "Aktivizo fast food faqe bllokoing"
   },
   "customToggleTitle": {
-    "message": "Aktivizo custom URL bllokoing"
+    "message": "Aktivizo bllokimin e sajteve të personalizuara"
   },
   "addCustomUrlLabel": {
-    "message": "Shto a custom bllokoed URL"
+    "message": "Shto një sajt të personalizuar për ta bllokuar"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and bllokoed across all pages."
+    "message": "Hyrjet normalizohen në domene dhe bllokohen në të gjitha faqet."
   },
   "customEmptyDefault": {
     "message": "Ende asnjë sajt i bllokuar i personalizuar. Shtoni më sipër një domen si example.com për të filluar ta bllokoni."
   },
   "customNoMatch": {
-    "message": "No URL të personalizuara match this search."
+    "message": "Asnjë sajt i personalizuar nuk përputhet me këtë kërkim."
   },
   "emptyDeliverySearch": {
-    "message": "No faqe dërgese match this search."
+    "message": "Asnjë sajt dërgese nuk përputhet me këtë kërkim."
   },
   "emptyFastFoodSearch": {
-    "message": "No faqe fast food match this search."
+    "message": "Asnjë sajt ushqimi të shpejtë nuk përputhet me këtë kërkim."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 përputhen me \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the bllokolist, so it has been re-enabled."
+    "message": "$1 është tashmë te sajtet tuaja të personalizuara, ndaj u riaktivizua."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom bllokolist."
+    "message": "$1 u shtua te sajtet tuaja të personalizuara."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom bllokolist."
+    "message": "$1 u hoq nga sajtet tuaja të personalizuara."
   },
   "metadataHeading": {
-    "message": "Country & Category Bllokimi"
+    "message": "Bllokim sipas vendit dhe kategorisë"
   },
   "metadataIntro": {
-    "message": "Blloko whole groups of faqe by the shtet a brand operates in or the kind of food it serves. These bllokos add to your existing faqe and custom-URL bllokos."
+    "message": "Blloko grupe të plota sajtesh sipas vendit ku vepron një markë ose llojit të ushqimit që shërben. Këto bllokime shtohen te bllokimet ekzistuese të sajteve dhe sajteve të personalizuara."
   },
   "blockByCountryLabel": {
     "message": "Blloko sipas shtetit"
   },
   "blockByCountryHint": {
-    "message": "Kërko by shtet name or code, e.g. \"United\" or \"US\". Enabling a shtet bllokos every brand active there."
+    "message": "Kërkoni sipas emrit ose kodit të shtetit, p.sh. „Bashkuar“ ose „US“. Aktivizimi i një shteti bllokon çdo markë aktive aty."
   },
   "countrySearchPlaceholder": {
     "message": "Kërko shtete…"
@@ -210,7 +207,7 @@
     "message": "Qasje e shpejtë — shtete"
   },
   "countryQuickEmpty": {
-    "message": "Aktivizo a shtet from search to pin it here."
+    "message": "Aktivizoni një vend nga kërkimi për ta fiksuar këtu."
   },
   "blockByCategoryLabel": {
     "message": "Blloko sipas kategorisë"
@@ -225,28 +222,28 @@
     "message": "Qasje e shpejtë — kategori"
   },
   "categoryQuickEmpty": {
-    "message": "Aktivizo a kategori from search to pin it here."
+    "message": "Aktivizoni një kategori nga kërkimi për ta fiksuar këtu."
   },
   "noCountriesMatch": {
-    "message": "No shtete match that search."
+    "message": "Asnjë vend nuk përputhet me atë kërkim."
   },
   "noCategoriesMatch": {
-    "message": "No kategori match that search."
+    "message": "Asnjë kategori nuk përputhet me atë kërkim."
   },
   "languageHeading": {
     "message": "Gjuha"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Gjuha e shfaqjes"
   },
   "languageHint": {
-    "message": "Kërko for a language and select it. Choose Sistemi default to follow your browser."
+    "message": "Kërko një gjuhë dhe zgjidhe. Zgjidh Parazgjedhja e sistemit për të ndjekur shfletuesin."
   },
   "languageSearchPlaceholder": {
     "message": "Kërko gjuhë…"
   },
   "currentLanguageHead": {
-    "message": "Aktuale language"
+    "message": "Gjuha aktuale"
   },
   "languageUseButton": {
     "message": "Përdor"
@@ -255,7 +252,7 @@
     "message": "Aktive"
   },
   "languageSystem": {
-    "message": "Sistemi default"
+    "message": "Parazgjedhja e sistemit"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +267,7 @@
     "message": "Bllokimi"
   },
   "mbChipRemoveAria": {
-    "message": "Hiq $1 from quick access"
+    "message": "Hiq $1 nga qasja e shpejtë"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +276,7 @@
     "message": "Rivendos Tema"
   },
   "systemThemeLabel": {
-    "message": "Sistemi theme"
+    "message": "Tema e sistemit"
   },
   "themeSystem": {
     "message": "Sistemi"
@@ -315,7 +312,7 @@
     "message": "Gjerësia e dritares"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep bllokolists and docs moving."
+    "message": "Nëse FitShield të ndihmoi të shmangësh një porosi dërgese të panevojshme, mbështetja opsionale ndihmon që listat e bllokimit dhe dokumentacioni të vazhdojnë."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -326,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Eksporto të dhënat dhe cilësimet"
   },
@@ -336,7 +330,7 @@
     "message": "Importo të dhënat dhe cilësimet"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Cilësimet u eksportuan."
   },
   "blockReasonDomain": {
     "message": "Sajti"
@@ -381,7 +375,7 @@
     "message": "Rivendos bllokimin"
   },
   "resetBlockingHint": {
-    "message": "Kohëmatësit, orari, çelësat e sajteve, URL-të e personalizuara dhe bllokimet sipas vendit/kategorisë."
+    "message": "Kohëmatësit, orari, çelësat e sajteve, sajtet e personalizuara dhe bllokimet sipas vendit/kategorisë."
   },
   "resetAppearanceButton": {
     "message": "Rivendos pamjen"
@@ -393,7 +387,7 @@
     "message": "Rivendosje në fabrikë"
   },
   "factoryResetHint": {
-    "message": "Fshi gjithçka dhe ktheje FitShield në një instalim të ri."
+    "message": "Fshin cilësimet, statistikat dhe temën. Kufijtë mbeten në fuqi deri në mesnatë."
   },
   "confirmCancelButton": {
     "message": "Anulo"
@@ -408,10 +402,10 @@
     "message": "Të rivendosen tema dhe pamja në modalitetin e errët të parazgjedhur?"
   },
   "confirmFactoryReset": {
-    "message": "Të rivendoset FitShield në fabrikë? Kjo fshin të gjitha cilësimet, sajtet e personalizuara dhe statistikat në këtë pajisje. Nuk mund të zhbëhet."
+    "message": "Të rivendoset FitShield në fabrikë? Kjo fshin të gjitha cilësimet, sajtet e personalizuara dhe statistikat në këtë pajisje. Kufijtë mbeten në fuqi deri në mesnatë. Nuk mund të zhbëhet."
   },
   "confirmRemoveCustomSite": {
-    "message": "Të hiqet $1 nga lista juaj e personalizuar e bllokimit?"
+    "message": "Të hiqet $1 nga sajtet tuaja të personalizuara?"
   },
   "resetDoneNotice": {
     "message": "U krye. Po ringarkohet…"
@@ -429,7 +423,7 @@
     "message": "Zgjidhni gjuhën tuaj"
   },
   "welcomeLangBody": {
-    "message": "Kjo cakton gjuhën për dritaren kërcyese, cilësimet dhe ekranin e bllokimit të FitShield."
+    "message": "Kjo cakton gjuhën për dritaren kërcyese, cilësimet dhe faqen e bllokimit të FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Zgjidhni një temë"
@@ -528,7 +522,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Ushqim Korean"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -612,12 +606,243 @@
     "message": "Porosi në vend"
   },
   "quickAddEnabledCategory": {
-    "message": "U shtua $1 dhe URL-të e personalizuara u aktivizuan që ai të bllokohet."
+    "message": "U shtua $1 dhe sajtet e personalizuara u aktivizuan që ai të bllokohet."
   },
   "customSiteSaveFailed": {
     "message": "Faqja nuk u ruajt dot. Lista juaj e bllokimit nuk u ndryshua."
   },
   "customSitesLimitReached": {
     "message": "Keni arritur kufirin prej $1 faqesh të personalizuara. Hiqni një për të shtuar një tjetër."
+  },
+  "passLimitHeading": {
+    "message": "Kufijtë e lejeve"
+  },
+  "passDailyLimitLabel": {
+    "message": "Leje në ditë"
+  },
+  "passDailyLimitHelp": {
+    "message": "Sa leje të përkohshme mund të merrni çdo ditë. 0 do të thotë pa kufi."
+  },
+  "passCooldownLabel": {
+    "message": "Pritja midis lejeve (minuta)"
+  },
+  "passCooldownHelp": {
+    "message": "Koha minimale midis dy lejeve. 0 do të thotë pa pritje."
+  },
+  "passesLeftToday": {
+    "message": "Leje të mbetura sot: $1 nga $2"
+  },
+  "passLimitReached": {
+    "message": "I keni përdorur lejet e sotme. Më shumë do të ketë në $1."
+  },
+  "passCooldownActive": {
+    "message": "Leja tjetër do të jetë e disponueshme në $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "I keni përdorur lejet e sotme."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Leja tjetër nuk është ende e disponueshme."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield është i ndezur, por kjo është jashtë orëve të tua të planifikuara. Do të bllokojë përsëri në dritaren e radhës të planifikuar."
+  },
+  "passLimitLoosenNote": {
+    "message": "Rritja ose çaktivizimi i një kufiri hyn në fuqi në mesnatë. Kufijtë më të rreptë zbatohen menjëherë."
+  },
+  "passLimitPending": {
+    "message": "Kufiri juaj më i lehtë do të hyjë në fuqi në $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ky ndryshim nuk u ruajt dot. Po shfaqet ajo që është e ruajtur."
+  },
+  "importNotCarriedTheme": {
+    "message": "Ngjyrat e temës suaj nuk mund të barteshin."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Orari juaj ka më shumë se një dritare ose vetëm disa ditë, gjë që kjo aplikacion nuk mund ta ndjekë, ndaj bllokimi është i aktivizuar gjithë ditën. Mund të caktoni një dritare ditore te Orari."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikacioni nuk u hap dot. Provo përsëri."
+  },
+  "androidAppListShowing": {
+    "message": "Po shfaqen $1 nga $2. Kërko për ta ngushtuar listën."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nuk mundi ta ruante skedarin e kopjes rezervë. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
+  },
+  "exportCsvLabel": {
+    "message": "Eksporto si fletë llogaritëse (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historiku i statistikave (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sajte të personalizuara (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Vetëm historiku i statistikave dhe sajtet e personalizuara. Përdor «Eksporto të dhënat dhe cilësimet» për një kopje rezervë të plotë."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "U ruajt $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nuk mundi ta ruante skedarin e fletës llogaritëse. Kontrollo që shkarkimet lejohen në këtë shfletues dhe provo përsëri."
+  },
+  "importCancelledNotice": {
+    "message": "Importimi u anulua. Asgjë nuk u ndryshua."
+  },
+  "confirmImportBackup": {
+    "message": "Të rikthehen $1 cilësime nga ky skedar? Ato zëvendësojnë ato që ka ky profil, dhe çdo kalim i përkohshëm aktiv dhe çdo pyetje «e bëre?» pa përgjigje do të pastrohet. Kjo nuk mund të zhbëhet."
+  },
+  "diagValueResponding": {
+    "message": "Përgjigjet"
+  },
+  "diagValueNotResponding": {
+    "message": "Nuk përgjigjet"
+  },
+  "diagValueLoaded": {
+    "message": "U ngarkua"
+  },
+  "diagValueMissing": {
+    "message": "Mungon"
+  },
+  "diagValueNone": {
+    "message": "Asnjë"
+  },
+  "diagValueError": {
+    "message": "Gabim: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Hap faqen e bllokimit"
+  },
+  "diagWorkerDown": {
+    "message": "Shërbimi i FitShield në prapavijë nuk përgjigjet, ndaj asgjë nuk po bllokohet."
+  },
+  "diagAllGood": {
+    "message": "FitShield është i instaluar dhe po funksionon. Rreshtat më poshtë tregojnë çfarë po bën tani."
+  },
+  "diagWorkerDownFix": {
+    "message": "Çaktivizo FitShield dhe aktivizoje përsëri nga faqja e shtesave të shfletuesit. Nëse nuk ndihmon, rinise shfletuesin."
+  },
+  "diagEngineDown": {
+    "message": "Një pjesë e FitShield nuk u ngarkua, ndaj asgjë nuk do të bllokohet."
+  },
+  "diagDetails": {
+    "message": "Detaje: $1"
+  },
+  "diagChecking": {
+    "message": "Po kontrollohet…"
+  },
+  "diagNoResult": {
+    "message": "Pa rezultat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” do të ndërpritej — FitShield do të shfaqte në vend të tij faqen e bllokimit."
+  },
+  "diagTestOpen": {
+    "message": "“$1” nuk është në listën e bllokimit — do të hapej normalisht."
+  },
+  "diagCheckFailed": {
+    "message": "Nuk mund të kontrollohej “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Shërbimi i FitShield në prapavijë nuk u përgjigj: $1"
+  },
+  "backupHeading": {
+    "message": "Kopje rezervë dhe rikthim"
+  },
+  "diagIncomplete": {
+    "message": "FitShield u përgjigj, por diagnostikimi është i paplotë, ndaj kjo faqe nuk mund të konfirmojë se po funksionon. Shtyp Rifresko për të provuar përsëri."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Cilësimet e ruajtura nuk u lexuan dot. Po shfaqen ato të parazgjedhura."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frazëkalim"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Zgjidh një frazëkalim për ta enkriptuar këtë kopje rezervë. FitShield nuk mund ta rikuperojë. Nëse e humb, kopja rezervë nuk mund të hapet."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Kjo kopje rezervë është e enkriptuar. Fut frazëkalimin e saj."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Fut një frazëkalim."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frazëkalim i gabuar, ose skedari është i dëmtuar. Asgjë nuk u ndryshua."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Ajo kopje rezervë e enkriptuar është e dëmtuar. Asgjë nuk u ndryshua."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ajo kopje rezervë e enkriptuar u krijua nga një version tjetër i FitShield. Përditëso FitShield, pastaj provo përsëri."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkriptimi nuk është i disponueshëm këtu."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripto këtë kopje rezervë me një frazëkalim"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmo frazëkalimin"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dy frazëkalimet nuk përputhen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Ai frazëkalim përmban një karakter që nuk mund të kodohet. Përdor një frazëkalim tjetër."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nuk është regjistruar në këtë pajisje"
+  },
+  "androidRecapCopy": {
+    "message": "Kopjo përmbledhjen"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Përmbledhja nuk u kopjua dot. Zgjidhni shifrat më sipër dhe kopjojini."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” është në listën tuaj të bllokimit, kështu që FitShield do të shfaqte faqen e bllokimit."
+  },
+  "diagReasonOff": {
+    "message": "“$1” është në listën e bllokimit, por FitShield është i çaktivizuar, kështu që do të hapej normalisht."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” është në listën e bllokimit, por është jashtë orëve tuaja të bllokimit, kështu që do të hapej normalisht."
+  },
+  "diagReasonPass": {
+    "message": "“$1” ka një leje të përkohshme deri në $2, kështu që deri atëherë do të hapej normalisht."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ka një leje të përkohshme, kështu që do të hapej normalisht sa kohë zgjat leja."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” është në listën e bllokimit, por e gjithë grupi i tij është çaktivizuar te Cilësimet, kështu që do të hapej normalisht."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” është në listën e bllokimit, por e keni çaktivizuar atë faqe, kështu që do të hapej normalisht."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” nuk është adresë faqeje interneti. Provoni një emër si example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” është adresë IP. FitShield bllokon faqet sipas emrit, jo sipas adresës IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Ky është një mbarim i plotë domeni si “.com”, që do të bllokonte shumë më tepër. Futni një faqe të veçantë si example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Kostoja më e lartë që ruan FitShield është $1, prandaj u ruajt kjo."
+  },
+  "scheduleWindowDays": {
+    "message": "Dritarja $1: ditët"
+  },
+  "scheduleWindowStart": {
+    "message": "Dritarja $1: ora e fillimit"
+  },
+  "scheduleWindowEnd": {
+    "message": "Dritarja $1: ora e mbarimit"
   }
 }

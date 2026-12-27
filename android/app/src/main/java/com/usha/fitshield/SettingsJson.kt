@@ -14,6 +14,9 @@ internal object SettingsJson {
     val DEVICE_LOCAL_KEYS: Set<String> = setOf(
         WebAppBridge.ACCESSIBILITY_CONSENT_KEY,
         "appUnlocks",
+        AppBlockPolicy.KEY_UNLOCK_ANCHORS,
+        AppBlockPolicy.KEY_UNLOCK_LEDGER,
+        PassLimitChange.KEY_PENDING,
         "keepAliveEnabled",
         "passes", "siteBypasses", "repeatHistory", "recentAlternatives",
         "dismissedAlternatives", "pendingAlternatives", "lastSeenVersion", "recapDismissedFor"

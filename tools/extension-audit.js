@@ -359,13 +359,17 @@ function checkApiSurface(reporter) {
   return sources.length;
 }
 
-function extensionAudit() {
+// `options.manifest` audits an in-memory manifest instead of the committed
+// one, so tests can prove the checks reject a hostile manifest without ever
+// writing to the tracked file (concurrent suites read it).
+function extensionAudit(options) {
+  const injected = options && typeof options === "object" && options.manifest ? options.manifest : null;
   const reporter = new Reporter("Extension package");
 
   let manifest;
   let pkg;
   try {
-    manifest = load.manifest();
+    manifest = injected || load.manifest();
     pkg = load.pkg();
   } catch (error) {
     reporter.fail(`manifest/package.json invalid: ${error.message}`);

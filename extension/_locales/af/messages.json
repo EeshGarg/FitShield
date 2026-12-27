@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Soek werf name or URL"
+    "message": "Soek werfnaam of URL"
   },
   "searchButton": {
     "message": "Soek"
@@ -27,28 +27,28 @@
     "message": "View Blokkeerlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Tydhouer-duur"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Gaan voort appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Eie sekondes"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long werwe stay open after the timer ends."
+    "message": "Kies hoe lank werwe oop bly nadat die tydhouer eindig."
   },
   "customMinutesLabel": {
-    "message": "Custom minuut"
+    "message": "Eie minute"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Begintyd"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Eindtyd"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokkering will follow your daily skedule when this is enabled."
+    "message": "Blokkering volg jou daaglikse skedule wanneer dit aangeskakel is."
   },
   "currentScheduleSummary": {
     "message": "Huidige skedule: $1."
@@ -72,37 +72,34 @@
     "message": "FitShield blokkeerder"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategorie blokkeering"
+    "message": "Land- en kategorieblokkering"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokkeer whole groups of werwe by land or food kategorie."
+    "message": "Blokkeer hele groepe werwe volgens land of kloskategorie."
   },
   "popupDeliveryLabel": {
     "message": "Afleweringswerwe"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Bestel-domeine vir aflewering."
   },
   "popupFastFoodLabel": {
     "message": "Kitskoswerwe"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Bestel-domeine van groot kettings."
   },
   "popupCustomLabel": {
-    "message": "Pasgemaakte URL's"
+    "message": "Eie werwe"
   },
   "popupCustomSubtitle": {
-    "message": "Voeg by your own werwe and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Blokkeer only during skeduled hours"
+    "message": "Voeg jou eie werwe by en deaktiveer hulle individueel."
   },
   "popupScheduleSubtitle": {
-    "message": "Gebruikful for meal budgets, late-night ordering, or work hours."
+    "message": "Nuttig vir etebegrotings, laataandbestellings of werksure."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Blokkering resumes in $1."
+    "message": "Tydelike pas is aktief. Blokkering hervat oor $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 afleweringswerwe enabled."
@@ -114,7 +111,7 @@
     "message": "Gaan terug"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the werf. Please try again."
+    "message": "Iets het verkeerd gegaan terwyl die werf oopgemaak is. Probeer asseblief weer."
   },
   "settingsTitle": {
     "message": "FitShield Instellings"
@@ -126,7 +123,7 @@
     "message": "Customize Blokkeerlist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual werwe on or off, and add your own domains."
+    "message": "Kies watter ingeboude groepe aktief is, skakel individuele werwe aan of af, en voeg jou eie domeine by."
   },
   "deliverySitesHeading": {
     "message": "Afleweringswerwe"
@@ -135,73 +132,73 @@
     "message": "Kitskoswerwe"
   },
   "customUrlsHeading": {
-    "message": "Pasgemaakte URL's"
+    "message": "Eie werwe"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Voeg by your own domains and disable them individually."
+    "message": "Voeg jou eie domeine by en deaktiveer hulle individueel."
   },
   "showSitesButton": {
-    "message": "Wys Sites"
+    "message": "Wys werwe"
   },
   "hideSitesButton": {
-    "message": "Versteek Sites"
+    "message": "Versteek werwe"
   },
   "showUrlsButton": {
-    "message": "Wys URLs"
+    "message": "Wys werwe"
   },
   "hideUrlsButton": {
-    "message": "Versteek URLs"
+    "message": "Versteek werwe"
   },
   "deliveryToggleTitle": {
-    "message": "Aktiveer delivery werf blokkeering"
+    "message": "Aktiveer blokkering van afleweringswerwe"
   },
   "fastFoodToggleTitle": {
-    "message": "Aktiveer fast food werf blokkeering"
+    "message": "Aktiveer blokkering van kitskoswerwe"
   },
   "customToggleTitle": {
-    "message": "Aktiveer custom URL blokkeering"
+    "message": "Aktiveer blokkering van eie werwe"
   },
   "addCustomUrlLabel": {
-    "message": "Voeg by a custom blokkeered URL"
+    "message": "Voeg 'n eie werf by om te blokkeer"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokkeered across all pages."
+    "message": "Inskrywings word na domeine genormaliseer en op alle bladsye geblokkeer."
   },
   "customEmptyDefault": {
     "message": "Nog geen pasgemaakte geblokte werwe nie. Voeg hierbo ’n domein soos example.com by om dit te begin blokkeer."
   },
   "customNoMatch": {
-    "message": "No pasgemaakte URL's match this search."
+    "message": "Geen eie werwe pas by hierdie soektog nie."
   },
   "emptyDeliverySearch": {
-    "message": "No afleweringswerwe match this search."
+    "message": "Geen afleweringswerwe pas by hierdie soektog nie."
   },
   "emptyFastFoodSearch": {
-    "message": "No kitskoswerwe match this search."
+    "message": "Geen kitskoswerwe pas by hierdie soektog nie."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 het by \"$3\" gepas."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokkeerlist, so it has been re-enabled."
+    "message": "$1 is reeds in jou eie werwe, so dit is weer geaktiveer."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokkeerlist."
+    "message": "$1 is by jou eie werwe gevoeg."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokkeerlist."
+    "message": "$1 is van jou eie werwe verwyder."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokkering"
+    "message": "Land- en kategorieblokkering"
   },
   "metadataIntro": {
-    "message": "Blokkeer whole groups of werwe by the land a brand operates in or the kind of food it serves. These blokkeers add to your existing werf and custom-URL blokkeers."
+    "message": "Blokkeer hele groepe werwe volgens die land waarin 'n handelsmerk werk of die soort kos wat dit bedien. Hierdie blokkeerings kom by jou bestaande werf- en eie-werf-blokkeerings."
   },
   "blockByCountryLabel": {
     "message": "Blokkeer volgens land"
   },
   "blockByCountryHint": {
-    "message": "Soek by land name or code, e.g. \"United\" or \"US\". Enabling a land blokkeers every brand active there."
+    "message": "Soek volgens landnaam of -kode, bv. „Verenigde” of „US”. Deur ’n land te aktiveer, word elke handelsmerk wat daar aktief is geblokkeer."
   },
   "countrySearchPlaceholder": {
     "message": "Soek lande…"
@@ -210,7 +207,7 @@
     "message": "Vinnige toegang — lande"
   },
   "countryQuickEmpty": {
-    "message": "Aktiveer a land from search to pin it here."
+    "message": "Aktiveer 'n land vanaf die soektog om dit hier vas te speld."
   },
   "blockByCategoryLabel": {
     "message": "Blokkeer volgens kategorie"
@@ -225,28 +222,28 @@
     "message": "Vinnige toegang — kategorieë"
   },
   "categoryQuickEmpty": {
-    "message": "Aktiveer a kategorie from search to pin it here."
+    "message": "Aktiveer 'n kategorie vanaf die soektog om dit hier vas te speld."
   },
   "noCountriesMatch": {
-    "message": "No lande match that search."
+    "message": "Geen lande pas by daardie soektog nie."
   },
   "noCategoriesMatch": {
-    "message": "No kategorieë match that search."
+    "message": "Geen kategorieë pas by daardie soektog nie."
   },
   "languageHeading": {
     "message": "Taal"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Vertoontaal"
   },
   "languageHint": {
-    "message": "Soek for a language and select it. Choose Stelsel default to follow your browser."
+    "message": "Soek 'n taal en kies dit. Kies Stelselstandaard om jou blaaier te volg."
   },
   "languageSearchPlaceholder": {
     "message": "Soek tale…"
   },
   "currentLanguageHead": {
-    "message": "Huidige language"
+    "message": "Huidige taal"
   },
   "languageUseButton": {
     "message": "Gebruik"
@@ -255,7 +252,7 @@
     "message": "Aktief"
   },
   "languageSystem": {
-    "message": "Stelsel default"
+    "message": "Stelselstandaard"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +267,7 @@
     "message": "Blokkering"
   },
   "mbChipRemoveAria": {
-    "message": "Verwyder $1 from quick access"
+    "message": "Verwyder $1 uit vinnige toegang"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +276,7 @@
     "message": "Herstel Tema"
   },
   "systemThemeLabel": {
-    "message": "Stelsel theme"
+    "message": "Stelseltema"
   },
   "themeSystem": {
     "message": "Stelsel"
@@ -315,7 +312,7 @@
     "message": "Opspringwydte"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokkeerlists and docs moving."
+    "message": "As FitShield jou gehelp het om 'n onnodige afleweringsbestelling te vermy, help opsionele ondersteuning om blokkeerlyste en dokumentasie aan die gang te hou."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -326,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Voer data en instellings uit"
   },
@@ -336,7 +330,7 @@
     "message": "Voer data en instellings in"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Instellings uitgevoer."
   },
   "blockReasonDomain": {
     "message": "Werf"
@@ -381,7 +375,7 @@
     "message": "Herstel blokkering"
   },
   "resetBlockingHint": {
-    "message": "Tydhouers, skedule, werfwisselaars, pasgemaakte URL’s en land-/kategorieblokke."
+    "message": "Tydhouers, skedule, werfwisselaars, eie werwe en land-/kategorieblokke."
   },
   "resetAppearanceButton": {
     "message": "Herstel voorkoms"
@@ -393,7 +387,7 @@
     "message": "Fabriekherstel"
   },
   "factoryResetHint": {
-    "message": "Vee alles uit en stel FitShield terug na ’n vars installasie."
+    "message": "Vee jou instellings, statistiek en tema uit. Beperkings bly tot middernag van krag."
   },
   "confirmCancelButton": {
     "message": "Kanselleer"
@@ -408,10 +402,10 @@
     "message": "Herstel die tema en voorkoms na die verstek donker modus?"
   },
   "confirmFactoryReset": {
-    "message": "Fabriekherstel FitShield? Dit vee alle instellings, pasgemaakte werwe en statistiek op hierdie toestel uit. Dit kan nie ongedaan gemaak word nie."
+    "message": "Fabriekherstel FitShield? Dit vee alle instellings, pasgemaakte werwe en statistiek op hierdie toestel uit. Beperkings bly tot middernag van krag. Dit kan nie ongedaan gemaak word nie."
   },
   "confirmRemoveCustomSite": {
-    "message": "Verwyder $1 uit jou pasgemaakte bloklys?"
+    "message": "Verwyder $1 van jou eie werwe?"
   },
   "resetDoneNotice": {
     "message": "Klaar. Herlaai tans…"
@@ -429,7 +423,7 @@
     "message": "Kies jou taal"
   },
   "welcomeLangBody": {
-    "message": "Dit stel die taal vir FitShield se opspringer, instellings en blokskerm."
+    "message": "Dit stel die taal vir FitShield se opspringer, instellings en blokkeerbladsy."
   },
   "welcomeThemeTitle": {
     "message": "Kies ’n tema"
@@ -528,7 +522,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Koreaanse Kos"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -609,12 +603,243 @@
     "message": "Resepte"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 is bygevoeg en Eie URL's is aangeskakel sodat dit geblokkeer word."
+    "message": "$1 is bygevoeg en Eie werwe is aangeskakel sodat dit geblokkeer word."
   },
   "customSiteSaveFailed": {
     "message": "Kon nie daardie werf stoor nie. Jou blokkeerlys is nie verander nie."
   },
   "customSitesLimitReached": {
     "message": "Jy het die limiet van $1 eie werwe bereik. Verwyder een om nog een by te voeg."
+  },
+  "passLimitHeading": {
+    "message": "Pasbeperkings"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passe per dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hoeveel tydelike passe jy elke dag kan neem. 0 beteken geen limiet."
+  },
+  "passCooldownLabel": {
+    "message": "Wag tussen passe (minute)"
+  },
+  "passCooldownHelp": {
+    "message": "Minimum tyd tussen twee passe. 0 beteken geen wag."
+  },
+  "passesLeftToday": {
+    "message": "Passe oor vandag: $1 van $2"
+  },
+  "passLimitReached": {
+    "message": "Jy het vandag se passe gebruik. Meer is beskikbaar om $1."
+  },
+  "passCooldownActive": {
+    "message": "Volgende pas beskikbaar om $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Jy het vandag se passe gebruik."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Die volgende pas is nog nie beskikbaar nie."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield is aan, maar dit is buite jou geskeduleerde ure. Dit sal weer blokkeer in jou volgende geskeduleerde venster."
+  },
+  "passLimitLoosenNote": {
+    "message": "'n Beperking verhoog of afskakel tree om middernag in werking. Strenger beperkings geld dadelik."
+  },
+  "passLimitPending": {
+    "message": "Jou ruimer beperking tree om $1 in werking."
+  },
+  "saveFailedNotice": {
+    "message": "Kon nie daardie verandering stoor nie. Wys wat gestoor is."
+  },
+  "importNotCarriedTheme": {
+    "message": "Jou temakleure kon nie oorgedra word nie."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jou skedule het meer as een venster of net sekere dae, wat hierdie toepassing nie kan volg nie, so blokkering is heeldag aan. Jy kan in Skedule ’n daaglikse venster stel."
+  },
+  "androidUnlockFailed": {
+    "message": "Kon nie die app oopmaak nie. Probeer weer."
+  },
+  "androidAppListShowing": {
+    "message": "Wys $1 van $2. Soek om die lys te verklein."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kon nie die rugsteunlêer stoor nie. Kontroleer dat aflaaie in hierdie blaaier toegelaat word en probeer weer."
+  },
+  "exportCsvLabel": {
+    "message": "Voer uit as sigblad (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistiekgeskiedenis (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eie werwe (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Net statistiekgeskiedenis en eie werwe. Gebruik Voer data en instellings uit vir 'n volledige rugsteun."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 is gestoor."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kon nie die sigblaanlêer stoor nie. Kontroleer dat aflaaie in hierdie blaaier toegelaat word en probeer weer."
+  },
+  "importCancelledNotice": {
+    "message": "Invoer gekanselleer. Niks is verander nie."
+  },
+  "confirmImportBackup": {
+    "message": "Herstel $1 instellings uit hierdie lêer? Hulle vervang wat op hierdie profiel is, en enige aktiewe tydelike deurgang en onbeantwoorde «het jy dit gemaak?»-vraag word uitgevee. Dit kan nie ongedaan gemaak word nie."
+  },
+  "diagValueResponding": {
+    "message": "Reageer"
+  },
+  "diagValueNotResponding": {
+    "message": "Reageer nie"
+  },
+  "diagValueLoaded": {
+    "message": "Gelaai"
+  },
+  "diagValueMissing": {
+    "message": "Ontbreek"
+  },
+  "diagValueNone": {
+    "message": "Geen"
+  },
+  "diagValueError": {
+    "message": "Fout: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Maak die blokkeerbladsy oop"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield se agtergronddiens reageer nie, so niks word geblokkeer nie."
+  },
+  "diagAllGood": {
+    "message": "FitShield is geïnstalleer en loop. Die rye hieronder wys wat dit nou doen."
+  },
+  "diagWorkerDownFix": {
+    "message": "Skakel FitShield af en weer aan op jou blaaier se uitbreidingsbladsy. As dit nie help nie, herbegin jou blaaier."
+  },
+  "diagEngineDown": {
+    "message": "Deel van FitShield het nie gelaai nie, so niks sal geblokkeer word nie."
+  },
+  "diagDetails": {
+    "message": "Besonderhede: $1"
+  },
+  "diagChecking": {
+    "message": "Kyk tans…"
+  },
+  "diagNoResult": {
+    "message": "Geen resultaat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” sou onderbreek word — FitShield sou eerder die blokkeerbladsy wys."
+  },
+  "diagTestOpen": {
+    "message": "“$1” is nie op die blokkeerlys nie — dit sou normaal oopmaak."
+  },
+  "diagCheckFailed": {
+    "message": "Kon nie “$1” nagaan nie: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield se agtergronddiens het nie gereageer nie: $1"
+  },
+  "backupHeading": {
+    "message": "Rugsteun en herstel"
+  },
+  "diagIncomplete": {
+    "message": "FitShield het geantwoord, maar die diagnostiek is onvolledig, so hierdie bladsy kan nie bevestig dat dit werk nie. Druk Herlaai om weer te probeer."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Kon nie jou gestoorde instellings lees nie. Verstekwaardes word gewys."
+  },
+  "backupPassphraseLabel": {
+    "message": "Wagfrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Kies 'n wagfrase om hierdie rugsteun te enkripteer. FitShield kan dit nie herstel nie. As jy dit verloor, kan die rugsteun nie oopgemaak word nie."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Hierdie rugsteun is geënkripteer. Voer sy wagfrase in."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Voer 'n wagfrase in."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Verkeerde wagfrase, of die lêer is beskadig. Niks is verander nie."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Daardie geënkripteerde rugsteun is beskadig. Niks is verander nie."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Daardie geënkripteerde rugsteun is deur 'n ander weergawe van FitShield gemaak. Werk FitShield op en probeer dan weer."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkripsie is nie hier beskikbaar nie."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripteer hierdie rugsteun met 'n wagfrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bevestig wagfrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Die twee wagfrases stem nie ooreen nie."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Daardie wagfrase bevat 'n karakter wat nie gekodeer kan word nie. Gebruik 'n ander wagfrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Nie op hierdie toestel aangeteken nie"
+  },
+  "androidRecapCopy": {
+    "message": "Kopieer opsomming"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kon nie die opsomming kopieer nie. Kies die syfers hierbo en kopieer dit."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” is op jou eie blokkeerlys, so FitShield sou die blokkeerbladsy wys."
+  },
+  "diagReasonOff": {
+    "message": "“$1” is op die blokkeerlys, maar FitShield is afgeskakel, so dit sou normaal oopmaak."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” is op die blokkeerlys, maar dit is buite jou blokkeertye, so dit sou normaal oopmaak."
+  },
+  "diagReasonPass": {
+    "message": "“$1” het 'n tydelike pas tot $2, so dit sou tot dan normaal oopmaak."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” het 'n tydelike pas, so dit sou normaal oopmaak solank die pas duur."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” is op die blokkeerlys, maar sy hele groep is in Instellings afgeskakel, so dit sou normaal oopmaak."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” is op die blokkeerlys, maar jy het daardie werf afgeskakel, so dit sou normaal oopmaak."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” is nie 'n webadres nie. Probeer 'n naam soos example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” is 'n IP-adres. FitShield blokkeer werwe volgens naam, nie volgens IP-adres nie."
+  },
+  "customSitePublicSuffix": {
+    "message": "Dit is 'n hele domeinuitgang soos “.com”, wat veels te veel sou blokkeer. Voer 'n spesifieke werf in, soos example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Die hoogste koste wat FitShield behou is $1, so dit is wat gestoor is."
+  },
+  "scheduleWindowDays": {
+    "message": "Venster $1: dae"
+  },
+  "scheduleWindowStart": {
+    "message": "Venster $1: begintyd"
+  },
+  "scheduleWindowEnd": {
+    "message": "Venster $1: eindtyd"
   }
 }

@@ -12,8 +12,10 @@ runbook for automation and agents is [`../DevOps.md`](../DevOps.md).
 | Doc | What it is for |
 | --- | --- |
 | [`../CONSUMERS.md`](../CONSUMERS.md) | Install, set up and use FitShield (end-user guide) |
+| [`ENTERPRISE.md`](ENTERPRISE.md) | Deploying in managed environments: browser policy, offline installs, Android, and what is not supported |
 | [`../README.md`](../README.md) | The project front page |
 | [`../SUPPORT.md`](../SUPPORT.md) | Getting help, and what the project accepts |
+| [`SUPPORT_POLICY.md`](SUPPORT_POLICY.md) | Which versions get fixes, minimum browser and Android versions, and the data-format compatibility the tests prove |
 
 ## Learning the codebase
 
@@ -41,6 +43,7 @@ runbook for automation and agents is [`../DevOps.md`](../DevOps.md).
 | [`MATURITY.md`](MATURITY.md) | Measurable criteria a status label (beta, stable, 1.x) must meet, and the current per-platform evidence |
 | [`../DevOps.md`](../DevOps.md) | Deterministic automation, queues and operating practice for engineering sessions |
 | [`MAINTAINING.md`](MAINTAINING.md) | The maintainer's guide: triage, cutting a release, and [building the release packages](MAINTAINING.md#building-the-release-packages) |
+| [`PARALLELISM.md`](PARALLELISM.md) | Test and product concurrency: baselines, the adaptive `npm test` policy, hot-path numbers, and what stays sequential |
 | [`../changelog/README.md`](../changelog/README.md) | The canonical release history (one file per version); the roadmap is [`../changelog/ROADMAP.md`](../changelog/ROADMAP.md) |
 | [`../SECURITY.md`](../SECURITY.md) | How to report a vulnerability privately |
 | [`ACCEPTANCE.md`](ACCEPTANCE.md) | The four human judgements no machine can make, and how to review them quickly |

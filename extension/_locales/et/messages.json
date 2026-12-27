@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Otsi sait name or URL"
+    "message": "Otsi saidi nime või URL-i"
   },
   "searchButton": {
     "message": "Otsi"
@@ -27,28 +27,28 @@
     "message": "View Blokeerilist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Taimeri kestus"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Jätka appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Kohandatud sekundid"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long saidid stay open after the timer ends."
+    "message": "Vali, kui kaua saidid pärast taimeri lõppu avatuks jäävad."
   },
   "customMinutesLabel": {
-    "message": "Custom minutit"
+    "message": "Kohandatud minutid"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Algusaeg"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Lõppaeg"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokeerimine will follow your daily ajakava when this is enabled."
+    "message": "Blokeerimine järgib sisselülitatuna sinu päevast ajakava."
   },
   "currentScheduleSummary": {
     "message": "Praegune ajakava: $1."
@@ -72,37 +72,34 @@
     "message": "FitShield blokeerija"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategooria blokeeriing"
+    "message": "Riigi ja kategooria blokeerimine"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokeeri whole groups of saidid by riik or food kategooria."
+    "message": "Blokeeri tervete saitide rühmi riigi või toidukategooria järgi."
   },
   "popupDeliveryLabel": {
     "message": "Kohaletoimetamise saidid"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Kohaletoimetamise tellimisdomeenid."
   },
   "popupFastFoodLabel": {
     "message": "Kiirtoidu saidid"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Suurte kettide tellimisdomeenid."
   },
   "popupCustomLabel": {
-    "message": "Kohandatud URL-id"
+    "message": "Kohandatud saidid"
   },
   "popupCustomSubtitle": {
-    "message": "Lisa your own saidid and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Blokeeri only during ajakavad hours"
+    "message": "Lisa oma saidid ja keela need eraldi."
   },
   "popupScheduleSubtitle": {
-    "message": "Kasutaful for meal budgets, late-night ordering, or work hours."
+    "message": "Kasulik toidueelarvete, öiste tellimuste või tööaja jaoks."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Blokeerimine resumes in $1."
+    "message": "Ajutine pääse on aktiivne. Blokeerimine jätkub $1 pärast."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 kohaletoimetamise saidid enabled."
@@ -114,7 +111,7 @@
     "message": "Tagasi"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the sait. Please try again."
+    "message": "Saidi avamisel läks midagi valesti. Proovige uuesti."
   },
   "settingsTitle": {
     "message": "FitShield Seaded"
@@ -126,7 +123,7 @@
     "message": "Customize Blokeerilist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual saidid on or off, and add your own domains."
+    "message": "Vali, millised sisseehitatud rühmad on aktiivsed, lülita üksikuid saite sisse või välja ja lisa oma domeene."
   },
   "deliverySitesHeading": {
     "message": "Kohaletoimetamise saidid"
@@ -135,73 +132,73 @@
     "message": "Kiirtoidu saidid"
   },
   "customUrlsHeading": {
-    "message": "Kohandatud URL-id"
+    "message": "Kohandatud saidid"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Lisa your own domains and disable them individually."
+    "message": "Lisa oma domeenid ja keela need eraldi."
   },
   "showSitesButton": {
-    "message": "Näita Sites"
+    "message": "Näita saite"
   },
   "hideSitesButton": {
-    "message": "Peida Sites"
+    "message": "Peida saite"
   },
   "showUrlsButton": {
-    "message": "Näita URLs"
+    "message": "Näita saite"
   },
   "hideUrlsButton": {
-    "message": "Peida URLs"
+    "message": "Peida saite"
   },
   "deliveryToggleTitle": {
-    "message": "Luba delivery sait blokeeriing"
+    "message": "Luba kohaletoimetamise saitide blokeerimine"
   },
   "fastFoodToggleTitle": {
-    "message": "Luba fast food sait blokeeriing"
+    "message": "Luba kiirtoidusaitide blokeerimine"
   },
   "customToggleTitle": {
-    "message": "Luba custom URL blokeeriing"
+    "message": "Luba kohandatud saitide blokeerimine"
   },
   "addCustomUrlLabel": {
-    "message": "Lisa a custom blokeeried URL"
+    "message": "Lisa blokeeritav kohandatud sait"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokeeried across all pages."
+    "message": "Kirjed normaliseeritakse domeenideks ja blokeeritakse kõigil lehtedel."
   },
   "customEmptyDefault": {
     "message": "Kohandatud blokeeritud saite veel pole. Lisa ülal domeen nagu example.com, et selle blokeerimist alustada."
   },
   "customNoMatch": {
-    "message": "No kohandatud URL-id match this search."
+    "message": "Ükski kohandatud sait ei vasta sellele otsingule."
   },
   "emptyDeliverySearch": {
-    "message": "No kohaletoimetamise saidid match this search."
+    "message": "Ükski kohaletoimetamise sait ei vasta sellele otsingule."
   },
   "emptyFastFoodSearch": {
-    "message": "No kiirtoidu saidid match this search."
+    "message": "Ükski kiirtoidusait ei vasta sellele otsingule."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 vastas otsingule \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokeerilist, so it has been re-enabled."
+    "message": "$1 on juba sinu kohandatud saitides, seega lülitati see uuesti sisse."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokeerilist."
+    "message": "$1 lisati sinu kohandatud saitidele."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokeerilist."
+    "message": "$1 eemaldati sinu kohandatud saitidelt."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokeerimine"
+    "message": "Riigi ja kategooria blokeerimine"
   },
   "metadataIntro": {
-    "message": "Blokeeri whole groups of saidid by the riik a brand operates in or the kind of food it serves. These blokeeris add to your existing sait and custom-URL blokeeris."
+    "message": "Blokeeri tervete saitide rühmi riigi järgi, kus bränd tegutseb, või pakutava toidu liigi järgi. Need blokeeringud lisanduvad sinu olemasolevatele saidi- ja kohandatud saidi blokeeringutele."
   },
   "blockByCountryLabel": {
     "message": "Blokeeri riigi järgi"
   },
   "blockByCountryHint": {
-    "message": "Otsi by riik name or code, e.g. \"United\" or \"US\". Enabling a riik blokeeris every brand active there."
+    "message": "Otsi riigi nime või koodi järgi, nt „Ühend“ või „US“. Riigi lubamisel blokeeritakse kõik seal tegutsevad brändid."
   },
   "countrySearchPlaceholder": {
     "message": "Otsi riigid…"
@@ -210,7 +207,7 @@
     "message": "Kiirjuurdepääs — riigid"
   },
   "countryQuickEmpty": {
-    "message": "Luba a riik from search to pin it here."
+    "message": "Luba otsingust riik, et see siia kinnitada."
   },
   "blockByCategoryLabel": {
     "message": "Blokeeri kategooria järgi"
@@ -225,28 +222,28 @@
     "message": "Kiirjuurdepääs — kategooriad"
   },
   "categoryQuickEmpty": {
-    "message": "Luba a kategooria from search to pin it here."
+    "message": "Luba otsingust kategooria, et see siia kinnitada."
   },
   "noCountriesMatch": {
-    "message": "No riigid match that search."
+    "message": "Ükski riik ei vasta sellele otsingule."
   },
   "noCategoriesMatch": {
-    "message": "No kategooriad match that search."
+    "message": "Ükski kategooria ei vasta sellele otsingule."
   },
   "languageHeading": {
     "message": "Keel"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Kuvakeel"
   },
   "languageHint": {
-    "message": "Otsi for a language and select it. Choose Süsteem default to follow your browser."
+    "message": "Otsi keelt ja vali see. Vali Süsteemi vaikeväärtus, et järgida brauserit."
   },
   "languageSearchPlaceholder": {
     "message": "Otsi keeli…"
   },
   "currentLanguageHead": {
-    "message": "Praegune language"
+    "message": "Praegune keel"
   },
   "languageUseButton": {
     "message": "Kasuta"
@@ -255,7 +252,7 @@
     "message": "Aktiivne"
   },
   "languageSystem": {
-    "message": "Süsteem default"
+    "message": "Süsteemi vaikeväärtus"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +267,7 @@
     "message": "Blokeerimine"
   },
   "mbChipRemoveAria": {
-    "message": "Eemalda $1 from quick access"
+    "message": "Eemalda $1 kiirpääsust"
   },
   "themeHeading": {
     "message": "Teema"
@@ -279,7 +276,7 @@
     "message": "Lähtesta Teema"
   },
   "systemThemeLabel": {
-    "message": "Süsteem theme"
+    "message": "Süsteemi teema"
   },
   "themeSystem": {
     "message": "Süsteem"
@@ -315,7 +312,7 @@
     "message": "Hüpikakna laius"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokeerilists and docs moving."
+    "message": "Kui FitShield aitas sul vältida tarbetut kohaletoimetamise tellimust, aitab valikuline toetus hoida blokeerimisloendeid ja dokumentatsiooni käigus."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -326,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ekspordi andmed ja sätted"
   },
@@ -336,7 +330,7 @@
     "message": "Impordi andmed ja sätted"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Seaded eksporditud."
   },
   "blockReasonDomain": {
     "message": "Sait"
@@ -381,7 +375,7 @@
     "message": "Lähtesta blokeerimine"
   },
   "resetBlockingHint": {
-    "message": "Taimerid, ajakava, saidilülitid, kohandatud URL-id ning riigi/kategooria blokeeringud."
+    "message": "Taimerid, ajakava, saidilülitid, kohandatud saidid ning riigi/kategooria blokeeringud."
   },
   "resetAppearanceButton": {
     "message": "Lähtesta välimus"
@@ -393,7 +387,7 @@
     "message": "Tehaseseadete taastamine"
   },
   "factoryResetHint": {
-    "message": "Kustuta kõik ja taasta FitShield värske paigaldusena."
+    "message": "Kustutab seaded, statistika ja teema. Piirangud kehtivad keskööni."
   },
   "confirmCancelButton": {
     "message": "Tühista"
@@ -408,10 +402,10 @@
     "message": "Kas lähtestada teema ja välimus vaikimisi tumedale režiimile?"
   },
   "confirmFactoryReset": {
-    "message": "Kas taastada FitShieldi tehaseseaded? See kustutab kõik seaded, kohandatud saidid ja statistika selles seadmes. Seda ei saa tagasi võtta."
+    "message": "Kas taastada FitShieldi tehaseseaded? See kustutab kõik seaded, kohandatud saidid ja statistika selles seadmes. Piirangud kehtivad keskööni. Seda ei saa tagasi võtta."
   },
   "confirmRemoveCustomSite": {
-    "message": "Kas eemaldada $1 sinu kohandatud blokeerimisloendist?"
+    "message": "Kas eemaldada $1 sinu kohandatud saitidelt?"
   },
   "resetDoneNotice": {
     "message": "Valmis. Laaditakse uuesti…"
@@ -429,7 +423,7 @@
     "message": "Vali keel"
   },
   "welcomeLangBody": {
-    "message": "See määrab FitShieldi hüpikakna, seadete ja blokeerimisekraani keele."
+    "message": "See määrab FitShieldi hüpikakna, seadete ja blokeerimislehe keele."
   },
   "welcomeThemeTitle": {
     "message": "Vali teema"
@@ -528,7 +522,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korea Toit"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -609,12 +603,243 @@
     "message": "Tellimine kohapeal"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 lisati ja Kohandatud URL-id lülitati sisse, et see blokeeritaks."
+    "message": "$1 lisati ja Kohandatud saidid lülitati sisse, et see blokeeritaks."
   },
   "customSiteSaveFailed": {
     "message": "Seda saiti ei õnnestunud salvestada. Teie blokeerimisloendit ei muudetud."
   },
   "customSitesLimitReached": {
     "message": "Olete jõudnud kohandatud saitide piirmäärani ($1). Eemaldage üks, et lisada uus."
+  },
+  "passLimitHeading": {
+    "message": "Pääsmete piirangud"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pääsmeid päevas"
+  },
+  "passDailyLimitHelp": {
+    "message": "Mitu ajutist pääset saad päevas võtta. 0 tähendab piiranguta."
+  },
+  "passCooldownLabel": {
+    "message": "Ooteaeg pääsmete vahel (minutit)"
+  },
+  "passCooldownHelp": {
+    "message": "Lühim aeg kahe pääsme vahel. 0 tähendab, et ooteaega pole."
+  },
+  "passesLeftToday": {
+    "message": "Pääsmeid täna alles: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Oled tänased pääsmed ära kasutanud. Rohkem on saadaval kell $1."
+  },
+  "passCooldownActive": {
+    "message": "Järgmine pääse on saadaval kell $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Oled tänased pääsmed ära kasutanud."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Järgmine pääse pole veel saadaval."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield on sees, kuid see on väljaspool sinu ajastatud tunde. See blokeerib uuesti sinu järgmisel ajastatud ajavahemikul."
+  },
+  "passLimitLoosenNote": {
+    "message": "Piirangu tõstmine või väljalülitamine jõustub keskööl. Rangemad piirangud kehtivad kohe."
+  },
+  "passLimitPending": {
+    "message": "Sinu leebem piirang jõustub kell $1."
+  },
+  "saveFailedNotice": {
+    "message": "Seda muudatust ei õnnestunud salvestada. Kuvatakse salvestatud sisu."
+  },
+  "importNotCarriedTheme": {
+    "message": "Teie teema värve ei õnnestunud üle võtta."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Teie ajakavas on rohkem kui üks ajaaken või ainult mõned päevad, mida see rakendus järgida ei oska, seetõttu on blokeerimine sisse lülitatud terveks päevaks. Päevase ajaakna saate määrata jaotises Ajakava."
+  },
+  "androidUnlockFailed": {
+    "message": "Rakendust ei saanud avada. Proovige uuesti."
+  },
+  "androidAppListShowing": {
+    "message": "Kuvatakse $1 / $2. Loendi kitsendamiseks kasutage otsingut."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ei saanud varukoopia faili salvestada. Veendu, et allalaadimised on selles brauseris lubatud, ja proovi uuesti."
+  },
+  "exportCsvLabel": {
+    "message": "Ekspordi arvutustabelina (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikaajalugu (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Kohandatud saidid (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Ainult statistikaajalugu ja kohandatud saidid. Täieliku varukoopia jaoks kasuta valikut „Ekspordi andmed ja sätted“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 salvestatud."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ei saanud arvutustabeli faili salvestada. Veendu, et allalaadimised on selles brauseris lubatud, ja proovi uuesti."
+  },
+  "importCancelledNotice": {
+    "message": "Importimine tühistati. Midagi ei muudetud."
+  },
+  "confirmImportBackup": {
+    "message": "Kas taastada sellest failist $1 sätet? Need asendavad selle profiili praeguse sisu ning kõik aktiivsed ajutised pääsmed ja vastamata küsimused „Kas valmistasid selle?“ tühistatakse. Seda ei saa tagasi võtta."
+  },
+  "diagValueResponding": {
+    "message": "Vastab"
+  },
+  "diagValueNotResponding": {
+    "message": "Ei vasta"
+  },
+  "diagValueLoaded": {
+    "message": "Laaditud"
+  },
+  "diagValueMissing": {
+    "message": "Puudub"
+  },
+  "diagValueNone": {
+    "message": "Puudub"
+  },
+  "diagValueError": {
+    "message": "Viga: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Ava blokeerimisleht"
+  },
+  "diagWorkerDown": {
+    "message": "FitShieldi taustateenus ei vasta, seega ei blokeerita midagi."
+  },
+  "diagAllGood": {
+    "message": "FitShield on installitud ja töötab. Allolevad read näitavad, mida see praegu teeb."
+  },
+  "diagWorkerDownFix": {
+    "message": "Lülita FitShield oma brauseri laienduste lehel välja ja uuesti sisse. Kui see ei aita, taaskäivita brauser."
+  },
+  "diagEngineDown": {
+    "message": "Osa FitShieldist ei laadinud, seega ei blokeerita midagi."
+  },
+  "diagDetails": {
+    "message": "Üksikasjad: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrollimine…"
+  },
+  "diagNoResult": {
+    "message": "Tulemust pole."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ katkestataks — FitShield näitaks selle asemel blokeerimislehte."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ pole blokeerimisloendis — see avaneks tavapäraselt."
+  },
+  "diagCheckFailed": {
+    "message": "„$1“ kontrollimine ebaõnnestus: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShieldi taustateenus ei vastanud: $1"
+  },
+  "backupHeading": {
+    "message": "Varundamine ja taastamine"
+  },
+  "diagIncomplete": {
+    "message": "FitShield vastas, kuid diagnostika on poolik, seega ei saa see leht kinnitada, et see töötab. Proovimiseks vajuta Värskenda."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Salvestatud seadeid ei õnnestunud lugeda. Kuvatakse vaikeseaded."
+  },
+  "backupPassphraseLabel": {
+    "message": "Paroolifraas"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Valige paroolifraas selle varukoopia krüptimiseks. FitShield ei saa seda taastada. Kui kaotate selle, ei saa varukoopiat avada."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "See varukoopia on krüptitud. Sisestage selle paroolifraas."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sisestage paroolifraas."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Vale paroolifraas või fail on rikutud. Midagi ei muudetud."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "See krüptitud varukoopia on rikutud. Midagi ei muudetud."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Selle krüptitud varukoopia tegi FitShieldi teine versioon. Värskendage FitShieldi ja proovige uuesti."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Krüptimine pole siin saadaval."
+  },
+  "backupEncryptToggle": {
+    "message": "Krüpti see varukoopia paroolifraasiga"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Kinnitage paroolifraas"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Kaks paroolifraasi ei ühti."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "See paroolifraas sisaldab märki, mida ei saa kodeerida. Kasutage teist paroolifraasi."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Selles seadmes salvestamata"
+  },
+  "androidRecapCopy": {
+    "message": "Kopeeri kokkuvõte"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Kokkuvõtet ei õnnestunud kopeerida. Valige ülaltoodud arvud ja kopeerige need."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ on teie enda blokeerimisloendis, seega näitaks FitShield blokeerimislehte."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ on blokeerimisloendis, kuid FitShield on välja lülitatud, seega avaneks see tavapäraselt."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ on blokeerimisloendis, kuid jääb teie blokeerimisaegadest välja, seega avaneks see tavapäraselt."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ jaoks on ajutine pääse kuni $2, seega avaneks see selle ajani tavapäraselt."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ jaoks on ajutine pääse, seega avaneks see tavapäraselt seni, kuni pääse kehtib."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ on blokeerimisloendis, kuid kogu selle rühm on Seadetes välja lülitatud, seega avaneks see tavapäraselt."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ on blokeerimisloendis, kuid olete selle saidi välja lülitanud, seega avaneks see tavapäraselt."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ ei ole veebiaadress. Proovige nime, näiteks example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ on IP-aadress. FitShield blokeerib saite nime, mitte IP-aadressi järgi."
+  },
+  "customSitePublicSuffix": {
+    "message": "See on terve domeeni lõpp, näiteks „.com“, mis blokeeriks liiga palju. Sisestage konkreetne sait, näiteks example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Kõrgeim hind, mida FitShield salvestab, on $1, seega salvestati see."
+  },
+  "scheduleWindowDays": {
+    "message": "Ajaaken $1: päevad"
+  },
+  "scheduleWindowStart": {
+    "message": "Ajaaken $1: algusaeg"
+  },
+  "scheduleWindowEnd": {
+    "message": "Ajaaken $1: lõppaeg"
   }
 }

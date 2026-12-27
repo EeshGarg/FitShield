@@ -100,6 +100,15 @@ artifacts have drifted from canonical; fix with `npm run sync`. The `:a11y`,
 `:announce` and `:firefox` audits drive a real browser and report "did not run"
 when none is installed.
 
+`npm test` also fails when the run changes a tracked file
+(`tools/lib/tree-guard.js`, called from `tools/run-tests.js`): test files run
+concurrently, so a test that rewrites a tracked file, even temporarily, makes a
+neighbour read the mutated copy. Write to a temp directory or inject the input
+instead; `test/test-isolation.test.js` also lints repository-targeted writes.
+`FS_TEST_NO_TREE_GUARD=1` switches the guard off and exists only for the
+guard's own tests. The suite includes seeded, dependency-free property and
+long-run tests (`test/property-*.test.js`).
+
 ## Commits and pull requests
 
 The history uses a conventional, lowercase, imperative style:

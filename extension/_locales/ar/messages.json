@@ -102,7 +102,7 @@
     "message": "مجالات ترتيب السلسلة الرئيسية."
   },
   "popupCustomLabel": {
-    "message": "عناوين URL المخصصة"
+    "message": "المواقع المخصصة"
   },
   "popupCustomSubtitle": {
     "message": "أضف مواقعك الخاصة وقم بتعطيلها بشكل فردي."
@@ -150,7 +150,7 @@
     "message": "مواقع الوجبات السريعة"
   },
   "customUrlsHeading": {
-    "message": "عناوين URL المخصصة"
+    "message": "المواقع المخصصة"
   },
   "customUrlsSettingsSubtitle": {
     "message": "أضف المجالات الخاصة بك وقم بتعطيلها بشكل فردي."
@@ -162,10 +162,10 @@
     "message": "إخفاء المواقع"
   },
   "showUrlsButton": {
-    "message": "إظهار عناوين URL"
+    "message": "إظهار المواقع"
   },
   "hideUrlsButton": {
-    "message": "إخفاء عناوين URL"
+    "message": "إخفاء المواقع"
   },
   "deliveryToggleTitle": {
     "message": "تمكين حظر موقع التسليم"
@@ -174,10 +174,10 @@
     "message": "تفعيل حجب مواقع الوجبات السريعة"
   },
   "customToggleTitle": {
-    "message": "تمكين حظر عناوين URL المخصصة"
+    "message": "تمكين حظر المواقع المخصصة"
   },
   "addCustomUrlLabel": {
-    "message": "أضف عنوان URL محظورًا مخصصًا"
+    "message": "أضف موقعًا مخصصًا للحظر"
   },
   "customSitePlaceholder": {
     "message": "example.com أو https://example.com"
@@ -189,7 +189,7 @@
     "message": "لا توجد مواقع محظورة مخصصة بعد. أضِف نطاقًا مثل example.com بالأعلى لبدء حظره."
   },
   "customNoMatch": {
-    "message": "لا توجد عناوين URL مخصصة تتطابق مع هذا البحث."
+    "message": "لا توجد مواقع مخصصة تتطابق مع هذا البحث."
   },
   "emptyDeliverySearch": {
     "message": "لا توجد مواقع تسليم تطابق هذا البحث."
@@ -204,19 +204,19 @@
     "message": "لا يبدو عنوان URL هذا صالحًا بعد. جرب نطاقًا مثل example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 موجود بالفعل في القائمة المحظورة، لذا تمت إعادة تمكينه."
+    "message": "$1 موجود بالفعل في مواقعك المخصصة، لذا أُعيد تمكينه."
   },
   "addedToBlocklist": {
-    "message": "تمت إضافة $1 إلى قائمة الحظر المخصصة."
+    "message": "تمت إضافة $1 إلى مواقعك المخصصة."
   },
   "removedFromBlocklist": {
-    "message": "تمت إزالة $1 من قائمة الحظر المخصصة."
+    "message": "تمت إزالة $1 من مواقعك المخصصة."
   },
   "metadataHeading": {
     "message": "حظر البلد والفئة"
   },
   "metadataIntro": {
-    "message": "قم بحظر مجموعات كاملة من المواقع حسب البلد الذي تعمل فيه العلامة التجارية أو نوع الطعام الذي تقدمه. تُضاف هذه الكتل إلى موقعك الحالي وكتل عناوين URL المخصصة."
+    "message": "قم بحظر مجموعات كاملة من المواقع حسب البلد الذي تعمل فيه العلامة التجارية أو نوع الطعام الذي تقدمه. تُضاف هذه الكتل إلى حظر مواقعك الحالية ومواقعك المخصصة."
   },
   "blockByCountryLabel": {
     "message": "حظر حسب البلد"
@@ -588,7 +588,7 @@
     "message": "الخطوات"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "النسخ الاحتياطي والاستعادة"
   },
   "exportSettingsButton": {
     "message": "تصدير البيانات والإعدادات"
@@ -642,7 +642,7 @@
     "message": "إعادة ضبط الحظر"
   },
   "resetBlockingHint": {
-    "message": "المؤقتات والجدول والمواقع وعناوين URL المخصصة وحظر الدول/الفئات."
+    "message": "المؤقتات والجدول ومفاتيح المواقع والمواقع المخصصة وحظر الدول/الفئات."
   },
   "resetAppearanceButton": {
     "message": "إعادة ضبط المظهر"
@@ -654,7 +654,7 @@
     "message": "إعادة ضبط المصنع"
   },
   "factoryResetHint": {
-    "message": "محو كل شيء وإعادة FitShield إلى تثبيت جديد."
+    "message": "امحُ إعداداتك وإحصاءاتك والسمة. تظل الحدود سارية حتى منتصف الليل."
   },
   "confirmCancelButton": {
     "message": "إلغاء"
@@ -669,10 +669,10 @@
     "message": "إعادة ضبط السمة والمظهر إلى الوضع الداكن الافتراضي؟"
   },
   "confirmFactoryReset": {
-    "message": "إعادة ضبط FitShield إلى إعدادات المصنع؟ يمحو هذا كل الإعدادات والمواقع المخصصة والإحصاءات على هذا الجهاز. لا يمكن التراجع."
+    "message": "إعادة ضبط FitShield إلى إعدادات المصنع؟ يمحو هذا كل الإعدادات والمواقع المخصصة والإحصاءات على هذا الجهاز. تظل الحدود سارية حتى منتصف الليل. لا يمكن التراجع."
   },
   "confirmRemoveCustomSite": {
-    "message": "إزالة $1 من قائمة الحظر المخصصة لديك؟"
+    "message": "هل تريد إزالة $1 من مواقعك المخصصة؟"
   },
   "resetDoneNotice": {
     "message": "تم. إعادة التحميل…"
@@ -690,7 +690,7 @@
     "message": "اختر لغتك"
   },
   "welcomeLangBody": {
-    "message": "يحدد لغة النافذة المنبثقة والإعدادات وشاشة الحظر في FitShield."
+    "message": "يحدد لغة النافذة المنبثقة والإعدادات وصفحة الحظر في FitShield."
   },
   "welcomeThemeTitle": {
     "message": "اختر سمة"
@@ -870,12 +870,240 @@
     "message": "طلب داخل المكان"
   },
   "quickAddEnabledCategory": {
-    "message": "تمت إضافة $1 وتم تشغيل «الروابط المخصصة» ليتم حظره."
+    "message": "تمت إضافة $1 وتم تشغيل «المواقع المخصصة» ليتم حظره."
   },
   "customSiteSaveFailed": {
     "message": "تعذّر حفظ هذا الموقع. لم تتغير قائمة الحظر."
   },
   "customSitesLimitReached": {
     "message": "لقد بلغت الحد الأقصى وهو $1 من المواقع المخصصة. أزل موقعًا لإضافة آخر."
+  },
+  "passLimitHeading": {
+    "message": "حدود المرور"
+  },
+  "passDailyLimitLabel": {
+    "message": "عدد مرات المرور يوميًا"
+  },
+  "passDailyLimitHelp": {
+    "message": "عدد مرات المرور المؤقت التي يمكنك استخدامها كل يوم. القيمة 0 تعني بلا حد."
+  },
+  "passCooldownLabel": {
+    "message": "الانتظار بين مرات المرور (بالدقائق)"
+  },
+  "passCooldownHelp": {
+    "message": "أقل مدة بين مرورين. القيمة 0 تعني بلا انتظار."
+  },
+  "passesLeftToday": {
+    "message": "المرور المتبقي اليوم: $1 من $2"
+  },
+  "passLimitReached": {
+    "message": "لقد استخدمت مرات المرور لهذا اليوم. المزيد متاح عند $1."
+  },
+  "passCooldownActive": {
+    "message": "المرور التالي متاح عند $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "لقد استخدمت مرات المرور لهذا اليوم."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "المرور التالي غير متاح بعد."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield قيد التشغيل، لكن هذا خارج ساعاتك المجدولة. سيحظر مرة أخرى في نافذتك المجدولة التالية."
+  },
+  "passLimitLoosenNote": {
+    "message": "يسري رفع الحد أو إيقافه عند منتصف الليل. أما الحدود الأشد صرامة فتسري فورًا."
+  },
+  "passLimitPending": {
+    "message": "سيسري حدّك الأكثر تساهلًا عند $1."
+  },
+  "saveFailedNotice": {
+    "message": "تعذّر حفظ هذا التغيير. يتم عرض ما هو محفوظ."
+  },
+  "importNotCarriedTheme": {
+    "message": "تعذّر نقل ألوان المظهر الخاصة بك."
+  },
+  "importNotCarriedSchedule": {
+    "message": "يحتوي جدولك على أكثر من نافذة أو على أيام محددة فقط، وهذا لا يستطيع التطبيق اتباعه، لذا الحظر قيد التشغيل طوال اليوم. يمكنك ضبط نافذة يومية في الجدول."
+  },
+  "androidUnlockFailed": {
+    "message": "تعذّر فتح التطبيق. حاول مرة أخرى."
+  },
+  "androidAppListShowing": {
+    "message": "عرض $1 من $2. استخدم البحث لتضييق القائمة."
+  },
+  "exportErrorNotice": {
+    "message": "لم يتمكن FitShield من حفظ ملف النسخة الاحتياطية. تأكد من السماح بالتنزيلات في هذا المتصفح ثم حاول مرة أخرى."
+  },
+  "exportCsvLabel": {
+    "message": "التصدير كجدول بيانات (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "سجل الإحصاءات (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "المواقع المخصصة (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "سجل الإحصاءات والمواقع المخصصة فقط. استخدم «تصدير البيانات والإعدادات» للحصول على نسخة احتياطية كاملة."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "تم حفظ $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "لم يتمكن FitShield من حفظ ملف جدول البيانات. تأكد من السماح بالتنزيلات في هذا المتصفح ثم حاول مرة أخرى."
+  },
+  "importCancelledNotice": {
+    "message": "تم إلغاء الاستيراد. لم يتغير أي شيء."
+  },
+  "confirmImportBackup": {
+    "message": "هل تريد استعادة $1 من الإعدادات من هذا الملف؟ ستحل محل ما هو موجود في هذا الملف الشخصي، وسيتم مسح أي تصريح مؤقت نشط وأي سؤال «هل حضّرتها؟» لم تتم الإجابة عنه. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "diagValueResponding": {
+    "message": "يستجيب"
+  },
+  "diagValueNotResponding": {
+    "message": "لا يستجيب"
+  },
+  "diagValueLoaded": {
+    "message": "تم التحميل"
+  },
+  "diagValueMissing": {
+    "message": "مفقود"
+  },
+  "diagValueNone": {
+    "message": "لا شيء"
+  },
+  "diagValueError": {
+    "message": "خطأ: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "افتح صفحة الحظر"
+  },
+  "diagWorkerDown": {
+    "message": "خدمة FitShield الخلفية لا تستجيب، لذلك لا يتم حظر أي شيء."
+  },
+  "diagAllGood": {
+    "message": "FitShield مثبّت ويعمل. توضح الصفوف أدناه ما يفعله الآن."
+  },
+  "diagWorkerDownFix": {
+    "message": "أوقف تشغيل FitShield ثم أعد تشغيله من صفحة الإضافات في متصفحك. إذا لم يفد ذلك، فأعد تشغيل المتصفح."
+  },
+  "diagEngineDown": {
+    "message": "لم يتم تحميل جزء من FitShield، لذلك لن يتم حظر أي شيء."
+  },
+  "diagDetails": {
+    "message": "التفاصيل: $1"
+  },
+  "diagChecking": {
+    "message": "جارٍ التحقق…"
+  },
+  "diagNoResult": {
+    "message": "لا توجد نتيجة."
+  },
+  "diagTestBlocked": {
+    "message": "سيتم إيقاف «$1» — وسيعرض FitShield صفحة الحظر بدلاً منه."
+  },
+  "diagTestOpen": {
+    "message": "«$1» ليس في قائمة الحظر — وسيُفتح بشكل طبيعي."
+  },
+  "diagCheckFailed": {
+    "message": "تعذر التحقق من «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "لم تستجب خدمة FitShield الخلفية: $1"
+  },
+  "diagIncomplete": {
+    "message": "استجاب FitShield، لكن التشخيصات غير مكتملة، لذلك لا يمكن لهذه الصفحة التأكد من أنه يعمل. اضغط تحديث للمحاولة مرة أخرى."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "تعذّرت قراءة إعداداتك المحفوظة. يتم عرض الإعدادات الافتراضية."
+  },
+  "backupPassphraseLabel": {
+    "message": "عبارة المرور"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "اختر عبارة مرور لتشفير هذه النسخة الاحتياطية. لا يستطيع FitShield استرجاعها. إذا فقدتها، فلن يمكن فتح النسخة الاحتياطية."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "هذه النسخة الاحتياطية مشفّرة. أدخل عبارة المرور الخاصة بها."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "أدخل عبارة مرور."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "عبارة المرور غير صحيحة، أو أن الملف تالف. لم يتم تغيير أي شيء."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "هذه النسخة الاحتياطية المشفّرة تالفة. لم يتم تغيير أي شيء."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "أُنشئت هذه النسخة الاحتياطية المشفّرة بإصدار مختلف من FitShield. حدّث FitShield ثم حاول مرة أخرى."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "التشفير غير متاح هنا."
+  },
+  "backupEncryptToggle": {
+    "message": "تشفير هذه النسخة الاحتياطية بعبارة مرور"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "تأكيد عبارة المرور"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "عبارتا المرور غير متطابقتين."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "عبارة المرور هذه تحتوي على حرف لا يمكن ترميزه. استخدم عبارة مرور مختلفة."
+  },
+  "androidRecapNotRecorded": {
+    "message": "غير مسجّل على هذا الجهاز"
+  },
+  "androidRecapCopy": {
+    "message": "نسخ الملخص"
+  },
+  "popupRecapCopyFailed": {
+    "message": "تعذّر نسخ الملخص. حدّد الأرقام أعلاه وانسخها."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» في قائمة الحظر الخاصة بك، لذا سيعرض FitShield صفحة الحظر."
+  },
+  "diagReasonOff": {
+    "message": "«$1» في قائمة الحظر، لكن FitShield متوقف، لذا سيُفتح بشكل طبيعي."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» في قائمة الحظر، لكنه خارج ساعات الحظر لديك، لذا سيُفتح بشكل طبيعي."
+  },
+  "diagReasonPass": {
+    "message": "لدى «$1» مرور مؤقت حتى $2، لذا سيُفتح بشكل طبيعي حتى ذلك الحين."
+  },
+  "diagReasonPassNoTime": {
+    "message": "لدى «$1» مرور مؤقت، لذا سيُفتح بشكل طبيعي ما دام المرور ساريًا."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» في قائمة الحظر، لكن مجموعته بالكامل متوقفة في الإعدادات، لذا سيُفتح بشكل طبيعي."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» في قائمة الحظر، لكنك أوقفت هذا الموقع، لذا سيُفتح بشكل طبيعي."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» ليس عنوان موقع ويب. جرّب اسمًا مثل example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» عنوان IP. يحظر FitShield المواقع بالاسم وليس بعنوان IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "هذا امتداد نطاق كامل مثل «.com»، وسيحظر عددًا كبيرًا جدًا من المواقع. أدخل موقعًا محددًا مثل example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "أعلى تكلفة يحتفظ بها FitShield هي $1، لذلك تم حفظ هذا المبلغ."
+  },
+  "scheduleWindowDays": {
+    "message": "النافذة $1: الأيام"
+  },
+  "scheduleWindowStart": {
+    "message": "النافذة $1: وقت البدء"
+  },
+  "scheduleWindowEnd": {
+    "message": "النافذة $1: وقت الانتهاء"
   }
 }

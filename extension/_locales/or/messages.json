@@ -93,7 +93,7 @@
     "message": "ପ୍ରମୁଖ ଶୃଙ୍ଖଳା ଅର୍ଡର ଡୋମେନ୍।"
   },
   "popupCustomLabel": {
-    "message": "କଷ୍ଟମ୍ URL ଗୁଡିକ"
+    "message": "କଷ୍ଟମ୍ ସାଇଟ୍"
   },
   "popupCustomSubtitle": {
     "message": "ଆପଣଙ୍କର ନିଜସ୍ୱ ସାଇଟ୍ ଯୋଡନ୍ତୁ ଏବଂ ସେମାନଙ୍କୁ ପୃଥକ ଭାବରେ ଅକ୍ଷମ କରନ୍ତୁ।"
@@ -103,6 +103,9 @@
   },
   "popupScheduleSubtitle": {
     "message": "ଭୋଜନ ବଜେଟ୍, ବିଳମ୍ବିତ ରାତିର ଅର୍ଡର, କିମ୍ବା କାର୍ଯ୍ୟ ସମୟ ପାଇଁ ଉପଯୋଗୀ।"
+  },
+  "statusBypassActive": {
+    "message": "ଅସ୍ଥାୟୀ ପାସ୍ ସକ୍ରିୟ ଅଛି। $1 ପରେ ଅବରୋଧ ପୁନଃଆରମ୍ଭ ହେବ।"
   },
   "deliverySitesEnabledCount": {
     "message": "$2 ବିତରଣ ସାଇଟଗୁଡ଼ିକର $1 ସକ୍ଷମ ହୋଇଛି।"
@@ -138,7 +141,7 @@
     "message": "ଫାଷ୍ଟଫୁଡ୍ ସାଇଟ୍"
   },
   "customUrlsHeading": {
-    "message": "କଷ୍ଟମ୍ URL ଗୁଡିକ"
+    "message": "କଷ୍ଟମ୍ ସାଇଟ୍"
   },
   "customUrlsSettingsSubtitle": {
     "message": "ଆପଣଙ୍କର ନିଜ ଡୋମେନ୍ ଯୋଡନ୍ତୁ ଏବଂ ସେମାନଙ୍କୁ ପୃଥକ ଭାବରେ ଅକ୍ଷମ କରନ୍ତୁ।"
@@ -150,10 +153,10 @@
     "message": "ସାଇଟ୍ ଲୁଚାନ୍ତୁ"
   },
   "showUrlsButton": {
-    "message": "URL ଗୁଡିକ ଦେଖାନ୍ତୁ"
+    "message": "ସାଇଟ୍ ଦେଖାନ୍ତୁ"
   },
   "hideUrlsButton": {
-    "message": "URL ଗୁଡିକ ଲୁଚାନ୍ତୁ"
+    "message": "ସାଇଟ୍ ଲୁଚାନ୍ତୁ"
   },
   "deliveryToggleTitle": {
     "message": "ବିତରଣ ସାଇଟ୍ ଅବରୋଧକୁ ସକ୍ଷମ କରନ୍ତୁ"
@@ -162,10 +165,10 @@
     "message": "ଫାଷ୍ଟଫୁଡ୍ ସାଇଟ୍ ବ୍ଲକିଂ ସକ୍ଷମ କରନ୍ତୁ"
   },
   "customToggleTitle": {
-    "message": "କଷ୍ଟମ୍ URL ଅବରୋଧକୁ ସକ୍ଷମ କରନ୍ତୁ"
+    "message": "କଷ୍ଟମ୍ ସାଇଟ୍ ଅବରୋଧକୁ ସକ୍ଷମ କରନ୍ତୁ"
   },
   "addCustomUrlLabel": {
-    "message": "ଏକ କଷ୍ଟମ୍ ଅବରୋଧିତ URL ଯୋଡନ୍ତୁ"
+    "message": "ଅବରୋଧ କରିବାକୁ ଏକ କଷ୍ଟମ୍ ସାଇଟ୍ ଯୋଡନ୍ତୁ"
   },
   "customSitePlaceholder": {
     "message": "example.com କିମ୍ବା https://example.com"
@@ -173,17 +176,20 @@
   "customEmptyDefault": {
     "message": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କଷ୍ଟମ୍ ଅବରୋଧିତ ସାଇଟ୍ ନାହିଁ। ଅବରୋଧ ଆରମ୍ଭ କରିବାକୁ ଉପରେ example.com ପରି ଏକ ଡୋମେନ ଯୋଡ଼ନ୍ତୁ।"
   },
+  "customNoMatch": {
+    "message": "କୌଣସି କଷ୍ଟମ୍ ସାଇଟ୍ ଏହି ସନ୍ଧାନ ସହିତ ମେଳ ଖାଉନାହିଁ।"
+  },
   "noticeMatched": {
     "message": "$1 $2 \"$3\" ସହିତ ମେଳ ହେଲା।"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 ପୂର୍ବରୁ ବ୍ଲକଲିଷ୍ଟରେ ଅଛି, ତେଣୁ ଏହାକୁ ପୁନ - ସକ୍ଷମ କରାଯାଇଛି।"
+    "message": "$1 ପୂର୍ବରୁ ଆପଣଙ୍କ କଷ୍ଟମ୍ ସାଇଟ୍ରେ ଅଛି, ତେଣୁ ଏହାକୁ ପୁଣି ସକ୍ଷମ କରାଗଲା।"
   },
   "addedToBlocklist": {
-    "message": "$1 କଷ୍ଟମ୍ ବ୍ଲକ୍ ତାଲିକାରେ ଯୋଡା ଯାଇଛି।"
+    "message": "$1 ଆପଣଙ୍କ କଷ୍ଟମ୍ ସାଇଟ୍ରେ ଯୋଡାଗଲା।"
   },
   "removedFromBlocklist": {
-    "message": "$1 କଷ୍ଟମ୍ ବ୍ଲକ୍ ତାଲିକାରୁ ଅପସାରିତ ହେଲା।"
+    "message": "$1 ଆପଣଙ୍କ କଷ୍ଟମ୍ ସାଇଟ୍ରୁ ହଟାଗଲା।"
   },
   "metadataHeading": {
     "message": "ଦେଶ ଏବଂ ବର୍ଗ ଅବରୋଧ"
@@ -510,7 +516,7 @@
     "message": "ପଦକ୍ଷେପ"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "ବ୍ୟାକଅପ୍ ଏବଂ ପୁନରୁଦ୍ଧାର"
   },
   "exportSettingsButton": {
     "message": "ଡାଟା ଓ ସେଟିଂସ୍ ରପ୍ତାନି କରନ୍ତୁ"
@@ -564,7 +570,7 @@
     "message": "ଅବରୋଧ ରିସେଟ୍ କରନ୍ତୁ"
   },
   "resetBlockingHint": {
-    "message": "ଟାଇମର, ସମୟସୂଚୀ, ସାଇଟ୍ ଟୋଗଲ୍, କଷ୍ଟମ୍ URL, ଏବଂ ଦେଶ/ବର୍ଗ ଅବରୋଧ।"
+    "message": "ଟାଇମର, ସମୟସୂଚୀ, ସାଇଟ୍ ଟୋଗଲ୍, କଷ୍ଟମ୍ ସାଇଟ୍, ଏବଂ ଦେଶ/ବର୍ଗ ଅବରୋଧ।"
   },
   "resetAppearanceButton": {
     "message": "ରୂପ ରିସେଟ୍ କରନ୍ତୁ"
@@ -576,7 +582,7 @@
     "message": "ଫ୍ୟାକ୍ଟରୀ ରିସେଟ୍"
   },
   "factoryResetHint": {
-    "message": "ସବୁକିଛି ବିଲୋପ କରି FitShield କୁ ନୂତନ ସ୍ଥାପନା ପରି କରନ୍ତୁ।"
+    "message": "ସେଟିଂସ, ପରିସଂଖ୍ୟାନ ଓ ଥିମ ବିଲୋପ କରେ। ସୀମା ମଧ୍ୟରାତ୍ରି ପର୍ଯ୍ୟନ୍ତ ଲାଗୁ ରହେ।"
   },
   "confirmCancelButton": {
     "message": "ବାତିଲ୍"
@@ -591,10 +597,10 @@
     "message": "ଥିମ ଓ ରୂପକୁ ଡିଫଲ୍ଟ ଡାର୍କ ମୋଡକୁ ରିସେଟ୍ କରିବେ?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield କୁ ଫ୍ୟାକ୍ଟରୀ ରିସେଟ୍ କରିବେ? ଏହା ଏହି ଡିଭାଇସର ସମସ୍ତ ସେଟିଂସ, କଷ୍ଟମ୍ ସାଇଟ୍ ଓ ପରିସଂଖ୍ୟାନ ବିଲୋପ କରେ। ଏହାକୁ ପୂର୍ବବତ୍ କରାଯାଇପାରିବ ନାହିଁ।"
+    "message": "FitShield କୁ ଫ୍ୟାକ୍ଟରୀ ରିସେଟ୍ କରିବେ? ଏହା ଏହି ଡିଭାଇସର ସମସ୍ତ ସେଟିଂସ, କଷ୍ଟମ୍ ସାଇଟ୍ ଓ ପରିସଂଖ୍ୟାନ ବିଲୋପ କରେ। ସୀମା ମଧ୍ୟରାତ୍ରି ପର୍ଯ୍ୟନ୍ତ ଲାଗୁ ରହେ। ଏହାକୁ ପୂର୍ବବତ୍ କରାଯାଇପାରିବ ନାହିଁ।"
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 କୁ ଆପଣଙ୍କ କଷ୍ଟମ୍ ଅବରୋଧ ତାଲିକାରୁ ବାହାର କରିବେ?"
+    "message": "$1 କୁ ଆପଣଙ୍କ କଷ୍ଟମ୍ ସାଇଟ୍ରୁ ହଟାଇବେ?"
   },
   "resetDoneNotice": {
     "message": "ସମ୍ପନ୍ନ। ପୁଣି ଲୋଡ୍ ହେଉଛି…"
@@ -612,7 +618,7 @@
     "message": "ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ"
   },
   "welcomeLangBody": {
-    "message": "ଏହା FitShield ର ପପ୍‌ଅପ୍, ସେଟିଂସ ଓ ବ୍ଲକ୍ ସ୍କ୍ରିନର ଭାଷା ସେଟ୍ କରେ।"
+    "message": "ଏହା FitShield ର ପପ୍‌ଅପ୍, ସେଟିଂସ ଓ ବ୍ଲକ୍ ପୃଷ୍ଠାର ଭାଷା ସେଟ୍ କରେ।"
   },
   "welcomeThemeTitle": {
     "message": "ଏକ ଥିମ ବାଛନ୍ତୁ"
@@ -771,12 +777,240 @@
     "message": "ରେଷ୍ଟୁରାଣ୍ଟ ସଫ୍ଟୱେୟାର"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ଯୋଡାଗଲା, ଏବଂ ଏହାକୁ ବ୍ଲକ୍ କରିବାକୁ କଷ୍ଟମ୍ URL ଚାଲୁ କରାଗଲା।"
+    "message": "$1 ଯୋଡାଗଲା, ଏବଂ ଏହାକୁ ବ୍ଲକ୍ କରିବାକୁ କଷ୍ଟମ୍ ସାଇଟ୍ ଚାଲୁ କରାଗଲା।"
   },
   "customSiteSaveFailed": {
     "message": "ସେହି ସାଇଟ୍ ସେଭ୍ କରାଯାଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ବ୍ଲକ୍ ତାଲିକା ବଦଳିନାହିଁ।"
   },
   "customSitesLimitReached": {
     "message": "ଆପଣ $1 କଷ୍ଟମ୍ ସାଇଟ୍ ସୀମାରେ ପହଞ୍ଚିଛନ୍ତି। ଅନ୍ୟଟିଏ ଯୋଡିବାକୁ ଗୋଟିଏ ହଟାନ୍ତୁ।"
+  },
+  "passLimitHeading": {
+    "message": "ପାସ୍ ସୀମା"
+  },
+  "passDailyLimitLabel": {
+    "message": "ଦିନକୁ ପାସ୍"
+  },
+  "passDailyLimitHelp": {
+    "message": "ଆପଣ ପ୍ରତିଦିନ କେତୋଟି ଅସ୍ଥାୟୀ ପାସ୍ ନେଇପାରିବେ। 0 ମାନେ ସୀମା ନାହିଁ।"
+  },
+  "passCooldownLabel": {
+    "message": "ପାସ୍ ମଧ୍ୟରେ ଅପେକ୍ଷା (ମିନିଟ୍)"
+  },
+  "passCooldownHelp": {
+    "message": "ଦୁଇଟି ପାସ୍ ମଧ୍ୟରେ ସର୍ବନିମ୍ନ ସମୟ। 0 ମାନେ ଅପେକ୍ଷା ନାହିଁ।"
+  },
+  "passesLeftToday": {
+    "message": "ଆଜି ବାକି ପାସ୍: $2 ମଧ୍ୟରୁ $1"
+  },
+  "passLimitReached": {
+    "message": "ଆପଣ ଆଜିର ପାସ୍ ବ୍ୟବହାର କରିସାରିଛନ୍ତି। ଅଧିକ $1 ରେ ଉପଲବ୍ଧ ହେବ।"
+  },
+  "passCooldownActive": {
+    "message": "ପରବର୍ତ୍ତୀ ପାସ୍ $1 ରେ ଉପଲବ୍ଧ ହେବ।"
+  },
+  "passLimitReachedNoTime": {
+    "message": "ଆପଣ ଆଜିର ପାସ୍ ବ୍ୟବହାର କରିସାରିଛନ୍ତି।"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ପରବର୍ତ୍ତୀ ପାସ୍ ଏପର୍ଯ୍ୟନ୍ତ ଉପଲବ୍ଧ ନାହିଁ।"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ଚାଲୁ ଅଛି, କିନ୍ତୁ ଏହା ଆପଣଙ୍କ ନିର୍ଦ୍ଧାରିତ ସମୟ ବାହାରେ। ପରବର୍ତ୍ତୀ ନିର୍ଦ୍ଧାରିତ ସମୟରେ ଏହା ପୁଣି ଅବରୋଧ କରିବ।"
+  },
+  "passLimitLoosenNote": {
+    "message": "ସୀମା ବଢ଼ାଇବା କିମ୍ବା ବନ୍ଦ କରିବା ମଧ୍ୟରାତ୍ରିରେ ଲାଗୁ ହୁଏ। କଡ଼ା ସୀମା ତୁରନ୍ତ ଲାଗୁ ହୁଏ।"
+  },
+  "passLimitPending": {
+    "message": "ଆପଣଙ୍କ ଶିଥିଳ ସୀମା $1 ରେ ଲାଗୁ ହେବ।"
+  },
+  "saveFailedNotice": {
+    "message": "ସେହି ପରିବର୍ତ୍ତନକୁ ସାଇତି ହେଲା ନାହିଁ। ସାଇତାଥିବା ବିଷୟ ଦେଖାଯାଉଛି।"
+  },
+  "importNotCarriedTheme": {
+    "message": "ଆପଣଙ୍କ ଥିମ୍‌ର ରଙ୍ଗ ସ୍ଥାନାନ୍ତର କରାଯାଇପାରିଲା ନାହିଁ।"
+  },
+  "importNotCarriedSchedule": {
+    "message": "ଆପଣଙ୍କ ସମୟସୂଚୀରେ ଏକାଧିକ ୱିଣ୍ଡୋ କିମ୍ବା କେବଳ କିଛି ଦିନ ଅଛି, ଯାହାକୁ ଏହି ଆପ୍ ଅନୁସରଣ କରିପାରିବ ନାହିଁ, ତେଣୁ ବ୍ଲକିଂ ସାରା ଦିନ ଚାଲୁ ଅଛି। ଆପଣ ସମୟସୂଚୀରେ ଦୈନିକ ୱିଣ୍ଡୋ ସେଟ୍ କରିପାରିବେ।"
+  },
+  "androidUnlockFailed": {
+    "message": "ଆପ୍ ଖୋଲିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "androidAppListShowing": {
+    "message": "$2 ମଧ୍ୟରୁ $1 ଦେଖାଯାଉଛି। ତାଲିକା ସଂକୀର୍ଣ୍ଣ କରିବାକୁ ଖୋଜନ୍ତୁ।"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ବ୍ୟାକଅପ୍ ଫାଇଲ୍ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ଏହି ବ୍ରାଉଜରରେ ଡାଉନଲୋଡ୍ ଅନୁମତି ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "exportCsvLabel": {
+    "message": "ସ୍ପ୍ରେଡସିଟ୍ (CSV) ଭାବେ ରପ୍ତାନି କରନ୍ତୁ"
+  },
+  "exportCsvHistoryButton": {
+    "message": "ପରିସଂଖ୍ୟାନ ଇତିହାସ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "କଷ୍ଟମ୍ ସାଇଟ୍ (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "କେବଳ ପରିସଂଖ୍ୟାନ ଇତିହାସ ଓ କଷ୍ଟମ୍ ସାଇଟ୍। ସମ୍ପୂର୍ଣ୍ଣ ବ୍ୟାକଅପ୍ ପାଇଁ \"ଡାଟା ଓ ସେଟିଂସ୍ ରପ୍ତାନି କରନ୍ତୁ\" ବ୍ୟବହାର କରନ୍ତୁ।"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 ସେଭ୍ ହେଲା।"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ସ୍ପ୍ରେଡସିଟ୍ ଫାଇଲ୍ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ଏହି ବ୍ରାଉଜରରେ ଡାଉନଲୋଡ୍ ଅନୁମତି ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "importCancelledNotice": {
+    "message": "ଆମଦାନି ବାତିଲ୍ ହେଲା। କିଛି ବଦଳି ନାହିଁ।"
+  },
+  "confirmImportBackup": {
+    "message": "ଏହି ଫାଇଲରୁ $1ଟି ସେଟିଂସ୍ ପୁନରୁଦ୍ଧାର କରିବେ? ସେଗୁଡ଼ିକ ଏହି ପ୍ରୋଫାଇଲରେ ଥିବା ସେଟିଂସକୁ ବଦଳାଇବ, ଏବଂ ଯେକୌଣସି ସକ୍ରିୟ ଅସ୍ଥାୟୀ ପାସ୍ ଓ ଉତ୍ତର ନଦିଆଯାଇଥିବା «ଆପଣ ଏହାକୁ ତିଆରି କଲେ କି?» ପ୍ରଶ୍ନ ସଫା ହୋଇଯିବ। ଏହାକୁ ପୂର୍ବାବସ୍ଥାକୁ ଫେରାଇହେବ ନାହିଁ।"
+  },
+  "diagValueResponding": {
+    "message": "ପ୍ରତିକ୍ରିୟା ଦେଉଛି"
+  },
+  "diagValueNotResponding": {
+    "message": "ପ୍ରତିକ୍ରିୟା ଦେଉନାହିଁ"
+  },
+  "diagValueLoaded": {
+    "message": "ଲୋଡ୍ ହୋଇଛି"
+  },
+  "diagValueMissing": {
+    "message": "ନାହିଁ"
+  },
+  "diagValueNone": {
+    "message": "କିଛି ନାହିଁ"
+  },
+  "diagValueError": {
+    "message": "ତ୍ରୁଟି: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "ବ୍ଲକ୍ ପୃଷ୍ଠା ଖୋଲନ୍ତୁ"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield ର ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ସେବା ପ୍ରତିକ୍ରିୟା ଦେଉନାହିଁ, ତେଣୁ କିଛି ବ୍ଲକ୍ ହେଉନାହିଁ।"
+  },
+  "diagAllGood": {
+    "message": "FitShield ଇନଷ୍ଟଲ୍ ହୋଇଛି ଏବଂ ଚାଲୁଛି। ତଳ ଧାଡ଼ିଗୁଡ଼ିକ ଏହା ବର୍ତ୍ତମାନ କ'ଣ କରୁଛି ତାହା ଦେଖାଏ।"
+  },
+  "diagWorkerDownFix": {
+    "message": "ଆପଣଙ୍କ ବ୍ରାଉଜରର ଏକ୍ସଟେନସନ୍ ପୃଷ୍ଠାରୁ FitShield ବନ୍ଦ କରି ପୁଣି ଚାଲୁ କରନ୍ତୁ। ତାହା ସାହାଯ୍ୟ ନକଲେ ବ୍ରାଉଜର୍ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ।"
+  },
+  "diagEngineDown": {
+    "message": "FitShield ର ଏକ ଅଂଶ ଲୋଡ୍ ହୋଇନାହିଁ, ତେଣୁ କିଛି ବ୍ଲକ୍ ହେବ ନାହିଁ।"
+  },
+  "diagDetails": {
+    "message": "ବିବରଣୀ: $1"
+  },
+  "diagChecking": {
+    "message": "ଯାଞ୍ଚ କରୁଛି…"
+  },
+  "diagNoResult": {
+    "message": "କୌଣସି ଫଳାଫଳ ନାହିଁ।"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” ରେ ବାଧା ଆସିଥାନ୍ତା — FitShield ଏହା ବଦଳରେ ବ୍ଲକ୍ ପୃଷ୍ଠା ଦେଖାଇଥାନ୍ତା।"
+  },
+  "diagTestOpen": {
+    "message": "“$1” ବ୍ଲକ୍‌ଲିଷ୍ଟରେ ନାହିଁ — ଏହା ସାଧାରଣ ଭାବେ ଖୋଲିଥାନ୍ତା।"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” ଯାଞ୍ଚ କରାଯାଇପାରିଲା ନାହିଁ: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield ର ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ସେବା ପ୍ରତିକ୍ରିୟା ଦେଇନାହିଁ: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ପ୍ରତିକ୍ରିୟା ଦେଇଛି, କିନ୍ତୁ ଡାୟାଗ୍ନୋଷ୍ଟିକ୍ସ ଅସମ୍ପୂର୍ଣ୍ଣ, ତେଣୁ ଏହି ପୃଷ୍ଠା ନିଶ୍ଚିତ କରିପାରିବ ନାହିଁ ଯେ ଏହା କାମ କରୁଛି। ପୁଣି ଚେଷ୍ଟା କରିବାକୁ ରିଫ୍ରେସ୍ ଦବାନ୍ତୁ।"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ଆପଣଙ୍କ ସଂରକ୍ଷିତ ସେଟିଂସମୂହ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ଡିଫଲ୍ଟ ଦେଖାଯାଉଛି।"
+  },
+  "backupPassphraseLabel": {
+    "message": "ପାସଫ୍ରେଜ୍"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "ଏହି ବ୍ୟାକଅପ୍‌କୁ ଏନକ୍ରିପ୍ଟ କରିବାକୁ ଏକ ପାସଫ୍ରେଜ୍ ବାଛନ୍ତୁ। FitShield ଏହାକୁ ପୁନରୁଦ୍ଧାର କରିପାରିବ ନାହିଁ। ହରାଇଲେ ବ୍ୟାକଅପ୍ ଖୋଲିହେବ ନାହିଁ।"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "ଏହି ବ୍ୟାକଅପ୍ ଏନକ୍ରିପ୍ଟ ହୋଇଛି। ଏହାର ପାସଫ୍ରେଜ୍ ଲେଖନ୍ତୁ।"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "ଏକ ପାସଫ୍ରେଜ୍ ଲେଖନ୍ତୁ।"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "ପାସଫ୍ରେଜ୍ ଭୁଲ, କିମ୍ବା ଫାଇଲ୍ କ୍ଷତିଗ୍ରସ୍ତ। କିଛି ବଦଳିନାହିଁ।"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "ସେହି ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ବ୍ୟାକଅପ୍ କ୍ଷତିଗ୍ରସ୍ତ। କିଛି ବଦଳିନାହିଁ।"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "ସେହି ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ବ୍ୟାକଅପ୍ FitShield ର ଅନ୍ୟ ଏକ ସଂସ୍କରଣ ଦ୍ୱାରା ତିଆରି ହୋଇଥିଲା। FitShield ଅପଡେଟ୍ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "ଏଠାରେ ଏନକ୍ରିପ୍ସନ୍ ଉପଲବ୍ଧ ନାହିଁ।"
+  },
+  "backupEncryptToggle": {
+    "message": "ଏହି ବ୍ୟାକଅପ୍‌କୁ ପାସଫ୍ରେଜ୍ ସହିତ ଏନକ୍ରିପ୍ଟ କରନ୍ତୁ"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "ପାସଫ୍ରେଜ୍ ନିଶ୍ଚିତ କରନ୍ତୁ"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "ଦୁଇଟି ପାସଫ୍ରେଜ୍ ମେଳ ଖାଉନାହିଁ।"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "ସେହି ପାସଫ୍ରେଜ୍‌ରେ ଏନକୋଡ୍ କରାଯାଇପାରିବ ନାହିଁ ଏପରି ଏକ ଅକ୍ଷର ଅଛି। ଅନ୍ୟ ଏକ ପାସଫ୍ରେଜ୍ ବ୍ୟବହାର କରନ୍ତୁ।"
+  },
+  "androidRecapNotRecorded": {
+    "message": "ଏହି ଡିଭାଇସରେ ରେକର୍ଡ ହୋଇନାହିଁ"
+  },
+  "androidRecapCopy": {
+    "message": "ସାରାଂଶ କପି କରନ୍ତୁ"
+  },
+  "popupRecapCopyFailed": {
+    "message": "ସାରାଂଶ କପି କରାଯାଇପାରିଲା ନାହିଁ। ଉପରର ସଂଖ୍ୟାଗୁଡ଼ିକୁ ଚୟନ କରି କପି କରନ୍ତୁ।"
+  },
+  "diagReasonCustom": {
+    "message": "“$1” ଆପଣଙ୍କ ନିଜ ବ୍ଲକ୍‌ଲିଷ୍ଟରେ ଅଛି, ତେଣୁ FitShield ବ୍ଲକ୍ ପୃଷ୍ଠା ଦେଖାଇଥାନ୍ତା।"
+  },
+  "diagReasonOff": {
+    "message": "“$1” ବ୍ଲକ୍‌ଲିଷ୍ଟରେ ଅଛି, କିନ୍ତୁ FitShield ବନ୍ଦ ଅଛି, ତେଣୁ ଏହା ସାଧାରଣ ଭାବେ ଖୋଲିଥାନ୍ତା।"
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” ବ୍ଲକ୍‌ଲିଷ୍ଟରେ ଅଛି, କିନ୍ତୁ ଏହା ଆପଣଙ୍କ ବ୍ଲକ୍ କରିବା ସମୟ ବାହାରେ, ତେଣୁ ଏହା ସାଧାରଣ ଭାବେ ଖୋଲିଥାନ୍ତା।"
+  },
+  "diagReasonPass": {
+    "message": "“$1” ପାଇଁ $2 ପର୍ଯ୍ୟନ୍ତ ଅସ୍ଥାୟୀ ପାସ୍ ଅଛି, ତେଣୁ ସେତେବେଳ ପର୍ଯ୍ୟନ୍ତ ଏହା ସାଧାରଣ ଭାବେ ଖୋଲିଥାନ୍ତା।"
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” ପାଇଁ ଅସ୍ଥାୟୀ ପାସ୍ ଅଛି, ତେଣୁ ପାସ୍ ଥିବା ପର୍ଯ୍ୟନ୍ତ ଏହା ସାଧାରଣ ଭାବେ ଖୋଲିଥାନ୍ତା।"
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” ବ୍ଲକ୍‌ଲିଷ୍ଟରେ ଅଛି, କିନ୍ତୁ ଏହାର ସମ୍ପୂର୍ଣ୍ଣ ଗୋଷ୍ଠୀ ସେଟିଂସମୂହରେ ବନ୍ଦ ଅଛି, ତେଣୁ ଏହା ସାଧାରଣ ଭାବେ ଖୋଲିଥାନ୍ତା।"
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” ବ୍ଲକ୍‌ଲିଷ୍ଟରେ ଅଛି, କିନ୍ତୁ ଆପଣ ସେହି ସାଇଟ୍ ବନ୍ଦ କରିଛନ୍ତି, ତେଣୁ ଏହା ସାଧାରଣ ଭାବେ ଖୋଲିଥାନ୍ତା।"
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” ଏକ ୱେବସାଇଟ୍ ଠିକଣା ନୁହେଁ। example.com ଭଳି ଏକ ନାମ ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” ଏକ IP ଠିକଣା। FitShield ସାଇଟ୍‌ଗୁଡ଼ିକୁ ନାମ ଦ୍ୱାରା ବ୍ଲକ୍ କରେ, IP ଠିକଣା ଦ୍ୱାରା ନୁହେଁ।"
+  },
+  "customSitePublicSuffix": {
+    "message": "ତାହା “.com” ଭଳି ଏକ ସମ୍ପୂର୍ଣ୍ଣ ଡୋମେନ୍ ଶେଷ, ଯାହା ବହୁତ ଅଧିକ ବ୍ଲକ୍ କରିବ। example.com ଭଳି ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ସାଇଟ୍ ଦିଅନ୍ତୁ।"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield ରଖୁଥିବା ସର୍ବାଧିକ ଖର୍ଚ୍ଚ $1, ତେଣୁ ତାହାକୁ ହିଁ ସଞ୍ଚୟ କରାଗଲା।"
+  },
+  "scheduleWindowDays": {
+    "message": "ୱିଣ୍ଡୋ $1: ଦିନଗୁଡ଼ିକ"
+  },
+  "scheduleWindowStart": {
+    "message": "ୱିଣ୍ଡୋ $1: ଆରମ୍ଭ ସମୟ"
+  },
+  "scheduleWindowEnd": {
+    "message": "ୱିଣ୍ଡୋ $1: ସମାପ୍ତି ସମୟ"
   }
 }

@@ -35,10 +35,13 @@ internal object SettingsSchema {
     const val MAX_NODES = 20_000
     const val MAX_STRING = 2_000
     private const val MAX_COUNT = 1.0e12
-    private val TIME_RE = Regex("^([01]\\d|2[0-3]):[0-5]\\d$")
     private val COLOR_RE = Regex("^#[0-9a-fA-F]{3,8}$")
     private val LANG_RE = Regex("^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,2}$")
     private val FORBIDDEN = setOf("__proto__", "constructor", "prototype")
+
+    private fun isHostileChar(c: Char): Boolean = SettingsRules.isHostileChar(c)
+
+    private fun isClean(s: String): Boolean = SettingsRules.isClean(s)
 
     private fun bool() = Spec(Kind.BOOL)
     private fun int(min: Int, max: Int) = Spec(Kind.INT, min.toDouble(), max.toDouble())
@@ -56,6 +59,8 @@ internal object SettingsSchema {
         "enabled" to bool(),
         "timerSeconds" to int(10, 900),
         "passDurationMinutes" to int(1, 240),
+        "passDailyLimit" to int(0, 20),
+        "passCooldownMinutes" to int(0, 240),
         "frictionProfile" to enumOf("light", "standard", "strict", "custom"),
         "askIntent" to bool(),
         "repeatFrictionEnabled" to bool(),
@@ -69,7 +74,7 @@ internal object SettingsSchema {
         "customSitesEnabled" to bool(),
         "disabledDeliverySiteKeys" to list(5_000, 200),
         "disabledFastFoodSiteKeys" to list(5_000, 200),
-        "customSites" to Spec(Kind.TREE_LIST, maxItems = 5_000),
+        "customSites" to Spec(Kind.TREE_LIST, maxItems = 500),  // fitshield-core MAX_CUSTOM_SITES
         "enabledCountries" to list(300, 64),
         "enabledCategories" to list(100, 64),
         "quickAccessCountries" to list(300, 64),
@@ -133,23 +138,23 @@ internal object SettingsSchema {
         return runCatching { check(spec, value) }.getOrNull()
     }
 
-    private fun finite(v: Any?): Double? = (v as? Number)?.toDouble()?.takeIf { it.isFinite() }
+    private fun finite(v: Any?): Double? = SettingsRules.finite(v)
 
     private fun check(spec: Spec, v: Any?): Any? {
         if (v == null || v == JSONObject.NULL) return null
         return when (spec.kind) {
             Kind.BOOL -> v as? Boolean
-            Kind.INT -> finite(v)?.coerceIn(spec.min, spec.max)?.let { Math.round(it) }
-            Kind.NUMBER -> finite(v)?.coerceIn(spec.min, spec.max)
+            Kind.INT -> SettingsRules.clampInt(v, spec.min, spec.max)
+            Kind.NUMBER -> SettingsRules.clampNumber(v, spec.min, spec.max)
             Kind.ENUM -> (v as? String)?.takeIf { it in spec.values }
-            Kind.TEXT -> (v as? String)?.takeIf { it.length <= spec.maxLen && it.none { c -> c.isISOControl() } }
-            Kind.TIME -> (v as? String)?.takeIf { TIME_RE.matches(it) }
+            Kind.TEXT -> (v as? String)?.takeIf { it.length <= spec.maxLen && isClean(it) }
+            Kind.TIME -> (v as? String)?.takeIf { SettingsRules.isTime(it) }
             Kind.TEXT_LIST -> {
                 val arr = v as? JSONArray ?: return null
                 val out = JSONArray()
                 for (i in 0 until minOf(arr.length(), spec.maxItems)) {
                     val s = arr.opt(i) as? String ?: continue
-                    if (s.isEmpty() || s.length > spec.maxLen) continue
+                    if (s.isEmpty() || s.length > spec.maxLen || !isClean(s)) continue
                     out.put(s)
                 }
                 out
@@ -161,7 +166,7 @@ internal object SettingsSchema {
                 var n = 0
                 while (keys.hasNext() && n < spec.maxItems) {
                     val k = keys.next()
-                    if (k.isEmpty() || k.length > spec.maxLen || k in FORBIDDEN) continue
+                    if (k.isEmpty() || k.length > spec.maxLen || k in FORBIDDEN || !isClean(k)) continue
                     val c = finite(obj.opt(k)) ?: continue
                     out.put(k, Math.round(c.coerceIn(0.0, MAX_COUNT)))
                     n++
@@ -171,8 +176,10 @@ internal object SettingsSchema {
             Kind.TREE_OBJECT -> (v as? JSONObject)?.let { tree(it, 0, intArrayOf(0)) as? JSONObject }
             Kind.TREE_LIST -> {
                 val arr = v as? JSONArray ?: return null
-                if (arr.length() > spec.maxItems) return null
-                tree(arr, 0, intArrayOf(0)) as? JSONArray
+                // Over-long lists are truncated (the engine itself slices to its cap), not rejected.
+                val capped = JSONArray()
+                for (i in 0 until minOf(arr.length(), spec.maxItems)) capped.put(arr.opt(i))
+                tree(capped, 0, intArrayOf(0)) as? JSONArray
             }
             Kind.COLORS -> {
                 val obj = v as? JSONObject ?: return null
@@ -199,7 +206,7 @@ internal object SettingsSchema {
             null, JSONObject.NULL -> JSONObject.NULL
             is Boolean -> v
             is Number -> if (v.toDouble().isFinite()) v else null
-            is String -> if (v.length <= MAX_STRING) v else null
+            is String -> if (v.length <= MAX_STRING) v.filter { !isHostileChar(it) } else null
             is JSONArray -> {
                 val out = JSONArray()
                 for (i in 0 until v.length()) out.put(tree(v.opt(i), depth + 1, budget) ?: return null)
@@ -212,6 +219,7 @@ internal object SettingsSchema {
                     val k = names.next()
                     if (k in FORBIDDEN) continue
                     if (k.length > 200) return null
+                    if (!isClean(k)) continue
                     out.put(k, tree(v.opt(k), depth + 1, budget) ?: return null)
                 }
                 out

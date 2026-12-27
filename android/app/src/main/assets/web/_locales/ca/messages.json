@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Cerca lloc name or URL"
+    "message": "Cerca el nom del lloc o l'URL"
   },
   "searchButton": {
     "message": "Cerca"
@@ -27,28 +27,28 @@
     "message": "View Bloquejalist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Durada del temporitzador"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Continua appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Segons personalitzats"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long llocs stay open after the timer ends."
+    "message": "Tria durant quant de temps els llocs es mantenen oberts quan acabi el temporitzador."
   },
   "customMinutesLabel": {
-    "message": "Custom minuts"
+    "message": "Minuts personalitzats"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Hora d'inici"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Hora de finalització"
   },
   "scheduleDefaultSummary": {
-    "message": "Bloqueig will follow your daily programació when this is enabled."
+    "message": "El bloqueig seguirà el teu horari diari quan estigui activat."
   },
   "currentScheduleSummary": {
     "message": "Actual programació: $1."
@@ -72,37 +72,34 @@
     "message": "FitShield bloquejador"
   },
   "popupMetadataLabel": {
-    "message": "Country & categoria bloquejaing"
+    "message": "Bloqueig per país i categoria"
   },
   "popupMetadataSubtitle": {
-    "message": "Bloqueja whole groups of llocs by país or food categoria."
+    "message": "Bloqueja grups sencers de llocs per país o per categoria d'aliment."
   },
   "popupDeliveryLabel": {
     "message": "Llocs de lliurament"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Dominis de comandes de lliurament."
   },
   "popupFastFoodLabel": {
     "message": "Llocs de menjar ràpid"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Dominis de comandes de les grans cadenes."
   },
   "popupCustomLabel": {
-    "message": "URL personalitzats"
+    "message": "Llocs personalitzats"
   },
   "popupCustomSubtitle": {
-    "message": "Afegeix your own llocs and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Bloqueja only during programaciód hours"
+    "message": "Afegeix els teus propis llocs i desactiva'ls individualment."
   },
   "popupScheduleSubtitle": {
-    "message": "Utilitzaful for meal budgets, late-night ordering, or work hours."
+    "message": "Útil per a pressupostos de menjars, comandes de matinada o hores de feina."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Bloqueig resumes in $1."
+    "message": "El permís temporal és actiu. El bloqueig es reprèn d'aquí a $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 llocs de lliurament enabled."
@@ -114,7 +111,7 @@
     "message": "Torna"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the lloc. Please try again."
+    "message": "Alguna cosa ha anat malament en obrir el lloc. Torna-ho a provar."
   },
   "settingsTitle": {
     "message": "FitShield Configuració"
@@ -126,7 +123,7 @@
     "message": "Customize Bloquejalist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual llocs on or off, and add your own domains."
+    "message": "Tria quins grups integrats estan actius, activa o desactiva llocs concrets i afegeix els teus propis dominis."
   },
   "deliverySitesHeading": {
     "message": "Llocs de lliurament"
@@ -135,73 +132,73 @@
     "message": "Llocs de menjar ràpid"
   },
   "customUrlsHeading": {
-    "message": "URL personalitzats"
+    "message": "Llocs personalitzats"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Afegeix your own domains and disable them individually."
+    "message": "Afegeix els teus propis dominis i desactiva'ls individualment."
   },
   "showSitesButton": {
-    "message": "Mostra Sites"
+    "message": "Mostra els llocs"
   },
   "hideSitesButton": {
-    "message": "Amaga Sites"
+    "message": "Amaga els llocs"
   },
   "showUrlsButton": {
-    "message": "Mostra URLs"
+    "message": "Mostra els llocs"
   },
   "hideUrlsButton": {
-    "message": "Amaga URLs"
+    "message": "Amaga els llocs"
   },
   "deliveryToggleTitle": {
-    "message": "Activa delivery lloc bloquejaing"
+    "message": "Activa el bloqueig de llocs de lliurament"
   },
   "fastFoodToggleTitle": {
-    "message": "Activa fast food lloc bloquejaing"
+    "message": "Activa el bloqueig de llocs de menjar ràpid"
   },
   "customToggleTitle": {
-    "message": "Activa custom URL bloquejaing"
+    "message": "Activa el bloqueig de llocs personalitzats"
   },
   "addCustomUrlLabel": {
-    "message": "Afegeix a custom bloquejaed URL"
+    "message": "Afegeix un lloc personalitzat per bloquejar"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and bloquejaed across all pages."
+    "message": "Les entrades es normalitzen a dominis i es bloquegen a totes les pàgines."
   },
   "customEmptyDefault": {
     "message": "Encara no hi ha llocs bloquejats personalitzats. Afegeix a dalt un domini com example.com per començar a bloquejar-lo."
   },
   "customNoMatch": {
-    "message": "No URL personalitzats match this search."
+    "message": "Cap lloc personalitzat coincideix amb aquesta cerca."
   },
   "emptyDeliverySearch": {
-    "message": "No llocs de lliurament match this search."
+    "message": "Cap lloc de lliurament coincideix amb aquesta cerca."
   },
   "emptyFastFoodSearch": {
-    "message": "No llocs de menjar ràpid match this search."
+    "message": "Cap lloc de menjar ràpid coincideix amb aquesta cerca."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 coincideixen amb \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the bloquejalist, so it has been re-enabled."
+    "message": "$1 ja és als teus llocs personalitzats, així que s'ha tornat a activar."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom bloquejalist."
+    "message": "$1 s'ha afegit als teus llocs personalitzats."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom bloquejalist."
+    "message": "$1 s'ha eliminat dels teus llocs personalitzats."
   },
   "metadataHeading": {
-    "message": "Country & Category Bloqueig"
+    "message": "Bloqueig per país i categoria"
   },
   "metadataIntro": {
-    "message": "Bloqueja whole groups of llocs by the país a brand operates in or the kind of food it serves. These bloquejas add to your existing lloc and custom-URL bloquejas."
+    "message": "Bloqueja grups sencers de llocs segons el país on opera una marca o el tipus de menjar que serveix. Aquests bloquejos se sumen als bloquejos de llocs i de llocs personalitzats existents."
   },
   "blockByCountryLabel": {
     "message": "Bloqueja per país"
   },
   "blockByCountryHint": {
-    "message": "Cerca by país name or code, e.g. \"United\" or \"US\". Enabling a país bloquejas every brand active there."
+    "message": "Cerca pel nom o el codi del país, p. ex. «Regne» o «US». Activar un país bloqueja totes les marques actives allà."
   },
   "countrySearchPlaceholder": {
     "message": "Cerca països…"
@@ -210,7 +207,7 @@
     "message": "Accés ràpid — països"
   },
   "countryQuickEmpty": {
-    "message": "Activa a país from search to pin it here."
+    "message": "Activa un país des de la cerca per fixar-lo aquí."
   },
   "blockByCategoryLabel": {
     "message": "Bloqueja per categoria"
@@ -225,25 +222,25 @@
     "message": "Accés ràpid — categories"
   },
   "categoryQuickEmpty": {
-    "message": "Activa a categoria from search to pin it here."
+    "message": "Activa una categoria des de la cerca per fixar-la aquí."
   },
   "noCountriesMatch": {
-    "message": "No països match that search."
+    "message": "Cap país coincideix amb aquesta cerca."
   },
   "languageHeading": {
     "message": "Idioma"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Idioma de visualització"
   },
   "languageHint": {
-    "message": "Cerca for a language and select it. Choose Sistema default to follow your browser."
+    "message": "Cerca un idioma i selecciona'l. Tria Predeterminat del sistema per seguir el navegador."
   },
   "languageSearchPlaceholder": {
     "message": "Cerca idiomes…"
   },
   "currentLanguageHead": {
-    "message": "Actual language"
+    "message": "Idioma actual"
   },
   "languageUseButton": {
     "message": "Utilitza"
@@ -252,7 +249,7 @@
     "message": "Actiu"
   },
   "languageSystem": {
-    "message": "Sistema default"
+    "message": "Predeterminat del sistema"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -267,7 +264,7 @@
     "message": "Bloqueig"
   },
   "mbChipRemoveAria": {
-    "message": "Elimina $1 from quick access"
+    "message": "Elimina $1 de l'accés ràpid"
   },
   "themeHeading": {
     "message": "Tema"
@@ -276,7 +273,7 @@
     "message": "Restableix Tema"
   },
   "systemThemeLabel": {
-    "message": "Sistema theme"
+    "message": "Tema del sistema"
   },
   "themeSystem": {
     "message": "Sistema"
@@ -312,7 +309,7 @@
     "message": "Amplada emergent"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep bloquejalists and docs moving."
+    "message": "Si FitShield t'ha ajudat a evitar una comanda de lliurament innecessària, el suport opcional ajuda a mantenir les llistes de bloqueig i la documentació en marxa."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -323,9 +320,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exporta dades i configuració"
   },
@@ -333,7 +327,7 @@
     "message": "Importa dades i configuració"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "S'ha exportat la configuració."
   },
   "blockReasonDomain": {
     "message": "Lloc"
@@ -378,7 +372,7 @@
     "message": "Restableix el bloqueig"
   },
   "resetBlockingHint": {
-    "message": "Temporitzadors, horari, interruptors de llocs, URL personalitzats i bloquejos per país/categoria."
+    "message": "Temporitzadors, horari, interruptors de llocs, llocs personalitzats i bloquejos per país/categoria."
   },
   "resetAppearanceButton": {
     "message": "Restableix l'aparença"
@@ -390,7 +384,7 @@
     "message": "Restabliment de fàbrica"
   },
   "factoryResetHint": {
-    "message": "Esborra-ho tot i torna FitShield a una instal·lació nova."
+    "message": "Esborra la configuració, les estadístiques i el tema. Els límits continuen en vigor fins a mitjanit."
   },
   "confirmCancelButton": {
     "message": "Cancel·la"
@@ -405,10 +399,10 @@
     "message": "Vols restablir el tema i l'aparença al mode fosc per defecte?"
   },
   "confirmFactoryReset": {
-    "message": "Vols restablir FitShield de fàbrica? Això esborra tota la configuració, els llocs personalitzats i les estadístiques d'aquest dispositiu. No es pot desfer."
+    "message": "Vols restablir FitShield de fàbrica? Això esborra tota la configuració, els llocs personalitzats i les estadístiques d'aquest dispositiu. Els límits continuen en vigor fins a mitjanit. No es pot desfer."
   },
   "confirmRemoveCustomSite": {
-    "message": "Vols treure $1 de la teva llista de bloqueig personalitzada?"
+    "message": "Vols eliminar $1 dels teus llocs personalitzats?"
   },
   "resetDoneNotice": {
     "message": "Fet. Tornant a carregar…"
@@ -426,7 +420,7 @@
     "message": "Tria el teu idioma"
   },
   "welcomeLangBody": {
-    "message": "Estableix l'idioma de la finestra emergent, la configuració i la pantalla de bloqueig de FitShield."
+    "message": "Estableix l'idioma de la finestra emergent, la configuració i la pàgina de bloqueig de FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Tria un tema"
@@ -525,7 +519,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Menjar Coreà"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -609,12 +603,243 @@
     "message": "Has obert"
   },
   "quickAddEnabledCategory": {
-    "message": "S'ha afegit $1 i s'han activat les URL personalitzades perquè quedi bloquejat."
+    "message": "S'ha afegit $1 i s'han activat els llocs personalitzats perquè quedi bloquejat."
   },
   "customSiteSaveFailed": {
     "message": "No s'ha pogut desar aquest lloc. La llista de bloqueig no s'ha modificat."
   },
   "customSitesLimitReached": {
     "message": "Has arribat al límit de $1 llocs personalitzats. Elimina'n un per afegir-ne un altre."
+  },
+  "passLimitHeading": {
+    "message": "Límits dels permisos"
+  },
+  "passDailyLimitLabel": {
+    "message": "Permisos per dia"
+  },
+  "passDailyLimitHelp": {
+    "message": "Quants permisos temporals pots fer servir cada dia. 0 vol dir sense límit."
+  },
+  "passCooldownLabel": {
+    "message": "Espera entre permisos (minuts)"
+  },
+  "passCooldownHelp": {
+    "message": "Temps mínim entre dos permisos. 0 vol dir sense espera."
+  },
+  "passesLeftToday": {
+    "message": "Permisos que queden avui: $1 de $2"
+  },
+  "passLimitReached": {
+    "message": "Has fet servir els permisos d'avui. N'hi haurà més a les $1."
+  },
+  "passCooldownActive": {
+    "message": "El pròxim permís estarà disponible a les $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Has fet servir els permisos d'avui."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "El pròxim permís encara no està disponible."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield està activat, però això és fora del teu horari programat. Tornarà a bloquejar en la propera franja programada."
+  },
+  "passLimitLoosenNote": {
+    "message": "Augmentar o desactivar un límit tindrà efecte a mitjanit. Els límits més estrictes s'apliquen a l'instant."
+  },
+  "passLimitPending": {
+    "message": "El teu límit més flexible tindrà efecte a les $1."
+  },
+  "saveFailedNotice": {
+    "message": "No s'ha pogut desar aquest canvi. Es mostra el que hi ha desat."
+  },
+  "importNotCarriedTheme": {
+    "message": "No s’han pogut transferir els colors del tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "El vostre horari té més d’una finestra o només alguns dies, cosa que aquesta aplicació no pot seguir, de manera que el bloqueig està activat tot el dia. Podeu definir una finestra diària a Horari."
+  },
+  "androidUnlockFailed": {
+    "message": "No s'ha pogut obrir l'aplicació. Torna-ho a provar."
+  },
+  "androidAppListShowing": {
+    "message": "Es mostren $1 de $2. Cerca per reduir la llista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield no ha pogut desar el fitxer de còpia de seguretat. Comprova que les baixades estiguin permeses en aquest navegador i torna-ho a provar."
+  },
+  "exportCsvLabel": {
+    "message": "Exporta com a full de càlcul (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Historial d'estadístiques (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Llocs personalitzats (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Només l'historial d'estadístiques i els llocs personalitzats. Utilitza «Exporta dades i configuració» per fer una còpia de seguretat completa."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "S'ha desat $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield no ha pogut desar el fitxer del full de càlcul. Comprova que les baixades estiguin permeses en aquest navegador i torna-ho a provar."
+  },
+  "importCancelledNotice": {
+    "message": "Importació cancel·lada. No s'ha canviat res."
+  },
+  "confirmImportBackup": {
+    "message": "Vols restaurar $1 configuracions d'aquest fitxer? Substitueixen les d'aquest perfil, i qualsevol pas temporal actiu i qualsevol pregunta «l'has cuinat?» sense resposta s'esborraran. Aquesta acció no es pot desfer."
+  },
+  "diagValueResponding": {
+    "message": "Respon"
+  },
+  "diagValueNotResponding": {
+    "message": "No respon"
+  },
+  "diagValueLoaded": {
+    "message": "Carregat"
+  },
+  "diagValueMissing": {
+    "message": "Falta"
+  },
+  "diagValueNone": {
+    "message": "Cap"
+  },
+  "diagValueError": {
+    "message": "Error: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Obre la pàgina de bloqueig"
+  },
+  "diagWorkerDown": {
+    "message": "El servei en segon pla de FitShield no respon, de manera que no s'està bloquejant res."
+  },
+  "diagAllGood": {
+    "message": "FitShield està instal·lat i en execució. Les files següents mostren què fa ara mateix."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desactiva FitShield i torna'l a activar des de la pàgina d'extensions del navegador. Si no ho soluciona, reinicia el navegador."
+  },
+  "diagEngineDown": {
+    "message": "Una part de FitShield no s'ha carregat, de manera que no es bloquejarà res."
+  },
+  "diagDetails": {
+    "message": "Detalls: $1"
+  },
+  "diagChecking": {
+    "message": "Comprovant…"
+  },
+  "diagNoResult": {
+    "message": "Sense resultat."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» s'interrompria — FitShield mostraria la pàgina de bloqueig."
+  },
+  "diagTestOpen": {
+    "message": "«$1» no és a la llista de bloqueig — s'obriria amb normalitat."
+  },
+  "diagCheckFailed": {
+    "message": "No s'ha pogut comprovar «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "El servei en segon pla de FitShield no ha respost: $1"
+  },
+  "backupHeading": {
+    "message": "Còpia de seguretat i restauració"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ha respost, però els diagnòstics són incomplets, així que aquesta pàgina no pot confirmar que funciona. Prem Actualitza per tornar-ho a provar."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "No s'han pogut llegir els teus paràmetres desats. Es mostren els valors per defecte."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frase de contrasenya"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Trieu una frase de contrasenya per xifrar aquesta còpia de seguretat. FitShield no la pot recuperar. Si la perdeu, la còpia de seguretat no es podrà obrir."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Aquesta còpia de seguretat està xifrada. Introduïu-ne la frase de contrasenya."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Introduïu una frase de contrasenya."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "La frase de contrasenya no és correcta, o el fitxer està malmès. No s'ha canviat res."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Aquesta còpia de seguretat xifrada està malmesa. No s'ha canviat res."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Aquesta còpia de seguretat xifrada la va fer una versió diferent de FitShield. Actualitzeu FitShield i torneu-ho a provar."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "El xifratge no està disponible aquí."
+  },
+  "backupEncryptToggle": {
+    "message": "Xifra aquesta còpia de seguretat amb una frase de contrasenya"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Confirmeu la frase de contrasenya"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Les dues frases de contrasenya no coincideixen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Aquesta frase de contrasenya conté un caràcter que no es pot codificar. Useu una altra frase de contrasenya."
+  },
+  "androidRecapNotRecorded": {
+    "message": "No registrat en aquest dispositiu"
+  },
+  "androidRecapCopy": {
+    "message": "Copia el resum"
+  },
+  "popupRecapCopyFailed": {
+    "message": "No s'ha pogut copiar el resum. Seleccioneu les xifres de dalt i copieu-les."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» és a la teva pròpia llista de bloqueig, així que FitShield mostraria la pàgina de bloqueig."
+  },
+  "diagReasonOff": {
+    "message": "«$1» és a la llista de bloqueig, però FitShield està desactivat, així que s'obriria amb normalitat."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» és a la llista de bloqueig, però és fora de les teves hores de bloqueig, així que s'obriria amb normalitat."
+  },
+  "diagReasonPass": {
+    "message": "«$1» té un permís temporal fins a les $2, així que fins aleshores s'obriria amb normalitat."
+  },
+  "diagReasonPassNoTime": {
+    "message": "«$1» té un permís temporal, així que s'obriria amb normalitat mentre duri el permís."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» és a la llista de bloqueig, però tot el seu grup està desactivat a Configuració, així que s'obriria amb normalitat."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» és a la llista de bloqueig, però has desactivat aquest lloc, així que s'obriria amb normalitat."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» no és una adreça web. Prova un nom com example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» és una adreça IP. FitShield bloqueja els llocs pel nom, no per l'adreça IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Això és una terminació de domini sencera com «.com», que bloquejaria massa coses. Introdueix un lloc concret, com example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "El cost més alt que FitShield desa és $1, així que això és el que s'ha desat."
+  },
+  "scheduleWindowDays": {
+    "message": "Finestra $1: dies"
+  },
+  "scheduleWindowStart": {
+    "message": "Finestra $1: hora d'inici"
+  },
+  "scheduleWindowEnd": {
+    "message": "Finestra $1: hora de finalització"
   }
 }

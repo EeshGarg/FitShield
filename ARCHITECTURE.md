@@ -117,7 +117,7 @@ flowchart TD
   GRANT --> RULES["Worker rebuilds rules; PASS_ALARM wakes it at expiry"]
   RULES --> PASS2["Site loads; rule returns when the pass expires"]
   SET["settings.js, popup.js"] -- "messages" --> BG
-  ALARM["alarms: temporaryPassExpired, scheduleBoundaryReached"] --> BG
+  ALARM["alarms: temporaryPassExpired, scheduleBoundaryReached, fitshieldSafetyRefresh"] --> BG
 ```
 
 Key points (details in the sections below and in
@@ -125,8 +125,11 @@ Key points (details in the sections below and in
 
 - **Rules are derived, not stored.** The worker turns blocklist entries plus the
   user's settings into dynamic redirect rules (`updateDynamicRules`). Passes
-  and schedule boundaries change the rules; the two alarms re-arm the worker
-  because an MV3 worker can be torn down at any moment.
+  and schedule boundaries change the rules; the two one-shot alarms re-arm the
+  worker because an MV3 worker can be torn down at any moment. A third, repeating
+  alarm (`fitshieldSafetyRefresh`, every 15 minutes) makes the worker recompute
+  and re-arm everything, so a timezone change or clock jump, which no storage
+  event announces, leaves wrong state for at most one period.
 - **The worker is the only holder of decisions.** Pages never read the engine;
   they message the worker, and the worker resolves everything against
   `FitShieldBlocklist` (matching) and `FitShieldCore` (everything around it).
@@ -217,7 +220,7 @@ and `data/recipes.json`.
 | **Zero dependencies**, test harnesses included | `test/governance.test.js` ("the project still ships with no dependencies"); the CI "nothing to install" step in `.github/workflows/verify.yml` |
 | **Permissions are exactly** `storage`, `declarativeNetRequest`, `alarms` (extension) | `tools/extension-audit.js` (manifest and API-surface grep), `test/package-integrity.test.js` on the packaged bytes, `test/governance.test.js` against `development-policy.json` |
 | **Android permissions are a fixed list** (no `INTERNET`, no VPN, no `QUERY_ALL_PACKAGES`) | `tools/android-audit.js`, `test/play-release.test.js`, `test/android-no-vpn.test.js` |
-| **Local-first: no network, telemetry, accounts or cloud** | extension `connect-src 'self'` CSP (`tools/extension-audit.js`), `test/security.test.js`, `test/security-verification.test.js`; Android has no `INTERNET` permission |
+| **Local-first: no network, telemetry, accounts or cloud** | extension `connect-src 'self'` CSP (`tools/extension-audit.js`), `test/security.test.js`, `test/security-verification-*.test.js`; Android has no `INTERNET` permission |
 | **Migrations are idempotent, versioned, never reset data** | `FitShieldCore.migrateState`; `test/core-schema.test.js`, `test/backup.test.js`, `test/resilience.test.js`. See [docs/STORAGE.md](docs/STORAGE.md#migrations) |
 | **Generated files match their sources** | `tools/sync-audit.js`, `test/extension-synced.test.js`, `tools/alternatives-audit.js`, `tools/validate-android-packages.js`, `tools/android-audit.js` (Android web bundle drift) |
 | **Packages contain only runtime files** | `build.js` `verifyStage`, `test/package-integrity.test.js` |

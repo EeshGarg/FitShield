@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Sök webbplats name or URL"
+    "message": "Sök webbplatsens namn eller URL"
   },
   "searchButton": {
     "message": "Sök"
@@ -27,28 +27,28 @@
     "message": "View Blockeralist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Timerns längd"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Fortsätt appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Egna sekunder"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long webbplatser stay open after the timer ends."
+    "message": "Välj hur länge webbplatser förblir öppna efter att timern tar slut."
   },
   "customMinutesLabel": {
-    "message": "Custom minutr"
+    "message": "Egna minuter"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Starttid"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Sluttid"
   },
   "scheduleDefaultSummary": {
-    "message": "Blockeraerareing will follow your daily schema when this is enabled."
+    "message": "Blockering följer ditt dagliga schema när detta är aktiverat."
   },
   "currentScheduleSummary": {
     "message": "Aktuell schema: $1."
@@ -72,37 +72,31 @@
     "message": "FitShield blockeraerare"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategori blockeraing"
+    "message": "Land- och kategoriblockering"
   },
   "popupMetadataSubtitle": {
-    "message": "Blockera whole groups of webbplatser by land or food kategori."
+    "message": "Blockera hela grupper av webbplatser efter land eller matkategori."
   },
   "popupDeliveryLabel": {
     "message": "Leveranssidor"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Beställningsdomäner för leverans."
   },
   "popupFastFoodLabel": {
     "message": "Snabbmatsidor"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Beställningsdomäner för stora kedjor."
   },
   "popupCustomLabel": {
-    "message": "Anpassade URL:er"
+    "message": "Egna webbplatser"
   },
   "popupCustomSubtitle": {
-    "message": "Lägg till your own webbplatser and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Blockera only during schemad hours"
+    "message": "Lägg till egna webbplatser och inaktivera dem en och en."
   },
   "popupScheduleSubtitle": {
-    "message": "Användful for meal budgets, late-night ordering, or work hours."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blockeraerareing resumes in $1."
+    "message": "Användbart för matbudgetar, sena beställningar eller arbetstider."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 leveranssidor enabled."
@@ -114,7 +108,7 @@
     "message": "Gå tillbaka"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the webbplats. Please try again."
+    "message": "Något gick fel när webbplatsen skulle öppnas. Försök igen."
   },
   "settingsTitle": {
     "message": "FitShield Inställningar"
@@ -126,7 +120,7 @@
     "message": "Customize Blockeralist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual webbplatser on or off, and add your own domains."
+    "message": "Välj vilka inbyggda grupper som är aktiva, slå på eller av enskilda webbplatser och lägg till egna domäner."
   },
   "deliverySitesHeading": {
     "message": "Leveranssidor"
@@ -135,73 +129,70 @@
     "message": "Snabbmatsidor"
   },
   "customUrlsHeading": {
-    "message": "Anpassade URL:er"
+    "message": "Egna webbplatser"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Lägg till your own domains and disable them individually."
+    "message": "Lägg till egna domäner och inaktivera dem en och en."
   },
   "showSitesButton": {
-    "message": "Visa Sites"
+    "message": "Visa webbplatser"
   },
   "hideSitesButton": {
-    "message": "Dölj Sites"
+    "message": "Dölj webbplatser"
   },
   "showUrlsButton": {
-    "message": "Visa URLs"
+    "message": "Visa webbplatser"
   },
   "hideUrlsButton": {
-    "message": "Dölj URLs"
+    "message": "Dölj webbplatser"
   },
   "deliveryToggleTitle": {
-    "message": "Aktivera delivery webbplats blockeraing"
+    "message": "Aktivera blockering av leveranssidor"
   },
   "fastFoodToggleTitle": {
-    "message": "Aktivera fast food webbplats blockeraing"
+    "message": "Aktivera blockering av snabbmatsidor"
   },
   "customToggleTitle": {
-    "message": "Aktivera custom URL blockeraing"
+    "message": "Aktivera blockering av egna webbplatser"
   },
   "addCustomUrlLabel": {
-    "message": "Lägg till a custom blockeraed URL"
+    "message": "Lägg till en egen webbplats att blockera"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blockeraed across all pages."
+    "message": "Poster normaliseras till domäner och blockeras på alla sidor."
   },
   "customEmptyDefault": {
     "message": "Inga egna blockerade webbplatser än. Lägg till en domän som example.com ovan för att börja blockera den."
   },
   "customNoMatch": {
-    "message": "No anpassade URL:er match this search."
+    "message": "Inga egna webbplatser matchar den här sökningen."
   },
   "emptyDeliverySearch": {
-    "message": "No leveranssidor match this search."
+    "message": "Inga leveranssidor matchar den här sökningen."
   },
   "emptyFastFoodSearch": {
-    "message": "No snabbmatsidor match this search."
+    "message": "Inga snabbmatsidor matchar den här sökningen."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 matchade \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blockeralist, so it has been re-enabled."
+    "message": "$1 finns redan i dina egna webbplatser och har därför aktiverats igen."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blockeralist."
+    "message": "$1 lades till i dina egna webbplatser."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blockeralist."
+    "message": "$1 togs bort från dina egna webbplatser."
   },
   "metadataHeading": {
-    "message": "Country & Category Blockeraerareing"
+    "message": "Land- och kategoriblockering"
   },
   "metadataIntro": {
-    "message": "Blockera whole groups of webbplatser by the land a brand operates in or the kind of food it serves. These blockeras add to your existing webbplats and custom-URL blockeras."
+    "message": "Blockera hela grupper av webbplatser efter landet ett varumärke verkar i eller vilken typ av mat det serverar. Dessa blockeringar läggs till dina befintliga webbplats- och egna webbplatsblockeringar."
   },
   "blockByCountryLabel": {
     "message": "Blockera efter land"
-  },
-  "blockByCountryHint": {
-    "message": "Sök by land name or code, e.g. \"United\" or \"US\". Enabling a land blockeras every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Sök länder…"
@@ -210,7 +201,7 @@
     "message": "Snabbåtkomst — länder"
   },
   "countryQuickEmpty": {
-    "message": "Aktivera a land from search to pin it here."
+    "message": "Aktivera ett land från sökningen för att fästa det här."
   },
   "blockByCategoryLabel": {
     "message": "Blockera efter kategori"
@@ -225,28 +216,28 @@
     "message": "Snabbåtkomst — kategorier"
   },
   "categoryQuickEmpty": {
-    "message": "Aktivera a kategori from search to pin it here."
+    "message": "Aktivera en kategori från sökningen för att fästa den här."
   },
   "noCountriesMatch": {
-    "message": "No länder match that search."
+    "message": "Inga länder matchar den sökningen."
   },
   "noCategoriesMatch": {
-    "message": "No kategorier match that search."
+    "message": "Inga kategorier matchar den sökningen."
   },
   "languageHeading": {
     "message": "Språk"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Visningsspråk"
   },
   "languageHint": {
-    "message": "Sök for a language and select it. Choose System default to follow your browser."
+    "message": "Sök efter ett språk och välj det. Välj Systemstandard för att följa din webbläsare."
   },
   "languageSearchPlaceholder": {
     "message": "Sök språk…"
   },
   "currentLanguageHead": {
-    "message": "Aktuell language"
+    "message": "Aktuellt språk"
   },
   "languageUseButton": {
     "message": "Använd"
@@ -255,7 +246,7 @@
     "message": "Aktiv"
   },
   "languageSystem": {
-    "message": "System default"
+    "message": "Systemstandard"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +261,7 @@
     "message": "Blockeraerareing"
   },
   "mbChipRemoveAria": {
-    "message": "Ta bort $1 from quick access"
+    "message": "Ta bort $1 från snabbåtkomst"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +270,7 @@
     "message": "Återställ Tema"
   },
   "systemThemeLabel": {
-    "message": "System theme"
+    "message": "Systemtema"
   },
   "themeSystem": {
     "message": "System"
@@ -315,7 +306,7 @@
     "message": "Popupbredd"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blockeralists and docs moving."
+    "message": "Om FitShield hjälpte dig att undvika en onödig leveransbeställning hjälper valfritt stöd till att hålla blockeringslistor och dokumentation igång."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -326,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exportera data och inställningar"
   },
@@ -336,7 +324,7 @@
     "message": "Importera data och inställningar"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Inställningar exporterade."
   },
   "blockReasonDomain": {
     "message": "Webbplats"
@@ -381,7 +369,7 @@
     "message": "Återställ blockering"
   },
   "resetBlockingHint": {
-    "message": "Timers, schema, webbplatsväxlar, egna URL:er och land-/kategoriblock."
+    "message": "Timers, schema, webbplatsväxlar, egna webbplatser och land-/kategoriblock."
   },
   "resetAppearanceButton": {
     "message": "Återställ utseende"
@@ -393,7 +381,7 @@
     "message": "Fabriksåterställning"
   },
   "factoryResetHint": {
-    "message": "Radera allt och återställ FitShield till en ny installation."
+    "message": "Raderar inställningar, statistik och tema. Gränser gäller kvar till midnatt."
   },
   "confirmCancelButton": {
     "message": "Avbryt"
@@ -408,10 +396,10 @@
     "message": "Återställa tema och utseende till standardmörkt läge?"
   },
   "confirmFactoryReset": {
-    "message": "Fabriksåterställa FitShield? Detta raderar alla inställningar, egna webbplatser och statistik på den här enheten. Kan inte ångras."
+    "message": "Fabriksåterställa FitShield? Detta raderar alla inställningar, egna webbplatser och statistik på den här enheten. Gränser gäller kvar till midnatt. Kan inte ångras."
   },
   "confirmRemoveCustomSite": {
-    "message": "Ta bort $1 från din egna blockeringslista?"
+    "message": "Ta bort $1 från dina egna webbplatser?"
   },
   "resetDoneNotice": {
     "message": "Klart. Läser om…"
@@ -429,7 +417,7 @@
     "message": "Välj ditt språk"
   },
   "welcomeLangBody": {
-    "message": "Detta ställer in språket för FitShields popup, inställningar och blockeringsskärm."
+    "message": "Detta ställer in språket för FitShields popup, inställningar och blockeringssida."
   },
   "welcomeThemeTitle": {
     "message": "Välj ett tema"
@@ -612,12 +600,249 @@
     "message": "Du öppnade"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 lades till och Egna URL:er slogs på så att den blockeras."
+    "message": "$1 lades till och Egna webbplatser slogs på så att den blockeras."
   },
   "customSiteSaveFailed": {
     "message": "Det gick inte att spara webbplatsen. Din blockeringslista ändrades inte."
   },
   "customSitesLimitReached": {
     "message": "Du har nått gränsen på $1 egna webbplatser. Ta bort en för att lägga till en annan."
+  },
+  "passLimitHeading": {
+    "message": "Passgränser"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass per dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hur många tillfälliga pass du kan ta varje dag. 0 betyder ingen gräns."
+  },
+  "passCooldownLabel": {
+    "message": "Väntetid mellan pass (minuter)"
+  },
+  "passCooldownHelp": {
+    "message": "Minsta tid mellan två pass. 0 betyder ingen väntetid."
+  },
+  "passesLeftToday": {
+    "message": "Pass kvar i dag: $1 av $2"
+  },
+  "passLimitReached": {
+    "message": "Du har använt dagens pass. Fler finns tillgängliga kl. $1."
+  },
+  "passCooldownActive": {
+    "message": "Nästa pass är tillgängligt kl. $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Du har använt dagens pass."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Nästa pass är inte tillgängligt än."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield är på, men det är utanför dina schemalagda timmar. Det blockerar igen i ditt nästa schemalagda fönster."
+  },
+  "passLimitLoosenNote": {
+    "message": "Att höja eller stänga av en gräns gäller från midnatt. Strängare gränser gäller direkt."
+  },
+  "passLimitPending": {
+    "message": "Din lösare gräns börjar gälla kl. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ändringen kunde inte sparas. Visar det som är sparat."
+  },
+  "importNotCarriedTheme": {
+    "message": "Dina temafärger kunde inte överföras."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Ditt schema har fler än ett tidsfönster eller bara vissa dagar, vilket den här appen inte kan följa, så blockeringen är på hela dagen. Du kan ställa in ett dagligt tidsfönster under Schema."
+  },
+  "androidUnlockFailed": {
+    "message": "Det gick inte att öppna appen. Försök igen."
+  },
+  "androidAppListShowing": {
+    "message": "Visar $1 av $2. Sök för att begränsa listan."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kunde inte spara säkerhetskopian. Kontrollera att nedladdningar är tillåtna i den här webbläsaren och försök igen."
+  },
+  "exportCsvLabel": {
+    "message": "Exportera som kalkylblad (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistikhistorik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Egna webbplatser (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Endast statistikhistorik och egna webbplatser. Använd \"Exportera data och inställningar\" för en fullständig säkerhetskopia."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 sparades."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kunde inte spara kalkylbladsfilen. Kontrollera att nedladdningar är tillåtna i den här webbläsaren och försök igen."
+  },
+  "importCancelledNotice": {
+    "message": "Importen avbröts. Inget har ändrats."
+  },
+  "confirmImportBackup": {
+    "message": "Återställa $1 inställningar från den här filen? De ersätter det som finns i den här profilen, och alla aktiva tillfälliga pass och obesvarade «gjorde du den?»-frågor rensas. Det går inte att ångra."
+  },
+  "diagValueResponding": {
+    "message": "Svarar"
+  },
+  "diagValueNotResponding": {
+    "message": "Svarar inte"
+  },
+  "diagValueLoaded": {
+    "message": "Inläst"
+  },
+  "diagValueMissing": {
+    "message": "Saknas"
+  },
+  "diagValueNone": {
+    "message": "Inga"
+  },
+  "diagValueError": {
+    "message": "Fel: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Öppna blockeringssidan"
+  },
+  "diagWorkerDown": {
+    "message": "FitShields bakgrundstjänst svarar inte, så ingenting blockeras."
+  },
+  "diagAllGood": {
+    "message": "FitShield är installerat och körs. Raderna nedan visar vad det gör just nu."
+  },
+  "diagWorkerDownFix": {
+    "message": "Stäng av FitShield och slå på det igen på webbläsarens tilläggssida. Hjälper inte det, starta om webbläsaren."
+  },
+  "diagEngineDown": {
+    "message": "En del av FitShield lästes inte in, så ingenting kommer att blockeras."
+  },
+  "diagDetails": {
+    "message": "Information: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrollerar…"
+  },
+  "diagNoResult": {
+    "message": "Inget resultat."
+  },
+  "diagTestBlocked": {
+    "message": "”$1” skulle avbrytas – FitShield skulle visa blockeringssidan i stället."
+  },
+  "diagTestOpen": {
+    "message": "”$1” finns inte på blocklistan – den skulle öppnas som vanligt."
+  },
+  "diagCheckFailed": {
+    "message": "Det gick inte att kontrollera ”$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShields bakgrundstjänst svarade inte: $1"
+  },
+  "statusBypassActive": {
+    "message": "Det tillfälliga passet är aktivt. Blockeringen återupptas om $1."
+  },
+  "blockByCountryHint": {
+    "message": "Sök efter landets namn eller kod, t.ex. \"United\" eller \"US\". Om du aktiverar ett land blockeras alla varumärken som är aktiva där."
+  },
+  "backupHeading": {
+    "message": "Säkerhetskopiering och återställning"
+  },
+  "diagIncomplete": {
+    "message": "FitShield svarade, men diagnostiken är ofullständig, så den här sidan kan inte bekräfta att det fungerar. Tryck på Uppdatera för att försöka igen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Det gick inte att läsa dina sparade inställningar. Standardinställningar visas."
+  },
+  "backupPassphraseLabel": {
+    "message": "Lösenfras"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Välj en lösenfras för att kryptera den här säkerhetskopian. FitShield kan inte återställa den. Om du tappar bort den går det inte att öppna säkerhetskopian."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Den här säkerhetskopian är krypterad. Ange dess lösenfras."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Ange en lösenfras."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Fel lösenfras, eller så är filen skadad. Inget ändrades."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Den krypterade säkerhetskopian är skadad. Inget ändrades."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Den krypterade säkerhetskopian skapades av en annan version av FitShield. Uppdatera FitShield och försök igen."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Kryptering är inte tillgänglig här."
+  },
+  "backupEncryptToggle": {
+    "message": "Kryptera den här säkerhetskopian med en lösenfras"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Bekräfta lösenfras"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "De två lösenfraserna matchar inte."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Den lösenfrasen innehåller ett tecken som inte kan kodas. Använd en annan lösenfras."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Inte registrerat på den här enheten"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiera sammanfattning"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Sammanfattningen kunde inte kopieras. Markera siffrorna ovan och kopiera dem."
+  },
+  "diagReasonCustom": {
+    "message": "”$1” finns på din egen blocklista, så FitShield skulle visa blockeringssidan."
+  },
+  "diagReasonOff": {
+    "message": "”$1” finns på blocklistan, men FitShield är avstängt, så den skulle öppnas som vanligt."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "”$1” finns på blocklistan, men ligger utanför dina blockeringstider, så den skulle öppnas som vanligt."
+  },
+  "diagReasonPass": {
+    "message": "”$1” har ett tillfälligt pass till $2, så den skulle öppnas som vanligt fram till dess."
+  },
+  "diagReasonPassNoTime": {
+    "message": "”$1” har ett tillfälligt pass, så den skulle öppnas som vanligt så länge passet gäller."
+  },
+  "diagReasonCategoryOff": {
+    "message": "”$1” finns på blocklistan, men hela gruppen är avstängd i Inställningar, så den skulle öppnas som vanligt."
+  },
+  "diagReasonBrandOff": {
+    "message": "”$1” finns på blocklistan, men du har stängt av den webbplatsen, så den skulle öppnas som vanligt."
+  },
+  "diagErrorNotHostname": {
+    "message": "”$1” är inte en webbadress. Prova ett namn som example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "”$1” är en IP-adress. FitShield blockerar webbplatser efter namn, inte efter IP-adress."
+  },
+  "customSitePublicSuffix": {
+    "message": "Det är en hel domänändelse som ”.com”, vilket skulle blockera alldeles för mycket. Ange en specifik webbplats, till exempel example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Den högsta kostnaden FitShield behåller är $1, så det är den som sparades."
+  },
+  "scheduleWindowDays": {
+    "message": "Tidsfönster $1: dagar"
+  },
+  "scheduleWindowStart": {
+    "message": "Tidsfönster $1: starttid"
+  },
+  "scheduleWindowEnd": {
+    "message": "Tidsfönster $1: sluttid"
   }
 }

@@ -68,14 +68,14 @@ const BY_DOMAIN = new Map(ALL.map((entry) => [entry.domain, entry]));
 // worker actually installs.
 const DEDUPLICATED = [
   "60chicken.com", "aiqfome.com", "airasiafood.com", "angelinus.com", "baskinrobbins.co.kr",
-  "bbq.co.kr", "behrouzbiryani.com", "bhc.co.kr", "bolt.eu", "boltfood.com", "bonchon.com",
+  "bbq.co.kr", "behrouzbiryani.com", "bhc.co.kr", "boltfood.com", "bonchon.com",
   "bornga.co.kr", "box8.in", "burgerking.co.kr", "burgerking.com.cn", "chagee.com",
   "cheogajip.co.kr", "chowdeck.com", "composecoffee.com", "deliveroo.co.uk", "deliveroo.hk",
   "dicos.com.cn", "dominos.co.kr", "dominos.com.cn", "doordash.com", "dunkindonuts.co.kr",
   "eatclub.in", "eatfit.in", "eatsure.com", "ediya.com", "elmenus.com", "faasos.com",
   "farfor.ru", "foodora.com", "foodora.cz", "foodora.dk", "foodora.fi", "foodora.hu",
   "foodora.no", "foodora.se", "foodpanda.hk", "foodpanda.la", "foodpanda.my", "foodpanda.ph",
-  "foodpanda.sg", "foodpanda.tw", "freshmenu.com", "glovoapp.com", "gojek.com",
+  "foodpanda.sg", "foodpanda.tw", "freshmenu.com", "glovoapp.com",
   "gong-cha.co.kr", "goobne.co.kr", "heytea.com", "hollys.co.kr", "hosigi.co.kr",
   "ifood.com.br", "just-eat.co.uk", "just-eat.ie", "justeat.dk", "justeat.it", "kfc.co.kr",
   "kyochon.com", "lieferando.at", "lieferando.ch", "lieferando.de", "lotteria.com",
@@ -93,13 +93,31 @@ const DEDUPLICATED = [
 // Rows whose own listed apex already covered them. Deleting the row is only
 // safe if the apex really does block the subdomain — which is a claim about
 // Chrome's `||domain` anchoring, not about the JSON.
+//
+// The two Meituan food hosts used to be in this list (covered by meituan.com).
+// meituan.com was then removed as a multi-purpose apex, so they are now aliases
+// of the meituanwaimai.com row; see MEITUAN_FOOD_ALIASES below.
 const SWALLOWED_BY_APEX = [
-  ["waimai.meituan.com", "meituan.com"],
-  ["meishi.meituan.com", "meituan.com"],
   ["h5.ele.me", "ele.me"],
   ["m.ele.me", "ele.me"],
   ["m.dianping.com", "dianping.com"]
 ];
+
+// Hosts that once were deduplicated into, or swallowed by, a row that blocked a
+// whole multi-purpose apex (ride-hailing, travel, payments, CDN). The apex was
+// then deliberately removed; the food surface is listed separately.
+const MEITUAN_FOOD_ALIASES = ["waimai.meituan.com", "meishi.meituan.com"];
+const OVERBLOCK_REMOVED_APEXES = {
+  "multi-purpose apex; food surface listed separately (boltfood.*, gofood.co.id)": [
+    "bolt.eu", "gojek.com"
+  ],
+  "multi-purpose apex; food surface listed separately (meituanwaimai.com aliases)": [
+    "meituan.com"
+  ],
+  "multi-purpose apex or static-asset CDN with no food surface listed under it": [
+    "careem.com", "meituan.net"
+  ]
+};
 
 // The 33 hosts unblocked ON PURPOSE, because blocking them took non-food with
 // them. Each is named here so that re-adding one is a decision somebody has to
@@ -120,8 +138,12 @@ const DELIBERATELY_UNBLOCKED = {
     "meishij.net", "xiachufang.com", "douguo.com", "cookpad.com.cn", "zhimeishi.com",
     "meishichina.com", "haodou.com", "akhbarelyomfood.com", "africabites.com"
   ],
-  "a standards body, not a shop": ["ondc.org"]
+  "a standards body, not a shop": ["ondc.org"],
+  ...OVERBLOCK_REMOVED_APEXES
 };
+// The original audited removals, and the five multi-purpose apexes removed after.
+const AUDITED_UNBLOCKED = 33;
+const OVERBLOCK_REMOVED = 5;
 
 // A removal only stands up if the brand's ordering surface is still interrupted.
 const FOOD_SURFACE_STILL_BLOCKED = [
@@ -133,7 +155,13 @@ const FOOD_SURFACE_STILL_BLOCKED = [
   ["jd.com", "jddj.com"],
   ["jd.com", "daojia.jd.com"],
   ["taobao.com", "koubei.taobao.com"],
-  ["coupang.com", "coupangeats.com"]
+  ["coupang.com", "coupangeats.com"],
+  ["bolt.eu", "boltfood.com"],
+  ["bolt.eu", "boltfood.pl"],
+  ["gojek.com", "gofood.co.id"],
+  ["meituan.com", "meituanwaimai.com"],
+  ["meituan.com", "waimai.meituan.com"],
+  ["meituan.com", "meishi.meituan.com"]
 ];
 
 // ---------------------------------------------------------------------------
@@ -197,6 +225,23 @@ test("every de-duplicated brand is still blocked by the row that survived", asyn
   assert.deepEqual(twice, [], `still listed more than once: ${twice.join(", ")}`);
 });
 
+test("the Meituan food hosts are blocked as aliases of meituanwaimai.com, and the meituan.com apex is not", async () => {
+  const waimai = BY_DOMAIN.get("meituanwaimai.com");
+  assert.ok(waimai, "meituanwaimai.com row is gone");
+
+  for (const host of MEITUAN_FOOD_ALIASES) {
+    assert.ok((waimai.aliases || []).includes(host), `${host} is not an alias of meituanwaimai.com`);
+    assert.equal(BY_DOMAIN.has(host), false, `${host} is listed as its own row again`);
+    assert.ok(await isBlockedByWorker(host), `${host} is not blocked`);
+  }
+
+  for (const apex of ["meituan.com", "meituan.net"]) {
+    assert.equal(BY_DOMAIN.has(apex), false, `${apex} is listed again`);
+    assert.equal(await isBlockedByWorker(apex), false, `${apex} is a multi-purpose apex and must stay open`);
+    assert.equal(await isBlockedByWorker(`www.${apex}`), false, `www.${apex} must stay open`);
+  }
+});
+
 test("a row deleted as redundant is still blocked by the apex that swallowed it", async () => {
   for (const [child, apex] of SWALLOWED_BY_APEX) {
     assert.ok(BY_DOMAIN.has(apex), `${apex} is gone, so deleting ${child} unblocked it`);
@@ -223,7 +268,11 @@ test("the deliberately unblocked hosts are unblocked, and only those", async () 
   );
 
   const total = Object.values(DELIBERATELY_UNBLOCKED).reduce((sum, list) => sum + list.length, 0);
-  assert.equal(total, 33, `the removal list is meant to be exactly the 33 audited hosts, not ${total}`);
+  assert.equal(
+    total,
+    AUDITED_UNBLOCKED + OVERBLOCK_REMOVED,
+    `the removal list is meant to be exactly the ${AUDITED_UNBLOCKED} audited hosts plus ${OVERBLOCK_REMOVED} over-blocking apexes, not ${total}`
+  );
 });
 
 test("unblocking a parent never unblocked the brand's ordering surface", async () => {
@@ -680,6 +729,17 @@ const PRE_REWRITE_RECORDS = 2535;
 // still fails this.
 const ALIASES_ADDED_SINCE = 4;
 
+// The over-block fix removed five multi-purpose apex rows (OVERBLOCK_REMOVED,
+// declared beside DELIBERATELY_UNBLOCKED): bolt.eu, careem.com, gojek.com,
+// meituan.com, meituan.net. Each was one record and one rule.
+// Two of them had swallowed the Meituan food hosts, which came back as aliases
+// of meituanwaimai.com: +2 rules, +0 records.
+const MEITUAN_ALIASES_RESTORED = MEITUAN_FOOD_ALIASES.length;
+
+const EXPECTED_RECORDS = PRE_REWRITE_RECORDS - 30 - OVERBLOCK_REMOVED;
+const EXPECTED_RULES =
+  PRE_REWRITE_RULES - 30 - OVERBLOCK_REMOVED + ALIASES_ADDED_SINCE + MEITUAN_ALIASES_RESTORED;
+
 // The 30, and WHY each one stopped being a place you can order food.
 const REWRITE_UNBLOCKED = {
   "a messenger, a gym, and a variety store — not ordering surfaces": [
@@ -715,8 +775,10 @@ const SURVIVING_ORDERING_SURFACE = [
   ["tokmanni.fi", "prisma.fi"],
   ["tokmanni.fi", "s-kaupat.fi"],
   ["fengniao.com", "ele.me"],
-  ["dada.cn", "jddj.com"],
-  ["shansong.com", "meituan.com"]
+  ["dada.cn", "jddj.com"]
+  // shansong.com -> meituan.com was removed from this list: shansong.com is a
+  // courier with no food surface (already documented in REWRITE_UNBLOCKED), and
+  // meituan.com is no longer blocked at all.
 ];
 
 test("the bucket rewrite unblocked exactly the thirty hosts it named", async () => {
@@ -736,22 +798,22 @@ test("the bucket rewrite unblocked exactly the thirty hosts it named", async () 
   assert.equal(named, 30, `the removal was declared to be 30 hosts, and this list holds ${named}`);
 });
 
-test("the rewrite dropped thirty rules and thirty records, and nothing else", async () => {
+test("the rewrite and the over-block removals dropped exactly the named rules and records, and nothing else", async () => {
   // The whole point. A brand can vanish from the rule list by being deleted, by
   // being moved to a file the worker does not read, by losing an alias, or by
   // acquiring a domain Chrome refuses to compile — and every one of those looks
   // identical to the user: the app stops being interrupted, silently.
   assert.equal(
     ALL.length,
-    PRE_REWRITE_RECORDS - 30,
-    `the catalog holds ${ALL.length} records; ${PRE_REWRITE_RECORDS} minus the 30 named removals is ${PRE_REWRITE_RECORDS - 30}`
+    EXPECTED_RECORDS,
+    `the catalog holds ${ALL.length} records; ${PRE_REWRITE_RECORDS} minus 30 named removals minus ${OVERBLOCK_REMOVED} over-block apexes is ${EXPECTED_RECORDS}`
   );
 
   const filters = await blockedHosts();
   assert.equal(
     filters.length,
-    PRE_REWRITE_RULES - 30 + ALIASES_ADDED_SINCE,
-    `the worker installed ${filters.length} rules; ${PRE_REWRITE_RULES} minus the 30 named removals is ${PRE_REWRITE_RULES - 30 + ALIASES_ADDED_SINCE}`
+    EXPECTED_RULES,
+    `the worker installed ${filters.length} rules; expected ${EXPECTED_RULES} (${PRE_REWRITE_RULES} - 30 - ${OVERBLOCK_REMOVED} + ${ALIASES_ADDED_SINCE} jumia aliases + ${MEITUAN_ALIASES_RESTORED} Meituan aliases)`
   );
 });
 

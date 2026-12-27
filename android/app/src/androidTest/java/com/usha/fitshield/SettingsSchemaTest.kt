@@ -101,4 +101,23 @@ class SettingsSchemaTest {
         assertEquals("18:00", SettingsSchema.sanitize("scheduleStart", "18:00"))
         assertNotNull(SettingsSchema.sanitize("schedule", JSONObject("{\"mode\":\"always\",\"windows\":[]}")))
     }
+
+    @Test
+    fun hostileCharactersAreRemovedFromListsKeysAndTrees() {
+        val list = JSONArray().put("ok").put("a\u0000b").put("x\u202Ey").put("fine")
+        val out = SettingsSchema.sanitize("pantry", list) as JSONArray
+        assertEquals(2, out.length())
+        assertNull(SettingsSchema.sanitize("theme", "a\u202Eb"))
+        val counts = SettingsSchema.sanitize("blockedByDomain", JSONObject().put("a\u0000.com", 1).put("b.com", 2)) as JSONObject
+        assertFalse(counts.has("a\u0000.com"))
+        assertTrue(counts.has("b.com"))
+        val tree = SettingsSchema.sanitize("stats", JSONObject().put("n", "he\u0000llo\u202E")) as JSONObject
+        assertEquals("hello", tree.getString("n"))
+    }
+
+    @Test
+    fun customSitesAreCappedAtTheEngineLimit() {
+        val sites = JSONArray().also { a -> repeat(5_000) { a.put(JSONObject().put("host", "s$it.example")) } }
+        assertEquals(500, (SettingsSchema.sanitize("customSites", sites) as JSONArray).length())
+    }
 }

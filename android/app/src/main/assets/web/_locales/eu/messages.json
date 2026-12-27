@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Bilatu gune name or URL"
+    "message": "Bilatu guneko izena edo URLa"
   },
   "searchButton": {
     "message": "Bilatu"
@@ -27,28 +27,28 @@
     "message": "View Blokeatulist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Tenporizadorearen iraupena"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Jarraitu appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Segundo pertsonalizatuak"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long guneak stay open after the timer ends."
+    "message": "Aukeratu zenbat denboran geratzen diren guneak irekita tenporizadorea amaitu ondoren."
   },
   "customMinutesLabel": {
-    "message": "Custom minutu"
+    "message": "Minutu pertsonalizatuak"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Hasierako ordua"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Amaierako ordua"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokeoa will follow your daily ordutegia when this is enabled."
+    "message": "Blokeoak zure eguneroko ordutegia jarraituko du hau gaituta dagoenean."
   },
   "currentScheduleSummary": {
     "message": "Unekoa ordutegia: $1."
@@ -72,37 +72,34 @@
     "message": "FitShield blokeatzailea"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategoria blokeatuing"
+    "message": "Herrialde eta kategoria bidezko blokeoa"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokeatu whole groups of guneak by herrialdea or food kategoria."
+    "message": "Blokeatu gune-talde osoak herrialdearen edo janari-kategoriaren arabera."
   },
   "popupDeliveryLabel": {
     "message": "Banaketa guneak"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Banaketa-eskaerako domeinuak."
   },
   "popupFastFoodLabel": {
     "message": "Janari azkarreko guneak"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Kate handien eskaera-domeinuak."
   },
   "popupCustomLabel": {
-    "message": "URL pertsonalizatuak"
+    "message": "Gune pertsonalizatuak"
   },
   "popupCustomSubtitle": {
-    "message": "Gehitu your own guneak and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Blokeatu only during ordutegiad hours"
+    "message": "Gehitu zure gune propioak eta desgaitu banan-banan."
   },
   "popupScheduleSubtitle": {
-    "message": "Erabiliful for meal budgets, late-night ordering, or work hours."
+    "message": "Janari-aurrekontuetarako, gaueko eskaeretarako edo lan-ordutarako erabilgarria."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Blokeoa resumes in $1."
+    "message": "Aldi baterako pasea aktibo dago. Blokeoa $1 barru berrekingo da."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 banaketa guneak enabled."
@@ -114,7 +111,7 @@
     "message": "Itzuli"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the gune. Please try again."
+    "message": "Zerbait gaizki atera da gunea irekitzean. Saiatu berriro."
   },
   "settingsTitle": {
     "message": "FitShield Ezarpenak"
@@ -126,7 +123,7 @@
     "message": "Customize Blokeatulist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual guneak on or off, and add your own domains."
+    "message": "Aukeratu zein talde integratu dauden aktibo, aktibatu edo desaktibatu gune zehatzak eta gehitu zure domeinuak."
   },
   "deliverySitesHeading": {
     "message": "Banaketa guneak"
@@ -135,73 +132,73 @@
     "message": "Janari azkarreko guneak"
   },
   "customUrlsHeading": {
-    "message": "URL pertsonalizatuak"
+    "message": "Gune pertsonalizatuak"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Gehitu your own domains and disable them individually."
+    "message": "Gehitu zure domeinuak eta desgaitu banan-banan."
   },
   "showSitesButton": {
-    "message": "Erakutsi Sites"
+    "message": "Erakutsi guneak"
   },
   "hideSitesButton": {
-    "message": "Ezkutatu Sites"
+    "message": "Ezkutatu guneak"
   },
   "showUrlsButton": {
-    "message": "Erakutsi URLs"
+    "message": "Erakutsi guneak"
   },
   "hideUrlsButton": {
-    "message": "Ezkutatu URLs"
+    "message": "Ezkutatu guneak"
   },
   "deliveryToggleTitle": {
-    "message": "Gaitu delivery gune blokeatuing"
+    "message": "Gaitu banaketa guneen blokeoa"
   },
   "fastFoodToggleTitle": {
-    "message": "Gaitu fast food gune blokeatuing"
+    "message": "Gaitu janari azkarreko guneen blokeoa"
   },
   "customToggleTitle": {
-    "message": "Gaitu custom URL blokeatuing"
+    "message": "Gaitu gune pertsonalizatuen blokeoa"
   },
   "addCustomUrlLabel": {
-    "message": "Gehitu a custom blokeatued URL"
+    "message": "Gehitu blokeatzeko gune pertsonalizatu bat"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokeatued across all pages."
+    "message": "Sarrerak domeinu bihurtzen dira eta orri guztietan blokeatzen dira."
   },
   "customEmptyDefault": {
     "message": "Oraindik ez dago gune blokeatu pertsonalizaturik. Gehitu goian example.com bezalako domeinu bat blokeatzen hasteko."
   },
   "customNoMatch": {
-    "message": "No URL pertsonalizatuak match this search."
+    "message": "Ez dago bilaketa honekin bat datorren gune pertsonalizaturik."
   },
   "emptyDeliverySearch": {
-    "message": "No banaketa guneak match this search."
+    "message": "Ez dago bilaketa honekin bat datorren banaketa gunerik."
   },
   "emptyFastFoodSearch": {
-    "message": "No janari azkarreko guneak match this search."
+    "message": "Ez dago bilaketa honekin bat datorren janari azkarreko gunerik."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 bat etorri dira \"$3\" terminoarekin."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokeatulist, so it has been re-enabled."
+    "message": "$1 dagoeneko zure gune pertsonalizatuetan dago, beraz berriro gaitu da."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokeatulist."
+    "message": "$1 zure gune pertsonalizatuetan gehitu da."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokeatulist."
+    "message": "$1 zure gune pertsonalizatuetatik kendu da."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokeoa"
+    "message": "Herrialde eta kategoria bidezko blokeoa"
   },
   "metadataIntro": {
-    "message": "Blokeatu whole groups of guneak by the herrialdea a brand operates in or the kind of food it serves. These blokeatus add to your existing gune and custom-URL blokeatus."
+    "message": "Blokeatu gune-talde osoak marka batek jarduten duen herrialdearen edo zerbitzatzen duen janari motaren arabera. Blokeo hauek zure gune eta gune pertsonalizatuen blokeoei gehitzen zaizkie."
   },
   "blockByCountryLabel": {
     "message": "Blokeatu herrialdearen arabera"
   },
   "blockByCountryHint": {
-    "message": "Bilatu by herrialdea name or code, e.g. \"United\" or \"US\". Enabling a herrialdea blokeatus every brand active there."
+    "message": "Bilatu herrialdearen izenaren edo kodearen arabera, adibidez «Estatu» edo «US». Herrialde bat gaitzean, bertan aktibo dagoen marka guztia blokeatzen da."
   },
   "countrySearchPlaceholder": {
     "message": "Bilatu herrialdeak…"
@@ -210,7 +207,7 @@
     "message": "Sarbide azkarra — herrialdeak"
   },
   "countryQuickEmpty": {
-    "message": "Gaitu a herrialdea from search to pin it here."
+    "message": "Gaitu herrialde bat bilaketatik hemen finkatzeko."
   },
   "blockByCategoryLabel": {
     "message": "Blokeatu kategoriaren arabera"
@@ -225,28 +222,28 @@
     "message": "Sarbide azkarra — kategoriak"
   },
   "categoryQuickEmpty": {
-    "message": "Gaitu a kategoria from search to pin it here."
+    "message": "Gaitu kategoria bat bilaketatik hemen finkatzeko."
   },
   "noCountriesMatch": {
-    "message": "No herrialdeak match that search."
+    "message": "Ez dago bilaketa horrekin bat datorren herrialderik."
   },
   "noCategoriesMatch": {
-    "message": "No kategoriak match that search."
+    "message": "Ez dago bilaketa horrekin bat datorren kategoriarik."
   },
   "languageHeading": {
     "message": "Hizkuntza"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Bistaratze-hizkuntza"
   },
   "languageHint": {
-    "message": "Bilatu for a language and select it. Choose Sistema default to follow your browser."
+    "message": "Bilatu hizkuntza bat eta hautatu. Hautatu Sistemaren lehenespena zure nabigatzailea jarraitzeko."
   },
   "languageSearchPlaceholder": {
     "message": "Bilatu hizkuntzak…"
   },
   "currentLanguageHead": {
-    "message": "Unekoa language"
+    "message": "Uneko hizkuntza"
   },
   "languageUseButton": {
     "message": "Erabili"
@@ -255,7 +252,7 @@
     "message": "Aktibo"
   },
   "languageSystem": {
-    "message": "Sistema default"
+    "message": "Sistemaren lehenespena"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +267,7 @@
     "message": "Blokeoa"
   },
   "mbChipRemoveAria": {
-    "message": "Kendu $1 from quick access"
+    "message": "Kendu $1 sarbide azkarretik"
   },
   "themeHeading": {
     "message": "Gaia"
@@ -279,7 +276,7 @@
     "message": "Berrezarri Gaia"
   },
   "systemThemeLabel": {
-    "message": "Sistema theme"
+    "message": "Sistemaren gaia"
   },
   "themeSystem": {
     "message": "Sistema"
@@ -315,7 +312,7 @@
     "message": "Popup zabalera"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokeatulists and docs moving."
+    "message": "FitShieldek beharrezkoa ez den banaketa-eskaera bat saihesten lagundu bazaitu, aukerako laguntzak blokeo-zerrendak eta dokumentazioa martxan mantentzen laguntzen du."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -326,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Esportatu datuak eta ezarpenak"
   },
@@ -336,7 +330,7 @@
     "message": "Inportatu datuak eta ezarpenak"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Ezarpenak esportatu dira."
   },
   "blockReasonDomain": {
     "message": "Gunea"
@@ -381,7 +375,7 @@
     "message": "Berrezarri blokeoa"
   },
   "resetBlockingHint": {
-    "message": "Tenporizadoreak, ordutegia, guneen aldagailuak, URL pertsonalizatuak eta herrialde/kategoria blokeoak."
+    "message": "Tenporizadoreak, ordutegia, guneen aldagailuak, gune pertsonalizatuak eta herrialde/kategoria blokeoak."
   },
   "resetAppearanceButton": {
     "message": "Berrezarri itxura"
@@ -393,7 +387,7 @@
     "message": "Fabrikako berrezartzea"
   },
   "factoryResetHint": {
-    "message": "Ezabatu dena eta itzuli FitShield instalazio berri batera."
+    "message": "Ezarpenak, estatistikak eta gaia ezabatzen ditu. Mugek gauerdira arte jarraituko dute indarrean."
   },
   "confirmCancelButton": {
     "message": "Utzi"
@@ -408,10 +402,10 @@
     "message": "Gaia eta itxura modu ilun lehenetsira berrezarri?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield fabrikako balioetara berrezarri? Honek gailu honetako ezarpen, gune pertsonalizatu eta estatistika guztiak ezabatzen ditu. Ezin da desegin."
+    "message": "FitShield fabrikako balioetara berrezarri? Honek gailu honetako ezarpen, gune pertsonalizatu eta estatistika guztiak ezabatzen ditu. Mugek gauerdira arte jarraituko dute indarrean. Ezin da desegin."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 zure blokeo-zerrenda pertsonalizatutik kendu?"
+    "message": "$1 zure gune pertsonalizatuetatik kendu nahi duzu?"
   },
   "resetDoneNotice": {
     "message": "Eginda. Birkargatzen…"
@@ -429,7 +423,7 @@
     "message": "Aukeratu zure hizkuntza"
   },
   "welcomeLangBody": {
-    "message": "FitShield-en laster-leihoaren, ezarpenen eta blokeo-pantailaren hizkuntza ezartzen du."
+    "message": "FitShield-en laster-leihoaren, ezarpenen eta blokeo-orriaren hizkuntza ezartzen du."
   },
   "welcomeThemeTitle": {
     "message": "Aukeratu gai bat"
@@ -528,7 +522,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Korear Janaria"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -609,12 +603,243 @@
     "message": "Errezetak"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 gehitu da, eta URL pertsonalizatuak aktibatu dira blokeatuta egon dadin."
+    "message": "$1 gehitu da, eta gune pertsonalizatuak aktibatu dira blokeatuta egon dadin."
   },
   "customSiteSaveFailed": {
     "message": "Ezin izan da gune hori gorde. Zure blokeo-zerrenda ez da aldatu."
   },
   "customSitesLimitReached": {
     "message": "$1 gune pertsonalizatuen mugara iritsi zara. Kendu bat beste bat gehitzeko."
+  },
+  "passLimitHeading": {
+    "message": "Pase-mugak"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pase kopurua egunean"
+  },
+  "passDailyLimitHelp": {
+    "message": "Egunero zenbat aldi baterako pase har ditzakezun. 0 balioak mugarik ez dagoela esan nahi du."
+  },
+  "passCooldownLabel": {
+    "message": "Pase artean itxaron beharrekoa (minutu)"
+  },
+  "passCooldownHelp": {
+    "message": "Bi paseren arteko gutxieneko denbora. 0 balioak itxaronik ez dagoela esan nahi du."
+  },
+  "passesLeftToday": {
+    "message": "Gaur geratzen diren paseak: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Gaurko paseak erabili dituzu. Gehiago eskuragarri egongo dira: $1."
+  },
+  "passCooldownActive": {
+    "message": "Hurrengo pasea eskuragarri egongo da: $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Gaurko paseak erabili dituzu."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Hurrengo pasea ez dago oraindik eskuragarri."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield aktibo dago, baina hau programatutako orduetatik kanpo dago. Hurrengo programatutako tartean berriro blokeatuko du."
+  },
+  "passLimitLoosenNote": {
+    "message": "Muga handitzeak edo desaktibatzeak gauerdian izango du eragina. Muga zorrotzagoak berehala aplikatzen dira."
+  },
+  "passLimitPending": {
+    "message": "Zure muga malguagoa honako ordutik aurrera aplikatuko da: $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ezin izan da aldaketa hori gorde. Gordeta dagoena erakusten da."
+  },
+  "importNotCarriedTheme": {
+    "message": "Zure gaiaren koloreak ezin izan dira eraman."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Zure ordutegiak leiho bat baino gehiago edo egun batzuk soilik ditu, eta aplikazio honek ezin du hori jarraitu; beraz, blokeoa egun osoan aktibo dago. Eguneko leiho bat ezar dezakezu Ordutegia atalean."
+  },
+  "androidUnlockFailed": {
+    "message": "Ezin izan da aplikazioa ireki. Saiatu berriro."
+  },
+  "androidAppListShowing": {
+    "message": "$2 elementutik $1 erakusten dira. Bilatu zerrenda murrizteko."
+  },
+  "exportErrorNotice": {
+    "message": "FitShieldek ezin izan du babeskopia-fitxategia gorde. Egiaztatu deskargak baimenduta daudela nabigatzaile honetan eta saiatu berriro."
+  },
+  "exportCsvLabel": {
+    "message": "Esportatu kalkulu-orri gisa (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Estatistiken historia (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Gune pertsonalizatuak (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Estatistiken historia eta gune pertsonalizatuak soilik. Erabili «Esportatu datuak eta ezarpenak» babeskopia osoa egiteko."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 gorde da."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShieldek ezin izan du kalkulu-orriaren fitxategia gorde. Egiaztatu deskargak baimenduta daudela nabigatzaile honetan eta saiatu berriro."
+  },
+  "importCancelledNotice": {
+    "message": "Inportazioa bertan behera utzi da. Ez da ezer aldatu."
+  },
+  "confirmImportBackup": {
+    "message": "Ezarpen hauek ($1) fitxategi honetatik leheneratu? Profil honetan dagoena ordezkatuko dute, eta aktibo dagoen aldi baterako pasea eta erantzun gabeko «prestatu duzu?» galdera ezabatuko dira. Ezin da desegin."
+  },
+  "diagValueResponding": {
+    "message": "Erantzuten du"
+  },
+  "diagValueNotResponding": {
+    "message": "Ez du erantzuten"
+  },
+  "diagValueLoaded": {
+    "message": "Kargatuta"
+  },
+  "diagValueMissing": {
+    "message": "Falta da"
+  },
+  "diagValueNone": {
+    "message": "Bat ere ez"
+  },
+  "diagValueError": {
+    "message": "Errorea: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Ireki blokeo-orria"
+  },
+  "diagWorkerDown": {
+    "message": "FitShielden atzeko planoko zerbitzuak ez du erantzuten, beraz ez da ezer blokeatzen ari."
+  },
+  "diagAllGood": {
+    "message": "FitShield instalatuta dago eta martxan. Beheko errenkadek orain zer egiten ari den erakusten dute."
+  },
+  "diagWorkerDownFix": {
+    "message": "Desaktibatu FitShield eta aktibatu berriro nabigatzailearen hedapen-orrian. Horrek laguntzen ez badu, berrabiarazi nabigatzailea."
+  },
+  "diagEngineDown": {
+    "message": "FitShielden zati bat ez da kargatu, beraz ez da ezer blokeatuko."
+  },
+  "diagDetails": {
+    "message": "Xehetasunak: $1"
+  },
+  "diagChecking": {
+    "message": "Egiaztatzen…"
+  },
+  "diagNoResult": {
+    "message": "Emaitzarik ez."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” eten egingo litzateke — FitShieldek blokeo-orria erakutsiko luke horren ordez."
+  },
+  "diagTestOpen": {
+    "message": "“$1” ez dago blokeo-zerrendan — ohiko moduan irekiko litzateke."
+  },
+  "diagCheckFailed": {
+    "message": "Ezin izan da “$1” egiaztatu: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShielden atzeko planoko zerbitzuak ez du erantzun: $1"
+  },
+  "backupHeading": {
+    "message": "Babeskopia eta leheneratzea"
+  },
+  "diagIncomplete": {
+    "message": "FitShieldek erantzun du, baina diagnostikoa osatu gabe dago, beraz orri honek ezin du baieztatu funtzionatzen ari denik. Sakatu Freskatu berriro saiatzeko."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ezin izan dira gordetako ezarpenak irakurri. Lehenetsiak erakusten ari dira."
+  },
+  "backupPassphraseLabel": {
+    "message": "Pasaesaldia"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Aukeratu pasaesaldi bat babeskopia hau zifratzeko. FitShieldek ezin du berreskuratu. Galtzen baduzu, babeskopia ezin izango da ireki."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Babeskopia hau zifratuta dago. Sartu bere pasaesaldia."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sartu pasaesaldi bat."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Pasaesaldia okerra da, edo fitxategia hondatuta dago. Ez da ezer aldatu."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Zifratutako babeskopia hori hondatuta dago. Ez da ezer aldatu."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Zifratutako babeskopia hori FitShielden beste bertsio batek egin zuen. Eguneratu FitShield eta saiatu berriro."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Zifratzea ez dago erabilgarri hemen."
+  },
+  "backupEncryptToggle": {
+    "message": "Zifratu babeskopia hau pasaesaldi batekin"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Berretsi pasaesaldia"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Bi pasaesaldiak ez datoz bat."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Pasaesaldi horrek kodetu ezin den karaktere bat dauka. Erabili beste pasaesaldi bat."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ez da gailu honetan erregistratu"
+  },
+  "androidRecapCopy": {
+    "message": "Kopiatu laburpena"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Ezin izan da laburpena kopiatu. Hautatu goiko zifrak eta kopiatu itzazu."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” zure blokeo-zerrenda propioan dago, beraz FitShieldek blokeo-orria erakutsiko luke."
+  },
+  "diagReasonOff": {
+    "message": "“$1” blokeo-zerrendan dago, baina FitShield desaktibatuta dago, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” blokeo-zerrendan dago, baina zure blokeo-orduetatik kanpo dago, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagReasonPass": {
+    "message": "“$1” gunearen aldi baterako pasea $2 arte dago indarrean, berazordura arte ohiko moduan irekiko litzateke."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” gunearen aldi baterako pasea dago, beraz pasea indarrean dagoen bitartean ohiko moduan irekiko litzateke."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” blokeo-zerrendan dago, baina bere talde osoa desaktibatuta dago Ezarpenak atalean, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” blokeo-zerrendan dago, baina gune hori desaktibatu duzu, beraz ohiko moduan irekiko litzateke."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” ez da webgune baten helbidea. Saiatu example.com bezalako izen batekin."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” IP helbide bat da. FitShieldek guneak izenaren arabera blokeatzen ditu, ez IP helbidearen arabera."
+  },
+  "customSitePublicSuffix": {
+    "message": "Hori “.com” bezalako domeinu-amaiera oso bat da, eta gehiegi blokeatuko luke. Sartu gune zehatz bat, adibidez example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield-ek gordetzen duen kostu handiena $1 da, beraz hori gorde da."
+  },
+  "scheduleWindowDays": {
+    "message": "$1. leihoa: egunak"
+  },
+  "scheduleWindowStart": {
+    "message": "$1. leihoa: hasiera-ordua"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1. leihoa: amaiera-ordua"
   }
 }

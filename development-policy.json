@@ -15,6 +15,7 @@
     "lanes_partitioned_by_file_ownership": true,
     "reviewer_may_not_terminate_task": true,
     "required_agent_definitions": [
+      "breaker-engineer",
       "build-infrastructure-engineer",
       "curated-data-engineer",
       "efficiency-engineer",
@@ -91,6 +92,14 @@
     "telemetry_allowed": false,
     "may_reset_user_data_silently": false
   },
+  "scope": {
+    "shipped_products_scope": "blocker-and-decision-friction",
+    "workout_tracker_exploration": {
+      "authorized": "2026-12-24",
+      "branches_only": "rapid-fire/",
+      "merge_to_main_requires_owner_decision": true
+    }
+  },
   "engineering": {
     "_note": "CLAUDE.md sections 7 and 8. Active engineering inside the product scope and invariants; maturity labels follow evidenced criteria in docs/MATURITY.md.",
     "mode": "active",
@@ -99,6 +108,14 @@
     "idle_waiting_on_running_jobs_allowed": false,
     "untested_work_reported_as_verified": false,
     "status_label_requires_evidenced_criteria": true,
-    "maturity_criteria_doc": "docs/MATURITY.md"
+    "maturity_criteria_doc": "docs/MATURITY.md",
+    "adversarial_lane": "breaker-engineer",
+    "parallelism_requires_measured_baseline": true,
+    "parallelism_findings_doc": "docs/PARALLELISM.md",
+    "native_linux_toolchain_required": true,
+    "architectural_debt_blocking_work_is_prioritised": true,
+    "automation_surfaces_must_be_local_only": true,
+    "scratch_output_inside_ignored_folders": true,
+    "idle_daemons_left_behind_allowed": false
   }
 }

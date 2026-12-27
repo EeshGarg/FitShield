@@ -510,13 +510,16 @@ test("simultaneous interruptions are all counted, not collapsed into one", async
 test("interleaved events of different kinds do not overwrite each other", async () => {
   const bg = loadBackground();
   await bg.context.queueRefreshBlockingState();
+  // Two separate block pages (distinct documents), so each counts one "left".
+  const url = await bg.blockPageUrl();
+  const page = (documentId) => ({ id: "test", url, frameId: 0, documentId });
 
   await Promise.all([
     bg.message({ type: "recordInterruption" }),
-    bg.message({ type: "recordLeft" }),
+    bg.messageFrom({ type: "recordLeft" }, page("doc-a")),
     bg.message({ type: "recordInterruption" }),
     bg.message({ type: "recordAlternativeShown", id: "naan-pizza" }),
-    bg.message({ type: "recordLeft" }),
+    bg.messageFrom({ type: "recordLeft" }, page("doc-b")),
     bg.message({ type: "recordInterruption" })
   ]);
 

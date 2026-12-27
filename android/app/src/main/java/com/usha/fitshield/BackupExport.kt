@@ -18,6 +18,7 @@ import org.json.JSONObject
 internal object BackupExport {
 
     const val FILE_NAME = "fitshield-settings.json"
+    const val ENCRYPTED_FILE_NAME = "fitshield-settings-encrypted.json"
     const val MIME = "application/json"
 
     fun build(context: Context): String {
@@ -26,7 +27,8 @@ internal object BackupExport {
         prefs.all.forEach { (k, v) ->
             if (k == WebAppBridge.ACCESSIBILITY_CONSENT_KEY || k in SettingsJson.DEVICE_LOCAL_KEYS) return@forEach
             val s = v as? String ?: return@forEach
-            settings.put(k, SettingsJson.parseStored(s))
+            // One unparsable or non-finite value (e.g. 1e999) skips only itself.
+            runCatching { settings.put(k, SettingsJson.parseStored(s)) }
         }
         val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
             .getOrNull() ?: ""
@@ -56,17 +58,9 @@ internal object BackupExport {
                 it.write(bytes)
                 it.flush()
             }
-            val back = resolver.openInputStream(uri)?.use { input ->
-                var n = 0L
-                val buf = ByteArray(8192)
-                while (true) {
-                    val r = input.read(buf)
-                    if (r < 0) break
-                    n += r
-                }
-                n
-            }
-            back == bytes.size.toLong()
+            // Read back and compare every byte, not just the length.
+            val back = resolver.openInputStream(uri)?.use { it.readBytes() }
+            back != null && back.contentEquals(bytes)
         }.getOrDefault(false)
         if (!ok) runCatching { DocumentsContract.deleteDocument(resolver, uri) }
         return ok

@@ -2,6 +2,23 @@
   "_note": "Local changelog rendered by whats-new.html. No network fetch — privacy-first. The full, canonical release history lives in changelog/*.md.",
   "entries": [
     {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "title": "Safer defaults, honest failures",
+      "changes": [
+        "Blocking is harder to break by accident: one unreadable or corrupt blocklist file no longer disables blocking, custom entries and data rows can no longer block a whole top-level domain, and a look-alike address such as kfc.com:pw@evil.com no longer matches kfc.com.",
+        "Block rules are re-verified every 15 minutes and at browser start, so rules dropped from outside the extension, a timezone change or a clock jump cannot leave a wrong block state for long.",
+        "Friction you can rely on: one decision mints one pass, a block page that cannot reach the worker adds friction instead of removing it, and a backward clock step revokes active passes.",
+        "New and off by default: a daily pass limit and a wait between passes, in the extension and the Android app. Loosening a limit takes effect at the next local midnight, so it is friction, not a lock.",
+        "New: optional passphrase-encrypted backups, readable by both the extension and the Android app, and CSV export of stats history and custom sites. Imports are checked field by field and say what they could not carry.",
+        "Failures are reported, not hidden: when storage refuses a save, Settings, the popup and the welcome wizard show what is really stored and say the save failed.",
+        "New in the popup: add a custom site to block, and copy your weekly recap. Settings has jump links to each section, and text stays readable on any accent color.",
+        "Android: unlocks expire reliably, the keyboard over a blocked app no longer re-opens the pause screen, corrupt stored switches never turn blocking off, and the layout clears the system bars and keyboard.",
+        "Five multi-purpose ride-hailing and super-app sites (bolt.eu, careem.com, gojek.com, meituan.com, meituan.net) are no longer blocked, because they are not food ordering. The catalog is now 2,500 brands across 111 markets in 21 curated categories, answered by 88 alternatives - 46 full recipes and 42 quick fixes.",
+        "Permissions are unchanged: storage, declarativeNetRequest and alarms. Still no telemetry, accounts or network calls of its own."
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-25",
       "title": "Final release: Google Play compliance",

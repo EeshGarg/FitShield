@@ -2,8 +2,10 @@ package com.usha.fitshield
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.SystemClock
+import android.provider.Settings
+import org.json.JSONArray
 import org.json.JSONObject
-import java.util.Calendar
 
 /**
  * Decides whether a blocked app should be intervened on *right now*, from the
@@ -17,6 +19,24 @@ object AppBlockPolicy {
 
     private const val PREFS = "fitshield"
     private const val KEY_UNLOCKS = "appUnlocks"          // { brandId: expiryEpochMs }
+    /**
+     * Monotonic companion to [KEY_UNLOCKS]: { brandId: { e: expiryEpochMs,
+     * a: elapsedRealtime at grant, b: boot id, d: granted duration ms } }.
+     * Device-local like KEY_UNLOCKS (never exported or imported, never page-writable):
+     * the anchor means nothing on another device or after a reboot.
+     */
+    internal const val KEY_UNLOCK_ANCHORS = "appUnlockAnchors"
+    /**
+     * When temporary unlocks were granted on THIS device (a JSON array of epoch
+     * ms), for the opt-in daily limit and cooldown ([PassLimit]). One counter
+     * across every app, not one per brand: the limit exists so a person cannot
+     * unlock their way to an order, and a per-brand count would let them switch
+     * brands instead. Separate from the extension's ledger on purpose: the two
+     * run on different devices, so a shared count would have nothing to sync it.
+     * Device-local like KEY_UNLOCKS (never exported or imported, never page-writable).
+     * Written only while a limit or cooldown is set.
+     */
+    internal const val KEY_UNLOCK_LEDGER = "appUnlockLedger"
     /** Brands the user switched to "Allowed". */
     private const val KEY_ALLOW_BRANDS = "appAllowBrands"          // [ brandId, … ]
 
@@ -27,7 +47,8 @@ object AppBlockPolicy {
 
     private fun bool(p: SharedPreferences, key: String, def: Boolean): Boolean {
         val raw = p.getString(key, null) ?: return def
-        return raw.trim('"').equals("true", ignoreCase = true)
+        // Fail closed: a default-true key is off only for a clear "false" (see boolOf).
+        return boolOf(raw, def)
     }
 
     private fun str(p: SharedPreferences, key: String, def: String): String {
@@ -61,6 +82,20 @@ object AppBlockPolicy {
     fun unlockMinutes(context: Context): Int =
         int(prefs(context), "appUnlockMinutes", int(prefs(context), "passDurationMinutes", 5)).coerceIn(1, 240)
 
+    /** `passDailyLimit`: unlocks per local day, 0 = off (default), 1-20. */
+    fun dailyLimit(context: Context): Int =
+        PassLimitChange.effective(prefs(context), System.currentTimeMillis()).limit
+
+    /** `passCooldownMinutes`: least time between unlocks, 0 = off (default), up to 240. */
+    fun cooldownMinutes(context: Context): Int =
+        PassLimitChange.effective(prefs(context), System.currentTimeMillis()).cooldown
+
+    /** Whether an unlock would be allowed right now, and what to show. Read-only. */
+    fun unlockGate(context: Context): PassLimit.Verdict = PassLimit.evaluate(
+        PassLimit.parse(prefs(context).getString(KEY_UNLOCK_LEDGER, null)),
+        dailyLimit(context), cooldownMinutes(context), System.currentTimeMillis()
+    )
+
     /**
      * One branch per APP GROUPING, matching the pills in web/index.html, the
      * `CATS` map in web/app.js and APP_CATEGORIES in
@@ -87,11 +122,12 @@ object AppBlockPolicy {
 
     /** True only during the scheduled window when scheduling is on; always true
      *  otherwise. The arithmetic is [Schedule], which the suite can execute. */
-    private fun withinSchedule(p: SharedPreferences): Boolean = Schedule.withinWindow(
+    private fun withinSchedule(p: SharedPreferences): Boolean = Schedule.withinWindowAt(
         bool(p, "scheduleEnabled", false),
         str(p, "scheduleStart", "18:00"),
         str(p, "scheduleEnd", "23:00"),
-        Calendar.getInstance().let { it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE) }
+        System.currentTimeMillis(),
+        java.time.ZoneId.systemDefault()
     )
 
     // ---- temporary unlock ----------------------------------------------------
@@ -100,9 +136,45 @@ object AppBlockPolicy {
         JSONObject(p.getString(KEY_UNLOCKS, "{}") ?: "{}")
     } catch (e: Exception) { JSONObject() }
 
+    /**
+     * Identifies the current boot. BOOT_COUNT (API 24+, minSdk is 26) when
+     * readable; otherwise the wall time at boot rounded to the minute, which a
+     * wall-clock step also changes, so the fallback fails toward the wall check.
+     */
+    private fun bootId(context: Context): String {
+        val count = try {
+            Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1)
+        } catch (e: Exception) { -1 }
+        return UnlockRules.bootIdOf(count, System.currentTimeMillis(), SystemClock.elapsedRealtime())
+    }
+
+    private fun anchors(p: SharedPreferences): JSONObject = try {
+        JSONObject(p.getString(KEY_UNLOCK_ANCHORS, "{}") ?: "{}")
+    } catch (e: Exception) { JSONObject() }
+
     fun isUnlocked(context: Context, brandId: String): Boolean {
-        val expiry = unlockExpiry(context, brandId) ?: return false
-        return expiry > System.currentTimeMillis()
+        val expiry = unlockExpiry(context, brandId)
+        // The rule (240-minute cap, same-boot monotonic check, legacy fallback) is
+        // UnlockRules.isUnlocked; this only reads the stored record and the clocks.
+        val a = anchors(prefs(context)).optJSONObject(brandId)
+        val anchor = a?.let {
+            UnlockRules.Anchor(it.optLong("e", -1L), it.optLong("a", -1L), it.optString("b", ""), it.optLong("d", 0L))
+        }
+        return UnlockRules.isUnlocked(expiry, System.currentTimeMillis(), anchor, bootId(context), SystemClock.elapsedRealtime())
+    }
+
+    /**
+     * Milliseconds until the foreground [brand] should be evaluated again (its unlock
+     * ending, or the schedule window opening), or null when nothing is pending.
+     * The arithmetic is [ForegroundRecheck].
+     */
+    fun recheckDelayMs(context: Context, brand: PackageBlocklist.Brand): Long? {
+        val p = prefs(context)
+        val now = System.currentTimeMillis()
+        return ForegroundRecheck.nextDelayMs(
+            unlockExpiry(context, brand.brandId), now,
+            bool(p, "scheduleEnabled", false), str(p, "scheduleStart", "18:00"), str(p, "scheduleEnd", "23:00"),
+            java.time.ZoneId.systemDefault())
     }
 
     /** When [brandId]'s temporary unlock expires, or null when it has none. */
@@ -119,17 +191,52 @@ object AppBlockPolicy {
         } catch (e: Exception) { emptySet() }
     }
 
-    /** Record a temporary unlock for [brandId] lasting [minutes]. */
-    fun unlock(context: Context, brandId: String, minutes: Int) {
+    /**
+     * Record a temporary unlock for [brandId] lasting [minutes], unless the opt-in
+     * daily limit or cooldown refuses it. The check and the ledger write share the
+     * lock with the grant, so two unlocks cannot both slip under the limit. The
+     * returned verdict is not ok when nothing was granted. Ending an unlock early
+     * never touches the ledger, so it never refunds the count.
+     */
+    fun unlock(context: Context, brandId: String, minutes: Int): PassLimit.Verdict {
         val p = prefs(context)
-        synchronized(this) {
+        return synchronized(this) {
+            val now = System.currentTimeMillis()
+            val limit = dailyLimit(context)
+            val cooldown = cooldownMinutes(context)
+            val ledger = PassLimit.parse(p.getString(KEY_UNLOCK_LEDGER, null))
+            val verdict = PassLimit.evaluate(ledger, limit, cooldown, now)
+            if (!verdict.ok) return@synchronized verdict
             val obj = unlocks(p)
             // prune expired entries so the map does not grow unbounded
-            val now = System.currentTimeMillis()
             val pruned = JSONObject()
             obj.keys().forEach { k -> if (obj.optLong(k, 0L) > now) pruned.put(k, obj.optLong(k, 0L)) }
-            pruned.put(brandId, now + minutes.coerceIn(1, 240) * 60_000L)
-            p.edit().putString(KEY_UNLOCKS, pruned.toString()).apply()
+            val duration = UnlockRules.clampMinutes(minutes) * 60_000L
+            val expiry = now + duration
+            pruned.put(brandId, expiry)
+            // Keep an anchor only for entries that survived pruning.
+            val oldAnchors = anchors(p)
+            val newAnchors = JSONObject()
+            pruned.keys().forEach { k ->
+                if (k != brandId) oldAnchors.optJSONObject(k)?.let { newAnchors.put(k, it) }
+            }
+            newAnchors.put(brandId, JSONObject()
+                .put("e", expiry)
+                .put("a", SystemClock.elapsedRealtime())
+                .put("b", bootId(context))
+                .put("d", duration))
+            val edit = p.edit()
+                .putString(KEY_UNLOCKS, pruned.toString())
+                .putString(KEY_UNLOCK_ANCHORS, newAnchors.toString())
+            // A pending loosening counts too: the limit is still in force until it lands.
+            if (limit > 0 || cooldown > 0 || PassLimitChange.read(p, now).pending != null) {
+                edit.putString(KEY_UNLOCK_LEDGER, JSONArray(PassLimit.append(ledger, now)).toString())
+            }
+            edit.apply()
+            PassLimit.evaluate(PassLimit.append(ledger, now), limit, cooldown, now).let {
+                // The grant itself succeeded; report the state AFTER it for display.
+                PassLimit.Verdict(true, "", 0L, 0L, it.used, it.left, it.nextAt)
+            }
         }
     }
 

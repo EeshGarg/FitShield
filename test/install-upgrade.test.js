@@ -191,7 +191,7 @@ test("an explicit schemaVersion 1 stamp and a missing stamp migrate identically"
   const b = loadBackground({ ...clone(base), [SCHEMA_KEY]: 1 });
   await a.listeners.installed({ reason: "update" });
   await b.listeners.installed({ reason: "update" });
-  const strip = (st) => { const o = clone(st); o.passes.forEach((p) => { delete p.createdAt; delete p.maxDurationMs; delete p.expiresAt; }); return o; };
+  const strip = (st) => { const o = clone(st); delete o.clockHighWater; /* volatile wall-clock timestamp, differs per run */ o.passes.forEach((p) => { delete p.createdAt; delete p.maxDurationMs; delete p.expiresAt; }); return o; };
   deepEqual(strip(a.store), strip(b.store));
 });
 

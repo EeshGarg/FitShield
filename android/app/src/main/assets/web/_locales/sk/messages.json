@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Hľadať stránka name or URL"
+    "message": "Hľadať názov stránky alebo URL"
   },
   "searchButton": {
     "message": "Hľadať"
@@ -27,28 +27,28 @@
     "message": "View Blokovaťlist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Trvanie časovača"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Pokračovať appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Vlastné sekundy"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long stránky stay open after the timer ends."
+    "message": "Vyberte, ako dlho zostanú weby otvorené po skončení časovača."
   },
   "customMinutesLabel": {
-    "message": "Custom minúty"
+    "message": "Vlastné minúty"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Čas začiatku"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Čas ukončenia"
   },
   "scheduleDefaultSummary": {
-    "message": "Blokovanie will follow your daily plán when this is enabled."
+    "message": "Blokovanie bude pri zapnutí dodržiavať váš denný plán."
   },
   "currentScheduleSummary": {
     "message": "Aktuálne plán: $1."
@@ -72,37 +72,34 @@
     "message": "FitShield blokátor"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategória blokovaťing"
+    "message": "Blokovanie podľa krajiny a kategórie"
   },
   "popupMetadataSubtitle": {
-    "message": "Blokovať whole groups of stránky by krajina or food kategória."
+    "message": "Blokujte celé skupiny webov podľa krajiny alebo kategórie jedla."
   },
   "popupDeliveryLabel": {
     "message": "Doručovacie stránky"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Domény na objednávanie donášky."
   },
   "popupFastFoodLabel": {
     "message": "Stránky rýchleho občerstvenia"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Objednávkové domény veľkých reťazcov."
   },
   "popupCustomLabel": {
-    "message": "Vlastné URL"
+    "message": "Vlastné weby"
   },
   "popupCustomSubtitle": {
-    "message": "Pridať your own stránky and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Blokovať only during plánd hours"
+    "message": "Pridajte vlastné weby a vypínajte ich jednotlivo."
   },
   "popupScheduleSubtitle": {
-    "message": "Použiťful for meal budgets, late-night ordering, or work hours."
+    "message": "Užitočné pre rozpočty na jedlo, nočné objednávky alebo pracovný čas."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Blokovanie resumes in $1."
+    "message": "Dočasná priepustka je aktívna. Blokovanie sa obnoví o $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 doručovacie stránky enabled."
@@ -114,7 +111,7 @@
     "message": "Späť"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the stránka. Please try again."
+    "message": "Pri otváraní webu sa niečo pokazilo. Skúste to prosím znova."
   },
   "settingsTitle": {
     "message": "FitShield Nastavenia"
@@ -126,7 +123,7 @@
     "message": "Customize Blokovaťlist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual stránky on or off, and add your own domains."
+    "message": "Vyberte, ktoré vstavané skupiny sú aktívne, jednotlivé weby zapínajte alebo vypínajte a pridajte vlastné domény."
   },
   "deliverySitesHeading": {
     "message": "Doručovacie stránky"
@@ -135,73 +132,73 @@
     "message": "Stránky rýchleho občerstvenia"
   },
   "customUrlsHeading": {
-    "message": "Vlastné URL"
+    "message": "Vlastné weby"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Pridať your own domains and disable them individually."
+    "message": "Pridajte vlastné domény a vypínajte ich jednotlivo."
   },
   "showSitesButton": {
-    "message": "Zobraziť Sites"
+    "message": "Zobraziť weby"
   },
   "hideSitesButton": {
-    "message": "Skryť Sites"
+    "message": "Skryť weby"
   },
   "showUrlsButton": {
-    "message": "Zobraziť URLs"
+    "message": "Zobraziť weby"
   },
   "hideUrlsButton": {
-    "message": "Skryť URLs"
+    "message": "Skryť weby"
   },
   "deliveryToggleTitle": {
-    "message": "Povoliť delivery stránka blokovaťing"
+    "message": "Povoliť blokovanie doručovacích webov"
   },
   "fastFoodToggleTitle": {
-    "message": "Povoliť fast food stránka blokovaťing"
+    "message": "Povoliť blokovanie webov rýchleho občerstvenia"
   },
   "customToggleTitle": {
-    "message": "Povoliť custom URL blokovaťing"
+    "message": "Povoliť blokovanie vlastných webov"
   },
   "addCustomUrlLabel": {
-    "message": "Pridať a custom blokovaťed URL"
+    "message": "Pridať vlastný web na blokovanie"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and blokovaťed across all pages."
+    "message": "Položky sa normalizujú na domény a blokujú sa na všetkých stránkach."
   },
   "customEmptyDefault": {
     "message": "Zatiaľ žiadne vlastné blokované weby. Vyššie pridajte doménu ako example.com a začnite ju blokovať."
   },
   "customNoMatch": {
-    "message": "No vlastné URL match this search."
+    "message": "Tomuto hľadaniu nezodpovedajú žiadne vlastné weby."
   },
   "emptyDeliverySearch": {
-    "message": "No doručovacie stránky match this search."
+    "message": "Tomuto hľadaniu nezodpovedajú žiadne doručovacie stránky."
   },
   "emptyFastFoodSearch": {
-    "message": "No stránky rýchleho občerstvenia match this search."
+    "message": "Tomuto hľadaniu nezodpovedajú žiadne stránky rýchleho občerstvenia."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 zodpovedá „$3“."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the blokovaťlist, so it has been re-enabled."
+    "message": "$1 už je vo vašich vlastných weboch, preto bolo znova povolené."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom blokovaťlist."
+    "message": "$1 bolo pridané do vašich vlastných webov."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom blokovaťlist."
+    "message": "$1 bolo odstránené z vašich vlastných webov."
   },
   "metadataHeading": {
-    "message": "Country & Category Blokovanie"
+    "message": "Blokovanie podľa krajiny a kategórie"
   },
   "metadataIntro": {
-    "message": "Blokovať whole groups of stránky by the krajina a brand operates in or the kind of food it serves. These blokovaťs add to your existing stránka and custom-URL blokovaťs."
+    "message": "Blokujte celé skupiny webov podľa krajiny, v ktorej značka pôsobí, alebo druhu jedla, ktoré ponúka. Tieto blokovania sa pridávajú k vašim existujúcim blokovaniam webov a vlastných webov."
   },
   "blockByCountryLabel": {
     "message": "Blokovať podľa krajiny"
   },
   "blockByCountryHint": {
-    "message": "Hľadať by krajina name or code, e.g. \"United\" or \"US\". Enabling a krajina blokovaťs every brand active there."
+    "message": "Hľadajte podľa názvu alebo kódu krajiny, napr. „Spojené“ alebo „US“. Povolením krajiny zablokujete každú značku, ktorá v nej pôsobí."
   },
   "countrySearchPlaceholder": {
     "message": "Hľadať krajiny…"
@@ -210,7 +207,7 @@
     "message": "Rýchly prístup — krajiny"
   },
   "countryQuickEmpty": {
-    "message": "Povoliť a krajina from search to pin it here."
+    "message": "Povoľte krajinu z vyhľadávania a pripnite ju sem."
   },
   "blockByCategoryLabel": {
     "message": "Blokovať podľa kategórie"
@@ -225,28 +222,28 @@
     "message": "Rýchly prístup — kategórie"
   },
   "categoryQuickEmpty": {
-    "message": "Povoliť a kategória from search to pin it here."
+    "message": "Povoľte kategóriu z vyhľadávania a pripnite ju sem."
   },
   "noCountriesMatch": {
-    "message": "No krajiny match that search."
+    "message": "Tomuto hľadaniu nezodpovedajú žiadne krajiny."
   },
   "noCategoriesMatch": {
-    "message": "No kategórie match that search."
+    "message": "Tomuto hľadaniu nezodpovedajú žiadne kategórie."
   },
   "languageHeading": {
     "message": "Jazyk"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Jazyk zobrazenia"
   },
   "languageHint": {
-    "message": "Hľadať for a language and select it. Choose Systém default to follow your browser."
+    "message": "Vyhľadajte jazyk a vyberte ho. Zvoľte Predvolené systémové, aby sa použil jazyk prehliadača."
   },
   "languageSearchPlaceholder": {
     "message": "Hľadať jazyky…"
   },
   "currentLanguageHead": {
-    "message": "Aktuálne language"
+    "message": "Aktuálny jazyk"
   },
   "languageUseButton": {
     "message": "Použiť"
@@ -255,7 +252,7 @@
     "message": "Aktívne"
   },
   "languageSystem": {
-    "message": "Systém default"
+    "message": "Predvolené systémové"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +267,7 @@
     "message": "Blokovanie"
   },
   "mbChipRemoveAria": {
-    "message": "Odstrániť $1 from quick access"
+    "message": "Odstrániť $1 z rýchleho prístupu"
   },
   "themeHeading": {
     "message": "Téma"
@@ -279,7 +276,7 @@
     "message": "Obnoviť Téma"
   },
   "systemThemeLabel": {
-    "message": "Systém theme"
+    "message": "Motív systému"
   },
   "themeSystem": {
     "message": "Systém"
@@ -315,7 +312,7 @@
     "message": "Šírka okna"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep blokovaťlists and docs moving."
+    "message": "Ak vám FitShield pomohol vyhnúť sa zbytočnej objednávke s doručením, voliteľná podpora pomáha udržiavať zoznamy blokovaných a dokumentáciu."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -326,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Exportovať údaje a nastavenia"
   },
@@ -336,7 +330,7 @@
     "message": "Importovať údaje a nastavenia"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Nastavenia boli exportované."
   },
   "blockReasonDomain": {
     "message": "Web"
@@ -381,7 +375,7 @@
     "message": "Obnoviť blokovanie"
   },
   "resetBlockingHint": {
-    "message": "Časovače, plán, prepínače webov, vlastné URL a bloky podľa krajiny/kategórie."
+    "message": "Časovače, plán, prepínače webov, vlastné weby a bloky podľa krajiny/kategórie."
   },
   "resetAppearanceButton": {
     "message": "Obnoviť vzhľad"
@@ -393,7 +387,7 @@
     "message": "Továrenské nastavenia"
   },
   "factoryResetHint": {
-    "message": "Vymazať všetko a vrátiť FitShield do stavu po inštalácii."
+    "message": "Vymaže nastavenia, štatistiky a motív. Limity platia do polnoci."
   },
   "confirmCancelButton": {
     "message": "Zrušiť"
@@ -408,10 +402,10 @@
     "message": "Obnoviť motív a vzhľad na predvolený tmavý režim?"
   },
   "confirmFactoryReset": {
-    "message": "Obnoviť FitShield do továrenských nastavení? Vymaže to všetky nastavenia, vlastné weby a štatistiky v tomto zariadení. Nedá sa vrátiť späť."
+    "message": "Obnoviť FitShield do továrenských nastavení? Vymaže to všetky nastavenia, vlastné weby a štatistiky v tomto zariadení. Limity platia do polnoci. Nedá sa vrátiť späť."
   },
   "confirmRemoveCustomSite": {
-    "message": "Odstrániť $1 z vášho vlastného zoznamu blokovania?"
+    "message": "Odstrániť $1 z vašich vlastných webov?"
   },
   "resetDoneNotice": {
     "message": "Hotovo. Načítava sa…"
@@ -429,7 +423,7 @@
     "message": "Zvoľte jazyk"
   },
   "welcomeLangBody": {
-    "message": "Nastaví jazyk vyskakovacieho okna, nastavení a blokovacej obrazovky FitShieldu."
+    "message": "Nastaví jazyk vyskakovacieho okna, nastavení a blokovacej stránky FitShieldu."
   },
   "welcomeThemeTitle": {
     "message": "Vyberte motív"
@@ -528,7 +522,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Kórejské Jedlo"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -612,12 +606,243 @@
     "message": "Objednávka na mieste"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 bolo pridané a vlastné adresy URL boli zapnuté, aby bolo blokované."
+    "message": "$1 bolo pridané a Vlastné weby boli zapnuté, aby bolo blokované."
   },
   "customSiteSaveFailed": {
     "message": "Túto stránku sa nepodarilo uložiť. Váš zoznam blokovania sa nezmenil."
   },
   "customSitesLimitReached": {
     "message": "Dosiahli ste limit $1 vlastných stránok. Ak chcete pridať ďalšiu, jednu odstráňte."
+  },
+  "passLimitHeading": {
+    "message": "Limity priepustiek"
+  },
+  "passDailyLimitLabel": {
+    "message": "Priepustky za deň"
+  },
+  "passDailyLimitHelp": {
+    "message": "Koľko dočasných priepustiek môžete použiť každý deň. 0 znamená bez obmedzenia."
+  },
+  "passCooldownLabel": {
+    "message": "Čakanie medzi priepustkami (minúty)"
+  },
+  "passCooldownHelp": {
+    "message": "Minimálny čas medzi dvoma priepustkami. 0 znamená bez čakania."
+  },
+  "passesLeftToday": {
+    "message": "Zostáva dnes priepustiek: $1 z $2"
+  },
+  "passLimitReached": {
+    "message": "Dnešné priepustky ste vyčerpali. Ďalšie budú k dispozícii o $1."
+  },
+  "passCooldownActive": {
+    "message": "Ďalšia priepustka bude k dispozícii o $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Dnešné priepustky ste vyčerpali."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Ďalšia priepustka ešte nie je k dispozícii."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield je zapnutý, ale je mimo vašich naplánovaných hodín. Znova začne blokovať v nasledujúcom naplánovanom okne."
+  },
+  "passLimitLoosenNote": {
+    "message": "Zvýšenie alebo vypnutie limitu sa prejaví o polnoci. Prísnejšie limity platia okamžite."
+  },
+  "passLimitPending": {
+    "message": "Váš voľnejší limit začne platiť o $1."
+  },
+  "saveFailedNotice": {
+    "message": "Túto zmenu sa nepodarilo uložiť. Zobrazuje sa to, čo je uložené."
+  },
+  "importNotCarriedTheme": {
+    "message": "Farby vašej témy sa nepodarilo preniesť."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Váš plán má viac než jedno okno alebo len niektoré dni, čo táto aplikácia nevie dodržať, takže blokovanie je zapnuté celý deň. Denné okno môžete nastaviť v časti Plán."
+  },
+  "androidUnlockFailed": {
+    "message": "Aplikáciu sa nepodarilo otvoriť. Skúste to znova."
+  },
+  "androidAppListShowing": {
+    "message": "Zobrazených $1 z $2. Zoznam zúžite vyhľadávaním."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield nemohol uložiť súbor zálohy. Skontrolujte, či sú v tomto prehliadači povolené sťahovania, a skúste to znova."
+  },
+  "exportCsvLabel": {
+    "message": "Exportovať ako tabuľku (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "História štatistík (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Vlastné weby (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Iba história štatistík a vlastné weby. Na úplnú zálohu použite „Exportovať údaje a nastavenia“."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Uložené: $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield nemohol uložiť súbor tabuľky. Skontrolujte, či sú v tomto prehliadači povolené sťahovania, a skúste to znova."
+  },
+  "importCancelledNotice": {
+    "message": "Importovanie bolo zrušené. Nič sa nezmenilo."
+  },
+  "confirmImportBackup": {
+    "message": "Obnoviť nastavenia ($1) z tohto súboru? Nahradia to, čo je v tomto profile, a vymažú sa aj všetky aktívne dočasné povolenia a nezodpovedané otázky „Pripravili ste to?“. Túto akciu nemožno vrátiť späť."
+  },
+  "diagValueResponding": {
+    "message": "Odpovedá"
+  },
+  "diagValueNotResponding": {
+    "message": "Neodpovedá"
+  },
+  "diagValueLoaded": {
+    "message": "Načítané"
+  },
+  "diagValueMissing": {
+    "message": "Chýba"
+  },
+  "diagValueNone": {
+    "message": "Žiadna"
+  },
+  "diagValueError": {
+    "message": "Chyba: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Otvoriť blokovaciu stránku"
+  },
+  "diagWorkerDown": {
+    "message": "Služba FitShield na pozadí neodpovedá, takže sa nič neblokuje."
+  },
+  "diagAllGood": {
+    "message": "FitShield je nainštalovaný a beží. Riadky nižšie ukazujú, čo práve robí."
+  },
+  "diagWorkerDownFix": {
+    "message": "Vypnite FitShield a znova ho zapnite na stránke rozšírení v prehliadači. Ak to nepomôže, reštartujte prehliadač."
+  },
+  "diagEngineDown": {
+    "message": "Časť FitShieldu sa nenačítala, takže sa nič nebude blokovať."
+  },
+  "diagDetails": {
+    "message": "Podrobnosti: $1"
+  },
+  "diagChecking": {
+    "message": "Kontroluje sa…"
+  },
+  "diagNoResult": {
+    "message": "Žiadny výsledok."
+  },
+  "diagTestBlocked": {
+    "message": "Stránka „$1“ by bola prerušená — FitShield by namiesto nej zobrazil blokovaciu stránku."
+  },
+  "diagTestOpen": {
+    "message": "Stránka „$1“ nie je v zozname blokovania — otvorila by sa normálne."
+  },
+  "diagCheckFailed": {
+    "message": "Nepodarilo sa skontrolovať „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Služba FitShield na pozadí neodpovedala: $1"
+  },
+  "backupHeading": {
+    "message": "Zálohovanie a obnovenie"
+  },
+  "diagIncomplete": {
+    "message": "FitShield odpovedal, ale diagnostika je neúplná, takže táto stránka nemôže potvrdiť, že funguje. Skúste to znova stlačením tlačidla Obnoviť."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Uložené nastavenia sa nepodarilo načítať. Zobrazujú sa predvolené nastavenia."
+  },
+  "backupPassphraseLabel": {
+    "message": "Prístupová fráza"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Zvoľte prístupovú frázu na zašifrovanie tejto zálohy. FitShield ju nedokáže obnoviť. Ak ju stratíte, zálohu nebude možné otvoriť."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Táto záloha je zašifrovaná. Zadajte jej prístupovú frázu."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Zadajte prístupovú frázu."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Nesprávna prístupová fráza, alebo je súbor poškodený. Nič sa nezmenilo."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Táto zašifrovaná záloha je poškodená. Nič sa nezmenilo."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Túto zašifrovanú zálohu vytvorila iná verzia FitShield. Aktualizujte FitShield a skúste to znova."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Šifrovanie tu nie je dostupné."
+  },
+  "backupEncryptToggle": {
+    "message": "Zašifrovať túto zálohu prístupovou frázou"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Potvrďte prístupovú frázu"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Obe prístupové frázy sa nezhodujú."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Táto prístupová fráza obsahuje znak, ktorý sa nedá zakódovať. Použite inú prístupovú frázu."
+  },
+  "androidRecapNotRecorded": {
+    "message": "V tomto zariadení nezaznamenané"
+  },
+  "androidRecapCopy": {
+    "message": "Kopírovať prehľad"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Súhrn sa nepodarilo skopírovať. Vyberte čísla vyššie a skopírujte ich."
+  },
+  "diagReasonCustom": {
+    "message": "Stránka „$1“ je vo vašom vlastnom zozname blokovania, takže by FitShield zobrazil blokovaciu stránku."
+  },
+  "diagReasonOff": {
+    "message": "Stránka „$1“ je v zozname blokovania, ale FitShield je vypnutý, takže by sa otvorila normálne."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Stránka „$1“ je v zozname blokovania, ale je mimo vašich hodín blokovania, takže by sa otvorila normálne."
+  },
+  "diagReasonPass": {
+    "message": "Stránka „$1“ má dočasnú priepustku do $2, takže by sa dovtedy otvorila normálne."
+  },
+  "diagReasonPassNoTime": {
+    "message": "Stránka „$1“ má dočasnú priepustku, takže by sa po dobu jej platnosti otvorila normálne."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Stránka „$1“ je v zozname blokovania, ale celá jej skupina je v Nastaveniach vypnutá, takže by sa otvorila normálne."
+  },
+  "diagReasonBrandOff": {
+    "message": "Stránka „$1“ je v zozname blokovania, ale túto stránku ste vypli, takže by sa otvorila normálne."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ nie je adresa webovej stránky. Skúste názov ako example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ je adresa IP. FitShield blokuje stránky podľa názvu, nie podľa adresy IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "To je celá koncovka domény ako „.com“, ktorá by blokovala príliš veľa. Zadajte konkrétnu stránku, napríklad example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Najvyššia cena, ktorú FitShield uchováva, je $1, preto sa uložila tá."
+  },
+  "scheduleWindowDays": {
+    "message": "Okno $1: dni"
+  },
+  "scheduleWindowStart": {
+    "message": "Okno $1: čas začiatku"
+  },
+  "scheduleWindowEnd": {
+    "message": "Okno $1: čas ukončenia"
   }
 }

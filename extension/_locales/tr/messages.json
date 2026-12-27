@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Ara site name or URL"
+    "message": "Site adı veya URL ara"
   },
   "searchButton": {
     "message": "Ara"
@@ -27,28 +27,28 @@
     "message": "View Engellelist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Zamanlayıcı süresi"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Devam et appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Özel saniye"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long siteler stay open after the timer ends."
+    "message": "Zamanlayıcı bittikten sonra sitelerin ne kadar açık kalacağını seçin."
   },
   "customMinutesLabel": {
-    "message": "Custom dakika"
+    "message": "Özel dakika"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Başlangıç saati"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Bitiş saati"
   },
   "scheduleDefaultSummary": {
-    "message": "Engelleme will follow your daily program when this is enabled."
+    "message": "Bu etkinleştirildiğinde engelleme günlük programınızı izler."
   },
   "currentScheduleSummary": {
     "message": "Geçerli program: $1."
@@ -72,37 +72,34 @@
     "message": "FitShield engelleyici"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategori engelleing"
+    "message": "Ülke ve kategoriye göre engelleme"
   },
   "popupMetadataSubtitle": {
-    "message": "Engelle whole groups of siteler by ülke or food kategori."
+    "message": "Sitelerin tamamını ülkeye veya yemek kategorisine göre engelleyin."
   },
   "popupDeliveryLabel": {
     "message": "Teslimat siteleri"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Teslimat sipariş alan adları."
   },
   "popupFastFoodLabel": {
     "message": "Fast food siteleri"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Büyük zincirlerin sipariş alan adları."
   },
   "popupCustomLabel": {
-    "message": "Özel URL'ler"
+    "message": "Özel siteler"
   },
   "popupCustomSubtitle": {
-    "message": "Ekle your own siteler and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Engelle only during programd hours"
+    "message": "Kendi sitelerinizi ekleyin ve tek tek devre dışı bırakın."
   },
   "popupScheduleSubtitle": {
-    "message": "Kullanful for meal budgets, late-night ordering, or work hours."
+    "message": "Yemek bütçeleri, gece geç saat siparişleri veya çalışma saatleri için kullanışlıdır."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Engelleme resumes in $1."
+    "message": "Geçici geçiş etkin. Engelleme $1 sonra yeniden başlayacak."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 teslimat siteleri enabled."
@@ -112,6 +109,9 @@
   },
   "warningBackButton": {
     "message": "Geri dön"
+  },
+  "warningErrorHint": {
+    "message": "Siteyi açarken bir sorun oluştu. Lütfen tekrar deneyin."
   },
   "settingsTitle": {
     "message": "FitShield Ayarlar"
@@ -123,7 +123,7 @@
     "message": "Customize Engellelist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual siteler on or off, and add your own domains."
+    "message": "Hangi yerleşik grupların etkin olduğunu seçin, tek tek siteleri açıp kapatın ve kendi alan adlarınızı ekleyin."
   },
   "deliverySitesHeading": {
     "message": "Teslimat siteleri"
@@ -132,73 +132,73 @@
     "message": "Fast food siteleri"
   },
   "customUrlsHeading": {
-    "message": "Özel URL'ler"
+    "message": "Özel siteler"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Ekle your own domains and disable them individually."
+    "message": "Kendi alan adlarınızı ekleyin ve tek tek devre dışı bırakın."
   },
   "showSitesButton": {
-    "message": "Göster Sites"
+    "message": "Siteleri göster"
   },
   "hideSitesButton": {
-    "message": "Gizle Sites"
+    "message": "Siteleri gizle"
   },
   "showUrlsButton": {
-    "message": "Göster URLs"
+    "message": "Siteleri göster"
   },
   "hideUrlsButton": {
-    "message": "Gizle URLs"
+    "message": "Siteleri gizle"
   },
   "deliveryToggleTitle": {
-    "message": "Etkinleştir delivery site engelleing"
+    "message": "Teslimat sitelerini engellemeyi etkinleştir"
   },
   "fastFoodToggleTitle": {
     "message": "Etkinleştir fast food site engelleing"
   },
   "customToggleTitle": {
-    "message": "Etkinleştir custom URL engelleing"
+    "message": "Özel site engellemeyi etkinleştir"
   },
   "addCustomUrlLabel": {
-    "message": "Ekle a custom engelleed URL"
+    "message": "Engellemek için özel site ekle"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and engelleed across all pages."
+    "message": "Girişler alan adlarına normalleştirilir ve tüm sayfalarda engellenir."
   },
   "customEmptyDefault": {
     "message": "Henüz özel engellenen site yok. Engellemeye başlamak için yukarıya example.com gibi bir alan adı ekle."
   },
   "customNoMatch": {
-    "message": "No özel URL'ler match this search."
+    "message": "Bu aramayla eşleşen özel site yok."
   },
   "emptyDeliverySearch": {
-    "message": "No teslimat siteleri match this search."
+    "message": "Bu aramayla eşleşen teslimat sitesi yok."
   },
   "emptyFastFoodSearch": {
-    "message": "No fast food siteleri match this search."
+    "message": "Bu aramayla eşleşen fast food sitesi yok."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 \"$3\" ile eşleşti."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the engellelist, so it has been re-enabled."
+    "message": "$1 zaten özel sitelerinizde olduğundan yeniden etkinleştirildi."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom engellelist."
+    "message": "$1 özel sitelerinize eklendi."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom engellelist."
+    "message": "$1 özel sitelerinizden kaldırıldı."
   },
   "metadataHeading": {
-    "message": "Country & Category Engelleme"
+    "message": "Ülke ve kategoriye göre engelleme"
   },
   "metadataIntro": {
-    "message": "Engelle whole groups of siteler by the ülke a brand operates in or the kind of food it serves. These engelles add to your existing site and custom-URL engelles."
+    "message": "Sitelerin tamamını bir markanın faaliyet gösterdiği ülkeye veya sunduğu yemek türüne göre engelleyin. Bu engeller mevcut site ve özel site engellerinize eklenir."
   },
   "blockByCountryLabel": {
     "message": "Ülkeye göre engelle"
   },
   "blockByCountryHint": {
-    "message": "Ara by ülke name or code, e.g. \"United\" or \"US\". Enabling a ülke engelles every brand active there."
+    "message": "Ülke adı veya koduyla arayın, ör. “Birleşik” veya “US”. Bir ülkeyi etkinleştirmek, orada etkin olan tüm markaları engeller."
   },
   "countrySearchPlaceholder": {
     "message": "Ara ülkeler…"
@@ -207,7 +207,7 @@
     "message": "Hızlı erişim — ülkeler"
   },
   "countryQuickEmpty": {
-    "message": "Etkinleştir a ülke from search to pin it here."
+    "message": "Buraya sabitlemek için aramadan bir ülkeyi etkinleştirin."
   },
   "blockByCategoryLabel": {
     "message": "Kategoriye göre engelle"
@@ -222,28 +222,28 @@
     "message": "Hızlı erişim — kategoriler"
   },
   "categoryQuickEmpty": {
-    "message": "Etkinleştir a kategori from search to pin it here."
+    "message": "Buraya sabitlemek için aramadan bir kategoriyi etkinleştirin."
   },
   "noCountriesMatch": {
-    "message": "No ülkeler match that search."
+    "message": "Bu aramayla eşleşen ülke yok."
   },
   "noCategoriesMatch": {
-    "message": "No kategoriler match that search."
+    "message": "Bu aramayla eşleşen kategori yok."
   },
   "languageHeading": {
     "message": "Dil"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Görüntüleme dili"
   },
   "languageHint": {
-    "message": "Ara for a language and select it. Choose Sistem default to follow your browser."
+    "message": "Bir dil arayın ve seçin. Tarayıcınızı izlemek için Sistem varsayılanı seçeneğini seçin."
   },
   "languageSearchPlaceholder": {
     "message": "Dil ara…"
   },
   "currentLanguageHead": {
-    "message": "Geçerli language"
+    "message": "Geçerli dil"
   },
   "languageUseButton": {
     "message": "Kullan"
@@ -252,7 +252,7 @@
     "message": "Aktif"
   },
   "languageSystem": {
-    "message": "Sistem default"
+    "message": "Sistem varsayılanı"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -267,7 +267,7 @@
     "message": "Engelleme"
   },
   "mbChipRemoveAria": {
-    "message": "Kaldır $1 from quick access"
+    "message": "$1 öğesini hızlı erişimden kaldır"
   },
   "themeHeading": {
     "message": "Tema"
@@ -276,7 +276,7 @@
     "message": "Sıfırla Tema"
   },
   "systemThemeLabel": {
-    "message": "Sistem theme"
+    "message": "Sistem teması"
   },
   "themeSystem": {
     "message": "Sistem"
@@ -312,7 +312,7 @@
     "message": "Açılır pencere genişliği"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep engellelists and docs moving."
+    "message": "FitShield gereksiz bir teslimat siparişinden kaçınmanıza yardımcı olduysa, isteğe bağlı destek engelleme listelerini ve belgeleri ayakta tutmaya yardımcı olur."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -323,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Verileri ve ayarları dışa aktar"
   },
@@ -333,7 +330,7 @@
     "message": "Verileri ve ayarları içe aktar"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Ayarlar dışa aktarıldı."
   },
   "blockReasonDomain": {
     "message": "Site"
@@ -378,7 +375,7 @@
     "message": "Engellemeyi sıfırla"
   },
   "resetBlockingHint": {
-    "message": "Zamanlayıcılar, program, siteler, özel URL'ler ve ülke/kategori engelleri."
+    "message": "Zamanlayıcılar, program, siteler, özel siteler ve ülke/kategori engelleri."
   },
   "resetAppearanceButton": {
     "message": "Görünümü sıfırla"
@@ -390,7 +387,7 @@
     "message": "Fabrika ayarlarına döndür"
   },
   "factoryResetHint": {
-    "message": "Her şeyi sil ve FitShield'i yeni kurulmuş haline döndür."
+    "message": "Ayarları, istatistikleri ve temayı siler. Sınırlar gece yarısına kadar geçerli kalır."
   },
   "confirmCancelButton": {
     "message": "İptal"
@@ -405,10 +402,10 @@
     "message": "Tema ve görünüm varsayılan koyu moda sıfırlansın mı?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield fabrika ayarlarına döndürülsün mü? Bu, bu cihazdaki tüm ayarları, özel siteleri ve istatistikleri siler. Geri alınamaz."
+    "message": "FitShield fabrika ayarlarına döndürülsün mü? Bu, bu cihazdaki tüm ayarları, özel siteleri ve istatistikleri siler. Sınırlar gece yarısına kadar geçerli kalır. Geri alınamaz."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 özel engelleme listenden kaldırılsın mı?"
+    "message": "$1 özel sitelerinizden kaldırılsın mı?"
   },
   "resetDoneNotice": {
     "message": "Tamam. Yeniden yükleniyor…"
@@ -426,7 +423,7 @@
     "message": "Dilini seç"
   },
   "welcomeLangBody": {
-    "message": "FitShield'in açılır penceresi, ayarları ve engelleme ekranı için dili belirler."
+    "message": "FitShield'in açılır penceresi, ayarları ve engelleme sayfası için dili belirler."
   },
   "welcomeThemeTitle": {
     "message": "Bir tema seç"
@@ -606,12 +603,243 @@
     "message": "Mekânda sipariş"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 eklendi ve engellenmesi için Özel URL'ler açıldı."
+    "message": "$1 eklendi ve engellenmesi için Özel siteler açıldı."
   },
   "customSiteSaveFailed": {
     "message": "Bu site kaydedilemedi. Engelleme listeniz değiştirilmedi."
   },
   "customSitesLimitReached": {
     "message": "$1 özel site sınırına ulaştınız. Başka bir site eklemek için birini kaldırın."
+  },
+  "passLimitHeading": {
+    "message": "Geçiş sınırları"
+  },
+  "passDailyLimitLabel": {
+    "message": "Günlük geçiş sayısı"
+  },
+  "passDailyLimitHelp": {
+    "message": "Her gün kaç geçici geçiş alabileceğiniz. 0 sınır yok demektir."
+  },
+  "passCooldownLabel": {
+    "message": "Geçişler arası bekleme (dakika)"
+  },
+  "passCooldownHelp": {
+    "message": "İki geçiş arasındaki en kısa süre. 0 bekleme yok demektir."
+  },
+  "passesLeftToday": {
+    "message": "Bugün kalan geçiş: $1 / $2"
+  },
+  "passLimitReached": {
+    "message": "Bugünkü geçişlerinizi kullandınız. Daha fazlası saat $1'de kullanılabilir."
+  },
+  "passCooldownActive": {
+    "message": "Sonraki geçiş saat $1'de kullanılabilir."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Bugünkü geçişlerinizi kullandınız."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Sonraki geçiş henüz kullanılabilir değil."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield açık, ancak şu an zamanlanmış saatlerinizin dışında. Bir sonraki zamanlanmış aralıkta yeniden engelleyecek."
+  },
+  "passLimitLoosenNote": {
+    "message": "Sınırı artırmak veya kapatmak gece yarısı yürürlüğe girer. Daha sıkı sınırlar hemen uygulanır."
+  },
+  "passLimitPending": {
+    "message": "Gevşettiğiniz sınır saat $1'de yürürlüğe girecek."
+  },
+  "saveFailedNotice": {
+    "message": "Bu değişiklik kaydedilemedi. Kayıtlı olan gösteriliyor."
+  },
+  "importNotCarriedTheme": {
+    "message": "Tema renkleriniz aktarılamadı."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Takviminizde birden fazla zaman aralığı veya yalnızca belirli günler var; bu uygulama bunu izleyemediği için engelleme gün boyu açık. Günlük bir aralığı Takvim bölümünden ayarlayabilirsiniz."
+  },
+  "androidUnlockFailed": {
+    "message": "Uygulama açılamadı. Tekrar deneyin."
+  },
+  "androidAppListShowing": {
+    "message": "$2 içinden $1 gösteriliyor. Listeyi daraltmak için arama yapın."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield yedek dosyasını kaydedemedi. Bu tarayıcıda indirmelere izin verildiğini kontrol edip tekrar deneyin."
+  },
+  "exportCsvLabel": {
+    "message": "Elektronik tablo (CSV) olarak dışa aktar"
+  },
+  "exportCsvHistoryButton": {
+    "message": "İstatistik geçmişi (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Özel siteler (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Yalnızca istatistik geçmişi ve özel siteler. Tam yedek için \"Verileri ve ayarları dışa aktar\" seçeneğini kullanın."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 kaydedildi."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield elektronik tablo dosyasını kaydedemedi. Bu tarayıcıda indirmelere izin verildiğini kontrol edip tekrar deneyin."
+  },
+  "importCancelledNotice": {
+    "message": "İçe aktarma iptal edildi. Hiçbir şey değiştirilmedi."
+  },
+  "confirmImportBackup": {
+    "message": "Bu dosyadaki $1 ayar geri yüklensin mi? Bu profildekilerin yerini alırlar; etkin geçici geçiş ve yanıtlanmamış “Yaptınız mı?” soruları da temizlenir. Bu işlem geri alınamaz."
+  },
+  "diagValueResponding": {
+    "message": "Yanıt veriyor"
+  },
+  "diagValueNotResponding": {
+    "message": "Yanıt vermiyor"
+  },
+  "diagValueLoaded": {
+    "message": "Yüklendi"
+  },
+  "diagValueMissing": {
+    "message": "Eksik"
+  },
+  "diagValueNone": {
+    "message": "Yok"
+  },
+  "diagValueError": {
+    "message": "Hata: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Engel sayfasını aç"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield'ın arka plan hizmeti yanıt vermiyor, bu yüzden hiçbir şey engellenmiyor."
+  },
+  "diagAllGood": {
+    "message": "FitShield yüklü ve çalışıyor. Aşağıdaki satırlar şu anda ne yaptığını gösterir."
+  },
+  "diagWorkerDownFix": {
+    "message": "FitShield'ı tarayıcınızın uzantılar sayfasından kapatıp tekrar açın. Bu işe yaramazsa tarayıcınızı yeniden başlatın."
+  },
+  "diagEngineDown": {
+    "message": "FitShield'ın bir bölümü yüklenmedi, bu yüzden hiçbir şey engellenmeyecek."
+  },
+  "diagDetails": {
+    "message": "Ayrıntılar: $1"
+  },
+  "diagChecking": {
+    "message": "Kontrol ediliyor…"
+  },
+  "diagNoResult": {
+    "message": "Sonuç yok."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” kesintiye uğrardı — FitShield bunun yerine engel sayfasını gösterirdi."
+  },
+  "diagTestOpen": {
+    "message": "“$1” engelleme listesinde değil — normal şekilde açılırdı."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” kontrol edilemedi: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield'ın arka plan hizmeti yanıt vermedi: $1"
+  },
+  "backupHeading": {
+    "message": "Yedekleme ve geri yükleme"
+  },
+  "diagIncomplete": {
+    "message": "FitShield yanıt verdi ancak tanılama bilgileri eksik, bu yüzden bu sayfa çalıştığını doğrulayamıyor. Tekrar denemek için Yenile'ye bas."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Kayıtlı ayarların okunamadı. Varsayılan ayarlar gösteriliyor."
+  },
+  "backupPassphraseLabel": {
+    "message": "Parola ifadesi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Bu yedeği şifrelemek için bir parola ifadesi seçin. FitShield onu kurtaramaz. Kaybederseniz yedek açılamaz."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Bu yedek şifrelenmiş. Parola ifadesini girin."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Bir parola ifadesi girin."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Parola ifadesi yanlış veya dosya hasarlı. Hiçbir şey değiştirilmedi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Şifrelenmiş o yedek hasarlı. Hiçbir şey değiştirilmedi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Şifrelenmiş o yedek, FitShield'ın farklı bir sürümüyle oluşturulmuş. FitShield'ı güncelleyin, sonra tekrar deneyin."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Şifreleme burada kullanılamıyor."
+  },
+  "backupEncryptToggle": {
+    "message": "Bu yedeği bir parola ifadesiyle şifrele"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Parola ifadesini onaylayın"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "İki parola ifadesi eşleşmiyor."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Bu parola ifadesi kodlanamayan bir karakter içeriyor. Farklı bir parola ifadesi kullanın."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Bu cihazda kaydedilmedi"
+  },
+  "androidRecapCopy": {
+    "message": "Özeti kopyala"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Özet kopyalanamadı. Yukarıdaki rakamları seçip kopyalayın."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” kendi engelleme listenizde, bu yüzden FitShield engel sayfasını gösterirdi."
+  },
+  "diagReasonOff": {
+    "message": "“$1” engelleme listesinde, ancak FitShield kapalı, bu yüzden normal şekilde açılırdı."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” engelleme listesinde, ancak engelleme saatlerinizin dışında, bu yüzden normal şekilde açılırdı."
+  },
+  "diagReasonPass": {
+    "message": "“$1” için $2 saatine kadar geçici geçiş var, bu yüzden o zamana kadar normal şekilde açılırdı."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” için geçici geçiş var, bu yüzden geçiş sürdüğü sürece normal şekilde açılırdı."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” engelleme listesinde, ancak tüm grubu Ayarlar'da kapalı, bu yüzden normal şekilde açılırdı."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” engelleme listesinde, ancak o siteyi kapattınız, bu yüzden normal şekilde açılırdı."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” bir web sitesi adresi değil. example.com gibi bir ad deneyin."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” bir IP adresi. FitShield siteleri IP adresine göre değil, ada göre engeller."
+  },
+  "customSitePublicSuffix": {
+    "message": "Bu, “.com” gibi alan adının tamamen bir uzantısı ve çok fazla şeyi engellerdi. example.com gibi belirli bir site girin."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield'in tuttuğu en yüksek maliyet $1, bu yüzden o kaydedildi."
+  },
+  "scheduleWindowDays": {
+    "message": "Pencere $1: günler"
+  },
+  "scheduleWindowStart": {
+    "message": "Pencere $1: başlangıç saati"
+  },
+  "scheduleWindowEnd": {
+    "message": "Pencere $1: bitiş saati"
   }
 }

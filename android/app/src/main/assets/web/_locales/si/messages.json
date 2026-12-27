@@ -102,7 +102,7 @@
     "message": "ප්‍රධාන දාම ඇණවුම් වසම්."
   },
   "popupCustomLabel": {
-    "message": "අභිරුචි URL"
+    "message": "අභිරුචි අඩවි"
   },
   "popupCustomSubtitle": {
     "message": "ඔබේම අඩවි එකතු කර ඒවා තනි තනිව අක්‍රිය කරන්න."
@@ -150,7 +150,7 @@
     "message": "ක්ෂණික ආහාර අඩවි"
   },
   "customUrlsHeading": {
-    "message": "අභිරුචි URL"
+    "message": "අභිරුචි අඩවි"
   },
   "customUrlsSettingsSubtitle": {
     "message": "ඔබේම වසම් එකතු කර ඒවා තනි තනිව අබල කරන්න."
@@ -162,10 +162,10 @@
     "message": "අඩවි සඟවන්න"
   },
   "showUrlsButton": {
-    "message": "URL පෙන්වන්න"
+    "message": "අඩවි පෙන්වන්න"
   },
   "hideUrlsButton": {
-    "message": "URL සඟවන්න"
+    "message": "අඩවි සඟවන්න"
   },
   "deliveryToggleTitle": {
     "message": "බෙදාහැරීමේ අඩවි අවහිර කිරීම සබල කරන්න"
@@ -174,10 +174,10 @@
     "message": "ක්ෂණික ආහාර අඩවි අවහිර කිරීම සබල කරන්න"
   },
   "customToggleTitle": {
-    "message": "අභිරුචි URL අවහිර කිරීම සබල කරන්න"
+    "message": "අභිරුචි අඩවි අවහිර කිරීම සබල කරන්න"
   },
   "addCustomUrlLabel": {
-    "message": "අභිරුචි අවහිර කළ URL එකක් එක් කරන්න"
+    "message": "අවහිර කිරීමට අභිරුචි අඩවියක් එක් කරන්න"
   },
   "customSitePlaceholder": {
     "message": "example.com හෝ https://example.com"
@@ -189,7 +189,7 @@
     "message": "තවම අභිරුචි අවහිර කළ අඩවි නැත. අවහිර කිරීම ආරම්භ කිරීමට ඉහත example.com වැනි වසමක් එක් කරන්න."
   },
   "customNoMatch": {
-    "message": "මෙම සෙවුමට ගැලපෙන අභිරුචි URL කිසිවක් නොමැත."
+    "message": "මෙම සෙවුමට ගැලපෙන අභිරුචි අඩවි කිසිවක් නොමැත."
   },
   "emptyDeliverySearch": {
     "message": "මෙම සෙවුමට ගැලපෙන බෙදාහැරීමේ අඩවි නොමැත."
@@ -204,19 +204,19 @@
     "message": "එම URL එක තවමත් වලංගු නොවන බව පෙනේ. example.com වැනි වසමක් උත්සාහ කරන්න."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 දැනටමත් අවහිර ලැයිස්තුවේ ඇත, එබැවින් එය නැවත සක්‍රීය කර ඇත."
+    "message": "$1 දැනටමත් ඔබගේ අභිරුචි අඩවිවල ඇත, එබැවින් නැවත සබල කරන ලදී."
   },
   "addedToBlocklist": {
-    "message": "$1 අභිරුචි අවහිර ලැයිස්තුවට එක් කරන ලදී."
+    "message": "$1 ඔබගේ අභිරුචි අඩවිවලට එක් කරන ලදී."
   },
   "removedFromBlocklist": {
-    "message": "$1 අභිරුචි අවහිර ලැයිස්තුවෙන් ඉවත් කරන ලදී."
+    "message": "$1 ඔබගේ අභිරුචි අඩවිවලින් ඉවත් කරන ලදී."
   },
   "metadataHeading": {
     "message": "රට සහ ප්‍රවර්ගය අවහිර කිරීම"
   },
   "metadataIntro": {
-    "message": "සන්නාමයක් ක්‍රියාත්මක වන රට හෝ එය සපයන ආහාර වර්ගය අනුව සම්පූර්ණ අඩවි කණ්ඩායම් අවහිර කරන්න. මෙම අවහිර කිරීම් ඔබගේ පවතින වෙබ් අඩවියට සහ අභිරුචි-URL වාරණවලට එක් කරයි."
+    "message": "සන්නාමයක් ක්‍රියාත්මක වන රට හෝ එය සපයන ආහාර වර්ගය අනුව සම්පූර්ණ අඩවි කණ්ඩායම් අවහිර කරන්න. මෙම අවහිර කිරීම් ඔබගේ පවතින වෙබ් අඩවියට සහ අභිරුචි අඩවි වාරණවලට එක් කරයි."
   },
   "blockByCountryLabel": {
     "message": "රට අනුව අවහිර කරන්න"
@@ -588,7 +588,7 @@
     "message": "පියවර"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "උපස්ථ සහ ප්‍රතිසාධනය"
   },
   "exportSettingsButton": {
     "message": "දත්ත සහ සැකසීම් නිර්යාත කරන්න"
@@ -642,7 +642,7 @@
     "message": "අවහිරය යළි සකසන්න"
   },
   "resetBlockingHint": {
-    "message": "ටයිමර, කාලසටහන, අඩවි ටොගල, අභිරුචි URL, සහ රට/කාණ්ඩ අවහිර."
+    "message": "ටයිමර, කාලසටහන, අඩවි ටොගල, අභිරුචි අඩවි, සහ රට/කාණ්ඩ අවහිර."
   },
   "resetAppearanceButton": {
     "message": "පෙනුම යළි සකසන්න"
@@ -654,7 +654,7 @@
     "message": "කර්මාන්තශාලා යළි සැකසීම"
   },
   "factoryResetHint": {
-    "message": "සියල්ල මකා FitShield නැවුම් ස්ථාපනයකට ගෙන එන්න."
+    "message": "සැකසීම්, සංඛ්‍යාලේඛන සහ තේමාව මකයි. සීමා මැදියම් රැය දක්වා බලපැවැත්වේ."
   },
   "confirmCancelButton": {
     "message": "අවලංගු"
@@ -669,10 +669,10 @@
     "message": "තේමාව සහ පෙනුම පෙරනිමි අඳුරු ආකාරයට යළි සකසනවාද?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield කර්මාන්තශාලා යළි සකසනවාද? මෙය මෙම උපාංගයේ සියලුම සැකසීම්, අභිරුචි අඩවි සහ සංඛ්‍යාලේඛන මකයි. මෙය පෙරළිය නොහැක."
+    "message": "FitShield කර්මාන්තශාලා යළි සකසනවාද? මෙය මෙම උපාංගයේ සියලුම සැකසීම්, අභිරුචි අඩවි සහ සංඛ්‍යාලේඛන මකයි. සීමා මැදියම් රැය දක්වා බලපැවැත්වේ. මෙය පෙරළිය නොහැක."
   },
   "confirmRemoveCustomSite": {
-    "message": "$1 ඔබේ අභිරුචි අවහිර ලැයිස්තුවෙන් ඉවත් කරනවාද?"
+    "message": "$1 ඔබගේ අභිරුචි අඩවිවලින් ඉවත් කරන්නද?"
   },
   "resetDoneNotice": {
     "message": "අවසන්. නැවත පූරණය වෙමින්…"
@@ -690,7 +690,7 @@
     "message": "ඔබේ භාෂාව තෝරන්න"
   },
   "welcomeLangBody": {
-    "message": "මෙය FitShield හි උත්පතන, සැකසීම් සහ අවහිර තිරයේ භාෂාව සකසයි."
+    "message": "මෙය FitShield හි උත්පතන, සැකසීම් සහ අවහිර පිටුවේ භාෂාව සකසයි."
   },
   "welcomeThemeTitle": {
     "message": "තේමාවක් තෝරන්න"
@@ -861,12 +861,240 @@
     "message": "අවන්හල් මෘදුකාංග"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 එක් කරන ලදී, එය අවහිර වීමට අභිරුචි URL සක්‍රිය කරන ලදී."
+    "message": "$1 එක් කරන ලදී, එය අවහිර වීමට අභිරුචි අඩවි සක්‍රිය කරන ලදී."
   },
   "customSiteSaveFailed": {
     "message": "එම අඩවිය සුරැකීමට නොහැකි විය. ඔබේ අවහිර ලැයිස්තුව වෙනස් වී නැත."
   },
   "customSitesLimitReached": {
     "message": "ඔබ අභිරුචි අඩවි $1 ක සීමාවට පැමිණ ඇත. තවත් එකක් එක් කිරීමට එකක් ඉවත් කරන්න."
+  },
+  "passLimitHeading": {
+    "message": "අවසර පත්‍ර සීමා"
+  },
+  "passDailyLimitLabel": {
+    "message": "දිනකට අවසර පත්‍ර"
+  },
+  "passDailyLimitHelp": {
+    "message": "ඔබට දිනකට ගත හැකි තාවකාලික අවසර පත්‍ර ගණන. 0 යනු සීමාවක් නැත."
+  },
+  "passCooldownLabel": {
+    "message": "අවසර පත්‍ර අතර රැඳී සිටීම (මිනිත්තු)"
+  },
+  "passCooldownHelp": {
+    "message": "අවසර පත්‍ර දෙකක් අතර අවම කාලය. 0 යනු රැඳී සිටීමක් නැත."
+  },
+  "passesLeftToday": {
+    "message": "අද ඉතිරි අවසර පත්‍ර: $2 න් $1"
+  },
+  "passLimitReached": {
+    "message": "ඔබ අද අවසර පත්‍ර භාවිතා කර අවසන්. තවත් $1 ට ලබා ගත හැක."
+  },
+  "passCooldownActive": {
+    "message": "ඊළඟ අවසර පත්‍රය $1 ට ලබා ගත හැක."
+  },
+  "passLimitReachedNoTime": {
+    "message": "ඔබ අද අවසර පත්‍ර භාවිතා කර අවසන්."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "ඊළඟ අවසර පත්‍රය තවම ලබා ගත නොහැක."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield ක්‍රියාත්මකයි, නමුත් මෙය ඔබේ කාලසටහන් කළ පැයවලින් පිටත ය. ඊළඟ කාලසටහන් කළ කාලයේදී එය නැවත අවහිර කරයි."
+  },
+  "passLimitLoosenNote": {
+    "message": "සීමාවක් වැඩි කිරීම හෝ අක්‍රිය කිරීම මැදියම් රැයේ සිට බලපැවැත්වේ. දැඩි සීමා වහාම බලපැවැත්වේ."
+  },
+  "passLimitPending": {
+    "message": "ඔබේ ලිහිල් කළ සීමාව $1 ට බලපැවැත්වේ."
+  },
+  "saveFailedNotice": {
+    "message": "එම වෙනස සුරැකීමට නොහැකි විය. සුරකින ලද දේ පෙන්වමින්."
+  },
+  "importNotCarriedTheme": {
+    "message": "ඔබේ තේමාවේ වර්ණ මාරු කළ නොහැකි විය."
+  },
+  "importNotCarriedSchedule": {
+    "message": "ඔබේ කාල සටහනෙහි කවුළු එකකට වඩා හෝ සමහර දින පමණක් ඇත, මෙම යෙදුමට එය අනුගමනය කළ නොහැකි බැවින් අවහිර කිරීම දවස පුරා ක්‍රියාත්මකයි. කාල සටහනේදී ඔබට දෛනික කවුළුවක් සැකසිය හැක."
+  },
+  "androidUnlockFailed": {
+    "message": "යෙදුම විවෘත කළ නොහැකි විය. නැවත උත්සාහ කරන්න."
+  },
+  "androidAppListShowing": {
+    "message": "$2 න් $1 ක් පෙන්වමින්. ලැයිස්තුව පටු කිරීමට සොයන්න."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield හට උපස්ථ ගොනුව සුරැකිය නොහැකි විය. මෙම බ්‍රවුසරයේ බාගැනීම් ඉඩ දී ඇත්දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න."
+  },
+  "exportCsvLabel": {
+    "message": "ස්ප්‍රෙඩ්ෂීට් (CSV) ලෙස නිර්යාත කරන්න"
+  },
+  "exportCsvHistoryButton": {
+    "message": "සංඛ්‍යාලේඛන ඉතිහාසය (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "අභිරුචි අඩවි (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "සංඛ්‍යාලේඛන ඉතිහාසය සහ අභිරුචි අඩවි පමණි. සම්පූර්ණ උපස්ථයක් සඳහා \"දත්ත සහ සැකසීම් නිර්යාත කරන්න\" භාවිත කරන්න."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 සුරකින ලදී."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield හට ස්ප්‍රෙඩ්ෂීට් ගොනුව සුරැකිය නොහැකි විය. මෙම බ්‍රවුසරයේ බාගැනීම් ඉඩ දී ඇත්දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න."
+  },
+  "importCancelledNotice": {
+    "message": "ආනයනය අවලංගු කරන ලදී. කිසිවක් වෙනස් කර නැත."
+  },
+  "confirmImportBackup": {
+    "message": "මෙම ගොනුවෙන් සැකසුම් $1ක් ප්‍රතිස්ථාපනය කරන්නද? ඒවා මෙම පැතිකඩේ ඇති දේ ප්‍රතිස්ථාපනය කරයි, තවද ක්‍රියාකාරී තාවකාලික අවසරයක් සහ පිළිතුරු නොදුන් «ඔබ මෙය සෑදුවාද?» ප්‍රශ්නයක් ඉවත් කෙරේ. මෙය පසුගමනය කළ නොහැක."
+  },
+  "diagValueResponding": {
+    "message": "ප්‍රතිචාර දක්වයි"
+  },
+  "diagValueNotResponding": {
+    "message": "ප්‍රතිචාර නොදක්වයි"
+  },
+  "diagValueLoaded": {
+    "message": "පූරණය විය"
+  },
+  "diagValueMissing": {
+    "message": "අස්ථානගතයි"
+  },
+  "diagValueNone": {
+    "message": "කිසිවක් නැත"
+  },
+  "diagValueError": {
+    "message": "දෝෂය: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "අවහිර පිටුව විවෘත කරන්න"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield හි පසුබිම් සේවාව ප්‍රතිචාර නොදක්වයි, එබැවින් කිසිවක් අවහිර නොවේ."
+  },
+  "diagAllGood": {
+    "message": "FitShield ස්ථාපනය කර ඇති අතර ක්‍රියාත්මක වේ. පහත පේළි එය දැන් කරන දේ පෙන්වයි."
+  },
+  "diagWorkerDownFix": {
+    "message": "ඔබේ බ්‍රවුසරයේ දිගු පිටුවෙන් FitShield අක්‍රිය කර නැවත සක්‍රිය කරන්න. එයින් ප්‍රයෝජනයක් නැතිනම් බ්‍රවුසරය නැවත ආරම්භ කරන්න."
+  },
+  "diagEngineDown": {
+    "message": "FitShield හි කොටසක් පූරණය නොවීය, එබැවින් කිසිවක් අවහිර නොවේ."
+  },
+  "diagDetails": {
+    "message": "විස්තර: $1"
+  },
+  "diagChecking": {
+    "message": "පරීක්ෂා කරමින්…"
+  },
+  "diagNoResult": {
+    "message": "ප්‍රතිඵලයක් නැත."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” බාධා වනු ඇත — ඒ වෙනුවට FitShield අවහිර පිටුව පෙන්වනු ඇත."
+  },
+  "diagTestOpen": {
+    "message": "“$1” අවහිර ලැයිස්තුවේ නැත — එය සාමාන්‍ය ලෙස විවෘත වනු ඇත."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” පරීක්ෂා කළ නොහැකි විය: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield හි පසුබිම් සේවාව ප්‍රතිචාර නොදැක්වීය: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ප්‍රතිචාර දැක්වූවත්, රෝග විනිශ්චය අසම්පූර්ණ බැවින් මෙම පිටුවට එය ක්‍රියා කරන බව තහවුරු කළ නොහැක. නැවත උත්සාහ කිරීමට නැවුම් කරන්න ඔබන්න."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "ඔබේ සුරැකි සැකසුම් කියවිය නොහැකි විය. පෙරනිමි පෙන්වමින්."
+  },
+  "backupPassphraseLabel": {
+    "message": "මුරපද වාක්‍යය"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "මෙම උපස්ථය සංකේතනය කිරීමට මුරපද වාක්‍යයක් තෝරන්න. FitShield හට එය ප්‍රතිසාධනය කළ නොහැක. එය නැති වුවහොත් උපස්ථය විවෘත කළ නොහැක."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "මෙම උපස්ථය සංකේතනය කර ඇත. එහි මුරපද වාක්‍යය ඇතුළු කරන්න."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "මුරපද වාක්‍යයක් ඇතුළු කරන්න."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "මුරපද වාක්‍යය වැරදියි, නැතහොත් ගොනුව හානි වී ඇත. කිසිවක් වෙනස් කර නැත."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "එම සංකේතනය කළ උපස්ථය හානි වී ඇත. කිසිවක් වෙනස් කර නැත."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "එම සංකේතනය කළ උපස්ථය FitShield හි වෙනස් අනුවාදයකින් සාදන ලදී. FitShield යාවත්කාලීන කර නැවත උත්සාහ කරන්න."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "මෙහි සංකේතනය නොමැත."
+  },
+  "backupEncryptToggle": {
+    "message": "මෙම උපස්ථය මුරපද වාක්‍යයකින් සංකේතනය කරන්න"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "මුරපද වාක්‍යය තහවුරු කරන්න"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "මුරපද වාක්‍ය දෙක නොගැළපේ."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "එම මුරපද වාක්‍යයේ කේතනය කළ නොහැකි අක්ෂරයක් ඇත. වෙනත් මුරපද වාක්‍යයක් භාවිතා කරන්න."
+  },
+  "androidRecapNotRecorded": {
+    "message": "මෙම උපාංගයේ සටහන් කර නැත"
+  },
+  "androidRecapCopy": {
+    "message": "සාරාංශය පිටපත් කරන්න"
+  },
+  "popupRecapCopyFailed": {
+    "message": "සාරාංශය පිටපත් කළ නොහැකි විය. ඉහත සංඛ්‍යා තෝරා පිටපත් කරන්න."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” ඔබේම අවහිර ලැයිස්තුවේ ඇත, එබැවින් FitShield අවහිර පිටුව පෙන්වනු ඇත."
+  },
+  "diagReasonOff": {
+    "message": "“$1” අවහිර ලැයිස්තුවේ ඇත, නමුත් FitShield ක්‍රියා විරහිතයි, එබැවින් එය සාමාන්‍ය ලෙස විවෘත වනු ඇත."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” අවහිර ලැයිස්තුවේ ඇත, නමුත් එය ඔබේ අවහිර කිරීමේ වේලාවන්ට පිටතය, එබැවින් එය සාමාන්‍ය ලෙස විවෘත වනු ඇත."
+  },
+  "diagReasonPass": {
+    "message": "“$1” සඳහා $2 දක්වා තාවකාලික අවසර පත්‍රයක් ඇත, එබැවින් ඒ වන තෙක් එය සාමාන්‍ය ලෙස විවෘත වනු ඇත."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” සඳහා තාවකාලික අවසර පත්‍රයක් ඇත, එබැවින් අවසර පත්‍රය පවතින තාක් එය සාමාන්‍ය ලෙස විවෘත වනු ඇත."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” අවහිර ලැයිස්තුවේ ඇත, නමුත් එහි සම්පූර්ණ කණ්ඩායමම සැකසීම් තුළ ක්‍රියා විරහිතයි, එබැවින් එය සාමාන්‍ය ලෙස විවෘත වනු ඇත."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” අවහිර ලැයිස්තුවේ ඇත, නමුත් ඔබ එම අඩවිය ක්‍රියා විරහිත කර ඇත, එබැවින් එය සාමාන්‍ය ලෙස විවෘත වනු ඇත."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” වෙබ් අඩවි ලිපිනයක් නොවේ. example.com වැනි නමක් උත්සාහ කරන්න."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” යනු IP ලිපිනයකි. FitShield අඩවි අවහිර කරන්නේ නමින්, IP ලිපිනයෙන් නොවේ."
+  },
+  "customSitePublicSuffix": {
+    "message": "එය “.com” වැනි සම්පූර්ණ වසම් අවසානයකි, එය අවහිර කරන්නේ අතිශයින් වැඩියි. example.com වැනි නිශ්චිත අඩවියක් ඇතුළත් කරන්න."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield තබාගන්නා ඉහළම වියදම $1 වේ, එබැවින් සුරකින ලද්දේ එයයි."
+  },
+  "scheduleWindowDays": {
+    "message": "කවුළුව $1: දින"
+  },
+  "scheduleWindowStart": {
+    "message": "කවුළුව $1: ආරම්භ වේලාව"
+  },
+  "scheduleWindowEnd": {
+    "message": "කවුළුව $1: අවසාන වේලාව"
   }
 }

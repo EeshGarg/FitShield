@@ -51,6 +51,8 @@ before 0.55.
 | `enabled` | bool | Master switch. |
 | `timerSeconds` | int, 10–900 | Length of the pause. |
 | `passDurationMinutes` | int, 1–240 | Default pass length. |
+| `passDailyLimit` | int, 0–20, default 0 (off) | Opt-in cap on temporary passes granted per local day. In backups; a loosening is held until local midnight. See [Pass limit and cooldown](#pass-limit-and-cooldown). |
+| `passCooldownMinutes` | int, 0–240, default 0 (off) | Opt-in least time between two passes. In backups. |
 | `frictionProfile` | `"light" \| "standard" \| "strict" \| "custom"` | Which preset the current values match. |
 | `askIntent` | bool | Show the optional "what brought you here?" prompt. |
 | `repeatFrictionEnabled` | bool | Add extra pause on a repeat visit. |
@@ -83,7 +85,8 @@ of that day.
 Everything is evaluated against the device's local wall clock. There is no stored
 offset and no remote time service, which is what makes an "evenings" window still
 mean 18:00 local after a daylight-saving shift. The schedule-boundary alarm (`scheduleBoundaryReached`) the worker arms
-is computed the same way: an all-day window's real transition is local midnight,
+(and re-arms every 15 minutes through the `fitshieldSafetyRefresh` alarm, which
+covers timezone and clock changes that touch no stored key) is computed the same way: an all-day window's real transition is local midnight,
 and a wall-clock time that daylight saving *skips* resolves to the instant the
 clock jumps rather than to the hour it rolls forward into.
 
@@ -188,6 +191,44 @@ apparent age exceeds the duration it was granted for is treated as expired
 regardless of the wall clock.
 
 Passes are **not** included in backups; see [Backups](#backups).
+
+### Pass limit and cooldown
+
+Both are **off by default**. They are friction, not a lock, but they cannot be
+undone on the spot: tightening a limit (a lower limit, a limit where there was
+none, a longer cooldown) applies immediately, while loosening one (a higher
+limit, the limit off, a shorter cooldown) is held until the **next local
+midnight**. A cooldown running at midnight keeps running across it. This holds
+on every path: the settings page (the `setPassLimits` message), a direct storage
+write, a backup import and the Android bridge. They exist so that a decision made
+on a calm day holds a little longer on a bad one.
+
+| Key | Where | Meaning |
+| --- | --- | --- |
+| `passLedger` | extension, `chrome.storage.local` | Grant timestamps (ms). Capped at 64 entries and pruned to yesterday and today. Written when a limit or cooldown is set or a pending loosening exists, so a profile that never opted in stores no record of when it took passes. **Not in backups**, and it **survives an import and the factory reset**, so neither can be used to refill the count. Ending a pass early does not refund it. |
+| `passLimitPending` | extension, `chrome.storage.local`; Android, app preferences | A loosening not yet in force: `{passDailyLimit, passCooldownMinutes, effectiveAt}`, where `effectiveAt` is the next local midnight (ms). Applied at the first read at or after `effectiveAt`; a stricter value for a field replaces that field's pending value. Device-local, **page-protected on Android** (the web UI cannot write it) and **not in backups**: a file can never carry it, and an import's limit values go through the same tighten-now, loosen-at-midnight rule. |
+| `passLimitEnforced` | extension, `chrome.storage.local` | The limit and cooldown last in force, `{passDailyLimit, passCooldownMinutes}`. The worker compares the stored settings against it, so a direct storage write that loosens is held as pending instead of taking effect. Device-local, not in backups. Android needs no such record: its stored `passDailyLimit` and `passCooldownMinutes` are always the values in force. |
+| `clockHighWater` | extension, `chrome.storage.local` | Number: the last wall-clock reading the worker observed. Written only while a pass exists (a grant seeds it). Used to detect a backward clock step; see [Clock changes](#clock-changes-and-passes). |
+| `appUnlockLedger` | Android, app preferences | Same idea for app unlocks: one device-local count across every app. Page-protected (the web UI cannot write it) and kept by the app's factory reset. Not exported. |
+| `appUnlockAnchors` | Android, app preferences | Monotonic-clock anchors for active unlocks. Device-local, page-protected, never exported or imported. |
+
+### Clock changes and passes
+
+- A backward wall-clock step revokes active passes in the extension.
+- A stored pass is never longer than 24 hours, whatever the stored record says.
+- An invalid date (a failed clock read) keeps schedules blocking.
+- On Android an unlock is also anchored to the monotonic clock within one boot,
+  so a smaller backward step cannot stretch it.
+
+Limits that remain, because an offline, permission-free tool cannot tell them
+from real time passing: the master on/off switch stays an immediate escape hatch,
+by design; the factory reset (separately confirmed) keeps the limit and cooldown
+in force until the next local midnight (the reset to 0/0 is recorded as a held
+loosening, like any other) and keeps the day's ledger, and removes every other
+key rather than clearing storage, so the ledger is never absent mid-reset; stepping the clock **forward** past local midnight starts
+a new day for the counter, and applies a pending loosening early; a backward step of more than 72 hours refunds the
+count (so a mis-set clock cannot lock the limit for years); and after a reboot
+Android falls back to the wall clock with a 240-minute cap on an unlock.
 
 ### Kitchen and alternatives
 
@@ -361,7 +402,7 @@ Export uses an **allowlist** (`DURABLE_KEYS`). Import treats the file as hostile
 input, because it is — it is written straight into the store the service worker
 trusts:
 
-- capped at 2 MB and rejected before parsing if larger;
+- capped at 2 MB and rejected before parsing if larger (an encrypted envelope may be up to 4 MiB; its decrypted contents are held to the same 2 MB);
 - rejected if `_type` is foreign, if the format version is newer than this build
   understands, or if it carries nothing FitShield recognises;
 - every key outside the allowlist is **dropped**, not stored;
@@ -377,12 +418,89 @@ to reach a blocked site — restoring one on another machine, or days later, wou
 silently unblock something the user did not ask for *now*), `repeatHistory` (it
 expires in hours; carrying it between installs would be the one browsing-adjacent
 map outliving the device it was recorded on), `recentAlternatives`,
-`dismissedAlternatives`, `pendingAlternatives`, `lastSeenVersion`. The exclusion
+`dismissedAlternatives`, `pendingAlternatives`, `lastSeenVersion`. `passLedger`, `passLimitPending` and `passLimitEnforced` are
+in neither list: a file cannot carry them, and an import does not clear the ledger. The exclusion
 list also still names the retired `recapDismissedFor`, which is harmless — an
 excluded key that no longer exists is simply never seen.
 
 Backups written by 0.54 and earlier still import, including the pre-wrapper bare
 form.
+
+### Encrypted backups
+
+Export can optionally wrap the backup in a passphrase-encrypted envelope
+(`extension/backup.js`, `exportEncrypted` and `decryptEnvelope`; Android writes
+and reads the same envelope in `BackupCrypto.kt`). The plaintext inside is the
+ordinary backup JSON above, so every import check runs after decryption. An
+envelope is one JSON object:
+
+```jsonc
+{
+  "format": "fitshield-backup-encrypted",
+  "v": 1,
+  "kdf": { "name": "PBKDF2-SHA256", "iterations": 600000, "salt": "<base64, 16 bytes>" },
+  "cipher": { "name": "AES-GCM-256", "iv": "<base64, 12 bytes>" },
+  "data": "<base64: ciphertext followed by the 16-byte GCM tag>"
+}
+```
+
+- The key is derived with PBKDF2 using HMAC-SHA-256, **600,000 iterations** by
+  default, a fresh random 16-byte salt per file, and a 256-bit output used as
+  the AES-GCM key. Import accepts 100,000 to 5,000,000 iterations and refuses
+  anything outside that range.
+- Encryption is AES-256-GCM with a fresh random 12-byte iv per file and a 16-byte
+  tag. The additional authenticated data is the ASCII text
+  `fitshield-backup-encrypted:1` (format and version), so a file cannot be
+  relabelled as another version without failing authentication.
+- The passphrase must not be blank (a passphrase made only of Unicode white
+  space, U+FEFF or U+001C to U+001F is refused) and must not contain a lone
+  surrogate; it is not trimmed, but it is NFC-normalised and UTF-8 encoded before derivation, the
+  same on the extension and on Android.
+- **The passphrase is never stored**, logged or written anywhere: it exists
+  only in local variables while a backup is made or opened. FitShield cannot
+  recover it; a lost passphrase means the file cannot be opened. A wrong
+  passphrase and a damaged file are reported identically ("Wrong passphrase, or
+  the file is damaged. Nothing was changed.").
+- An unknown `v`, KDF name or cipher name is refused as made by a different
+  version. The envelope is limited to 4 MiB (`MAX_BYTES * 2`); the decrypted
+  text is then held to the 2 MB import cap.
+- Web Crypto must be available. It is a local operation: no network, no key
+  escrow, no account.
+
+### CSV export (extension only)
+
+Settings can export two spreadsheet files, `stats-history.csv` (one row per day:
+`day`, `interruptions`, `left`, `continued`, `passesUsed`,
+`alternativesViewed`, `alternativesSelected`, `alternativesMade`; duplicate days
+are summed and the same window as the recap applies) and `custom-sites.csv`
+(`domain`, `enabled`). They are a readable copy of your own data, not a backup:
+nothing imports them. Both start with a UTF-8 byte order mark so Excel reads
+non-ASCII text correctly, use CRLF line ends and quote cells containing commas,
+quotes or line breaks.
+
+**Formula-injection protection.** A cell whose text starts with `=`, `+`, `-`,
+`@`, a tab or a carriage return gets a leading apostrophe, so a spreadsheet
+shows it as text instead of evaluating it (a custom site named
+`=HYPERLINK(...)` stays inert). Cells are cut at 4,096 characters and lone
+surrogates become U+FFFD. Malformed or missing data yields the header row only.
+
+### Resets
+
+What each reset does to pass limits matters because a reset must not be a way
+past them. Pass-limit keys are `passDailyLimit`, `passCooldownMinutes`,
+`passLimitEnforced`, `passLimitPending` and the ledger (`passLedger`;
+`appUnlockLedger` on Android).
+
+| Reset | Removes | Pass limits |
+| --- | --- | --- |
+| Reset blocking settings (extension) | timers, schedule, site toggles, custom sites, category and country blocks and the live pass list | The limit and cooldown values go back to off, which is a loosening: the limits in force stay until the next local midnight, then return to off. |
+| Reset appearance, Reset statistics and estimates | theme and layout; or stats, estimates and favorites | Untouched. |
+| Factory reset (extension) | every key except `passLedger`, `passLimitEnforced` and `passLimitPending` (keys are removed one by one, never `clear()`, so the ledger is never absent mid-reset) | Same hold: the limits in force stay until the next local midnight, then return to off. A malformed `passLimitEnforced` is rewritten from the stored limits first so the hold still applies. The ledger survives, so today's passes are still counted. |
+| Factory reset (Android) | all app preferences except the accessibility consent record and the unlock ledger | Same hold, written in the same commit through `PassLimitChange.apply`. A reset that did not reach disk reports `save_failed`. |
+
+A reset therefore erases settings, custom sites, stats and theme, but does not
+erase the unlock record or end the day's limits. Only uninstalling clears the
+ledger.
 
 ## What is never stored
 

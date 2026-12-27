@@ -11,6 +11,7 @@ dist/
 android/.gradle/
 android/build/
 android/app/build/
+android/logic/build/
 android/local.properties
 android/.idea/
 *.apk
@@ -51,3 +52,7 @@ CLAUDE.local.md
 
 # Test runs: console plus a machine-readable TAP record (tools/run-tests.js).
 /.test-results/
+
+# Local, non-public working notes (reports and competitor research). Never committed.
+/reports/
+/competitors/

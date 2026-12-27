@@ -147,6 +147,64 @@ function policyAudit(paths = {}) {
     reporter.fail("policy must require agent usage and maximum safe parallelism");
   }
 
+  // Doctrine flags and their prose anchors: a rule in the JSON must also be
+  // stated in CLAUDE.md, and the other way round.
+  const eng = policy.engineering || {};
+
+  [
+    ["parallelism_requires_measured_baseline", /measured baseline/i, "the measured-baseline concurrency rule"],
+    ["native_linux_toolchain_required", /native linux/i, "the native Linux requirement"],
+    ["automation_surfaces_must_be_local_only", /local-only/i, "the local-only automation rule"],
+    ["architectural_debt_blocking_work_is_prioritised", /architectural debt/i, "the architectural-debt rule"],
+    ["scratch_output_inside_ignored_folders", /ignored folders/i, "the scratch-output rule"]
+  ].forEach(([flag, pattern, what]) => {
+    if (eng[flag] !== true) {
+      reporter.fail(`policy engineering.${flag} must be true`);
+    }
+
+    if (!pattern.test(governance)) {
+      reporter.fail(`CLAUDE.md no longer states ${what}`);
+    }
+  });
+
+  if (eng.idle_daemons_left_behind_allowed !== false) {
+    reporter.fail("policy engineering.idle_daemons_left_behind_allowed must be false");
+  }
+
+  if (eng.adversarial_lane && !governance.includes(eng.adversarial_lane)) {
+    reporter.fail(`CLAUDE.md section 4 must list the adversarial lane "${eng.adversarial_lane}"`);
+  }
+
+  if (eng.adversarial_lane && !policy.agents.required_agent_definitions.includes(eng.adversarial_lane)) {
+    reporter.fail(`the adversarial lane "${eng.adversarial_lane}" must be a required agent definition`);
+  }
+
+  if (eng.parallelism_findings_doc && !governance.includes(eng.parallelism_findings_doc)) {
+    reporter.fail(`CLAUDE.md must point at ${eng.parallelism_findings_doc}`);
+  }
+
+  const tracker = policy.scope && policy.scope.workout_tracker_exploration;
+
+  if (!tracker || tracker.merge_to_main_requires_owner_decision !== true || tracker.branches_only !== "rapid-fire/") {
+    reporter.fail("policy scope.workout_tracker_exploration must be limited to rapid-fire/ branches and require an owner decision to merge");
+  }
+
+  if (!/workout-tracker exploration/i.test(governance) || !/rapid-fire\/\.\.\./.test(governance)) {
+    reporter.fail("CLAUDE.md section 6 no longer states the workout-tracker exploration limits");
+  }
+
+  const gitignorePath = paths.gitignoreFile || path.join(ROOT, ".gitignore");
+
+  if (fs.existsSync(gitignorePath)) {
+    const ignored = fs.readFileSync(gitignorePath, "utf8").split(/\r?\n/).map((line) => line.trim());
+
+    ["/reports/", "/competitors/"].forEach((entry) => {
+      if (!ignored.includes(entry)) {
+        reporter.fail(`.gitignore must ignore ${entry} (local, non-public working notes)`);
+      }
+    });
+  }
+
   // --- 2. every required agent definition is registered ---------------------
   if (!fs.existsSync(agentsDir)) {
     reporter.fail(".claude/agents is missing — CLAUDE.md section 4 requires the tracked specialist agent definitions");

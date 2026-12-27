@@ -102,7 +102,7 @@
     "message": "主要连锁点单域名。"
   },
   "popupCustomLabel": {
-    "message": "自定义网址"
+    "message": "自定义网站"
   },
   "popupCustomSubtitle": {
     "message": "添加你自己的网站并可单独停用。"
@@ -150,7 +150,7 @@
     "message": "快餐网站"
   },
   "customUrlsHeading": {
-    "message": "自定义网址"
+    "message": "自定义网站"
   },
   "customUrlsSettingsSubtitle": {
     "message": "添加你自己的域名并可单独停用。"
@@ -162,10 +162,10 @@
     "message": "隐藏网站"
   },
   "showUrlsButton": {
-    "message": "显示网址"
+    "message": "显示网站"
   },
   "hideUrlsButton": {
-    "message": "隐藏网址"
+    "message": "隐藏网站"
   },
   "deliveryToggleTitle": {
     "message": "启用外卖网站屏蔽"
@@ -174,10 +174,10 @@
     "message": "启用快餐网站屏蔽"
   },
   "customToggleTitle": {
-    "message": "启用自定义网址屏蔽"
+    "message": "启用自定义网站屏蔽"
   },
   "addCustomUrlLabel": {
-    "message": "添加要屏蔽的自定义网址"
+    "message": "添加要屏蔽的自定义网站"
   },
   "customSitePlaceholder": {
     "message": "example.com 或 https://example.com"
@@ -189,7 +189,7 @@
     "message": "还没有自定义拦截的网站。在上方添加像 example.com 这样的域名即可开始拦截。"
   },
   "customNoMatch": {
-    "message": "没有与此搜索匹配的自定义网址。"
+    "message": "没有与此搜索匹配的自定义网站。"
   },
   "emptyDeliverySearch": {
     "message": "没有与此搜索匹配的外卖网站。"
@@ -204,19 +204,19 @@
     "message": "该网址似乎尚不有效。请尝试类似 example.com 的域名。"
   },
   "alreadyOnBlocklist": {
-    "message": "$1 已在屏蔽列表中，因此已重新启用。"
+    "message": "$1 已在你的自定义网站中，因此已重新启用。"
   },
   "addedToBlocklist": {
-    "message": "$1 已添加到自定义屏蔽列表。"
+    "message": "已将 $1 添加到你的自定义网站。"
   },
   "removedFromBlocklist": {
-    "message": "$1 已从自定义屏蔽列表中移除。"
+    "message": "已将 $1 从你的自定义网站中移除。"
   },
   "metadataHeading": {
     "message": "按国家和类别屏蔽"
   },
   "metadataIntro": {
-    "message": "按品牌运营所在的国家或其提供的食品种类整组屏蔽网站。这些屏蔽会叠加在你现有的网站和自定义网址屏蔽之上。"
+    "message": "按品牌运营所在的国家或其提供的食品种类整组屏蔽网站。这些屏蔽会叠加在你现有的网站和自定义网站屏蔽之上。"
   },
   "blockByCountryLabel": {
     "message": "按国家屏蔽"
@@ -459,7 +459,7 @@
     "message": "重置拦截设置"
   },
   "resetBlockingHint": {
-    "message": "计时器、计划、网站开关、自定义网址，以及国家/类别拦截。"
+    "message": "计时器、计划、网站开关、自定义网站，以及国家/类别拦截。"
   },
   "resetAppearanceButton": {
     "message": "重置外观"
@@ -471,7 +471,7 @@
     "message": "恢复出厂"
   },
   "factoryResetHint": {
-    "message": "清除一切，让 FitShield 回到全新安装状态。"
+    "message": "清除设置、统计和主题。上限会保持有效直到午夜。"
   },
   "confirmCancelButton": {
     "message": "取消"
@@ -486,10 +486,10 @@
     "message": "将主题和外观重置为默认深色模式？"
   },
   "confirmFactoryReset": {
-    "message": "将 FitShield 恢复出厂设置？这会清除本设备上的所有设置、自定义网站和统计。无法撤销。"
+    "message": "将 FitShield 恢复出厂设置？这会清除本设备上的所有设置、自定义网站和统计。上限会保持有效直到午夜。无法撤销。"
   },
   "confirmRemoveCustomSite": {
-    "message": "将 $1 从你的自定义拦截列表中移除？"
+    "message": "要将 $1 从你的自定义网站中移除吗？"
   },
   "resetDoneNotice": {
     "message": "完成。正在重新加载…"
@@ -690,12 +690,240 @@
     "message": "。"
   },
   "quickAddEnabledCategory": {
-    "message": "已添加 $1，并已开启自定义 URL，使其被屏蔽。"
+    "message": "已添加 $1，并已开启自定义网站，使其被屏蔽。"
   },
   "customSiteSaveFailed": {
     "message": "无法保存该网站。你的屏蔽列表未更改。"
   },
   "customSitesLimitReached": {
     "message": "你已达到 $1 个自定义网站的上限。请移除一个后再添加其他网站。"
+  },
+  "passLimitHeading": {
+    "message": "通行证上限"
+  },
+  "passDailyLimitLabel": {
+    "message": "每日通行证数量"
+  },
+  "passDailyLimitHelp": {
+    "message": "每天可获取的临时通行证数量。0 表示不限制。"
+  },
+  "passCooldownLabel": {
+    "message": "通行证之间的等待时间(分钟)"
+  },
+  "passCooldownHelp": {
+    "message": "两个通行证之间的最短间隔。0 表示无需等待。"
+  },
+  "passesLeftToday": {
+    "message": "今日剩余通行证:$1/$2"
+  },
+  "passLimitReached": {
+    "message": "你已用完今天的通行证。$1 将可再获取。"
+  },
+  "passCooldownActive": {
+    "message": "下一个通行证将于 $1 可用。"
+  },
+  "passLimitReachedNoTime": {
+    "message": "你已用完今天的通行证。"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "下一个通行证暂不可用。"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield 已开启,但现在不在你设定的时段内。下一个设定时段开始时将再次屏蔽。"
+  },
+  "passLimitLoosenNote": {
+    "message": "提高或关闭上限将在午夜生效。更严格的上限会立即生效。"
+  },
+  "passLimitPending": {
+    "message": "你放宽后的上限将于 $1 生效。"
+  },
+  "saveFailedNotice": {
+    "message": "无法保存该更改。正在显示已保存的内容。"
+  },
+  "importNotCarriedTheme": {
+    "message": "未能带过来您的主题颜色。"
+  },
+  "importNotCarriedSchedule": {
+    "message": "您的日程包含多个时段或仅部分日期，此应用无法遵循，因此屏蔽将全天开启。您可以在“日程”中设置每日时段。"
+  },
+  "androidUnlockFailed": {
+    "message": "无法打开该应用。请重试。"
+  },
+  "androidAppListShowing": {
+    "message": "显示 $2 项中的 $1 项。请搜索以缩小列表范围。"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield 无法保存备份文件。请检查此浏览器是否允许下载，然后重试。"
+  },
+  "exportCsvLabel": {
+    "message": "导出为电子表格 (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "统计历史 (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "自定义网站 (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "仅包含统计历史和自定义网站。如需完整备份，请使用“导出数据和设置”。"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "已保存 $1。"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield 无法保存电子表格文件。请检查此浏览器是否允许下载，然后重试。"
+  },
+  "importCancelledNotice": {
+    "message": "已取消导入。未更改任何内容。"
+  },
+  "confirmImportBackup": {
+    "message": "要从此文件还原 $1 项设置吗？它们将替换此配置文件中的现有设置，并且任何生效中的临时通行和未回答的“你做了吗？”提示都会被清除。此操作无法撤销。"
+  },
+  "diagValueResponding": {
+    "message": "正在响应"
+  },
+  "diagValueNotResponding": {
+    "message": "无响应"
+  },
+  "diagValueLoaded": {
+    "message": "已加载"
+  },
+  "diagValueMissing": {
+    "message": "缺失"
+  },
+  "diagValueNone": {
+    "message": "无"
+  },
+  "diagValueError": {
+    "message": "错误：$1"
+  },
+  "diagOpenBlockPage": {
+    "message": "打开拦截页面"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield 的后台服务没有响应，因此目前没有拦截任何内容。"
+  },
+  "diagAllGood": {
+    "message": "FitShield 已安装并正在运行。下方各行显示它当前正在做什么。"
+  },
+  "diagWorkerDownFix": {
+    "message": "请在浏览器的扩展程序页面中关闭 FitShield，然后重新开启。如果仍无效，请重启浏览器。"
+  },
+  "diagEngineDown": {
+    "message": "FitShield 的一部分未能加载，因此不会拦截任何内容。"
+  },
+  "diagDetails": {
+    "message": "详细信息：$1"
+  },
+  "diagChecking": {
+    "message": "正在检查…"
+  },
+  "diagNoResult": {
+    "message": "没有结果。"
+  },
+  "diagTestBlocked": {
+    "message": "“$1”将被中断——FitShield 会改为显示拦截页面。"
+  },
+  "diagTestOpen": {
+    "message": "“$1”不在拦截列表中——它会正常打开。"
+  },
+  "diagCheckFailed": {
+    "message": "无法检查“$1”：$2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield 的后台服务没有响应：$1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield 已响应，但诊断信息不完整，因此此页面无法确认它是否正常工作。请按“刷新”重试。"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "无法读取你保存的设置。正在显示默认设置。"
+  },
+  "backupPassphraseLabel": {
+    "message": "密码短语"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "请选择一个密码短语来加密此备份。FitShield 无法找回它。如果丢失，备份将无法打开。"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "此备份已加密。请输入其密码短语。"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "请输入密码短语。"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "密码短语错误，或文件已损坏。未做任何更改。"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "该加密备份已损坏。未做任何更改。"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "该加密备份由其他版本的 FitShield 创建。请更新 FitShield，然后重试。"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "此处不支持加密。"
+  },
+  "backupEncryptToggle": {
+    "message": "使用密码短语加密此备份"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "确认密码短语"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "两次输入的密码短语不一致。"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "该密码短语包含无法编码的字符。请使用其他密码短语。"
+  },
+  "androidRecapNotRecorded": {
+    "message": "未在此设备上记录"
+  },
+  "androidRecapCopy": {
+    "message": "复制摘要"
+  },
+  "popupRecapCopyFailed": {
+    "message": "无法复制摘要。请选中上方的数字后自行复制。"
+  },
+  "diagReasonCustom": {
+    "message": "“$1”在你自己的拦截列表中，因此 FitShield 会显示拦截页面。"
+  },
+  "diagReasonOff": {
+    "message": "“$1”在拦截列表中，但 FitShield 已关闭，因此会正常打开。"
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1”在拦截列表中，但目前不在你设定的拦截时段内，因此会正常打开。"
+  },
+  "diagReasonPass": {
+    "message": "“$1”有一张临时通行证，有效期至 $2，因此在此之前会正常打开。"
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1”有一张临时通行证，因此在通行证有效期间会正常打开。"
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1”在拦截列表中，但其整个分组已在设置中关闭，因此会正常打开。"
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1”在拦截列表中，但你已关闭该网站，因此会正常打开。"
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1”不是网站地址。请尝试 example.com 这样的名称。"
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1”是 IP 地址。FitShield 按名称拦截网站，而不是按 IP 地址。"
+  },
+  "customSitePublicSuffix": {
+    "message": "这是整个域名后缀，例如“.com”，会拦截过多内容。请输入具体的网站，例如 example.com。"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield 保留的最高花费是 $1，所以已保存该金额。"
+  },
+  "scheduleWindowDays": {
+    "message": "时段 $1：日期"
+  },
+  "scheduleWindowStart": {
+    "message": "时段 $1：开始时间"
+  },
+  "scheduleWindowEnd": {
+    "message": "时段 $1：结束时间"
   }
 }

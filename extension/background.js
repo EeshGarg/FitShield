@@ -12,6 +12,7 @@ const FS_DIAG = {
   fastFoodCount: 0,
   lastRuleCount: 0,
   lastDecision: "not-yet-evaluated",
+  blocklistFailures: [],
   lastError: null,
   schemaVersion: null,
   migration: null
@@ -96,6 +97,14 @@ if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getURL) {
 
 const PASS_ALARM = "temporaryPassExpired";
 const SCHEDULE_ALARM = "scheduleBoundaryReached";
+// Safety net for changes no event announces: a timezone change or a clock jump
+// moves schedule boundaries and pass expiries without touching storage, and the
+// one-shot alarms above were armed against the old clock. Every 15 minutes the
+// worker recomputes rules and re-arms them, so wrong state is bounded to one
+// period. 15 min: short enough that a missed boundary is minor, long enough to
+// be about 96 cheap wakes a day (the rule write is skipped when nothing changed).
+const SAFETY_ALARM = "fitshieldSafetyRefresh";
+const SAFETY_PERIOD_MINUTES = 15;
 
 // Storage keys the worker reads. Kept explicit rather than get(null) so the
 // worker never depends on unrelated keys existing.
@@ -117,7 +126,12 @@ const WORKER_UNUSED_SETTINGS = new Set([
   "themeMode"
 ]);
 
-const SETTINGS_KEYS = FitShieldCore.SETTINGS_KEYS.filter((key) => !WORKER_UNUSED_SETTINGS.has(key));
+// With fitshield-core.js missing there is no key list. The worker cannot block
+// anything then (see the message listener's boot-error branch), but it must still
+// finish loading so the diagnostics page can read FS_DIAG.bootError.
+const SETTINGS_KEYS = FS_DIAG.coreLoaded
+  ? FitShieldCore.SETTINGS_KEYS.filter((key) => !WORKER_UNUSED_SETTINGS.has(key))
+  : [];
 
 // The legacy delivery/fast-food site lists are sourced from the JSON blocklists.
 // They are populated on demand by ensureBlocklistsLoaded() and keep the
@@ -136,6 +150,14 @@ let blocklistLoadPromise = null;
 // guard against a duplication that no longer needs to exist: there is now one
 // implementation and both callers use it.
 
+// Appended to the diagnostics decision when a catalog file could not be read, so
+// a partial catalog is never reported as a complete one.
+function loadNote() {
+  return FS_DIAG.blocklistFailures.length > 0
+    ? ` (catalog incomplete: could not read ${FS_DIAG.blocklistFailures.join(", ")})`
+    : "";
+}
+
 async function ensureBlocklistsLoaded() {
   if (blocklistsLoaded) {
     return;
@@ -151,7 +173,16 @@ async function ensureBlocklistsLoaded() {
         const records = FitShieldBlocklistRecords.buildSiteRecords(entries, FitShieldBlocklist);
         DELIVERY_SITES = records.filter((record) => record.type === "delivery");
         FAST_FOOD_SITES = records.filter((record) => record.type === "fast_food");
-        blocklistsLoaded = true;
+        const failures =
+          typeof FitShieldBlocklist.getLoadFailures === "function" ? FitShieldBlocklist.getLoadFailures() : [];
+        FS_DIAG.blocklistFailures = failures;
+        // A partial load is used but never remembered as complete: the next call
+        // retries the unreadable file.
+        blocklistsLoaded = failures.length === 0;
+        if (failures.length > 0) {
+          blocklistLoadPromise = null;
+          fsError("Some blocklist files could not be read", failures.join(", "));
+        }
         FS_DIAG.blocklistCount = records.length;
         FS_DIAG.deliveryCount = DELIVERY_SITES.length;
         FS_DIAG.fastFoodCount = FAST_FOOD_SITES.length;
@@ -175,6 +206,10 @@ async function ensureBlocklistsLoaded() {
 // ---------------------------------------------------------------------------
 
 let migrationPromise = null;
+// Migrated keys not yet written (ensureMigrated); overlaid on reads.
+let migratedFallback = null;
+// True while migrateState itself failed: storage is still the unmigrated profile.
+let migrationFailed = false;
 
 // Bring storage up to the current schema exactly once per worker generation.
 // An MV3 worker can be torn down at any moment, so this must be safe to run
@@ -191,6 +226,8 @@ async function ensureMigrated() {
       // recordEvent / recordAlternativeShown / getSettings, which a block page
       // hits while a countdown is already running.
       const stamp = await chrome.storage.local.get([FitShieldCore.SCHEMA_KEY]);
+
+      schemaAhead = FitShieldCore.storedVersion(stamp) > FitShieldCore.SCHEMA_VERSION;
 
       if (FitShieldCore.storedVersion(stamp) >= FitShieldCore.SCHEMA_VERSION) {
         FS_DIAG.schemaVersion = FitShieldCore.SCHEMA_VERSION;
@@ -220,15 +257,37 @@ async function ensureMigrated() {
       if (result.error) {
         // A failed migration leaves storage untouched. Blocking still works off
         // the legacy keys, so this degrades rather than breaks.
+        migrationFailed = true;
         FS_DIAG.migration = `failed: ${result.error}`;
         fsError("Storage migration failed — the profile was left untouched", result.error);
         return;
       }
 
+      migrationFailed = false;
+
       if (result.changed) {
-        await chrome.storage.local.set(result.state);
-        FS_DIAG.migration = result.notes.join("; ");
-        fsLog(`storage migrated: ${result.notes.join("; ")}`);
+        // Only changed keys: a newer user write must not be overwritten.
+        const changes = {};
+        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        Object.keys(result.state).forEach((key) => {
+          if (!(key in raw) || !same(raw[key], result.state[key])) {
+            changes[key] = result.state[key];
+          }
+        });
+        changes[FitShieldCore.SCHEMA_KEY] = result.state[FitShieldCore.SCHEMA_KEY];
+
+        try {
+          await storageSet(changes);
+          migratedFallback = null;
+          FS_DIAG.migration = result.notes.join("; ");
+          fsLog(`storage migrated: ${result.notes.join("; ")}`);
+        } catch (error) {
+          // Never switch blocking off: serve the migrated state from memory, retry next call.
+          migratedFallback = changes;
+          FS_DIAG.migration = "write failed";
+          fsError("Storage migration write failed; serving from memory", error);
+          migrationPromise = null;
+        }
       } else {
         FS_DIAG.migration = "up to date";
       }
@@ -241,15 +300,15 @@ async function ensureMigrated() {
   return migrationPromise;
 }
 
-// Tabs that currently exist, for tab-scoped passes. chrome.tabs.query and the
-// onRemoved event both work without the "tabs" permission (that permission only
-// gates reading a tab's URL), so this adds no new permission.
+// Open tab ids for tab-scoped passes (tabs.query needs no "tabs" permission). If the
+// query fails the list is empty, so tab-bound passes end: fail closed, never an
+// unscoped browser-wide pass.
 async function openTabIds() {
   try {
     const tabs = await chrome.tabs.query({});
     return tabs.map((tab) => tab.id).filter((id) => Number.isInteger(id));
   } catch (error) {
-    return null;
+    return [];
   }
 }
 
@@ -283,19 +342,38 @@ function getCustomSiteKey(domain) {
 }
 
 async function getSettings() {
+  return (await getSettingsAndRaw()).settings;
+}
+
+async function getSettingsAndRaw() {
   await ensureMigrated();
   await ensureBlocklistsLoaded();
 
   const raw = await chrome.storage.local.get(SETTINGS_KEYS);
+  if (migratedFallback) {
+    SETTINGS_KEYS.forEach((key) => {
+      if (key in migratedFallback) {
+        raw[key] = migratedFallback[key];
+      }
+    });
+  }
+  // Tighten-now / loosen-at-midnight (see resolvePassLimits). readSettings
+  // already reports the limits in force; this makes storage agree, so a direct
+  // write of a looser value is held instead of silently honoured, and a pending
+  // change that has come due is applied, on every read and on the safety alarm.
+  await persistPassLimits(raw);
   const settings = FitShieldCore.readSettings(raw);
 
   // readSettings has already normalized customSites through core. This used to
   // re-derive them with a local, more permissive normalizer and overwrite core's
   // answer, which is what let the two disagree.
   return {
-    ...settings,
-    deliverySites: mergeSitesWithEnabledState(DELIVERY_SITES, settings.disabledDeliverySiteKeys),
-    fastFoodSites: mergeSitesWithEnabledState(FAST_FOOD_SITES, settings.disabledFastFoodSiteKeys)
+    raw,
+    settings: {
+      ...settings,
+      deliverySites: mergeSitesWithEnabledState(DELIVERY_SITES, settings.disabledDeliverySiteKeys),
+      fastFoodSites: mergeSitesWithEnabledState(FAST_FOOD_SITES, settings.disabledFastFoodSiteKeys)
+    }
   };
 }
 
@@ -354,8 +432,9 @@ function getRuleCatalog(settings) {
   const blockedByCountry = FitShieldBlocklist.countryFilter(settings.enabledCountries);
   const blockedByCategory = FitShieldBlocklist.categoryFilter(settings.enabledCategories);
 
+  // A per-brand exception (disabled key) beats any country/category selection.
   const considerBranded = (site) => {
-    if (blockedByCountry(site) || blockedByCategory(site)) {
+    if (site.enabled && (blockedByCountry(site) || blockedByCategory(site))) {
       addSite(site, site.type === "delivery" ? "delivery" : "fastfood");
     }
   };
@@ -368,10 +447,79 @@ function getRuleCatalog(settings) {
   return [...byDomain.values()];
 }
 
+// The one answer to "what would FitShield do with this host right now?". The
+// diagnostics page asks it; it is built from getRuleCatalog and siteHosts, the
+// same pieces createRules uses, so the two cannot drift. `ctx` carries the
+// instant, the open tab ids and the evaluated schedule (see getDiagnostics).
+//
+// reason: custom | brand (blocked) | off (master switch) | outside-schedule |
+// pass (a temporary pass covers it) | category-off (delivery / fast-food /
+// custom switch is off) | brand-off (that one site is switched off) | not-listed.
+function explainHost(settings, host, ctx) {
+  const covers = (site) => siteHosts(site).find((h) => host === h || host.endsWith(`.${h}`));
+  const catalog = getRuleCatalog(settings);
+  let hit = null;
+
+  for (const site of catalog) {
+    const matchedDomain = covers(site);
+
+    // The most specific listed domain wins, as the nested-rule priority does.
+    if (matchedDomain && (!hit || matchedDomain.length > hit.matchedDomain.length)) {
+      hit = { site, matchedDomain };
+    }
+  }
+
+  if (hit) {
+    const { site, matchedDomain } = hit;
+    const base = { host, matchedDomain, key: site.key, category: site.category };
+    const kind = site.category === "custom" ? "custom" : "brand";
+
+    if (!settings.enabled) return { ...base, blocked: false, reason: "off" };
+    if (!ctx.schedule.active) return { ...base, blocked: false, reason: "outside-schedule" };
+
+    const active = FitShieldCore.activePasses(settings.passes, ctx.now, { openTabIds: ctx.tabs });
+    const pass =
+      active.find((p) => p.scope === "all") ||
+      FitShieldCore.findCoveringPass(active, { domain: site.domain || site.match, category: site.category }, ctx.now, { openTabIds: ctx.tabs });
+
+    if (pass) return { ...base, blocked: false, reason: "pass", passExpiresAt: pass.expiresAt };
+    return { ...base, blocked: true, reason: kind };
+  }
+
+  // Not blocked: say which switch is responsible when the host IS listed.
+  const custom = settings.customSites.find((site) => covers({ match: site.domain }));
+  const brand = [...settings.deliverySites, ...settings.fastFoodSites].find((site) => covers(site));
+  const listed = custom || brand;
+
+  if (!listed) return { host, blocked: false, reason: "not-listed" };
+
+  const matchedDomain = custom ? covers({ match: custom.domain }) : covers(brand);
+  const base = { host, matchedDomain, key: custom ? getCustomSiteKey(custom.domain) : brand.key, category: custom ? "custom" : brand.type === "delivery" ? "delivery" : "fastfood" };
+
+  if (!settings.enabled) return { ...base, blocked: false, reason: "off" };
+  if (!listed.enabled) return { ...base, blocked: false, reason: "brand-off" };
+  return { ...base, blocked: false, reason: "category-off" };
+}
+
 // declarativeNetRequest requestDomains values must be ASCII. Convert IDN / unicode
 // hostnames to punycode so they still block, and drop anything that cannot be
 // made into a valid host — a single invalid rule makes Chrome reject the ENTIRE
 // updateDynamicRules batch, which silently disables all blocking.
+//
+// The shape is checked as well as the character set: at least two labels (a
+// single label such as "com" would be a TLD-wide rule), no empty labels, no label
+// over 63 characters or starting/ending with a hyphen, and no host over 253.
+function isValidRuleHost(host) {
+  const bare = host.endsWith(".") ? host.slice(0, -1) : host;
+
+  return (
+    bare.length > 0 &&
+    bare.length <= 253 &&
+    bare.includes(".") &&
+    bare.split(".").every((label) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(label))
+  );
+}
+
 function toUrlFilterHost(domain) {
   const host = String(domain || "").trim().toLowerCase();
 
@@ -380,18 +528,21 @@ function toUrlFilterHost(domain) {
   }
 
   if (/^[a-z0-9.-]+$/.test(host)) {
-    return host;
+    return isValidRuleHost(host) ? host : null;
   }
 
   try {
     const ascii = new URL(`https://${host}`).hostname;
-    return /^[a-z0-9.-]+$/.test(ascii) ? ascii : null;
+    return /^[a-z0-9.-]+$/.test(ascii) && isValidRuleHost(ascii) ? ascii : null;
   } catch {
     return null;
   }
 }
 
-function createRules(settings, blockToken) {
+const siteHosts = (site) =>
+  [site.match, ...(Array.isArray(site.aliases) ? site.aliases : [])].map(toUrlFilterHost).filter(Boolean);
+
+function createRules(settings, blockToken, coveredDomains) {
   const rules = [];
 
   // Built once, not per site. A `URL` + two `searchParams.set` + `toString()` per
@@ -405,12 +556,14 @@ function createRules(settings, blockToken) {
   const urlBase = `${chrome.runtime.getURL("warning.html")}?site=`;
   const urlToken = blockToken ? `&${BLOCK_TOKEN_PARAM}=${blockToken}` : "";
 
-  getRuleCatalog(settings).forEach((site) => {
+  const hostsOf = siteHosts;
+  const catalog = getRuleCatalog(settings);
+  const allDomains = new Set(catalog.flatMap(hostsOf));
+
+  catalog.forEach((site) => {
     const redirectUrl = urlBase + site.key + urlToken;
 
-    const matchDomains = [site.match, ...(Array.isArray(site.aliases) ? site.aliases : [])]
-      .map(toUrlFilterHost)
-      .filter(Boolean);
+    const matchDomains = hostsOf(site);
 
     // ONE rule per site, matching by host (requestDomains) rather than by URL
     // text. requestDomains matches the domain and its subdomains on a label
@@ -428,11 +581,19 @@ function createRules(settings, blockToken) {
       return;
     }
 
+    // A passed subdomain of this brand (custom m.kfc.com under kfc.com) is carved
+    // out of this rule, so the pass really opens it.
+    const excluded = (coveredDomains || []).filter((d) => matchDomains.some((m) => d.endsWith(`.${m}`)));
+    // A more specific site (m.kfc.com under kfc.com) outranks its parent, so
+    // overlapping rules resolve deterministically.
+    const nested = matchDomains.some((m) => m.split(".").some((_, i, labels) => i > 0 && allDomains.has(labels.slice(i).join("."))));
+
     rules.push({
-      priority: 1,
+      priority: nested ? 2 : 1,
       action: { type: "redirect", redirect: { url: redirectUrl } },
       condition: {
         requestDomains,
+        ...(excluded.length ? { excludedRequestDomains: excluded.flatMap((d) => [d, `${d}.`]) } : {}),
         resourceTypes: ["main_frame"]
       }
     });
@@ -441,9 +602,50 @@ function createRules(settings, blockToken) {
   return rules.map((rule, index) => ({ id: index + 1, ...rule }));
 }
 
+// Every worker write goes through here. A profile stamped by a newer build is
+// "not ours to rewrite": its change is deep-merged onto the stored value so the
+// unknown fields survive (FitShieldBlocklistRecords.mergeOntoNewer).
+// Stamp ahead of ours? Learned once per worker (ensureMigrated reads it anyway).
+let schemaAhead = null;
+async function storageSet(changes) {
+  const R = typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : null;
+  const V = FitShieldCore;
+  if (R && schemaAhead === null) {
+    schemaAhead = V.storedVersion(await chrome.storage.local.get([V.SCHEMA_KEY])) > V.SCHEMA_VERSION;
+  }
+  if (R && schemaAhead) {
+    const keys = R.NEWER_MERGE_KEYS.filter((key) => key in changes);
+    const stored = keys.length ? await chrome.storage.local.get(keys) : {};
+    changes = { ...changes };
+    keys.forEach((k) => { changes[k] = R.mergeOntoNewer(k, stored[k], changes[k]); });
+  }
+  return chrome.storage.local.set(changes);
+}
+
+// Always resolves an array. An unreadable list (lastError, non-array) is [] and sets
+// getDynamicRules.unreadable, so callers can clear by id instead of by listing.
 function getDynamicRules() {
   return new Promise((resolve) => {
-    chrome.declarativeNetRequest.getDynamicRules(resolve);
+    chrome.declarativeNetRequest.getDynamicRules((list) => {
+      getDynamicRules.unreadable = !!chrome.runtime.lastError || !Array.isArray(list);
+      resolve(getDynamicRules.unreadable ? [] : list);
+    });
+  });
+}
+
+// Rejects with "timed out" if `promise` has not settled within `ms`. The timer is
+// always cleared on settle so nothing leaks. Used where a hung platform call
+// would otherwise outlast the diagnostics page's own 4 s deadline.
+const DIAGNOSTICS_DEADLINE_MS = 2500;
+function withTimeout(promise, ms, label) {
+  let timer = null;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms} ms`)), ms);
+  });
+  return Promise.race([Promise.resolve(promise), deadline]).finally(() => {
+    if (typeof clearTimeout === "function") {
+      clearTimeout(timer);
+    }
   });
 }
 
@@ -451,31 +653,12 @@ function getDynamicRules() {
 // Block-page provenance
 // ---------------------------------------------------------------------------
 //
-// warning.html HAS to be web_accessible_resources with `<all_urls>` — it is the
-// declarativeNetRequest redirect target, and Chrome refuses to redirect to a
-// resource that is not exposed. That leaves it reachable at a fixed, public URL
-// from every site on the internet, and the `frameId !== 0` rule below only
-// closes the SILENT half of that hole. A hostile page can also simply send the
-// tab itself to
-//
-//   chrome-extension://<id>/warning.html?site=delivery-doordash-com
-//
-// which is a top-level document on our own origin: same id, frameId 0, our
-// origin. Every provenance check that existed passed it.
-//
-// Measured, not reasoned about — Chrome 149 against the built dist/chrome
-// package: four such navigations moved `stats.totals.interruptions` from 2 to 6
-// and wrote the brand into `blockedByDomain`. The statistics panel is the
-// product's only feedback loop, and "most interrupted sites" is presented as a
-// fact about the user's own behaviour, so a blocked delivery brand could author
-// the numbers that describe the user.
-//
-// The fix is provenance the page cannot fabricate: the redirect URL the worker
-// mints carries a random token, and a block page may only record anything when
-// the URL it is actually running at carries the CURRENT one. A website can
-// construct every other part of that URL — the site key is not a secret — but it
-// cannot read the token. The token exists only inside the dynamic rules and
-// chrome.storage.session, and a web page can read neither.
+// warning.html must be web_accessible to <all_urls> (it is the redirect target), so a
+// hostile page can send the tab straight to chrome-extension://<id>/warning.html?site=
+// <brand>: same origin, frameId 0, and it would inflate the stats (measured in Chrome).
+// Provenance a page cannot fabricate: the redirect URL carries a random token that
+// exists only in the dynamic rules and chrome.storage.session; a block page records
+// anything only when its URL carries the CURRENT token.
 const BLOCK_TOKEN_PARAM = "k";
 const BLOCK_TOKEN_KEY = "blockPageToken";
 
@@ -530,7 +713,8 @@ async function ensureBlockPageToken() {
       let token = "";
 
       try {
-        const rules = await getDynamicRules();
+        // Bounded: a hung DNR read must not stall every message that needs the token.
+        const rules = await withTimeout(getDynamicRules(), 500, "Adopting the block-page token");
 
         for (const rule of Array.isArray(rules) ? rules : []) {
           const found = tokenFromUrl(rule && rule.action && rule.action.redirect && rule.action.redirect.url);
@@ -579,31 +763,130 @@ async function ensureBlockPageToken() {
 // not. Without it, every refresh tore down and rewrote ~2500 identical rules —
 // each of which Chrome persists to disk and re-indexes in the matcher.
 let installedRuleSignature = null;
+let installedRuleCount = null;
+// Highest id ever installed by this worker; the unreadable-list fallback clears up to it.
+let installedMaxRuleId = 0;
+// Set by the safety alarm and onStartup: the next update asks the browser what
+// is installed before trusting the cache. Ordinary refreshes (every settings
+// change) keep the cache and add no read; the 15-minute alarm bounds how long
+// externally dropped rules can stay unnoticed.
+let verifyInstalledRules = false;
+
+function installedRulesMatch(currentRules, addRules) {
+  if (getDynamicRules.unreadable || !Array.isArray(currentRules) || currentRules.length !== addRules.length) {
+    return false;
+  }
+
+  const ids = new Set(currentRules.map((rule) => rule && rule.id));
+  return addRules.every((rule) => ids.has(rule.id));
+}
 
 async function updateDynamicRules(addRules) {
   const signature = JSON.stringify(addRules);
 
-  if (installedRuleSignature === signature) {
+  const verify = verifyInstalledRules;
+  verifyInstalledRules = false;
+
+  if (installedRuleSignature === signature && !verify) {
     return undefined;
   }
 
-  const currentRules = await getDynamicRules();
-  const removeRuleIds = currentRules.map((rule) => rule.id);
+  const currentRules = await withTimeout(getDynamicRules(), 1800, "Reading the installed rules");
 
-  return new Promise((resolve, reject) => {
+  if (installedRuleSignature === signature && installedRulesMatch(currentRules, addRules)) {
+    return undefined;
+  }
+
+  let removeRuleIds = currentRules.map((rule) => rule.id);
+
+  if (getDynamicRules.unreadable) {
+    // Unknown contents: remove every id the old or new set could use (missing ids are ignored).
+    const dnr = chrome.declarativeNetRequest;
+    const top = Math.max(
+      installedRuleCount ?? dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? 5000,
+      installedMaxRuleId,
+      addRules.length
+    );
+    removeRuleIds = Array.from({ length: top }, (_, i) => i + 1);
+  }
+
+  return withTimeout(new Promise((resolve, reject) => {
     chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules }, () => {
       if (chrome.runtime.lastError) {
         // Nothing is known about what is installed after a failure — the next
         // call must do the real work rather than trust this cache.
         installedRuleSignature = null;
+        installedRuleCount = null;
         reject(new Error(chrome.runtime.lastError.message));
         return;
       }
 
       installedRuleSignature = signature;
+      installedRuleCount = addRules.length;
+      installedMaxRuleId = addRules.reduce((max, rule) => Math.max(max, rule.id || 0), 0);
       resolve();
     });
+  }), 10000, "Installing the rules").catch((error) => {
+    installedRuleSignature = null;
+    installedRuleCount = null;
+    throw error;
   });
+}
+
+// "Until I close this tab" passes: a session ALLOW rule limited to that tab
+// (condition.tabIds, session rules only; no extra permission) outranks the
+// brand's dynamic redirect. Resolves false when the browser lacks or rejects
+// session rules. Resolves true (installed), false (API absent: the old
+// browser-wide behaviour) or null (rejected: the pass fails CLOSED, see caller).
+let sessionRuleSignature = null;
+
+async function setTabPassRules(passes) {
+  const dnr = chrome.declarativeNetRequest;
+
+  if (typeof dnr.updateSessionRules !== "function") {
+    return false;
+  }
+
+  const build = (dotted) =>
+    passes.map((pass, index) => ({
+      id: index + 1,
+      priority: 10,
+      action: { type: "allow" },
+      condition: {
+        requestDomains: dotted ? [pass.target, `${pass.target}.`] : [pass.target],
+        tabIds: [pass.tabId],
+        resourceTypes: ["main_frame"]
+      }
+    }));
+  const removeRuleIds = Array.from({ length: 200 }, (_, i) => i + 1);
+  const write = (addRules) =>
+    new Promise((resolve) => {
+      try {
+        dnr.updateSessionRules({ removeRuleIds, addRules }, () => {
+          resolve(chrome.runtime.lastError ? String(chrome.runtime.lastError.message || "rejected") : null);
+        });
+      } catch (error) {
+        resolve(String((error && error.message) || "rejected"));
+      }
+    });
+  const dotted = build(true);
+  const signature = JSON.stringify(dotted);
+
+  if (signature === sessionRuleSignature) {
+    return true;
+  }
+
+  let failure = await write(dotted);
+
+  // Mirror the dynamic-rule path: only a rejected dotted requestDomains entry
+  // (older browsers) is retried without the trailing-dot twin.
+  if (failure && /requestDomains|trailing|dotted|domain/i.test(failure)) {
+    failure = await write(build(false));
+  }
+
+  sessionRuleSignature = failure ? null : signature;
+  // null = the browser refused tab-scoped rules: the caller must fail closed.
+  return failure ? null : true;
 }
 
 async function syncAlarms(settings) {
@@ -618,6 +901,9 @@ async function syncAlarms(settings) {
   if (nextPassExpiry) {
     await chrome.alarms.create(PASS_ALARM, { when: nextPassExpiry });
   }
+
+  // create() with an existing name replaces it, so this never duplicates.
+  await chrome.alarms.create(SAFETY_ALARM, { periodInMinutes: SAFETY_PERIOD_MINUTES });
 
   const boundary = FitShieldCore.nextScheduleBoundary(settings.schedule);
 
@@ -649,28 +935,37 @@ async function pruneStoredRepeatHistory(settings) {
   const wanted = settings.repeatFrictionEnabled ? settings.repeatHistory : {};
 
   if (JSON.stringify(repeatHistory) !== JSON.stringify(wanted)) {
-    await chrome.storage.local.set({ repeatHistory: wanted });
+    await storageSet({ repeatHistory: wanted });
   }
 }
 
-async function refreshBlockingState() {
-  const settings = await getSettings();
+async function refreshBlockingState(attempt = 0) {
+  const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
-  const activePasses = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
-  const hasActiveSites = getRuleCatalog(settings).length > 0;
+  // One instant for every pass decision in this refresh (rules, alarm, expiry check).
+  const now = Date.now();
+  const activePasses = FitShieldCore.activePasses(settings.passes, now, { openTabIds: tabs });
+  const catalog = getRuleCatalog(settings);
+  const hasActiveSites = catalog.length > 0;
+
+  // Tab-bound site passes become tab-scoped allow rules when the browser supports
+  // them; otherwise they stay browser-wide (the old behaviour).
+  const tabBound = activePasses.filter((pass) => pass.tabId !== null && pass.scope === "site");
+  const tabResult = await setTabPassRules(tabBound);
+  const tabScoped = tabResult ? tabBound : [];
+  // A browser that REJECTS tab-scoped session rules must not widen a one-tab
+  // pass to every tab: those passes grant nothing and the brand stays blocked.
+  const failedClosed = tabResult === null ? tabBound : [];
+  const coverPasses = activePasses.filter((pass) => !tabScoped.includes(pass) && !failedClosed.includes(pass));
 
   // A domain can appear in more than one bucket (doordash.com is listed as both
   // delivery and fast-food). A pass is granted for a domain, so exclude by
   // DOMAIN — otherwise the other bucket's identical rule re-blocks the user the
   // instant they continue.
   const passCovers = (site) =>
-    !!FitShieldCore.findCoveringPass(
-      activePasses,
-      { domain: site.domain || site.match, category: site.category },
-      Date.now(),
-      { openTabIds: tabs }
-    );
+    !!FitShieldCore.findCoveringActivePass(coverPasses, { domain: site.domain || site.match, category: site.category });
+  const coveredDomains = catalog.filter(passCovers).flatMap(siteHosts);
 
   const rules = createRules(
     {
@@ -679,13 +974,19 @@ async function refreshBlockingState() {
       fastFoodSites: settings.fastFoodSites.filter((site) => !passCovers(site)),
       customSites: settings.customSites.filter((site) => !passCovers({ domain: site.domain, category: "custom" }))
     },
-    await ensureBlockPageToken()
+    await ensureBlockPageToken(),
+    coveredDomains
   );
 
   const hasBlockingRules = rules.length > 0;
   const globalPause = activePasses.some((pass) => pass.scope === "all");
 
-  await pruneStoredRepeatHistory(settings);
+  // Hygiene only: a rejected write (quota) must not stop rules being updated.
+  try {
+    await pruneStoredRepeatHistory(settings);
+  } catch (error) {
+    fsError("Could not prune repeat history", error);
+  }
 
   // Stats hygiene, not blocking: a failure here must never stop rules being
   // written, so it is caught rather than allowed to reject the refresh.
@@ -705,46 +1006,49 @@ async function refreshBlockingState() {
             : "no matching redirect rules";
 
     FS_DIAG.lastRuleCount = 0;
-    FS_DIAG.lastDecision = `inactive — ${reason}`;
+    FS_DIAG.lastDecision = `inactive — ${reason}${loadNote()}`;
     fsLog("blocking inactive —", reason);
     await updateDynamicRules([]);
     await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
     return;
   }
 
-  // An over-cap batch is rejected whole by the browser, which would otherwise
-  // leave blocking silently stale or off. Record it in diagnostics and keep the
-  // previously installed rules in place; never truncate the user's list.
+  // An over-cap batch is rejected whole by the browser, so the rules are cut to
+  // the cap in one atomic update, the same way on a cold boot and an incremental
+  // refresh: custom sites first, then catalog priority.
   const dnr = chrome.declarativeNetRequest;
   const ruleCap =
     dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? dnr.MAX_NUMBER_OF_DYNAMIC_RULES ?? 5000;
+  let capNote = "";
 
   if (rules.length > ruleCap) {
-    FS_DIAG.lastDecision = `rules NOT updated — ${rules.length} rules exceeds the browser limit of ${ruleCap}`;
-    fsError(
-      "Too many blocking rules for this browser; the previous rules were kept",
-      `${rules.length} > ${ruleCap}`
-    );
-    await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
-    return;
+    const mine = (rule) => rule.action.redirect.url.includes("?site=custom-");
+    rules.sort((x, y) => mine(y) - mine(x) || y.priority - x.priority);
+    rules.length = ruleCap;
+    // Ids were assigned before the sort and cut; renumber so installed ids are dense 1..n.
+    rules.forEach((rule, index) => { rule.id = index + 1; });
+    capNote = ` (browser limit ${ruleCap}: lower-priority rules left out)`;
   }
 
   FS_DIAG.lastRuleCount = rules.length;
-  FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s)`;
-  fsLog(`blocking active — ${rules.length} redirect rule(s)`);
+  FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s)${capNote}${loadNote()}`;
+  fsLog(`blocking active — ${rules.length} redirect rule(s)${capNote}`);
 
   try {
     await updateDynamicRules(rules);
   } catch (error) {
-    // An older supported browser may reject a dotted requestDomains entry, which
-    // fails the whole batch. Retry once without the trailing-dot copies so
-    // blocking still works (only the trailing-dot FQDN form goes uncovered).
-    const undotted = rules.map((rule) => ({
+    // Only a rejected dotted requestDomains entry (older browsers) is retried
+    // without the trailing-dot copies; any other error (quota, busy) is reported as is.
+    if (!/requestDomains|trailing|dotted/i.test(String(error && error.message))) {
+      FS_DIAG.lastDecision = "rules NOT updated — the browser rejected the rule update";
+      fsError("Failed to install blocking rules; the previous rules were kept", error);
+      throw error;
+    }
+
+    const undot = (list) => list.filter((domain) => !domain.endsWith("."));
+    const undotted = rules.map(({ condition: { excludedRequestDomains: ex = [], ...c }, ...rule }) => ({
       ...rule,
-      condition: {
-        ...rule.condition,
-        requestDomains: rule.condition.requestDomains.filter((domain) => !domain.endsWith("."))
-      }
+      condition: { ...c, requestDomains: undot(c.requestDomains), ...(undot(ex).length ? { excludedRequestDomains: undot(ex) } : {}) }
     }));
 
     try {
@@ -755,11 +1059,17 @@ async function refreshBlockingState() {
       throw error;
     }
 
-    FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s) (trailing-dot coverage unavailable in this browser)`;
+    FS_DIAG.lastDecision = `active — ${rules.length} redirect rule(s) (trailing-dot coverage unavailable in this browser)${capNote}`;
     fsError("This browser rejected trailing-dot rule entries; blocking is active without them", error);
   }
 
   await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
+
+  // A pass that ran out while the rules were installing was left out of them but
+  // is gone from the list the alarm is armed from: redo once, now it has expired.
+  if (attempt < 2 && activePasses.some((pass) => pass.expiresAt <= Date.now())) {
+    return refreshBlockingState(attempt + 1);
+  }
 }
 
 // Coalesce refreshes that have not started yet. One user action commonly asks
@@ -811,38 +1121,12 @@ function customRecordsFor(settings) {
   }));
 }
 
-// WHO was interrupted — which is a different question from WHICH RULE fired, and
-// has to be answered from a different record.
-//
-// getRuleCatalog deliberately overwrites every entry's `category` with its rule
-// BUCKET ("delivery" / "fastfood" / "custom"), because that is what the
-// declarativeNetRequest bookkeeping above needs. This lookup used to search that
-// catalog FIRST, so both readers below — and therefore the block page, and
-// therefore the statistics the block page reports — saw the bucket where the
-// brand's curated category should have been. Jollibee is `fast_casual` in the
-// dataset and reached the screen as "fastfood"; every delivery brand reached it
-// as "delivery". Two consequences, one visible and one durable:
-//
-//   1. the block page's Category row could only restate the Rule row above it;
-//   2. `recordBlockedBrand` counts THIS field, so "Most blocked categories" in
-//      Settings accumulated rule buckets, while the category PICKER beside it
-//      lists the curated vocabulary (`fast_casual`, `logistics`, `tea`, …). One
-//      page, two vocabularies.
-//
-// (There were two readers. `getBlockedSiteInfo` returned the same brand fields
-// one at a time and was sent by nothing that ships — the block page has always
-// used getBlockContext, which answers the same question plus the pause, the
-// pass options and the user's preferences in ONE round trip, which matters on
-// a page that must render before a countdown. It was removed; getBlockContext
-// is the reader.)
-//
-// The catalog keeps its bucket. This lookup reads the branded records instead:
-// they carry the curated `category`, plus the `type`, `countries` and
-// `specialties` the panel and the recipe picker read. Every key the catalog can
-// hold is one of these records' keys — the catalog is BUILT from them — so
-// nothing that resolved before stops resolving, and a custom site now resolves
-// to its full record (`type: "custom"`) rather than the catalog's stub, which
-// carried no type at all and left the block page's Rule row blank.
+// WHO was interrupted is answered from the branded records, not the rule catalog.
+// getRuleCatalog overwrites each entry's `category` with its rule BUCKET (delivery /
+// fastfood / custom); reading it here made the block page and the "Most blocked
+// categories" stats count buckets instead of curated categories. These records carry
+// the curated `category`, `type`, `countries` and `specialties`, and a custom site
+// resolves to its full record. getBlockContext is the single reader.
 function findSite(settings, siteKey) {
   const matches = (entry) => entry.key === siteKey;
 
@@ -909,6 +1193,10 @@ async function getBlockContext(siteKey, options) {
     baseTimerSeconds: baseSeconds,
     repeat,
     passDurationMinutes: settings.passDurationMinutes,
+    passDailyLimit: settings.passDailyLimit,
+    passCooldownMinutes: settings.passCooldownMinutes,
+    passLimitPending: settings.passLimitPending || null,
+    ...(await readPassLimitState(settings)),
     frictionProfile: settings.frictionProfile,
     askIntent: settings.askIntent,
     preferences: {
@@ -992,7 +1280,84 @@ function queuePassUpdate(task) {
 // emptied list. Nothing is corrupted — the ordering is simply not the one the
 // user expressed. They pressed End all passes knowing a grant was under way,
 // and the button has to mean it.
-let lastRevokeAt = 0;
+//
+// A monotonic generation counter, not a timestamp: both ends of a timestamp
+// comparison come from Date.now(), so after End all passes a backward clock step
+// (NTP correction, manual change) left the stamp in the future and every later
+// grant was dropped until the clock caught up, while still answering granted.
+let revokeGeneration = 0;
+
+// Highest wall-clock time this worker has observed, persisted so a worker
+// restart cannot forget it. A reading well BELOW it means the clock was stepped
+// backwards (manual change; an NTP correction is far smaller than the tolerance),
+// which would otherwise stretch a time-limited pass past the length it was
+// granted for. Passes are revoked then, through the same generation counter
+// "End all passes" uses. Missing or malformed stored values are ignored.
+// When temporary passes were granted (local epoch ms), for the opt-in daily
+// limit and cooldown. See evaluatePassLimit in fitshield-core.js for the clock
+// rule. Deliberately NOT cleared by observeClock's backward-step revoke: the
+// step removes live passes, never the record that they were granted.
+const PASS_LEDGER_KEY = "passLedger";
+const PASS_LIMIT_ENFORCED_KEY = "passLimitEnforced";
+const PASS_LIMIT_PENDING_KEY = "passLimitPending";
+const CLOCK_HIGH_WATER_KEY = "clockHighWater";
+const CLOCK_STEP_TOLERANCE_MS = 60 * 1000;
+const CLOCK_HIGH_WATER_WRITE_MS = 30 * 1000;
+
+function observeClock(own) {
+  return queuePassUpdate(async () => {
+    const now = Date.now();
+
+    if (!Number.isFinite(now)) {
+      return { stepped: false };
+    }
+
+    const stored = await chrome.storage.local.get([CLOCK_HIGH_WATER_KEY, "passes"]);
+    const raw = stored[CLOCK_HIGH_WATER_KEY];
+    const highWater = typeof raw === "number" && Number.isFinite(raw) && raw > 0 ? raw : null;
+
+    if (highWater !== null && now < highWater - CLOCK_STEP_TOLERANCE_MS) {
+      const hadPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
+
+      if (hadPasses) {
+        revokeGeneration += 1;
+        if (own) own.bumps += 1;
+      }
+
+      await storageSet(
+        hadPasses ? { passes: [], [CLOCK_HIGH_WATER_KEY]: now } : { [CLOCK_HIGH_WATER_KEY]: now }
+      );
+      return { stepped: true };
+    }
+
+    // Only a live pass needs the mark, so a profile with no passes (the cold
+    // start) costs no write. grantPass seeds it in the same write that stores
+    // the pass, so protection starts with the first pass.
+    const hasPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
+
+    if (hasPasses && (highWater === null || now > highWater + CLOCK_HIGH_WATER_WRITE_MS)) {
+      await storageSet({ [CLOCK_HIGH_WATER_KEY]: now });
+    }
+
+    return { stepped: false };
+  });
+}
+
+// Settings, with the clock check applied. The check only matters while a pass
+// exists, so a profile without passes (every cold start) pays no extra storage
+// read; after a revoke the settings are read again so callers never see the
+// revoked passes.
+async function getSettingsObservingClock(own) {
+  const { settings, raw } = await getSettingsAndRaw();
+
+  // Decide from the RAW stored passes: readSettings drops a pass whose createdAt
+  // is in the future, which is exactly what a backward clock step produces.
+  if (Array.isArray(raw && raw.passes) && raw.passes.length > 0 && (await observeClock(own)).stepped) {
+    return getSettings();
+  }
+
+  return settings;
+}
 
 function prunePassesOnChain() {
   return queuePassUpdate(async () => {
@@ -1005,7 +1370,7 @@ function prunePassesOnChain() {
     // unchanged set(), it was also a refresh that queued another refresh.
     // Same comparison pruneStoredRepeatHistory already uses.
     if (JSON.stringify(stored.passes ?? null) !== JSON.stringify(live)) {
-      await chrome.storage.local.set({ passes: live });
+      await storageSet({ passes: live });
     }
 
     return live;
@@ -1014,6 +1379,20 @@ function prunePassesOnChain() {
 
 // Preview mode must be able to exercise the whole flow without touching real
 // numbers, so every recording path takes the same `preview` escape hatch.
+// One "left" per block page: a double-click or retry must not inflate the total.
+const seenLeft = new Map();
+function isRepeatLeft(message, sender) {
+  if (message && message.preview === true) return false;
+  const now = Date.now();
+  const key = sender && sender.documentId ? sender.documentId : `${sender && sender.tab ? sender.tab.id : ""}|${sender && sender.url}`;
+  const at = seenLeft.get(key);
+  if (at !== undefined && (sender.documentId || now - at < 5000)) return true;
+  seenLeft.delete(key);
+  seenLeft.set(key, now);
+  if (seenLeft.size > 32) seenLeft.delete(seenLeft.keys().next().value);
+  return false;
+}
+
 async function recordEvent(event, options) {
   const opts = options && typeof options === "object" ? options : {};
 
@@ -1024,9 +1403,19 @@ async function recordEvent(event, options) {
   await ensureMigrated();
 
   return queueStatsUpdate(async () => {
-    const { stats } = await chrome.storage.local.get(["stats"]);
+    // Until the migration has persisted, counting on the unmigrated profile would
+    // replace the legacy counters with a fresh stats object. Build on the
+    // migrated copy when we hold one, and skip the write if there is none.
+    if (migrationFailed) {
+      return { ok: true, recorded: false };
+    }
+    const stored = (await chrome.storage.local.get(["stats"])).stats;
+    const stats = migratedFallback && migratedFallback.stats ? migratedFallback.stats : stored;
     const next = FitShieldCore.applyStatEvent(stats, event, Date.now());
-    await chrome.storage.local.set({ stats: next });
+    await storageSet({ stats: next });
+    if (migratedFallback && migratedFallback.stats) {
+      migratedFallback.stats = next;
+    }
 
     return { ok: true, recorded: true, totals: next.totals };
   });
@@ -1040,58 +1429,41 @@ function incrementCount(map, key, by) {
     return next;
   }
 
-  next[cleanKey] = (Number(next[cleanKey]) || 0) + (Number(by) || 1);
+  // A negative, non-finite or non-number stored value counts as zero.
+  const raw = typeof next[cleanKey] === "object" ? NaN : Number(next[cleanKey]);
+  const stored = Number.isFinite(raw) && raw > 0 ? raw : 0;
+  const step = Number(by) || 1;
+  next[cleanKey] = Math.min(FitShieldCore.MAX_STAT_TOTAL, stored + step);
+
+  // Bounded on write at the reader's cap: evict the lowest counts, never the
+  // key just recorded. Statistics only; settings are never touched.
+  const keys = Object.keys(next);
+  const cap = FitShieldCore.MAX_COUNT_KEYS;
+
+  if (keys.length > cap) {
+    const victims = keys
+      .filter((k) => k !== cleanKey)
+      .sort((a, b) => (Number(next[a]) || 0) - (Number(next[b]) || 0))
+      .slice(0, keys.length - cap);
+    victims.forEach((k) => delete next[k]);
+  }
+
   return next;
 }
 
-// Strings that can arrive in a `category` field without being a curated
-// category. Both are RULE BUCKETS, and neither is vocabulary any dataset uses:
-//
-//   "fastfood" — what getRuleCatalog labels a fast-food brand with. The
-//     datasets spell the curated category "fast_food", so this spelling can
-//     only ever have come from the bucket.
-//   "custom"   — the user's own list. A ranked list of food categories that
-//     included it would be describing the user's settings, not their cravings.
-//
-// "delivery" and "fast_food" are deliberately absent: both are genuine curated
-// categories (328 and 16 shipped entries), both are offered by Settings'
-// category picker, and both ship display names (catLabelDelivery,
-// catLabelFastFood). The guard here used to drop them, so the single largest
-// curated delivery category could never appear in "Most blocked categories"
-// while the picker one panel away offered it.
-//
-// This is a deny-list of two known bucket spellings rather than a check against
-// the curated vocabulary, on purpose: the Android build counts its own app
-// categories into this same map ("convenience" among them), and a
-// vocabulary-only check would silently delete those on import.
+// `category` strings that are RULE BUCKETS, not curated vocabulary: "fastfood" (the
+// datasets spell it "fast_food") and "custom" (the user's own list). "delivery" and
+// "fast_food" are genuine curated categories and stay allowed. A deny-list, not a
+// vocabulary check, because Android counts its own app categories into this map.
 const RULE_BUCKET_CATEGORIES = new Set(["fastfood", "custom"]);
 
-// Remove the rule-bucket keys the old reader left behind in `blockedByCategory`.
-//
-// Until this change the block page was handed the rule bucket as its category
-// (see findSite), so every fast-food interruption was counted under "fastfood" —
-// a word Settings' category picker does not offer and no dataset carries, which
-// "Most blocked categories" renders as "Fastfood" beside real categories. That
-// map is lifetime-cumulative and never decays, so without this it would outrank
-// every real category for the life of the profile.
-//
-// What this does NOT do matters as much: it removes only those two keys, only
-// from this one map, only when they are present, and it re-derives nothing. The
-// interruptions behind them are still counted — in `stats.interruptions`, in
-// `blockedByDomain` and in `blockedByCountry`, which recorded the same events
-// per brand and per market and were never mislabeled. So no interruption is
-// forgotten; one wrong label is dropped.
-//
-// It is idempotent by construction (after one pass there is nothing to remove,
-// and the corrected reader never writes such a key again), it writes only when
-// it actually removes something, it is safe on missing or malformed input, and
-// it says what it did in the worker log. It runs on the stats chain so it cannot
-// race a concurrent recordBlockedBrand read-modify-write.
-// A one-time repair that every refresh re-checked forever. Once a clean pass has
-// been seen, nothing in this worker generation can reintroduce such a key (the
-// corrected reader never writes one), so the storage read is skipped from then
-// on. A new worker checks once more, which is cheap and keeps this safe against
-// a profile edited by an older build.
+// Remove the rule-bucket keys ("fastfood", "custom") the old reader left in
+// `blockedByCategory`. Only those two keys, only from that map, nothing re-derived:
+// the interruptions stay counted in `stats.interruptions`, `blockedByDomain` and
+// `blockedByCountry`. Idempotent, writes only when it removes something, safe on
+// malformed input, and runs on the stats chain so it cannot race recordBlockedBrand.
+// Once a clean pass is seen nothing in this worker generation can reintroduce such a
+// key, so the read is skipped; a new worker checks once more (older-build profiles).
 let ruleBucketStatsClean = false;
 
 async function pruneRuleBucketCategoryStats() {
@@ -1131,7 +1503,7 @@ async function pruneRuleBucketCategoryStats() {
       return;
     }
 
-    await chrome.storage.local.set({ blockedByCategory: next });
+    await storageSet({ blockedByCategory: next });
     fsLog(`category breakdown repaired — dropped the rule-bucket key(s): ${removed.join(", ")}`);
   });
 }
@@ -1190,7 +1562,7 @@ async function recordBlockedBrand(meta, options) {
       return { ok: true, recorded: false };
     }
 
-    await chrome.storage.local.set(payload);
+    await storageSet(payload);
     return { ok: true, recorded: true };
   });
 }
@@ -1206,7 +1578,7 @@ async function recordAlternativeShown(id, options) {
 
   await ensureMigrated();
   const { recentAlternatives } = await chrome.storage.local.get(["recentAlternatives"]);
-  await chrome.storage.local.set({ recentAlternatives: FitShieldCore.pushRecent(recentAlternatives, id) });
+  await storageSet({ recentAlternatives: FitShieldCore.pushRecent(recentAlternatives, id) });
   return recordEvent("alternativesViewed", opts);
 }
 
@@ -1219,7 +1591,7 @@ async function recordAlternativeDismissed(id, options) {
 
   await ensureMigrated();
   const { dismissedAlternatives } = await chrome.storage.local.get(["dismissedAlternatives"]);
-  await chrome.storage.local.set({
+  await storageSet({
     dismissedAlternatives: FitShieldCore.pushRecent(dismissedAlternatives, id)
   });
   return { ok: true, recorded: true };
@@ -1267,15 +1639,18 @@ async function recordAlternativeSelected(id, options) {
 
   await ensureMigrated();
   const now = Date.now();
-  const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
-  const pending = freshPendingAlternatives(pendingAlternatives, now);
   const cleanId = String(id || "").slice(0, 64);
 
   if (cleanId) {
-    await chrome.storage.local.set({
-      pendingAlternatives: [...pending.filter((item) => item.id !== cleanId), { id: cleanId, at: now }].slice(
-        -MAX_PENDING_ALTERNATIVES
-      )
+    await serialised(async () => {
+      const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+      const pending = freshPendingAlternatives(pendingAlternatives, now);
+
+      await storageSet({
+        pendingAlternatives: [...pending.filter((item) => item.id !== cleanId), { id: cleanId, at: now }].slice(
+          -MAX_PENDING_ALTERNATIVES
+        )
+      });
     });
   }
 
@@ -1289,16 +1664,32 @@ async function markAlternativeMade(id, options) {
     return { ok: true, preview: true };
   }
 
+  // Counted only if this id is still pending, and removed in the same step, so a
+  // repeat or an id that was never chosen cannot inflate the estimate.
+  return (await takePending(id)) ? recordEvent("alternativesMade") : { ok: true, counted: false };
+}
+
+async function takePending(id) {
   await ensureMigrated();
-  const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
-  const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
   const cleanId = String(id || "").slice(0, 64);
 
-  await chrome.storage.local.set({
-    pendingAlternatives: pending.filter((item) => item.id !== cleanId)
-  });
+  return serialised(async () => {
+    const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+    const pending = freshPendingAlternatives(pendingAlternatives, Date.now());
+    const rest = pending.filter((item) => item.id !== cleanId);
 
-  return recordEvent("alternativesMade");
+    await storageSet({ pendingAlternatives: rest });
+    return rest.length !== pending.length;
+  });
+}
+
+// "Not this time" in the popup: forget the pending choice, count nothing.
+async function dismissAlternative(id, options) {
+  if (options && options.preview === true) {
+    return { ok: true, removed: false, preview: true };
+  }
+
+  return { ok: true, removed: await takePending(id) };
 }
 
 // ---------------------------------------------------------------------------
@@ -1313,13 +1704,22 @@ async function grantPass(request) {
   const input = request && typeof request === "object" ? request : {};
   // Read before the first await, so a revoke pressed while this grant is in
   // flight can be told apart from one pressed before it started.
-  const startedAt = Date.now();
+  const generationAtStart = revokeGeneration;
 
   if (input.preview === true) {
     return { ok: true, granted: false, preview: true, destination: "" };
   }
 
-  const settings = await getSettings();
+  // A clock that is not a finite, plausible instant cannot date a pass or a
+  // ledger entry. Refuse (more friction, never a grant that stores nothing).
+  if (!FitShieldCore.isSaneClock(Date.now())) {
+    return { ok: false, granted: false, error: "The device clock is not readable.", reason: "clockError" };
+  }
+
+  // Bumps this call's own clock observation makes: a step it detects is not a
+  // revoke that overtook the grant (the pass is made with the new clock).
+  const own = { bumps: 0 };
+  const settings = await getSettingsObservingClock(own);
   const site = findSite(settings, input.site);
 
   // A site key that does not resolve must NOT fall back to some other brand —
@@ -1371,14 +1771,34 @@ async function grantPass(request) {
   // The list is re-read INSIDE the chain rather than taken from the `settings`
   // snapshot above: that snapshot was read before any awaiting this call did,
   // so appending to it is what lost a concurrent grant in the first place.
+  let supersededByRevoke = false;
+  let limitRefusal = null;
+  let clockRefusal = false;
+
   await queuePassUpdate(async () => {
     // A revoke issued after this grant started outranks it, however the two
     // ended up ordered on the chain.
-    if (lastRevokeAt >= startedAt) {
+    if (revokeGeneration - own.bumps !== generationAtStart) {
+      supersededByRevoke = true;
       return;
     }
 
-    const stored = await chrome.storage.local.get(["passes", "repeatHistory"]);
+    if (!FitShieldCore.isSaneClock(Date.now())) {
+      clockRefusal = true;
+      return;
+    }
+
+    const stored = await chrome.storage.local.get(["passes", "repeatHistory", PASS_LEDGER_KEY]);
+
+    // The opt-in daily limit and cooldown. Decided HERE, on the same chain that
+    // appends to the ledger, so two block pages granting at once cannot both
+    // pass the check. Both settings default to off, which evaluates to ok.
+    const verdict = FitShieldCore.evaluatePassLimit(stored[PASS_LEDGER_KEY], settings, Date.now());
+
+    if (!verdict.ok) {
+      limitRefusal = verdict;
+      return;
+    }
     const tabs = await openTabIds();
     const live = FitShieldCore.activePasses(stored.passes, Date.now(), { openTabIds: tabs });
 
@@ -1394,10 +1814,63 @@ async function grantPass(request) {
           })
         : stored.repeatHistory || {};
 
-    await chrome.storage.local.set({ passes: [...live, pass], repeatHistory });
+    // The ledger is written only when a limit or cooldown is in force: for a
+    // user who never opted in this adds no storage and no record of when they
+    // ordered. Ending a pass early does not touch it, so it never refunds.
+    // The clock high-water mark is seeded in this same write so a later
+    // backward clock step can be detected while the pass lives.
+    // A pending loosening counts too: the limit is still in force until it lands.
+    // A new pass replaces a live one for the same target rather than stacking.
+    const kept = live.filter((p) => !(p.scope === pass.scope && p.target === pass.target && p.tabId === pass.tabId));
+    const limited =
+      settings.passDailyLimit > 0 || settings.passCooldownMinutes > 0 || !!settings.passLimitPending;
+    const grantedAt = Date.now();
+
+    await storageSet(
+      limited
+        ? {
+            passes: [...kept, pass],
+            repeatHistory,
+            [CLOCK_HIGH_WATER_KEY]: grantedAt,
+            [PASS_LEDGER_KEY]: FitShieldCore.appendPassLedger(stored[PASS_LEDGER_KEY], grantedAt)
+          }
+        : { passes: [...kept, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: grantedAt }
+    );
   });
-  await recordEvent("passesUsed");
-  await recordEvent("continued");
+
+  if (clockRefusal) {
+    return { ok: false, granted: false, error: "The device clock is not readable.", reason: "clockError" };
+  }
+
+  if (limitRefusal) {
+    return {
+      ok: false,
+      error:
+        limitRefusal.reason === "daily-limit"
+          ? "The daily pass limit has been reached."
+          : "A pass was granted too recently.",
+      reason: limitRefusal.reason,
+      ...(limitRefusal.reason === "daily-limit"
+        ? { resetsAt: limitRefusal.resetsAt }
+        : { availableAt: limitRefusal.availableAt }),
+      passesLeftToday: limitRefusal.passesLeftToday,
+      nextPassAt: limitRefusal.nextPassAt
+    };
+  }
+
+  // Truthful: a dropped grant is neither reported as granted nor counted.
+  if (supersededByRevoke) {
+    return { ok: false, error: "Passes were ended while this one was being granted.", reason: "revoked" };
+  }
+
+  // The pass is committed: statistics are best-effort and must not turn a live
+  // pass into an error (the user would retry and stack passes).
+  try {
+    await recordEvent("passesUsed");
+    await recordEvent("continued");
+  } catch (error) {
+    fsError("Could not record the pass statistics after granting a pass", error);
+  }
   await queueRefreshBlockingState();
 
   return {
@@ -1421,8 +1894,8 @@ async function revokeAllPasses(options) {
   // On the same chain as grantPass, so a revoke cannot be quietly undone by a
   // grant that was already in flight when the user pressed it. "End all passes"
   // has to mean it.
-  lastRevokeAt = Date.now();
-  await queuePassUpdate(() => chrome.storage.local.set({ passes: [] }));
+  revokeGeneration += 1;
+  await queuePassUpdate(() => storageSet({ passes: [] }));
   await queueRefreshBlockingState();
   return { ok: true };
 }
@@ -1431,17 +1904,235 @@ async function revokeAllPasses(options) {
 // State + diagnostics
 // ---------------------------------------------------------------------------
 
+// What a surface needs to show the pass limit: passesLeftToday (null = no limit
+// set), nextPassAt (epoch ms, 0 = a pass is available now) and passLimitReason
+// ("" | "daily-limit" | "cooldown").
+async function readPassLimitState(settings) {
+  const stored = await chrome.storage.local.get([PASS_LEDGER_KEY]);
+  const verdict = FitShieldCore.evaluatePassLimit(stored[PASS_LEDGER_KEY], settings, Date.now());
+
+  return {
+    passesLeftToday: verdict.passesLeftToday,
+    passesUsedToday: verdict.passesUsedToday,
+    nextPassAt: verdict.nextPassAt,
+    passLimitReason: verdict.ok ? "" : verdict.reason
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Pass limit changes: tighten now, loosen at the next local midnight
+// ---------------------------------------------------------------------------
+// One chain for every write to the limit keys, so a read-time reconcile, a
+// setPassLimits message and an import cannot interleave their read-modify-write.
+let limitChain = Promise.resolve();
+
+function queueLimitUpdate(task) {
+  const next = limitChain.catch(() => {}).then(task);
+  limitChain = next.catch(() => {});
+  return next;
+}
+
+const PASS_LIMIT_KEYS = ["passDailyLimit", "passCooldownMinutes", PASS_LIMIT_ENFORCED_KEY, PASS_LIMIT_PENDING_KEY];
+
+async function writePassLimits(result) {
+  const effective = result.effective;
+  const set = {
+    passDailyLimit: effective.passDailyLimit,
+    passCooldownMinutes: effective.passCooldownMinutes,
+    [PASS_LIMIT_ENFORCED_KEY]: {
+      passDailyLimit: effective.passDailyLimit,
+      passCooldownMinutes: effective.passCooldownMinutes
+    }
+  };
+
+  // Remove pending BEFORE setting limits: a crash never leaves a stale loosening.
+  if (result.pending) {
+    set[PASS_LIMIT_PENDING_KEY] = result.pending;
+  } else {
+    await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
+  }
+
+  await storageSet(set);
+}
+
+// Make storage agree with the limits in force. `raw` is what the caller just
+// read; the work is redone from storage inside the chain. Idempotent.
+async function persistPassLimits(raw) {
+  const first = FitShieldCore.resolvePassLimits({
+    stored: raw,
+    enforced: raw[PASS_LIMIT_ENFORCED_KEY],
+    pending: raw[PASS_LIMIT_PENDING_KEY],
+    now: Date.now()
+  });
+
+  if (!first.changed) {
+    return;
+  }
+
+  await queueLimitUpdate(async () => {
+    const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
+    const result = FitShieldCore.resolvePassLimits({
+      stored: current,
+      enforced: current[PASS_LIMIT_ENFORCED_KEY],
+      pending: current[PASS_LIMIT_PENDING_KEY],
+      now: Date.now()
+    });
+
+    if (result.changed) {
+      await writePassLimits(result);
+    }
+
+    // Keep the caller's snapshot in step with what was just written.
+    raw.passDailyLimit = result.effective.passDailyLimit;
+    raw.passCooldownMinutes = result.effective.passCooldownMinutes;
+    raw[PASS_LIMIT_ENFORCED_KEY] = { ...result.effective };
+
+    if (result.pending) {
+      raw[PASS_LIMIT_PENDING_KEY] = result.pending;
+    } else {
+      delete raw[PASS_LIMIT_PENDING_KEY];
+    }
+  });
+}
+
+// Custom-site and pending-alternative changes are read-modify-write of one array.
+// Done concurrently, two callers read the same list and the later write erased the
+// other's change. The worker runs them on one chain, so they apply in turn.
+let writeChain = Promise.resolve();
+
+function serialised(task) {
+  const next = writeChain.catch(() => {}).then(task);
+  writeChain = next.catch(() => {});
+  return next;
+}
+
+function updateCustomSites(request, change) {
+  const input = request && typeof request === "object" ? request : {};
+
+  if (input.preview === true) {
+    return Promise.resolve({ ok: true, preview: true });
+  }
+
+  const parsed = FitShieldCore.parseCustomDomain(input.domain);
+
+  if (!parsed.domain) {
+    return Promise.resolve({ ok: false, error: parsed.reason === "public-suffix" ? "public-suffix" : "invalid-domain" });
+  }
+
+  return serialised(async () => {
+    await ensureMigrated();
+    const stored = await chrome.storage.local.get(["customSites"]);
+    const sites = FitShieldCore.normalizeCustomSites(stored.customSites);
+    const result = change(sites, parsed.domain);
+
+    if (result.changed) {
+      await storageSet({ customSites: result.sites });
+    }
+
+    return result.error
+      ? { ok: false, error: result.error, customSites: result.sites }
+      : { ok: true, customSites: result.sites, ...(result.existed && { existed: true }) };
+  });
+}
+
+// {domain, enabled:boolean} -> {ok, customSites}; error "not-found" / "invalid-enabled".
+function setCustomSiteEnabled(request) {
+  const enabled = request && request.enabled;
+
+  if (typeof enabled !== "boolean") {
+    return Promise.resolve({ ok: false, error: "invalid-enabled" });
+  }
+
+  return updateCustomSites(request, (sites, domain) => {
+    const site = sites.find((entry) => entry.domain === domain);
+
+    if (!site) return { sites, error: "not-found" };
+
+    const changed = site.enabled !== enabled;
+    return { sites: sites.map((entry) => (entry === site ? { ...entry, enabled } : entry)), changed };
+  });
+}
+
+// {domain} -> {ok, customSites}; an existing site is re-enabled ({existed:true}); error "limit" past the cap.
+function addCustomSite(request) {
+  return updateCustomSites(request, (sites, domain) => {
+    const site = sites.find((entry) => entry.domain === domain);
+
+    if (site) {
+      return { sites: sites.map((entry) => (entry === site ? { ...entry, enabled: true } : entry)), changed: !site.enabled, existed: true };
+    }
+
+    return sites.length >= FitShieldCore.MAX_CUSTOM_SITES
+      ? { sites, error: "limit" }
+      : { sites: [...sites, { domain, enabled: true }], changed: true };
+  });
+}
+
+// {domain} -> {ok, customSites}; removing a site that is not there still succeeds.
+function removeCustomSite(request) {
+  return updateCustomSites(request, (sites, domain) => {
+    const kept = sites.filter((entry) => entry.domain !== domain);
+    return { sites: kept, changed: kept.length !== sites.length };
+  });
+}
+
+/**
+ * setPassLimits {passDailyLimit, passCooldownMinutes}. Values are clamped; a
+ * field that is missing or not a number keeps the value in force. Stricter
+ * values apply at once (and cancel a stale pending change for that field),
+ * looser ones are held in `passLimitPending` until the next local midnight.
+ */
+async function setPassLimits(request) {
+  const input = request && typeof request === "object" ? request : {};
+
+  if (input.preview === true) {
+    return { ok: true, preview: true };
+  }
+
+  await ensureMigrated();
+
+  return queueLimitUpdate(async () => {
+    const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
+    const now = Date.now();
+    const settled = FitShieldCore.resolvePassLimits({
+      stored: current,
+      enforced: current[PASS_LIMIT_ENFORCED_KEY],
+      pending: current[PASS_LIMIT_PENDING_KEY],
+      now
+    });
+    const given = (value) => typeof value === "number" && Number.isFinite(value);
+    const result = FitShieldCore.resolvePassLimits({
+      stored: {
+        passDailyLimit: given(input.passDailyLimit) ? input.passDailyLimit : settled.effective.passDailyLimit,
+        passCooldownMinutes: given(input.passCooldownMinutes)
+          ? input.passCooldownMinutes
+          : settled.effective.passCooldownMinutes
+      },
+      enforced: settled.effective,
+      pending: settled.pending,
+      now,
+      explicit: { limit: given(input.passDailyLimit), cooldown: given(input.passCooldownMinutes) }
+    });
+
+    await writePassLimits(result);
+
+    return { ok: true, effective: result.effective, pending: result.pending };
+  });
+}
+
 async function getBlockState() {
-  const settings = await getSettings();
+  const settings = await getSettingsObservingClock();
   const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
   const passes = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
+  const passLimit = await readPassLimitState(settings);
 
   await expirePendingAlternatives();
 
   return {
     ok: true,
     ...settings,
+    ...passLimit,
     passes,
     scheduleActive: schedule.active,
     scheduleReason: schedule.reason,
@@ -1460,17 +2151,19 @@ async function getBlockState() {
 // getBlockState first, which makes this the one place that reliably runs.
 async function expirePendingAlternatives() {
   try {
-    const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
+    await serialised(async () => {
+      const { pendingAlternatives } = await chrome.storage.local.get(["pendingAlternatives"]);
 
-    if (!Array.isArray(pendingAlternatives) || pendingAlternatives.length === 0) {
-      return;
-    }
+      if (!Array.isArray(pendingAlternatives) || pendingAlternatives.length === 0) {
+        return;
+      }
 
-    const fresh = freshPendingAlternatives(pendingAlternatives, Date.now());
+      const fresh = freshPendingAlternatives(pendingAlternatives, Date.now());
 
-    if (fresh.length !== pendingAlternatives.length) {
-      await chrome.storage.local.set({ pendingAlternatives: fresh });
-    }
+      if (fresh.length !== pendingAlternatives.length) {
+        await storageSet({ pendingAlternatives: fresh });
+      }
+    });
   } catch (error) {
     fsError("Failed to expire pending alternatives", error);
   }
@@ -1482,7 +2175,13 @@ async function getDiagnostics(testDomain) {
   let dynamicRuleCount = null;
   let dynamicRuleError = null;
   try {
-    dynamicRuleCount = (await getDynamicRules()).length;
+    const rules = await withTimeout(getDynamicRules(), DIAGNOSTICS_DEADLINE_MS, "Reading DNR rules");
+    if (getDynamicRules.unreadable) {
+      dynamicRuleError = "Dynamic rules could not be read" +
+        (chrome.runtime.lastError && chrome.runtime.lastError.message ? `: ${chrome.runtime.lastError.message}` : "");
+    } else {
+      dynamicRuleCount = rules.length;
+    }
   } catch (error) {
     dynamicRuleError = String(error && error.message ? error.message : error);
   }
@@ -1513,9 +2212,27 @@ async function getDiagnostics(testDomain) {
       result.test = { input: domain, error: "engine not loaded" };
     } else {
       try {
-        await ensureBlocklistsLoaded();
-        const host = FitShieldBlocklist.normalizeHostname(domain);
-        result.test = { input: domain, host, blocked: FitShieldBlocklist.isBlockedHost(host) };
+        await withTimeout(ensureBlocklistsLoaded(), DIAGNOSTICS_DEADLINE_MS, "Loading blocklists");
+        // A scheme that is not a web one ("file:", "data:", "about:", "javascript:")
+        // or a host that cannot be a domain is an error, never "would open normally".
+        // "host:8080" is a port, not a scheme.
+        const schemeless = /^[a-z][a-z0-9+.-]*:(?!\d|\/\/)/i.test(domain) || /^(?:file|data|blob|about|view-source|chrome|chrome-extension|moz-extension|javascript):/i.test(domain);
+        const host = schemeless ? "" : FitShieldBlocklist.normalizeHostname(domain).replace(/^\*\./, "");
+        const ipLiteral = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.startsWith("[");
+
+        if (!host || ipLiteral || !toUrlFilterHost(host)) {
+          result.test = { input: domain, host, blocked: false, error: ipLiteral ? "ip-address" : "not-a-hostname", reason: "invalid" };
+        } else {
+          const settings = await getSettingsObservingClock();
+          result.test = {
+            input: domain,
+            ...explainHost(settings, host, {
+              now: Date.now(),
+              tabs: await openTabIds(),
+              schedule: FitShieldCore.evaluateSchedule(settings.schedule)
+            })
+          };
+        }
       } catch (error) {
         result.test = { input: domain, error: String(error && error.message ? error.message : error) };
       }
@@ -1537,11 +2254,29 @@ function openExtensionPage(path) {
   }
 }
 
+// Numeric dotted-version compare: 1 / 0 / -1, or null when either side is not
+// a plain dotted-number version. Trailing ".0" parts and leading zeros are equal.
+function compareVersions(a, b) {
+  const parse = (v) => (typeof v === "string" && /^\d{1,9}(\.\d{1,9}){0,5}$/.test(v) ? v.split(".").map(Number) : null);
+  const x = parse(a), y = parse(b);
+  if (!x || !y) return null;
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d > 0 ? 1 : -1;
+  }
+  return 0;
+}
+
 async function showOnboardingOrWhatsNew(reason) {
   const currentVersion = chrome.runtime.getManifest().version;
 
   if (reason === "install") {
-    await chrome.storage.local.set({ lastSeenVersion: currentVersion });
+    // Guarded: a storage failure must never keep the welcome page from opening.
+    try {
+      await storageSet({ lastSeenVersion: currentVersion });
+    } catch (error) {
+      fsError("Failed to stamp lastSeenVersion on install", error);
+    }
     openExtensionPage("welcome.html");
     return;
   }
@@ -1549,16 +2284,35 @@ async function showOnboardingOrWhatsNew(reason) {
   if (reason === "update") {
     const { lastSeenVersion } = await chrome.storage.local.get(["lastSeenVersion"]);
 
-    if (lastSeenVersion !== currentVersion) {
-      await chrome.storage.local.set({ lastSeenVersion: currentVersion });
+    // Show only for a strictly newer version (or an unreadable stamp, once).
+    // A downgrade shows nothing and keeps the higher stamp, so the next real
+    // upgrade is judged against the newest version the user has seen.
+    const order = compareVersions(currentVersion, lastSeenVersion);
+
+    if (order === null ? lastSeenVersion !== currentVersion : order > 0) {
+      await storageSet({ lastSeenVersion: currentVersion });
       openExtensionPage("whats-new.html");
     }
   }
 }
 
 chrome.runtime.onInstalled.addListener(async (details) => {
+  let onboardingRan = false;
+  const onboard = async () => {
+    onboardingRan = true;
+    await showOnboardingOrWhatsNew(details && details.reason);
+  };
   try {
     await ensureMigrated();
+
+    // While the migration has not persisted, stamping the schema or writing
+    // defaulted stats/passes would orphan the legacy counters for good (the v1
+    // step never reruns on a v2 stamp). Leave storage alone; the next start retries.
+    if (migratedFallback || migrationFailed) {
+      fsError("onInstalled seed skipped: the storage migration has not persisted");
+      await queueRefreshBlockingState();
+      return;
+    }
 
     // Seed anything a brand-new profile needs, without overwriting an existing
     // one: every value is read first and only defaulted when absent.
@@ -1570,12 +2324,19 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     // would make the next migration replay steps against data that is already
     // past them. migrateState deliberately leaves a future profile alone; this
     // keeps the install path from undoing that protection.
+    // A newer-schema profile is not ours to rewrite: readSettings drops fields
+    // this build does not know, so seeding would strip them for good.
+    if (FitShieldCore.storedVersion(raw) > FitShieldCore.SCHEMA_VERSION) {
+      await queueRefreshBlockingState();
+      return;
+    }
+
     const schemaVersion = Math.max(
       FitShieldCore.storedVersion(raw),
       FitShieldCore.SCHEMA_VERSION
     );
 
-    await chrome.storage.local.set({
+    await storageSet({
       [FitShieldCore.SCHEMA_KEY]: schemaVersion,
       enabled: settings.enabled,
       timerSeconds: settings.timerSeconds,
@@ -1600,13 +2361,23 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     });
 
     await queueRefreshBlockingState();
-    await showOnboardingOrWhatsNew(details && details.reason);
   } catch (error) {
     fsError("onInstalled setup failed", error);
+  } finally {
+    // Onboarding always runs, whatever failed above. It never writes the schema
+    // or stats, so the "no stamp after a failed migration" rule still holds.
+    if (!onboardingRan) {
+      try {
+        await onboard();
+      } catch (error) {
+        fsError("onInstalled onboarding failed", error);
+      }
+    }
   }
 });
 
 chrome.runtime.onStartup.addListener(() => {
+  verifyInstalledRules = true;
   // A browser restart is exactly when stale passes must disappear:
   // refreshBlockingState re-reads them through activePasses, which drops
   // anything already expired.
@@ -1626,7 +2397,7 @@ chrome.tabs.onRemoved.addListener((tabId) => {
         return null;
       }
 
-      return chrome.storage.local.set({ passes: list.filter((pass) => !pass || pass.tabId !== tabId) });
+      return storageSet({ passes: list.filter((pass) => !pass || pass.tabId !== tabId) });
     })
     .catch((error) => fsError("Failed to clear tab-scoped passes", error));
 });
@@ -1695,7 +2466,7 @@ async function syncLegacySchedule() {
   rebuilt.until = current.until;
 
   if (JSON.stringify(rebuilt) !== JSON.stringify(current)) {
-    await chrome.storage.local.set({ schedule: rebuilt });
+    await storageSet({ schedule: rebuilt });
   }
 }
 
@@ -1716,7 +2487,11 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === PASS_ALARM || alarm.name === SCHEDULE_ALARM) {
+  if (alarm.name === SAFETY_ALARM) {
+    verifyInstalledRules = true;
+  }
+
+  if (alarm.name === PASS_ALARM || alarm.name === SCHEDULE_ALARM || alarm.name === SAFETY_ALARM) {
     queueRefreshBlockingState().catch((error) => {
       fsError(`Failed to refresh after ${alarm.name}`, error);
     });
@@ -1749,13 +2524,18 @@ const HANDLERS = {
   // the one surface reachable without the redirect token, so a handler that
   // ignores it is the one place a page could write.
   revokeAllPasses: (message) => revokeAllPasses(message),
+  setPassLimits: (message) => setPassLimits(message),
+  setCustomSiteEnabled: (message) => setCustomSiteEnabled(message),
+  removeCustomSite: (message) => removeCustomSite(message),
+  addCustomSite: (message) => addCustomSite(message),
   recordInterruption: (message) => recordEvent("interruptions", message),
-  recordLeft: (message) => recordEvent("left", message),
+  recordLeft: (message, sender) => (isRepeatLeft(message, sender) ? { ok: true, duplicate: true } : recordEvent("left", message)),
   recordBlockedBrand: (message) => recordBlockedBrand(message.meta, message),
   recordAlternativeShown: (message) => recordAlternativeShown(message.id, message),
   recordAlternativeSelected: (message) => recordAlternativeSelected(message.id, message),
   recordAlternativeDismissed: (message) => recordAlternativeDismissed(message.id, message),
-  markAlternativeMade: (message) => markAlternativeMade(message.id, message)
+  markAlternativeMade: (message) => markAlternativeMade(message.id, message),
+  dismissAlternative: (message) => dismissAlternative(message.id, message)
   // A "refreshBlocking" handler lived here. Nothing in the product ever sent it
   // — no page, no shim, no shipped script — while it rebuilt every rule and
   // rewrote passes and repeat history on demand. A message handler with no
@@ -1845,8 +2625,13 @@ const WEB_FORGEABLE = new Set([
   "recordAlternativeSelected",
   "recordAlternativeDismissed",
   "markAlternativeMade",
+  "dismissAlternative",
   "grantPass",
-  "revokeAllPasses"
+  "revokeAllPasses",
+  "setPassLimits",
+  "setCustomSiteEnabled",
+  "removeCustomSite",
+  "addCustomSite"
 ]);
 
 /**
@@ -1874,6 +2659,19 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   const handler = message && HANDLERS[message.type];
 
   if (!handler) {
+    return false;
+  }
+
+  // Boot failed because the shared decision layer did not load. Nothing can be
+  // blocked, granted or counted without it, so every request gets the plain
+  // reason; diagnostics additionally gets the boot error, which is what the
+  // diagnostics page shows the user ("run npm run sync / reinstall").
+  if (!FS_DIAG.coreLoaded) {
+    sendResponse(
+      message.type === "getDiagnostics"
+        ? { ok: false, coreLoaded: false, engineLoaded: FS_DIAG.engineLoaded, bootError: FS_DIAG.bootError, error: FS_DIAG.bootError }
+        : { ok: false, error: FS_DIAG.bootError || "FitShield failed to start." }
+    );
     return false;
   }
 

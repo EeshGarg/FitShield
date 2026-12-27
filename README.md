@@ -7,20 +7,20 @@
 
 Being a fatass sucks, here is another tool for your toolbox so you don't stay a fatass.
 
-Welcome to FitShield 1.0 — a browser extension that helps you stay mindful of food delivery and fast-food ordering. Everything runs locally on your device. No accounts, no telemetry, no browsing history collection.
+Welcome to FitShield 1.0.1 — a browser extension that helps you stay mindful of food delivery and fast-food ordering. Everything runs locally on your device. No accounts, no telemetry, no browsing history collection.
 
 
 # Features
 
-1. URL blocking for delivery sites and fast-food sites (2,505 curated brands across 111 markets).
-2. Custom URL blocking.
+1. URL blocking for delivery sites and fast-food sites (2,500 curated brands across 111 markets).
+2. Custom site blocking.
 3. Country & category blocking (block whole groups of brands by where they operate or the food they serve) — 21 curated categories.
 4. Adjustable timer block duration.
 5. Adjustable post-timer access duration.
 6. Scheduled blocking hours (synced to your device's time settings).
 7. At-home recipe suggestions on the block screen — 88 alternatives, 46 full recipes and 42 quick fixes.
 8. Private, on-device stats — blocked visits, estimated money saved, and your most blocked sites, categories, and countries. Only aggregate counts are stored; no URLs or browsing history.
-9. Export & import all your data and settings as one local JSON file (settings, stats, layout, favorites, and preferences).
+9. Export & import your settings as one local JSON file, optionally encrypted with a passphrase (extension and Android), plus a spreadsheet (CSV) export of your stats history and custom sites from the extension.
 10. 83 display languages with a searchable picker.
 11. Full color and theme customization (system / light / dark).
 
@@ -85,7 +85,7 @@ Requires Firefox 140 or newer (142+ on Android), the versions that support the a
 - **Contributing:** see [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to add brands, countries, categories, recipes, and locales, plus validate / build / release steps.
 - **Architecture map:** see [`ARCHITECTURE.md`](ARCHITECTURE.md) — the four separated compartments (`FS Engine/`, `data/`, `extension/`, `android/`), what is source-of-truth vs. generated, and the block-page dependency chain that ties them together.
 - **Extension build & engine linkage:** see [`docs/EXTENSION.md`](docs/EXTENSION.md) — how `extension/` consumes the shared `FS Engine/` (the generated `blocklist.js` bundle), the per-browser manifest derivations, how to build/test/load the unpacked extension, and a runbook for debugging block-page failures.
-- **Android:** see [`docs/ANDROID.md`](docs/ANDROID.md) — FitShield reaches Android two ways: the same extension on **Firefox for Android** (`declarativeNetRequest`, which blocks websites), and the **native Android app (1.0)**, which blocks food-delivery and fast-food *apps* with an **optional, opt-in AccessibilityService** that reads only the foreground package name. The native app does **not** block websites, runs no VPN, requests no `INTERNET` permission, and has no telemetry. The project is under active engineering; maturity criteria are in [`docs/MATURITY.md`](docs/MATURITY.md).
+- **Android:** see [`docs/ANDROID.md`](docs/ANDROID.md) — FitShield reaches Android two ways: the same extension on **Firefox for Android** (`declarativeNetRequest`, which blocks websites), and the **native Android app (1.0.1)**, which blocks food-delivery and fast-food *apps* with an **optional, opt-in AccessibilityService** that reads only the foreground package name. The native app does **not** block websites, runs no VPN, requests no `INTERNET` permission, and has no telemetry. The project is under active engineering; maturity criteria are in [`docs/MATURITY.md`](docs/MATURITY.md).
 - **Release history:** the canonical, per-release notes live in [`changelog/`](changelog/); the roadmap is [`changelog/ROADMAP.md`](changelog/ROADMAP.md).
 - **Validate & build:** `npm test`, `npm run validate`, then `node build.js`. The build is validation-gated — it refuses to package broken datasets, locales, docs, or assets.
 

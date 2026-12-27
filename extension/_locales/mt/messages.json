@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Fittex sit name or URL"
+    "message": "Fittex isem is-sit jew URL"
   },
   "searchButton": {
     "message": "Fittex"
@@ -27,28 +27,28 @@
     "message": "View Imblokkalist"
   },
   "timerDurationLabel": {
-    "message": "Timer duration"
+    "message": "Tul tat-timer"
   },
   "timerDurationHint": {
     "message": "Adjust the countdown before Kompli appears."
   },
   "customSecondsLabel": {
-    "message": "Custom seconds"
+    "message": "Sekondi personalizzati"
   },
   "siteOpenTimeHint": {
-    "message": "Choose how long siti stay open after the timer ends."
+    "message": "Agħżel kemm iddum miftuħa s-siti wara li jintemm it-timer."
   },
   "customMinutesLabel": {
-    "message": "Custom minuti"
+    "message": "Minuti personalizzati"
   },
   "startTimeLabel": {
-    "message": "Start time"
+    "message": "Ħin tal-bidu"
   },
   "endTimeLabel": {
-    "message": "End time"
+    "message": "Ħin tat-tmiem"
   },
   "scheduleDefaultSummary": {
-    "message": "Imblukkar will follow your daily skeda when this is enabled."
+    "message": "Meta jkun attivat, l-imblukkar isegwi l-iskeda ta' kuljum tiegħek."
   },
   "currentScheduleSummary": {
     "message": "Kurrenti skeda: $1."
@@ -72,37 +72,31 @@
     "message": "FitShield imblokkatur"
   },
   "popupMetadataLabel": {
-    "message": "Country & kategorija imblokkaing"
+    "message": "Imblukkar skont pajjiż u kategorija"
   },
   "popupMetadataSubtitle": {
-    "message": "Imblokka whole groups of siti by pajjiż or food kategorija."
+    "message": "Imblokka gruppi sħaħ ta' siti skont il-pajjiż jew il-kategorija tal-ikel."
   },
   "popupDeliveryLabel": {
     "message": "Siti tal-kunsinna"
   },
   "popupDeliveryDefault": {
-    "message": "Delivery ordering domains."
+    "message": "Dominji tal-ordnijiet tal-kunsinna."
   },
   "popupFastFoodLabel": {
     "message": "Siti tal-fast food"
   },
   "popupFastFoodDefault": {
-    "message": "Major chain ordering domains."
+    "message": "Dominji tal-ordnijiet tal-ktajjen ewlenin."
   },
   "popupCustomLabel": {
-    "message": "URLs personalizzati"
+    "message": "Siti personalizzati"
   },
   "popupCustomSubtitle": {
-    "message": "Żid your own siti and disable them individually."
-  },
-  "popupScheduleLabel": {
-    "message": "Imblokka only during skedad hours"
+    "message": "Żid is-siti tiegħek stess u iddiżattivahom individwalment."
   },
   "popupScheduleSubtitle": {
-    "message": "Użaful for meal budgets, late-night ordering, or work hours."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Imblukkar resumes in $1."
+    "message": "Utli għal baġits tal-ikliet, ordnijiet ta' tard bil-lejl, jew sigħat tax-xogħol."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 siti tal-kunsinna enabled."
@@ -114,10 +108,10 @@
     "message": "Mur lura"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the sit. Please try again."
+    "message": "Xi ħaġa marret ħażin meta nfetaħ is-sit. Jekk jogħġbok erġa' pprova."
   },
   "settingsTitle": {
-    "message": "FitShield Settings"
+    "message": "Issettjar ta' FitShield"
   },
   "blockingOptionsHeading": {
     "message": "Imblukkar Options"
@@ -126,7 +120,7 @@
     "message": "Customize Imblokkalist"
   },
   "customizeBlocklistIntro": {
-    "message": "Choose which built-in groups are active, turn individual siti on or off, and add your own domains."
+    "message": "Agħżel liema gruppi integrati huma attivi, qabbad jew itfi siti individwali, u żid id-dominji tiegħek stess."
   },
   "deliverySitesHeading": {
     "message": "Siti tal-kunsinna"
@@ -135,73 +129,70 @@
     "message": "Siti tal-fast food"
   },
   "customUrlsHeading": {
-    "message": "URLs personalizzati"
+    "message": "Siti personalizzati"
   },
   "customUrlsSettingsSubtitle": {
-    "message": "Żid your own domains and disable them individually."
+    "message": "Żid id-dominji tiegħek stess u iddiżattivahom individwalment."
   },
   "showSitesButton": {
-    "message": "Uri Sites"
+    "message": "Uri s-siti"
   },
   "hideSitesButton": {
-    "message": "Aħbi Sites"
+    "message": "Aħbi s-siti"
   },
   "showUrlsButton": {
-    "message": "Uri URLs"
+    "message": "Uri s-siti"
   },
   "hideUrlsButton": {
-    "message": "Aħbi URLs"
+    "message": "Aħbi s-siti"
   },
   "deliveryToggleTitle": {
-    "message": "Ippermetti delivery sit imblokkaing"
+    "message": "Ippermetti l-imblukkar tas-siti tal-kunsinna"
   },
   "fastFoodToggleTitle": {
     "message": "Ippermetti fast food sit imblokkaing"
   },
   "customToggleTitle": {
-    "message": "Ippermetti custom URL imblokkaing"
+    "message": "Ippermetti l-imblukkar tas-siti personalizzati"
   },
   "addCustomUrlLabel": {
-    "message": "Żid a custom imblokkaed URL"
+    "message": "Żid sit personalizzat biex jiġi mblukkat"
   },
   "customNormalizeHint": {
-    "message": "Entries are normalized to domains and imblokkaed across all pages."
+    "message": "Id-dħul jiġi normalizzat għal dominji u mblukkat fuq il-paġni kollha."
   },
   "customEmptyDefault": {
     "message": "Għad m'hemmx siti personalizzati mblukkati. Żid dominju bħal example.com hawn fuq biex tibda timblukkah."
   },
   "customNoMatch": {
-    "message": "No URLs personalizzati match this search."
+    "message": "L-ebda sit personalizzat ma jaqbel ma' din it-tfittxija."
   },
   "emptyDeliverySearch": {
-    "message": "No siti tal-kunsinna match this search."
+    "message": "L-ebda sit tal-kunsinna ma jaqbel ma' din it-tfittxija."
   },
   "emptyFastFoodSearch": {
-    "message": "No siti tal-fast food match this search."
+    "message": "L-ebda sit tal-fast food ma jaqbel ma' din it-tfittxija."
   },
   "noticeMatched": {
-    "message": "$1 $2 matched \"$3\"."
+    "message": "$1 $2 taqbel ma' \"$3\"."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 is already on the imblokkalist, so it has been re-enabled."
+    "message": "$1 diġà qiegħed fis-siti personalizzati tiegħek, għalhekk reġa' ġie attivat."
   },
   "addedToBlocklist": {
-    "message": "$1 was added to the custom imblokkalist."
+    "message": "$1 ġie miżjud mas-siti personalizzati tiegħek."
   },
   "removedFromBlocklist": {
-    "message": "$1 was removed from the custom imblokkalist."
+    "message": "$1 tneħħa mis-siti personalizzati tiegħek."
   },
   "metadataHeading": {
-    "message": "Country & Category Imblukkar"
+    "message": "Imblukkar skont pajjiż u kategorija"
   },
   "metadataIntro": {
-    "message": "Imblokka whole groups of siti by the pajjiż a brand operates in or the kind of food it serves. These imblokkas add to your existing sit and custom-URL imblokkas."
+    "message": "Imblokka gruppi sħaħ ta' siti skont il-pajjiż fejn topera marka jew it-tip ta' ikel li sservi. Dawn l-imblukkar jiżdiedu mal-imblukkar eżistenti tas-siti u tas-siti personalizzati."
   },
   "blockByCountryLabel": {
     "message": "Imblokka skont il-pajjiż"
-  },
-  "blockByCountryHint": {
-    "message": "Fittex by pajjiż name or code, e.g. \"United\" or \"US\". Enabling a pajjiż imblokkas every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Fittex pajjiżi…"
@@ -210,7 +201,7 @@
     "message": "Aċċess rapidu — pajjiżi"
   },
   "countryQuickEmpty": {
-    "message": "Ippermetti a pajjiż from search to pin it here."
+    "message": "Attiva pajjiż mill-fittxija biex tibqa' ppinjat hawn."
   },
   "blockByCategoryLabel": {
     "message": "Imblokka skont il-kategorija"
@@ -225,28 +216,28 @@
     "message": "Aċċess rapidu — kategoriji"
   },
   "categoryQuickEmpty": {
-    "message": "Ippermetti a kategorija from search to pin it here."
+    "message": "Attiva kategorija mill-fittxija biex tibqa' ppinjata hawn."
   },
   "noCountriesMatch": {
-    "message": "No pajjiżi match that search."
+    "message": "L-ebda pajjiż ma jaqbel ma' dik it-tfittxija."
   },
   "noCategoriesMatch": {
-    "message": "No kategoriji match that search."
+    "message": "L-ebda kategorija ma taqbel ma' dik it-tfittxija."
   },
   "languageHeading": {
     "message": "Lingwa"
   },
   "languageSelectLabel": {
-    "message": "Display language"
+    "message": "Lingwa tal-wiri"
   },
   "languageHint": {
-    "message": "Fittex for a language and select it. Choose Sistema default to follow your browser."
+    "message": "Fittex lingwa u agħżilha. Agħżel Predefinit tas-sistema biex issegwi l-brawżer tiegħek."
   },
   "languageSearchPlaceholder": {
     "message": "Fittex lingwi…"
   },
   "currentLanguageHead": {
-    "message": "Kurrenti language"
+    "message": "Il-lingwa preżenti"
   },
   "languageUseButton": {
     "message": "Uża"
@@ -255,7 +246,7 @@
     "message": "Attiv"
   },
   "languageSystem": {
-    "message": "Sistema default"
+    "message": "Predefinit tas-sistema"
   },
   "languageSpanishLatam": {
     "message": "Español (Latinoamérica)"
@@ -270,7 +261,7 @@
     "message": "Imblukkar"
   },
   "mbChipRemoveAria": {
-    "message": "Neħħi $1 from quick access"
+    "message": "Neħħi $1 mill-aċċess rapidu"
   },
   "themeHeading": {
     "message": "Tema"
@@ -279,7 +270,7 @@
     "message": "Irrisettja Tema"
   },
   "systemThemeLabel": {
-    "message": "Sistema theme"
+    "message": "It-tema tas-sistema"
   },
   "themeSystem": {
     "message": "Sistema"
@@ -315,7 +306,7 @@
     "message": "Wisa' tal-popup"
   },
   "supportFooterText": {
-    "message": "If FitShield helped you avoid an unnecessary delivery order, optional support helps keep imblokkalists and docs moving."
+    "message": "Jekk FitShield għenek tevita ordni tal-kunsinna mhux meħtieġa, l-appoġġ fakultattiv jgħin iżomm il-listi tal-imblukkar u d-dokumentazzjoni għaddejjin."
   },
   "bmcAlt": {
     "message": "Buy Me a Coffee"
@@ -326,17 +317,14 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
-    "message": "Esporta data u settings"
+    "message": "Esporta d-data u l-issettjar"
   },
   "importSettingsButton": {
-    "message": "Importa data u settings"
+    "message": "Importa d-data u l-issettjar"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "L-issettjar ġie esportat."
   },
   "blockReasonDomain": {
     "message": "Sit"
@@ -381,7 +369,7 @@
     "message": "Irrisettja l-imblukkar"
   },
   "resetBlockingHint": {
-    "message": "Timers, skeda, swiċċijiet tas-siti, URLs personalizzati, u mblukkar skont pajjiż/kategorija."
+    "message": "Timers, skeda, swiċċijiet tas-siti, siti personalizzati, u mblukkar skont pajjiż/kategorija."
   },
   "resetAppearanceButton": {
     "message": "Irrisettja d-dehra"
@@ -393,7 +381,7 @@
     "message": "Irrisettja għall-fabbrika"
   },
   "factoryResetHint": {
-    "message": "Ħassar kollox u erġa' poġġi FitShield f'installazzjoni ġdida."
+    "message": "Iħassar l-issettjar, l-istatistika u t-tema. Il-limiti jibqgħu fis-seħħ sa nofs il-lejl."
   },
   "confirmCancelButton": {
     "message": "Ikkanċella"
@@ -402,16 +390,16 @@
     "message": "Ikkonferma"
   },
   "confirmResetBlocking": {
-    "message": "Tirrisettja s-settings kollha tal-imblukkar għad-default? It-tema, il-lingwa u l-istatistika jinżammu."
+    "message": "Tirrisettja l-issettjar kollu tal-imblukkar għall-predefinit? It-tema, il-lingwa u l-istatistika jinżammu."
   },
   "confirmResetAppearance": {
-    "message": "Tirrisettja t-tema u d-dehra għall-mod skur default?"
+    "message": "Tirrisettja t-tema u d-dehra għall-mod skur predefinit?"
   },
   "confirmFactoryReset": {
-    "message": "Tirrisettja FitShield għall-fabbrika? Dan iħassar is-settings kollha, is-siti personalizzati u l-istatistika fuq dan it-tagħmir. Ma jistax jitreġġa' lura."
+    "message": "Tirrisettja FitShield għall-fabbrika? Dan iħassar l-issettjar kollu, is-siti personalizzati u l-istatistika fuq dan it-tagħmir. Il-limiti jibqgħu fis-seħħ sa nofs il-lejl. Ma jistax jitreġġa' lura."
   },
   "confirmRemoveCustomSite": {
-    "message": "Tneħħi $1 mil-lista personalizzata tal-imblukkar tiegħek?"
+    "message": "Tneħħi $1 mis-siti personalizzati tiegħek?"
   },
   "resetDoneNotice": {
     "message": "Lest. Qed jerġa' jitgħabba…"
@@ -429,7 +417,7 @@
     "message": "Agħżel il-lingwa tiegħek"
   },
   "welcomeLangBody": {
-    "message": "Dan jissettja l-lingwa għall-popup, l-issettjar u l-iskrin tal-imblukkar ta' FitShield."
+    "message": "Dan jissettja l-lingwa għall-popup, l-issettjar u l-paġna tal-imblukkar ta' FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Agħżel tema"
@@ -438,10 +426,10 @@
     "message": "Tista' tirfina l-kuluri aktar tard fl-Issettjar."
   },
   "welcomeImportBody": {
-    "message": "Ġej minn tagħmir ieħor? Importa fajl tas-settings ta' FitShield biex iġġib kollox. Inkella sempliċement kompli."
+    "message": "Ġej minn tagħmir ieħor? Importa fajl tal-issettjar ta' FitShield biex iġġib kollox. Inkella sempliċement kompli."
   },
   "welcomeImportButton": {
-    "message": "Importa fajl tas-settings"
+    "message": "Importa fajl tal-issettjar"
   },
   "welcomeBack": {
     "message": "Lura"
@@ -528,7 +516,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Ikel Korean"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -612,12 +600,249 @@
     "message": "Ftaħt"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 ġie miżjud, u l-URLs personalizzati ġew attivati biex jiġi mblukkat."
+    "message": "$1 ġie miżjud, u s-siti personalizzati ġew attivati biex jiġi mblukkat."
   },
   "customSiteSaveFailed": {
     "message": "Ma stajniex naħżnu dak is-sit. Il-lista tal-blokk tiegħek ma nbidlitx."
   },
   "customSitesLimitReached": {
     "message": "Laħaqt il-limitu ta' $1 siti personalizzati. Neħħi wieħed biex iżżid ieħor."
+  },
+  "passLimitHeading": {
+    "message": "Limiti tal-passi"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passi kuljum"
+  },
+  "passDailyLimitHelp": {
+    "message": "Kemm-il passi temporanji tista' tieħu kuljum. 0 tfisser l-ebda limitu."
+  },
+  "passCooldownLabel": {
+    "message": "Stennija bejn il-passi (minuti)"
+  },
+  "passCooldownHelp": {
+    "message": "Il-ħin minimu bejn żewġ passi. 0 tfisser l-ebda stennija."
+  },
+  "passesLeftToday": {
+    "message": "Passi li fadal illum: $1 minn $2"
+  },
+  "passLimitReached": {
+    "message": "Użajt il-passi ta' llum. Aktar ikunu disponibbli fil-$1."
+  },
+  "passCooldownActive": {
+    "message": "Il-pass li jmiss ikun disponibbli fil-$1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Użajt il-passi ta' llum."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Il-pass li jmiss għadu mhux disponibbli."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield huwa mixgħul, imma dan huwa barra mis-sigħat skedati tiegħek. Se jibblokka mill-ġdid fit-tieqa skedata li jmiss."
+  },
+  "passLimitLoosenNote": {
+    "message": "It-tela' jew l-għeluq ta' limitu jidħol fis-seħħ f'nofs il-lejl. Limiti aktar stretti japplikaw minnufih."
+  },
+  "passLimitPending": {
+    "message": "Il-limitu iktar laxk tiegħek jidħol fis-seħħ fil-$1."
+  },
+  "saveFailedNotice": {
+    "message": "Ma setgħetx tinħafad din il-bidla. Qed jintwera dak li hu maħfud."
+  },
+  "importNotCarriedTheme": {
+    "message": "Il-kuluri tat-tema tiegħek ma setgħux jinġarru."
+  },
+  "importNotCarriedSchedule": {
+    "message": "L-iskeda tiegħek għandha aktar minn tieqa waħda jew ċerti jiem biss, li din l-app ma tistax issegwi, għalhekk il-imblukkar huwa mixgħul il-jum kollu. Tista' tissettja tieqa ta' kuljum f'Skeda."
+  },
+  "androidUnlockFailed": {
+    "message": "Ma setgħetx tinfetaħ l-app. Erġa' pprova."
+  },
+  "androidAppListShowing": {
+    "message": "Qed juru $1 minn $2. Fittex biex tnaqqas il-lista."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ma setax isalva l-fajl tal-backup. Iċċekkja li t-tniżżil huwa permess f'dan il-brawżer, imbagħad erġa' pprova."
+  },
+  "exportCsvLabel": {
+    "message": "Esporta bħala spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Storja tal-istatistika (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Siti personalizzati (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Biss l-istorja tal-istatistika u siti personalizzati. Uża \"Esporta d-data u l-issettjar\" għal backup sħiħ."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Issejvjat $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ma setax isalva l-fajl tal-spreadsheet. Iċċekkja li t-tniżżil huwa permess f'dan il-brawżer, imbagħad erġa' pprova."
+  },
+  "importCancelledNotice": {
+    "message": "L-importazzjoni ġiet ikkanċellata. Ma nbidel xejn."
+  },
+  "confirmImportBackup": {
+    "message": "Tirrestawra $1 issettings minn dan il-fajl? Jieħdu post dak li hemm f'dan il-profil, u kull pass temporanju attiv u kull mistoqsija «għamiltha?» bla tweġiba se jitneħħew. Dan ma jistax jitreġġa' lura."
+  },
+  "diagValueResponding": {
+    "message": "Qed iwieġeb"
+  },
+  "diagValueNotResponding": {
+    "message": "Ma jwieġebx"
+  },
+  "diagValueLoaded": {
+    "message": "Mgħobbi"
+  },
+  "diagValueMissing": {
+    "message": "Nieqes"
+  },
+  "diagValueNone": {
+    "message": "L-ebda wieħed"
+  },
+  "diagValueError": {
+    "message": "Żball: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Iftaħ il-paġna tal-blokk"
+  },
+  "diagWorkerDown": {
+    "message": "Is-servizz fl-isfond ta' FitShield ma jwieġebx, għalhekk ma qed jiġi bblokkat xejn."
+  },
+  "diagAllGood": {
+    "message": "FitShield huwa installat u jaħdem. Ir-ringieli hawn taħt juru x'qed jagħmel bħalissa."
+  },
+  "diagWorkerDownFix": {
+    "message": "Itfi FitShield u erġa' ixgħelu mill-paġna tal-estensjonijiet tal-brawżer tiegħek. Jekk dan ma jgħinx, erġa' ibda l-brawżer."
+  },
+  "diagEngineDown": {
+    "message": "Parti minn FitShield ma tgħabbietx, għalhekk ma jiġi bblokkat xejn."
+  },
+  "diagDetails": {
+    "message": "Dettalji: $1"
+  },
+  "diagChecking": {
+    "message": "Qed jiġi ċċekkjat…"
+  },
+  "diagNoResult": {
+    "message": "L-ebda riżultat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” kien jiġi interrott — FitShield kien juri l-paġna tal-blokk minflok."
+  },
+  "diagTestOpen": {
+    "message": "“$1” mhuwiex fil-lista tal-blokk — kien jinfetaħ normalment."
+  },
+  "diagCheckFailed": {
+    "message": "Ma setax jiġi ċċekkjat “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Is-servizz fl-isfond ta' FitShield ma weġibx: $1"
+  },
+  "statusBypassActive": {
+    "message": "Il-pass temporanju huwa attiv. L-imblukkar jerġa' jibda wara $1."
+  },
+  "blockByCountryHint": {
+    "message": "Fittex skont l-isem jew il-kodiċi tal-pajjiż, eż. \"United\" jew \"US\". Meta tattiva pajjiż, jiġu mblukkati l-brands kollha attivi fih."
+  },
+  "backupHeading": {
+    "message": "Backup u restawr"
+  },
+  "diagIncomplete": {
+    "message": "FitShield wieġeb, imma d-dijanjostika mhijiex kompluta, għalhekk din il-paġna ma tistax tikkonferma li qed jaħdem. Agħfas Aġġorna biex terġa' tipprova."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ma setgħux jinqraw l-issettjar maħżun tiegħek. Qed jintwerew l-issettjar awtomatiku."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Agħżel passphrase biex tikkripta dan il-backup. FitShield ma jistax jirkuprha. Jekk titlifha, il-backup ma jistax jinfetaħ."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Dan il-backup huwa kriptat. Daħħal il-passphrase tiegħu."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Daħħal passphrase."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Passphrase ħażina, jew il-fajl huwa bil-ħsara. Ma nbidel xejn."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Dak il-backup kriptat huwa bil-ħsara. Ma nbidel xejn."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Dak il-backup kriptat saret minn verżjoni differenti ta' FitShield. Aġġorna FitShield, imbagħad erġa' pprova."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Il-kriptaġġ mhuwiex disponibbli hawn."
+  },
+  "backupEncryptToggle": {
+    "message": "Ikkripta dan il-backup b'passphrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Ikkonferma l-passphrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Iż-żewġ passphrases ma jaqblux."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Dik il-passphrase fiha karattru li ma jistax jiġi kodifikat. Uża passphrase differenti."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Mhux irreġistrat fuq dan l-apparat"
+  },
+  "androidRecapCopy": {
+    "message": "Ikkopja s-sommarju"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Ma setgħetx tinkopja r-rikapitulazzjoni. Agħżel iċ-ċifri ta' hawn fuq u kopjahom."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” hija fuq il-lista tal-blokk tiegħek stess, għalhekk FitShield juri l-paġna tal-blokk."
+  },
+  "diagReasonOff": {
+    "message": "“$1” hija fuq il-lista tal-blokk, iżda FitShield huwa mitfi, għalhekk tinfetaħ normalment."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” hija fuq il-lista tal-blokk, iżda hija barra mill-ħinijiet tal-blokk tiegħek, għalhekk tinfetaħ normalment."
+  },
+  "diagReasonPass": {
+    "message": "“$1” għandha pass temporanju sa $2, għalhekk tinfetaħ normalment sa dakinhar."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” għandha pass temporanju, għalhekk tinfetaħ normalment sakemm idum il-pass."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” hija fuq il-lista tal-blokk, iżda l-grupp kollu tagħha huwa mitfi fl-Issettjar, għalhekk tinfetaħ normalment."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” hija fuq il-lista tal-blokk, iżda int tfejt dak is-sit, għalhekk tinfetaħ normalment."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” mhix indirizz ta' websajt. Ipprova isem bħal example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” huwa indirizz IP. FitShield jimblokka s-siti skont l-isem, mhux skont l-indirizz IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Dik hija tmiem sħiħ ta' dominju bħal “.com”, li jimblokka wisq. Daħħal sit speċifiku bħal example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "L-ogħla spiża li FitShield iżomm hija $1, għalhekk dak hu l-ammont li ġie maħżun."
+  },
+  "scheduleWindowDays": {
+    "message": "Tieqa $1: jiem"
+  },
+  "scheduleWindowStart": {
+    "message": "Tieqa $1: ħin tal-bidu"
+  },
+  "scheduleWindowEnd": {
+    "message": "Tieqa $1: ħin tat-tmiem"
   }
 }

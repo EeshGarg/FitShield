@@ -27,7 +27,7 @@
     "message": "Mbusak"
   },
   "viewBlocklistButton": {
-    "message": "Ndeleng Blocklist"
+    "message": "Delok daftar blokir"
   },
   "timerDurationLabel": {
     "message": "Durasi wektu"
@@ -102,7 +102,7 @@
     "message": "Domain pesenan chain utama."
   },
   "popupCustomLabel": {
-    "message": "URL khusus"
+    "message": "Situs khusus"
   },
   "popupCustomSubtitle": {
     "message": "Tambahake situs sampeyan dhewe lan mateni dhewe-dhewe."
@@ -138,7 +138,7 @@
     "message": "Pilihan pamblokiran"
   },
   "customizeBlocklistHeading": {
-    "message": "Kustomisasi Blocklist"
+    "message": "Atur daftar blokir"
   },
   "customizeBlocklistIntro": {
     "message": "Pilih klompok sing wis dibangun sing aktif, nguripake utawa mateni situs individu, lan tambahake domain sampeyan dhewe."
@@ -147,25 +147,25 @@
     "message": "Situs Pangiriman"
   },
   "fastFoodSitesHeading": {
-    "message": "Situs Fast Food"
+    "message": "Situs panganan cepet"
   },
   "customUrlsHeading": {
-    "message": "URL khusus"
+    "message": "Situs khusus"
   },
   "customUrlsSettingsSubtitle": {
     "message": "Tambah domain sampeyan dhewe lan mateni siji-sijine."
   },
   "showSitesButton": {
-    "message": "Tampilake Sites"
+    "message": "Tampilake situs"
   },
   "hideSitesButton": {
-    "message": "Singidaken Situs"
+    "message": "Singidaken situs"
   },
   "showUrlsButton": {
-    "message": "Tampilake URL"
+    "message": "Tampilake situs"
   },
   "hideUrlsButton": {
-    "message": "Singidaken URL"
+    "message": "Singidaken situs"
   },
   "deliveryToggleTitle": {
     "message": "Aktifake pamblokiran situs pangiriman"
@@ -174,10 +174,10 @@
     "message": "Aktifake pamblokiran situs panganan cepet"
   },
   "customToggleTitle": {
-    "message": "Aktifake pamblokiran URL khusus"
+    "message": "Aktifake pamblokiran situs khusus"
   },
   "addCustomUrlLabel": {
-    "message": "Tambah URL sing diblokir khusus"
+    "message": "Tambah situs khusus sing arep diblokir"
   },
   "customSitePlaceholder": {
     "message": "example.com utawa https://example.com"
@@ -189,7 +189,7 @@
     "message": "Durung ana situs khusus sing diblokir. Tambahake domain kaya example.com ing ndhuwur kanggo miwiti mblokir."
   },
   "customNoMatch": {
-    "message": "Ora ana URL khusus sing cocog karo panelusuran iki."
+    "message": "Ora ana situs khusus sing cocog karo panelusuran iki."
   },
   "emptyDeliverySearch": {
     "message": "Ora ana situs pangiriman sing cocog karo panelusuran iki."
@@ -204,19 +204,19 @@
     "message": "URL kasebut durung katon valid. Coba domain kaya example.com."
   },
   "alreadyOnBlocklist": {
-    "message": "$1 wis ana ing dhaptar blokir, mula wis diaktifake maneh."
+    "message": "$1 wis ana ing situs khusus sampeyan, mula diaktifake maneh."
   },
   "addedToBlocklist": {
-    "message": "$1 ditambahake menyang dhaptar blokir khusus."
+    "message": "$1 wis ditambahake menyang situs khusus sampeyan."
   },
   "removedFromBlocklist": {
-    "message": "$1 dibusak saka dhaptar blokir khusus."
+    "message": "$1 wis dibusak saka situs khusus sampeyan."
   },
   "metadataHeading": {
     "message": "Pamblokiran Negara & Kategori"
   },
   "metadataIntro": {
-    "message": "Blokir kabeh klompok situs miturut negara sing dioperasikake merek utawa jinis panganan sing disedhiyakake. Pamblokiran iki nambah menyang situs sing wis ana lan pamblokiran URL khusus."
+    "message": "Blokir kabeh klompok situs miturut negara sing dioperasikake merek utawa jinis panganan sing disedhiyakake. Pamblokiran iki nambah menyang situs sing wis ana lan pamblokiran situs khusus."
   },
   "blockByCountryLabel": {
     "message": "Blok miturut negara"
@@ -264,7 +264,7 @@
     "message": "Basa tampilan"
   },
   "languageHint": {
-    "message": "Telusuri basa lan pilih. Pilih System default kanggo ngetutake browser sampeyan."
+    "message": "Telusuri basa lan pilih. Pilih Sistem standar kanggo ngetutake browser sampeyan."
   },
   "languageSearchPlaceholder": {
     "message": "Telusuri basa…"
@@ -584,9 +584,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ekspor data lan setelan"
   },
@@ -594,7 +591,7 @@
     "message": "Impor data lan setelan"
   },
   "exportSuccessNotice": {
-    "message": "Settings exported."
+    "message": "Setelan wis diekspor."
   },
   "blockReasonDomain": {
     "message": "Situs"
@@ -639,7 +636,7 @@
     "message": "Reset pamblokiran"
   },
   "resetBlockingHint": {
-    "message": "Timer, jadwal, ganti situs, URL khusus, lan blokir negara/kategori."
+    "message": "Timer, jadwal, ganti situs, situs khusus, lan blokir negara/kategori."
   },
   "resetAppearanceButton": {
     "message": "Reset tampilan"
@@ -651,7 +648,7 @@
     "message": "Reset pabrik"
   },
   "factoryResetHint": {
-    "message": "Busak kabeh lan balekake FitShield kaya nembe diinstal."
+    "message": "Mbusak setelan, statistik, lan tema. Wates tetep ditrapake nganti tengah wengi."
   },
   "confirmCancelButton": {
     "message": "Batal"
@@ -666,10 +663,10 @@
     "message": "Reset tema lan tampilan menyang mode peteng gawan?"
   },
   "confirmFactoryReset": {
-    "message": "Reset pabrik FitShield? Iki mbusak kabeh setelan, situs khusus, lan statistik ing piranti iki. Ora bisa dibatalake."
+    "message": "Reset pabrik FitShield? Iki mbusak kabeh setelan, situs khusus, lan statistik ing piranti iki. Wates tetep ditrapake nganti tengah wengi. Ora bisa dibatalake."
   },
   "confirmRemoveCustomSite": {
-    "message": "Busak $1 saka dhaptar blokir khususmu?"
+    "message": "Busak $1 saka situs khusus sampeyan?"
   },
   "resetDoneNotice": {
     "message": "Rampung. Mbukak maneh…"
@@ -687,7 +684,7 @@
     "message": "Pilih basamu"
   },
   "welcomeLangBody": {
-    "message": "Iki nyetel basa kanggo popup, setelan, lan layar blokir FitShield."
+    "message": "Iki nyetel basa kanggo popup, setelan, lan kaca blokir FitShield."
   },
   "welcomeThemeTitle": {
     "message": "Pilih tema"
@@ -696,10 +693,10 @@
     "message": "Sampeyan bisa nyetel werna mengko ing Setelan."
   },
   "welcomeImportBody": {
-    "message": "Pindhah saka piranti liya? Impor file setelan FitShield kanggo nggawa kabeh. Yen ora, terusake wae."
+    "message": "Pindhah saka piranti liya? Impor berkas setelan FitShield kanggo nggawa kabeh. Yen ora, terusake wae."
   },
   "welcomeImportButton": {
-    "message": "Impor file setelan"
+    "message": "Impor berkas setelan"
   },
   "welcomeBack": {
     "message": "Bali"
@@ -786,7 +783,7 @@
     "message": "Smoothie"
   },
   "catLabelKoreanFood": {
-    "message": "Korean Food"
+    "message": "Panganan Korea"
   },
   "catLabelFastCasual": {
     "message": "Fast Casual"
@@ -825,12 +822,243 @@
     "message": "Resep"
   },
   "quickAddEnabledCategory": {
-    "message": "$1 wis ditambahake, lan URL Kustom diaktifake supaya diblokir."
+    "message": "$1 wis ditambahake, lan Situs Khusus diaktifake supaya diblokir."
   },
   "customSiteSaveFailed": {
     "message": "Situs kuwi ora bisa disimpen. Dhaptar blokir sampeyan ora owah."
   },
   "customSitesLimitReached": {
     "message": "Sampeyan wis tekan wates $1 situs kustom. Busak siji kanggo nambah liyane."
+  },
+  "passLimitHeading": {
+    "message": "Wates pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass saben dina"
+  },
+  "passDailyLimitHelp": {
+    "message": "Pira pass sementara sing bisa sampeyan jupuk saben dina. 0 tegese tanpa wates."
+  },
+  "passCooldownLabel": {
+    "message": "Ngenteni antarane pass (menit)"
+  },
+  "passCooldownHelp": {
+    "message": "Wektu paling sethithik antarane rong pass. 0 tegese tanpa ngenteni."
+  },
+  "passesLeftToday": {
+    "message": "Sisa pass dina iki: $1 saka $2"
+  },
+  "passLimitReached": {
+    "message": "Sampeyan wis nggunakake pass dina iki. Liyane kasedhiya jam $1."
+  },
+  "passCooldownActive": {
+    "message": "Pass sabanjure kasedhiya jam $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Sampeyan wis nggunakake pass dina iki."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pass sabanjure durung kasedhiya."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield aktif, nanging saiki ana ing njaba jam sing dijadwalake. FitShield bakal mblokir maneh ing jadwal sabanjure."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ngunggahake utawa mateni wates bakal ditrapake nalika tengah wengi. Wates sing luwih ketat ditrapake saiki uga."
+  },
+  "passLimitPending": {
+    "message": "Wates sing luwih longgar bakal ditrapake jam $1."
+  },
+  "saveFailedNotice": {
+    "message": "Owah-owahan kuwi ora bisa disimpen. Nampilake apa sing wis disimpen."
+  },
+  "importNotCarriedTheme": {
+    "message": "Warna tema sampeyan ora bisa digawa."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadwal sampeyan duwe luwih saka siji jendhela utawa mung sawetara dina, sing ora bisa dituruti aplikasi iki, mula pamblokiran aktif sedina muput. Sampeyan bisa nyetel jendhela saben dina ing Jadwal."
+  },
+  "androidUnlockFailed": {
+    "message": "Ora bisa mbukak aplikasi. Cobanen maneh."
+  },
+  "androidAppListShowing": {
+    "message": "Nuduhake $1 saka $2. Golek kanggo nyempitake dhaptar."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield ora bisa nyimpen berkas serep. Priksa manawa unduhan diidini ing browser iki, banjur coba maneh."
+  },
+  "exportCsvLabel": {
+    "message": "Ekspor minangka spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Riwayat statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Situs khusus (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Mung riwayat statistik lan situs khusus. Gunakake \"Ekspor data lan setelan\" kanggo serep lengkap."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 wis disimpen."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield ora bisa nyimpen berkas spreadsheet. Priksa manawa unduhan diidini ing browser iki, banjur coba maneh."
+  },
+  "importCancelledNotice": {
+    "message": "Impor dibatalake. Ora ana sing diowahi."
+  },
+  "confirmImportBackup": {
+    "message": "Pulihake $1 setelan saka berkas iki? Setelan kuwi bakal ngganti sing ana ing profil iki, lan sembarang pass sementara sing aktif lan pitakon «apa kowe nggawe?» sing durung dijawab bakal dibusak. Iki ora bisa dibatalake."
+  },
+  "diagValueResponding": {
+    "message": "Mangsuli"
+  },
+  "diagValueNotResponding": {
+    "message": "Ora mangsuli"
+  },
+  "diagValueLoaded": {
+    "message": "Wis dimuat"
+  },
+  "diagValueMissing": {
+    "message": "Ilang"
+  },
+  "diagValueNone": {
+    "message": "Ora ana"
+  },
+  "diagValueError": {
+    "message": "Kasalahan: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Bukak kaca blokir"
+  },
+  "diagWorkerDown": {
+    "message": "Layanan latar mburi FitShield ora mangsuli, dadi ora ana sing diblokir."
+  },
+  "diagAllGood": {
+    "message": "FitShield wis dipasang lan mlaku. Baris ing ngisor nuduhake apa sing lagi ditindakake."
+  },
+  "diagWorkerDownFix": {
+    "message": "Pateni FitShield banjur urupake maneh saka kaca ekstensi browser. Yen ora mbantu, miwiti maneh browser."
+  },
+  "diagEngineDown": {
+    "message": "Sapérangan FitShield ora kamuat, dadi ora ana sing bakal diblokir."
+  },
+  "diagDetails": {
+    "message": "Rincian: $1"
+  },
+  "diagChecking": {
+    "message": "Lagi mriksa…"
+  },
+  "diagNoResult": {
+    "message": "Ora ana asil."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” bakal diselani — FitShield bakal nuduhake kaca blokir kanggo gantine."
+  },
+  "diagTestOpen": {
+    "message": "“$1” ora ana ing dhaptar blokir — bakal dibukak kaya biasane."
+  },
+  "diagCheckFailed": {
+    "message": "Ora bisa mriksa “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Layanan latar mburi FitShield ora mangsuli: $1"
+  },
+  "backupHeading": {
+    "message": "Serep lan pemulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield wis mangsuli, nanging diagnostike ora lengkap, dadi kaca iki ora bisa mesthekake yen FitShield mlaku. Pencet Segerake kanggo nyoba maneh."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ora bisa maca setelan sing disimpen. Nuduhake setelan standar."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frasa sandi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pilih frasa sandi kanggo ngenkripsi serep iki. FitShield ora bisa mulihake. Yen ilang, serep ora bisa dibukak."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Serep iki wis dienkripsi. Lebokna frasa sandine."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Lebokna frasa sandi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frasa sandi salah, utawa berkas rusak. Ora ana sing diowahi."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Serep sing dienkripsi iku rusak. Ora ana sing diowahi."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Serep sing dienkripsi iku digawe dening versi FitShield liyane. Nganyari FitShield, banjur coba maneh."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Enkripsi ora kasedhiya ing kene."
+  },
+  "backupEncryptToggle": {
+    "message": "Enkripsi serep iki nganggo frasa sandi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmasi frasa sandi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Rong frasa sandi ora padha."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa sandi iku ngemot karakter sing ora bisa dienkode. Gunakna frasa sandi liyane."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ora kacathet ing piranti iki"
+  },
+  "androidRecapCopy": {
+    "message": "Salin ringkesan"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Rekap ora bisa disalin. Pilih angka ing ndhuwur terus salinen."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” ana ing dhaptar blokir sampeyan dhewe, dadi FitShield bakal nuduhake kaca blokir."
+  },
+  "diagReasonOff": {
+    "message": "“$1” ana ing dhaptar blokir, nanging FitShield dipateni, dadi bakal dibukak kaya biasane."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” ana ing dhaptar blokir, nanging ana ing njaba jam pamblokiran sampeyan, dadi bakal dibukak kaya biasane."
+  },
+  "diagReasonPass": {
+    "message": "“$1” duwe pass sementara nganti $2, dadi nganti wektu iku bakal dibukak kaya biasane."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” duwe pass sementara, dadi salawase pass kuwi isih ana, bakal dibukak kaya biasane."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” ana ing dhaptar blokir, nanging sakabehe grupe dipateni ing Setelan, dadi bakal dibukak kaya biasane."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” ana ing dhaptar blokir, nanging sampeyan wis mateni situs iku, dadi bakal dibukak kaya biasane."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” udu alamat situs web. Cobanen jeneng kaya example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” iku alamat IP. FitShield mblokir situs adhedhasar jeneng, ora adhedhasar alamat IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Iku kabeh pungkasan domain kaya “.com”, sing bakal mblokir kakehan. Lebokna situs tartamtu kaya example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Biaya paling dhuwur sing disimpen FitShield yaiku $1, dadi kuwi sing disimpen."
+  },
+  "scheduleWindowDays": {
+    "message": "Jendhela $1: dina"
+  },
+  "scheduleWindowStart": {
+    "message": "Jendhela $1: wektu miwiti"
+  },
+  "scheduleWindowEnd": {
+    "message": "Jendhela $1: wektu rampung"
   }
 }
