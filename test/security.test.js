@@ -16,6 +16,8 @@ const ROOT = path.join(__dirname, "..");
 const EXT = path.join(ROOT, "extension");
 const build = require("../build.js");
 const core = require("../extension/fitshield-core.js");
+const { stripComments } = require("./helpers/strip-comments");
+const { sentTypes } = require("./helpers/message-senders");
 
 // Every hand-authored .js the build ships, as [name, source].
 const shipped = build.FILES.map(([src, dest]) => [String(dest), src])
@@ -114,7 +116,9 @@ const EXTERNAL_URL_ALLOWLIST = [
 function externalUrlOffenders(files, allowed) {
   const offenders = [];
 
-  files.forEach(([name, source]) => {
+  files.forEach(([name, raw]) => {
+    // Judge code, not prose: a URL in a JS comment is not a reference.
+    const source = name.endsWith(".js") ? stripComments(raw) : raw;
     for (const match of source.matchAll(/(?:https?:|mailto:)[^\s"'`)]+/g)) {
       const url = match[0];
 
@@ -144,7 +148,7 @@ test("the only external URLs are ones the user chooses to open", () => {
 // housekeeping — it is a standing permission for something nobody is watching
 // for any more, and the four removed above had been exactly that.
 test("every allowlisted external URL is one the runtime actually uses", () => {
-  const corpus = [...shipped, ...shippedHtml].map(([, source]) => source).join("\n");
+  const corpus = [...shipped.map(([, source]) => stripComments(source)), ...shippedHtml.map(([, source]) => source)].join("\n");
 
   const dead = EXTERNAL_URL_ALLOWLIST.filter((prefix) => !corpus.includes(prefix));
 
@@ -615,12 +619,16 @@ test("no message handler exists that no FitShield surface sends", () => {
   // not: it rebuilt every rule and rewrote passes and repeat history on demand,
   // reachable from the one FitShield page a website can cause to load, and no
   // page, shim or script anywhere sent it.
-  const senders = shipped
+  // A type counts only when it appears as a real message (test/helpers/
+  // message-senders.js), not as any string that happens to match, such as a DOM
+  // id.
+  const sent = new Set();
+  shipped
     .filter(([name]) => name !== "background.js")
-    .map(([, text]) => text)
-    .join("\n");
+    .forEach(([, text]) => sentTypes(text).forEach((type) => sent.add(type)));
+  shippedHtml.forEach(([, text]) => sentTypes(text, { html: true }).forEach((type) => sent.add(type)));
 
-  const orphans = handlers.filter((type) => !senders.includes(`"${type}"`));
+  const orphans = handlers.filter((type) => !sent.has(type));
   assert.deepEqual(orphans, [], `message handlers nothing sends: ${orphans.join(", ")}`);
 });
 

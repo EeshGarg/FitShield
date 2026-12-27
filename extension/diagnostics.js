@@ -60,6 +60,29 @@ function tOr(key, fallback, subs) {
   return value === key ? fill(fallback, subs) : value;
 }
 
+/**
+ * Time of day the pass ends, in the language pinned in FitShield (like popup.js
+ * and warning.js), else the browser's. "" when the expiry is missing, not a
+ * number, or already past, so the caller can use a sentence without a time.
+ */
+function passEndText(expiresAt) {
+  const ms = Number(expiresAt);
+  if (!expiresAt || !Number.isFinite(ms) || ms <= Date.now()) {
+    return "";
+  }
+  const when = new Date(ms);
+  if (Number.isNaN(when.getTime())) {
+    return "";
+  }
+  const options = { hour: "numeric", minute: "2-digit" };
+  try {
+    const language = String(FitShieldI18n.getLanguage() || "").replace(/_/g, "-");
+    return when.toLocaleTimeString(language || [], options);
+  } catch (error) {
+    return when.toLocaleTimeString([], options);
+  }
+}
+
 const el = (id) => document.getElementById(id);
 
 function setText(id, text, cls) {
@@ -180,6 +203,36 @@ function renderError(error) {
   setText("v-sw", tOr("diagValueNotResponding", "Not responding"), "bad");
 }
 
+// Only a page of this extension may be linked from here; anything else in the
+// answer (a script URL, a web page, another extension) renders no link.
+function ownPageUrl(value) {
+  try {
+    if (typeof value !== "string" || !value) {
+      return "";
+    }
+    const api = typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getURL
+      ? chrome
+      : (typeof browser !== "undefined" && browser.runtime && browser.runtime.getURL ? browser : null);
+    if (!api) {
+      return "";
+    }
+    // Non-special schemes (chrome-extension:, moz-extension:) have an opaque
+    // origin in URL, so compare the "scheme://id/" prefix the shim hands out.
+    const base = String(api.runtime.getURL(""));
+    if (!/^[a-z][a-z0-9+.-]*:\/\/[^/?#@]+\/$/i.test(base) || /^https?:/i.test(base)) {
+      return "";
+    }
+    return value.startsWith(base) && new URL(value).href.startsWith(base) ? value : "";
+  } catch (error) {
+    return "";
+  }
+}
+
+// Worker text is shown only when it really is text.
+function textOnly(value) {
+  return typeof value === "string" ? value : "";
+}
+
 function render(d) {
   if (!d || !d.ok) {
     // A worker that answered with a failure has something to quote; one that
@@ -194,11 +247,20 @@ function render(d) {
 
   // The worker responded, so it is registered and alive.
   setText("v-sw", tOr("diagValueResponding", "Responding"), "ok");
-  setText("v-manifest", `${d.manifestName || "FitShield"} v${d.manifestVersion}`);
+  const manifestName = textOnly(d.manifestName);
+  const hasVersion = typeof d.manifestVersion === "string" && d.manifestVersion !== "";
+  setText(
+    "v-manifest",
+    hasVersion ? `${manifestName || "FitShield"} v${d.manifestVersion}` : "—",
+    hasVersion ? "" : "warn"
+  );
 
   // Whether this snapshot is allowed to claim "everything is fine". Collected as
   // it is read and answered once, at the end of render().
   let healthy = true;
+  // "Good" is only painted for a snapshot that carries a version and a finite
+  // rule count; a partial answer is an honest "incomplete", never green.
+  let incomplete = !hasVersion;
 
   if (d.engineLoaded) {
     setText("v-engine", tOr("diagValueLoaded", "Loaded"), "ok");
@@ -217,9 +279,10 @@ function render(d) {
   const blockUrlNode = el("v-blockurl");
   blockUrlNode.className = "value";
   blockUrlNode.replaceChildren();
-  if (d.blockPageUrl) {
+  const blockUrl = ownPageUrl(d.blockPageUrl);
+  if (blockUrl) {
     const link = document.createElement("a");
-    link.href = d.blockPageUrl;
+    link.href = blockUrl;
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = tOr("diagOpenBlockPage", "Open the block page");
@@ -242,18 +305,25 @@ function render(d) {
 
   if (d.dynamicRuleError) {
     healthy = false;
-    setText("v-rules", tOr("diagValueError", "Error: $1", [String(d.dynamicRuleError)]), "bad");
+    const ruleError = textOnly(d.dynamicRuleError);
+    setText("v-rules", ruleError ? tOr("diagValueError", "Error: $1", [ruleError]) : "—", "bad");
   } else {
-    const rules = Number(d.dynamicRuleCount);
+    const rules = typeof d.dynamicRuleCount === "number" ? d.dynamicRuleCount : NaN;
+    if (!Number.isFinite(rules)) {
+      incomplete = true;
+    }
     setText("v-rules", Number.isFinite(rules) ? String(rules) : "—", rules > 0 ? "ok" : "warn");
   }
 
-  setText("v-decision", d.lastDecision || "—", (d.lastDecision || "").startsWith("active") ? "ok" : "");
+  const decision = typeof d.lastDecision === "string" ? d.lastDecision : "";
+  setText("v-decision", decision || "—", decision.startsWith("active") ? "ok" : "");
 
   if (d.lastError && d.lastError.message) {
     healthy = false;
-    const detail = d.lastError.detail ? ` (${d.lastError.detail})` : "";
-    setText("v-error", d.lastError.message + detail, "bad");
+    const message = textOnly(d.lastError.message);
+    const detailText = textOnly(d.lastError.detail);
+    const detail = detailText ? ` (${detailText})` : "";
+    setText("v-error", message ? message + detail : "—", "bad");
   } else {
     setText("v-error", tOr("diagValueNone", "None"), "ok");
   }
@@ -279,7 +349,9 @@ function render(d) {
    * paths above have already spoken, and the remaining cases are marked on the
    * individual rows. Silence is never used to mean "fine".
    */
-  if (healthy) {
+  if (healthy && incomplete) {
+    showBanner("warn", tOr("diagIncomplete", "FitShield answered, but the diagnostics are incomplete, so this page cannot confirm it is working. Press Refresh to try again."), recoveryAdvice());
+  } else if (healthy) {
     showBanner(
       "good",
       tOr(
@@ -290,16 +362,35 @@ function render(d) {
   }
 }
 
+let refreshSeq = 0;
+
 async function refresh() {
+  const seq = ++refreshSeq;
+  let d;
   try {
-    const d = await ask({ type: "getDiagnostics" });
+    d = await ask({ type: "getDiagnostics" });
+  } catch (error) {
+    if (seq === refreshSeq) {
+      renderError(error);
+    }
+    return;
+  }
+  if (seq !== refreshSeq) {
+    return;
+  }
+  // A fault while drawing an answer that DID arrive is a page fault, never a
+  // worker outage.
+  try {
     render(d);
   } catch (error) {
-    renderError(error);
+    showBanner("warn", tOr("diagNoResult", "No result."), recoveryAdvice());
   }
 }
 
+let testSeq = 0;
+
 async function testDomain() {
+  const seq = ++testSeq;
   const input = el("domain").value.trim();
   const out = el("test-result");
   if (!input) {
@@ -310,40 +401,56 @@ async function testDomain() {
   out.className = "test-result";
   try {
     const d = await ask({ type: "getDiagnostics", domain: input });
+    if (seq !== testSeq) {
+      return;
+    }
     const test = d && d.test;
     if (!test) {
       out.textContent = tOr("diagNoResult", "No result.");
       return;
     }
     if (test.error) {
-      out.textContent = tOr("diagCheckFailed", "Could not check “$1”: $2", [test.input, test.error]);
+      const sentence = test.error === "ip-address"
+        ? tOr("diagErrorIpAddress", "“$1” is an IP address. FitShield blocks sites by name, not by IP address.", [test.input])
+        : test.error === "not-a-hostname"
+          ? tOr("diagErrorNotHostname", "“$1” is not a website address. Try a name like example.com.", [test.input])
+          : tOr("diagCheckFailed", "Could not check “$1”: $2", [test.input, test.error]);
+      out.textContent = sentence;
       out.className = "test-result bad";
       return;
     }
-    if (test.blocked) {
-      writeResult(
-        out,
-        "✓",
-        tOr(
-          "diagTestBlocked",
-          "“$1” would be interrupted — FitShield would show the block page instead.",
-          [test.host]
-        )
-      );
-      out.className = "test-result ok";
+    const host = test.host;
+    const when = passEndText(test.passExpiresAt);
+    const reason = test.reason || (test.blocked ? "brand" : "not-listed");
+    const mark = test.blocked ? "✓" : "✕";
+    let sentence;
+
+    if (reason === "custom") {
+      sentence = tOr("diagReasonCustom", "“$1” is on your own blocklist, so FitShield would show the block page.", [host]);
+    } else if (reason === "brand") {
+      sentence = tOr("diagTestBlocked", "“$1” would be interrupted — FitShield would show the block page instead.", [host]);
+    } else if (reason === "off") {
+      sentence = tOr("diagReasonOff", "“$1” is on the blocklist, but FitShield is turned off, so it would open normally.", [host]);
+    } else if (reason === "outside-schedule") {
+      sentence = tOr("diagReasonOutsideSchedule", "“$1” is on the blocklist, but it is outside your blocking hours, so it would open normally.", [host]);
+    } else if (reason === "pass") {
+      sentence = when
+        ? tOr("diagReasonPass", "“$1” has a temporary pass until $2, so it would open normally until then.", [host, when])
+        : tOr("diagReasonPassNoTime", "“$1” has a temporary pass, so it would open normally while the pass lasts.", [host]);
+    } else if (reason === "category-off") {
+      sentence = tOr("diagReasonCategoryOff", "“$1” is on the blocklist, but its whole group is switched off in Settings, so it would open normally.", [host]);
+    } else if (reason === "brand-off") {
+      sentence = tOr("diagReasonBrandOff", "“$1” is on the blocklist, but you switched that site off, so it would open normally.", [host]);
     } else {
-      writeResult(
-        out,
-        "✕",
-        tOr(
-          "diagTestOpen",
-          "“$1” is not on the blocklist — it would open normally.",
-          [test.host]
-        )
-      );
-      out.className = "test-result warn";
+      sentence = tOr("diagTestOpen", "“$1” is not on the blocklist — it would open normally.", [host]);
     }
+
+    writeResult(out, mark, sentence);
+    out.className = "test-result " + (test.blocked ? "ok" : "warn");
   } catch (error) {
+    if (seq !== testSeq) {
+      return;
+    }
     out.textContent = error && error.fsNothingToShow
       ? tOr("diagWorkerDown", "FitShield's background service is not responding, so nothing is being blocked.")
       : tOr(
@@ -377,6 +484,8 @@ function applyTheme(theme, themeMode) {
     const prefersLight = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
     resolved = { ...resolved, ...core.THEME_MODE_PRESETS[core.resolveThemeMode(themeMode, prefersLight)] };
   }
+
+  if (core && core.normalizeTheme) { resolved = core.normalizeTheme(resolved); }
 
   const root = document.documentElement;
   const map = { bg: "--bg", panel: "--panel", border: "--border", text: "--text", muted: "--muted", accent: "--accent" };

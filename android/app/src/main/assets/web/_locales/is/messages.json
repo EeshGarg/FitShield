@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Leita síða name or URL"
+    "message": "Leita að nafni síðu eða slóð"
   },
   "searchButton": {
     "message": "Leita"
@@ -95,14 +95,11 @@
   "popupCustomSubtitle": {
     "message": "Bættu við þínum eigin síðum og slökktu á þeim hverri fyrir sig."
   },
-  "popupScheduleLabel": {
-    "message": "Loka only during áætlund hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Gagnlegt fyrir matarkostnaðaráætlanir, pantanir seint á kvöldin eða vinnutíma."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Lokun resumes in $1."
+    "message": "Tímabundið passi er virkt. Lokun hefst aftur eftir $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 afhendingarsíður enabled."
@@ -114,7 +111,7 @@
     "message": "Fara til baka"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the síða. Please try again."
+    "message": "Eitthvað fór úrskeiðis þegar vefurinn var opnaður. Reyndu aftur."
   },
   "settingsTitle": {
     "message": "FitShield Stillingar"
@@ -201,7 +198,7 @@
     "message": "Loka eftir landi"
   },
   "blockByCountryHint": {
-    "message": "Leita by land name or code, e.g. \"United\" or \"US\". Enabling a land lokas every brand active there."
+    "message": "Leitaðu eftir heiti eða kóða lands, t.d. „Bandaríkin“ eða „US“. Þegar land er virkjað er öllum vörumerkjum sem eru virk þar lokað."
   },
   "countrySearchPlaceholder": {
     "message": "Leita lönd…"
@@ -326,9 +323,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Flytja út gögn og stillingar"
   },
@@ -393,7 +387,7 @@
     "message": "Verksmiðjuendurstilling"
   },
   "factoryResetHint": {
-    "message": "Eyða öllu og setja FitShield aftur í ferska uppsetningu."
+    "message": "Eyðir stillingum, tölfræði og þema. Takmörk gilda áfram til miðnættis."
   },
   "confirmCancelButton": {
     "message": "Hætta við"
@@ -408,7 +402,7 @@
     "message": "Endurstilla þema og útlit í sjálfgefna dökka stillingu?"
   },
   "confirmFactoryReset": {
-    "message": "Verksmiðjuendurstilla FitShield? Þetta eyðir öllum stillingum, sérsniðnum vefjum og tölfræði í þessu tæki. Ekki er hægt að afturkalla."
+    "message": "Verksmiðjuendurstilla FitShield? Þetta eyðir öllum stillingum, sérsniðnum vefjum og tölfræði í þessu tæki. Takmörk gilda áfram til miðnættis. Ekki er hægt að afturkalla."
   },
   "confirmRemoveCustomSite": {
     "message": "Fjarlægja $1 af sérsniðnu síðunum þínum?"
@@ -619,5 +613,236 @@
   },
   "customSitesLimitReached": {
     "message": "Þú hefur náð hámarkinu, $1 sérsniðnum vefsvæðum. Fjarlægðu eitt til að bæta öðru við."
+  },
+  "passLimitHeading": {
+    "message": "Takmörk á passa"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passar á dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hversu marga tímabundna passa þú getur tekið á hverjum degi. 0 þýðir engin takmörk."
+  },
+  "passCooldownLabel": {
+    "message": "Bið milli passa (mínútur)"
+  },
+  "passCooldownHelp": {
+    "message": "Lágmarkstími milli tveggja passa. 0 þýðir engin bið."
+  },
+  "passesLeftToday": {
+    "message": "Passar eftir í dag: $1 af $2"
+  },
+  "passLimitReached": {
+    "message": "Þú hefur notað passa dagsins. Fleiri verða í boði kl. $1."
+  },
+  "passCooldownActive": {
+    "message": "Næsti passi verður í boði kl. $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Þú hefur notað passa dagsins."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Næsti passi er ekki í boði ennþá."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield er í gangi, en þetta er utan tímasettra tíma þinna. Það lokar aftur á næsta tímasetta tímabili."
+  },
+  "passLimitLoosenNote": {
+    "message": "Hækkun eða afnám takmarks tekur gildi á miðnætti. Strangari takmörk gilda strax."
+  },
+  "passLimitPending": {
+    "message": "Vægara takmarkið þitt tekur gildi kl. $1."
+  },
+  "saveFailedNotice": {
+    "message": "Ekki tókst að vista þessa breytingu. Sýni það sem er vistað."
+  },
+  "importNotCarriedTheme": {
+    "message": "Ekki tókst að flytja liti þemans þíns."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Tímaáætlunin þín hefur fleiri en einn glugga eða aðeins suma daga, sem þetta forrit getur ekki fylgt, þannig að lokun er í gangi allan daginn. Þú getur stillt daglegan glugga í Tímaáætlun."
+  },
+  "androidUnlockFailed": {
+    "message": "Ekki tókst að opna forritið. Reyndu aftur."
+  },
+  "androidAppListShowing": {
+    "message": "Sýni $1 af $2. Leitaðu til að þrengja listann."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield gat ekki vistað afritunarskrána. Athugaðu að niðurhal sé leyft í þessum vafra og reyndu aftur."
+  },
+  "exportCsvLabel": {
+    "message": "Flytja út sem töflureikni (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Tölfræðisaga (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Sérsniðnar síður (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Aðeins tölfræðisaga og sérsniðnar síður. Notaðu „Flytja út gögn og stillingar“ fyrir fullt afrit."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 vistað."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield gat ekki vistað töflureiknisskrána. Athugaðu að niðurhal sé leyft í þessum vafra og reyndu aftur."
+  },
+  "importCancelledNotice": {
+    "message": "Hætt var við innflutning. Engu var breytt."
+  },
+  "confirmImportBackup": {
+    "message": "Endurheimta $1 stillingar úr þessari skrá? Þær koma í stað þess sem er á þessum prófíl, og öll virk tímabundin undanþága og ósvöruð spurning „Bjóstu þetta til?“ verða hreinsaðar. Ekki er hægt að afturkalla þetta."
+  },
+  "diagValueResponding": {
+    "message": "Svarar"
+  },
+  "diagValueNotResponding": {
+    "message": "Svarar ekki"
+  },
+  "diagValueLoaded": {
+    "message": "Hlaðið"
+  },
+  "diagValueMissing": {
+    "message": "Vantar"
+  },
+  "diagValueNone": {
+    "message": "Ekkert"
+  },
+  "diagValueError": {
+    "message": "Villa: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Opna lokunarsíðuna"
+  },
+  "diagWorkerDown": {
+    "message": "Bakgrunnsþjónusta FitShield svarar ekki og því er ekkert lokað."
+  },
+  "diagAllGood": {
+    "message": "FitShield er uppsett og í gangi. Línurnar hér að neðan sýna hvað það er að gera núna."
+  },
+  "diagWorkerDownFix": {
+    "message": "Slökktu á FitShield og kveiktu aftur á því á viðbótasíðu vafrans. Ef það hjálpar ekki skaltu endurræsa vafrann."
+  },
+  "diagEngineDown": {
+    "message": "Hluti af FitShield hlóðst ekki og því verður ekkert lokað."
+  },
+  "diagDetails": {
+    "message": "Nánar: $1"
+  },
+  "diagChecking": {
+    "message": "Athuga…"
+  },
+  "diagNoResult": {
+    "message": "Engin niðurstaða."
+  },
+  "diagTestBlocked": {
+    "message": "„$1“ yrði rofið — FitShield myndi sýna lokunarsíðuna í staðinn."
+  },
+  "diagTestOpen": {
+    "message": "„$1“ er ekki á lokunarlistanum — það myndi opnast venjulega."
+  },
+  "diagCheckFailed": {
+    "message": "Ekki tókst að athuga „$1“: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Bakgrunnsþjónusta FitShield svaraði ekki: $1"
+  },
+  "backupHeading": {
+    "message": "Afritun og endurheimt"
+  },
+  "diagIncomplete": {
+    "message": "FitShield svaraði en greiningin er ófullkomin, svo þessi síða getur ekki staðfest að það virki. Ýttu á Endurnýja til að reyna aftur."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Ekki tókst að lesa vistaðar stillingar þínar. Sjálfgefnar stillingar eru sýndar."
+  },
+  "backupPassphraseLabel": {
+    "message": "Lykilsetning"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Veldu lykilsetningu til að dulkóða þessa afritun. FitShield getur ekki endurheimt hana. Ef þú týnir henni er ekki hægt að opna afritunina."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Þessi afritun er dulkóðuð. Sláðu inn lykilsetningu hennar."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Sláðu inn lykilsetningu."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Röng lykilsetning, eða skráin er skemmd. Engu var breytt."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Þessi dulkóðaða afritun er skemmd. Engu var breytt."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Þessa dulkóðuðu afritun bjó önnur útgáfa af FitShield til. Uppfærðu FitShield og reyndu aftur."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Dulkóðun er ekki í boði hér."
+  },
+  "backupEncryptToggle": {
+    "message": "Dulkóða þessa afritun með lykilsetningu"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Staðfesta lykilsetningu"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Lykilsetningarnar tvær passa ekki saman."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Þessi lykilsetning inniheldur staf sem ekki er hægt að kóða. Notaðu aðra lykilsetningu."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Ekki skráð á þessu tæki"
+  },
+  "androidRecapCopy": {
+    "message": "Afrita samantekt"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Ekki tókst að afrita yfirlitið. Veldu tölurnar hér að ofan og afritaðu þær."
+  },
+  "diagReasonCustom": {
+    "message": "„$1“ er á þínum eigin lokunarlista, svo FitShield myndi sýna lokunarsíðuna."
+  },
+  "diagReasonOff": {
+    "message": "„$1“ er á lokunarlistanum, en slökkt er á FitShield, svo það myndi opnast venjulega."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "„$1“ er á lokunarlistanum, en er utan lokunartíma þíns, svo það myndi opnast venjulega."
+  },
+  "diagReasonPass": {
+    "message": "„$1“ er með tímabundið passa til $2, svo það myndi opnast venjulega þangað til."
+  },
+  "diagReasonPassNoTime": {
+    "message": "„$1“ er með tímabundið passa, svo það myndi opnast venjulega meðan passinn varir."
+  },
+  "diagReasonCategoryOff": {
+    "message": "„$1“ er á lokunarlistanum, en slökkt er á öllum hópnum í Stillingum, svo það myndi opnast venjulega."
+  },
+  "diagReasonBrandOff": {
+    "message": "„$1“ er á lokunarlistanum, en þú slökktir á þeim vef, svo það myndi opnast venjulega."
+  },
+  "diagErrorNotHostname": {
+    "message": "„$1“ er ekki vefslóð. Prófaðu nafn eins og example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "„$1“ er IP-tala. FitShield lokar á vefi eftir nafni, ekki eftir IP-tölu."
+  },
+  "customSitePublicSuffix": {
+    "message": "Þetta er heil lénsending eins og „.com“, sem myndi loka á alltof mikið. Sláðu inn tiltekinn vef eins og example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Hæsta verð sem FitShield geymir er $1, svo það var vistað."
+  },
+  "scheduleWindowDays": {
+    "message": "Gluggi $1: dagar"
+  },
+  "scheduleWindowStart": {
+    "message": "Gluggi $1: upphafstími"
+  },
+  "scheduleWindowEnd": {
+    "message": "Gluggi $1: lokatími"
   }
 }

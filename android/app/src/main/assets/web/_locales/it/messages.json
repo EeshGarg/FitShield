@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Cerca sito name or URL"
+    "message": "Cerca nome del sito o URL"
   },
   "searchButton": {
     "message": "Cerca"
@@ -95,14 +95,8 @@
   "popupCustomSubtitle": {
     "message": "Aggiungi i tuoi siti e disattivali singolarmente."
   },
-  "popupScheduleLabel": {
-    "message": "Blocca only during programmad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Utile per budget dei pasti, ordini a tarda notte o orari di lavoro."
-  },
-  "statusBypassActive": {
-    "message": "Temporary pass is active. Blocco resumes in $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 siti di consegna enabled."
@@ -114,7 +108,7 @@
     "message": "Indietro"
   },
   "warningErrorHint": {
-    "message": "Something went wrong while opening the sito. Please try again."
+    "message": "Si è verificato un problema durante l'apertura del sito. Riprova."
   },
   "settingsTitle": {
     "message": "FitShield Impostazioni"
@@ -199,9 +193,6 @@
   },
   "blockByCountryLabel": {
     "message": "Blocca per paese"
-  },
-  "blockByCountryHint": {
-    "message": "Cerca by paese name or code, e.g. \"United\" or \"US\". Enabling a paese bloccas every brand active there."
   },
   "countrySearchPlaceholder": {
     "message": "Cerca paesi…"
@@ -326,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Esporta dati e impostazioni"
   },
@@ -393,7 +381,7 @@
     "message": "Ripristino di fabbrica"
   },
   "factoryResetHint": {
-    "message": "Cancella tutto e riporta FitShield come appena installato."
+    "message": "Cancella impostazioni, statistiche e tema. I limiti restano in vigore fino a mezzanotte."
   },
   "confirmCancelButton": {
     "message": "Annulla"
@@ -408,7 +396,7 @@
     "message": "Reimpostare tema e aspetto alla modalità scura predefinita?"
   },
   "confirmFactoryReset": {
-    "message": "Ripristino di fabbrica di FitShield? Cancella tutte le impostazioni, i siti personalizzati e le statistiche su questo dispositivo. Non è reversibile."
+    "message": "Ripristino di fabbrica di FitShield? Cancella tutte le impostazioni, i siti personalizzati e le statistiche su questo dispositivo. I limiti restano in vigore fino a mezzanotte. Non è reversibile."
   },
   "confirmRemoveCustomSite": {
     "message": "Rimuovere $1 dai tuoi siti personalizzati?"
@@ -619,5 +607,242 @@
   },
   "customSitesLimitReached": {
     "message": "Hai raggiunto il limite di $1 siti personalizzati. Rimuovine uno per aggiungerne un altro."
+  },
+  "passLimitHeading": {
+    "message": "Limiti dei pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pass al giorno"
+  },
+  "passDailyLimitHelp": {
+    "message": "Quanti pass temporanei puoi usare ogni giorno. 0 significa nessun limite."
+  },
+  "passCooldownLabel": {
+    "message": "Attesa tra i pass (minuti)"
+  },
+  "passCooldownHelp": {
+    "message": "Tempo minimo tra due pass. 0 significa nessuna attesa."
+  },
+  "passesLeftToday": {
+    "message": "Pass rimasti oggi: $1 su $2"
+  },
+  "passLimitReached": {
+    "message": "Hai usato i pass di oggi. Altri saranno disponibili alle $1."
+  },
+  "passCooldownActive": {
+    "message": "Il prossimo pass sarà disponibile alle $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Hai usato i pass di oggi."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Il prossimo pass non è ancora disponibile."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield è attivo, ma questo è fuori dai tuoi orari programmati. Bloccherà di nuovo nella tua prossima fascia programmata."
+  },
+  "passLimitLoosenNote": {
+    "message": "Alzare o disattivare un limite ha effetto a mezzanotte. I limiti più severi si applicano subito."
+  },
+  "passLimitPending": {
+    "message": "Il tuo limite più permissivo avrà effetto alle $1."
+  },
+  "saveFailedNotice": {
+    "message": "Impossibile salvare la modifica. Viene mostrato ciò che è salvato."
+  },
+  "importNotCarriedTheme": {
+    "message": "Non è stato possibile trasferire i colori del tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "La tua pianificazione ha più di una fascia oraria o solo alcuni giorni, cosa che questa app non può seguire, quindi il blocco è attivo tutto il giorno. Puoi impostare una fascia giornaliera in Pianificazione."
+  },
+  "androidUnlockFailed": {
+    "message": "Impossibile aprire l'app. Riprova."
+  },
+  "androidAppListShowing": {
+    "message": "Visualizzati $1 di $2. Usa la ricerca per restringere l'elenco."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield non è riuscito a salvare il file di backup. Verifica che i download siano consentiti in questo browser e riprova."
+  },
+  "exportCsvLabel": {
+    "message": "Esporta come foglio di calcolo (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Cronologia statistiche (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Siti personalizzati (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Solo cronologia statistiche e siti personalizzati. Usa «Esporta dati e impostazioni» per un backup completo."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Salvato $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield non è riuscito a salvare il file del foglio di calcolo. Verifica che i download siano consentiti in questo browser e riprova."
+  },
+  "importCancelledNotice": {
+    "message": "Importazione annullata. Non è stato modificato nulla."
+  },
+  "confirmImportBackup": {
+    "message": "Ripristinare $1 impostazioni da questo file? Sostituiscono quelle di questo profilo, e qualsiasi pass temporaneo attivo e qualsiasi domanda «l'hai preparato?» senza risposta verranno cancellati. Questa azione non può essere annullata."
+  },
+  "diagValueResponding": {
+    "message": "Risponde"
+  },
+  "diagValueNotResponding": {
+    "message": "Non risponde"
+  },
+  "diagValueLoaded": {
+    "message": "Caricato"
+  },
+  "diagValueMissing": {
+    "message": "Mancante"
+  },
+  "diagValueNone": {
+    "message": "Nessuno"
+  },
+  "diagValueError": {
+    "message": "Errore: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Apri la pagina di blocco"
+  },
+  "diagWorkerDown": {
+    "message": "Il servizio in background di FitShield non risponde, quindi non viene bloccato nulla."
+  },
+  "diagAllGood": {
+    "message": "FitShield è installato e in esecuzione. Le righe qui sotto mostrano cosa sta facendo in questo momento."
+  },
+  "diagWorkerDownFix": {
+    "message": "Disattiva FitShield e riattivalo dalla pagina delle estensioni del browser. Se non basta, riavvia il browser."
+  },
+  "diagEngineDown": {
+    "message": "Una parte di FitShield non si è caricata, quindi non verrà bloccato nulla."
+  },
+  "diagDetails": {
+    "message": "Dettagli: $1"
+  },
+  "diagChecking": {
+    "message": "Controllo in corso…"
+  },
+  "diagNoResult": {
+    "message": "Nessun risultato."
+  },
+  "diagTestBlocked": {
+    "message": "«$1» verrebbe interrotto: FitShield mostrerebbe invece la pagina di blocco."
+  },
+  "diagTestOpen": {
+    "message": "«$1» non è nell’elenco di blocco: si aprirebbe normalmente."
+  },
+  "diagCheckFailed": {
+    "message": "Impossibile controllare «$1»: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Il servizio in background di FitShield non ha risposto: $1"
+  },
+  "statusBypassActive": {
+    "message": "Il pass temporaneo è attivo. Il blocco riprenderà tra $1."
+  },
+  "blockByCountryHint": {
+    "message": "Cerca per nome o codice del paese, ad es. \"United\" o \"US\". Attivando un paese si bloccano tutti i brand attivi lì."
+  },
+  "backupHeading": {
+    "message": "Backup e ripristino"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ha risposto, ma la diagnostica è incompleta, quindi questa pagina non può confermare che funzioni. Premi Aggiorna per riprovare."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Impossibile leggere le impostazioni salvate. Vengono mostrate quelle predefinite."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Scegli una passphrase per cifrare questo backup. FitShield non può recuperarla. Se la perdi, il backup non potrà essere aperto."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Questo backup è cifrato. Inserisci la sua passphrase."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Inserisci una passphrase."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Passphrase errata oppure file danneggiato. Non è stato modificato nulla."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Quel backup cifrato è danneggiato. Non è stato modificato nulla."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Quel backup cifrato è stato creato da una versione diversa di FitShield. Aggiorna FitShield, poi riprova."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "La cifratura non è disponibile qui."
+  },
+  "backupEncryptToggle": {
+    "message": "Cifra questo backup con una passphrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Conferma passphrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Le due passphrase non corrispondono."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Quella passphrase contiene un carattere che non può essere codificato. Usa una passphrase diversa."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Non registrato su questo dispositivo"
+  },
+  "androidRecapCopy": {
+    "message": "Copia riepilogo"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Impossibile copiare il riepilogo. Seleziona i numeri qui sopra e copiali."
+  },
+  "diagReasonCustom": {
+    "message": "«$1» è nel tuo elenco di blocco personale, quindi FitShield mostrerebbe la pagina di blocco."
+  },
+  "diagReasonOff": {
+    "message": "«$1» è nell'elenco di blocco, ma FitShield è disattivato, quindi si aprirebbe normalmente."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "«$1» è nell'elenco di blocco, ma è fuori dai tuoi orari di blocco, quindi si aprirebbe normalmente."
+  },
+  "diagReasonPass": {
+    "message": "«$1» ha un pass temporaneo fino alle $2, quindi fino ad allora si aprirebbe normalmente."
+  },
+  "diagReasonPassNoTime": {
+    "message": "«$1» ha un pass temporaneo, quindi si aprirebbe normalmente finché il pass dura."
+  },
+  "diagReasonCategoryOff": {
+    "message": "«$1» è nell'elenco di blocco, ma l'intero gruppo è disattivato nelle Impostazioni, quindi si aprirebbe normalmente."
+  },
+  "diagReasonBrandOff": {
+    "message": "«$1» è nell'elenco di blocco, ma hai disattivato quel sito, quindi si aprirebbe normalmente."
+  },
+  "diagErrorNotHostname": {
+    "message": "«$1» non è un indirizzo web. Prova un nome come example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "«$1» è un indirizzo IP. FitShield blocca i siti per nome, non per indirizzo IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Questa è un'intera terminazione di dominio come «.com», che bloccherebbe decisamente troppo. Inserisci un sito specifico, come example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Il costo più alto che FitShield conserva è $1, quindi è quello che è stato salvato."
+  },
+  "scheduleWindowDays": {
+    "message": "Fascia $1: giorni"
+  },
+  "scheduleWindowStart": {
+    "message": "Fascia $1: ora di inizio"
+  },
+  "scheduleWindowEnd": {
+    "message": "Fascia $1: ora di fine"
   }
 }

@@ -16,12 +16,21 @@ How FitShield is built, verified and kept efficient. Governance lives in
 | Real-browser checks | `npm run validate:a11y`, `npm run validate:firefox` | CI always; locally where the browser is allowed to run |
 
 CI is [`.github/workflows/verify.yml`](.github/workflows/verify.yml) and runs on
-every push. In CI a skipped or suspended check counts as a failure, so a green
-CI run means every gate really ran. The Gate job (Node 22) saves the built
+every push. In CI a skipped or suspended check counts as a failure (the one
+exception is the docs-only path below), so a green CI run means every gate
+really ran. The Gate job (Node 22) saves the built
 `dist/chrome` and `dist/firefox` with a sha256 manifest, keyed on the inputs that
 determine the package; the real-browsers job restores them only if
 `.github/ci/dist-checksum.js verify` passes byte for byte, and otherwise rebuilds.
 `npm test` fails if a run changes a tracked file (`tools/lib/tree-guard.js`).
+
+### Docs-only pushes
+
+The Verify workflow starts with a cheap `Classify changes` job (plain git, `actions/checkout` only). If a push changed only documentation or reporting files (`docs/**`, `changelog/**`, `brand/**` text, `competitors/**`, `reports/**`, and any `*.md` outside `extension/`, `android/`, `FS Engine/` and `data/`), the full matrix is skipped. Only the `Docs and governance (docs-only change)` job runs, with the docs-claims, doc-links, doc-counts, governance, test-isolation and extension-synced tests plus the workflow self-check. In that case Gate (Node 22 and 24), Real browsers and Android debug APK show as skipped. That is expected. Do not read it as a missing run.
+
+The `Verified` job always reports and is the single check to merge on. It passes when `Classify changes` succeeded and either the docs job passed with the three full jobs skipped, or all three full jobs passed with the docs job skipped.
+
+Pull requests, manual dispatches and any push where the diff cannot be computed (force-push, all-zero or missing `before` sha, empty diff, shallow history) always run everything. A `*.md` under `extension/` or `android/` counts as code. The classifier is `.github/ci/classify-changes.js`, and its table test is in `test/ci-workflow.test.js`.
 
 ## The working loop
 

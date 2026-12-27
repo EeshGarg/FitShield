@@ -23,15 +23,8 @@ const WEB = path.join(ROOT, "android", "app", "src", "main", "assets", "web");
 const read = (p) => fs.readFileSync(p, "utf8");
 const MESSAGES = JSON.parse(read(path.join(ROOT, "extension", "_locales", "en", "messages.json")));
 
-// ---- reuse the DOM + page harness from android-bridge-results.test.js -------
-const harnessSrc = read(path.join(__dirname, "android-bridge-results.test.js"));
-const from = harnessSrc.indexOf("const VOID = new Set");
-const to = harnessSrc.indexOf("function appBridge(");
-assert.ok(from > 0 && to > from, "harness markers not found in android-bridge-results.test.js");
-const { loadPage, settle } = new Function(
-  "require", "read", "path", "WEB", "MESSAGES", "vm",
-  harnessSrc.slice(from, to) + "\nreturn { loadPage, settle };"
-)(require, read, path, WEB, MESSAGES, vm);
+// ---- the DOM + page harness is shared (test/helpers/android-page.js) ------
+const { loadPage, settle } = require("./helpers/android-page.js");
 
 /**
  * Stub Android bridge. `facts` sets sdkInt / installedFromPlayStore:

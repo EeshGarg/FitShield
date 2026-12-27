@@ -6,7 +6,7 @@
     "message": "FitShield"
   },
   "searchSitePlaceholder": {
-    "message": "Zoeken site name or URL"
+    "message": "Zoek op sitenaam of URL"
   },
   "searchButton": {
     "message": "Zoeken"
@@ -92,14 +92,11 @@
   "popupCustomSubtitle": {
     "message": "Voeg je eigen sites toe en schakel ze afzonderlijk uit."
   },
-  "popupScheduleLabel": {
-    "message": "Blokkeren only during schemad hours"
-  },
   "popupScheduleSubtitle": {
     "message": "Handig voor eetbudgetten, bestellingen laat op de avond of werktijden."
   },
   "statusBypassActive": {
-    "message": "Temporary pass is active. Blokkeren resumes in $1."
+    "message": "Tijdelijke pas is actief. Blokkeren wordt hervat over $1."
   },
   "deliverySitesEnabledCount": {
     "message": "$1 of $2 bezorgsites enabled."
@@ -109,6 +106,9 @@
   },
   "warningBackButton": {
     "message": "Terug"
+  },
+  "warningErrorHint": {
+    "message": "Er is iets misgegaan bij het openen van de site. Probeer het opnieuw."
   },
   "settingsTitle": {
     "message": "FitShield Instellingen"
@@ -192,7 +192,7 @@
     "message": "Blokkeren op land"
   },
   "blockByCountryHint": {
-    "message": "Zoeken by land name or code, e.g. \"United\" or \"US\". Enabling a land blokkerens every brand active there."
+    "message": "Zoek op landnaam of -code, bijv. „Verenigde” of „US”. Als je een land inschakelt, worden alle merken die daar actief zijn geblokkeerd."
   },
   "countrySearchPlaceholder": {
     "message": "Zoeken landen…"
@@ -317,9 +317,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Gegevens en instellingen exporteren"
   },
@@ -384,7 +381,7 @@
     "message": "Fabrieksreset"
   },
   "factoryResetHint": {
-    "message": "Wis alles en zet FitShield terug naar een verse installatie."
+    "message": "Wist je instellingen, statistieken en thema. Limieten blijven gelden tot middernacht."
   },
   "confirmCancelButton": {
     "message": "Annuleren"
@@ -393,13 +390,13 @@
     "message": "Bevestigen"
   },
   "confirmResetBlocking": {
-    "message": "Alle blokkeerinstellingen resetten? Je thema, taal en stats blijven behouden."
+    "message": "Alle blokkeerinstellingen resetten? Je thema, taal en statistieken blijven behouden."
   },
   "confirmResetAppearance": {
     "message": "Thema en weergave terugzetten naar de standaard donkere modus?"
   },
   "confirmFactoryReset": {
-    "message": "FitShield fabrieksreset uitvoeren? Dit wist alle instellingen, eigen sites en stats op dit apparaat. Dit kan niet ongedaan worden gemaakt."
+    "message": "FitShield fabrieksreset uitvoeren? Dit wist alle instellingen, eigen sites en statistieken op dit apparaat. Limieten blijven gelden tot middernacht. Dit kan niet ongedaan worden gemaakt."
   },
   "confirmRemoveCustomSite": {
     "message": "$1 verwijderen uit je eigen sites?"
@@ -610,5 +607,236 @@
   },
   "customSitesLimitReached": {
     "message": "Je hebt de limiet van $1 eigen sites bereikt. Verwijder er een om een andere toe te voegen."
+  },
+  "passLimitHeading": {
+    "message": "Passlimieten"
+  },
+  "passDailyLimitLabel": {
+    "message": "Passen per dag"
+  },
+  "passDailyLimitHelp": {
+    "message": "Hoeveel tijdelijke passen je per dag kunt nemen. 0 betekent geen limiet."
+  },
+  "passCooldownLabel": {
+    "message": "Wachttijd tussen passen (minuten)"
+  },
+  "passCooldownHelp": {
+    "message": "Minimale tijd tussen twee passen. 0 betekent geen wachttijd."
+  },
+  "passesLeftToday": {
+    "message": "Passen over vandaag: $1 van $2"
+  },
+  "passLimitReached": {
+    "message": "Je hebt de passen van vandaag gebruikt. Er zijn er meer beschikbaar om $1."
+  },
+  "passCooldownActive": {
+    "message": "De volgende pas is beschikbaar om $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Je hebt de passen van vandaag gebruikt."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "De volgende pas is nog niet beschikbaar."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield staat aan, maar dit valt buiten je geplande uren. Het blokkeert weer in je volgende geplande tijdvenster."
+  },
+  "passLimitLoosenNote": {
+    "message": "Een limiet verhogen of uitzetten gaat om middernacht in. Strengere limieten gelden meteen."
+  },
+  "passLimitPending": {
+    "message": "Je ruimere limiet gaat in om $1."
+  },
+  "saveFailedNotice": {
+    "message": "Die wijziging kon niet worden opgeslagen. Het opgeslagen resultaat wordt getoond."
+  },
+  "importNotCarriedTheme": {
+    "message": "De kleuren van je thema konden niet worden overgenomen."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Je schema heeft meer dan één tijdvenster of alleen bepaalde dagen, wat deze app niet kan volgen, dus blokkeren staat de hele dag aan. Je kunt een dagelijks tijdvenster instellen bij Schema."
+  },
+  "androidUnlockFailed": {
+    "message": "De app kon niet worden geopend. Probeer het opnieuw."
+  },
+  "androidAppListShowing": {
+    "message": "$1 van $2 weergegeven. Zoek om de lijst te verkleinen."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield kon het back-upbestand niet opslaan. Controleer of downloads zijn toegestaan in deze browser en probeer het opnieuw."
+  },
+  "exportCsvLabel": {
+    "message": "Exporteren als spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Statistiekengeschiedenis (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Eigen sites (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Alleen statistiekengeschiedenis en eigen sites. Gebruik \"Gegevens en instellingen exporteren\" voor een volledige back-up."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 opgeslagen."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield kon het spreadsheetbestand niet opslaan. Controleer of downloads zijn toegestaan in deze browser en probeer het opnieuw."
+  },
+  "importCancelledNotice": {
+    "message": "Importeren geannuleerd. Er is niets gewijzigd."
+  },
+  "confirmImportBackup": {
+    "message": "$1 instellingen uit dit bestand herstellen? Ze vervangen wat er in dit profiel staat, en elke actieve tijdelijke pas en onbeantwoorde vraag “Heb je het gemaakt?” wordt gewist. Dit kan niet ongedaan worden gemaakt."
+  },
+  "diagValueResponding": {
+    "message": "Reageert"
+  },
+  "diagValueNotResponding": {
+    "message": "Reageert niet"
+  },
+  "diagValueLoaded": {
+    "message": "Geladen"
+  },
+  "diagValueMissing": {
+    "message": "Ontbreekt"
+  },
+  "diagValueNone": {
+    "message": "Geen"
+  },
+  "diagValueError": {
+    "message": "Fout: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "De blokkeerpagina openen"
+  },
+  "diagWorkerDown": {
+    "message": "De achtergrondservice van FitShield reageert niet, dus er wordt niets geblokkeerd."
+  },
+  "diagAllGood": {
+    "message": "FitShield is geïnstalleerd en actief. De rijen hieronder tonen wat het nu doet."
+  },
+  "diagWorkerDownFix": {
+    "message": "Zet FitShield uit en weer aan op de extensiepagina van je browser. Helpt dat niet, start je browser dan opnieuw op."
+  },
+  "diagEngineDown": {
+    "message": "Een deel van FitShield is niet geladen, dus er wordt niets geblokkeerd."
+  },
+  "diagDetails": {
+    "message": "Details: $1"
+  },
+  "diagChecking": {
+    "message": "Controleren…"
+  },
+  "diagNoResult": {
+    "message": "Geen resultaat."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” zou worden onderbroken — FitShield zou in plaats daarvan de blokkeerpagina tonen."
+  },
+  "diagTestOpen": {
+    "message": "“$1” staat niet op de blokkeerlijst — de site zou normaal openen."
+  },
+  "diagCheckFailed": {
+    "message": "“$1” kon niet worden gecontroleerd: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "De achtergrondservice van FitShield reageerde niet: $1"
+  },
+  "backupHeading": {
+    "message": "Back-up en herstel"
+  },
+  "diagIncomplete": {
+    "message": "FitShield heeft gereageerd, maar de diagnose is onvolledig, dus deze pagina kan niet bevestigen dat het werkt. Druk op Vernieuwen om het opnieuw te proberen."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Je opgeslagen instellingen konden niet worden gelezen. De standaardinstellingen worden getoond."
+  },
+  "backupPassphraseLabel": {
+    "message": "Wachtzin"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Kies een wachtzin om deze back-up te versleutelen. FitShield kan die niet herstellen. Als je hem kwijtraakt, kan de back-up niet worden geopend."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Deze back-up is versleuteld. Voer de wachtzin ervan in."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Voer een wachtzin in."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Verkeerde wachtzin, of het bestand is beschadigd. Er is niets gewijzigd."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Die versleutelde back-up is beschadigd. Er is niets gewijzigd."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Die versleutelde back-up is gemaakt door een andere versie van FitShield. Werk FitShield bij en probeer het opnieuw."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Versleuteling is hier niet beschikbaar."
+  },
+  "backupEncryptToggle": {
+    "message": "Deze back-up versleutelen met een wachtzin"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Wachtzin bevestigen"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "De twee wachtzinnen komen niet overeen."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Die wachtzin bevat een teken dat niet kan worden gecodeerd. Gebruik een andere wachtzin."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Niet vastgelegd op dit apparaat"
+  },
+  "androidRecapCopy": {
+    "message": "Overzicht kopiëren"
+  },
+  "popupRecapCopyFailed": {
+    "message": "De samenvatting kon niet worden gekopieerd. Selecteer de cijfers hierboven en kopieer ze."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” staat op je eigen blokkeerlijst, dus FitShield zou de blokkeerpagina tonen."
+  },
+  "diagReasonOff": {
+    "message": "“$1” staat op de blokkeerlijst, maar FitShield staat uit, dus de site zou normaal openen."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” staat op de blokkeerlijst, maar valt buiten je blokkeertijden, dus de site zou normaal openen."
+  },
+  "diagReasonPass": {
+    "message": "“$1” heeft een tijdelijke pas tot $2, dus de site zou tot dan normaal openen."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” heeft een tijdelijke pas, dus de site zou normaal openen zolang de pas duurt."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” staat op de blokkeerlijst, maar de hele groep staat uit in Instellingen, dus de site zou normaal openen."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” staat op de blokkeerlijst, maar je hebt die site uitgezet, dus de site zou normaal openen."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” is geen websiteadres. Probeer een naam zoals example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” is een IP-adres. FitShield blokkeert sites op naam, niet op IP-adres."
+  },
+  "customSitePublicSuffix": {
+    "message": "Dat is een volledig domeineinde zoals “.com”, wat veel te veel zou blokkeren. Voer een specifieke site in, zoals example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "De hoogste kosten die FitShield bewaart zijn $1, dus dat bedrag is opgeslagen."
+  },
+  "scheduleWindowDays": {
+    "message": "Tijdvenster $1: dagen"
+  },
+  "scheduleWindowStart": {
+    "message": "Tijdvenster $1: starttijd"
+  },
+  "scheduleWindowEnd": {
+    "message": "Tijdvenster $1: eindtijd"
   }
 }

@@ -370,7 +370,7 @@ test("filters (countries, categories) only ever add rules to the bucket baseline
   });
 });
 
-test("the over-cap guard keeps the previous rules; under the cap the new rules install", async () => {
+test("over the cap the refresh installs the same truncated set a cold boot does; under the cap the new rules install", async () => {
   const uni = await universe();
 
   await forAll("over-cap", 6, async (rng) => {
@@ -399,9 +399,9 @@ test("the over-cap guard keeps the previous rules; under the cap the new rules i
     const inactive = second.enabled === false || needed === 0;
 
     if (!inactive && needed > cap) {
-      assert.deepEqual(signature(bg.rules()), before, "over-cap refresh must keep the previous rules, untruncated");
-      assert.ok(bg.rules().length <= cap || bg.rules().length === signature(bg.rules()).length);
-      assert.match(bg.diag().lastDecision, /NOT updated/);
+      const cold = await boot(second, { ruleCap: cap });
+      assert.deepEqual(signature(bg.rules()), signature(cold.rules()), "over-cap incremental refresh must equal a cold boot of the same storage");
+      assert.equal(bg.rules().length, cap);
     } else {
       assert.deepEqual(signature(bg.rules()), signature(ref.rules()), "within the cap the new rules are installed");
       assert.ok(bg.rules().length <= Math.max(cap, 0) || inactive);

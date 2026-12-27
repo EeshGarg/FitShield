@@ -33,8 +33,66 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Cheap classifier. Computes the changed files with plain git and decides
+  # whether this push touched documentation / reporting files only
+  # (.github/ci/classify-changes.js). Only a push can be docs-only: pull
+  # requests and manual runs always run everything, and any doubt (force-push,
+  # missing `before`, empty or failed diff) also runs everything.
+  changes:
+    name: Classify changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+    steps:
+      - name: Check out with history
+        # Full history so the diff against the push's `before` sha (or against
+        # origin/main for a new branch) can be computed. Only this cheap job.
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Is this push documentation only?
+        id: classify
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          docs_only=false
+          if [ "$EVENT_NAME" = "push" ]; then
+            docs_only=$(node .github/ci/classify-changes.js --before "$BEFORE_SHA" --base origin/main | sed -n 's/^docs_only=//p') || docs_only=false
+          fi
+          case "$docs_only" in true) ;; *) docs_only=false ;; esac
+          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+          echo "docs_only=$docs_only"
+
+  docs:
+    name: Docs and governance (docs-only change)
+    needs: changes
+    if: needs.changes.outputs.docs_only == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Use Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Docs, links, counts, governance and synced-copy tests
+        # The tests that read docs/ and *.md. Replaces the full matrix for a push
+        # that changed documentation or reporting files only.
+        run: node --test --test-concurrency=1 test/docs-claims.test.js test/doc-links.test.js test/doc-counts.test.js test/governance.test.js test/test-isolation.test.js test/extension-synced.test.js
+
+      - name: Check .github itself
+        run: node .github/ci/check-workflows.js
+
   gate:
     name: Gate (Node ${{ matrix.node }})
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
 
@@ -177,6 +235,8 @@ jobs:
 
   real-browsers:
     name: Real browsers (accessibility tree, Firefox blocking)
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -253,6 +313,8 @@ jobs:
 
   android:
     name: Android debug APK
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -273,6 +335,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          # Caches ~/.gradle/caches and ~/.gradle/wrapper, keyed on a hash of
+          # every *.gradle(.kts), gradle-wrapper.properties and
+          # gradle.properties, so a transient download failure on one run does
+          # not repeat on the next and resolved dependencies are not refetched.
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle*
+            android/gradle/wrapper/gradle-wrapper.properties
+            android/gradle.properties
 
       - name: Provision the Android toolchain if the image lacks one
         # A no-op on an image that already has a JDK and an Android SDK: the
@@ -318,6 +389,22 @@ jobs:
         # APK. It exits non-zero if Gradle fails or produces no APK.
         run: npm run build:android
 
+      - name: Run the Android decision-logic tests
+        # Behaviour tests (not source greps) for PassLimit, PassLimitChange, the
+        # unlock rule, SettingsRules and Schedule: the Android-free Kotlin runs on
+        # a plain JVM with only the Kotlin stdlib (android/logic). Prints TAP and
+        # exits non-zero on any failed check. Uses the same toolchain the APK
+        # build just used.
+        run: |
+          if [ -d "$HOME/.fitshield-toolchain/jdk/bin" ]; then
+            export JAVA_HOME="$HOME/.fitshield-toolchain/jdk"
+            export ANDROID_HOME="$HOME/.fitshield-toolchain/android-sdk"
+            export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          fi
+          # Same bounded retry as the APK build: only resolution/network
+          # failures are retried; a failing check is never retried.
+          node tools/gradle-retry.js android -- ./gradlew :logic:logicTest --console=plain
+
       - name: Prove an APK was actually produced
         # tools/build-android.js exits 0 when it finds no Android tooling at all
         # - correct for a laptop, a false green here. The artifact on disk is
@@ -340,3 +427,38 @@ jobs:
             dist/android/BUILD.txt
           if-no-files-found: error
           retention-days: 14
+
+  # One check that always reports. A docs-only push skips gate, real-browsers
+  # and android on purpose, and a skipped job is not a success; this job turns
+  # "everything that was required ran and passed" into a single status.
+  verified:
+    name: Verified
+    needs:
+      - changes
+      - docs
+      - gate
+      - real-browsers
+      - android
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CHANGES: ${{ needs.changes.result }}
+      DOCS: ${{ needs.docs.result }}
+      GATE: ${{ needs.gate.result }}
+      REAL_BROWSERS: ${{ needs.real-browsers.result }}
+      ANDROID: ${{ needs.android.result }}
+      DOCS_ONLY: ${{ needs.changes.outputs.docs_only }}
+    steps:
+      - name: Every required job passed
+        run: |
+          echo "changes=$CHANGES docs=$DOCS gate=$GATE real-browsers=$REAL_BROWSERS android=$ANDROID docs_only=$DOCS_ONLY"
+          [ "$CHANGES" = success ] || { echo "classifier did not succeed"; exit 1; }
+          if [ "$DOCS_ONLY" = true ]; then
+            [ "$DOCS" = success ] || { echo "docs job did not succeed"; exit 1; }
+            [ "$GATE" = skipped ] && [ "$REAL_BROWSERS" = skipped ] && [ "$ANDROID" = skipped ] || { echo "full jobs must be skipped on docs-only"; exit 1; }
+          else
+            [ "$DOCS" = skipped ] || { echo "docs job must be skipped on a code change"; exit 1; }
+            [ "$GATE" = success ] && [ "$REAL_BROWSERS" = success ] && [ "$ANDROID" = success ] || { echo "a full job did not succeed"; exit 1; }
+          fi
+          echo "all required jobs passed"

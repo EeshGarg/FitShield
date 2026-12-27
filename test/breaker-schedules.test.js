@@ -11,8 +11,8 @@
  * always rendered Sunday-first, so a locale cannot move a window. The test
  * below pins that: nothing in the evaluation path may depend on Intl.
  *
- * The popup renderer is borrowed from popup-passes.test.js by slicing its
- * source (see loadPopupHarness) so no second fake DOM is maintained here.
+ * The popup renderer comes from test/helpers/popup-dom.js so no second fake
+ * DOM is maintained here.
  */
 
 const test = require("node:test");
@@ -31,16 +31,7 @@ const MIN = 60 * 1000;
 const pad = (n) => String(n).padStart(2, "0");
 const hhmm = (ms) => { const d = new Date(ms); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 
-function loadPopupHarness() {
-  const src = fs.readFileSync(path.join(__dirname, "popup-passes.test.js"), "utf8");
-  const a = src.indexOf("function srcPath(rel)");
-  const b = src.indexOf("function blockStateWith(");
-  const c = src.indexOf("function makeElement(tag)");
-  assert.ok(a > 0 && b > a && c > b, "popup-passes.test.js layout changed; update the slice markers");
-  const body = src.slice(a, b) + src.slice(c) + "\nreturn { renderPopup, waitFor };";
-  return new Function("require", "fs", "path", "vm", "ROOT", "EXT", "core", "__dirname", body)(require, fs, path, vm, ROOT, EXT, core, __dirname);
-}
-const { renderPopup, waitFor } = loadPopupHarness();
+const { renderPopup, waitFor } = require("./helpers/popup-dom.js");
 
 function installClock(bg, startMs) {
   let wall = startMs;
@@ -222,7 +213,6 @@ test("popup status agrees with the engine: armed-but-outside exactly when no rul
 
 test(
   "popup status for a weekday-only schedule never states hours the schedule does not have",
-  { todo: "DEFECT: popup.js getStatusMessage prints the flat-trio default hours (6:00 PM-11:00 PM) for schedules the pair cannot express" },
   async () => {
     // Mon-Fri 09:00-17:00; Wednesday 04:00 is outside it. scheduleSimple is false.
     const sched = { mode: "windows", windows: [{ days: [1, 2, 3, 4, 5], start: "09:00", end: "17:00" }], until: null };

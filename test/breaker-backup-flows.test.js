@@ -8,8 +8,7 @@
  * under a live worker with a pass running, and the settings page rendering each
  * rejection in the user's language.
  *
- * renderSettings() is borrowed from settings-blocklist.test.js by slicing its
- * source (same technique as breaker-custom-sites.test.js).
+ * renderSettings() comes from test/helpers/settings-dom.js.
  */
 
 const test = require("node:test");
@@ -27,16 +26,7 @@ const { hasDomain } = require("./helpers/dnr.js");
 const ROOT = path.join(__dirname, "..");
 const EXT = path.join(ROOT, "extension");
 
-function loadSettingsHarness() {
-  const src = fs.readFileSync(path.join(__dirname, "settings-blocklist.test.js"), "utf8");
-  const a = src.indexOf("function srcPath(rel)");
-  const b = src.indexOf("async function waitFor(");
-  const c = src.indexOf("const VOID_TAGS");
-  assert.ok(a > 0 && b > a && c > b, "settings-blocklist.test.js layout changed; update the slice markers");
-  const body = src.slice(a, b) + src.slice(c) + "\nreturn { renderSettings };";
-  return new Function("require", "fs", "path", "vm", "build", "ROOT", "__dirname", "test", "assert", body)(require, fs, path, vm, build, ROOT, __dirname, () => {}, assert);
-}
-const { renderSettings } = loadSettingsHarness();
+const { renderSettings } = require("./helpers/settings-dom.js");
 
 async function waitFor(predicate, timeoutMs = 20000) {
   const start = Date.now();

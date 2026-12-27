@@ -588,7 +588,7 @@
     "message": "مراحل"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "بیک اپ اور بحالی"
   },
   "exportSettingsButton": {
     "message": "ڈیٹا اور ترتیبات برآمد کریں"
@@ -654,7 +654,7 @@
     "message": "فیکٹری ری سیٹ"
   },
   "factoryResetHint": {
-    "message": "سب کچھ مٹا کر FitShield کو نئی تنصیب کی طرح کر دیں۔"
+    "message": "ترتیبات، اعدادوشمار اور تھیم مٹا دیتا ہے۔ حدیں آدھی رات تک نافذ رہتی ہیں۔"
   },
   "confirmCancelButton": {
     "message": "منسوخ"
@@ -669,7 +669,7 @@
     "message": "تھیم اور ظاہری شکل کو طے شدہ تاریک موڈ پر ری سیٹ کریں؟"
   },
   "confirmFactoryReset": {
-    "message": "FitShield کو فیکٹری ری سیٹ کریں؟ یہ اس آلے کی تمام ترتیبات، حسب ضرورت سائٹس اور اعدادوشمار مٹا دیتا ہے۔ اسے واپس نہیں کیا جا سکتا۔"
+    "message": "FitShield کو فیکٹری ری سیٹ کریں؟ یہ اس آلے کی تمام ترتیبات، حسب ضرورت سائٹس اور اعدادوشمار مٹا دیتا ہے۔ حدیں آدھی رات تک نافذ رہتی ہیں۔ اسے واپس نہیں کیا جا سکتا۔"
   },
   "confirmRemoveCustomSite": {
     "message": "کیا $1 کو اپنی حسب ضرورت سائٹس سے ہٹانا ہے؟"
@@ -874,5 +874,233 @@
   },
   "customSitesLimitReached": {
     "message": "آپ $1 حسب ضرورت سائٹس کی حد تک پہنچ گئے ہیں۔ دوسری شامل کرنے کے لیے ایک ہٹائیں۔"
+  },
+  "passLimitHeading": {
+    "message": "پاس کی حدیں"
+  },
+  "passDailyLimitLabel": {
+    "message": "روزانہ پاس"
+  },
+  "passDailyLimitHelp": {
+    "message": "آپ ہر روز کتنے عارضی پاس لے سکتے ہیں۔ 0 کا مطلب کوئی حد نہیں۔"
+  },
+  "passCooldownLabel": {
+    "message": "پاسز کے درمیان انتظار (منٹ)"
+  },
+  "passCooldownHelp": {
+    "message": "دو پاسز کے درمیان کم از کم وقت۔ 0 کا مطلب کوئی انتظار نہیں۔"
+  },
+  "passesLeftToday": {
+    "message": "آج باقی پاسز: $1 از $2"
+  },
+  "passLimitReached": {
+    "message": "آپ آج کے پاسز استعمال کر چکے ہیں۔ مزید $1 پر دستیاب ہوں گے۔"
+  },
+  "passCooldownActive": {
+    "message": "اگلا پاس $1 پر دستیاب ہوگا۔"
+  },
+  "passLimitReachedNoTime": {
+    "message": "آپ آج کے پاسز استعمال کر چکے ہیں۔"
+  },
+  "passCooldownActiveNoTime": {
+    "message": "اگلا پاس ابھی دستیاب نہیں ہے۔"
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield آن ہے، لیکن یہ آپ کے مقررہ اوقات سے باہر ہے۔ یہ اگلی مقررہ مدت میں دوبارہ بلاک کرے گا۔"
+  },
+  "passLimitLoosenNote": {
+    "message": "حد بڑھانا یا بند کرنا آدھی رات کو نافذ ہوتا ہے۔ سخت حدیں فوراً نافذ ہو جاتی ہیں۔"
+  },
+  "passLimitPending": {
+    "message": "آپ کی نرم کی گئی حد $1 پر نافذ ہوگی۔"
+  },
+  "saveFailedNotice": {
+    "message": "وہ تبدیلی محفوظ نہیں ہو سکی۔ جو محفوظ ہے وہ دکھایا جا رہا ہے۔"
+  },
+  "importNotCarriedTheme": {
+    "message": "آپ کے تھیم کے رنگ منتقل نہیں ہو سکے۔"
+  },
+  "importNotCarriedSchedule": {
+    "message": "آپ کے شیڈول میں ایک سے زیادہ ونڈوز یا صرف کچھ دن ہیں، جن پر یہ ایپ عمل نہیں کر سکتی، اس لیے بلاکنگ پورے دن کے لیے آن ہے۔ آپ شیڈول میں روزانہ کی ایک ونڈو سیٹ کر سکتے ہیں۔"
+  },
+  "androidUnlockFailed": {
+    "message": "ایپ نہیں کھل سکی۔ دوبارہ کوشش کریں۔"
+  },
+  "androidAppListShowing": {
+    "message": "$2 میں سے $1 دکھائے جا رہے ہیں۔ فہرست کو محدود کرنے کے لیے تلاش کریں۔"
+  },
+  "exportErrorNotice": {
+    "message": "FitShield بیک اپ فائل محفوظ نہیں کر سکا۔ دیکھیں کہ اس براؤزر میں ڈاؤن لوڈز کی اجازت ہے، پھر دوبارہ کوشش کریں۔"
+  },
+  "exportCsvLabel": {
+    "message": "اسپریڈشیٹ (CSV) کے طور پر برآمد کریں"
+  },
+  "exportCsvHistoryButton": {
+    "message": "اعدادوشمار کی تاریخ (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "حسب ضرورت سائٹس (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "صرف اعدادوشمار کی تاریخ اور حسب ضرورت سائٹس۔ مکمل بیک اپ کے لیے \"ڈیٹا اور ترتیبات برآمد کریں\" استعمال کریں۔"
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 محفوظ ہو گئی۔"
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield اسپریڈشیٹ فائل محفوظ نہیں کر سکا۔ دیکھیں کہ اس براؤزر میں ڈاؤن لوڈز کی اجازت ہے، پھر دوبارہ کوشش کریں۔"
+  },
+  "importCancelledNotice": {
+    "message": "درآمد منسوخ کر دی گئی۔ کچھ بھی تبدیل نہیں ہوا۔"
+  },
+  "confirmImportBackup": {
+    "message": "اس فائل سے $1 ترتیبات بحال کریں؟ یہ اس پروفائل میں موجود ترتیبات کی جگہ لے لیں گی، اور کوئی بھی فعال عارضی پاس اور بغیر جواب کے «کیا آپ نے یہ بنایا؟» سوال صاف ہو جائے گا۔ اسے واپس نہیں کیا جا سکتا۔"
+  },
+  "diagValueResponding": {
+    "message": "جواب دے رہا ہے"
+  },
+  "diagValueNotResponding": {
+    "message": "جواب نہیں دے رہا"
+  },
+  "diagValueLoaded": {
+    "message": "لوڈ ہو گیا"
+  },
+  "diagValueMissing": {
+    "message": "غائب ہے"
+  },
+  "diagValueNone": {
+    "message": "کوئی نہیں"
+  },
+  "diagValueError": {
+    "message": "خرابی: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "بلاک صفحہ کھولیں"
+  },
+  "diagWorkerDown": {
+    "message": "FitShield کی پس منظر سروس جواب نہیں دے رہی، اس لیے کچھ بھی بلاک نہیں ہو رہا۔"
+  },
+  "diagAllGood": {
+    "message": "FitShield انسٹال ہے اور چل رہا ہے۔ نیچے کی قطاریں دکھاتی ہیں کہ یہ ابھی کیا کر رہا ہے۔"
+  },
+  "diagWorkerDownFix": {
+    "message": "اپنے براؤزر کے ایکسٹینشنز صفحے سے FitShield کو بند کر کے دوبارہ آن کریں۔ اگر اس سے مدد نہ ملے تو براؤزر دوبارہ شروع کریں۔"
+  },
+  "diagEngineDown": {
+    "message": "FitShield کا ایک حصہ لوڈ نہیں ہوا، اس لیے کچھ بھی بلاک نہیں ہوگا۔"
+  },
+  "diagDetails": {
+    "message": "تفصیلات: $1"
+  },
+  "diagChecking": {
+    "message": "جانچ ہو رہی ہے…"
+  },
+  "diagNoResult": {
+    "message": "کوئی نتیجہ نہیں۔"
+  },
+  "diagTestBlocked": {
+    "message": "“$1” میں رکاوٹ آتی — FitShield اس کی جگہ بلاک صفحہ دکھاتا۔"
+  },
+  "diagTestOpen": {
+    "message": "“$1” بلاک لسٹ میں نہیں ہے — یہ معمول کے مطابق کھلتا۔"
+  },
+  "diagCheckFailed": {
+    "message": "“$1” کی جانچ نہیں ہو سکی: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "FitShield کی پس منظر سروس نے جواب نہیں دیا: $1"
+  },
+  "diagIncomplete": {
+    "message": "FitShield نے جواب دیا، لیکن تشخیص نامکمل ہے، اس لیے یہ صفحہ تصدیق نہیں کر سکتا کہ یہ کام کر رہا ہے۔ دوبارہ کوشش کرنے کے لیے ریفریش دبائیں۔"
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "آپ کی محفوظ کردہ ترتیبات پڑھی نہیں جا سکیں۔ ڈیفالٹ دکھائی جا رہی ہیں۔"
+  },
+  "backupPassphraseLabel": {
+    "message": "پاس فریز"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "اس بیک اپ کو خفیہ کرنے کے لیے پاس فریز منتخب کریں۔ FitShield اسے بازیافت نہیں کر سکتا۔ اگر آپ اسے کھو دیں تو بیک اپ نہیں کھل سکے گا۔"
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "یہ بیک اپ خفیہ کردہ ہے۔ اس کا پاس فریز درج کریں۔"
+  },
+  "backupError_passphraseEmpty": {
+    "message": "پاس فریز درج کریں۔"
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "پاس فریز غلط ہے، یا فائل خراب ہے۔ کچھ بھی تبدیل نہیں ہوا۔"
+  },
+  "backupError_invalidEnvelope": {
+    "message": "وہ خفیہ کردہ بیک اپ خراب ہے۔ کچھ بھی تبدیل نہیں ہوا۔"
+  },
+  "backupError_unsupportedVersion": {
+    "message": "وہ خفیہ کردہ بیک اپ FitShield کے کسی مختلف ورژن نے بنایا تھا۔ FitShield کو اپ ڈیٹ کریں، پھر دوبارہ کوشش کریں۔"
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "یہاں خفیہ کاری دستیاب نہیں ہے۔"
+  },
+  "backupEncryptToggle": {
+    "message": "اس بیک اپ کو پاس فریز سے خفیہ کریں"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "پاس فریز کی تصدیق کریں"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "دونوں پاس فریز مماثل نہیں ہیں۔"
+  },
+  "backupError_passphraseInvalid": {
+    "message": "اس پاس فریز میں ایسا حرف ہے جسے انکوڈ نہیں کیا جا سکتا۔ کوئی دوسرا پاس فریز استعمال کریں۔"
+  },
+  "androidRecapNotRecorded": {
+    "message": "اس آلے پر ریکارڈ نہیں ہوا"
+  },
+  "androidRecapCopy": {
+    "message": "خلاصہ کاپی کریں"
+  },
+  "popupRecapCopyFailed": {
+    "message": "خلاصہ کاپی نہیں ہو سکا۔ اوپر دیے گئے اعداد منتخب کریں اور انہیں کاپی کریں۔"
+  },
+  "diagReasonCustom": {
+    "message": "“$1” آپ کی اپنی بلاک لسٹ میں ہے، اس لیے FitShield بلاک صفحہ دکھاتا۔"
+  },
+  "diagReasonOff": {
+    "message": "“$1” بلاک لسٹ میں ہے، لیکن FitShield بند ہے، اس لیے یہ معمول کے مطابق کھلتا۔"
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” بلاک لسٹ میں ہے، لیکن یہ آپ کے بلاک کرنے کے اوقات سے باہر ہے، اس لیے یہ معمول کے مطابق کھلتا۔"
+  },
+  "diagReasonPass": {
+    "message": "“$1” کے لیے $2 تک عارضی پاس ہے، اس لیے تب تک یہ معمول کے مطابق کھلتا۔"
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” کے لیے عارضی پاس ہے، اس لیے جب تک پاس رہے گا یہ معمول کے مطابق کھلتا۔"
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” بلاک لسٹ میں ہے، لیکن اس کا پورا گروپ ترتیبات میں بند ہے، اس لیے یہ معمول کے مطابق کھلتا۔"
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” بلاک لسٹ میں ہے، لیکن آپ نے وہ سائٹ بند کر دی ہے، اس لیے یہ معمول کے مطابق کھلتا۔"
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” ویب سائٹ کا پتہ نہیں ہے۔ example.com جیسا کوئی نام آزمائیں۔"
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” ایک IP پتہ ہے۔ FitShield سائٹس کو نام سے بلاک کرتا ہے، IP پتے سے نہیں۔"
+  },
+  "customSitePublicSuffix": {
+    "message": "یہ “.com” جیسا پورا ڈومین اختتام ہے، جو بہت زیادہ بلاک کر دے گا۔ example.com جیسی کوئی مخصوص سائٹ درج کریں۔"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield جو سب سے زیادہ لاگت رکھتا ہے وہ $1 ہے، اس لیے وہی محفوظ کی گئی۔"
+  },
+  "scheduleWindowDays": {
+    "message": "ونڈو $1: دن"
+  },
+  "scheduleWindowStart": {
+    "message": "ونڈو $1: آغاز کا وقت"
+  },
+  "scheduleWindowEnd": {
+    "message": "ونڈو $1: اختتام کا وقت"
   }
 }

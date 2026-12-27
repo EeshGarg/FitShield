@@ -584,9 +584,6 @@
   "recipeStepsLabel": {
     "message": "Steps"
   },
-  "backupHeading": {
-    "message": "Backup & Restore"
-  },
   "exportSettingsButton": {
     "message": "Ékspor data sareng setélan"
   },
@@ -651,7 +648,7 @@
     "message": "Reset pabrik"
   },
   "factoryResetHint": {
-    "message": "Pupus sadayana jeung balikkeun FitShield siga karék dipasang."
+    "message": "Mupus setélan, statistik, jeung téma. Wates tetep berlaku nepi ka tengah peuting."
   },
   "confirmCancelButton": {
     "message": "Batal"
@@ -666,7 +663,7 @@
     "message": "Reset téma jeung tampilan ka mode poék standar?"
   },
   "confirmFactoryReset": {
-    "message": "Reset pabrik FitShield? Ieu mupus sadaya setélan, situs khusus, jeung statistik dina alat ieu. Teu bisa dibatalkeun."
+    "message": "Reset pabrik FitShield? Ieu mupus sadaya setélan, situs khusus, jeung statistik dina alat ieu. Wates tetep berlaku nepi ka tengah peuting. Teu bisa dibatalkeun."
   },
   "confirmRemoveCustomSite": {
     "message": "Piceun $1 tina loka khusus anjeun?"
@@ -696,10 +693,10 @@
     "message": "Anjeun bisa nyaluyukeun warna engké di Setélan."
   },
   "welcomeImportBody": {
-    "message": "Datang ti alat séjén? Impor file setélan FitShield pikeun mawa sadayana. Mun henteu, teruskeun waé."
+    "message": "Datang ti alat séjén? Impor koropak setélan FitShield pikeun mawa sadayana. Mun henteu, teruskeun waé."
   },
   "welcomeImportButton": {
-    "message": "Impor file setélan"
+    "message": "Impor koropak setélan"
   },
   "welcomeBack": {
     "message": "Mundur"
@@ -826,5 +823,236 @@
   },
   "customSitesLimitReached": {
     "message": "Anjeun geus ngahontal wates $1 loka khusus. Pupus hiji pikeun nambahan nu séjén."
+  },
+  "passLimitHeading": {
+    "message": "Wates pas"
+  },
+  "passDailyLimitLabel": {
+    "message": "Pas per poé"
+  },
+  "passDailyLimitHelp": {
+    "message": "Sabaraha pas samentara anu bisa dicokot unggal poé. 0 hartina taya wates."
+  },
+  "passCooldownLabel": {
+    "message": "Ngadagoan antara pas (menit)"
+  },
+  "passCooldownHelp": {
+    "message": "Waktu minimum antara dua pas. 0 hartina teu kudu ngadagoan."
+  },
+  "passesLeftToday": {
+    "message": "Sésa pas poé ieu: $1 ti $2"
+  },
+  "passLimitReached": {
+    "message": "Anjeun geus ngagunakeun pas poé ieu. Sésana sadia jam $1."
+  },
+  "passCooldownActive": {
+    "message": "Pas salajengna sadia jam $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Anjeun geus ngagunakeun pas poé ieu."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Pas salajengna acan sadia."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "FitShield hurung, tapi ayeuna di luar jam anu dijadwalkeun. Éta bakal meungpeuk deui dina jadwal salajengna."
+  },
+  "passLimitLoosenNote": {
+    "message": "Naékkeun atawa mareuman wates mimiti berlaku tengah peuting. Wates nu leuwih ketat berlaku langsung."
+  },
+  "passLimitPending": {
+    "message": "Wates anjeun nu leuwih lemes mimiti berlaku jam $1."
+  },
+  "saveFailedNotice": {
+    "message": "Parobahan éta teu tiasa disimpen. Nuduhkeun anu geus disimpen."
+  },
+  "importNotCarriedTheme": {
+    "message": "Warna téma anjeun teu bisa dibawa."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Jadwal anjeun boga leuwih ti hiji jandela atawa ukur sababaraha poé, anu teu bisa diturutan ku aplikasi ieu, jadi pamblokiran hurung sapoé pinuh. Anjeun bisa nyetél jandela poéan dina Jadwal."
+  },
+  "androidUnlockFailed": {
+    "message": "Teu bisa muka aplikasi. Cobian deui."
+  },
+  "androidAppListShowing": {
+    "message": "Nembongkeun $1 ti $2. Panggihan pikeun nyempitkeun daptar."
+  },
+  "exportErrorNotice": {
+    "message": "FitShield teu bisa nyimpen koropak cadangan. Pariksa yén undeuran diidinan dina pangotéh ieu, teras cobian deui."
+  },
+  "exportCsvLabel": {
+    "message": "Ékspor salaku lembar sebar (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Sajarah statistik (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Loka khusus (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Ngan sajarah statistik jeung loka khusus. Paké \"Ékspor data sareng setélan\" pikeun cadangan lengkep."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "$1 geus disimpen."
+  },
+  "exportCsvErrorNotice": {
+    "message": "FitShield teu bisa nyimpen koropak lembar sebar. Pariksa yén undeuran diidinan dina pangotéh ieu, teras cobian deui."
+  },
+  "importCancelledNotice": {
+    "message": "Impor dibatalkeun. Teu aya nu robah."
+  },
+  "confirmImportBackup": {
+    "message": "Pulihkeun $1 setélan tina koropak ieu? Éta bakal ngagentos naon nu aya dina profil ieu, sarta pas samentara nu aktip jeung patarosan «naha anjeun nyieun éta?» nu can dijawab bakal dibersihkeun. Ieu teu bisa dibolaykeun."
+  },
+  "diagValueResponding": {
+    "message": "Ngawaler"
+  },
+  "diagValueNotResponding": {
+    "message": "Teu ngawaler"
+  },
+  "diagValueLoaded": {
+    "message": "Dimuat"
+  },
+  "diagValueMissing": {
+    "message": "Euweuh"
+  },
+  "diagValueNone": {
+    "message": "Euweuh"
+  },
+  "diagValueError": {
+    "message": "Kasalahan: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Buka kaca blokir"
+  },
+  "diagWorkerDown": {
+    "message": "Layanan latar tukang FitShield teu ngawaler, jadi euweuh nu diblokir."
+  },
+  "diagAllGood": {
+    "message": "FitShield geus dipasang jeung jalan. Baris di handap nuduhkeun naon nu keur dilakukeun ayeuna."
+  },
+  "diagWorkerDownFix": {
+    "message": "Pareuman FitShield tuluy hurungkeun deui ti kaca éksténsi pangotéh anjeun. Lamun teu mantuan, jalankeun deui pangotéh."
+  },
+  "diagEngineDown": {
+    "message": "Sabagian FitShield teu kamuat, jadi euweuh nu bakal diblokir."
+  },
+  "diagDetails": {
+    "message": "Rincian: $1"
+  },
+  "diagChecking": {
+    "message": "Keur mariksa…"
+  },
+  "diagNoResult": {
+    "message": "Euweuh hasil."
+  },
+  "diagTestBlocked": {
+    "message": "“$1” bakal disela — FitShield bakal nunjukkeun kaca blokir gentina."
+  },
+  "diagTestOpen": {
+    "message": "“$1” euweuh dina daptar blokir — bakal muka normal."
+  },
+  "diagCheckFailed": {
+    "message": "Teu bisa mariksa “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Layanan latar tukang FitShield teu ngawaler: $1"
+  },
+  "backupHeading": {
+    "message": "Cadangan & pamulihan"
+  },
+  "diagIncomplete": {
+    "message": "FitShield ngawaler, tapi diagnostikna teu lengkep, jadi kaca ieu teu bisa mastikeun yén éta jalan. Pencét Segerkeun pikeun nyobian deui."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Teu bisa maca setélan nu disimpen. Nembongkeun setélan baku."
+  },
+  "backupPassphraseLabel": {
+    "message": "Frasa sandi"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pilih frasa sandi pikeun ngénkripsi cadangan ieu. FitShield teu tiasa mulihkeunana. Upami leungit, cadangan teu tiasa dibuka."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Cadangan ieu diénkripsi. Lebetkeun frasa sandina."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Lebetkeun frasa sandi."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Frasa sandi lepat, atanapi berkasna ruksak. Teu aya nu robih."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Cadangan anu diénkripsi éta ruksak. Teu aya nu robih."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Cadangan anu diénkripsi éta dijieun ku vérsi FitShield anu béda. Paruntun FitShield, teras cobian deui."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Énkripsi teu sayogi di dieu."
+  },
+  "backupEncryptToggle": {
+    "message": "Énkripsi cadangan ieu nganggo frasa sandi"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Konfirmasi frasa sandi"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Dua frasa sandi teu cocog."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "Frasa sandi éta ngandung karakter anu teu tiasa dikodekeun. Paké frasa sandi anu sanés."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Teu kacatet dina parangkat ieu"
+  },
+  "androidRecapCopy": {
+    "message": "Salin ringkesan"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Rekap teu bisa disalin. Pilih angka di luhur terus salin."
+  },
+  "diagReasonCustom": {
+    "message": "“$1” aya dina daptar blokir anjeun sorangan, jadi FitShield bakal nunjukkeun kaca blokir."
+  },
+  "diagReasonOff": {
+    "message": "“$1” aya dina daptar blokir, tapi FitShield dipareuman, jadi bakal muka normal."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "“$1” aya dina daptar blokir, tapi aya di luar jam blokir anjeun, jadi bakal muka normal."
+  },
+  "diagReasonPass": {
+    "message": "“$1” boga pas samentara nepi ka $2, jadi nepi ka harita bakal muka normal."
+  },
+  "diagReasonPassNoTime": {
+    "message": "“$1” boga pas samentara, jadi bakal muka normal salami pasna masih aya."
+  },
+  "diagReasonCategoryOff": {
+    "message": "“$1” aya dina daptar blokir, tapi sakabéh grupna dipareuman dina Setélan, jadi bakal muka normal."
+  },
+  "diagReasonBrandOff": {
+    "message": "“$1” aya dina daptar blokir, tapi anjeun geus mareuman situs éta, jadi bakal muka normal."
+  },
+  "diagErrorNotHostname": {
+    "message": "“$1” lain alamat situs wéb. Cobaan ngaran siga example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "“$1” nyaéta alamat IP. FitShield meungpeuk situs dumasar ngaran, lain dumasar alamat IP."
+  },
+  "customSitePublicSuffix": {
+    "message": "Éta mangrupa tungtung domain lengkep siga “.com”, nu bakal meungpeuk kabeurangan. Asupkeun situs husus siga example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Waragad pangluhurna anu disimpen ku FitShield nyaéta $1, jadi éta anu disimpen."
+  },
+  "scheduleWindowDays": {
+    "message": "Jandela $1: poé"
+  },
+  "scheduleWindowStart": {
+    "message": "Jandela $1: waktos mimiti"
+  },
+  "scheduleWindowEnd": {
+    "message": "Jandela $1: waktos réngsé"
   }
 }

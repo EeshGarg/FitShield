@@ -585,7 +585,7 @@
     "message": "Steps"
   },
   "backupHeading": {
-    "message": "Backup & Restore"
+    "message": "I-backup at ibalik"
   },
   "exportSettingsButton": {
     "message": "I-export ang data at mga setting"
@@ -651,7 +651,7 @@
     "message": "I-reset sa factory settings"
   },
   "factoryResetHint": {
-    "message": "Burahin ang lahat at ibalik ang FitShield sa bagong install."
+    "message": "Buburahin ang mga setting, stats, at tema. Mananatiling may bisa ang mga limitasyon hanggang hatinggabi."
   },
   "confirmCancelButton": {
     "message": "Kanselahin"
@@ -666,7 +666,7 @@
     "message": "I-reset ang tema at itsura sa default na dark mode?"
   },
   "confirmFactoryReset": {
-    "message": "Factory reset ang FitShield? Buburahin nito ang lahat ng setting, custom na site, at stats sa device na ito. Hindi ito maibabalik."
+    "message": "Factory reset ang FitShield? Buburahin nito ang lahat ng setting, custom na site, at stats sa device na ito. Mananatiling may bisa ang mga limitasyon hanggang hatinggabi. Hindi ito maibabalik."
   },
   "confirmRemoveCustomSite": {
     "message": "Alisin ang $1 sa iyong mga custom na site?"
@@ -862,5 +862,233 @@
   },
   "customSitesLimitReached": {
     "message": "Naabot mo na ang limitasyong $1 custom na site. Mag-alis ng isa para makapagdagdag ng iba."
+  },
+  "passLimitHeading": {
+    "message": "Mga limitasyon ng pass"
+  },
+  "passDailyLimitLabel": {
+    "message": "Mga pass bawat araw"
+  },
+  "passDailyLimitHelp": {
+    "message": "Ilang pansamantalang pass ang maaari mong kunin bawat araw. Ang 0 ay nangangahulugang walang limitasyon."
+  },
+  "passCooldownLabel": {
+    "message": "Paghihintay sa pagitan ng mga pass (minuto)"
+  },
+  "passCooldownHelp": {
+    "message": "Pinakamaikling oras sa pagitan ng dalawang pass. Ang 0 ay nangangahulugang walang paghihintay."
+  },
+  "passesLeftToday": {
+    "message": "Natitirang mga pass ngayon: $1 sa $2"
+  },
+  "passLimitReached": {
+    "message": "Nagamit mo na ang mga pass ngayong araw. May dagdag pa sa $1."
+  },
+  "passCooldownActive": {
+    "message": "Magiging available ang susunod na pass sa $1."
+  },
+  "passLimitReachedNoTime": {
+    "message": "Nagamit mo na ang mga pass ngayong araw."
+  },
+  "passCooldownActiveNoTime": {
+    "message": "Hindi pa available ang susunod na pass."
+  },
+  "statusOutsideScheduleWindows": {
+    "message": "Naka-on ang FitShield, ngunit nasa labas ito ng iyong mga naka-iskedyul na oras. Magba-block itong muli sa susunod mong naka-iskedyul na window."
+  },
+  "passLimitLoosenNote": {
+    "message": "Ang pagtaas o pag-off ng limitasyon ay magkakabisa sa hatinggabi. Agad na nalalapat ang mas mahigpit na limitasyon."
+  },
+  "passLimitPending": {
+    "message": "Magkakabisa ang niluwagan mong limitasyon sa $1."
+  },
+  "saveFailedNotice": {
+    "message": "Hindi nai-save ang pagbabagong iyon. Ipinapakita ang naka-save."
+  },
+  "importNotCarriedTheme": {
+    "message": "Hindi nailipat ang mga kulay ng iyong tema."
+  },
+  "importNotCarriedSchedule": {
+    "message": "Ang iskedyul mo ay may higit sa isang window o ilang araw lang, na hindi masusunod ng app na ito, kaya naka-on ang pag-block buong araw. Maaari kang magtakda ng pang-araw-araw na window sa Iskedyul."
+  },
+  "androidUnlockFailed": {
+    "message": "Hindi nabuksan ang app. Subukan muli."
+  },
+  "androidAppListShowing": {
+    "message": "Ipinapakita ang $1 sa $2. Maghanap para paikliin ang listahan."
+  },
+  "exportErrorNotice": {
+    "message": "Hindi nai-save ng FitShield ang backup file. Tiyaking pinapayagan ang mga download sa browser na ito, pagkatapos ay subukan ulit."
+  },
+  "exportCsvLabel": {
+    "message": "I-export bilang spreadsheet (CSV)"
+  },
+  "exportCsvHistoryButton": {
+    "message": "Kasaysayan ng stats (CSV)"
+  },
+  "exportCsvSitesButton": {
+    "message": "Mga custom na site (CSV)"
+  },
+  "exportCsvNote": {
+    "message": "Kasaysayan ng stats at mga custom na site lang. Gamitin ang \"I-export ang data at mga setting\" para sa buong backup."
+  },
+  "exportCsvSuccessNotice": {
+    "message": "Na-save ang $1."
+  },
+  "exportCsvErrorNotice": {
+    "message": "Hindi nai-save ng FitShield ang spreadsheet file. Tiyaking pinapayagan ang mga download sa browser na ito, pagkatapos ay subukan ulit."
+  },
+  "importCancelledNotice": {
+    "message": "Nakansela ang pag-import. Walang binago."
+  },
+  "confirmImportBackup": {
+    "message": "Ibalik ang $1 na setting mula sa file na ito? Papalitan nila ang nasa profile na ito, at buburahin ang anumang aktibong pansamantalang pass at hindi pa nasasagot na tanong na “ginawa mo ba ito?”. Hindi na ito mababawi."
+  },
+  "diagValueResponding": {
+    "message": "Tumutugon"
+  },
+  "diagValueNotResponding": {
+    "message": "Hindi tumutugon"
+  },
+  "diagValueLoaded": {
+    "message": "Na-load"
+  },
+  "diagValueMissing": {
+    "message": "Nawawala"
+  },
+  "diagValueNone": {
+    "message": "Wala"
+  },
+  "diagValueError": {
+    "message": "Error: $1"
+  },
+  "diagOpenBlockPage": {
+    "message": "Buksan ang block page"
+  },
+  "diagWorkerDown": {
+    "message": "Hindi tumutugon ang background service ng FitShield, kaya walang bina-block."
+  },
+  "diagAllGood": {
+    "message": "Naka-install at tumatakbo ang FitShield. Ipinapakita ng mga hilera sa ibaba kung ano ang ginagawa nito ngayon."
+  },
+  "diagWorkerDownFix": {
+    "message": "I-off ang FitShield at i-on ulit mula sa page ng mga extension ng browser mo. Kung hindi iyon makatulong, i-restart ang browser."
+  },
+  "diagEngineDown": {
+    "message": "Hindi na-load ang bahagi ng FitShield, kaya walang iba-block."
+  },
+  "diagDetails": {
+    "message": "Mga detalye: $1"
+  },
+  "diagChecking": {
+    "message": "Sinusuri…"
+  },
+  "diagNoResult": {
+    "message": "Walang resulta."
+  },
+  "diagTestBlocked": {
+    "message": "Maaantala ang “$1” — ipapakita ng FitShield ang block page sa halip."
+  },
+  "diagTestOpen": {
+    "message": "Wala ang “$1” sa blocklist — magbubukas ito nang normal."
+  },
+  "diagCheckFailed": {
+    "message": "Hindi masuri ang “$1”: $2"
+  },
+  "diagTestNoAnswer": {
+    "message": "Hindi tumugon ang background service ng FitShield: $1"
+  },
+  "diagIncomplete": {
+    "message": "Tumugon ang FitShield, ngunit hindi kumpleto ang diagnostics, kaya hindi makukumpirma ng page na ito na gumagana ito. Pindutin ang I-refresh para subukan ulit."
+  },
+  "welcomeLoadFailedNotice": {
+    "message": "Hindi mabasa ang iyong mga nai-save na setting. Ipinapakita ang mga default."
+  },
+  "backupPassphraseLabel": {
+    "message": "Passphrase"
+  },
+  "backupPassphraseExportPrompt": {
+    "message": "Pumili ng passphrase para i-encrypt ang backup na ito. Hindi ito mababawi ng FitShield. Kapag nawala mo ito, hindi mabubuksan ang backup."
+  },
+  "backupPassphraseImportPrompt": {
+    "message": "Naka-encrypt ang backup na ito. Ilagay ang passphrase nito."
+  },
+  "backupError_passphraseEmpty": {
+    "message": "Maglagay ng passphrase."
+  },
+  "backupError_wrongPassphraseOrCorrupt": {
+    "message": "Maling passphrase, o sira ang file. Walang binago."
+  },
+  "backupError_invalidEnvelope": {
+    "message": "Sira ang naka-encrypt na backup na iyon. Walang binago."
+  },
+  "backupError_unsupportedVersion": {
+    "message": "Ang naka-encrypt na backup na iyon ay ginawa ng ibang bersyon ng FitShield. I-update ang FitShield, pagkatapos ay subukan ulit."
+  },
+  "backupError_cryptoUnavailable": {
+    "message": "Hindi available ang encryption dito."
+  },
+  "backupEncryptToggle": {
+    "message": "I-encrypt ang backup na ito gamit ang passphrase"
+  },
+  "backupPassphraseConfirmLabel": {
+    "message": "Kumpirmahin ang passphrase"
+  },
+  "backupError_passphraseMismatch": {
+    "message": "Hindi magkatugma ang dalawang passphrase."
+  },
+  "backupError_passphraseInvalid": {
+    "message": "May character ang passphrase na iyon na hindi ma-encode. Gumamit ng ibang passphrase."
+  },
+  "androidRecapNotRecorded": {
+    "message": "Hindi naitala sa device na ito"
+  },
+  "androidRecapCopy": {
+    "message": "Kopyahin ang recap"
+  },
+  "popupRecapCopyFailed": {
+    "message": "Hindi makopya ang recap. Piliin ang mga numero sa itaas at kopyahin ang mga ito."
+  },
+  "diagReasonCustom": {
+    "message": "Nasa sarili mong blocklist ang “$1”, kaya ipapakita ng FitShield ang block page."
+  },
+  "diagReasonOff": {
+    "message": "Nasa blocklist ang “$1”, pero naka-off ang FitShield, kaya magbubukas ito nang normal."
+  },
+  "diagReasonOutsideSchedule": {
+    "message": "Nasa blocklist ang “$1”, pero wala ito sa oras ng pag-block mo, kaya magbubukas ito nang normal."
+  },
+  "diagReasonPass": {
+    "message": "May pansamantalang pass ang “$1” hanggang $2, kaya magbubukas ito nang normal hanggang sa oras na iyon."
+  },
+  "diagReasonPassNoTime": {
+    "message": "May pansamantalang pass ang “$1”, kaya magbubukas ito nang normal habang tumatagal ang pass."
+  },
+  "diagReasonCategoryOff": {
+    "message": "Nasa blocklist ang “$1”, pero naka-off sa Mga setting ang buong grupo nito, kaya magbubukas ito nang normal."
+  },
+  "diagReasonBrandOff": {
+    "message": "Nasa blocklist ang “$1”, pero in-off mo ang site na iyon, kaya magbubukas ito nang normal."
+  },
+  "diagErrorNotHostname": {
+    "message": "Hindi address ng website ang “$1”. Subukan ang pangalang tulad ng example.com."
+  },
+  "diagErrorIpAddress": {
+    "message": "IP address ang “$1”. Bina-block ng FitShield ang mga site ayon sa pangalan, hindi ayon sa IP address."
+  },
+  "customSitePublicSuffix": {
+    "message": "Buong dulo ng domain iyan tulad ng “.com”, na magba-block ng sobrang dami. Maglagay ng partikular na site tulad ng example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Ang pinakamataas na halagang itinatago ng FitShield ay $1, kaya iyon ang na-save."
+  },
+  "scheduleWindowDays": {
+    "message": "Window $1: mga araw"
+  },
+  "scheduleWindowStart": {
+    "message": "Window $1: oras ng simula"
+  },
+  "scheduleWindowEnd": {
+    "message": "Window $1: oras ng pagtatapos"
   }
 }
