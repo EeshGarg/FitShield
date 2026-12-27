@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Aceasta este o terminație de domeniu întreagă, precum „.com”, care ar bloca mult prea mult. Introdu un site anume, precum example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Cel mai mare cost pe care FitShield îl păstrează este $1, așa că aceasta a fost valoarea salvată."
   }
 }

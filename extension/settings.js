@@ -2012,9 +2012,15 @@ function resolvedCurrency() {
     : "USD";
 }
 
+// Largest cost a backup accepts (backup.js).
+const MAX_AVG_MEAL_COST = 1e6;
+
 function normalizeMealCost(value) {
   const parsed = Number.parseFloat(value);
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : DEFAULT_AVG_MEAL_COST;
+  if (!Number.isFinite(parsed) || parsed < 0) {
+    return DEFAULT_AVG_MEAL_COST;
+  }
+  return Math.min(parsed, MAX_AVG_MEAL_COST);
 }
 
 // Format the savings figure in the resolved currency ("$1,234" / "¥1,234"),
@@ -2089,7 +2095,9 @@ function renderEstimate() {
   }
 
   const made = Number(protectionData.totals.alternativesMade) || 0;
-  estimateValueEl.textContent = formatSavings(made * protectionData.avgMealCost);
+  // formatMoney renders non-finite amounts as 0, so cap an overflow.
+  const total = made * protectionData.avgMealCost;
+  estimateValueEl.textContent = formatSavings(Number.isFinite(total) ? total : Number.MAX_SAFE_INTEGER);
 
   if (estimateBasisEl) {
     // The singular writes the count into the sentence itself, so it takes ONE
@@ -2390,6 +2398,7 @@ if (currencySelect) {
 if (avgMealCostInput) {
   avgMealCostInput.addEventListener("change", async () => {
     const cost = normalizeMealCost(avgMealCostInput.value);
+    const clamped = Number.parseFloat(avgMealCostInput.value) > cost;
     if (!(await persistProtection({ avgMealCost: cost, mealStatsCustomized: true }))) {
       return;
     }
@@ -2397,6 +2406,10 @@ if (avgMealCostInput) {
     avgMealCostInput.value = cost;
     protectionData.customized = true;
     renderProtectionStatus();
+    if (clamped) {
+      const max = formatSavings(cost);
+      setNotice(tOr("avgMealCostClampedNotice", `The highest cost FitShield keeps is ${max}, so that is what was saved.`, [max]));
+    }
   });
 }
 

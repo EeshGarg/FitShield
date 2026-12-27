@@ -829,5 +829,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Tas ir viss domēna beigu fragments, piemēram, „.com“, kas bloķētu pārāk daudz. Ievadiet konkrētu vietni, piemēram, example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Augstākā cena, ko FitShield saglabā, ir $1, tāpēc tika saglabāta tā."
   }
 }

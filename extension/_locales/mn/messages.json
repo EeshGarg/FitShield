@@ -1087,5 +1087,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Энэ нь “.com” шиг домайны бүтэн төгсгөл бөгөөд хэт олныг хаах байсан. example.com шиг тодорхой сайтыг оруулна уу."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield-ийн хадгалдаг хамгийн өндөр зардал $1 тул тэр дүнг хадгаллаа."
   }
 }

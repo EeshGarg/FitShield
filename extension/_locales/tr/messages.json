@@ -829,5 +829,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Bu, “.com” gibi alan adının tamamen bir uzantısı ve çok fazla şeyi engellerdi. example.com gibi belirli bir site girin."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield'in tuttuğu en yüksek maliyet $1, bu yüzden o kaydedildi."
   }
 }

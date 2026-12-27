@@ -907,5 +907,8 @@
   },
   "customSitePublicSuffix": {
     "message": "यह “.com” जैसा पूरा डोमेन अंत है, जो बहुत ज़्यादा ब्लॉक कर देगा। example.com जैसी कोई विशिष्ट साइट दर्ज करें।"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield जो सबसे अधिक लागत रखता है वह $1 है, इसलिए वही सहेजी गई है।"
   }
 }

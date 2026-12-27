@@ -1000,5 +1000,8 @@
   },
   "customSitePublicSuffix": {
     "message": "ତାହା “.com” ଭଳି ଏକ ସମ୍ପୂର୍ଣ୍ଣ ଡୋମେନ୍ ଶେଷ, ଯାହା ବହୁତ ଅଧିକ ବ୍ଲକ୍ କରିବ। example.com ଭଳି ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ସାଇଟ୍ ଦିଅନ୍ତୁ।"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield ରଖୁଥିବା ସର୍ବାଧିକ ଖର୍ଚ୍ଚ $1, ତେଣୁ ତାହାକୁ ହିଁ ସଞ୍ଚୟ କରାଗଲା।"
   }
 }

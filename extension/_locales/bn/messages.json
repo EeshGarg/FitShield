@@ -1087,5 +1087,8 @@
   },
   "customSitePublicSuffix": {
     "message": "এটি “.com”-এর মতো একটি পুরো ডোমেইনের শেষাংশ, যা অনেক বেশি কিছু ব্লক করে দেবে। example.com-এর মতো একটি নির্দিষ্ট সাইট লিখুন।"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield সর্বোচ্চ যে খরচ রাখে তা $1, তাই সেটাই সংরক্ষণ করা হয়েছে।"
   }
 }

@@ -1090,5 +1090,8 @@
   },
   "customSitePublicSuffix": {
     "message": "तो “.com” सारखा संपूर्ण डोमेन शेवट आहे, जो खूप जास्त ब्लॉक करेल. example.com सारखी विशिष्ट साइट टाका."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield जो सर्वाधिक खर्च ठेवतो तो $1 आहे, म्हणून तोच जतन केला आहे."
   }
 }

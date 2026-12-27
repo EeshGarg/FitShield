@@ -1090,5 +1090,8 @@
   },
   "customSitePublicSuffix": {
     "message": "તે “.com” જેવો સમગ્ર ડોમેન અંત છે, જે ખૂબ જ વધારે બ્લોક કરશે. example.com જેવી કોઈ ચોક્કસ સાઇટ દાખલ કરો."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield જે સૌથી વધુ ખર્ચ રાખે છે તે $1 છે, તેથી તે જ સાચવવામાં આવ્યો છે."
   }
 }

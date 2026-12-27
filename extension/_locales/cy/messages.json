@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Dyna ddiwedd parth cyfan fel “.com”, a fyddai'n blocio llawer gormod. Rhowch wefan benodol fel example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Y cost uchaf y mae FitShield yn ei gadw yw $1, felly dyna a gafodd ei gadw."
   }
 }

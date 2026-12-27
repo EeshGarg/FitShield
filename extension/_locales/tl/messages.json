@@ -1078,5 +1078,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Buong dulo ng domain iyan tulad ng “.com”, na magba-block ng sobrang dami. Maglagay ng partikular na site tulad ng example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Ang pinakamataas na halagang itinatago ng FitShield ay $1, kaya iyon ang na-save."
   }
 }

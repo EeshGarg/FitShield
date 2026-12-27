@@ -183,6 +183,7 @@
     "askIntentHint": "a6922384c844",
     "askIntentLabel": "1ec7fd28131a",
     "avgMealCostBasisHint": "e776f6d32763",
+    "avgMealCostClampedNotice": "0e74d5431ee8",
     "avgMealCostLabel": "c10e8ac8e604",
     "backupEncryptToggle": "975ce764229e",
     "backupErrorEmptyFile": "ee519c9db1be",

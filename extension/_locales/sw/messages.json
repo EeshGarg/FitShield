@@ -1102,5 +1102,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Hicho ni mwisho kamili wa kikoa kama “.com”, ambacho kingezuia vingi mno. Weka tovuti mahususi kama example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Gharama ya juu zaidi ambayo FitShield huhifadhi ni $1, kwa hiyo hiyo ndiyo iliyohifadhiwa."
   }
 }

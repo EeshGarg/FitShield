@@ -1060,5 +1060,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Ин охири пурраи домен чун «.com» аст, ки аз ҳад зиёд манъ мекард. Сайти мушаххасеро чун example.com ворид кунед."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Баландтарин арзише, ки FitShield нигоҳ медорад, $1 аст, бинобар ин ҳамин захира шуд."
   }
 }

@@ -1084,5 +1084,8 @@
   },
   "customSitePublicSuffix": {
     "message": "එය “.com” වැනි සම්පූර්ණ වසම් අවසානයකි, එය අවහිර කරන්නේ අතිශයින් වැඩියි. example.com වැනි නිශ්චිත අඩවියක් ඇතුළත් කරන්න."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield තබාගන්නා ඉහළම වියදම $1 වේ, එබැවින් සුරකින ලද්දේ එයයි."
   }
 }

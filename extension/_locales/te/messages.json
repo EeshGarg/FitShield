@@ -1087,5 +1087,8 @@
   },
   "customSitePublicSuffix": {
     "message": "అది “.com” వంటి మొత్తం డొమైన్ ముగింపు, అది చాలా ఎక్కువ బ్లాక్ చేస్తుంది. example.com వంటి నిర్దిష్ట సైట్‌ను నమోదు చేయండి."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield ఉంచుకునే గరిష్ఠ ఖర్చు $1, కాబట్టి అదే సేవ్ చేయబడింది."
   }
 }

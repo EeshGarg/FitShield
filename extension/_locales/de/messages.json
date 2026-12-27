@@ -1102,5 +1102,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Das ist eine ganze Domain-Endung wie „.com“, die viel zu viel blockieren würde. Gib eine bestimmte Website wie example.com ein."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Die höchsten Kosten, die FitShield speichert, betragen $1, daher wurde dieser Betrag gespeichert."
   }
 }

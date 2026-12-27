@@ -1087,5 +1087,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Itu adalah akhiran domain utuh seperti “.com”, yang akan memblokir terlalu banyak. Masukkan situs tertentu seperti example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Biaya tertinggi yang disimpan FitShield adalah $1, jadi itulah yang disimpan."
   }
 }

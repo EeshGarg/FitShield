@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "Det är en hel domänändelse som ”.com”, vilket skulle blockera alldeles för mycket. Ange en specifik webbplats, till exempel example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Den högsta kostnaden FitShield behåller är $1, så det är den som sparades."
   }
 }

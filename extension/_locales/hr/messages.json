@@ -832,5 +832,8 @@
   },
   "customSitePublicSuffix": {
     "message": "To je cijeli nastavak domene poput „.com“, što bi blokiralo previše toga. Unesite određeno web-mjesto, na primjer example.com."
+  },
+  "avgMealCostClampedNotice": {
+    "message": "Najveća cijena koju FitShield čuva je $1, pa je spremljena ona."
   }
 }

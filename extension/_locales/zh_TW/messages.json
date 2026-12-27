@@ -901,5 +901,8 @@
   },
   "customSitePublicSuffix": {
     "message": "這是整個網域後綴，例如「.com」，會封鎖過多內容。請輸入特定網站，例如 example.com。"
+  },
+  "avgMealCostClampedNotice": {
+    "message": "FitShield 保留的最高花費是 $1，所以已儲存該金額。"
   }
 }
