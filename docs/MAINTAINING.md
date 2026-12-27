@@ -2,14 +2,16 @@
 
 _At a glance: the maintainer's guide. How to triage a report, how to cut an extension or Android patch
 release, what to do when a store rejects something, and what to check
-periodically. Accurate as of 1.0 (2026-11-25). Where this file and
+periodically. Accurate as of 1.0.1 (2026-12-26). Where this file and
 [`CLAUDE.md`](../CLAUDE.md) disagree, `CLAUDE.md` wins._
 
 FitShield is under active engineering (`CLAUDE.md` section 7). FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation)
 (versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact),
-`main` is at 1.0 and tagged `1.0`, and the Chrome and Firefox zips are attached to
-the [GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0)
+1.0 is tagged `1.0` and its Chrome and Firefox zips are attached to
+the [GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0);
+`main` carries version 1.0.1, which is prepared but not yet tagged, uploaded or
+released (versionName 1.0.1 will use versionCode 11)
 (see [PLAY_1.0_RESUBMISSION.md](PLAY_1.0_RESUBMISSION.md) for the history).
 
 Related: [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md) (Play
@@ -93,9 +95,9 @@ they really ran.
 
 | File | Field | Rule |
 | --- | --- | --- |
-| `extension/manifest.json` | `"version"` (currently `"1.0"`) | The canonical version. Both browser manifests and the Android `versionName` derive from it |
-| `package.json` | `"version"` (currently `"1.0.0"`) | Must start with the manifest version (`tools/changelog-validator.js` fails otherwise) |
-| `FS Engine/package.json` | `"version"` (currently `"1.0.0"`) | Must equal `package.json` exactly (`tools/changelog-validator.js` fails otherwise) |
+| `extension/manifest.json` | `"version"` (currently `"1.0.1"`) | The canonical version. Both browser manifests and the Android `versionName` derive from it |
+| `package.json` | `"version"` (currently `"1.0.1"`) | Must start with the manifest version (`tools/changelog-validator.js` fails otherwise) |
+| `FS Engine/package.json` | `"version"` (currently `"1.0.1"`) | Must equal `package.json` exactly (`tools/changelog-validator.js` fails otherwise) |
 | `changelog.json` (repo root) | newest `entries[]` item | Must contain an entry whose `version` equals the manifest version |
 | `extension/changelog.json` | copy of the root file | Generated: run `npm run sync`. `tools/sync-audit.js` fails on drift |
 | `changelog/<version>.md` | one file per release | Required by `tools/changelog-validator.js` |
@@ -182,7 +184,8 @@ Manifest V3, `declarativeNetRequest`, service-worker lifetime, or add-on policy:
 ## 5. Android patch release
 
 Identifiers: `applicationId` `com.FitShield.UshaCorporation`; 1.0 is
-`versionName 1.0` / `versionCode 10`. `versionName` comes from the extension
+`versionName 1.0` / `versionCode 10`; 1.0.1 is prepared as `versionName 1.0.1`
+(`versionCode 11`, not yet uploaded). `versionName` comes from the extension
 manifest automatically. **`versionCode` is never defaulted.** Codes 8, 9 and 10
 are spent: 8 was the rejected 0.56 build, 9 was a superseded 1.0 build, 10 is
 1.0. **The next free code is 11**, then 12, and so on. Play never lets a code be

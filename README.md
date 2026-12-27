@@ -7,7 +7,7 @@
 
 Being a fatass sucks, here is another tool for your toolbox so you don't stay a fatass.
 
-Welcome to FitShield 1.0 — a browser extension that helps you stay mindful of food delivery and fast-food ordering. Everything runs locally on your device. No accounts, no telemetry, no browsing history collection.
+Welcome to FitShield 1.0.1 — a browser extension that helps you stay mindful of food delivery and fast-food ordering. Everything runs locally on your device. No accounts, no telemetry, no browsing history collection.
 
 
 # Features
@@ -85,7 +85,7 @@ Requires Firefox 140 or newer (142+ on Android), the versions that support the a
 - **Contributing:** see [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to add brands, countries, categories, recipes, and locales, plus validate / build / release steps.
 - **Architecture map:** see [`ARCHITECTURE.md`](ARCHITECTURE.md) — the four separated compartments (`FS Engine/`, `data/`, `extension/`, `android/`), what is source-of-truth vs. generated, and the block-page dependency chain that ties them together.
 - **Extension build & engine linkage:** see [`docs/EXTENSION.md`](docs/EXTENSION.md) — how `extension/` consumes the shared `FS Engine/` (the generated `blocklist.js` bundle), the per-browser manifest derivations, how to build/test/load the unpacked extension, and a runbook for debugging block-page failures.
-- **Android:** see [`docs/ANDROID.md`](docs/ANDROID.md) — FitShield reaches Android two ways: the same extension on **Firefox for Android** (`declarativeNetRequest`, which blocks websites), and the **native Android app (1.0)**, which blocks food-delivery and fast-food *apps* with an **optional, opt-in AccessibilityService** that reads only the foreground package name. The native app does **not** block websites, runs no VPN, requests no `INTERNET` permission, and has no telemetry. The project is under active engineering; maturity criteria are in [`docs/MATURITY.md`](docs/MATURITY.md).
+- **Android:** see [`docs/ANDROID.md`](docs/ANDROID.md) — FitShield reaches Android two ways: the same extension on **Firefox for Android** (`declarativeNetRequest`, which blocks websites), and the **native Android app (1.0.1)**, which blocks food-delivery and fast-food *apps* with an **optional, opt-in AccessibilityService** that reads only the foreground package name. The native app does **not** block websites, runs no VPN, requests no `INTERNET` permission, and has no telemetry. The project is under active engineering; maturity criteria are in [`docs/MATURITY.md`](docs/MATURITY.md).
 - **Release history:** the canonical, per-release notes live in [`changelog/`](changelog/); the roadmap is [`changelog/ROADMAP.md`](changelog/ROADMAP.md).
 - **Validate & build:** `npm test`, `npm run validate`, then `node build.js`. The build is validation-gated — it refuses to package broken datasets, locales, docs, or assets.
 

@@ -315,7 +315,7 @@ validation-gated (it includes the Android audit).
   described in [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md) §3.
 - **Version:** every output uses the single `extension/manifest.json` version
   (`-PfitshieldVersionName` is injected), so the platforms never diverge.
-  Recorded pairs: 0.54 ↔ 1, 0.56 ↔ 8 (rejected), **1.0 ↔ 10** (an earlier 1.0 build used 9 and is superseded; never reuse 9 or 10).
+  Recorded pairs: 0.54 ↔ 1, 0.56 ↔ 8 (rejected), **1.0 ↔ 10** (an earlier 1.0 build used 9 and is superseded; never reuse 9 or 10). 1.0.1 is prepared on `main` for versionCode 11 and is not recorded as uploaded.
 - Install a debug build: `adb install -r dist/android/FitShield-<version>-debug.apk`.
 
 ### Manual device test checklist (native app)

@@ -1,6 +1,6 @@
 {
   "name": "fitshield",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "FitShield browser extension: it interrupts impulsive food-delivery and fast-food ordering, then offers something you could make instead. Entirely local.",
   "private": true,
   "scripts": {

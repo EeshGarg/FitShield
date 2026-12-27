@@ -185,6 +185,16 @@ order", "Your stats stay on-device".
 
 ## Release notes — "What's new" (500 chars max per entry)
 
+**versionName 1.0.1 (versionCode 11, not yet uploaded):**
+
+> • Fixes that make blocking harder to break by accident: a damaged data file
+> can no longer turn blocking off
+> • New, optional and off by default: a daily pass limit and a wait between
+> passes, and passphrase-encrypted backups
+> • The pause screen now holds up better after a rotation, a keyboard or a
+> restart, and unlocks expire reliably
+> • Settings that fail to save are reported instead of silently lost
+
 **versionName 1.0 (versionCode 10):**
 
 > • FitShield now blocks food-delivery and fast-food apps only. Website
