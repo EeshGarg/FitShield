@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Den högsta kostnaden FitShield behåller är $1, så det är den som sparades."
+  },
+  "scheduleWindowDays": {
+    "message": "Tidsfönster $1: dagar"
+  },
+  "scheduleWindowStart": {
+    "message": "Tidsfönster $1: starttid"
+  },
+  "scheduleWindowEnd": {
+    "message": "Tidsfönster $1: sluttid"
   }
 }

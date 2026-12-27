@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield സൂക്ഷിക്കുന്ന ഏറ്റവും ഉയർന്ന ചെലവ് $1 ആണ്, അതിനാൽ അതാണ് സംരക്ഷിച്ചത്."
+  },
+  "scheduleWindowDays": {
+    "message": "വിൻഡോ $1: ദിവസങ്ങൾ"
+  },
+  "scheduleWindowStart": {
+    "message": "വിൻഡോ $1: ആരംഭ സമയം"
+  },
+  "scheduleWindowEnd": {
+    "message": "വിൻഡോ $1: അവസാന സമയം"
   }
 }

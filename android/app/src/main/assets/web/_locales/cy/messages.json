@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Y cost uchaf y mae FitShield yn ei gadw yw $1, felly dyna a gafodd ei gadw."
+  },
+  "scheduleWindowDays": {
+    "message": "Ffenestr $1: dyddiau"
+  },
+  "scheduleWindowStart": {
+    "message": "Ffenestr $1: amser dechrau"
+  },
+  "scheduleWindowEnd": {
+    "message": "Ffenestr $1: amser gorffen"
   }
 }

@@ -1081,5 +1081,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield ले राख्ने सबैभन्दा उच्च खर्च $1 हो, त्यसैले त्यही सुरक्षित गरियो।"
+  },
+  "scheduleWindowDays": {
+    "message": "विन्डो $1: दिनहरू"
+  },
+  "scheduleWindowStart": {
+    "message": "विन्डो $1: सुरु हुने समय"
+  },
+  "scheduleWindowEnd": {
+    "message": "विन्डो $1: समाप्त हुने समय"
   }
 }

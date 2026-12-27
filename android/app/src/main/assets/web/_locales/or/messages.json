@@ -1003,5 +1003,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield ରଖୁଥିବା ସର୍ବାଧିକ ଖର୍ଚ୍ଚ $1, ତେଣୁ ତାହାକୁ ହିଁ ସଞ୍ଚୟ କରାଗଲା।"
+  },
+  "scheduleWindowDays": {
+    "message": "ୱିଣ୍ଡୋ $1: ଦିନଗୁଡ଼ିକ"
+  },
+  "scheduleWindowStart": {
+    "message": "ୱିଣ୍ଡୋ $1: ଆରମ୍ଭ ସମୟ"
+  },
+  "scheduleWindowEnd": {
+    "message": "ୱିଣ୍ଡୋ $1: ସମାପ୍ତି ସମୟ"
   }
 }

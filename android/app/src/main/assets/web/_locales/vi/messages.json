@@ -1096,5 +1096,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Chi phí cao nhất FitShield lưu giữ là $1, nên mức đó đã được lưu."
+  },
+  "scheduleWindowDays": {
+    "message": "Khung giờ $1: các ngày"
+  },
+  "scheduleWindowStart": {
+    "message": "Khung giờ $1: giờ bắt đầu"
+  },
+  "scheduleWindowEnd": {
+    "message": "Khung giờ $1: giờ kết thúc"
   }
 }

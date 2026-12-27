@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield сақтайтын ең жоғары құн — $1, сондықтан дәл осы сақталды."
+  },
+  "scheduleWindowDays": {
+    "message": "$1-терезе: күндер"
+  },
+  "scheduleWindowStart": {
+    "message": "$1-терезе: басталу уақыты"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1-терезе: аяқталу уақыты"
   }
 }

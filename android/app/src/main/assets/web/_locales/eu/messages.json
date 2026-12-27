@@ -832,5 +832,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield-ek gordetzen duen kostu handiena $1 da, beraz hori gorde da."
+  },
+  "scheduleWindowDays": {
+    "message": "$1. leihoa: egunak"
+  },
+  "scheduleWindowStart": {
+    "message": "$1. leihoa: hasiera-ordua"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1. leihoa: amaiera-ordua"
   }
 }

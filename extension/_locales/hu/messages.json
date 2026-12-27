@@ -832,5 +832,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "A FitShield által megőrzött legmagasabb költség $1, ezért ez lett mentve."
+  },
+  "scheduleWindowDays": {
+    "message": "$1. időablak: napok"
+  },
+  "scheduleWindowStart": {
+    "message": "$1. időablak: kezdési idő"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1. időablak: befejezési idő"
   }
 }

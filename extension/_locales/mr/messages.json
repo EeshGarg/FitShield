@@ -1093,5 +1093,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield जो सर्वाधिक खर्च ठेवतो तो $1 आहे, म्हणून तोच जतन केला आहे."
+  },
+  "scheduleWindowDays": {
+    "message": "विंडो $1: दिवस"
+  },
+  "scheduleWindowStart": {
+    "message": "विंडो $1: सुरू होण्याची वेळ"
+  },
+  "scheduleWindowEnd": {
+    "message": "विंडो $1: संपण्याची वेळ"
   }
 }

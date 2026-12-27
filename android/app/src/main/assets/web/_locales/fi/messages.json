@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Korkein hinta, jonka FitShield tallentaa, on $1, joten se tallennettiin."
+  },
+  "scheduleWindowDays": {
+    "message": "Aikaikkuna $1: päivät"
+  },
+  "scheduleWindowStart": {
+    "message": "Aikaikkuna $1: alkamisaika"
+  },
+  "scheduleWindowEnd": {
+    "message": "Aikaikkuna $1: päättymisaika"
   }
 }

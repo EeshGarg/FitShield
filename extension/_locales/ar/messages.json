@@ -1096,5 +1096,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "أعلى تكلفة يحتفظ بها FitShield هي $1، لذلك تم حفظ هذا المبلغ."
+  },
+  "scheduleWindowDays": {
+    "message": "النافذة $1: الأيام"
+  },
+  "scheduleWindowStart": {
+    "message": "النافذة $1: وقت البدء"
+  },
+  "scheduleWindowEnd": {
+    "message": "النافذة $1: وقت الانتهاء"
   }
 }

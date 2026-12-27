@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "L-ogħla spiża li FitShield iżomm hija $1, għalhekk dak hu l-ammont li ġie maħżun."
+  },
+  "scheduleWindowDays": {
+    "message": "Tieqa $1: jiem"
+  },
+  "scheduleWindowStart": {
+    "message": "Tieqa $1: ħin tal-bidu"
+  },
+  "scheduleWindowEnd": {
+    "message": "Tieqa $1: ħin tat-tmiem"
   }
 }

@@ -772,5 +772,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Το υψηλότερο κόστος που διατηρεί το FitShield είναι $1, γι' αυτό αποθηκεύτηκε αυτό."
+  },
+  "scheduleWindowDays": {
+    "message": "Παράθυρο $1: ημέρες"
+  },
+  "scheduleWindowStart": {
+    "message": "Παράθυρο $1: ώρα έναρξης"
+  },
+  "scheduleWindowEnd": {
+    "message": "Παράθυρο $1: ώρα λήξης"
   }
 }

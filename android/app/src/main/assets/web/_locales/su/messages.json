@@ -1045,5 +1045,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Waragad pangluhurna anu disimpen ku FitShield nyaéta $1, jadi éta anu disimpen."
+  },
+  "scheduleWindowDays": {
+    "message": "Jandela $1: poé"
+  },
+  "scheduleWindowStart": {
+    "message": "Jandela $1: waktos mimiti"
+  },
+  "scheduleWindowEnd": {
+    "message": "Jandela $1: waktos réngsé"
   }
 }

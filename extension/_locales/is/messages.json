@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Hæsta verð sem FitShield geymir er $1, svo það var vistað."
+  },
+  "scheduleWindowDays": {
+    "message": "Gluggi $1: dagar"
+  },
+  "scheduleWindowStart": {
+    "message": "Gluggi $1: upphafstími"
+  },
+  "scheduleWindowEnd": {
+    "message": "Gluggi $1: lokatími"
   }
 }

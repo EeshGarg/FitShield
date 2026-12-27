@@ -1051,5 +1051,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Biaya paling dhuwur sing disimpen FitShield yaiku $1, dadi kuwi sing disimpen."
+  },
+  "scheduleWindowDays": {
+    "message": "Jendhela $1: dina"
+  },
+  "scheduleWindowStart": {
+    "message": "Jendhela $1: wektu miwiti"
+  },
+  "scheduleWindowEnd": {
+    "message": "Jendhela $1: wektu rampung"
   }
 }

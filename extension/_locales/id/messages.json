@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Biaya tertinggi yang disimpan FitShield adalah $1, jadi itulah yang disimpan."
+  },
+  "scheduleWindowDays": {
+    "message": "Jendela $1: hari"
+  },
+  "scheduleWindowStart": {
+    "message": "Jendela $1: waktu mulai"
+  },
+  "scheduleWindowEnd": {
+    "message": "Jendela $1: waktu selesai"
   }
 }

@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield সর্বোচ্চ যে খরচ রাখে তা $1, তাই সেটাই সংরক্ষণ করা হয়েছে।"
+  },
+  "scheduleWindowDays": {
+    "message": "উইন্ডো $1: দিনগুলি"
+  },
+  "scheduleWindowStart": {
+    "message": "উইন্ডো $1: শুরুর সময়"
+  },
+  "scheduleWindowEnd": {
+    "message": "উইন্ডো $1: শেষের সময়"
   }
 }

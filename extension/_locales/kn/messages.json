@@ -1093,5 +1093,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield ಉಳಿಸಿಕೊಳ್ಳುವ ಗರಿಷ್ಠ ವೆಚ್ಚ $1, ಆದ್ದರಿಂದ ಅದನ್ನೇ ಉಳಿಸಲಾಗಿದೆ."
+  },
+  "scheduleWindowDays": {
+    "message": "ವಿಂಡೋ $1: ದಿನಗಳು"
+  },
+  "scheduleWindowStart": {
+    "message": "ವಿಂಡೋ $1: ಪ್ರಾರಂಭ ಸಮಯ"
+  },
+  "scheduleWindowEnd": {
+    "message": "ವಿಂಡೋ $1: ಮುಕ್ತಾಯ ಸಮಯ"
   }
 }

@@ -904,5 +904,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "ค่าใช้จ่ายสูงสุดที่ FitShield เก็บไว้คือ $1 จึงบันทึกจำนวนนั้นไว้"
+  },
+  "scheduleWindowDays": {
+    "message": "ช่วงเวลา $1: วัน"
+  },
+  "scheduleWindowStart": {
+    "message": "ช่วงเวลา $1: เวลาเริ่ม"
+  },
+  "scheduleWindowEnd": {
+    "message": "ช่วงเวลา $1: เวลาสิ้นสุด"
   }
 }

@@ -772,5 +772,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Највисоката цена што ја чува FitShield е $1, па затоа е зачувана таа."
+  },
+  "scheduleWindowDays": {
+    "message": "Прозорец $1: денови"
+  },
+  "scheduleWindowStart": {
+    "message": "Прозорец $1: време на почеток"
+  },
+  "scheduleWindowEnd": {
+    "message": "Прозорец $1: време на крај"
   }
 }

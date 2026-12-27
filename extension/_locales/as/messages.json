@@ -1060,5 +1060,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield-এ ৰাখিব পৰা সৰ্বোচ্চ খৰচ $1, সেয়ে সেয়াই সংৰক্ষণ কৰা হ'ল।"
+  },
+  "scheduleWindowDays": {
+    "message": "উইণ্ড' $1: দিনবোৰ"
+  },
+  "scheduleWindowStart": {
+    "message": "উইণ্ড' $1: আৰম্ভণিৰ সময়"
+  },
+  "scheduleWindowEnd": {
+    "message": "উইণ্ড' $1: সমাপ্তিৰ সময়"
   }
 }

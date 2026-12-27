@@ -1045,5 +1045,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "تر ټولو لوړ لګښت چې FitShield یې ساتي $1 دی، نو همدا خوندي شو."
+  },
+  "scheduleWindowDays": {
+    "message": "کړکۍ $1: ورځې"
+  },
+  "scheduleWindowStart": {
+    "message": "کړکۍ $1: د پیل وخت"
+  },
+  "scheduleWindowEnd": {
+    "message": "کړکۍ $1: د پای وخت"
   }
 }

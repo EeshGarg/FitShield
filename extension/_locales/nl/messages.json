@@ -829,5 +829,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "De hoogste kosten die FitShield bewaart zijn $1, dus dat bedrag is opgeslagen."
+  },
+  "scheduleWindowDays": {
+    "message": "Tijdvenster $1: dagen"
+  },
+  "scheduleWindowStart": {
+    "message": "Tijdvenster $1: starttijd"
+  },
+  "scheduleWindowEnd": {
+    "message": "Tijdvenster $1: eindtijd"
   }
 }

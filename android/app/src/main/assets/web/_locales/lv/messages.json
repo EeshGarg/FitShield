@@ -832,5 +832,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Augstākā cena, ko FitShield saglabā, ir $1, tāpēc tika saglabāta tā."
+  },
+  "scheduleWindowDays": {
+    "message": "$1. logs: dienas"
+  },
+  "scheduleWindowStart": {
+    "message": "$1. logs: sākuma laiks"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1. logs: beigu laiks"
   }
 }

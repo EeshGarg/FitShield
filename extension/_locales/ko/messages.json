@@ -910,5 +910,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield가 보관하는 최고 비용은 $1이므로 그 금액으로 저장했습니다."
+  },
+  "scheduleWindowDays": {
+    "message": "시간대 $1: 요일"
+  },
+  "scheduleWindowStart": {
+    "message": "시간대 $1: 시작 시간"
+  },
+  "scheduleWindowEnd": {
+    "message": "시간대 $1: 종료 시간"
   }
 }

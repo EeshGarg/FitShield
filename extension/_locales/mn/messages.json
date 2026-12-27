@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield-ийн хадгалдаг хамгийн өндөр зардал $1 тул тэр дүнг хадгаллаа."
+  },
+  "scheduleWindowDays": {
+    "message": "Цонх $1: өдрүүд"
+  },
+  "scheduleWindowStart": {
+    "message": "Цонх $1: эхлэх цаг"
+  },
+  "scheduleWindowEnd": {
+    "message": "Цонх $1: дуусах цаг"
   }
 }

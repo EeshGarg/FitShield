@@ -1093,5 +1093,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "העלות הגבוהה ביותר ש-FitShield שומר היא $1, ולכן זה מה שנשמר."
+  },
+  "scheduleWindowDays": {
+    "message": "חלון $1: ימים"
+  },
+  "scheduleWindowStart": {
+    "message": "חלון $1: שעת התחלה"
+  },
+  "scheduleWindowEnd": {
+    "message": "חלון $1: שעת סיום"
   }
 }

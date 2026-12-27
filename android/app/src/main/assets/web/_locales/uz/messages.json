@@ -1093,5 +1093,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield saqlaydigan eng yuqori narx $1, shuning uchun aynan shu saqlandi."
+  },
+  "scheduleWindowDays": {
+    "message": "$1-oyna: kunlar"
+  },
+  "scheduleWindowStart": {
+    "message": "$1-oyna: boshlanish vaqti"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1-oyna: tugash vaqti"
   }
 }

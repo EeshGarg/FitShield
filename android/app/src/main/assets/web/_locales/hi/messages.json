@@ -910,5 +910,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield जो सबसे अधिक लागत रखता है वह $1 है, इसलिए वही सहेजी गई है।"
+  },
+  "scheduleWindowDays": {
+    "message": "विंडो $1: दिन"
+  },
+  "scheduleWindowStart": {
+    "message": "विंडो $1: शुरू होने का समय"
+  },
+  "scheduleWindowEnd": {
+    "message": "विंडो $1: समाप्त होने का समय"
   }
 }

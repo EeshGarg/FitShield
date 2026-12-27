@@ -1087,5 +1087,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield තබාගන්නා ඉහළම වියදම $1 වේ, එබැවින් සුරකින ලද්දේ එයයි."
+  },
+  "scheduleWindowDays": {
+    "message": "කවුළුව $1: දින"
+  },
+  "scheduleWindowStart": {
+    "message": "කවුළුව $1: ආරම්භ වේලාව"
+  },
+  "scheduleWindowEnd": {
+    "message": "කවුළුව $1: අවසාන වේලාව"
   }
 }

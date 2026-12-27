@@ -979,5 +979,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield ساقلايدىغان ئەڭ يۇقىرى خىراجەت $1، شۇڭا شۇ ساقلاندى."
+  },
+  "scheduleWindowDays": {
+    "message": "كۆزنەك $1: كۈنلەر"
+  },
+  "scheduleWindowStart": {
+    "message": "كۆزنەك $1: باشلىنىش ۋاقتى"
+  },
+  "scheduleWindowEnd": {
+    "message": "كۆزنەك $1: ئاخىرلىشىش ۋاقتى"
   }
 }

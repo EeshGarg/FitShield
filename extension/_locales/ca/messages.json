@@ -832,5 +832,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "El cost més alt que FitShield desa és $1, així que això és el que s'ha desat."
+  },
+  "scheduleWindowDays": {
+    "message": "Finestra $1: dies"
+  },
+  "scheduleWindowStart": {
+    "message": "Finestra $1: hora d'inici"
+  },
+  "scheduleWindowEnd": {
+    "message": "Finestra $1: hora de finalització"
   }
 }

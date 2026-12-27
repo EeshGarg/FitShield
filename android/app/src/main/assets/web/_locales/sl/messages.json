@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Najvišja cena, ki jo FitShield shrani, je $1, zato je bila shranjena ta."
+  },
+  "scheduleWindowDays": {
+    "message": "Okno $1: dnevi"
+  },
+  "scheduleWindowStart": {
+    "message": "Okno $1: začetni čas"
+  },
+  "scheduleWindowEnd": {
+    "message": "Okno $1: končni čas"
   }
 }

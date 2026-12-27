@@ -898,5 +898,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Le coût le plus élevé que FitShield conserve est $1, c'est donc celui qui a été enregistré."
+  },
+  "scheduleWindowDays": {
+    "message": "Plage $1 : jours"
+  },
+  "scheduleWindowStart": {
+    "message": "Plage $1 : heure de début"
+  },
+  "scheduleWindowEnd": {
+    "message": "Plage $1 : heure de fin"
   }
 }

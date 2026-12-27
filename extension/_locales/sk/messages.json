@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Najvyššia cena, ktorú FitShield uchováva, je $1, preto sa uložila tá."
+  },
+  "scheduleWindowDays": {
+    "message": "Okno $1: dni"
+  },
+  "scheduleWindowStart": {
+    "message": "Okno $1: čas začiatku"
+  },
+  "scheduleWindowEnd": {
+    "message": "Okno $1: čas ukončenia"
   }
 }

@@ -1105,5 +1105,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Gharama ya juu zaidi ambayo FitShield huhifadhi ni $1, kwa hiyo hiyo ndiyo iliyohifadhiwa."
+  },
+  "scheduleWindowDays": {
+    "message": "Dirisha $1: siku"
+  },
+  "scheduleWindowStart": {
+    "message": "Dirisha $1: saa ya kuanza"
+  },
+  "scheduleWindowEnd": {
+    "message": "Dirisha $1: saa ya kumaliza"
   }
 }

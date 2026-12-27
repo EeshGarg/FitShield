@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield-ის მიერ შენახული უმაღლესი ღირებულებაა $1, ამიტომ სწორედ ის შეინახა."
+  },
+  "scheduleWindowDays": {
+    "message": "ფანჯარა $1: დღეები"
+  },
+  "scheduleWindowStart": {
+    "message": "ფანჯარა $1: დაწყების დრო"
+  },
+  "scheduleWindowEnd": {
+    "message": "ფანჯარა $1: დასრულების დრო"
   }
 }

@@ -1093,5 +1093,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield جو سب سے زیادہ لاگت رکھتا ہے وہ $1 ہے، اس لیے وہی محفوظ کی گئی۔"
+  },
+  "scheduleWindowDays": {
+    "message": "ونڈو $1: دن"
+  },
+  "scheduleWindowStart": {
+    "message": "ونڈو $1: آغاز کا وقت"
+  },
+  "scheduleWindowEnd": {
+    "message": "ونڈو $1: اختتام کا وقت"
   }
 }

@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield сактай турган эң жогорку баа — $1, ошондуктан ошол сакталды."
+  },
+  "scheduleWindowDays": {
+    "message": "$1-терезе: күндөр"
+  },
+  "scheduleWindowStart": {
+    "message": "$1-терезе: башталуу убактысы"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1-терезе: аяктоо убактысы"
   }
 }

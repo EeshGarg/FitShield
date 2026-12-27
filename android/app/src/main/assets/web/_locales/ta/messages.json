@@ -901,5 +901,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield வைத்திருக்கும் அதிகபட்ச செலவு $1, எனவே அதுவே சேமிக்கப்பட்டது."
+  },
+  "scheduleWindowDays": {
+    "message": "சாளரம் $1: நாட்கள்"
+  },
+  "scheduleWindowStart": {
+    "message": "சாளரம் $1: தொடக்க நேரம்"
+  },
+  "scheduleWindowEnd": {
+    "message": "சாளரம் $1: முடிவு நேரம்"
   }
 }

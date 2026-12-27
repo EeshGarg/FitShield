@@ -901,5 +901,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield ਜੋ ਸਭ ਤੋਂ ਵੱਧ ਲਾਗਤ ਰੱਖਦਾ ਹੈ ਉਹ $1 ਹੈ, ਇਸ ਲਈ ਉਹੀ ਸੰਭਾਲੀ ਗਈ ਹੈ।"
+  },
+  "scheduleWindowDays": {
+    "message": "ਵਿੰਡੋ $1: ਦਿਨ"
+  },
+  "scheduleWindowStart": {
+    "message": "ਵਿੰਡੋ $1: ਸ਼ੁਰੂ ਹੋਣ ਦਾ ਸਮਾਂ"
+  },
+  "scheduleWindowEnd": {
+    "message": "ਵਿੰਡੋ $1: ਖਤਮ ਹੋਣ ਦਾ ਸਮਾਂ"
   }
 }

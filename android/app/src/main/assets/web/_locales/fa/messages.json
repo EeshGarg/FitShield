@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "بالاترین هزینه‌ای که FitShield نگه می‌دارد $1 است، بنابراین همان ذخیره شد."
+  },
+  "scheduleWindowDays": {
+    "message": "بازه $1: روزها"
+  },
+  "scheduleWindowStart": {
+    "message": "بازه $1: زمان شروع"
+  },
+  "scheduleWindowEnd": {
+    "message": "بازه $1: زمان پایان"
   }
 }

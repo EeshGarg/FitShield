@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Den højeste pris, FitShield gemmer, er $1, så det er den, der blev gemt."
+  },
+  "scheduleWindowDays": {
+    "message": "Vindue $1: dage"
+  },
+  "scheduleWindowStart": {
+    "message": "Vindue $1: starttidspunkt"
+  },
+  "scheduleWindowEnd": {
+    "message": "Vindue $1: sluttidspunkt"
   }
 }

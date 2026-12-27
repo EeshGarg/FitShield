@@ -1048,5 +1048,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "ຄ່າໃຊ້ຈ່າຍສູງສຸດທີ່ FitShield ເກັບໄວ້ແມ່ນ $1, ສະນັ້ນຈຶ່ງບັນທຶກຈຳນວນນັ້ນ."
+  },
+  "scheduleWindowDays": {
+    "message": "ໜ້າຕ່າງ $1: ມື້"
+  },
+  "scheduleWindowStart": {
+    "message": "ໜ້າຕ່າງ $1: ເວລາເລີ່ມ"
+  },
+  "scheduleWindowEnd": {
+    "message": "ໜ້າຕ່າງ $1: ເວລາສິ້ນສຸດ"
   }
 }

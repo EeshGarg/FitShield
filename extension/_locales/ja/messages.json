@@ -913,5 +913,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield が保存できる最高額は $1 のため、その金額を保存しました。"
+  },
+  "scheduleWindowDays": {
+    "message": "時間帯 $1: 曜日"
+  },
+  "scheduleWindowStart": {
+    "message": "時間帯 $1: 開始時刻"
+  },
+  "scheduleWindowEnd": {
+    "message": "時間帯 $1: 終了時刻"
   }
 }

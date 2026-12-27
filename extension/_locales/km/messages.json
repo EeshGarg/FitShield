@@ -1048,5 +1048,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "តម្លៃខ្ពស់បំផុតដែល FitShield រក្សាទុកគឺ $1 ដូច្នេះនោះហើយជាអ្វីដែលបានរក្សាទុក។"
+  },
+  "scheduleWindowDays": {
+    "message": "បង្អួច $1៖ ថ្ងៃ"
+  },
+  "scheduleWindowStart": {
+    "message": "បង្អួច $1៖ ម៉ោងចាប់ផ្តើម"
+  },
+  "scheduleWindowEnd": {
+    "message": "បង្អួច $1៖ ម៉ោងបញ្ចប់"
   }
 }

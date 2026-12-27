@@ -832,5 +832,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Die hoogste koste wat FitShield behou is $1, so dit is wat gestoor is."
+  },
+  "scheduleWindowDays": {
+    "message": "Venster $1: dae"
+  },
+  "scheduleWindowStart": {
+    "message": "Venster $1: begintyd"
+  },
+  "scheduleWindowEnd": {
+    "message": "Venster $1: eindtyd"
   }
 }

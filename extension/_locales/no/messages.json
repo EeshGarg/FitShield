@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Den høyeste kostnaden FitShield beholder er $1, så det er det som ble lagret."
+  },
+  "scheduleWindowDays": {
+    "message": "Vindu $1: dager"
+  },
+  "scheduleWindowStart": {
+    "message": "Vindu $1: starttid"
+  },
+  "scheduleWindowEnd": {
+    "message": "Vindu $1: sluttid"
   }
 }

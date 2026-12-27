@@ -916,5 +916,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield 保留的最高花费是 $1，所以已保存该金额。"
+  },
+  "scheduleWindowDays": {
+    "message": "时段 $1：日期"
+  },
+  "scheduleWindowStart": {
+    "message": "时段 $1：开始时间"
+  },
+  "scheduleWindowEnd": {
+    "message": "时段 $1：结束时间"
   }
 }

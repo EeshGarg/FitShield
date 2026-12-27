@@ -1027,5 +1027,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield သိမ်းထားနိုင်သော အမြင့်ဆုံးကုန်ကျစရိတ်မှာ $1 ဖြစ်သောကြောင့် ၎င်းကိုသာ သိမ်းဆည်းခဲ့သည်။"
+  },
+  "scheduleWindowDays": {
+    "message": "ဝင်းဒိုး $1- ရက်များ"
+  },
+  "scheduleWindowStart": {
+    "message": "ဝင်းဒိုး $1- စတင်ချိန်"
+  },
+  "scheduleWindowEnd": {
+    "message": "ဝင်းဒိုး $1- ပြီးဆုံးချိန်"
   }
 }

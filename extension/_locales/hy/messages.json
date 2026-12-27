@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield-ի պահպանած ամենաբարձր արժեքը $1 է, ուստի պահպանվել է հենց այն։"
+  },
+  "scheduleWindowDays": {
+    "message": "Պատուհան $1՝ օրեր"
+  },
+  "scheduleWindowStart": {
+    "message": "Պատուհան $1՝ սկզբի ժամը"
+  },
+  "scheduleWindowEnd": {
+    "message": "Պատուհան $1՝ ավարտի ժամը"
   }
 }

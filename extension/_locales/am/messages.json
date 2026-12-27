@@ -1081,5 +1081,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield የሚይዘው ከፍተኛው ወጪ $1 ነው፣ ስለዚህ የተቀመጠው ይሄ ነው።"
+  },
+  "scheduleWindowDays": {
+    "message": "መስኮት $1፡ ቀናት"
+  },
+  "scheduleWindowStart": {
+    "message": "መስኮት $1፡ የመጀመሪያ ሰዓት"
+  },
+  "scheduleWindowEnd": {
+    "message": "መስኮት $1፡ የማብቂያ ሰዓት"
   }
 }

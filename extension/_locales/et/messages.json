@@ -832,5 +832,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Kõrgeim hind, mida FitShield salvestab, on $1, seega salvestati see."
+  },
+  "scheduleWindowDays": {
+    "message": "Ajaaken $1: päevad"
+  },
+  "scheduleWindowStart": {
+    "message": "Ajaaken $1: algusaeg"
+  },
+  "scheduleWindowEnd": {
+    "message": "Ajaaken $1: lõppaeg"
   }
 }

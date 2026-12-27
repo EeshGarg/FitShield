@@ -1081,5 +1081,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Ang pinakamataas na halagang itinatago ng FitShield ay $1, kaya iyon ang na-save."
+  },
+  "scheduleWindowDays": {
+    "message": "Window $1: mga araw"
+  },
+  "scheduleWindowStart": {
+    "message": "Window $1: oras ng simula"
+  },
+  "scheduleWindowEnd": {
+    "message": "Window $1: oras ng pagtatapos"
   }
 }

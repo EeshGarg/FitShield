@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Cel mai mare cost pe care FitShield îl păstrează este $1, așa că aceasta a fost valoarea salvată."
+  },
+  "scheduleWindowDays": {
+    "message": "Interval $1: zile"
+  },
+  "scheduleWindowStart": {
+    "message": "Interval $1: ora de început"
+  },
+  "scheduleWindowEnd": {
+    "message": "Interval $1: ora de sfârșit"
   }
 }

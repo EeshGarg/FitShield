@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Najveća cijena koju FitShield čuva je $1, pa je spremljena ona."
+  },
+  "scheduleWindowDays": {
+    "message": "Prozor $1: dani"
+  },
+  "scheduleWindowStart": {
+    "message": "Prozor $1: vrijeme početka"
+  },
+  "scheduleWindowEnd": {
+    "message": "Prozor $1: vrijeme završetka"
   }
 }

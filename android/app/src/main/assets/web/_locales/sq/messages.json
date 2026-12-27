@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Kostoja më e lartë që ruan FitShield është $1, prandaj u ruajt kjo."
+  },
+  "scheduleWindowDays": {
+    "message": "Dritarja $1: ditët"
+  },
+  "scheduleWindowStart": {
+    "message": "Dritarja $1: ora e fillimit"
+  },
+  "scheduleWindowEnd": {
+    "message": "Dritarja $1: ora e mbarimit"
   }
 }

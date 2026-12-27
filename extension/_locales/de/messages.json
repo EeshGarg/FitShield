@@ -1105,5 +1105,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Die höchsten Kosten, die FitShield speichert, betragen $1, daher wurde dieser Betrag gespeichert."
+  },
+  "scheduleWindowDays": {
+    "message": "Zeitfenster $1: Tage"
+  },
+  "scheduleWindowStart": {
+    "message": "Zeitfenster $1: Startzeit"
+  },
+  "scheduleWindowEnd": {
+    "message": "Zeitfenster $1: Endzeit"
   }
 }

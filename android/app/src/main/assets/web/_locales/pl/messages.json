@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Najwyższy koszt, jaki zapisuje FitShield, to $1, więc właśnie to zapisano."
+  },
+  "scheduleWindowDays": {
+    "message": "Okno $1: dni"
+  },
+  "scheduleWindowStart": {
+    "message": "Okno $1: godzina rozpoczęcia"
+  },
+  "scheduleWindowEnd": {
+    "message": "Okno $1: godzina zakończenia"
   }
 }

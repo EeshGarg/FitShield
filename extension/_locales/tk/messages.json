@@ -1069,5 +1069,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield-iň saklaýan iň ýokary bahasy $1, şonuň üçin şol saklandy."
+  },
+  "scheduleWindowDays": {
+    "message": "$1-nji aýna: günler"
+  },
+  "scheduleWindowStart": {
+    "message": "$1-nji aýna: başlanýan wagt"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1-nji aýna: gutarýan wagt"
   }
 }

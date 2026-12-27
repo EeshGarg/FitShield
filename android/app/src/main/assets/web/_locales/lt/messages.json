@@ -832,5 +832,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Didžiausia kaina, kurią FitShield išsaugo, yra $1, todėl išsaugota ji."
+  },
+  "scheduleWindowDays": {
+    "message": "$1 langas: dienos"
+  },
+  "scheduleWindowStart": {
+    "message": "$1 langas: pradžios laikas"
+  },
+  "scheduleWindowEnd": {
+    "message": "$1 langas: pabaigos laikas"
   }
 }

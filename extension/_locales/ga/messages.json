@@ -835,5 +835,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Is é $1 an costas is airde a choinníonn FitShield, mar sin sin an méid a sábháladh."
+  },
+  "scheduleWindowDays": {
+    "message": "Fuinneog $1: laethanta"
+  },
+  "scheduleWindowStart": {
+    "message": "Fuinneog $1: am tosaigh"
+  },
+  "scheduleWindowEnd": {
+    "message": "Fuinneog $1: am deiridh"
   }
 }

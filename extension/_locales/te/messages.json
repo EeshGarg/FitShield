@@ -1090,5 +1090,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield ఉంచుకునే గరిష్ఠ ఖర్చు $1, కాబట్టి అదే సేవ్ చేయబడింది."
+  },
+  "scheduleWindowDays": {
+    "message": "విండో $1: రోజులు"
+  },
+  "scheduleWindowStart": {
+    "message": "విండో $1: ప్రారంభ సమయం"
+  },
+  "scheduleWindowEnd": {
+    "message": "విండో $1: ముగింపు సమయం"
   }
 }

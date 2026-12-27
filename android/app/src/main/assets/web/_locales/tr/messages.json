@@ -832,5 +832,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "FitShield'in tuttuğu en yüksek maliyet $1, bu yüzden o kaydedildi."
+  },
+  "scheduleWindowDays": {
+    "message": "Pencere $1: günler"
+  },
+  "scheduleWindowStart": {
+    "message": "Pencere $1: başlangıç saati"
+  },
+  "scheduleWindowEnd": {
+    "message": "Pencere $1: bitiş saati"
   }
 }

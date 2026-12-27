@@ -1063,5 +1063,14 @@
   },
   "avgMealCostClampedNotice": {
     "message": "Баландтарин арзише, ки FitShield нигоҳ медорад, $1 аст, бинобар ин ҳамин захира шуд."
+  },
+  "scheduleWindowDays": {
+    "message": "Равзана $1: рӯзҳо"
+  },
+  "scheduleWindowStart": {
+    "message": "Равзана $1: вақти оғоз"
+  },
+  "scheduleWindowEnd": {
+    "message": "Равзана $1: вақти анҷом"
   }
 }
