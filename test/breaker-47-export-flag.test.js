@@ -37,12 +37,15 @@ test("breaker-47 (source-read): an encryption that ends without a picker clears 
   assert.match(failure, /exportInFlight\.set\(false\)/);
 });
 
-test("breaker-47 (source-read): a finished Activity gets no ciphertext, picker or report", () => {
+test("breaker-47 (source-read): a finished Activity gets no ciphertext or picker, and the drop is reported", () => {
   const callback = request.slice(encrypt);
-  const guard = callback.match(/if \(isFinishing \|\| isDestroyed\) \{([^}]*)\}/);
-  assert.ok(guard, "the encryption callback does not check that the Activity is alive");
-  assert.match(guard[1], /exportInFlight\.set\(false\)/);
-  assert.match(guard[1], /return@runOnUiThread/);
-  assert.doesNotMatch(guard[1], /reportResult|launchExport|pendingExportText/);
-  assert.ok(guard.index < callback.indexOf("sealed.onSuccess"), "checked before either outcome");
+  const start = callback.indexOf("if (isFinishing || isDestroyed) {");
+  assert.ok(start >= 0, "the encryption callback does not check that the Activity is alive");
+  const end = callback.indexOf("return@runOnUiThread", start);
+  assert.ok(end > start, "the guard does not leave the callback");
+  const guard = callback.slice(start, end);
+  assert.match(guard, /exportInFlight\.set\(false\)/);
+  assert.doesNotMatch(guard, /launchExport|pendingExportText/);
+  assert.match(guard, /reportResult\("exportSettings", false, "export_expired"/);
+  assert.ok(end < callback.indexOf("sealed.onSuccess"), "checked before either outcome");
 });
