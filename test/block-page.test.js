@@ -663,6 +663,43 @@ test("answering 'ordering for someone else' opens the pass chooser, counting no 
   assert.equal(bg.store.stats.totals.alternativesViewed, 0, "no alternative was ever shown");
 });
 
+test("'Never mind' on a pass chooser opened from an intent answer leaves focus on Go back", async () => {
+  // The countdown is still running, so Continue is disabled and cannot take
+  // focus; the Never mind button that had it has just been hidden.
+  const bg = loadBackground();
+  bg.store.uiLanguage = "en";
+  bg.store.askIntent = true;
+  await bg.context.queueRefreshBlockingState();
+  const doc = renderBlockPage(bg, "delivery-doordash-com");
+
+  await waitFor(() => doc.getById("intentPanel") && doc.getById("intentPanel").hidden === false);
+  doc.getById("intentOptions").children[4].click();
+  assert.ok(await waitFor(() => doc.getById("passPanel").hidden === false), "the pass chooser opened");
+  assert.equal(doc.getById("continue").disabled, true, "precondition: Continue is still locked");
+
+  doc.getById("passCancel").focus();
+  doc.getById("passCancel").click();
+
+  assert.equal(doc.getById("passPanel").hidden, true);
+  assert.equal(El.focused, doc.getById("back"), "focus must land on a control the user can use");
+});
+
+test("answering 'hungry' moves focus to the alternative it reveals", async () => {
+  const bg = loadBackground();
+  bg.store.uiLanguage = "en";
+  bg.store.askIntent = true;
+  await bg.context.queueRefreshBlockingState();
+  const doc = renderBlockPage(bg, "delivery-doordash-com");
+
+  await waitFor(() => doc.getById("intentPanel") && doc.getById("intentPanel").hidden === false);
+  const hungry = doc.getById("intentOptions").children[0];
+  hungry.focus();
+  hungry.click();
+
+  assert.ok(await waitFor(() => doc.getById("altPanel").hidden === false), "the card is shown");
+  assert.equal(El.focused, doc.getById("altTitle"), "focus follows the answer to the card, not to the page body");
+});
+
 // Each pass option is a two-part button: the option and, beneath it, the scope
 // it applies to. Writing a transient label onto the BUTTON collapses both into
 // one string, so restoring it fused them ("For 5 minutesThis site only"). The
@@ -1115,7 +1152,13 @@ class El {
   // Dispatch a click the way a user would, so the tests exercise the page's real
   // handlers rather than reaching into its internals.
   click() { (this._listeners.click || []).forEach((fn) => fn({ preventDefault() {} })); }
-  focus() { this.ownerDocumentFocus = true; }
+  // Like a browser: a disabled control cannot take focus. El.focused is the
+  // element that has it, so a test can see where keyboard focus ended up.
+  focus() {
+    if (this.disabled) return;
+    this.ownerDocumentFocus = true;
+    El.focused = this;
+  }
   querySelector(sel) { return this.query(sel)[0] || null; }
   get firstChild() { return this.children[0] || null; }
   get childElementCount() { return this.children.filter((c) => c instanceof El).length; }
