@@ -407,6 +407,20 @@ jobs:
           # failures are retried; a failing check is never retried.
           node tools/gradle-retry.js android -- ./gradlew :logic:logicTest --console=plain
 
+      - name: Android lint (a call newer than minSdk fails here)
+        # A call newer than minSdk compiles against compileSdk and then throws
+        # on the older phone. android/app/build.gradle makes NewApi fatal, but
+        # the debug APK build above does not run lint, so it is run here, on the
+        # release variant because that is what ships. Needs no signing key. Runs
+        # after the build, which has just refreshed the bundled assets.
+        run: |
+          if [ -d "$HOME/.fitshield-toolchain/jdk/bin" ]; then
+            export JAVA_HOME="$HOME/.fitshield-toolchain/jdk"
+            export ANDROID_HOME="$HOME/.fitshield-toolchain/android-sdk"
+            export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          fi
+          node tools/gradle-retry.js android -- ./gradlew :app:lintRelease --console=plain
+
       - name: Prove an APK was actually produced
         # tools/build-android.js exits 0 when it finds no Android tooling at all
         # - correct for a laptop, a false green here. The artifact on disk is
