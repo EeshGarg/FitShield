@@ -605,6 +605,9 @@
   "warningTriggeredByPrefix": {
     "message": "Þú opnaðir"
   },
+  "importExpired": {
+    "message": "Skráin er ekki lengur opin. Veldu hana aftur til að endurheimta."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 var bætt við og Sérsniðnar síður voru kveiktar svo það sé lokað."
   },

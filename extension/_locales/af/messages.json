@@ -602,6 +602,9 @@
   "catLabelRecipe": {
     "message": "Resepte"
   },
+  "importExpired": {
+    "message": "Die lêer is nie meer oop nie. Kies dit weer om te herstel."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 is bygevoeg en Eie werwe is aangeskakel sodat dit geblokkeer word."
   },

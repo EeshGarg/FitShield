@@ -605,6 +605,9 @@
   "warningTriggeredByPrefix": {
     "message": "Avasit"
   },
+  "importExpired": {
+    "message": "Tiedosto ei ole enää avoinna. Palauta valitsemalla se uudelleen."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 lisättiin ja Omat sivustot otettiin käyttöön, jotta se estetään."
   },

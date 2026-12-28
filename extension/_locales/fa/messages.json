@@ -863,6 +863,9 @@
   "catLabelVenueOrdering": {
     "message": "سفارش در محل"
   },
+  "importExpired": {
+    "message": "فایل دیگر باز نیست. برای بازیابی، دوباره آن را انتخاب کنید."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 اضافه شد و «سایت‌های سفارشی» روشن شد تا مسدود شود."
   },

@@ -605,6 +605,9 @@
   "catLabelVenueOrdering": {
     "message": "Porosi në vend"
   },
+  "importExpired": {
+    "message": "Skedari nuk është më i hapur. Zgjidhe përsëri për ta rikthyer."
+  },
   "quickAddEnabledCategory": {
     "message": "U shtua $1 dhe sajtet e personalizuara u aktivizuan që ai të bllokohet."
   },

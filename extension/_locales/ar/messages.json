@@ -869,6 +869,9 @@
   "catLabelVenueOrdering": {
     "message": "طلب داخل المكان"
   },
+  "importExpired": {
+    "message": "لم يعد الملف مفتوحًا. اختره مرة أخرى للاستعادة."
+  },
   "quickAddEnabledCategory": {
     "message": "تمت إضافة $1 وتم تشغيل «المواقع المخصصة» ليتم حظره."
   },

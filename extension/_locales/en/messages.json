@@ -2142,6 +2142,10 @@
     "message": "Couldn’t reach the app. Try again.",
     "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
   },
+  "importExpired": {
+    "message": "The file is no longer open. Choose it again to restore.",
+    "description": "Android: shown when the user leaves the app at the backup passphrase prompt and the opened file is released. The file itself is fine; the user picks it again to restore."
+  },
   "androidFailureCannotOpen": {
     "message": "Couldn’t open that on this device.",
     "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."

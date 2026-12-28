@@ -602,6 +602,9 @@
   "catLabelVenueOrdering": {
     "message": "Rendelés a helyszínen"
   },
+  "importExpired": {
+    "message": "A fájl már nincs megnyitva. A visszaállításhoz válassza ki újra."
+  },
   "quickAddEnabledCategory": {
     "message": "A(z) $1 hozzáadva, és az Egyéni webhelyek be lettek kapcsolva, hogy blokkolva legyen."
   },

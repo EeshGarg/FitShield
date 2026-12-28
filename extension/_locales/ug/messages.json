@@ -752,6 +752,9 @@
   "catLabelRestaurantGroup": {
     "message": "رېستوران گۇرۇپپىسى"
   },
+  "importExpired": {
+    "message": "ھۆججەت ئەمدى ئوچۇق ئەمەس. ئەسلىگە كەلتۈرۈش ئۈچۈن ئۇنى قايتا تاللاڭ."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 قوشۇلدى، ھەمدە ئۇنى توسۇش ئۈچۈن ئىختىيارى بېكەتلەر ئېچىلدى."
   },

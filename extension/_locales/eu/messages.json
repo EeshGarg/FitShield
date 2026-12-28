@@ -602,6 +602,9 @@
   "catLabelRecipe": {
     "message": "Errezetak"
   },
+  "importExpired": {
+    "message": "Fitxategia ez dago irekita jada. Hautatu berriro leheneratzeko."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 gehitu da, eta gune pertsonalizatuak aktibatu dira blokeatuta egon dadin."
   },

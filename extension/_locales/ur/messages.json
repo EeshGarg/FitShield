@@ -866,6 +866,9 @@
   "catLabelRestaurantSoftware": {
     "message": "ریستوران سافٹ ویئر"
   },
+  "importExpired": {
+    "message": "فائل اب کھلی نہیں ہے۔ بحال کرنے کے لیے اسے دوبارہ منتخب کریں۔"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 شامل کر دیا گیا اور اسے بلاک کرنے کے لیے حسب ضرورت سائٹس آن کر دی گئیں۔"
   },

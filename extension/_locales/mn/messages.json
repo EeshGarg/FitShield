@@ -863,6 +863,9 @@
   "catLabelVenueOrdering": {
     "message": "Суудлаас захиалах"
   },
+  "importExpired": {
+    "message": "Файл нээлттэй байхаа больсон. Сэргээхийн тулд дахин сонгоно уу."
+  },
   "quickAddEnabledCategory": {
     "message": "$1-г нэмж, хориглогдохын тулд Тусгай сайтуудыг асаалаа."
   },

@@ -860,6 +860,9 @@
   "catLabelVenueOrdering": {
     "message": "Pesan dari tempat duduk"
   },
+  "importExpired": {
+    "message": "File ini tidak lagi terbuka. Pilih lagi untuk memulihkan."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ditambahkan, dan Situs Khusus diaktifkan agar situs ini diblokir."
   },

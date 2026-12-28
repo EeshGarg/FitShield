@@ -602,6 +602,9 @@
   "catLabelVenueOrdering": {
     "message": "Užsakymas vietoje"
   },
+  "importExpired": {
+    "message": "Failas nebėra atidarytas. Norėdami atkurti, pasirinkite jį dar kartą."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 pridėtas ir įjungtos pasirinktinės svetainės, kad jis būtų blokuojamas."
   },

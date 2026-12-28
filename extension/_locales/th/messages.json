@@ -677,6 +677,9 @@
   "catLabelVenueOrdering": {
     "message": "สั่งถึงที่นั่ง"
   },
+  "importExpired": {
+    "message": "ไฟล์ไม่ได้เปิดอยู่แล้ว เลือกไฟล์อีกครั้งเพื่อกู้คืน"
+  },
   "quickAddEnabledCategory": {
     "message": "เพิ่ม $1 แล้ว และเปิดไซต์ที่กำหนดเองเพื่อให้ถูกบล็อก"
   },

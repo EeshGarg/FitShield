@@ -815,6 +815,9 @@
   "catLabelMealDelivery": {
     "message": "Pangiriman dahareun"
   },
+  "importExpired": {
+    "message": "Koropakna parantos henteu muka deui. Pilih deui pikeun mulihkeun."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ditambahkeun, sarta Loka Khusus diaktipkeun supaya diblokir."
   },

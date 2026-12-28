@@ -863,6 +863,9 @@
   "catLabelVenueOrdering": {
     "message": "Орнында тапсырыс беру"
   },
+  "importExpired": {
+    "message": "Файл енді ашық емес. Қалпына келтіру үшін оны қайта таңдаңыз."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 қосылды және оны бұғаттау үшін «Арнаулы сайттар» қосылды."
   },

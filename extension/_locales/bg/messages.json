@@ -545,6 +545,9 @@
   "catLabelVenueOrdering": {
     "message": "Поръчка на място"
   },
+  "importExpired": {
+    "message": "Файлът вече не е отворен. Изберете го отново, за да възстановите."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 е добавен и «Собствени сайтове» е включено, за да бъде блокиран."
   },

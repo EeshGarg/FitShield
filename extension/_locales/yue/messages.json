@@ -677,6 +677,9 @@
   "warningSentenceEnd": {
     "message": "。"
   },
+  "importExpired": {
+    "message": "個檔案已經唔再開住。請再揀一次嚟還原。"
+  },
   "quickAddEnabledCategory": {
     "message": "已加入 $1，並已開啟自訂網站，令佢被封鎖。"
   },
