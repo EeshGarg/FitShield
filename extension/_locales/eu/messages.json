@@ -882,9 +882,9 @@
     "message": "“$1” blokeo-zerrendan dago, baina FitShield-ek ez du gunerako sarbiderik, beraz ohiko moduan irekiko litzateke."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Ez da ezer aldatu. Hemen gordetako datu zaharragoei gehituta, babeskopia honek zure babeskopia handiegia bihurtuko luke leheneratzeko ($1 KB; muga $2 KB da)."
+    "message": "Ez da ezer aldatu. Babeskopia hau leheneratu ondoren, zure babeskopia handiegia litzateke leheneratzeko ($1 KB; muga $2 KB da)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Ez da ezer aldatu. Babeskopia hau eta telefono honetako datu zaharragoak handiegiak lirateke berriro babeskopia egiteko."
+    "message": "Ez da ezer aldatu. Babeskopia hau leheneratu ondoren, zure datuak handiegiak lirateke berriro babeskopia egiteko."
   }
 }

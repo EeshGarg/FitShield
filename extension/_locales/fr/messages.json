@@ -948,9 +948,9 @@
     "message": "« $1 » figure dans la liste de blocage, mais FitShield n’a pas accès au site, donc il s’ouvrirait normalement."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Rien n'a été modifié. Ajoutée aux anciennes données conservées ici, cette sauvegarde rendrait votre propre sauvegarde trop volumineuse pour être restaurée ($1 Ko ; la limite est de $2 Ko)."
+    "message": "Rien n'a été modifié. Après la restauration de cette sauvegarde, votre propre sauvegarde serait trop volumineuse pour être restaurée ($1 Ko ; la limite est de $2 Ko)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Rien n'a été modifié. Cette sauvegarde ajoutée aux anciennes données de ce téléphone serait trop volumineuse pour être sauvegardée à nouveau."
+    "message": "Rien n'a été modifié. Après la restauration de cette sauvegarde, vos données seraient trop volumineuses pour être sauvegardées à nouveau."
   }
 }

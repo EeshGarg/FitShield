@@ -885,9 +885,9 @@
     "message": "«$1» står på blokkeringslisten, men FitShield har ikke tilgang til nettstedet, så den ville åpnet seg som vanlig."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Ingenting er endret. Lagt sammen med de eldre dataene som oppbevares her, ville denne sikkerhetskopien gjøre din egen sikkerhetskopi for stor til å gjenopprette ($1 KB; grensen er $2 KB)."
+    "message": "Ingenting er endret. Etter gjenoppretting av denne sikkerhetskopien ville din egen sikkerhetskopi blitt for stor til å gjenopprette ($1 KB; grensen er $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Ingenting er endret. Denne sikkerhetskopien pluss de eldre dataene på denne telefonen ville blitt for stor til å sikkerhetskopiere på nytt."
+    "message": "Ingenting er endret. Etter gjenoppretting av denne sikkerhetskopien ville dataene dine blitt for store til å sikkerhetskopiere på nytt."
   }
 }

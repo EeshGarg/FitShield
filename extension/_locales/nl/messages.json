@@ -879,9 +879,9 @@
     "message": "“$1” staat op de blokkeerlijst, maar FitShield heeft geen toegang tot de site, dus de site zou normaal openen."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Er is niets gewijzigd. Samen met de oudere gegevens die hier worden bewaard, zou deze back-up je eigen back-up te groot maken om te herstellen ($1 KB; de limiet is $2 KB)."
+    "message": "Er is niets gewijzigd. Na het herstellen van deze back-up zou je eigen back-up te groot zijn om te herstellen ($1 KB; de limiet is $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Er is niets gewijzigd. Deze back-up plus de oudere gegevens op deze telefoon zou te groot zijn om opnieuw een back-up van te maken."
+    "message": "Er is niets gewijzigd. Na het herstellen van deze back-up zouden je gegevens te groot zijn om opnieuw een back-up van te maken."
   }
 }

@@ -882,9 +882,9 @@
     "message": "“$1” engelleme listesinde, ancak FitShield'in siteye erişimi yok, bu yüzden normal şekilde açılırdı."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Hiçbir şey değiştirilmedi. Burada tutulan eski verilere eklendiğinde bu yedek, kendi yedeğinizi geri yüklenemeyecek kadar büyütürdü ($1 KB; sınır $2 KB)."
+    "message": "Hiçbir şey değiştirilmedi. Bu yedek geri yüklendikten sonra kendi yedeğiniz geri yüklenemeyecek kadar büyük olurdu ($1 KB; sınır $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Hiçbir şey değiştirilmedi. Bu yedek, bu telefondaki eski verilerle birlikte yeniden yedeklenemeyecek kadar büyük olurdu."
+    "message": "Hiçbir şey değiştirilmedi. Bu yedek geri yüklendikten sonra verileriniz yeniden yedeklenemeyecek kadar büyük olurdu."
   }
 }

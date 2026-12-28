@@ -882,9 +882,9 @@
     "message": "«$1» és a la llista de bloqueig, però FitShield no té accés al lloc, així que s'obriria amb normalitat."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "No s'ha canviat res. Sumada a les dades antigues que es conserven aquí, aquesta còpia de seguretat faria que la vostra pròpia còpia fos massa gran per restaurar-la ($1 KB; el límit és $2 KB)."
+    "message": "No s'ha canviat res. Després de restaurar aquesta còpia de seguretat, la vostra pròpia còpia seria massa gran per restaurar-la ($1 KB; el límit és $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "No s'ha canviat res. Aquesta còpia de seguretat més les dades antigues d'aquest telèfon serien massa grans per tornar-ne a fer una còpia."
+    "message": "No s'ha canviat res. Després de restaurar aquesta còpia de seguretat, les vostres dades serien massa grans per tornar-ne a fer una còpia."
   }
 }

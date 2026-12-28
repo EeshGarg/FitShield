@@ -1101,9 +1101,9 @@
     "message": "“$1” ana ing dhaptar blokir, nanging FitShield ora duwe akses menyang situs kuwi, dadi bakal dibukak kaya biasane."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Ora ana sing diowahi. Yen ditambahake menyang data lawas sing disimpen ing kene, serep iki bakal nggawe serep sampeyan dhewe kegedhen kanggo dipulihake ($1 KB; watese $2 KB)."
+    "message": "Ora ana sing diowahi. Sawise serep iki dipulihake, serep sampeyan dhewe bakal kegedhen kanggo dipulihake ($1 KB; watese $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Ora ana sing diowahi. Serep iki ditambah data lawas ing telpon iki bakal kegedhen kanggo diserep maneh."
+    "message": "Ora ana sing diowahi. Sawise serep iki dipulihake, data sampeyan bakal kegedhen kanggo diserep maneh."
   }
 }

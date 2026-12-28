@@ -966,9 +966,9 @@
     "message": "“$1”在拦截列表中，但 FitShield 没有该网站的访问权限，因此会正常打开。"
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "未更改任何内容。加上此处保留的旧数据后，此备份会使您自己的备份过大而无法恢复（$1 KB；上限为 $2 KB）。"
+    "message": "未更改任何内容。恢复此备份后，您自己的备份会过大而无法恢复（$1 KB；上限为 $2 KB）。"
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "未更改任何内容。此备份加上这部手机上的旧数据会过大，无法再次备份。"
+    "message": "未更改任何内容。恢复此备份后，您的数据会过大，无法再次备份。"
   }
 }

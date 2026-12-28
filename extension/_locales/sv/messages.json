@@ -885,9 +885,9 @@
     "message": "”$1” finns på blocklistan, men FitShield har inte åtkomst till webbplatsen, så den skulle öppnas som vanligt."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Inget har ändrats. Tillsammans med de äldre data som sparas här skulle den här säkerhetskopian göra din egen säkerhetskopia för stor att återställa ($1 kB; gränsen är $2 kB)."
+    "message": "Inget har ändrats. Efter att den här säkerhetskopian återställts skulle din egen säkerhetskopia bli för stor att återställa ($1 kB; gränsen är $2 kB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Inget har ändrats. Den här säkerhetskopian plus de äldre data på den här telefonen skulle bli för stor att säkerhetskopiera igen."
+    "message": "Inget har ändrats. Efter att den här säkerhetskopian återställts skulle dina data bli för stora att säkerhetskopiera igen."
   }
 }

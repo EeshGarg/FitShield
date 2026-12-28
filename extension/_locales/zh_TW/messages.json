@@ -954,9 +954,9 @@
     "message": "「$1」在封鎖清單中，但 FitShield 沒有該網站的存取權，因此會正常開啟。"
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "未變更任何內容。加上此處保留的舊資料後，這份備份會使您自己的備份過大而無法還原（$1 KB；上限為 $2 KB）。"
+    "message": "未變更任何內容。還原這份備份後，您自己的備份會過大而無法還原（$1 KB；上限為 $2 KB）。"
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "未變更任何內容。這份備份加上這支手機上的舊資料會過大，無法再次備份。"
+    "message": "未變更任何內容。還原這份備份後，您的資料會過大，無法再次備份。"
   }
 }
