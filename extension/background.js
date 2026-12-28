@@ -337,10 +337,6 @@ const mergeSitesWithEnabledState = (sites, disabledKeys) =>
 // to look like a domain and returns the same host for a pasted URL, a "www."
 // prefix or a trailing dot — and it already deduplicates and caps the list, which
 // is why getSettings no longer does either.
-function getCustomSiteKey(domain) {
-  return `custom-${domain.replace(/[^a-z0-9]+/g, "-")}`;
-}
-
 async function getSettings() {
   return (await getSettingsAndRaw()).settings;
 }
@@ -371,6 +367,7 @@ async function getSettingsAndRaw() {
     raw,
     settings: {
       ...settings,
+      customRecords: FitShieldBlocklistRecords.customRecords(settings.customSites),
       deliverySites: mergeSitesWithEnabledState(DELIVERY_SITES, settings.disabledDeliverySiteKeys),
       fastFoodSites: mergeSitesWithEnabledState(FAST_FOOD_SITES, settings.disabledFastFoodSiteKeys)
     }
@@ -411,18 +408,7 @@ function getRuleCatalog(settings) {
   if (settings.customSitesEnabled) {
     settings.customSites
       .filter((site) => site.enabled && !site.tooBroad)
-      .forEach((site) =>
-        addSite(
-          {
-            key: getCustomSiteKey(site.domain),
-            label: site.domain,
-            match: site.domain,
-            home: `https://${site.domain}/`,
-            domain: site.domain
-          },
-          "custom"
-        )
-      );
+      .forEach((site) => addSite(settings.customRecords.get(site.domain), "custom"));
   }
 
   // Built once for the whole pass, not once per entry. shouldBlockByCountry /
@@ -495,7 +481,7 @@ function explainHost(settings, host, ctx) {
   if (!listed) return { host, blocked: false, reason: broad() ? "public-suffix" : "not-listed" };
 
   const matchedDomain = custom ? covers({ match: custom.domain }) : covers(brand);
-  const base = { host, matchedDomain, key: custom ? getCustomSiteKey(custom.domain) : brand.key, category: custom ? "custom" : brand.type === "delivery" ? "delivery" : "fastfood" };
+  const base = { host, matchedDomain, key: custom ? settings.customRecords.get(custom.domain).key : brand.key, category: custom ? "custom" : brand.type === "delivery" ? "delivery" : "fastfood" };
 
   if (!settings.enabled) return { ...base, blocked: false, reason: "off" };
   if (!listed.enabled) return { ...base, blocked: false, reason: "brand-off" };
@@ -549,7 +535,7 @@ function createRules(settings, blockToken, coveredDomains) {
   // Built once, not per site. A `URL` + two `searchParams.set` + `toString()` per
   // site cost ~9ms across the catalog against ~0.3ms for concatenation, on the
   // worker, on the path a pass grant waits for. The result is byte-identical:
-  // every site key is `[a-z0-9-]+` (domainToKey / getCustomSiteKey both collapse
+  // every site key is `[a-z0-9-]+` (domainToKey / customRecords both collapse
   // to it) and the token is hex, so nothing here ever needed escaping.
   //
   // Provenance: the token is what separates a block page WE redirected to from
@@ -1105,23 +1091,6 @@ function queueRefreshBlockingState() {
 // Block-page support
 // ---------------------------------------------------------------------------
 
-function customRecordsFor(settings) {
-  return settings.customSites.filter((site) => !site.tooBroad).map((site) => ({
-    key: getCustomSiteKey(site.domain),
-    label: site.domain,
-    match: site.domain,
-    home: `https://${site.domain}/`,
-    domain: site.domain,
-    apex: site.domain,
-    aliases: [],
-    type: "custom",
-    category: "custom",
-    countries: [],
-    regions: [],
-    specialties: []
-  }));
-}
-
 // WHO was interrupted is answered from the branded records, not the rule catalog.
 // getRuleCatalog overwrites each entry's `category` with its rule BUCKET (delivery /
 // fastfood / custom); reading it here made the block page and the "Most blocked
@@ -1133,12 +1102,12 @@ function findSite(settings, siteKey) {
 
   // Searched in sequence rather than spread into one array. The spread allocated
   // a fresh ~2,500-element array on every block-page load and popup open, and it
-  // also ran customRecordsFor unconditionally; behind the `||` it only runs when
+  // also read the custom records unconditionally; behind the `||` it only runs when
   // the branded catalogs miss. First-match order is unchanged.
   const described =
     settings.deliverySites.find(matches) ||
     settings.fastFoodSites.find(matches) ||
-    customRecordsFor(settings).find(matches);
+    [...settings.customRecords.values()].find(matches);
 
   if (described) {
     return described;
@@ -2037,7 +2006,7 @@ function updateCustomSites(request, change) {
 
   return serialised(async () => {
     await ensureMigrated();
-    const stored = await chrome.storage.local.get(["customSites"]);
+    const stored = await chrome.storage.local.get(["customSites", "legacy"]);
     const sites = FitShieldCore.normalizeCustomSites(stored.customSites, true);
     // A suffix can only be switched or removed where one is already stored.
     if (parsed.suffix && !sites.some((entry) => entry.domain === domain)) {
@@ -2047,7 +2016,7 @@ function updateCustomSites(request, change) {
     const result = change(sites, domain);
 
     if (result.changed) {
-      await storageSet({ customSites: result.sites });
+      await storageSet(FitShieldBlocklistRecords.keepRefusedSites(FitShieldCore, { customSites: result.sites }, stored));
     }
 
     return result.error
@@ -2337,51 +2306,54 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       return;
     }
 
-    // Seed anything a brand-new profile needs, without overwriting an existing
-    // one: every value is read first and only defaulted when absent.
-    const raw = await chrome.storage.local.get(SETTINGS_KEYS);
-    const settings = FitShieldCore.readSettings(raw);
+    // This read-modify-write holds every chain that owns a key it writes, so a
+    // block, pass or custom-site edit lands before or after it, never under it.
+    await serialised(() => queuePassUpdate(() => queueStatsUpdate(async () => {
+      // Seed anything a brand-new profile needs, without overwriting an existing
+      // one. Only values that differ are written: pages write storage directly.
+      const raw = await chrome.storage.local.get([...SETTINGS_KEYS, "legacy"]);
+      const settings = FitShieldCore.readSettings(raw);
 
-    // Never stamp a newer profile backwards. If the user has downgraded (or runs
-    // two channels against one profile), rewriting the stamp to OUR version
-    // would make the next migration replay steps against data that is already
-    // past them. migrateState deliberately leaves a future profile alone; this
-    // keeps the install path from undoing that protection.
-    // A newer-schema profile is not ours to rewrite: readSettings drops fields
-    // this build does not know, so seeding would strip them for good.
-    if (FitShieldCore.storedVersion(raw) > FitShieldCore.SCHEMA_VERSION) {
-      await queueRefreshBlockingState();
-      return;
-    }
+      // Never stamp a newer profile backwards. If the user has downgraded (or runs
+      // two channels against one profile), rewriting the stamp to OUR version
+      // would make the next migration replay steps against data that is already
+      // past them. migrateState deliberately leaves a future profile alone; this
+      // keeps the install path from undoing that protection.
+      // A newer-schema profile is not ours to rewrite: readSettings drops fields
+      // this build does not know, so seeding would strip them for good.
+      if (FitShieldCore.storedVersion(raw) > FitShieldCore.SCHEMA_VERSION) return;
 
-    const schemaVersion = Math.max(
-      FitShieldCore.storedVersion(raw),
-      FitShieldCore.SCHEMA_VERSION
-    );
+      const schemaVersion = Math.max(
+        FitShieldCore.storedVersion(raw),
+        FitShieldCore.SCHEMA_VERSION
+      );
 
-    await storageSet({
-      [FitShieldCore.SCHEMA_KEY]: schemaVersion,
-      enabled: settings.enabled,
-      timerSeconds: settings.timerSeconds,
-      passDurationMinutes: settings.passDurationMinutes,
-      frictionProfile: settings.frictionProfile,
-      schedule: settings.schedule,
-      deliverySitesEnabled: settings.deliverySitesEnabled,
-      fastFoodSitesEnabled: settings.fastFoodSitesEnabled,
-      customSitesEnabled: settings.customSitesEnabled,
-      disabledDeliverySiteKeys: settings.disabledDeliverySiteKeys,
-      disabledFastFoodSiteKeys: settings.disabledFastFoodSiteKeys,
-      customSites: settings.customSites,
-      passes: settings.passes,
-      enabledCountries: settings.enabledCountries,
-      enabledCategories: settings.enabledCategories,
-      quickAccessCountries: settings.quickAccessCountries,
-      quickAccessCategories: settings.quickAccessCategories,
-      pantry: settings.pantry,
-      equipment: settings.equipment,
-      dietPreference: settings.dietPreference,
-      stats: settings.stats
-    });
+      // Saved sites this build refuses move to legacy.customSites in the same write.
+      const changes = FitShieldBlocklistRecords.changedOnly(FitShieldBlocklistRecords.keepRefusedSites(FitShieldCore, {
+        [FitShieldCore.SCHEMA_KEY]: schemaVersion,
+        enabled: settings.enabled,
+        timerSeconds: settings.timerSeconds,
+        passDurationMinutes: settings.passDurationMinutes,
+        frictionProfile: settings.frictionProfile,
+        schedule: settings.schedule,
+        deliverySitesEnabled: settings.deliverySitesEnabled,
+        fastFoodSitesEnabled: settings.fastFoodSitesEnabled,
+        customSitesEnabled: settings.customSitesEnabled,
+        disabledDeliverySiteKeys: settings.disabledDeliverySiteKeys,
+        disabledFastFoodSiteKeys: settings.disabledFastFoodSiteKeys,
+        customSites: settings.customSites,
+        passes: settings.passes,
+        enabledCountries: settings.enabledCountries,
+        enabledCategories: settings.enabledCategories,
+        quickAccessCountries: settings.quickAccessCountries,
+        quickAccessCategories: settings.quickAccessCategories,
+        pantry: settings.pantry,
+        equipment: settings.equipment,
+        dietPreference: settings.dietPreference,
+        stats: settings.stats
+      }, raw), raw);
+      if (Object.keys(changes).length) await storageSet(changes);
+    })));
 
     await queueRefreshBlockingState();
   } catch (error) {

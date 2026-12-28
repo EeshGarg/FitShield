@@ -2077,7 +2077,7 @@ function resolvedCurrency() {
 }
 
 // Largest cost a backup accepts (backup.js).
-const MAX_AVG_MEAL_COST = 1e6;
+const MAX_AVG_MEAL_COST = 1e7;
 
 function normalizeMealCost(value) {
   const parsed = Number.parseFloat(value);
@@ -2382,7 +2382,7 @@ async function applyCurrencyDefaults(options) {
   const seed = !protectionData.customized && !!currencyApi;
   if (seed || protectionData.customized) {
     protectionData.avgMealCost = seed
-      ? currencyApi.defaultCost(resolvedCurrency())
+      ? normalizeMealCost(currencyApi.defaultCost(resolvedCurrency()))
       : normalizeMealCost(stored.avgMealCost);
 
     if (avgMealCostInput) {
