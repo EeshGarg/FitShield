@@ -11,6 +11,7 @@
  * parse needs.
  */
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 
 const core = require("../extension/fitshield-core.js");
@@ -22,15 +23,15 @@ const BUDGET_MS = 1000;
 const HOSTILE = `a.${".".repeat(60000)}a.com`;
 
 function timed(fn) {
-  const start = process.hrtime.bigint();
+  const cpu = startCpuClock();
   const value = fn();
-  return { value, ms: Number(process.hrtime.bigint() - start) / 1e6 };
+  return { value, ms: cpu() };
 }
 
 test("parseCustomDomain refuses a long dot run quickly", () => {
   const { value, ms } = timed(() => core.parseCustomDomain(HOSTILE));
   assert.equal(value.reason, "invalid");
-  assert.ok(ms < BUDGET_MS, `parseCustomDomain took ${Math.round(ms)} ms`);
+  assert.ok(ms < BUDGET_MS, `parseCustomDomain used ${Math.round(ms)} ms of CPU`);
 });
 
 test("importing a backup with one hostile custom site stays quick", () => {
@@ -41,13 +42,13 @@ test("importing a backup with one hostile custom site stays quick", () => {
   });
   const { value, ms } = timed(() => backup.normalizeImported(backup.parseBackup(file)));
   assert.deepEqual(value.customSites || [], []);
-  assert.ok(ms < BUDGET_MS, `import took ${Math.round(ms)} ms for a ${Math.round(file.length / 1024)} KB file`);
+  assert.ok(ms < BUDGET_MS, `import used ${Math.round(ms)} ms of CPU for a ${Math.round(file.length / 1024)} KB file`);
 });
 
 for (const [name, api] of [["FS Engine", engine], ["extension/blocklist.js", bundle]]) {
   test(`${name}: normalizeHostname stays quick on a long dot run`, () => {
     const normalize = (api && api.normalizeHostname) || globalThis.FitShieldBlocklist.normalizeHostname;
     const { ms } = timed(() => normalize(HOSTILE));
-    assert.ok(ms < BUDGET_MS, `normalizeHostname took ${Math.round(ms)} ms`);
+    assert.ok(ms < BUDGET_MS, `normalizeHostname used ${Math.round(ms)} ms of CPU`);
   });
 }

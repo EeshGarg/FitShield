@@ -16,6 +16,7 @@
  */
 
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -107,9 +108,9 @@ test("fuzz: normalizeCustomSites is idempotent, bounded and only emits hostnames
 test("10,000 pasted lines: capped at MAX_CUSTOM_SITES, order-stable, fast", () => {
   const rnd = prng(7);
   const lines = Array.from({ length: 10000 }, (_, i) => (rnd() < 0.3 ? `S${i % 700}.Example.COM.` : `s${i % 700}.example.com`));
-  const t0 = Date.now();
+  const cpu = startCpuClock();
   const out = core.normalizeCustomSites(lines);
-  assert.ok(Date.now() - t0 < 2000, "normalizing 10k entries took too long");
+  assert.ok(cpu() < 2000, "normalizing 10k entries took too long");
   assert.ok(out.length <= core.MAX_CUSTOM_SITES);
   assert.equal(new Set(out.map((s) => s.domain)).size, out.length, "duplicates survived");
 });

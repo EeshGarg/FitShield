@@ -8,6 +8,7 @@
  * When the owning lane fixes one, drop the todo option.
  */
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -144,18 +145,23 @@ test("oversized and deeply nested outer text rejects cleanly", async () => {
   assert.equal(writes.length, 0);
 });
 
-test("rejections that need no key derivation are cheap (iterations above the cap < 50 ms)", async () => {
+test("rejections that need no key derivation are cheap (iterations above the cap < 50 ms)", { timeout: 60000 }, async () => {
   const env = await goodEnv();
   const over = mutate(env, (e) => { e.kdf.iterations = 5000001; });
   const huge = mutate(env, (e) => { e.kdf.iterations = 2 ** 31; });
   const shortSalt = mutate(env, (e) => { e.kdf.salt = "AAAA"; e.kdf.iterations = 5000000; });
   await code(backup.decryptEnvelope(over, "right pass")); // warm up
   for (const [name, text] of [["over", over], ["huge", huge], ["shortSalt", shortSalt]]) {
-    const t = process.hrtime.bigint();
-    const got = await code(backup.decryptEnvelope(text, "right pass"));
-    const ms = Number(process.hrtime.bigint() - t) / 1e6;
-    assert.equal(got, "invalidEnvelope", name);
-    assert.ok(ms < 50, name + " took " + ms.toFixed(1) + " ms");
+    // Best of three: the bound is only a few OS CPU-time ticks, and a garbage
+    // collection can land in one attempt. A key derivation would cost all three.
+    let ms = Infinity;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const cpu = startCpuClock();
+      const got = await code(backup.decryptEnvelope(text, "right pass"));
+      ms = Math.min(ms, cpu());
+      assert.equal(got, "invalidEnvelope", name);
+    }
+    assert.ok(ms < 50, name + " used " + ms.toFixed(1) + " ms of CPU");
   }
   // the passphrase is only inspected after the envelope passes structural checks
   assert.equal(await code(backup.decryptEnvelope(over, "")), "invalidEnvelope");

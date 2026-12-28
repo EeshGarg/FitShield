@@ -5,6 +5,7 @@
  * Seeded PRNG only; no network, no browser.
  */
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -202,15 +203,16 @@ test("csv: exactly one BOM, at byte 0, and the type is text/csv", async () => {
   assert.match(doc.log.downloads[0].blob.type, /^text\/csv/);
 });
 
-test("csv: prototype keys, non-string domains and a 200k-entry history never throw or hang", async () => {
+test("csv: prototype keys, non-string domains and a 200k-entry history never throw or hang", { timeout: 60000 }, async () => {
   const hist = JSON.parse('[{"day":"2024-01-01","__proto__":{"interruptions":5},"constructor":{"left":1}}]');
   for (let i = 0; i < 200000; i++) hist.push({ day: "2024-02-" + String(1 + (i % 28)).padStart(2, "0"), left: 1 });
   const sites = [5, [], null, { domain: 7 }, { domain: ["a"] }, "__proto__", { domain: "constructor", enabled: false }];
   const doc = await page({ customSites: sites, stats: { history: hist } }, { csv: true });
-  const t0 = Date.now();
+  const cpu = startCpuClock();
   await doc.click("exportCsvHistory");
   await doc.click("exportCsvSites");
-  assert.ok(Date.now() - t0 < 5000);
+  const ms = cpu();
+  assert.ok(ms < 5000, `the two exports used ${Math.round(ms)} ms of CPU`);
   const h = parseCsv(Buffer.from(await doc.log.downloads[0].blob.arrayBuffer()).toString("utf8"));
   assert.equal(h[1][1], "", "inherited __proto__ stat must not be counted");
   const s = parseCsv(Buffer.from(await doc.log.downloads[1].blob.arrayBuffer()).toString("utf8")).slice(1);

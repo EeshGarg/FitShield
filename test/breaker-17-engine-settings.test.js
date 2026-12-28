@@ -11,6 +11,7 @@
  */
 
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -396,16 +397,16 @@ async function settingsPage(store) {
   return doc;
 }
 
-test("custom sites: a pasted multi-host blob (newlines, commas, spaces, 10,000 lines) is refused whole with a notice and stores nothing", async () => {
+test("custom sites: a pasted multi-host blob (newlines, commas, spaces, 10,000 lines) is refused whole with a notice and stores nothing", { timeout: 60000 }, async () => {
   const store = { uiLanguage: "en" };
   const doc = await settingsPage(store);
   const big = Array.from({ length: 10000 }, (_, i) => `s${i}.example.com`).join("\n");
   for (const text of ["a.example\nb.example\nc.example", "d.example, e.example", "f.example g.example", big, `${"x".repeat(5000)}.com`]) {
     doc.getById("customSiteInput").value = text;
-    const started = Date.now();
+    const cpu = startCpuClock();
     await fire(doc.getById("addCustomSite"), "click");
     await sleep(30);
-    assert.ok(Date.now() - started < 2000, "paste is handled quickly");
+    assert.ok(cpu() < 2000, "paste is handled quickly");
     assert.deepEqual(store.customSites || [], [], JSON.stringify(text.slice(0, 30)));
     assert.notEqual(doc.getById("blocklistNotice").textContent, "");
   }

@@ -10,6 +10,7 @@
  */
 
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -75,11 +76,11 @@ test("recipes: a 100,000-ingredient custom entry against a 300-item pantry still
   recipes.primeCatalog(catalog);
   const ingredients = Array.from({ length: 100000 }, (_, i) => `ingredient ${i}`);
   const pantry = Array.from({ length: 300 }, (_, i) => `staple ${i}`);
-  const started = Date.now();
+  const cpu = startCpuClock();
   const out = recipes.rankAlternatives({ key: "kfc.com", domain: "kfc.com" }, { pantry, customAlternatives: [{ id: "big", title: "Big", ingredients }] }, {});
-  const ms = Date.now() - started;
+  const ms = cpu();
   assert.ok(out.matches.length > 0);
-  assert.ok(ms < 5000, `seed ${SEED.toString(16)}: ranking took ${ms} ms`);
+  assert.ok(ms < 5000, `seed ${SEED.toString(16)}: ranking used ${ms} ms of CPU`);
 });
 
 test("recipes: HTML in a custom alternative reaches the ranking as inert text, and no page script assigns HTML from data", () => {
