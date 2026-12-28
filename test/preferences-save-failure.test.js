@@ -35,7 +35,7 @@ const failWrites = (doc) => {
   return () => { local.set = real; };
 };
 
-const notice = (doc) => doc.getById("blocklistNotice").textContent;
+const notice = (doc, id = "blocklistNotice") => doc.getById(id).textContent;
 const chips = (doc, id) => doc.getById(id).children;
 
 for (const [id, label] of [["frictionPresets", "friction chip"], ["allergenChips", "allergen chip"], ["equipmentChips", "equipment chip"], ["pantryChips", "pantry chip"]]) {
@@ -66,7 +66,7 @@ test("preferences: rejected schedule write announces and does not throw", async 
   restore();
   assert.deepEqual(rejected, []);
   assert.equal(JSON.stringify(store), before);
-  assert.match(notice(doc), /could not save/i);
+  assert.match(notice(doc, "scheduleStatus"), /could not save/i);
 });
 
 test("preferences: rejected custom alternative write announces and keeps the form", async () => {
@@ -80,7 +80,7 @@ test("preferences: rejected custom alternative write announces and keeps the for
   restore();
   assert.deepEqual(rejected, []);
   assert.equal(JSON.stringify(store), before);
-  assert.match(notice(doc), /could not save/i);
+  assert.match(notice(doc, "customAltNotice"), /could not save/i);
   assert.equal(doc.getById("customAltName").value, "Toast", "the typed entry is not discarded");
   assert.doesNotMatch(doc.getById("customAltNotice").textContent, /saved/i);
 });
