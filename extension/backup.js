@@ -262,7 +262,10 @@
    * version, and a count that acts as a cheap integrity check on restore.
    */
   async function collectBackup() {
-    const all = await chrome.storage.local.get(null);
+    return wrapBackup(await chrome.storage.local.get(null));
+  }
+
+  function wrapBackup(all) {
     const settings = {};
 
     DURABLE_KEYS.forEach((key) => {
@@ -771,6 +774,36 @@
       }
     }
 
+    // A newer build's profile keeps the fields this build does not know: merge
+    // the restored records onto the stored ones (see mergeOntoNewer).
+    const records = typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : null;
+    if (records && core && core.storedVersion(await chrome.storage.local.get(["schemaVersion"])) > core.SCHEMA_VERSION) {
+      const keys = records.NEWER_MERGE_KEYS.filter((key) => key in toWrite);
+      const stored = await chrome.storage.local.get(keys);
+      keys.forEach((key) => { toWrite[key] = records.mergeOntoNewer(key, stored[key], toWrite[key]); });
+    }
+    // A file's `legacy` is added to what the profile preserved, never written over it.
+    // The sum only grows, so a restore that would leave a profile whose own backup is
+    // too large to import is refused here, before anything is written or removed.
+    if ("legacy" in toWrite) {
+      const all = await chrome.storage.local.get(null);
+      toWrite.legacy = getRecords().mergeLegacy(all.legacy, toWrite.legacy);
+      if (!Object.keys(toWrite.legacy).length) {
+        delete toWrite.legacy;
+      } else if (JSON.stringify(toWrite.legacy).length > JSON.stringify(all.legacy || {}).length) {
+        const projected = JSON.stringify(wrapBackup({ ...all, ...toWrite }), null, 2);
+        const size = new TextEncoder().encode(projected).length;
+        if (size > MAX_BYTES) {
+          const sizes = [Math.ceil(size / 1024), MAX_BYTES / 1024];
+          throw backupError(
+            "backupErrorTooLargeAfterMerge",
+            `Nothing was changed. Added to the older data kept here, this backup would make your own backup too large to restore (${sizes[0]} KB; the limit is ${sizes[1]} KB).`,
+            sizes
+          );
+        }
+      }
+    }
+
     // A stale pending change is dropped BEFORE the new limits are written: a crash
     // between the two leaves the old limit, never a new limit beside a stale
     // loosening that would win at midnight. It is derived limit state, not user
@@ -782,20 +815,6 @@
     // WRITE FIRST for everything else. Nothing is removed until the new settings are safely stored,
     // so a rejected write (quota, storage fault) leaves the user's passes and
     // every existing setting exactly as they were.
-    // A newer build's profile keeps the fields this build does not know: merge
-    // the restored records onto the stored ones (see mergeOntoNewer).
-    const records = typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : null;
-    if (records && core && core.storedVersion(await chrome.storage.local.get(["schemaVersion"])) > core.SCHEMA_VERSION) {
-      const keys = records.NEWER_MERGE_KEYS.filter((key) => key in toWrite);
-      const stored = await chrome.storage.local.get(keys);
-      keys.forEach((key) => { toWrite[key] = records.mergeOntoNewer(key, stored[key], toWrite[key]); });
-    }
-    // A file's `legacy` is added to what the profile preserved, never written over it.
-    if ("legacy" in toWrite) {
-      const stored = await chrome.storage.local.get(["legacy"]);
-      toWrite.legacy = getRecords().mergeLegacy(stored.legacy, toWrite.legacy);
-      if (!Object.keys(toWrite.legacy).length) delete toWrite.legacy;
-    }
     await chrome.storage.local.set(toWrite);
 
     // Only now clear the install-local keys a restore should not inherit (most

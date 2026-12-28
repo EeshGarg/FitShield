@@ -204,7 +204,7 @@ function renderError(error) {
   showHostAccessRow(false);
 }
 
-// Present only when the worker says site access is off.
+// Present only when the worker says FitShield lacks access to all websites.
 function showHostAccessRow(off) {
   const row = el("row-hostaccess");
   if (row) {
@@ -285,13 +285,13 @@ function render(d) {
     );
   }
 
-  // Rules do nothing without site access, so this is never "all good". A
+  // Rules do nothing on a site FitShield cannot access, so this is never "all good". A
   // missing engine keeps its own banner.
   const accessOff = d.hostAccess === false;
   showHostAccessRow(accessOff);
   if (accessOff && healthy) {
     healthy = false;
-    showBanner("error", tOr("hostAccessOff", "Site access is off, so FitShield can't block sites."));
+    showBanner("error", tOr("hostAccessOff", "FitShield doesn't have access to all websites, so it can't block reliably."));
   }
 
   const blockUrlNode = el("v-blockurl");
@@ -455,6 +455,8 @@ async function testDomain() {
       sentence = when
         ? tOr("diagReasonPass", "“$1” has a temporary pass until $2, so it would open normally until then.", [host, when])
         : tOr("diagReasonPassNoTime", "“$1” has a temporary pass, so it would open normally while the pass lasts.", [host]);
+    } else if (reason === "no-host-access") {
+      sentence = tOr("diagReasonNoSiteAccess", "“$1” is on the blocklist, but FitShield doesn't have access to the site, so it would open normally.", [host]);
     } else if (reason === "category-off") {
       sentence = tOr("diagReasonCategoryOff", "“$1” is on the blocklist, but its whole group is switched off in Settings, so it would open normally.", [host]);
     } else if (reason === "public-suffix") {
@@ -463,13 +465,6 @@ async function testDomain() {
       sentence = tOr("diagReasonBrandOff", "“$1” is on the blocklist, but you switched that site off, so it would open normally.", [host]);
     } else {
       sentence = tOr("diagTestOpen", "“$1” is not on the blocklist — it would open normally.", [host]);
-    }
-
-    // Without site access nothing is interrupted, whatever the list says.
-    if (d.hostAccess === false && test.blocked) {
-      writeResult(out, "✕", tOr("hostAccessOff", "Site access is off, so FitShield can't block sites."));
-      out.className = "test-result warn";
-      return;
     }
 
     writeResult(out, mark, sentence);
