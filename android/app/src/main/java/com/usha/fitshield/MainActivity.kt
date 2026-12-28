@@ -8,6 +8,7 @@ import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.DocumentsContract
 import android.util.Log
 import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
@@ -58,9 +59,14 @@ class MainActivity : AppCompatActivity() {
     // Ciphertext of an encrypted export, held only between the encrypt step and the file picker.
     private var pendingExportText: String? = null
 
+    // True from an encrypted export's picker launch until its result. Saved in instance
+    // state (the flag only, never the text), so a recreated Activity that lost the
+    // ciphertext fails instead of writing plaintext.
+    private var pendingExportEncrypted = false
+
     // Registered at construction (before STARTED) as the ActivityResult API requires.
-    // The backup text is rebuilt from current settings when the result arrives, so
-    // nothing sensitive is held in a field and a recreated Activity still works.
+    // A plaintext backup is built from current settings when the result arrives, so a
+    // recreated Activity still works; an encrypted one cannot be rebuilt (no passphrase).
     private val exportLauncher = registerForActivityResult(
         ActivityResultContracts.CreateDocument(BackupExport.MIME)
     ) { uri -> onExportDestinationChosen(uri) }
@@ -87,6 +93,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pendingExportEncrypted = savedInstanceState?.getBoolean(STATE_EXPORT_ENCRYPTED) ?: false
         // Edge-to-edge: draw the app gradient behind the status/nav bars and make
         // both transparent (One UI weather style). Content is kept clear of the
         // bars by padding the WebView container (WindowInsetsSupport).
@@ -118,6 +125,11 @@ class MainActivity : AppCompatActivity() {
         }
         webView.addJavascriptInterface(WebAppBridge(this), "Android")
         webView.loadUrl(WebViewSecurity.START_URL)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_EXPORT_ENCRYPTED, pendingExportEncrypted)
     }
 
     override fun onResume() {
@@ -255,6 +267,7 @@ class MainActivity : AppCompatActivity() {
     fun requestExportSettings(passphrase: String) {
         if (!exportInFlight.compareAndSet(false, true)) return   // one export at a time
         if (passphrase.isEmpty()) {
+            pendingExportEncrypted = false
             launchExport(BackupExport.FILE_NAME)
             return
         }
@@ -264,6 +277,7 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 sealed.onSuccess { text ->
                     pendingExportText = text
+                    pendingExportEncrypted = true
                     launchExport(BackupExport.ENCRYPTED_FILE_NAME)
                 }.onFailure { e ->
                     exportInFlight.set(false)
@@ -282,9 +296,20 @@ class MainActivity : AppCompatActivity() {
     private fun onExportDestinationChosen(uri: Uri?) {
         val sealed = pendingExportText
         pendingExportText = null
+        val encrypted = pendingExportEncrypted
+        pendingExportEncrypted = false
         if (uri == null) {
             exportInFlight.set(false)
             reportResult("exportSettings", false, "cancelled")
+            return
+        }
+        if (encrypted && sealed == null) {
+            // Recreated while the picker was open: the ciphertext is gone. Never write plaintext.
+            ioExecutor.execute {
+                deleteIfEmpty(uri)
+                exportInFlight.set(false)
+                reportResult("exportSettings", false, "export_expired", message = getString(R.string.export_write_failed))
+            }
             return
         }
         // The write and its read-back are file I/O: off the main thread.
@@ -297,9 +322,22 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Remove the document the picker just created. Only when it is empty: the user may
+     * have picked an existing file to overwrite, and that older backup must survive.
+     */
+    private fun deleteIfEmpty(uri: Uri) {
+        runCatching {
+            val empty = contentResolver.openInputStream(uri)?.use { it.read() == -1 } ?: false
+            if (empty) DocumentsContract.deleteDocument(contentResolver, uri)
+        }
+    }
+
     private fun shareExport() {
         val sealed = pendingExportText
         pendingExportText = null
+        // Only reached straight from launchExport, so an encrypted export still has its text.
+        pendingExportEncrypted = false
         val shared = runCatching {
             val send = Intent(Intent.ACTION_SEND).setType(BackupExport.MIME)
                 .putExtra(Intent.EXTRA_TITLE, if (sealed != null) BackupExport.ENCRYPTED_FILE_NAME else BackupExport.FILE_NAME)
@@ -380,6 +418,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun importSettingsFrom(uri: Uri) {
         // openInputStream and the read can block on a cloud provider: off the main thread.
+        val generation = importGeneration.get()
         ioExecutor.execute {
             val read = runCatching {
                 val bytes = contentResolver.openInputStream(uri)?.use {
@@ -390,17 +429,32 @@ class MainActivity : AppCompatActivity() {
                 require(bytes.size <= importByteCap(encrypted)) { "backup too large" }
                 bytes
             }
-            runOnUiThread { onImportBytesRead(read) }
+            runOnUiThread { onImportBytesRead(read, generation) }
         }
     }
 
-    private fun onImportBytesRead(read: Result<ByteArray>) {
+    private fun onImportBytesRead(read: Result<ByteArray>, generation: Int) {
+        // No dialog and no held bytes on an Activity that is going away.
+        if (isFinishing || isDestroyed) {
+            importInFlight.set(false)
+            read.getOrNull()?.fill(0)
+            return
+        }
         val bytes = read.getOrElse {
             reportImportFailure(it)
             return
         }
         val text = bytes.toString(Charsets.UTF_8)
         if (BackupEnvelope.isEncrypted(text)) {
+            // onStop() or a page reload since the read began means nobody can finish this
+            // import, so the bytes are not held. A plaintext import needs no page and
+            // goes on (a recreated Activity loads its page while the file is read).
+            if (generation != importGeneration.get()) {
+                bytes.fill(0)
+                importInFlight.set(false)
+                reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
+                return
+            }
             // Do NOT import: keep the bytes in memory only and ask the page for the passphrase.
             clearHeldBackup()
             heldBackup = bytes
@@ -590,6 +644,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val REQUEST_NOTIFICATIONS = 1003
+        private const val STATE_EXPORT_ENCRYPTED = "exportEncrypted"
         private const val MAX_ENCRYPTED_IMPORT_BYTES = BackupSizes.MAX_ENCRYPTED_IMPORT_BYTES
         private fun importByteCap(encrypted: Boolean): Int = BackupSizes.importByteCap(encrypted)
         private const val MAX_IMPORT_KEYS = 500
