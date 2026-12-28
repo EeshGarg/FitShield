@@ -933,3 +933,38 @@ test("a quick-access chip and a search result use the same two words", async () 
     );
   });
 });
+
+// ===========================================================================
+// The country picker speaks the page's language
+//
+// The engine's country list carries English names only, so on a French page
+// the search rows and quick chips said "Germany" while the most-blocked list
+// said "Allemagne", and searching "Allemagne" found nothing.
+// ===========================================================================
+
+test("the country picker names countries in the user's language and finds them by that name", async () => {
+  const doc = renderSettings(
+    { uiLanguage: "fr", timerSeconds: 30, enabledCountries: ["DE"], quickAccessCountries: ["DE"] },
+    undefined
+  );
+  const i18n = () => doc.globals.FitShieldI18n;
+  assert.ok(await waitFor(() => i18n() && i18n().getLanguage() === "fr"), "the page is in French");
+
+  const german = i18n().countryName("DE");
+  assert.notEqual(german, "Germany", "precondition: French has its own name for Germany");
+
+  const chips = () => doc.getById("countryQuickAccess").textContent;
+  assert.ok(await waitFor(() => chips().includes(german)), `the quick chip should read ${german}: "${chips()}"`);
+  assert.ok(!chips().includes("Germany"), "and not the English name");
+
+  const search = (query) => {
+    const input = doc.getById("countrySearchInput");
+    input.value = query;
+    (input._listeners.input || []).forEach((fn) => fn({}));
+    return doc.getById("countrySearchResults").textContent;
+  };
+
+  assert.ok(search(german.toLowerCase()).includes(german), "searching the French name finds it");
+  assert.ok(search("germany").includes(german), "the English name still finds it");
+  assert.ok(search("de").includes(german), "and so does the code");
+});
