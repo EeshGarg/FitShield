@@ -120,6 +120,53 @@
     return records;
   }
 
+  // Custom sites -> { domain => record }. "my.shop-x.com" and "my-shop-x.com"
+  // flatten to one key, so disambiguate: the first in STORED order keeps the plain
+  // key (what it resolved to before), and adding a site only appends, so it can
+  // never take an existing key. Sorted order would let a new site steal one.
+  // Keys cover the whole list, so disabling or passing one never moves another.
+  function customRecords(sites) {
+    const records = (sites || []).map(({ domain, tooBroad }) => ({
+      key: `custom-${domain.replace(/[^a-z0-9]+/g, "-")}`,
+      label: domain,
+      match: domain,
+      home: `https://${domain}/`,
+      domain,
+      apex: domain,
+      aliases: [],
+      type: "custom",
+      category: "custom",
+      countries: [],
+      regions: [],
+      specialties: [],
+      tooBroad
+    }));
+
+    return new Map(disambiguateKeys(records).filter((r) => !r.tooBroad).map((r) => [r.domain, r]));
+  }
+
+  // Never erase a saved custom site. An entry the normaliser would not keep (an
+  // older build accepted it, or it is past the cap) moves to legacy.customSites
+  // in the same write that replaces the list. Returns `changes`, plus `legacy`
+  // when something has to move. Idempotent.
+  function keepRefusedSites(core, changes, stored) {
+    const before = stored && stored.customSites;
+    const kept = new Set(core.normalizeCustomSites(before, true).map((site) => site.domain));
+    const refused = (Array.isArray(before) ? before : []).filter((entry) => {
+      const parsed = core.parseCustomDomain(typeof entry === "string" ? entry : entry && entry.domain);
+      return !kept.has(parsed.domain || parsed.suffix);
+    });
+
+    if (!refused.length) return changes;
+
+    const legacy = plain(stored.legacy) ? stored.legacy : {};
+    const merged = new Map();
+    (Array.isArray(legacy.customSites) ? legacy.customSites : []).concat(refused)
+      .forEach((entry) => merged.set(JSON.stringify(entry), entry));
+
+    return { ...changes, legacy: { ...legacy, customSites: [...merged.values()] } };
+  }
+
   // Apply the user's disabled-key list. Mirrors
   // background.js:mergeSitesWithEnabledState.
   function mergeEnabledState(sites, disabledKeys) {
@@ -170,6 +217,8 @@
 
   const api = {
     NEWER_MERGE_KEYS,
+    customRecords,
+    keepRefusedSites,
     mergeOntoNewer,
     legacyDomainToKey,
     domainToKey,

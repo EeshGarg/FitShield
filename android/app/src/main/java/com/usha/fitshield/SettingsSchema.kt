@@ -105,7 +105,7 @@ internal object SettingsSchema {
         "cardOrder" to list(50, 40),
         "uiLanguage" to text(24),
         "currency" to text(8),
-        "avgMealCost" to number(0.0, 100_000.0),
+        "avgMealCost" to number(0.0, 10_000_000.0),
         "avgMealCalories" to number(0.0, 100_000.0),
         "mealStatsCustomized" to bool(),
         // Android app blocking
