@@ -1375,7 +1375,27 @@ async function quickAddSite() {
 
     // A site the user just added must actually block: make sure the custom
     // bucket is on, as the Custom sites switch beside it would show.
-    await saveSettings({ customSitesEnabled: true }, { rethrow: true });
+    // Its own catch: the site is stored by now, so a failure here must not say
+    // the blocklist is unchanged.
+    try {
+      await saveSettings({ customSitesEnabled: true }, { rethrow: true });
+    } catch (error) {
+      console.error("Failed to turn Custom sites on:", error);
+      if (!wasEnabled) {
+        quickAddInput.value = "";
+        showQuickAddResult(
+          tOr(
+            "quickAddEnableFailed",
+            `${record.domain} was added, but Custom sites could not be turned on, so it is not blocked yet.`,
+            [record.domain]
+          ),
+          "error"
+        );
+        await loadState();
+        return;
+      }
+      await loadState();
+    }
     customSitesEnabledInput.checked = true;
     quickAddInput.value = "";
 

@@ -245,28 +245,37 @@ function buildThemeForMode(mode, baseTheme = {}) {
   });
 }
 
+// Theme writes run one at a time, so a quick second edit reads the first one.
+let themeQueue = Promise.resolve();
+
 // A theme write that fails must not leave the page wearing colours the next
 // open will not have: put the stored theme back and say so.
-async function persistTheme(partial) {
-  try {
-    await chrome.storage.local.set(partial);
-    return true;
-  } catch (error) {
-    console.error("Failed to save the theme:", error);
+function persistTheme(build) {
+  themeQueue = themeQueue.then(async () => {
     try {
-      await loadTheme();
-    } catch (reloadError) {
-      // Storage is unreadable too; the notice below is still true.
+      await chrome.storage.local.set(await build());
+    } catch (error) {
+      console.error("Failed to save the theme:", error);
+      try {
+        await loadTheme();
+      } catch (reloadError) {
+        // Storage is unreadable too; the notice below is still true.
+      }
+      setRepeatableNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
     }
-    setRepeatableNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
-    return false;
-  }
+  });
+  return themeQueue;
 }
 
-async function saveTheme() {
-  const theme = readThemeFromInputs();
-  applyTheme(theme);
-  await persistTheme({ theme });
+// Only the edited field goes over the stored theme: the other inputs may be
+// older than what another tab saved.
+async function saveTheme(field) {
+  const edited = readThemeFromInputs();
+  applyTheme(edited);
+  await persistTheme(async () => {
+    const { theme } = await readStoredTheme();
+    return { theme: buildTheme({ ...theme, [field]: edited[field] }) };
+  });
 }
 
 function applyThemeMode(mode) {
@@ -292,30 +301,52 @@ async function setThemeMode(mode) {
   populateInputs(theme);
   applyTheme(theme);
   applyThemeMode(normalizedMode);
-  await persistTheme({ theme, themeMode: normalizedMode });
+  await persistTheme(() => ({ theme, themeMode: normalizedMode }));
+}
+
+async function readStoredTheme() {
+  const { theme, themeMode } = await chrome.storage.local.get(["theme", "themeMode"]);
+  const mode = normalizeThemeMode(themeMode);
+  return {
+    mode,
+    theme: shouldUseResolvedPreset(theme, mode) ? buildThemeForMode(mode, theme) : buildTheme(theme)
+  };
 }
 
 async function loadTheme() {
-  const { theme, themeMode } = await chrome.storage.local.get(["theme", "themeMode"]);
-  const normalizedMode = normalizeThemeMode(themeMode);
-  const mergedTheme = shouldUseResolvedPreset(theme, normalizedMode)
-    ? buildThemeForMode(normalizedMode, theme)
-    : buildTheme(theme);
-
-  populateInputs(mergedTheme);
-  applyTheme(mergedTheme);
-  applyThemeMode(normalizedMode);
+  const { mode, theme } = await readStoredTheme();
+  populateInputs(theme);
+  applyTheme(theme);
+  applyThemeMode(mode);
 }
 
 // A theme saved in another tab shows here too, so this tab's next edit starts
-// from it instead of writing its old colours back (not while a control is held).
+// from it. A change that lands while a control is held loads when it lets go.
+const themeControls = [bgColorInput, panelColorInput, borderColorInput, textColorInput, mutedColorInput,
+  accentColorInput, radiusRange, popupWidthRange];
+let themeReloadDue = false;
+
+function reloadTheme() {
+  themeReloadDue = false;
+  themeQueue.then(loadTheme).catch(() => {});
+}
+
 chrome.storage.onChanged?.addListener((changes, area) => {
-  const held = [bgColorInput, panelColorInput, borderColorInput, textColorInput, mutedColorInput,
-    accentColorInput, radiusRange, popupWidthRange].includes(document.activeElement);
-  if (area === "local" && (changes.theme || changes.themeMode) && !held) {
-    loadTheme().catch(() => {});
+  if (area !== "local" || !(changes.theme || changes.themeMode)) {
+    return;
+  }
+  if (themeControls.includes(document.activeElement)) {
+    themeReloadDue = true;
+  } else {
+    reloadTheme();
   }
 });
+
+themeControls.forEach((control) => control.addEventListener("blur", () => {
+  if (themeReloadDue) {
+    reloadTheme();
+  }
+}));
 
 
 
@@ -861,18 +892,18 @@ function applyBlocklistSearch(value) {
   }
 }
 
-[bgColorInput, panelColorInput, borderColorInput, textColorInput, mutedColorInput, accentColorInput].forEach((input) => {
-  input.addEventListener("input", saveTheme);
+Object.entries({ bg: bgColorInput, panel: panelColorInput, border: borderColorInput, text: textColorInput, muted: mutedColorInput, accent: accentColorInput }).forEach(([field, input]) => {
+  input.addEventListener("input", () => saveTheme(field));
 });
 
 radiusRange.addEventListener("input", () => {
   setRangeDisplay(radiusRange, radiusValue, radiusRange.value);
-  saveTheme();
+  saveTheme("radius");
 });
 
 popupWidthRange.addEventListener("input", () => {
   setRangeDisplay(popupWidthRange, popupWidthValue, popupWidthRange.value);
-  saveTheme();
+  saveTheme("popupWidth");
 });
 
 themeModeButtons.forEach((button) => {
@@ -2309,15 +2340,37 @@ async function applyCurrencyDefaults(options) {
     return;
   }
 
-  if (!protectionData.customized && currencyApi) {
-    protectionData.avgMealCost = currencyApi.defaultCost(resolvedCurrency());
+  // Another tab or an import may have saved a cost since this page loaded, so
+  // storage decides whether there is a user's own value to keep.
+  const stored = await chrome.storage.local.get(["mealStatsCustomized", "avgMealCost", "currency"]);
+  protectionData.customized = !!stored.mealStatsCustomized;
+  protectionData.currencyChoice = typeof stored.currency === "string" ? stored.currency : "";
+  if (currencySelect) {
+    currencySelect.value = protectionData.currencyChoice;
+  }
+
+  const seed = !protectionData.customized && !!currencyApi;
+  if (seed || protectionData.customized) {
+    protectionData.avgMealCost = seed
+      ? currencyApi.defaultCost(resolvedCurrency())
+      : normalizeMealCost(stored.avgMealCost);
 
     if (avgMealCostInput) {
       avgMealCostInput.value = protectionData.avgMealCost;
     }
+  }
 
-    if (persist) {
+  if (seed && persist) {
+    try {
       await chrome.storage.local.set({ avgMealCost: protectionData.avgMealCost });
+    } catch (error) {
+      console.error("Failed to save settings:", error);
+      try {
+        await initProtectionStatus({ seed: false });
+      } catch (reloadError) {
+        // Storage unreadable; the notice below is still true.
+      }
+      setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
     }
   }
 
@@ -2331,13 +2384,11 @@ async function refreshStats(options) {
   await applyCurrencyDefaults(options);
 }
 
-async function initProtectionStatus() {
+async function initProtectionStatus(options) {
   const stored = await chrome.storage.local.get([
     "stats",
-    "avgMealCost",
     "showEstimates",
     "currency",
-    "mealStatsCustomized",
     "blockedByDomain",
     "blockedByCategory",
     "blockedByCountry"
@@ -2346,7 +2397,6 @@ async function initProtectionStatus() {
   protectionData.totals = readStatTotals(stored.stats);
   protectionData.showEstimates = stored.showEstimates === true;
   protectionData.currencyChoice = typeof stored.currency === "string" ? stored.currency : "";
-  protectionData.customized = !!stored.mealStatsCustomized;
 
   if (showEstimatesToggle) {
     showEstimatesToggle.checked = protectionData.showEstimates;
@@ -2355,18 +2405,9 @@ async function initProtectionStatus() {
   protectionData.blockedByCategory = readCountMap(stored.blockedByCategory);
   protectionData.blockedByCountry = readCountMap(stored.blockedByCountry);
 
-  // Customized values are the user's own; otherwise they get seeded from the
-  // locale in refreshStats() below.
-  if (protectionData.customized) {
-    protectionData.avgMealCost = normalizeMealCost(stored.avgMealCost);
-
-    if (avgMealCostInput) {
-      avgMealCostInput.value = protectionData.avgMealCost;
-    }
-  }
-
   protectionData.loaded = true;
-  await refreshStats({ persist: true });
+  // The user's own cost is shown, or the locale default seeded, in here.
+  await refreshStats({ persist: !(options && options.seed === false) });
 }
 
 // A rejected write must not leave the cost, currency or estimates control
@@ -2463,12 +2504,11 @@ if (chrome.storage && chrome.storage.onChanged) {
       renderMostBlocked();
     }
 
-    // The flat scheduleEnabled / scheduleStart / scheduleEnd mirror used to be
-    // echoed back into a second set of controls here, so the duplicate pair in
-    // Blocking Options would not sit showing the pre-edit window until reload.
-    // That pair is gone (F007), and the section that owns the schedule re-renders
-    // itself from the canonical `schedule` object, so there is nothing on this
-    // page left for those keys to keep in step.
+    // Never seeds from here: two tabs in different languages would answer each
+    // other's writes for ever.
+    if (changes.avgMealCost || changes.mealStatsCustomized || changes.currency) {
+      applyCurrencyDefaults().catch(() => {});
+    }
   });
 }
 

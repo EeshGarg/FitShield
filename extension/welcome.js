@@ -135,12 +135,18 @@ async function loadThemeMode() {
 
 themeButtons.forEach((button) => {
   button.addEventListener("click", async () => {
-    const previous = document.querySelector("[data-theme-mode].active");
-    const previousMode = previous ? previous.dataset.themeMode : "dark";
     setActiveThemeButton(button.dataset.themeMode);
 
-    if (!(await setTheme(button.dataset.themeMode))) {
-      setActiveThemeButton(previousMode);
+    if (await setTheme(button.dataset.themeMode)) {
+      setActiveThemeButton(button.dataset.themeMode);
+      return;
+    }
+
+    // Not saved: show what is stored, not what an earlier click left on screen.
+    try {
+      await loadThemeMode();
+    } catch (error) {
+      console.error("Failed to read the theme:", error);
     }
   });
 });
@@ -200,15 +206,18 @@ function describeOption(option) {
 }
 
 async function applyOption(question, option) {
-  const previousAnswer = answers[question.key];
-
   try {
     await writeOption(option);
   } catch (error) {
     console.error("Failed to save the answer:", error);
-    answers[question.key] = previousAnswer;
     announceSaveFailure();
-    renderQuestions();
+    // Show what is stored: an earlier click may have been saved since this one.
+    try {
+      await loadAnswers();
+    } catch (readError) {
+      console.error("Failed to read the answers:", readError);
+      renderQuestions();
+    }
     return;
   }
 
