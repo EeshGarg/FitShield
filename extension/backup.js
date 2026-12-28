@@ -790,6 +790,12 @@
       const stored = await chrome.storage.local.get(keys);
       keys.forEach((key) => { toWrite[key] = records.mergeOntoNewer(key, stored[key], toWrite[key]); });
     }
+    // A file's `legacy` is added to what the profile preserved, never written over it.
+    if ("legacy" in toWrite) {
+      const stored = await chrome.storage.local.get(["legacy"]);
+      toWrite.legacy = getRecords().mergeLegacy(stored.legacy, toWrite.legacy);
+      if (!Object.keys(toWrite.legacy).length) delete toWrite.legacy;
+    }
     await chrome.storage.local.set(toWrite);
 
     // Only now clear the install-local keys a restore should not inherit (most
