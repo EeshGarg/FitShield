@@ -90,9 +90,12 @@ const HELP = `Usage: node tools/mutation-test.js [options]
 Exit status: 0 ran (survivors are findings, not failures), 1 below --fail-under,
 2 usage error or a target whose tests fail before mutation, 130 cancelled.
 
-Measured with \`npm run check:quick\` (40 mutants), Windows, 24 logical CPUs:
-  --jobs 1   not yet recorded
-  --jobs 2   not yet recorded
+Measured on Windows, 24 logical CPUs, other work running on the machine:
+  \`npm run check:quick\` (40 mutants, 185 test files)   --jobs 2   3360 s
+  40 mutants in three engine files, 10 test files       --jobs 1    445 s
+                                                        --jobs 2    206 s
+Both job counts gave the same verdict for the same sample (27 killed, 13 survived).
+Surviving mutants dominate the time: each runs all of its covering tests.
 `;
 
 function parseShard(value) {
@@ -436,7 +439,7 @@ async function run(options = {}) {
           env: { NODE_V8_COVERAGE: record }
         });
         const ms = Date.now() - from;
-        if (r.status === "cancelled") return;
+        if (r.status === "cancelled" || aborted()) return;
         const problem = r.status === "passed" ? null : `clean run ${r.status}: ${testFile}: ${r.failed.slice(0, 5).join("; ") || r.message || "no test name"}`;
         clean.set(testFile, { ms, problem, executed: coverage.executedIds(record, wanted) });
         fs.rmSync(record, { recursive: true, force: true });
@@ -491,8 +494,9 @@ async function run(options = {}) {
           for (const files of batches(tests, targets.get(mutant.file).direct, durations)) {
             const timeoutMs = Math.max(1, from + limit - Date.now());
             const r = await pool.runTests({ cwd: dirs.copy, files, tmpDir: dirs.tmp, timeoutMs, signal });
+            // Ctrl-C can reach a child before the handler here has run.
+            if (r.status === "cancelled" || aborted()) return;
             if (r.status === "passed") continue;
-            if (r.status === "cancelled") return;
             status = r.status === "failed" ? "killed" : r.status;
             killedBy = r.failed[0] || null;
             message = r.message;
