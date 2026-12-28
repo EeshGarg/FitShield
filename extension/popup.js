@@ -516,6 +516,14 @@ function getStatusMessage(state) {
     return t("statusInactive");
   }
 
+  // Without access to all websites, "Shield up" and "Everything else is still
+  // blocked" are untrue. Only a running pass is still worth a sentence; "" hides
+  // the line and leaves the site-access warning to speak.
+  if (state.hostAccess === false) {
+    const until = Math.max(Number(bypassUntil) || 0, ...passes.map((pass) => Number(pass.expiresAt) || 0));
+    return until > now ? t("statusBypassActive", [formatTimeRemaining(until - now)]) : "";
+  }
+
   if (activeSiteCount === 0) {
     return t("statusAllDisabled");
   }
@@ -620,7 +628,7 @@ function renderPassControls(state) {
   }
 
   button.textContent = t("clearScheduleOverride");
-  button.hidden = !(state && state.enabled && state.hostAccess !== false && activePassesOf(state, Date.now()).length > 0);
+  button.hidden = !(state && state.enabled && activePassesOf(state, Date.now()).length > 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -634,23 +642,16 @@ const hostAccessButton = document.getElementById("hostAccessTurnOn");
 
 /**
  * Only an explicit `false` from the worker warns; `null` means unknown.
- *
- * Without site access the redirect rules do nothing, so the status sentence
- * ("Shield up", "resumes in…") would be untrue while FitShield is on: the
- * warning replaces it, as the description of the master switch too.
+ * It means "not all websites": access may be gone, or limited to some sites, so
+ * nothing here may claim that nothing is blocked either. What the status line
+ * says meanwhile is decided in getStatusMessage().
  */
 function renderHostAccess(state) {
   if (!hostAccessWarning) {
     return;
   }
 
-  const off = state.hostAccess === false;
-  const replacesStatus = off && Boolean(state.enabled);
-
-  status.hidden = replacesStatus;
-  toggle.setAttribute("aria-describedby", replacesStatus ? "hostAccessMessage" : "status");
-
-  if (!off) {
+  if (state.hostAccess !== false) {
     hostAccessWarning.hidden = true;
     hostAccessMessage.textContent = "";
     hostAccessNote.textContent = "";
@@ -659,13 +660,13 @@ function renderHostAccess(state) {
 
   // Unhidden before it is written, so the live region announces the change.
   hostAccessWarning.hidden = false;
-  const message = tOr("hostAccessOff", "Site access is off, so FitShield can't block sites.");
+  const message = tOr("hostAccessOff", "FitShield doesn't have access to all websites, so it can't block reliably.");
   if (hostAccessMessage.textContent !== message) {
     hostAccessMessage.textContent = message;
   }
   hostAccessButton.textContent = tOr("hostAccessTurnOn", "Turn on site access");
   if (hostAccessNote.textContent) {
-    hostAccessNote.textContent = tOr("hostAccessRefused", "Site access is still off. Nothing was changed.");
+    hostAccessNote.textContent = tOr("hostAccessRefused", "FitShield still doesn't have access to all websites. Nothing was changed.");
   }
 }
 
@@ -682,7 +683,7 @@ async function turnOnSiteAccess() {
   }
 
   if (!granted) {
-    hostAccessNote.textContent = tOr("hostAccessRefused", "Site access is still off. Nothing was changed.");
+    hostAccessNote.textContent = tOr("hostAccessRefused", "FitShield still doesn't have access to all websites. Nothing was changed.");
     return;
   }
 
@@ -762,6 +763,14 @@ function refreshStatusOnly(force) {
 
   lastStatusText = text;
   status.textContent = text;
+  status.hidden = text === "";
+  // The warning describes the master switch too while it is showing.
+  toggle.setAttribute(
+    "aria-describedby",
+    latestState.hostAccess === false && latestState.enabled
+      ? (text ? "hostAccessMessage status" : "hostAccessMessage")
+      : "status"
+  );
   renderPassControls(latestState);
 }
 
@@ -1481,7 +1490,8 @@ async function quickAddSite() {
     quickAddInput.value = "";
 
     let message;
-    if (!wasEnabled) {
+    // "so it is blocked" cannot be promised without access to all websites.
+    if (!wasEnabled && !(latestState && latestState.hostAccess === false)) {
       message = tOr(
         "quickAddEnabledCategory",
         `${record.domain} was added, and Custom sites was turned on so it is blocked.`,
