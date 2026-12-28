@@ -40,6 +40,9 @@
     return cachedCore;
   }
 
+  const getRecords = () =>
+    typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : require("./blocklist-records.js");
+
   const FILE_NAME = "fitshield-settings.json";
   const BACKUP_TYPE = "fitshield-settings-backup";
 
@@ -491,7 +494,7 @@
       // is held to the type and range the page that writes it uses.
       uiLanguage: (v) => typeof v === "string" && (v === "" || v === "system" || /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v)),
       currency: (v) => typeof v === "string" && (v === "" || /^[A-Za-z]{3}$/.test(v)),
-      avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e6,
+      avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e7,
       avgMealCalories: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e5,
       mealStatsCustomized: bool,
       cardOrder: (v) =>
@@ -641,6 +644,13 @@
 
     if (mappedTheme) {
       out.theme = mappedTheme;
+    }
+
+    // A file from an older build can hold custom sites this one refuses: they
+    // are restored under legacy.customSites rather than left behind.
+    if (keys.has("customSites") && core.normalizeCustomSites(source.customSites, true).length < source.customSites.length) {
+      const { legacy } = getRecords().keepRefusedSites(core, {}, { customSites: source.customSites, legacy: source.legacy });
+      if (legacy) out.legacy = legacy;
     }
 
     out[core.SCHEMA_KEY] = core.SCHEMA_VERSION;
