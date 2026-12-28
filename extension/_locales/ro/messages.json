@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "„$1” intră sub o intrare salvată prea largă pentru a fi blocată, așa că s-ar deschide normal."
+  },
+  "customAltLimitReached": {
+    "message": "Ai atins limita de $1 alternative personalizate. Elimină una pentru a adăuga alta."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Unele setări din acest fișier erau deteriorate, așa că pentru ele s-au păstrat setările tale actuale."
+  },
+  "importNothingRestored": {
+    "message": "Nimic din acest fișier nu a putut fi restaurat, așa că setările tale actuale nu au fost modificate."
   }
 }

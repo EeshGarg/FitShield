@@ -2640,5 +2640,17 @@
   "diagReasonTooBroad": {
     "message": "“$1” falls under a saved entry that is too broad to block, so it would open normally.",
     "description": "Diagnostics explanation when a host matches a saved custom entry that is a public suffix. $1 is a hostname."
+  },
+  "customAltLimitReached": {
+    "message": "You've reached the limit of $1 custom alternatives. Remove one to add another.",
+    "description": "Shown in Settings when saving another of the user's own alternatives (foods they make themselves) would exceed the maximum. $1 is the number (60)."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Some settings in this file were damaged, so your current ones were kept for those.",
+    "description": "Appended to the import-success notice (Settings, welcome wizard, Android) when some values in the imported backup file were unreadable, so the existing values stayed for those. \"those\" means the damaged settings."
+  },
+  "importNothingRestored": {
+    "message": "Nothing in this file could be restored, so your current settings were not changed.",
+    "description": "Shown instead of the success notice (Settings, welcome wizard, Android) when no value in the imported backup file was usable. Must make clear that the current settings are untouched."
   }
 }

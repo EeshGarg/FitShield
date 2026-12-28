@@ -850,5 +850,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” val onder 'n gestoorde inskrywing wat te breed is om te blokkeer, so dit sou normaal oopmaak."
+  },
+  "customAltLimitReached": {
+    "message": "Jy het die limiet van $1 eie alternatiewe bereik. Verwyder een om nog een by te voeg."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sommige instellings in hierdie lêer was beskadig, daarom is jou huidige instellings vir dié behou."
+  },
+  "importNothingRestored": {
+    "message": "Niks in hierdie lêer kon herstel word nie, daarom is jou huidige instellings nie verander nie."
   }
 }

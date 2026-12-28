@@ -1120,5 +1120,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” se enquadra em uma entrada salva ampla demais para ser bloqueada, então abriria normalmente."
+  },
+  "customAltLimitReached": {
+    "message": "Você atingiu o limite de $1 alternativas personalizadas. Remova uma para adicionar outra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Algumas configurações deste arquivo estavam danificadas, então suas configurações atuais foram mantidas para elas."
+  },
+  "importNothingRestored": {
+    "message": "Não foi possível restaurar nada deste arquivo, então suas configurações atuais não foram alteradas."
   }
 }

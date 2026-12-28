@@ -934,5 +934,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1”属于某个已保存但范围过大、无法拦截的条目，因此会正常打开。"
+  },
+  "customAltLimitReached": {
+    "message": "你已达到 $1 个自定义替代选项的上限。请移除一个后再添加其他替代选项。"
+  },
+  "importNotCarriedDamaged": {
+    "message": "此文件中的部分设置已损坏，因此这些项目保留了您当前的设置。"
+  },
+  "importNothingRestored": {
+    "message": "无法从此文件还原任何内容，因此您当前的设置未更改。"
   }
 }

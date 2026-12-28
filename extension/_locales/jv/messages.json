@@ -1069,5 +1069,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” kalebu ing entri sing disimpen sing ambane kakehan kanggo diblokir, dadi bakal dibukak kaya biasane."
+  },
+  "customAltLimitReached": {
+    "message": "Sampeyan wis tekan wates $1 alternatif kustom. Busak siji kanggo nambah liyane."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sawetara setelan ing berkas iki rusak, mula setelan sampeyan sing saiki tetep dienggo kanggo sing kuwi."
+  },
+  "importNothingRestored": {
+    "message": "Ora ana sing bisa dipulihake saka berkas iki, mula setelan sampeyan sing saiki ora diowahi."
   }
 }

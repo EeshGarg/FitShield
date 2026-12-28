@@ -358,7 +358,7 @@ test("schedule editor: a rejected save re-renders from storage and says it faile
   await sleep(60);
   assert.deepEqual(store.schedule.windows[0].days, [1, 2, 3]);
   assert.equal(rows()[0].children[0].children[1].attributes["aria-pressed"], "true", "chip shows what storage holds");
-  assert.match(doc.getById("blocklistNotice").textContent, /Could not save/);
+  assert.match(doc.getById("scheduleStatus").textContent, /Could not save/);
 });
 
 test("schedule editor: two day-chip clicks while the first save is in flight keep BOTH removals", async () => {

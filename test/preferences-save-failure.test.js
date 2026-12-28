@@ -35,10 +35,15 @@ const failWrites = (doc) => {
   return () => { local.set = real; };
 };
 
-const notice = (doc) => doc.getById("blocklistNotice").textContent;
+const notice = (doc, id) => doc.getById(id).textContent;
 const chips = (doc, id) => doc.getById(id).children;
 
-for (const [id, label] of [["frictionPresets", "friction chip"], ["allergenChips", "allergen chip"], ["equipmentChips", "equipment chip"], ["pantryChips", "pantry chip"]]) {
+for (const [id, label, region] of [
+  ["frictionPresets", "friction chip", "frictionNotice"],
+  ["allergenChips", "allergen chip", "kitchenNotice"],
+  ["equipmentChips", "equipment chip", "kitchenNotice"],
+  ["pantryChips", "pantry chip", "kitchenNotice"]
+]) {
   test(`preferences: rejected write on a ${label} announces and keeps the stored state`, async () => {
     const store = { uiLanguage: "en" };
     const doc = await boot(store);
@@ -51,7 +56,7 @@ for (const [id, label] of [["frictionPresets", "friction chip"], ["allergenChips
     restore();
     assert.deepEqual(rejected, []);
     assert.equal(JSON.stringify(store), before, "nothing was written");
-    assert.match(notice(doc), /could not save/i);
+    assert.match(notice(doc, region), /could not save/i);
     const after = chips(doc, id)[chips(doc, id).length - 1];
     assert.equal(after.getAttribute("aria-pressed"), pressedBefore, "chip still shows the stored state");
   });
@@ -66,7 +71,7 @@ test("preferences: rejected schedule write announces and does not throw", async 
   restore();
   assert.deepEqual(rejected, []);
   assert.equal(JSON.stringify(store), before);
-  assert.match(notice(doc), /could not save/i);
+  assert.match(notice(doc, "scheduleStatus"), /could not save/i);
 });
 
 test("preferences: rejected custom alternative write announces and keeps the form", async () => {
@@ -80,7 +85,7 @@ test("preferences: rejected custom alternative write announces and keeps the for
   restore();
   assert.deepEqual(rejected, []);
   assert.equal(JSON.stringify(store), before);
-  assert.match(notice(doc), /could not save/i);
+  assert.match(notice(doc, "customAltNotice"), /could not save/i);
   assert.equal(doc.getById("customAltName").value, "Toast", "the typed entry is not discarded");
   assert.doesNotMatch(doc.getById("customAltNotice").textContent, /saved/i);
 });

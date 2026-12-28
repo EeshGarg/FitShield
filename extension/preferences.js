@@ -30,6 +30,12 @@
   // partial DOM, and a missing container must never throw.
   const has = (id) => !!el(id);
 
+  // English until used with a locale that carries the key.
+  const tOr = (key, fallback, subs) => {
+    const text = t(key, subs);
+    return text === key ? fallback : text;
+  };
+
   let settings = null;
   // The entry being edited, by id plus its content and last-rendered position
   // ({ id, key, index }). A bare position goes stale the moment a row before it
@@ -64,13 +70,25 @@
   // English until used with a locale that carries the key; the key exists in en.
   const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
 
-  function announceSaveFailed() {
-    const message = t("saveFailedNotice");
-    const text = message === "saveFailedNotice" ? SAVE_FAILED_NOTICE : message;
-    const region = el("blocklistNotice") || el("customAltNotice") || el("scheduleStatus");
+  // `sectionNotice` is the live region beside the control that failed; a page
+  // without that region falls back to the blocklist notice.
+  function announceSaveFailed(sectionNotice) {
+    const region = (sectionNotice && el(sectionNotice)) ||
+      el("blocklistNotice") || el("customAltNotice") || el("scheduleStatus");
 
     if (region) {
-      region.textContent = text;
+      region.textContent = tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
+    }
+  }
+
+  // Empties a section's own notice so an earlier failure does not stand for a
+  // newer save. The schedule's region also holds its summary, which
+  // renderSchedule rewrites, and the fallback regions are shared: both are left.
+  function clearSaveNotice(sectionNotice) {
+    const region = sectionNotice && sectionNotice !== "scheduleStatus" && el(sectionNotice);
+
+    if (region) {
+      region.textContent = "";
     }
   }
 
@@ -78,7 +96,9 @@
   // profile) reloads what storage really holds, announces the failure and
   // resolves false; every caller re-renders from `settings` afterwards, so the
   // control cannot keep showing a value storage does not hold.
-  async function save(partial) {
+  async function save(partial, sectionNotice) {
+    clearSaveNotice(sectionNotice);
+
     try {
       await chrome.storage.local.set(partial);
     } catch (error) {
@@ -90,10 +110,11 @@
         console.error("FitShield: could not reload settings", loadError);
       }
 
-      announceSaveFailed();
+      announceSaveFailed(sectionNotice);
       return false;
     }
 
+    clearSaveNotice(sectionNotice);
     await load();
     return true;
   }
@@ -153,7 +174,7 @@
   // the stored label agrees with the stored numbers on every other surface too.
   async function saveFrictionValue(partial) {
     const next = { ...settings, ...partial };
-    await save({ ...partial, frictionProfile: frictionProfileFor(next) });
+    await save({ ...partial, frictionProfile: frictionProfileFor(next) }, "frictionNotice");
   }
 
   function renderFriction() {
@@ -172,7 +193,7 @@
       ],
       (value) => profile === value,
       async (value) => {
-        await save(core.frictionProfileValues(value));
+        await save(core.frictionProfileValues(value), "frictionNotice");
         renderFriction();
       }
     );
@@ -223,8 +244,13 @@
 
   async function saveSchedule(schedule) {
     const normalized = core.normalizeSchedule(schedule);
-    await save({ schedule: normalized, ...legacyMirror(normalized) });
+    const saved = await save({ schedule: normalized, ...legacyMirror(normalized) }, "scheduleStatus");
     renderSchedule();
+
+    // The render has just written the summary into the same live region.
+    if (!saved) {
+      announceSaveFailed("scheduleStatus");
+    }
   }
 
   // English until used with a locale that carries the key.
@@ -550,7 +576,7 @@
           next = [value];
         }
 
-        await save({ [key]: next });
+        await save({ [key]: next }, "kitchenNotice");
         renderKitchen();
       })
       .catch((error) => console.error("FitShield: could not edit the kitchen", error));
@@ -605,7 +631,7 @@
     }
 
     el("dietSelect").addEventListener("change", async (event) => {
-      await save({ dietPreference: event.target.value });
+      await save({ dietPreference: event.target.value }, "kitchenNotice");
       renderKitchen();
     });
   }
@@ -735,7 +761,7 @@
         if (found !== -1) {
           await save({
             customAlternatives: settings.customAlternatives.filter((_, position) => position !== found)
-          });
+          }, "customAltNotice");
 
           if (editingId !== null && findRecipe(editingId) === -1) {
             editingId = null;
@@ -789,6 +815,8 @@
 
     el("customAltForm").addEventListener("submit", async (event) => {
       event.preventDefault();
+      // An earlier "Saved" must not stand for this attempt.
+      el("customAltNotice").textContent = "";
 
       // Fresh storage, and the edited recipe found by id: if it was removed in
       // the meantime the edit is saved as a new recipe, never over another one.
@@ -827,6 +855,20 @@
         return;
       }
 
+      // The core keeps only the first CUSTOM_LIMITS.total entries, so one more
+      // would be dropped on read. The form keeps what was typed.
+      const cap = core.CUSTOM_LIMITS.total;
+
+      if (!editing && settings.customAlternatives.length >= cap) {
+        el("customAltNotice").textContent = tOr(
+          "customAltLimitReached",
+          `You've reached the limit of ${cap} custom alternatives. Remove one to add another.`,
+          [String(cap)]
+        );
+        renderCustomAlternatives();
+        return;
+      }
+
       // Replace the row being edited IN PLACE. Rebuilding the list as
       // "everything whose id differs, plus the edited copy" collapsed every
       // entry sharing that id into one, and moved an edited entry to the end of
@@ -839,7 +881,7 @@
         next.push(result.value);
       }
 
-      if (!(await save({ customAlternatives: next }))) {
+      if (!(await save({ customAlternatives: next }, "customAltNotice"))) {
         renderCustomAlternatives();
         return;
       }
@@ -933,7 +975,7 @@
     }
 
     el("recapEnabled").addEventListener("change", async (event) => {
-      await save({ recapEnabled: event.target.checked });
+      await save({ recapEnabled: event.target.checked }, "recapNotice");
       renderRecap();
     });
   }

@@ -850,5 +850,14 @@
   },
   "diagReasonTooBroad": {
     "message": "«$1» queda dins d'una entrada desada massa àmplia per bloquejar-la, així que s'obriria amb normalitat."
+  },
+  "customAltLimitReached": {
+    "message": "Has arribat al límit de $1 alternatives personalitzades. Elimina’n una per afegir-ne una altra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Alguns paràmetres d’aquest fitxer estaven malmesos, així que s’han conservat els que tens ara."
+  },
+  "importNothingRestored": {
+    "message": "No s’ha pogut restaurar res d’aquest fitxer, així que la configuració actual no s’ha canviat."
   }
 }

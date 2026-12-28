@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "Stránka „$1“ spadá pod uloženú položku, ktorá je na blokovanie príliš široká, takže by sa otvorila normálne."
+  },
+  "customAltLimitReached": {
+    "message": "Dosiahli ste limit $1 vlastných alternatív. Ak chcete pridať ďalšiu, jednu odstráňte."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Niektoré nastavenia v tomto súbore boli poškodené, preto pri nich zostali vaše súčasné nastavenia."
+  },
+  "importNothingRestored": {
+    "message": "Z tohto súboru sa nepodarilo nič obnoviť, preto sa vaše súčasné nastavenia nezmenili."
   }
 }

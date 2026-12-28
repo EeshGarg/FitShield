@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "Tagann “$1” faoi iontráil shábháilte atá róleathan le blocáil, mar sin d'osclódh sé go hiondúil."
+  },
+  "customAltLimitReached": {
+    "message": "Tá teorainn $1 rogha mhalartach shaincheaptha sroichte agat. Bain ceann amach chun ceann eile a chur leis."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Bhí roinnt socruithe sa chomhad seo damáistithe, mar sin coinníodh do shocruithe reatha ina n-áit."
+  },
+  "importNothingRestored": {
+    "message": "Níorbh fhéidir aon rud sa chomhad seo a aischur, mar sin níor athraíodh do shocruithe reatha."
   }
 }

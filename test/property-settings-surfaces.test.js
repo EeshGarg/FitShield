@@ -391,6 +391,14 @@ test("property: custom sites that come out of an import are already normalized a
       assert.equal(out.customSites, undefined, fail(g, i, "absent key must stay absent"));
       continue;
     }
+    if (backup.notCarried(out).includes("customSites")) {
+      assert.equal(out.customSites, undefined, fail(g, i, "a key left out must not be written"));
+      // Only a value with nothing to keep may be left out.
+      const raw = parsed.customSites;
+      assert.ok(!Array.isArray(raw) || (raw.length > 0 && core.normalizeCustomSites(raw, true).length === 0),
+        fail(g, i, "usable sites left out"));
+      continue;
+    }
     assert.deepEqual(out.customSites, core.normalizeCustomSites(out.customSites), fail(g, i, "imported sites not canonical"));
     assert.ok(out.customSites.length <= MAX_SITES, fail(g, i));
     out.customSites.forEach((s) => assert.ok(isValidDomain(s.domain), fail(g, i, s.domain)));

@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "”$1” omfattas av en sparad post som är för bred för att blockeras, så den skulle öppnas som vanligt."
+  },
+  "customAltLimitReached": {
+    "message": "Du har nått gränsen på $1 egna alternativ. Ta bort ett för att lägga till ett annat."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Vissa inställningar i den här filen var skadade, så dina nuvarande inställningar behölls för dem."
+  },
+  "importNothingRestored": {
+    "message": "Inget i den här filen kunde återställas, så dina nuvarande inställningar ändrades inte."
   }
 }

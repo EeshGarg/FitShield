@@ -1873,14 +1873,23 @@ if (exportSettingsButton && typeof FitShieldBackup !== "undefined") {
 }
 
 /**
- * The success line for an import, plus one honest sentence when the file held settings this
- * build could not carry (Android's theme colors). Without it the import would read as complete.
+ * The success line for an import, plus one sentence when the file held settings that were not
+ * carried. `theme` is Android's text form; any other key held a value of the wrong kind.
  */
 function importResultNotice(restored, notCarried) {
+  if (!restored) {
+    return tOr("importNothingRestored", "Nothing in this file could be restored, so your current settings were not changed.");
+  }
+
   const base = t("importSuccessNotice", [String(restored)]);
-  return Array.isArray(notCarried) && notCarried.length
+
+  if (!Array.isArray(notCarried) || !notCarried.length) {
+    return base;
+  }
+
+  return notCarried.every((key) => key === "theme" || key === "themeColors")
     ? `${base} ${tOr("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")}`
-    : base;
+    : `${base} ${tOr("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those.")}`;
 }
 
 let importPassphraseForm;
@@ -1894,6 +1903,12 @@ async function finishImport(text, passphrase, cancelled) {
   if (cancelled?.()) return;
   const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(plain));
   const count = FitShieldBackup.restoredCount(settings);
+
+  // Nothing usable in the file: no confirmation and no write, which would still clear passes.
+  if (!count) {
+    setBackupNotice(importResultNotice(0));
+    return;
+  }
 
   // Import overwrites settings and clears install-local state, so it confirms first.
   const confirmed = await confirmAction(

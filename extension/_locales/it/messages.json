@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "«$1» rientra in una voce salvata troppo ampia per essere bloccata, quindi si aprirebbe normalmente."
+  },
+  "customAltLimitReached": {
+    "message": "Hai raggiunto il limite di $1 alternative personalizzate. Rimuovine una per aggiungerne un’altra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Alcune impostazioni di questo file erano danneggiate, quindi per quelle sono state mantenute le impostazioni attuali."
+  },
+  "importNothingRestored": {
+    "message": "Non è stato possibile ripristinare nulla da questo file, quindi le impostazioni attuali non sono state modificate."
   }
 }
