@@ -243,11 +243,10 @@ function formatScheduleText(start, end) {
   const [startHour, startMinute] = start.split(":").map(Number);
   const [endHour, endMinute] = end.split(":").map(Number);
 
-  const startDate = new Date();
-  startDate.setHours(startHour, startMinute, 0, 0);
-
-  const endDate = new Date();
-  endDate.setHours(endHour, endMinute, 0, 0);
+  // A fixed date with no DST change: on a spring-forward day "today" has no
+  // 02:30, and the saved time would be shown as 03:30.
+  const startDate = new Date(2000, 0, 1, startHour, startMinute);
+  const endDate = new Date(2000, 0, 1, endHour, endMinute);
 
   return t("scheduleRange", [
     clockText(startDate),
@@ -621,7 +620,82 @@ function renderPassControls(state) {
   }
 
   button.textContent = t("clearScheduleOverride");
-  button.hidden = !(state && state.enabled && activePassesOf(state, Date.now()).length > 0);
+  button.hidden = !(state && state.enabled && state.hostAccess !== false && activePassesOf(state, Date.now()).length > 0);
+}
+
+// ---------------------------------------------------------------------------
+// Site access
+// ---------------------------------------------------------------------------
+
+const hostAccessWarning = document.getElementById("hostAccessWarning");
+const hostAccessMessage = document.getElementById("hostAccessMessage");
+const hostAccessNote = document.getElementById("hostAccessNote");
+const hostAccessButton = document.getElementById("hostAccessTurnOn");
+
+/**
+ * Only an explicit `false` from the worker warns; `null` means unknown.
+ *
+ * Without site access the redirect rules do nothing, so the status sentence
+ * ("Shield up", "resumes in…") would be untrue while FitShield is on: the
+ * warning replaces it, as the description of the master switch too.
+ */
+function renderHostAccess(state) {
+  if (!hostAccessWarning) {
+    return;
+  }
+
+  const off = state.hostAccess === false;
+  const replacesStatus = off && Boolean(state.enabled);
+
+  status.hidden = replacesStatus;
+  toggle.setAttribute("aria-describedby", replacesStatus ? "hostAccessMessage" : "status");
+
+  if (!off) {
+    hostAccessWarning.hidden = true;
+    hostAccessMessage.textContent = "";
+    hostAccessNote.textContent = "";
+    return;
+  }
+
+  // Unhidden before it is written, so the live region announces the change.
+  hostAccessWarning.hidden = false;
+  const message = tOr("hostAccessOff", "Site access is off, so FitShield can't block sites.");
+  if (hostAccessMessage.textContent !== message) {
+    hostAccessMessage.textContent = message;
+  }
+  hostAccessButton.textContent = tOr("hostAccessTurnOn", "Turn on site access");
+  if (hostAccessNote.textContent) {
+    hostAccessNote.textContent = tOr("hostAccessRefused", "Site access is still off. Nothing was changed.");
+  }
+}
+
+async function turnOnSiteAccess() {
+  // Cleared first so a second refusal is announced again.
+  hostAccessNote.textContent = "";
+  let granted = false;
+
+  try {
+    // Called before any await: the browser only allows this from the click itself.
+    granted = await chrome.permissions.request({ origins: ["<all_urls>"] });
+  } catch (error) {
+    console.error("Failed to request site access:", error);
+  }
+
+  if (!granted) {
+    hostAccessNote.textContent = tOr("hostAccessRefused", "Site access is still off. Nothing was changed.");
+    return;
+  }
+
+  await loadState();
+
+  // The button that had focus is gone with the warning.
+  if (hostAccessWarning.hidden) {
+    toggle.focus();
+  }
+}
+
+if (hostAccessButton) {
+  hostAccessButton.addEventListener("click", turnOnSiteAccess);
 }
 
 // Set by updateUI so a new state always re-renders, and by the ticker so an
@@ -1157,7 +1231,9 @@ function updateUI(rawState) {
 
   scheduleSummary.textContent = describeSimpleSchedule(schedule, scheduleEnabled, scheduleStart, scheduleEnd);
 
-  card.classList.toggle("glow", enabled && activeSiteCount > 0 && (scheduleActive || !scheduleEnabled) && !bypassActive);
+  renderHostAccess(state);
+
+  card.classList.toggle("glow", state.hostAccess !== false && enabled && activeSiteCount > 0 && (scheduleActive || !scheduleEnabled) && !bypassActive);
 
   renderRecap(state);
   renderPassControls(state);

@@ -201,6 +201,15 @@ function renderError(error) {
   ["v-manifest", "v-sw", "v-engine", "v-blockurl", "v-brands", "v-buckets", "v-rules", "v-decision", "v-error"]
     .forEach((id) => setText(id, "—", "bad"));
   setText("v-sw", tOr("diagValueNotResponding", "Not responding"), "bad");
+  showHostAccessRow(false);
+}
+
+// Present only when the worker says site access is off.
+function showHostAccessRow(off) {
+  const row = el("row-hostaccess");
+  if (row) {
+    row.hidden = !off;
+  }
 }
 
 // Only a page of this extension may be linked from here; anything else in the
@@ -274,6 +283,15 @@ function render(d) {
       tOr("diagEngineDown", "Part of FitShield did not load, so nothing will be blocked."),
       details ? `${recoveryAdvice()} ${details}` : recoveryAdvice()
     );
+  }
+
+  // Rules do nothing without site access, so this is never "all good". A
+  // missing engine keeps its own banner.
+  const accessOff = d.hostAccess === false;
+  showHostAccessRow(accessOff);
+  if (accessOff && healthy) {
+    healthy = false;
+    showBanner("error", tOr("hostAccessOff", "Site access is off, so FitShield can't block sites."));
   }
 
   const blockUrlNode = el("v-blockurl");
@@ -445,6 +463,13 @@ async function testDomain() {
       sentence = tOr("diagReasonBrandOff", "“$1” is on the blocklist, but you switched that site off, so it would open normally.", [host]);
     } else {
       sentence = tOr("diagTestOpen", "“$1” is not on the blocklist — it would open normally.", [host]);
+    }
+
+    // Without site access nothing is interrupted, whatever the list says.
+    if (d.hostAccess === false && test.blocked) {
+      writeResult(out, "✕", tOr("hostAccessOff", "Site access is off, so FitShield can't block sites."));
+      out.className = "test-result warn";
+      return;
     }
 
     writeResult(out, mark, sentence);
