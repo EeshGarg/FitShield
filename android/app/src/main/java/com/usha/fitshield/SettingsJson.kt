@@ -69,30 +69,60 @@ internal object SettingsJson {
     }
 
     /**
-     * True when adding the file's `legacy` would leave a profile whose own backup
-     * cannot be restored: over the import byte cap, or a `legacy` that
-     * SettingsSchema rejects whole. Mirrors the guard in extension/backup.js.
-     * A merge that adds nothing is never refused.
+     * True when the restore would leave a profile whose own backup cannot be restored:
+     * its export is over the import byte cap and bigger than the current one, or its
+     * `legacy` grew into one SettingsSchema rejects whole. Mirrors the guard in
+     * extension/backup.js. A restore that does not make things bigger is never refused.
+     * [accepted] and [forced] are the values the import is about to write.
      */
-    fun mergeTooLarge(current: Map<String, *>, accepted: Map<String, String>): Boolean {
-        val incoming = accepted["legacy"] ?: return false
-        val stored = current["legacy"] as? String
-        val merged = mergeLegacy(Result.success(stored), incoming) ?: return false
-        val legacy = runCatching { JSONObject(merged) }.getOrNull() ?: return false
-        val before = stored?.let { runCatching { JSONObject(it).toString() }.getOrNull() } ?: "{}"
-        if (legacy.toString().length <= before.length) return false
-        if (SettingsSchema.sanitize("legacy", legacy) == null) return true
-        val settings = JSONObject()
-        (current + accepted + ("legacy" to merged)).forEach { (k, v) ->
-            if (k in DEVICE_LOCAL_KEYS || v !is String) return@forEach
-            runCatching { settings.put(k, parseStored(v)) }
+    fun restoreTooLarge(
+        current: Map<String, *>,
+        accepted: Map<String, String>,
+        forced: Map<String, String>,
+        version: String,
+        now: Long
+    ): Boolean {
+        val next = LinkedHashMap<String, Any?>(current)
+        (accepted + forced).forEach { (k, v) ->
+            if (k != "legacy" && k !in PassLimitChange.LIMIT_KEYS) next[k] = v
         }
-        val size = JSONObject().put("settings", settings).toString(2).toByteArray(Charsets.UTF_8).size
-        return size > BackupSizes.MAX_IMPORT_BYTES - BACKUP_HEADER_BYTES
+
+        // The limit keys are not written as imported: a looser value is held.
+        val limit = accepted[PassLimitChange.KEY_LIMIT]
+        val cooldown = accepted[PassLimitChange.KEY_COOLDOWN]
+        if (limit != null || cooldown != null) {
+            fun text(key: String) = current[key] as? String
+            val state = PassLimitChange.State(
+                PassLimitChange.storedInt(text(PassLimitChange.KEY_LIMIT), PassLimit.MAX_DAILY_LIMIT),
+                PassLimitChange.storedInt(text(PassLimitChange.KEY_COOLDOWN), PassLimit.MAX_COOLDOWN_MINUTES),
+                PassLimitChange.parsePending(text(PassLimitChange.KEY_PENDING), now)
+            )
+            PassLimitChange.applyRaw(state, limit, cooldown, now)?.let {
+                next[PassLimitChange.KEY_LIMIT] = it.limit.toString()
+                next[PassLimitChange.KEY_COOLDOWN] = it.cooldown.toString()
+            }
+        }
+
+        val stored = current["legacy"] as? String
+        val merged = accepted["legacy"]?.let { mergeLegacy(Result.success(stored), it) }
+        if (merged != null) {
+            next["legacy"] = merged
+            val legacy = runCatching { JSONObject(merged) }.getOrNull()
+            val before = stored?.let { runCatching { JSONObject(it).toString() }.getOrNull() } ?: "{}"
+            if (legacy != null && legacy.toString().length > before.length &&
+                SettingsSchema.sanitize("legacy", legacy) == null
+            ) return true
+        }
+
+        val size = exportBytes(next, version)
+        return size > BackupSizes.MAX_IMPORT_BYTES && size > exportBytes(current, version)
     }
 
-    /** Room for the wrapper fields BackupExport adds around `settings`. */
-    private const val BACKUP_HEADER_BYTES = 512
+    private fun exportBytes(all: Map<String, *>, version: String): Int =
+        BackupExport.render(all, version, LONGEST_TIMESTAMP).toByteArray(Charsets.UTF_8).size
+
+    /** The longest text Instant.toString() gives, so the measured size is never short. */
+    private const val LONGEST_TIMESTAMP = "0000-00-00T00:00:00.000000000Z"
 
     /** Parse stored JSON text into a typed value; text that is not JSON stays a String. */
     fun parseStored(raw: String): Any {

@@ -702,10 +702,15 @@
     return Object.keys(isPlainObject(settings) ? settings : {}).filter((key) => key !== schemaKey).length;
   }
 
+  // The downloaded file's exact text. applyImport measures the same text, so the two cannot drift.
+  const serializeBackup = (all) => JSON.stringify(wrapBackup(all), null, 2);
+
+  const utf8Bytes = (text) => new TextEncoder().encode(text).length;
+
   // Browser: trigger a download of the current settings.
   async function downloadBackup() {
-    const data = await collectBackup();
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const text = serializeBackup(await chrome.storage.local.get(null));
+    const blob = new Blob([text], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
 
@@ -783,25 +788,24 @@
       keys.forEach((key) => { toWrite[key] = records.mergeOntoNewer(key, stored[key], toWrite[key]); });
     }
     // A file's `legacy` is added to what the profile preserved, never written over it.
-    // The sum only grows, so a restore that would leave a profile whose own backup is
-    // too large to import is refused here, before anything is written or removed.
+    const all = await chrome.storage.local.get(null);
     if ("legacy" in toWrite) {
-      const all = await chrome.storage.local.get(null);
       toWrite.legacy = getRecords().mergeLegacy(all.legacy, toWrite.legacy);
-      if (!Object.keys(toWrite.legacy).length) {
-        delete toWrite.legacy;
-      } else if (JSON.stringify(toWrite.legacy).length > JSON.stringify(all.legacy || {}).length) {
-        const projected = JSON.stringify(wrapBackup({ ...all, ...toWrite }), null, 2);
-        const size = new TextEncoder().encode(projected).length;
-        if (size > MAX_BYTES) {
-          const sizes = [Math.ceil(size / 1024), MAX_BYTES / 1024];
-          throw backupError(
-            "backupErrorTooLargeAfterMerge",
-            `Nothing was changed. Added to the older data kept here, this backup would make your own backup too large to restore (${sizes[0]} KB; the limit is ${sizes[1]} KB).`,
-            sizes
-          );
-        }
-      }
+      if (!Object.keys(toWrite.legacy).length) delete toWrite.legacy;
+    }
+    // No restore may leave a profile whose own backup is too large to import, whatever
+    // makes it large. Refused here, before anything is written or removed. One that does
+    // not make the backup bigger is never refused, so an oversized profile can shrink.
+    const next = serializeBackup({ ...all, ...toWrite });
+    // UTF-8 is at most three bytes per UTF-16 unit, so a short text needs no encoding.
+    const size = next.length * 3 > MAX_BYTES ? utf8Bytes(next) : 0;
+    if (size > MAX_BYTES && size > utf8Bytes(serializeBackup(all))) {
+      const sizes = [Math.ceil(size / 1024), MAX_BYTES / 1024];
+      throw backupError(
+        "backupErrorTooLargeAfterMerge",
+        `Nothing was changed. After restoring this backup, your own backup would be too large to restore (${sizes[0]} KB; the limit is ${sizes[1]} KB).`,
+        sizes
+      );
     }
 
     // A stale pending change is dropped BEFORE the new limits are written: a crash

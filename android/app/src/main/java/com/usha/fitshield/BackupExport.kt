@@ -23,21 +23,31 @@ internal object BackupExport {
 
     fun build(context: Context): String {
         val prefs = context.getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+        return render(prefs.all, versionName(context), java.time.Instant.now().toString())
+    }
+
+    fun versionName(context: Context): String =
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+            .getOrNull() ?: ""
+
+    /**
+     * The backup text for a preference map. The only serializer of the plaintext export:
+     * [SettingsJson.restoreTooLarge] measures a would-be restore with it.
+     */
+    fun render(all: Map<String, *>, version: String, exportedAt: String): String {
         val settings = JSONObject()
-        prefs.all.forEach { (k, v) ->
+        all.forEach { (k, v) ->
             if (k == WebAppBridge.ACCESSIBILITY_CONSENT_KEY || k in SettingsJson.DEVICE_LOCAL_KEYS) return@forEach
             val s = v as? String ?: return@forEach
             // One unparsable or non-finite value (e.g. 1e999) skips only itself.
             runCatching { settings.put(k, SettingsJson.parseStored(s)) }
         }
-        val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
-            .getOrNull() ?: ""
         return JSONObject()
             .put("_type", "fitshield-settings-backup")
             .put("schema", 1)
             .put("valueFormat", "typed")
             .put("version", version)
-            .put("exportedAt", java.time.Instant.now().toString())
+            .put("exportedAt", exportedAt)
             .put("keyCount", settings.length())
             .put("settings", settings)
             .toString(2)
