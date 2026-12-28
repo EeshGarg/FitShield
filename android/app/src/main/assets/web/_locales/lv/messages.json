@@ -882,9 +882,9 @@
     "message": "„$1“ ir bloķēšanas sarakstā, bet FitShield nav piekļuves šai vietnei, tāpēc tā atvērtos kā parasti."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Nekas netika mainīts. Kopā ar šeit glabātajiem vecākajiem datiem šī dublējumkopija padarītu jūsu paša kopiju pārāk lielu, lai to atjaunotu ($1 KB; ierobežojums ir $2 KB)."
+    "message": "Nekas netika mainīts. Pēc šīs dublējumkopijas atjaunošanas jūsu paša kopija būtu pārāk liela, lai to atjaunotu ($1 KB; ierobežojums ir $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Nekas netika mainīts. Šī dublējumkopija kopā ar vecākajiem datiem šajā tālrunī būtu pārāk liela, lai to vēlreiz dublētu."
+    "message": "Nekas netika mainīts. Pēc šīs dublējumkopijas atjaunošanas jūsu dati būtu pārāk lieli, lai tos vēlreiz dublētu."
   }
 }

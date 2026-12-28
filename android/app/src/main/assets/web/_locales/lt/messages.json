@@ -882,9 +882,9 @@
     "message": "„$1“ yra blokavimo sąraše, bet „FitShield“ neturi prieigos prie šios svetainės, todėl ji atsivertų įprastai."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Niekas nepakeista. Kartu su čia saugomais senesniais duomenimis dėl šios atsarginės kopijos jūsų pačių kopija taptų per didelė atkurti ($1 KB; riba – $2 KB)."
+    "message": "Niekas nepakeista. Atkūrus šią atsarginę kopiją, jūsų pačių kopija būtų per didelė atkurti ($1 KB; riba – $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Niekas nepakeista. Ši atsarginė kopija kartu su senesniais šio telefono duomenimis būtų per didelė, kad būtų galima vėl sukurti atsarginę kopiją."
+    "message": "Niekas nepakeista. Atkūrus šią atsarginę kopiją, jūsų duomenys būtų per dideli, kad būtų galima vėl sukurti atsarginę kopiją."
   }
 }

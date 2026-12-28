@@ -1155,9 +1155,9 @@
     "message": "„$1“ steht auf der Blockliste, aber FitShield hat keinen Zugriff auf die Website, daher würde die Seite normal geöffnet."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Es wurde nichts geändert. Zusammen mit den hier aufbewahrten älteren Daten würde diese Sicherung deine eigene Sicherung zu groß zum Wiederherstellen machen ($1 KB; das Limit ist $2 KB)."
+    "message": "Es wurde nichts geändert. Nach dem Wiederherstellen dieser Sicherung wäre deine eigene Sicherung zu groß zum Wiederherstellen ($1 KB; das Limit ist $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Es wurde nichts geändert. Diese Sicherung plus die älteren Daten auf diesem Telefon wären zu groß, um erneut gesichert zu werden."
+    "message": "Es wurde nichts geändert. Nach dem Wiederherstellen dieser Sicherung wären deine Daten zu groß, um erneut gesichert zu werden."
   }
 }

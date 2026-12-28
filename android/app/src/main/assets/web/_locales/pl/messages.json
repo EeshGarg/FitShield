@@ -885,9 +885,9 @@
     "message": "Strona „$1” jest na liście blokowania, ale FitShield nie ma do niej dostępu, więc otworzyłaby się normalnie."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Nic nie zostało zmienione. Po dodaniu do przechowywanych tu starszych danych ta kopia zapasowa sprawiłaby, że Twoja własna kopia byłaby zbyt duża do przywrócenia ($1 KB; limit to $2 KB)."
+    "message": "Nic nie zostało zmienione. Po przywróceniu tej kopii zapasowej Twoja własna kopia byłaby zbyt duża do przywrócenia ($1 KB; limit to $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Nic nie zostało zmienione. Ta kopia zapasowa razem ze starszymi danymi w tym telefonie byłaby zbyt duża, aby ponownie utworzyć kopię zapasową."
+    "message": "Nic nie zostało zmienione. Po przywróceniu tej kopii zapasowej Twoje dane byłyby zbyt duże, aby ponownie utworzyć kopię zapasową."
   }
 }

@@ -882,9 +882,9 @@
     "message": "„$1“ on blokeerimisloendis, kuid FitShieldil puudub sellele saidile juurdepääs, seega avaneks see tavapäraselt."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Midagi ei muudetud. Koos siin hoitavate vanemate andmetega muudaks see varukoopia teie enda varukoopia taastamiseks liiga suureks ($1 KB; piirang on $2 KB)."
+    "message": "Midagi ei muudetud. Pärast selle varukoopia taastamist oleks teie enda varukoopia taastamiseks liiga suur ($1 KB; piirang on $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Midagi ei muudetud. See varukoopia koos selles telefonis olevate vanemate andmetega oleks uuesti varundamiseks liiga suur."
+    "message": "Midagi ei muudetud. Pärast selle varukoopia taastamist oleksid teie andmed uuesti varundamiseks liiga suured."
   }
 }

@@ -1119,9 +1119,9 @@
     "message": "“$1” böwet sanawynda, ýöne FitShield-iň bu sahypa girişi ýok, şonuň üçin ol adaty açylardy."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Hiç zat üýtgedilmedi. Bu ýerde saklanýan köne maglumatlara goşulanda, bu ätiýaçlyk nusga öz ätiýaçlyk nusgaňyzy dikeltmek üçin örän uly ederdi ($1 KB; çäk $2 KB)."
+    "message": "Hiç zat üýtgedilmedi. Bu ätiýaçlyk nusga dikeldilenden soň, öz ätiýaçlyk nusgaňyz dikeltmek üçin örän uly bolardy ($1 KB; çäk $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Hiç zat üýtgedilmedi. Bu ätiýaçlyk nusga we şu telefondaky köne maglumatlar bilelikde gaýtadan ätiýaçlyk nusgasyny almak üçin örän uly bolardy."
+    "message": "Hiç zat üýtgedilmedi. Bu ätiýaçlyk nusga dikeldilenden soň, maglumatlaryňyz gaýtadan ätiýaçlyk nusgasyny almak üçin örän uly bolardy."
   }
 }

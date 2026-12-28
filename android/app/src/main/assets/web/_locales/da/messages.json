@@ -885,9 +885,9 @@
     "message": "“$1” er på blokeringslisten, men FitShield har ikke adgang til webstedet, så den ville åbne som normalt."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Intet er ændret. Lagt sammen med de ældre data, der gemmes her, ville denne sikkerhedskopi gøre din egen sikkerhedskopi for stor til at gendanne ($1 KB; grænsen er $2 KB)."
+    "message": "Intet er ændret. Efter gendannelse af denne sikkerhedskopi ville din egen sikkerhedskopi være for stor til at gendanne ($1 KB; grænsen er $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Intet er ændret. Denne sikkerhedskopi plus de ældre data på denne telefon ville være for stor til at sikkerhedskopiere igen."
+    "message": "Intet er ændret. Efter gendannelse af denne sikkerhedskopi ville dine data være for store til at sikkerhedskopiere igen."
   }
 }

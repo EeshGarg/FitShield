@@ -885,9 +885,9 @@
     "message": "„$1“ je na popisu blokiranja, ali FitShield nema pristup toj stranici, pa bi se otvorila normalno."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Ništa nije promijenjeno. Zajedno sa starijim podacima koji se ovdje čuvaju, ova sigurnosna kopija učinila bi vašu vlastitu kopiju prevelikom za vraćanje ($1 KB; ograničenje je $2 KB)."
+    "message": "Ništa nije promijenjeno. Nakon vraćanja ove sigurnosne kopije vaša vlastita kopija bila bi prevelika za vraćanje ($1 KB; ograničenje je $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Ništa nije promijenjeno. Ova sigurnosna kopija zajedno sa starijim podacima na ovom telefonu bila bi prevelika za ponovnu izradu sigurnosne kopije."
+    "message": "Ništa nije promijenjeno. Nakon vraćanja ove sigurnosne kopije vaši bi podaci bili preveliki za ponovnu izradu sigurnosne kopije."
   }
 }

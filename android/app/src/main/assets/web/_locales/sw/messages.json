@@ -1155,9 +1155,9 @@
     "message": "“$1” iko kwenye orodha ya kuzuia, lakini FitShield haina ruhusa ya kufikia tovuti hiyo, kwa hivyo ingefunguka kawaida."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Hakuna kilichobadilishwa. Ikiongezwa kwenye data ya zamani iliyohifadhiwa hapa, hifadhi nakala hii ingefanya hifadhi nakala yako mwenyewe kuwa kubwa mno kurejeshwa (KB $1; kikomo ni KB $2)."
+    "message": "Hakuna kilichobadilishwa. Baada ya kurejesha hifadhi nakala hii, hifadhi nakala yako mwenyewe ingekuwa kubwa mno kurejeshwa (KB $1; kikomo ni KB $2)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Hakuna kilichobadilishwa. Hifadhi nakala hii pamoja na data ya zamani kwenye simu hii ingekuwa kubwa mno kuhifadhiwa nakala tena."
+    "message": "Hakuna kilichobadilishwa. Baada ya kurejesha hifadhi nakala hii, data yako ingekuwa kubwa mno kuhifadhiwa nakala tena."
   }
 }

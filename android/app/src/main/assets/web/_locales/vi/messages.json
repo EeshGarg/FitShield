@@ -1146,9 +1146,9 @@
     "message": "“$1” nằm trong danh sách chặn, nhưng FitShield không có quyền truy cập trang web này, nên trang sẽ mở bình thường."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Không có gì bị thay đổi. Khi cộng với dữ liệu cũ hơn được giữ ở đây, bản sao lưu này sẽ khiến bản sao lưu của chính bạn quá lớn để khôi phục ($1 KB; giới hạn là $2 KB)."
+    "message": "Không có gì bị thay đổi. Sau khi khôi phục bản sao lưu này, bản sao lưu của chính bạn sẽ quá lớn để khôi phục ($1 KB; giới hạn là $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Không có gì bị thay đổi. Bản sao lưu này cộng với dữ liệu cũ hơn trên điện thoại này sẽ quá lớn để sao lưu lại."
+    "message": "Không có gì bị thay đổi. Sau khi khôi phục bản sao lưu này, dữ liệu của bạn sẽ quá lớn để sao lưu lại."
   }
 }

@@ -885,9 +885,9 @@
     "message": "Stránka „$1“ je v zozname blokovania, ale FitShield k nej nemá prístup, takže by sa otvorila normálne."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Nič sa nezmenilo. Spolu so staršími údajmi, ktoré sa tu uchovávajú, by táto záloha spôsobila, že vaša vlastná záloha by bola na obnovenie príliš veľká ($1 KB; limit je $2 KB)."
+    "message": "Nič sa nezmenilo. Po obnovení tejto zálohy by vaša vlastná záloha bola na obnovenie príliš veľká ($1 KB; limit je $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Nič sa nezmenilo. Táto záloha spolu so staršími údajmi v tomto telefóne by bola príliš veľká na opätovné zálohovanie."
+    "message": "Nič sa nezmenilo. Po obnovení tejto zálohy by vaše údaje boli príliš veľké na opätovné zálohovanie."
   }
 }

@@ -885,9 +885,9 @@
     "message": "“$1” është në listën e bllokimit, por FitShield nuk ka qasje te faqja, kështu që do të hapej normalisht."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Asgjë nuk u ndryshua. Po t'u shtohet të dhënave më të vjetra që mbahen këtu, kjo kopje rezervë do ta bënte kopjen tuaj shumë të madhe për t'u rikthyer ($1 KB; kufiri është $2 KB)."
+    "message": "Asgjë nuk u ndryshua. Pas rikthimit të kësaj kopjeje rezervë, kopja juaj do të ishte shumë e madhe për t'u rikthyer ($1 KB; kufiri është $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Asgjë nuk u ndryshua. Kjo kopje rezervë së bashku me të dhënat më të vjetra në këtë telefon do të ishte shumë e madhe për t'u kopjuar sërish."
+    "message": "Asgjë nuk u ndryshua. Pas rikthimit të kësaj kopjeje rezervë, të dhënat tuaja do të ishin shumë të mëdha për t'u kopjuar sërish."
   }
 }
