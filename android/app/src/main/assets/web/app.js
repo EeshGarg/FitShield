@@ -199,7 +199,7 @@
     // Successes (export saved, import done) are shown natively; the page does not
     // repeat them, except what an import could not carry over from the other
     // platform (the import then reloads the page; see announceNotCarried).
-    else if (detail.ok === true && detail.action === "importSettings") announceNotCarried(detail);
+    else if (detail.ok === true && detail.action === "importSettings") announceNotCarried(detail, true);
   }
   // Some results can reach a page that is not listening yet (the reload after an import,
   // a recreated Activity), so they are also read back from Android.lastResult() on load.
@@ -219,6 +219,8 @@
     try { shownStore().setItem(key, value); } catch (e) { /* see wasShown */ }
   }
   function forgetShown(kind) {
+    // Only the marks by content: an id is never news twice.
+    shownHere.forEach((key) => { if (key.startsWith("fsShown_" + kind + "|")) shownHere.delete(key); });
     try { shownStore().removeItem("fsShown_" + kind); } catch (e) { /* see wasShown */ }
   }
   // The app restarted under an export, or no longer holds the file of an import.
@@ -235,10 +237,19 @@
     list.forEach((item) => { if (NOT_CARRIED_TEXT[item] && !seen.includes(item)) seen.push(item); });
     return seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1])).join(" ");
   }
-  function announceNotCarried(detail) {
+  // A live success is followed at once by MainActivity's reload, which throws this page
+  // away: the mark is written only once the page has outlived that, so the reloaded page
+  // still says it. shownHere stops this page saying one result twice in the meantime.
+  const RELOAD_GRACE_MS = 5000;
+  const shownHere = new Set();
+  function announceNotCarried(detail, live) {
     const text = notCarriedText(detail && detail.notCarried);
     if (!text || wasShown(detail, "import", text)) return;
-    markShown(detail, "import", text);
+    const key = markOf(detail, "import", text).join("|");
+    if (shownHere.has(key)) return;
+    shownHere.add(key);
+    if (live) setTimeout(() => markShown(detail, "import", text), RELOAD_GRACE_MS);
+    else markShown(detail, "import", text);
     toast(text, "info", 20000);
   }
   function replayLastResult() {
