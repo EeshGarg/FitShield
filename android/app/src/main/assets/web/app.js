@@ -148,6 +148,7 @@
     clearField(input);
     if (PASSPHRASE_RETRY.includes(code)) {
       pending.phase = "passphrase";
+      clearTimeout(pendingTimer); // the submit failsafe; the page waits on the user again
       $("backupImportGo").disabled = false;
       showFieldError($("backupImportError"), input, passphraseText(code));
       input.focus();
@@ -1420,7 +1421,11 @@
       if (!value) { showFieldError($("backupImportError"), impPass, passphraseText("passphraseEmpty")); impPass.focus(); return; }
       clearField(impPass);
       pending.phase = "submitting";
-      pendingTimer = setTimeout(() => { pending = null; closeImportDialog(); syncBackupButtons(); }, PENDING_FAILSAFE_MS);
+      clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(() => {
+        pending = null; closeImportDialog(); syncBackupButtons();
+        toast(nativeFailureText("bridge_error", "importSettings"), "error"); // after the close, which clears the dialog's own message
+      }, PENDING_FAILSAFE_MS);
       $("backupImportGo").disabled = true;
       const fail = (r) => { if (pending && pending.kind === "import" && pending.phase === "submitting") onPassphraseResult(r); };
       fs.importExport.importWithPassphrase(value).then((r) => {
