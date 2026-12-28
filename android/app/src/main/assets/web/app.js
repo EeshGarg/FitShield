@@ -230,13 +230,27 @@
   const shownStore = () => (typeof localStorage !== "undefined" ? localStorage : sessionStorage);
   // Without storage the worst case is a line announced again.
   const markOf = (result, kind, says) => (result.id ? ["fsShownId", String(result.id)] : ["fsShown_" + kind, says]);
+  // "awaiting:" = shown by a page that is about to be reloaded (an import's success): the
+  // reload still owes the user the line. To any other load (a recreated Activity, a fresh
+  // start) it counts as shown.
+  const AWAITING = "awaiting:";
+  // Unable to tell means yes: saying the line once more beats never showing it.
+  function isReload() {
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      return !nav || nav.type === "reload";
+    } catch (e) { return true; }
+  }
   function wasShown(result, kind, says) {
     const [key, value] = markOf(result, kind, says);
-    try { return shownStore().getItem(key) === value; } catch (e) { return false; }
+    try {
+      const stored = shownStore().getItem(key);
+      return stored === value || (stored === AWAITING + value && !isReload());
+    } catch (e) { return false; }
   }
-  function markShown(result, kind, says) {
+  function markShown(result, kind, says, awaitingReload) {
     const [key, value] = markOf(result, kind, says);
-    try { shownStore().setItem(key, value); } catch (e) { /* see wasShown */ }
+    try { shownStore().setItem(key, (awaitingReload ? AWAITING : "") + value); } catch (e) { /* see wasShown */ }
   }
   function forgetShown(kind) {
     // Only the marks by content: an id is never news twice.
@@ -258,18 +272,20 @@
     return seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1])).join(" ");
   }
   // A live success is followed at once by MainActivity's reload, which throws this page
-  // away: the mark is written only once the page has outlived that, so the reloaded page
-  // still says it. shownHere stops this page saying one result twice in the meantime.
-  const RELOAD_GRACE_MS = 5000;
+  // away, so it is marked as awaiting that reload. shownHere stops one page saying one
+  // result twice.
   const shownHere = new Set();
   function announceNotCarried(detail, live) {
     const text = notCarriedText(detail && detail.notCarried);
-    if (!text || wasShown(detail, "import", text)) return;
+    if (!text) return;
     const key = markOf(detail, "import", text).join("|");
     if (shownHere.has(key)) return;
+    const seen = wasShown(detail, "import", text);
+    // A load that reads it back settles it, whether or not it has to say it.
+    if (!live) markShown(detail, "import", text);
+    if (seen) return;
     shownHere.add(key);
-    if (live) setTimeout(() => markShown(detail, "import", text), RELOAD_GRACE_MS);
-    else markShown(detail, "import", text);
+    if (live) markShown(detail, "import", text, true);
     toast(text, "info", 20000);
   }
   function replayLastResult() {
