@@ -70,8 +70,8 @@
   // English until used with a locale that carries the key; the key exists in en.
   const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
 
-  // `sectionNotice` is the live region beside the control that failed; sections
-  // without one use the page's blocklist notice.
+  // `sectionNotice` is the live region beside the control that failed; a page
+  // without that region falls back to the blocklist notice.
   function announceSaveFailed(sectionNotice) {
     const region = (sectionNotice && el(sectionNotice)) ||
       el("blocklistNotice") || el("customAltNotice") || el("scheduleStatus");
@@ -81,11 +81,24 @@
     }
   }
 
+  // Empties a section's own notice so an earlier failure does not stand for a
+  // newer save. The schedule's region also holds its summary, which
+  // renderSchedule rewrites, and the fallback regions are shared: both are left.
+  function clearSaveNotice(sectionNotice) {
+    const region = sectionNotice && sectionNotice !== "scheduleStatus" && el(sectionNotice);
+
+    if (region) {
+      region.textContent = "";
+    }
+  }
+
   // Resolves true when the write landed. A rejected write (quota, a closing
   // profile) reloads what storage really holds, announces the failure and
   // resolves false; every caller re-renders from `settings` afterwards, so the
   // control cannot keep showing a value storage does not hold.
   async function save(partial, sectionNotice) {
+    clearSaveNotice(sectionNotice);
+
     try {
       await chrome.storage.local.set(partial);
     } catch (error) {
@@ -101,6 +114,7 @@
       return false;
     }
 
+    clearSaveNotice(sectionNotice);
     await load();
     return true;
   }
@@ -160,7 +174,7 @@
   // the stored label agrees with the stored numbers on every other surface too.
   async function saveFrictionValue(partial) {
     const next = { ...settings, ...partial };
-    await save({ ...partial, frictionProfile: frictionProfileFor(next) });
+    await save({ ...partial, frictionProfile: frictionProfileFor(next) }, "frictionNotice");
   }
 
   function renderFriction() {
@@ -179,7 +193,7 @@
       ],
       (value) => profile === value,
       async (value) => {
-        await save(core.frictionProfileValues(value));
+        await save(core.frictionProfileValues(value), "frictionNotice");
         renderFriction();
       }
     );
@@ -562,7 +576,7 @@
           next = [value];
         }
 
-        await save({ [key]: next });
+        await save({ [key]: next }, "kitchenNotice");
         renderKitchen();
       })
       .catch((error) => console.error("FitShield: could not edit the kitchen", error));
@@ -617,7 +631,7 @@
     }
 
     el("dietSelect").addEventListener("change", async (event) => {
-      await save({ dietPreference: event.target.value });
+      await save({ dietPreference: event.target.value }, "kitchenNotice");
       renderKitchen();
     });
   }
@@ -961,7 +975,7 @@
     }
 
     el("recapEnabled").addEventListener("change", async (event) => {
-      await save({ recapEnabled: event.target.checked });
+      await save({ recapEnabled: event.target.checked }, "recapNotice");
       renderRecap();
     });
   }
