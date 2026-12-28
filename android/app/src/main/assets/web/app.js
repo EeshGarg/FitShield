@@ -179,6 +179,8 @@
       if (dlg.hidden) openDialog(dlg, $("backupImportPass"));
       return;
     }
+    // Every failure from here on is shown (a backing-out is not), so record it.
+    if (detail.ok === false && detail.reason !== "cancelled" && (detail.id || isExpired(detail))) markShown(detail, kind, detail.reason);
     // A result for the other action is stale: it must not end this request.
     const mine = pending && kind && kind === pending.kind;
     if (detail.ok === false && PASSPHRASE_FAILURES.includes(detail.reason) && mine && pending.kind === "import") {
@@ -190,7 +192,6 @@
       setPending(null);
     }
     if (detail.ok === false) {
-      if (isExpired(detail)) markShown(kind, detail.reason);
       if (detail.reason === "cancelled") return;   // the user backed out: not an error
       toast(nativeFailureText(detail.reason, detail.action), "error");
     }
@@ -201,16 +202,20 @@
   }
   // Some results can reach a page that is not listening yet (the reload after an import,
   // a recreated Activity), so they are also read back from Android.lastResult() on load.
-  // That lasts as long as the process and carries no id, so what was shown is marked per
-  // kind, in localStorage (a recreated WebView has an empty sessionStorage). Starting a
-  // new export/import forgets the mark: its result is news even if it reads the same.
+  // That lasts as long as the process, so what was shown is marked in localStorage (a
+  // recreated WebView has an empty sessionStorage), by the result's `id`. A build whose
+  // results have none is marked per kind by what it says, and starting a new export/import
+  // forgets that mark: its result is news even if it reads the same.
   const shownStore = () => (typeof localStorage !== "undefined" ? localStorage : sessionStorage);
   // Without storage the worst case is a line announced again.
-  function wasShown(kind, mark) {
-    try { return shownStore().getItem("fsShown_" + kind) === mark; } catch (e) { return false; }
+  const markOf = (result, kind, says) => (result.id ? ["fsShownId", String(result.id)] : ["fsShown_" + kind, says]);
+  function wasShown(result, kind, says) {
+    const [key, value] = markOf(result, kind, says);
+    try { return shownStore().getItem(key) === value; } catch (e) { return false; }
   }
-  function markShown(kind, mark) {
-    try { shownStore().setItem("fsShown_" + kind, mark); } catch (e) { /* see wasShown */ }
+  function markShown(result, kind, says) {
+    const [key, value] = markOf(result, kind, says);
+    try { shownStore().setItem(key, value); } catch (e) { /* see wasShown */ }
   }
   function forgetShown(kind) {
     try { shownStore().removeItem("fsShown_" + kind); } catch (e) { /* see wasShown */ }
@@ -231,8 +236,8 @@
   }
   function announceNotCarried(detail) {
     const text = notCarriedText(detail && detail.notCarried);
-    if (!text || wasShown("import", text)) return;
-    markShown("import", text);
+    if (!text || wasShown(detail, "import", text)) return;
+    markShown(detail, "import", text);
     toast(text, "info", 20000);
   }
   function replayLastResult() {
@@ -241,7 +246,7 @@
       const last = JSON.parse(Android.lastResult() || "null");
       if (!last || pending) return;   // a request already under way makes it old news
       if (last.ok === true && last.action === "importSettings") announceNotCarried(last);
-      else if (isExpired(last) && !wasShown(kindOf(last.action), last.reason)) onNativeResult(last);
+      else if (isExpired(last) && !wasShown(last, kindOf(last.action), last.reason)) onNativeResult(last);
     } catch (e) { /* no bridge, or an unreadable result: nothing to announce */ }
   }
   // The result of STARTING an export/import: ok:true only means the picker opened
