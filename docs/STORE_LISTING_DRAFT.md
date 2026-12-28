@@ -197,6 +197,7 @@ order", "Your stats stay on-device".
 > • Unlocks expire more reliably
 > • An encrypted export is never saved as plain text
 > • Failed saves are reported instead of silently lost
+> • Too-large restores are refused
 
 **versionName 1.0.1 (never uploaded; superseded by 1.0.2):**
 
