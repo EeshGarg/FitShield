@@ -46,7 +46,7 @@
     write_failed: ["androidFailureWriteFailed", "Couldn\u2019t write the backup file. Pick another location and try again."],
     no_handler: ["androidFailureNoHandler", "No app on this phone can handle that."],
     too_large: ["androidFailureTooLarge", "That file is too large to be a FitShield backup."],
-    too_large_after_merge: ["androidFailureTooLargeAfterMerge", "Nothing was changed. This backup plus the older data on this phone would be too large to back up again."],
+    too_large_after_merge: ["androidFailureTooLargeAfterMerge", "Nothing was changed. After restoring this backup, your data would be too large to back up again."],
     newer_format: ["androidFailureNewerFormat", "That backup was made by a newer version of FitShield. Update FitShield and try again."],
     no_settings: ["androidFailureNoSettings", "That file has no FitShield settings in it."],
     invalid_backup: ["androidFailureInvalidBackup", "That file isn\u2019t a valid FitShield backup."],
