@@ -500,7 +500,8 @@
     const at = now instanceof Date ? now : new Date(Number.isFinite(Number(now)) ? Number(now) : Date.now());
     const days = [];
     // Seven days ending today, plus tomorrow's row (time-zone travel slack): same window as fitshield-core.js weeklyRecap.
-    for (let offset = 6; offset >= -1; offset -= 1) { const d = new Date(at); d.setDate(d.getDate() - offset); days.push(dayKey(d)); }
+    // Each day is built at local noon: keeping the time of day skips a day where DST removes that hour (23:00 in America/Nuuk).
+    for (let offset = 6; offset >= -1; offset -= 1) days.push(dayKey(new Date(at.getFullYear(), at.getMonth(), at.getDate() - offset, 12)));
     const totals = {};
     // recorded[e]: some row inside the window carries a valid count for the key. Android rows hold
     // only interruptions/left/continued/passesUsed, so the alternatives* figures
