@@ -64,6 +64,12 @@ class MainActivity : AppCompatActivity() {
     // text), so a recreated Activity that lost the ciphertext fails instead of writing plaintext.
     private var pendingExportEncrypted = false
 
+    // True while work whose result this Activity must deliver is on ioExecutor. If the
+    // Activity goes away first, the drop is reported once (onDestroy runs before a
+    // recreated page reads lastResult()). Main thread only.
+    private var encryptingExport = false
+    private var readingImport = false
+
     // Registered at construction (before STARTED) as the ActivityResult API requires.
     // A plaintext backup is built from current settings when the result arrives, so a
     // recreated Activity still works; an encrypted one cannot be rebuilt (no passphrase).
@@ -146,7 +152,11 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         // Leaving the app strands an encrypted backup the page can no longer finish.
         // (An export in flight is unaffected: it uses pendingExportText, not heldBackup.)
+        // A decrypt still running is dropped with it, so the waiting page is told. Not in
+        // clearHeldBackup(): Cancel and a new import stay silent.
+        val decryptDropped = decrypting.get()
         clearHeldBackup()
+        if (decryptDropped) reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
         super.onStop()
     }
 
@@ -157,6 +167,15 @@ class MainActivity : AppCompatActivity() {
         importDialog = null
         clearHeldBackup()
         pendingExportText = null
+        // Reported here, not only by the late callback: a recreated page may load first.
+        if (encryptingExport) {
+            encryptingExport = false
+            reportResult("exportSettings", false, "export_expired", message = getString(R.string.export_write_failed))
+        }
+        if (readingImport) {
+            readingImport = false
+            reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
+        }
         ioExecutor.shutdownNow()
         decryptExecutor.shutdownNow()
         WebViewSecurity.destroy(webView, "Android")
@@ -275,15 +294,21 @@ class MainActivity : AppCompatActivity() {
             return
         }
         // Encrypt (PBKDF2 at 600,000 rounds) off the main thread, then offer the save dialog.
+        encryptingExport = true
         ioExecutor.execute {
             val sealed = runCatching { BackupCrypto.encrypt(BackupExport.build(this), passphrase) }
             runOnUiThread {
-                // No picker, held text or report on an Activity that is going away.
+                // No picker or held text on an Activity that is going away; the drop is reported.
                 if (isFinishing || isDestroyed) {
                     pendingExportEncrypted = false
                     exportInFlight.set(false)
+                    if (encryptingExport) {   // false once onDestroy() reported it
+                        encryptingExport = false
+                        reportResult("exportSettings", false, "export_expired", message = getString(R.string.export_write_failed))
+                    }
                     return@runOnUiThread
                 }
+                encryptingExport = false
                 sealed.onSuccess { text ->
                     pendingExportText = text
                     launchExport(BackupExport.ENCRYPTED_FILE_NAME)
@@ -325,6 +350,8 @@ class MainActivity : AppCompatActivity() {
         ioExecutor.execute {
             val saved = runCatching { BackupExport.writeVerified(contentResolver, uri, sealed ?: BackupExport.build(this)) }
                 .getOrDefault(false)
+            // A new document that could not be opened is still there, empty.
+            if (!saved) deleteIfEmpty(uri)
             exportInFlight.set(false)
             if (saved) reportResult("exportSettings", true, null, message = getString(R.string.export_saved))
             else reportResult("exportSettings", false, "write_failed", message = getString(R.string.export_write_failed))
@@ -428,6 +455,7 @@ class MainActivity : AppCompatActivity() {
     private fun importSettingsFrom(uri: Uri) {
         // openInputStream and the read can block on a cloud provider: off the main thread.
         val generation = importGeneration.get()
+        readingImport = true
         ioExecutor.execute {
             val read = runCatching {
                 val bytes = contentResolver.openInputStream(uri)?.use {
@@ -447,8 +475,13 @@ class MainActivity : AppCompatActivity() {
         if (isFinishing || isDestroyed) {
             importInFlight.set(false)
             read.getOrNull()?.fill(0)
+            if (readingImport) {   // false once onDestroy() reported it
+                readingImport = false
+                reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
+            }
             return
         }
+        readingImport = false
         val bytes = read.getOrElse {
             reportImportFailure(it)
             return
