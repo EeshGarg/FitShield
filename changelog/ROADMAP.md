@@ -4,9 +4,17 @@ Living documentation of where FitShield is and where it's heading. This file is
 meant to evolve with the project — update it whenever direction changes. It
 avoids speculative promises: it names the kinds of work in scope, not features or dates.
 
-_Last updated: 2026-12-27 (1.0.1 is released on GitHub; no store upload of it yet)_
+_Last updated: 2026-12-28 (1.0.2 is prepared, not yet published)_
 
 ## Current version
+
+**1.0.2 — Keeps what you saved.** See [1.0.2.md](1.0.2.md). A patch release:
+saved settings are no longer overwritten or erased (damaged backup values,
+too-broad custom sites, two pages saving at once, the custom alternative limit),
+with block page and Android fixes. The catalog is unchanged at 2,500 brands
+across 111 markets in 21 curated categories, answered by 88 alternatives.
+Permissions are unchanged. It is prepared, not yet published: store uploads are
+not done and the signed Android bundle is not built.
 
 **1.0.1 — Safer defaults, honest failures.** See [1.0.1.md](1.0.1.md). The first
 release after 1.0: a broad correctness, reliability and privacy pass on the
@@ -33,13 +41,14 @@ categories, answered by 88 alternatives. After 1.0 the project returned to activ
 (next section). 1.0.1 changed the catalog (2,505 to 2,500 brands); see
 [1.0.1.md](1.0.1.md).
 
-Changes made on `main` since 1.0.1 are listed in [UNRELEASED.md](UNRELEASED.md); no
+Changes made on `main` since 1.0.2 are listed in [UNRELEASED.md](UNRELEASED.md); no
 release has been cut for them.
 
 FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation);
-versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact; 1.0.1
-will use versionCode 11, and that bundle has not been built or uploaded.
+versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact; 1.0.2
+will use versionCode 11, and that bundle has not been built or uploaded (no
+1.0.1 bundle was built).
 1.0.1 is tagged `1.0.1`, and its Chrome and Firefox zips are attached to the
 [GitHub Release](https://github.com/EeshGarg/FitShield/releases/tag/1.0.1).
 

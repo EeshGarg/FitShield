@@ -2,6 +2,22 @@
   "_note": "Local changelog rendered by whats-new.html. No network fetch — privacy-first. The full, canonical release history lives in changelog/*.md.",
   "entries": [
     {
+      "version": "1.0.2",
+      "date": "2026-12-28",
+      "title": "Keeps what you saved",
+      "changes": [
+        "A damaged value in a backup file no longer overwrites the setting you have. FitShield keeps yours and says some settings were damaged, and a file with nothing usable changes nothing.",
+        "The 61st custom alternative is refused with a clear message instead of disappearing.",
+        "A saved custom site that is a whole domain ending, such as co.uk, is kept and marked as not blocked instead of being erased. More country domain endings, such as com.zm, are no longer accepted.",
+        "Favourites and settings saved from two open pages no longer overwrite each other.",
+        "Block page: going Back while a pass is being granted no longer sends you to the site, and a daily pass limit stays in force when you return to the page.",
+        "Android: the System theme follows your phone, a double tap can no longer factory reset, the recap and limits are fresh when you return, and restoring an encrypted backup no longer stalls after a pause.",
+        "Failed saves are announced next to the control you used, and import messages say what was left out.",
+        "The catalog is unchanged: 2,500 brands across 111 markets, answered by 88 alternatives - 46 full recipes and 42 quick fixes.",
+        "Permissions are unchanged: storage, declarativeNetRequest and alarms. Still no telemetry, accounts or network calls of its own."
+      ]
+    },
+    {
       "version": "1.0.1",
       "date": "2026-12-26",
       "title": "Safer defaults, honest failures",

@@ -185,7 +185,17 @@ order", "Your stats stay on-device".
 
 ## Release notes — "What's new" (500 chars max per entry)
 
-**versionName 1.0.1 (versionCode 11, not yet uploaded):**
+**versionName 1.0.2 (versionCode 11, not yet uploaded):**
+
+> • A damaged backup no longer overwrites your settings
+> • New since 1.0, off by default: a daily pass limit, a wait between passes
+> and passphrase-encrypted backups
+> • The System theme follows your phone
+> • A double tap can no longer factory reset
+> • Unlocks expire more reliably
+> • Failed saves are reported instead of silently lost
+
+**versionName 1.0.1 (never uploaded; superseded by 1.0.2):**
 
 > • Fixes that make blocking harder to break by accident: a damaged data file
 > can no longer turn blocking off

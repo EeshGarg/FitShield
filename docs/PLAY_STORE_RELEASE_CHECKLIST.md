@@ -387,7 +387,7 @@ ever filed for this app, withdraw it or let it lapse — see
       service.** `HUMAN — Play Console.` Google's rejection applies to "all
       artifacts across all release tracks", so a still-live versionCode 8 (or
       earlier) release on production, open, closed or internal testing keeps the
-      violation. Put a current bundle (the next is 1.0.1, versionCode 11) on those
+      violation. Put a current bundle (the next is 1.0.2, versionCode 11) on those
       tracks or retire the old releases.
 
 ### 7.2 `AccessibilityService` declaration
@@ -588,13 +588,13 @@ resubmission-specific steps are in [PLAY_1.0_RESUBMISSION.md](PLAY_1.0_RESUBMISS
    `android/keystore.properties`. If that file already exists on your machine,
    this step is done — it is gitignored, so nobody but you can tell, and nothing
    here has opened it.
-2. **Build and sign the 1.0.1 AAB** from the `1.0.1` tag with
+2. **Build and sign the 1.0.2 AAB** from the `1.0.2` tag with
    `node tools/build-android.js --bundle --versionCode=11`, and verify it with
-   `jarsigner -verify`. The `1.0.1` tag and its GitHub Release already exist; do
-   not re-tag or re-create them.
+   `jarsigner -verify`. The full order, including merging and tagging, is in
+   [MAINTAINING.md](MAINTAINING.md).
 3. **Upload it to every active track** (production, open, closed, internal), or
    retire any release that still holds a `VpnService` artifact. The browser-store
-   uploads for 1.0.1 are listed in [MAINTAINING.md](MAINTAINING.md).
+   uploads for 1.0.2 are listed in [MAINTAINING.md](MAINTAINING.md).
 4. **Complete the remaining declarations**: `AccessibilityService` (with a demo
    video), foreground service `specialUse` (the keep-alive), and Data safety.
    Remove any `VpnService` declaration.
