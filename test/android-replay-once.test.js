@@ -41,6 +41,7 @@ async function load(store, lastResult) {
   const listeners = [];
   page.sb.addEventListener = (type, fn) => { if (type === "fitshield:native-result") listeners.push(fn); };
   page.sb.localStorage = store;
+  page.sb.performance.getEntriesByType = () => [{ type: "navigate" }];   // not a reload
   page.sb.Android = { lastResult: () => (lastResult ? JSON.stringify(lastResult) : ""), resultListenerReady() {} };
   for (const f of ["languages.js", "theme.js", "app.js"]) {
     vm.runInContext(fs.readFileSync(path.join(H.WEB, f), "utf8"), page.sb, { filename: f });

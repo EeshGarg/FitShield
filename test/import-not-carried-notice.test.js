@@ -23,7 +23,7 @@ const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 const EN = JSON.parse(read("extension", "_locales", "en", "messages.json"));
 const TOAST = "nativeToast";
 
-async function loadApp(android, sessionStorage) {
+async function loadApp(android, sessionStorage, navType = "reload") {
   const storage = makeStorage({ androidWelcomed: true });
   const fitshield = {
     storage,
@@ -41,6 +41,7 @@ async function loadApp(android, sessionStorage) {
   };
   const page = loadPage({ html: "index.html", scripts: ["languages.js", "theme.js"], fitshield, android });
   if (sessionStorage) page.sb.sessionStorage = sessionStorage;
+  page.sb.performance.getEntriesByType = () => [{ type: navType }];
   vm.runInContext(read("android", "app", "src", "main", "assets", "web", "app.js"), page.sb, { filename: "app.js" });
   await page.settle();
   return page;
@@ -84,9 +85,11 @@ test("android: the event and the read-back after the reload announce once", asyn
   const textNode = node.childNodes[0];
   first.sb.__fire(JSON.parse(result));
   assert.equal(node.childNodes[0], textNode, "same event twice is not re-announced");
-  // The reloaded page reads the same result back from the bridge: already shown, so silent.
+  // The page the import reloads says it once; any load after that is silent.
   const second = await loadApp({ lastResult: () => result }, session);
-  assert.equal(second.$(TOAST).textContent, "");
+  assert.equal(second.$(TOAST).textContent, EN.importNotCarriedTheme.message);
+  const third = await loadApp({ lastResult: () => result }, session);
+  assert.equal(third.$(TOAST).textContent, "");
 });
 
 test("android: when the event was lost to the reload, the next page load shows the lines", async () => {
