@@ -651,8 +651,10 @@
 
     // A file from an older build can hold custom sites this one refuses: they
     // are restored under legacy.customSites rather than left behind.
-    if (keys.has("customSites") && core.normalizeCustomSites(source.customSites, true).length < source.customSites.length) {
-      const { legacy } = getRecords().keepRefusedSites(core, {}, { customSites: source.customSites, legacy: source.legacy });
+    // A list with no entry accepted is not carried, but its entries are still kept.
+    const sites = settings.customSites;
+    if (Array.isArray(sites) && core.normalizeCustomSites(sites, true).length < sites.length) {
+      const { legacy } = getRecords().keepRefusedSites(core, {}, { customSites: sites, legacy: source.legacy });
       if (legacy) out.legacy = legacy;
     }
 
