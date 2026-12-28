@@ -790,6 +790,12 @@
       const stored = await chrome.storage.local.get(keys);
       keys.forEach((key) => { toWrite[key] = records.mergeOntoNewer(key, stored[key], toWrite[key]); });
     }
+    // A file's `legacy` is added to what the profile preserved, never written over it.
+    if ("legacy" in toWrite) {
+      const stored = await chrome.storage.local.get(["legacy"]);
+      toWrite.legacy = getRecords().mergeLegacy(stored.legacy, toWrite.legacy);
+      if (!Object.keys(toWrite.legacy).length) delete toWrite.legacy;
+    }
     await chrome.storage.local.set(toWrite);
 
     // Only now clear the install-local keys a restore should not inherit (most
@@ -1138,8 +1144,8 @@
       // newest 70 days are kept. Only valid recorded values are summed; a key no
       // duplicate recorded stays an empty cell, never 0.
       const at = now instanceof Date ? now : new Date(Number.isFinite(now) ? now : Date.now());
-      const tomorrow = new Date(at);
-      tomorrow.setDate(tomorrow.getDate() + 1);
+      // Noon, as in the engine, so a DST gap cannot roll the day over.
+      const tomorrow = new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 12);
       const pad = (n) => String(n).padStart(2, "0");
       const limit = tomorrow.getFullYear() + "-" + pad(tomorrow.getMonth() + 1) + "-" + pad(tomorrow.getDate());
       const byDay = new Map();

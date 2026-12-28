@@ -145,6 +145,25 @@
     return new Map(disambiguateKeys(records).filter((r) => !r.tooBroad).map((r) => [r.domain, r]));
   }
 
+  // Stored entries first, then new ones; nothing stored is dropped.
+  const union = (stored, added) => {
+    const merged = new Map();
+    [].concat(stored || [], added || []).forEach((entry) => merged.set(JSON.stringify(entry), entry));
+    return [...merged.values()];
+  };
+
+  // `legacy` holds data this build cannot use, so a write adds to it and never
+  // replaces it: stored keys the change does not set survive, and the two
+  // customSites lists are combined.
+  function mergeLegacy(stored, next) {
+    const old = plain(stored) ? stored : {};
+    const added = plain(next) ? next : {};
+    const merged = { ...old, ...added };
+    const sites = union(old.customSites, added.customSites);
+    if (sites.length) merged.customSites = sites;
+    return merged;
+  }
+
   // Never erase a saved custom site. An entry the normaliser would not keep (an
   // older build accepted it, or it is past the cap) moves to legacy.customSites
   // in the same write that replaces the list. Returns `changes`, plus `legacy`
@@ -159,12 +178,7 @@
 
     if (!refused.length) return changes;
 
-    const legacy = plain(stored.legacy) ? stored.legacy : {};
-    const merged = new Map();
-    (Array.isArray(legacy.customSites) ? legacy.customSites : []).concat(refused)
-      .forEach((entry) => merged.set(JSON.stringify(entry), entry));
-
-    return { ...changes, legacy: { ...legacy, customSites: [...merged.values()] } };
+    return { ...changes, legacy: mergeLegacy(stored.legacy, { customSites: refused }) };
   }
 
   // The entries of `changes` that differ from `stored`, ignoring object key
@@ -227,6 +241,7 @@
     NEWER_MERGE_KEYS,
     customRecords,
     keepRefusedSites,
+    mergeLegacy,
     changedOnly,
     mergeOntoNewer,
     legacyDomainToKey,

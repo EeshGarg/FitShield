@@ -812,8 +812,9 @@
    * clock jumped instead, which is exactly when evaluateSchedule flips.
    */
   function localMomentAt(at, offsetDays, minutes) {
-    const moment = new Date(at);
-    moment.setDate(moment.getDate() + offsetDays);
+    // Step from noon: a day step keeping a late time can land in a DST gap and roll over.
+    const from = new Date(at);
+    const moment = new Date(from.getFullYear(), from.getMonth(), from.getDate() + offsetDays, 12);
     moment.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
 
     if (localWallMinutes(moment) === minutes) {
@@ -1441,8 +1442,7 @@
   // travel and a clock that is a little fast.
   function latestHistoryDay(now) {
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
-    const next = new Date(at);
-    next.setDate(next.getDate() + 1);
+    const next = new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 12);
     return localDayKey(next);
   }
 
@@ -1540,8 +1540,8 @@
     // Seven days ending today, plus tomorrow's row (time-zone travel slack): counted, never invisible.
     const days = [];
     for (let offset = 6; offset >= -1; offset -= 1) {
-      const day = new Date(at);
-      day.setDate(day.getDate() - offset);
+      // Noon: keeping a late time of day can land in a DST gap and skip a day.
+      const day = new Date(at.getFullYear(), at.getMonth(), at.getDate() - offset, 12);
       days.push(localDayKey(day));
     }
 
