@@ -54,6 +54,8 @@
     import_expired: ["importExpired", "The file is no longer open. Choose it again to restore."],
     // The app restarted while the save picker was open, so no file was written.
     export_expired: ["exportExpired", "FitShield restarted before the encrypted backup could be saved, so nothing was written. Export again."],
+    // A refused pass-limit write; the fields are then redrawn from storage.
+    invalid_value: ["saveFailedNotice", "Could not save that change. Showing what is stored."],
     bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."],
     // Encrypted backup (the codes native reports and the page raises itself).
     passphraseEmpty: ["backupError_passphraseEmpty", "Enter a passphrase."],
@@ -65,6 +67,7 @@
     cryptoUnavailable: ["backupError_cryptoUnavailable", "Encryption is not available on this device."]
   };
   let toastTimer;
+  let unseenToast = null;   // written while the page was hidden: its clock has not started
   // While a modal dialog is open the page behind it (including #nativeToast) is
   // inert, so a message written there is never announced. The message goes to a
   // role=status region inside the open dialog instead (and only there, so it is
@@ -90,10 +93,20 @@
     node.dataset.kind = kind || "info";
     setText(node, message);
     clearTimeout(toastTimer);
+    unseenToast = null;
+    if (document.hidden) unseenToast = { node, message, kind, holdMs };
     // Cleared after a while so a stale message is not announced again on re-focus;
     // long enough to read, and the text is also in the live region's history.
-    toastTimer = setTimeout(() => { node.textContent = ""; }, holdMs || 9000);
+    else toastTimer = setTimeout(() => { node.textContent = ""; }, holdMs || 9000);
   }
+  // Back on screen: write the held message afresh, so a screen reader announces it now,
+  // and start its clock.
+  document.addEventListener("visibilitychange", () => {
+    const held = unseenToast;
+    if (document.hidden || !held || held.node.textContent !== held.message) return;
+    held.node.textContent = "";
+    toast(held.message, held.kind, held.holdMs);
+  });
   function nativeFailureText(reason, action) {
     if (reason === "no_handler" && action === "exportSettings") return tr("androidFailureNoHandlerExport", "No app on this phone can save or share the backup.");
     if (reason === "no_handler" && action === "importSettings") return tr("androidFailureNoHandlerImport", "This phone has no file picker to choose a backup with.");
@@ -112,12 +125,16 @@
   const PENDING_FAILSAFE_MS = 5 * 60 * 1000;   // a lost result must not leave the buttons dead
   let pending = null;   // { kind: "export" | "import", phase: "picker" | "passphrase" | "submitting" }
   let pendingTimer;
+  // The failsafe ran out while an import was still in the file picker. The buttons are
+  // freed, but the passphrase prompt for the file the user then picks is still honoured.
+  let latePicker = false;
   const kindOf = (action) => (/^export/i.test(String(action || "")) ? "export" : (/^import/i.test(String(action || "")) ? "import" : ""));
   function setPending(kind) {
     if (kind) forgetShown(kind);
     pending = kind ? { kind, phase: "picker" } : null;
+    latePicker = false;
     clearTimeout(pendingTimer);
-    if (pending) pendingTimer = setTimeout(() => { pending = null; syncBackupButtons(); }, PENDING_FAILSAFE_MS);
+    if (pending) pendingTimer = setTimeout(() => { latePicker = kind === "import"; pending = null; syncBackupButtons(); }, PENDING_FAILSAFE_MS);
     syncBackupButtons();
   }
   function syncBackupButtons() {
@@ -168,6 +185,8 @@
     // Native needs the passphrase of an encrypted backup. Only meaningful while
     // an import is waiting; a late or duplicate prompt is ignored.
     if (detail.status === "needs_passphrase") {
+      if (!pending && latePicker && kind === "import") { pending = { kind, phase: "picker" }; syncBackupButtons(); }
+      latePicker = false;
       if (!pending || pending.kind !== "import" || kind !== "import") return;
       const dlg = $("backupImportDialog");
       if (!dlg) return;
@@ -182,6 +201,7 @@
     }
     // Every failure from here on is shown (a backing-out is not), so record it.
     if (detail.ok === false && detail.reason !== "cancelled" && (detail.id || isExpired(detail))) markShown(detail, kind, detail.reason);
+    if (kind === "import" && (detail.ok === true || detail.ok === false)) latePicker = false;
     // A result for the other action is stale: it must not end this request.
     const mine = pending && kind && kind === pending.kind;
     if (detail.ok === false && PASSPHRASE_FAILURES.includes(detail.reason) && mine && pending.kind === "import") {
@@ -199,7 +219,7 @@
     // Successes (export saved, import done) are shown natively; the page does not
     // repeat them, except what an import could not carry over from the other
     // platform (the import then reloads the page; see announceNotCarried).
-    else if (detail.ok === true && detail.action === "importSettings") announceNotCarried(detail);
+    else if (detail.ok === true && detail.action === "importSettings") announceNotCarried(detail, true);
   }
   // Some results can reach a page that is not listening yet (the reload after an import,
   // a recreated Activity), so they are also read back from Android.lastResult() on load.
@@ -210,15 +230,31 @@
   const shownStore = () => (typeof localStorage !== "undefined" ? localStorage : sessionStorage);
   // Without storage the worst case is a line announced again.
   const markOf = (result, kind, says) => (result.id ? ["fsShownId", String(result.id)] : ["fsShown_" + kind, says]);
+  // "awaiting:" = shown by a page that is about to be reloaded (an import's success): the
+  // reload still owes the user the line. To any other load (a recreated Activity, a fresh
+  // start) it counts as shown.
+  const AWAITING = "awaiting:";
+  // Unable to tell means yes: saying the line once more beats never showing it.
+  function isReload() {
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      return !nav || nav.type === "reload";
+    } catch (e) { return true; }
+  }
   function wasShown(result, kind, says) {
     const [key, value] = markOf(result, kind, says);
-    try { return shownStore().getItem(key) === value; } catch (e) { return false; }
+    try {
+      const stored = shownStore().getItem(key);
+      return stored === value || (stored === AWAITING + value && !isReload());
+    } catch (e) { return false; }
   }
-  function markShown(result, kind, says) {
+  function markShown(result, kind, says, awaitingReload) {
     const [key, value] = markOf(result, kind, says);
-    try { shownStore().setItem(key, value); } catch (e) { /* see wasShown */ }
+    try { shownStore().setItem(key, (awaitingReload ? AWAITING : "") + value); } catch (e) { /* see wasShown */ }
   }
   function forgetShown(kind) {
+    // Only the marks by content: an id is never news twice.
+    shownHere.forEach((key) => { if (key.startsWith("fsShown_" + kind + "|")) shownHere.delete(key); });
     try { shownStore().removeItem("fsShown_" + kind); } catch (e) { /* see wasShown */ }
   }
   // The app restarted under an export, or no longer holds the file of an import.
@@ -235,10 +271,21 @@
     list.forEach((item) => { if (NOT_CARRIED_TEXT[item] && !seen.includes(item)) seen.push(item); });
     return seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1])).join(" ");
   }
-  function announceNotCarried(detail) {
+  // A live success is followed at once by MainActivity's reload, which throws this page
+  // away, so it is marked as awaiting that reload. shownHere stops one page saying one
+  // result twice.
+  const shownHere = new Set();
+  function announceNotCarried(detail, live) {
     const text = notCarriedText(detail && detail.notCarried);
-    if (!text || wasShown(detail, "import", text)) return;
-    markShown(detail, "import", text);
+    if (!text) return;
+    const key = markOf(detail, "import", text).join("|");
+    if (shownHere.has(key)) return;
+    const seen = wasShown(detail, "import", text);
+    // A load that reads it back settles it, whether or not it has to say it.
+    if (!live) markShown(detail, "import", text);
+    if (seen) return;
+    shownHere.add(key);
+    if (live) markShown(detail, "import", text, true);
     toast(text, "info", 20000);
   }
   function replayLastResult() {
