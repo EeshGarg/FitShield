@@ -608,6 +608,9 @@
   "importExpired": {
     "message": "Soubor už není otevřený. Chcete-li ho obnovit, vyberte ho znovu."
   },
+  "exportExpired": {
+    "message": "FitShield se restartoval dříve, než bylo možné zašifrovanou zálohu uložit, takže se nic nezapsalo. Exportujte znovu."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 bylo přidáno a Vlastní weby byly zapnuty, aby byl blokován."
   },

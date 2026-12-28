@@ -863,6 +863,9 @@
   "importExpired": {
     "message": "File ini tidak lagi terbuka. Pilih lagi untuk memulihkan."
   },
+  "exportExpired": {
+    "message": "FitShield dimulai ulang sebelum cadangan terenkripsi sempat disimpan, jadi tidak ada yang ditulis. Ekspor lagi."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ditambahkan, dan Situs Khusus diaktifkan agar situs ini diblokir."
   },

@@ -608,6 +608,9 @@
   "importExpired": {
     "message": "Skráin er ekki lengur opin. Veldu hana aftur til að endurheimta."
   },
+  "exportExpired": {
+    "message": "FitShield endurræsti sig áður en hægt var að vista dulkóðuðu afritunina, þannig að ekkert var skrifað. Flyttu út aftur."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 var bætt við og Sérsniðnar síður voru kveiktar svo það sé lokað."
   },

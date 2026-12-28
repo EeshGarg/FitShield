@@ -869,6 +869,9 @@
   "importExpired": {
     "message": "Tệp không còn được mở. Hãy chọn lại tệp để khôi phục."
   },
+  "exportExpired": {
+    "message": "FitShield đã khởi động lại trước khi bản sao lưu được mã hóa kịp được lưu, nên không có gì được ghi. Hãy xuất lại."
+  },
   "quickAddEnabledCategory": {
     "message": "Đã thêm $1 và bật trang web tùy chỉnh để trang này bị chặn."
   },

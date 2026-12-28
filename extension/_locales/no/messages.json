@@ -602,6 +602,9 @@
   "importExpired": {
     "message": "Filen er ikke lenger åpen. Velg den på nytt for å gjenopprette."
   },
+  "exportExpired": {
+    "message": "FitShield startet på nytt før den krypterte sikkerhetskopien kunne lagres, så ingenting ble skrevet. Eksporter på nytt."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ble lagt til, og Egne nettsteder ble slått på slik at det blokkeres."
   },

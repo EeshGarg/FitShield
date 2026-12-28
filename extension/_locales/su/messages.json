@@ -818,6 +818,9 @@
   "importExpired": {
     "message": "Koropakna parantos henteu muka deui. Pilih deui pikeun mulihkeun."
   },
+  "exportExpired": {
+    "message": "FitShield dimimitian deui saméméh cadangan anu diénkripsi tiasa disimpen, janten teu aya nu ditulis. Ékspor deui."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ditambahkeun, sarta Loka Khusus diaktipkeun supaya diblokir."
   },

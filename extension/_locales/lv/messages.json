@@ -605,6 +605,9 @@
   "importExpired": {
     "message": "Fails vairs nav atvērts. Lai atjaunotu, izvēlieties to vēlreiz."
   },
+  "exportExpired": {
+    "message": "FitShield tika restartēts, pirms šifrēto dublējumu varēja saglabāt, tāpēc nekas netika ierakstīts. Eksportējiet vēlreiz."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 tika pievienots, un pielāgotās vietnes tika ieslēgtas, lai tas tiktu bloķēts."
   },

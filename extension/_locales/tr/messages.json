@@ -605,6 +605,9 @@
   "importExpired": {
     "message": "Dosya artık açık değil. Geri yüklemek için dosyayı yeniden seçin."
   },
+  "exportExpired": {
+    "message": "Şifrelenmiş yedek kaydedilemeden FitShield yeniden başlatıldı, bu yüzden hiçbir şey yazılmadı. Yeniden dışa aktarın."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 eklendi ve engellenmesi için Özel siteler açıldı."
   },

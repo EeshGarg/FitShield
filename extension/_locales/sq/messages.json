@@ -608,6 +608,9 @@
   "importExpired": {
     "message": "Skedari nuk është më i hapur. Zgjidhe përsëri për ta rikthyer."
   },
+  "exportExpired": {
+    "message": "FitShield u rinis para se të mund të ruhej kopja rezervë e enkriptuar, prandaj nuk u shkrua asgjë. Eksporto përsëri."
+  },
   "quickAddEnabledCategory": {
     "message": "U shtua $1 dhe sajtet e personalizuara u aktivizuan që ai të bllokohet."
   },

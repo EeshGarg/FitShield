@@ -602,6 +602,9 @@
   "importExpired": {
     "message": "Il-fajl m'għadux miftuħ. Erġa' agħżlu biex tirrestawra."
   },
+  "exportExpired": {
+    "message": "FitShield reġa' beda qabel ma setgħet tiġi ssejvjata l-backup kriptata, għalhekk ma nkiteb xejn. Erġa' esporta."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ġie miżjud, u s-siti personalizzati ġew attivati biex jiġi mblukkat."
   },

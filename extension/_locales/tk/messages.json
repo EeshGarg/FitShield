@@ -842,6 +842,9 @@
   "importExpired": {
     "message": "Faýl indi açyk däl. Dikeltmek üçin ony täzeden saýlaň."
   },
+  "exportExpired": {
+    "message": "Şifrlenen ätiýaçlyk nusga ýazdyrylmazdan öň FitShield täzeden işe başlady, şonuň üçin hiç zat ýazylmady. Täzeden eksport ediň."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 goşuldy we ol petiklener ýaly Ýörite sahypalar açyldy."
   },

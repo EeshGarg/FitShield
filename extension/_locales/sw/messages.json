@@ -878,6 +878,9 @@
   "importExpired": {
     "message": "Faili haijafunguliwa tena. Ichague tena ili kurejesha."
   },
+  "exportExpired": {
+    "message": "FitShield ilianza upya kabla nakala ya akiba iliyosimbwa haijahifadhiwa, kwa hivyo hakuna kilichoandikwa. Hamisha tena."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 imeongezwa, na Tovuti Maalum zimewashwa ili izuiwe."
   },

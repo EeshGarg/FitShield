@@ -605,6 +605,9 @@
   "importExpired": {
     "message": "A fájl már nincs megnyitva. A visszaállításhoz válassza ki újra."
   },
+  "exportExpired": {
+    "message": "A FitShield újraindult, mielőtt a titkosított biztonsági mentést el lehetett volna menteni, ezért semmi sem lett kiírva. Exportálja újra."
+  },
   "quickAddEnabledCategory": {
     "message": "A(z) $1 hozzáadva, és az Egyéni webhelyek be lettek kapcsolva, hogy blokkolva legyen."
   },

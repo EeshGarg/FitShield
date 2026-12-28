@@ -866,6 +866,9 @@
   "importExpired": {
     "message": "Fail ini tidak lagi dibuka. Pilihnya semula untuk memulihkan."
   },
+  "exportExpired": {
+    "message": "FitShield dimulakan semula sebelum sandaran tersulit dapat disimpan, jadi tiada apa-apa yang ditulis. Eksport semula."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 telah ditambah, dan Tapak Tersuai dihidupkan supaya ia disekat."
   },

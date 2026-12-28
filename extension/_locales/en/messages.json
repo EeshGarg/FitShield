@@ -2146,6 +2146,10 @@
     "message": "The file is no longer open. Choose it again to restore.",
     "description": "Android: shown when the user leaves the app at the backup passphrase prompt and the opened file is released. The file itself is fine; the user picks it again to restore."
   },
+  "exportExpired": {
+    "message": "FitShield restarted before the encrypted backup could be saved, so nothing was written. Export again.",
+    "description": "Android: shown when FitShield restarts after the passphrase step and before the encrypted backup file could be saved. No file contents were written; the user exports again."
+  },
   "androidFailureCannotOpen": {
     "message": "Couldn’t open that on this device.",
     "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."

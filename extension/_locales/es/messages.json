@@ -683,6 +683,9 @@
   "importExpired": {
     "message": "El archivo ya no está abierto. Vuelve a elegirlo para restaurar."
   },
+  "exportExpired": {
+    "message": "FitShield se reinició antes de que se pudiera guardar la copia de seguridad cifrada, así que no se ha escrito nada. Vuelve a exportar."
+  },
   "quickAddEnabledCategory": {
     "message": "Se añadió $1 y se activaron los sitios personalizados para que quede bloqueado."
   },

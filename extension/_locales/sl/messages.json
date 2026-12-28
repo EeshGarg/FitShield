@@ -608,6 +608,9 @@
   "importExpired": {
     "message": "Datoteka ni več odprta. Za obnovitev jo znova izberite."
   },
+  "exportExpired": {
+    "message": "FitShield se je znova zagnal, preden je bilo mogoče shraniti šifrirano varnostno kopijo, zato ni bilo nič zapisano. Znova izvozite."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 je bil dodan, vključena pa so bila tudi spletna mesta po meri, da bo blokiran."
   },
