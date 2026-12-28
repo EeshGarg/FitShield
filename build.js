@@ -39,6 +39,7 @@
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
+const { packagedFiles } = require("./tools/lib/packaged-files");
 
 const ROOT = __dirname;
 const EXTENSION_DIR = path.join(ROOT, "extension");
@@ -102,6 +103,11 @@ const DIRS = [
   [path.join(DATA_DIR, "blocklists"), "blocklists"],
   [path.join(EXTENSION_DIR, "icons"), "icons"]
 ];
+
+// The one file type each packaged directory holds, by destination. A directory is
+// copied wholesale, and `npm run build` does not run the test suite, so without
+// this an editor or OS leftover present at build time ships in both store zips.
+const DIR_TYPES = { _locales: ".json", blocklists: ".json", icons: ".png" };
 
 // Android-only payload, as package-relative path prefixes. Named here so the
 // exclusion is a checked contract rather than an absence nobody would notice
@@ -247,11 +253,8 @@ function copyInto(stageDir) {
       throw new Error(`Missing required directory: ${path.relative(ROOT, src)}`);
     }
 
-    for (const entry of fs.readdirSync(src, { withFileTypes: true, recursive: true })) {
-      if (entry.isFile()) {
-        const from = path.join(entry.parentPath || entry.path, entry.name);
-        stageFile(from, path.join(stageDir, dest, path.relative(src, from)));
-      }
+    for (const from of packagedFiles(src, DIR_TYPES[dest], dest)) {
+      stageFile(from, path.join(stageDir, dest, path.relative(src, from)));
     }
   }
 

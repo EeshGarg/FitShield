@@ -89,6 +89,7 @@ tools/
     report.js   # Reporter class + CLI runner
     load.js     # paths, loaders, locale dirs, ISO country set,
                 # country→region map, isApexDomain()
+    packaged-files.js # which files of a copied directory may be packaged
     failure-history.js # failure records for `npm test` (run-tests.js)
     test-concurrency.js # file-concurrency choice for `npm test` (pure)
     doc-counts.js # counted figures (audits, test files) shared by the
