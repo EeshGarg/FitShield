@@ -1152,9 +1152,9 @@
     "message": "“$1” está na lista de bloqueio, mas o FitShield não tem acesso ao site, então abriria normalmente."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Nada foi alterado. Somado aos dados antigos mantidos aqui, este backup deixaria o seu próprio backup grande demais para restaurar ($1 KB; o limite é $2 KB)."
+    "message": "Nada foi alterado. Depois de restaurar este backup, o seu próprio backup ficaria grande demais para restaurar ($1 KB; o limite é $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Nada foi alterado. Este backup somado aos dados antigos neste telefone ficaria grande demais para um novo backup."
+    "message": "Nada foi alterado. Depois de restaurar este backup, os seus dados ficariam grandes demais para um novo backup."
   }
 }

@@ -1131,9 +1131,9 @@
     "message": "Nasa blocklist ang “$1”, pero walang access ang FitShield sa site, kaya magbubukas ito nang normal."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Walang binago. Kapag idinagdag sa mas lumang data na nakatago rito, gagawin ng backup na ito na masyadong malaki para maibalik ang sarili mong backup ($1 KB; $2 KB ang limitasyon)."
+    "message": "Walang binago. Pagkatapos ibalik ang backup na ito, magiging masyadong malaki para maibalik ang sarili mong backup ($1 KB; $2 KB ang limitasyon)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Walang binago. Ang backup na ito kasama ang mas lumang data sa teleponong ito ay magiging masyadong malaki para i-backup muli."
+    "message": "Walang binago. Pagkatapos ibalik ang backup na ito, magiging masyadong malaki ang iyong data para i-backup muli."
   }
 }

@@ -885,9 +885,9 @@
     "message": "Tá “$1” ar an liosta blocála, ach níl rochtain ag FitShield ar an suíomh, mar sin d'osclódh sé go hiondúil."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Níor athraíodh aon rud. In éineacht leis na sonraí níos sine a choinnítear anseo, dhéanfadh an cúltaca seo do chúltaca féin rómhór le haischur ($1 KB; is é $2 KB an teorainn)."
+    "message": "Níor athraíodh aon rud. Tar éis an cúltaca seo a aischur, bheadh do chúltaca féin rómhór le haischur ($1 KB; is é $2 KB an teorainn)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Níor athraíodh aon rud. Bheadh an cúltaca seo mar aon leis na sonraí níos sine ar an bhfón seo rómhór le cúltacú arís."
+    "message": "Níor athraíodh aon rud. Tar éis an cúltaca seo a aischur, bheadh do shonraí rómhór le cúltacú arís."
   }
 }

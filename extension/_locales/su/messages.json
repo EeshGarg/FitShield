@@ -1095,9 +1095,9 @@
     "message": "“$1” aya dina daptar blokir, tapi FitShield teu gaduh aksés ka situs éta, jadi bakal muka normal."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Teu aya nu robah. Upami ditambihkeun kana data heubeul anu disimpen di dieu, cadangan ieu bakal ngajantenkeun cadangan anjeun nyalira ageung teuing pikeun dipulihkeun ($1 KB; watesna $2 KB)."
+    "message": "Teu aya nu robah. Saatos cadangan ieu dipulihkeun, cadangan anjeun nyalira bakal ageung teuing pikeun dipulihkeun ($1 KB; watesna $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Teu aya nu robah. Cadangan ieu ditambah data heubeul dina telepon ieu bakal ageung teuing pikeun dicadangkeun deui."
+    "message": "Teu aya nu robah. Saatos cadangan ieu dipulihkeun, data anjeun bakal ageung teuing pikeun dicadangkeun deui."
   }
 }

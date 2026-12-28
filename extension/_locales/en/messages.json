@@ -2682,11 +2682,11 @@
     "description": "Diagnostics domain check result when the site is on the blocklist but the browser has not given FitShield access to it. $1 is the domain."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Nothing was changed. Added to the older data kept here, this backup would make your own backup too large to restore ($1 KB; the limit is $2 KB).",
-    "description": "Settings restore error in the extension. $1 is the size in KB, $2 the limit in KB. KB is the unit symbol."
+    "message": "Nothing was changed. After restoring this backup, your own backup would be too large to restore ($1 KB; the limit is $2 KB).",
+    "description": "Settings restore error in the extension: the restore is refused because the backup made afterwards would be too large to restore. $1 is that size in KB, $2 the limit in KB. KB is the unit symbol."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Nothing was changed. This backup plus the older data on this phone would be too large to back up again.",
-    "description": "Android: restore error shown when importing this backup would leave more data than can be backed up again."
+    "message": "Nothing was changed. After restoring this backup, your data would be too large to back up again.",
+    "description": "Android: restore error shown when, after restoring this backup, the data would be too large to back up again."
   }
 }

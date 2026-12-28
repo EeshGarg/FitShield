@@ -885,9 +885,9 @@
     "message": "Mae “$1” ar y rhestr flocio, ond nid oes gan FitShield fynediad at y wefan, felly byddai'n agor yn arferol."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Ni newidiwyd dim. O'i ychwanegu at y data hŷn a gedwir yma, byddai'r copi wrth gefn hwn yn gwneud eich copi eich hun yn rhy fawr i'w adfer ($1 KB; y terfyn yw $2 KB)."
+    "message": "Ni newidiwyd dim. Ar ôl adfer y copi wrth gefn hwn, byddai eich copi wrth gefn eich hun yn rhy fawr i'w adfer ($1 KB; y terfyn yw $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Ni newidiwyd dim. Byddai'r copi wrth gefn hwn ynghyd â'r data hŷn ar y ffôn hwn yn rhy fawr i wneud copi wrth gefn ohono eto."
+    "message": "Ni newidiwyd dim. Ar ôl adfer y copi wrth gefn hwn, byddai eich data yn rhy fawr i wneud copi wrth gefn ohono eto."
   }
 }

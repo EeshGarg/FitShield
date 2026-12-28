@@ -885,9 +885,9 @@
     "message": "„$1“ er á lokunarlistanum, en FitShield hefur ekki aðgang að vefsvæðinu, svo það myndi opnast venjulega."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Engu var breytt. Ásamt eldri gögnunum sem eru geymd hér myndi þetta öryggisafrit gera þitt eigið öryggisafrit of stórt til að endurheimta ($1 KB; hámarkið er $2 KB)."
+    "message": "Engu var breytt. Eftir að þetta öryggisafrit væri endurheimt yrði þitt eigið öryggisafrit of stórt til að endurheimta ($1 KB; hámarkið er $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Engu var breytt. Þetta öryggisafrit ásamt eldri gögnunum á þessum síma yrði of stórt til að afrita aftur."
+    "message": "Engu var breytt. Eftir að þetta öryggisafrit væri endurheimt yrðu gögnin þín of stór til að afrita aftur."
   }
 }

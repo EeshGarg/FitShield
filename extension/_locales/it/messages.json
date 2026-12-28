@@ -885,9 +885,9 @@
     "message": "«$1» è nell'elenco di blocco, ma FitShield non ha accesso al sito, quindi si aprirebbe normalmente."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Non è stato modificato nulla. Aggiunto ai dati meno recenti conservati qui, questo backup renderebbe il tuo backup troppo grande per essere ripristinato ($1 KB; il limite è $2 KB)."
+    "message": "Non è stato modificato nulla. Dopo il ripristino di questo backup, il tuo backup sarebbe troppo grande per essere ripristinato ($1 KB; il limite è $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Non è stato modificato nulla. Questo backup più i dati meno recenti su questo telefono sarebbero troppo grandi per un nuovo backup."
+    "message": "Non è stato modificato nulla. Dopo il ripristino di questo backup, i tuoi dati sarebbero troppo grandi per un nuovo backup."
   }
 }

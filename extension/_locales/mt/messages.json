@@ -885,9 +885,9 @@
     "message": "“$1” hija fuq il-lista tal-blokk, iżda FitShield m'għandux aċċess għas-sit, għalhekk tinfetaħ normalment."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Ma nbidel xejn. Miżjud mad-data eqdem miżmuma hawn, dan il-backup jagħmel il-backup tiegħek stess kbir wisq biex jiġi rrestawrat ($1 KB; il-limitu huwa $2 KB)."
+    "message": "Ma nbidel xejn. Wara li jiġi rrestawrat dan il-backup, il-backup tiegħek stess ikun kbir wisq biex jiġi rrestawrat ($1 KB; il-limitu huwa $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Ma nbidel xejn. Dan il-backup flimkien mad-data eqdem fuq dan it-telefown ikun kbir wisq biex jerġa' jsir backup tiegħu."
+    "message": "Ma nbidel xejn. Wara li jiġi rrestawrat dan il-backup, id-data tiegħek tkun kbira wisq biex jerġa' jsir backup tagħha."
   }
 }

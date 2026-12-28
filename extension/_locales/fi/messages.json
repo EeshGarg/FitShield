@@ -885,9 +885,9 @@
     "message": "”$1” on estolistalla, mutta FitShieldillä ei ole sivuston käyttöoikeutta, joten se avautuisi normaalisti."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Mitään ei muutettu. Yhdessä täällä säilytettävien vanhempien tietojen kanssa tämä varmuuskopio tekisi omasta varmuuskopiostasi liian suuren palautettavaksi ($1 kt; raja on $2 kt)."
+    "message": "Mitään ei muutettu. Tämän varmuuskopion palauttamisen jälkeen oma varmuuskopiosi olisi liian suuri palautettavaksi ($1 kt; raja on $2 kt)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Mitään ei muutettu. Tämä varmuuskopio ja tämän puhelimen vanhemmat tiedot olisivat yhdessä liian suuret varmuuskopioitaviksi uudelleen."
+    "message": "Mitään ei muutettu. Tämän varmuuskopion palauttamisen jälkeen tietosi olisivat liian suuret varmuuskopioitaviksi uudelleen."
   }
 }

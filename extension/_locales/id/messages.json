@@ -1140,9 +1140,9 @@
     "message": "“$1” ada di daftar blokir, tetapi FitShield tidak memiliki akses ke situs itu, jadi situs itu akan terbuka seperti biasa."
   },
   "backupErrorTooLargeAfterMerge": {
-    "message": "Tidak ada yang diubah. Jika ditambahkan ke data lama yang disimpan di sini, cadangan ini akan membuat cadangan Anda sendiri terlalu besar untuk dipulihkan ($1 KB; batasnya $2 KB)."
+    "message": "Tidak ada yang diubah. Setelah cadangan ini dipulihkan, cadangan Anda sendiri akan terlalu besar untuk dipulihkan ($1 KB; batasnya $2 KB)."
   },
   "androidFailureTooLargeAfterMerge": {
-    "message": "Tidak ada yang diubah. Cadangan ini ditambah data lama di ponsel ini akan terlalu besar untuk dicadangkan lagi."
+    "message": "Tidak ada yang diubah. Setelah cadangan ini dipulihkan, data Anda akan terlalu besar untuk dicadangkan lagi."
   }
 }
