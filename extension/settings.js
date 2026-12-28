@@ -517,6 +517,18 @@ function createSiteRow(site, category) {
     controls.appendChild(removeButton);
   }
 
+  // A saved public suffix stays switchable and removable but no rule is built
+  // for it, so the row and both of its controls have to say so.
+  if (site.tooBroad) {
+    row.className = "site-item not-blocking";
+    const note = document.createElement("div");
+    note.className = "site-note";
+    note.id = `tooBroad-${site.domain}`;
+    note.textContent = tOr("customSiteTooBroad", "Too broad, not blocked. This is a whole domain ending; remove it and add a specific site.");
+    meta.appendChild(note);
+    [input, ...controls.querySelectorAll("button")].forEach((control) => control.setAttribute("aria-describedby", note.id));
+  }
+
   row.append(meta, controls);
   return row;
 }
@@ -803,7 +815,7 @@ async function buildLocalBlockState() {
   // a profile still holding the historical `string[]` showed no custom sites at
   // all on this fallback path — and it normalized nothing, so the offline list
   // could disagree with the worker's about the very same stored value.
-  const customSites = core.normalizeCustomSites(stored.customSites);
+  const customSites = core.normalizeCustomSites(stored.customSites, true);
 
   return {
     ok: true,
@@ -1158,18 +1170,6 @@ fastFoodList.addEventListener("change", async (event) => {
 
   await saveBrandToggle("disabledFastFoodSiteKeys", input.dataset.key, input.checked);
 });
-
-// The custom list is rebuilt from STORAGE inside each handler, never from the
-// snapshot of the last render: the popup's quick add (or a second Settings tab)
-// writes it directly, and building from a stale snapshot would erase that site.
-async function readStoredCustomSites() {
-  try {
-    const stored = await chrome.storage.local.get(["customSites"]);
-    return core.normalizeCustomSites(stored.customSites);
-  } catch (error) {
-    return latestBlockState?.customSites || [];
-  }
-}
 
 let addingCustomSite = false;
 

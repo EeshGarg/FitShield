@@ -373,7 +373,8 @@ function countEnabled(sites) {
   let count = 0;
 
   for (let index = 0; index < sites.length; index += 1) {
-    if (sites[index] && sites[index].enabled) {
+    // A tooBroad entry (a saved public suffix) is switched on but blocks nothing.
+    if (sites[index] && sites[index].enabled && !sites[index].tooBroad) {
       count += 1;
     }
   }

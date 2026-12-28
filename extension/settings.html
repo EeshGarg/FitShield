@@ -869,6 +869,16 @@
       word-break: break-all;
     }
 
+    .site-note {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Switched on but blocking nothing: no accent track. */
+    .site-item.not-blocking input:checked + .slider {
+      background: #64748b;
+    }
+
     .custom-row {
       display: grid;
       grid-template-columns: 1fr auto;
