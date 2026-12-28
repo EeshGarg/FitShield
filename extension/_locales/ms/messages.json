@@ -1126,5 +1126,26 @@
   },
   "importNothingRestored": {
     "message": "Tiada apa-apa dalam fail ini dapat dipulihkan, jadi tetapan semasa anda tidak diubah."
+  },
+  "hostAccessOff": {
+    "message": "FitShield tidak mempunyai akses kepada semua tapak, jadi ia tidak dapat menyekat dengan pasti."
+  },
+  "hostAccessTurnOn": {
+    "message": "Hidupkan akses tapak"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield masih tidak mempunyai akses kepada semua tapak. Tiada apa-apa yang diubah."
+  },
+  "diagHostAccessOff": {
+    "message": "Akses tapak: bukan semua tapak"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” berada dalam senarai sekatan, tetapi FitShield tidak mempunyai akses kepada tapak itu, jadi ia akan dibuka seperti biasa."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Tiada apa-apa yang diubah. Jika ditambah kepada data lama yang disimpan di sini, sandaran ini akan menjadikan sandaran anda sendiri terlalu besar untuk dipulihkan ($1 KB; hadnya $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Tiada apa-apa yang diubah. Sandaran ini serta data lama pada telefon ini akan menjadi terlalu besar untuk disandarkan semula."
   }
 }

@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Iz te datoteke ni bilo mogoče ničesar obnoviti, zato vaše trenutne nastavitve niso bile spremenjene."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nima dostopa do vseh spletnih mest, zato ne more zanesljivo blokirati."
+  },
+  "hostAccessTurnOn": {
+    "message": "Vklopi dostop do spletnih mest"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield še vedno nima dostopa do vseh spletnih mest. Nič ni bilo spremenjeno."
+  },
+  "diagHostAccessOff": {
+    "message": "Dostop do spletnih mest: ne vsa spletna mesta"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "»$1« je na seznamu blokiranja, vendar FitShield nima dostopa do tega spletnega mesta, zato bi se odprl običajno."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nič ni bilo spremenjeno. Skupaj s starejšimi podatki, ki se hranijo tukaj, bi bila zaradi te varnostne kopije vaša lastna kopija prevelika za obnovitev ($1 KB; omejitev je $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nič ni bilo spremenjeno. Ta varnostna kopija skupaj s starejšimi podatki v tem telefonu bi bila prevelika za ponovno varnostno kopiranje."
   }
 }

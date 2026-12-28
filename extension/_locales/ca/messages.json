@@ -865,5 +865,26 @@
   },
   "importNothingRestored": {
     "message": "No s’ha pogut restaurar res d’aquest fitxer, així que la configuració actual no s’ha canviat."
+  },
+  "hostAccessOff": {
+    "message": "FitShield no té accés a tots els llocs, així que no pot bloquejar de manera fiable."
+  },
+  "hostAccessTurnOn": {
+    "message": "Activa l'accés als llocs"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield continua sense accés a tots els llocs. No s'ha canviat res."
+  },
+  "diagHostAccessOff": {
+    "message": "Accés als llocs: no a tots els llocs"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "«$1» és a la llista de bloqueig, però FitShield no té accés al lloc, així que s'obriria amb normalitat."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "No s'ha canviat res. Sumada a les dades antigues que es conserven aquí, aquesta còpia de seguretat faria que la vostra pròpia còpia fos massa gran per restaurar-la ($1 KB; el límit és $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "No s'ha canviat res. Aquesta còpia de seguretat més les dades antigues d'aquest telèfon serien massa grans per tornar-ne a fer una còpia."
   }
 }

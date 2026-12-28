@@ -943,5 +943,26 @@
   },
   "importNothingRestored": {
     "message": "이 파일에서 복원할 수 있는 항목이 없어 현재 설정은 변경되지 않았습니다."
+  },
+  "hostAccessOff": {
+    "message": "FitShield에 모든 사이트에 대한 액세스 권한이 없어 안정적으로 차단할 수 없습니다."
+  },
+  "hostAccessTurnOn": {
+    "message": "사이트 액세스 켜기"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield에 아직 모든 사이트에 대한 액세스 권한이 없습니다. 아무것도 변경되지 않았습니다."
+  },
+  "diagHostAccessOff": {
+    "message": "사이트 액세스: 일부 사이트만"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1”은(는) 차단 목록에 있지만 FitShield에 이 사이트에 대한 액세스 권한이 없으므로 정상적으로 열립니다."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "아무것도 변경되지 않았습니다. 여기에 보관된 이전 데이터에 더하면 이 백업 때문에 내 백업이 너무 커져 복원할 수 없게 됩니다($1KB, 한도 $2KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "아무것도 변경되지 않았습니다. 이 백업과 이 휴대전화의 이전 데이터를 합치면 너무 커서 다시 백업할 수 없습니다."
   }
 }

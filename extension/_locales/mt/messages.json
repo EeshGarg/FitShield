@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Xejn minn dan il-fajl ma seta' jiġi rrestawrat, għalhekk l-issettjar attwali tiegħek ma nbidilx."
+  },
+  "hostAccessOff": {
+    "message": "FitShield m'għandux aċċess għas-siti kollha, għalhekk ma jistax jimblokka b'mod affidabbli."
+  },
+  "hostAccessTurnOn": {
+    "message": "Ixgħel l-aċċess għas-siti"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield għad m'għandux aċċess għas-siti kollha. Ma nbidel xejn."
+  },
+  "diagHostAccessOff": {
+    "message": "Aċċess għas-siti: mhux is-siti kollha"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” hija fuq il-lista tal-blokk, iżda FitShield m'għandux aċċess għas-sit, għalhekk tinfetaħ normalment."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ma nbidel xejn. Miżjud mad-data eqdem miżmuma hawn, dan il-backup jagħmel il-backup tiegħek stess kbir wisq biex jiġi rrestawrat ($1 KB; il-limitu huwa $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ma nbidel xejn. Dan il-backup flimkien mad-data eqdem fuq dan it-telefown ikun kbir wisq biex jerġa' jsir backup tiegħu."
   }
 }

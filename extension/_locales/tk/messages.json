@@ -1102,5 +1102,26 @@
   },
   "importNothingRestored": {
     "message": "Bu faýldan hiç zat dikeldilip bilinmedi, şonuň üçin häzirki sazlamalaryňyz üýtgedilmedi."
+  },
+  "hostAccessOff": {
+    "message": "FitShield-iň ähli sahypalara girişi ýok, şonuň üçin ol ygtybarly bloklap bilmeýär."
+  },
+  "hostAccessTurnOn": {
+    "message": "Sahypalara girişi açyň"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield-iň henizem ähli sahypalara girişi ýok. Hiç zat üýtgedilmedi."
+  },
+  "diagHostAccessOff": {
+    "message": "Sahypalara giriş: ähli sahypalar däl"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” böwet sanawynda, ýöne FitShield-iň bu sahypa girişi ýok, şonuň üçin ol adaty açylardy."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Hiç zat üýtgedilmedi. Bu ýerde saklanýan köne maglumatlara goşulanda, bu ätiýaçlyk nusga öz ätiýaçlyk nusgaňyzy dikeltmek üçin örän uly ederdi ($1 KB; çäk $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Hiç zat üýtgedilmedi. Bu ätiýaçlyk nusga we şu telefondaky köne maglumatlar bilelikde gaýtadan ätiýaçlyk nusgasyny almak üçin örän uly bolardy."
   }
 }

@@ -865,5 +865,26 @@
   },
   "importNothingRestored": {
     "message": "Bu dosyadan hiçbir şey geri yüklenemedi, bu yüzden mevcut ayarlarınız değiştirilmedi."
+  },
+  "hostAccessOff": {
+    "message": "FitShield'in tüm sitelere erişimi yok, bu yüzden güvenilir şekilde engelleyemiyor."
+  },
+  "hostAccessTurnOn": {
+    "message": "Site erişimini aç"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield'in hâlâ tüm sitelere erişimi yok. Hiçbir şey değiştirilmedi."
+  },
+  "diagHostAccessOff": {
+    "message": "Site erişimi: tüm siteler değil"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” engelleme listesinde, ancak FitShield'in siteye erişimi yok, bu yüzden normal şekilde açılırdı."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Hiçbir şey değiştirilmedi. Burada tutulan eski verilere eklendiğinde bu yedek, kendi yedeğinizi geri yüklenemeyecek kadar büyütürdü ($1 KB; sınır $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Hiçbir şey değiştirilmedi. Bu yedek, bu telefondaki eski verilerle birlikte yeniden yedeklenemeyecek kadar büyük olurdu."
   }
 }

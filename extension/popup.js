@@ -243,11 +243,10 @@ function formatScheduleText(start, end) {
   const [startHour, startMinute] = start.split(":").map(Number);
   const [endHour, endMinute] = end.split(":").map(Number);
 
-  const startDate = new Date();
-  startDate.setHours(startHour, startMinute, 0, 0);
-
-  const endDate = new Date();
-  endDate.setHours(endHour, endMinute, 0, 0);
+  // A fixed date with no DST change: on a spring-forward day "today" has no
+  // 02:30, and the saved time would be shown as 03:30.
+  const startDate = new Date(2000, 0, 1, startHour, startMinute);
+  const endDate = new Date(2000, 0, 1, endHour, endMinute);
 
   return t("scheduleRange", [
     clockText(startDate),
@@ -517,6 +516,14 @@ function getStatusMessage(state) {
     return t("statusInactive");
   }
 
+  // Without access to all websites, "Shield up" and "Everything else is still
+  // blocked" are untrue. Only a running pass is still worth a sentence; "" hides
+  // the line and leaves the site-access warning to speak.
+  if (state.hostAccess === false) {
+    const until = Math.max(Number(bypassUntil) || 0, ...passes.map((pass) => Number(pass.expiresAt) || 0));
+    return until > now ? t("statusBypassActive", [formatTimeRemaining(until - now)]) : "";
+  }
+
   if (activeSiteCount === 0) {
     return t("statusAllDisabled");
   }
@@ -624,6 +631,74 @@ function renderPassControls(state) {
   button.hidden = !(state && state.enabled && activePassesOf(state, Date.now()).length > 0);
 }
 
+// ---------------------------------------------------------------------------
+// Site access
+// ---------------------------------------------------------------------------
+
+const hostAccessWarning = document.getElementById("hostAccessWarning");
+const hostAccessMessage = document.getElementById("hostAccessMessage");
+const hostAccessNote = document.getElementById("hostAccessNote");
+const hostAccessButton = document.getElementById("hostAccessTurnOn");
+
+/**
+ * Only an explicit `false` from the worker warns; `null` means unknown.
+ * It means "not all websites": access may be gone, or limited to some sites, so
+ * nothing here may claim that nothing is blocked either. What the status line
+ * says meanwhile is decided in getStatusMessage().
+ */
+function renderHostAccess(state) {
+  if (!hostAccessWarning) {
+    return;
+  }
+
+  if (state.hostAccess !== false) {
+    hostAccessWarning.hidden = true;
+    hostAccessMessage.textContent = "";
+    hostAccessNote.textContent = "";
+    return;
+  }
+
+  // Unhidden before it is written, so the live region announces the change.
+  hostAccessWarning.hidden = false;
+  const message = tOr("hostAccessOff", "FitShield doesn't have access to all websites, so it can't block reliably.");
+  if (hostAccessMessage.textContent !== message) {
+    hostAccessMessage.textContent = message;
+  }
+  hostAccessButton.textContent = tOr("hostAccessTurnOn", "Turn on site access");
+  if (hostAccessNote.textContent) {
+    hostAccessNote.textContent = tOr("hostAccessRefused", "FitShield still doesn't have access to all websites. Nothing was changed.");
+  }
+}
+
+async function turnOnSiteAccess() {
+  // Cleared first so a second refusal is announced again.
+  hostAccessNote.textContent = "";
+  let granted = false;
+
+  try {
+    // Called before any await: the browser only allows this from the click itself.
+    granted = await chrome.permissions.request({ origins: ["<all_urls>"] });
+  } catch (error) {
+    console.error("Failed to request site access:", error);
+  }
+
+  if (!granted) {
+    hostAccessNote.textContent = tOr("hostAccessRefused", "FitShield still doesn't have access to all websites. Nothing was changed.");
+    return;
+  }
+
+  await loadState();
+
+  // The button that had focus is gone with the warning.
+  if (hostAccessWarning.hidden) {
+    toggle.focus();
+  }
+}
+
+if (hostAccessButton) {
+  hostAccessButton.addEventListener("click", turnOnSiteAccess);
+}
+
 // Set by updateUI so a new state always re-renders, and by the ticker so an
 // unchanged sentence is not rewritten. Not a cache of the state — a cache of
 // the STRING, which is the only thing the DOM cares about.
@@ -688,6 +763,14 @@ function refreshStatusOnly(force) {
 
   lastStatusText = text;
   status.textContent = text;
+  status.hidden = text === "";
+  // The warning describes the master switch too while it is showing.
+  toggle.setAttribute(
+    "aria-describedby",
+    latestState.hostAccess === false && latestState.enabled
+      ? (text ? "hostAccessMessage status" : "hostAccessMessage")
+      : "status"
+  );
   renderPassControls(latestState);
 }
 
@@ -1157,7 +1240,9 @@ function updateUI(rawState) {
 
   scheduleSummary.textContent = describeSimpleSchedule(schedule, scheduleEnabled, scheduleStart, scheduleEnd);
 
-  card.classList.toggle("glow", enabled && activeSiteCount > 0 && (scheduleActive || !scheduleEnabled) && !bypassActive);
+  renderHostAccess(state);
+
+  card.classList.toggle("glow", state.hostAccess !== false && enabled && activeSiteCount > 0 && (scheduleActive || !scheduleEnabled) && !bypassActive);
 
   renderRecap(state);
   renderPassControls(state);
@@ -1405,7 +1490,8 @@ async function quickAddSite() {
     quickAddInput.value = "";
 
     let message;
-    if (!wasEnabled) {
+    // "so it is blocked" cannot be promised without access to all websites.
+    if (!wasEnabled && !(latestState && latestState.hostAccess === false)) {
       message = tOr(
         "quickAddEnabledCategory",
         `${record.domain} was added, and Custom sites was turned on so it is blocked.`,

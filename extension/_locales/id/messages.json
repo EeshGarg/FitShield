@@ -1123,5 +1123,26 @@
   },
   "importNothingRestored": {
     "message": "Tidak ada yang dapat dipulihkan dari file ini, jadi pengaturan Anda saat ini tidak diubah."
+  },
+  "hostAccessOff": {
+    "message": "FitShield tidak memiliki akses ke semua situs, jadi tidak dapat memblokir secara andal."
+  },
+  "hostAccessTurnOn": {
+    "message": "Aktifkan akses situs"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield masih tidak memiliki akses ke semua situs. Tidak ada yang diubah."
+  },
+  "diagHostAccessOff": {
+    "message": "Akses situs: tidak semua situs"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” ada di daftar blokir, tetapi FitShield tidak memiliki akses ke situs itu, jadi situs itu akan terbuka seperti biasa."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Tidak ada yang diubah. Jika ditambahkan ke data lama yang disimpan di sini, cadangan ini akan membuat cadangan Anda sendiri terlalu besar untuk dipulihkan ($1 KB; batasnya $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Tidak ada yang diubah. Cadangan ini ditambah data lama di ponsel ini akan terlalu besar untuk dicadangkan lagi."
   }
 }

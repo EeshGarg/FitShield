@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Asgjë në këtë skedar nuk mund të rikthehej, prandaj cilësimet tuaja aktuale nuk u ndryshuan."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nuk ka qasje te të gjitha faqet, prandaj nuk mund të bllokojë në mënyrë të besueshme."
+  },
+  "hostAccessTurnOn": {
+    "message": "Aktivizo qasjen te faqet"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield ende nuk ka qasje te të gjitha faqet. Asgjë nuk u ndryshua."
+  },
+  "diagHostAccessOff": {
+    "message": "Qasja te faqet: jo te të gjitha faqet"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” është në listën e bllokimit, por FitShield nuk ka qasje te faqja, kështu që do të hapej normalisht."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Asgjë nuk u ndryshua. Po t'u shtohet të dhënave më të vjetra që mbahen këtu, kjo kopje rezervë do ta bënte kopjen tuaj shumë të madhe për t'u rikthyer ($1 KB; kufiri është $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Asgjë nuk u ndryshua. Kjo kopje rezervë së bashku me të dhënat më të vjetra në këtë telefon do të ishte shumë e madhe për t'u kopjuar sërish."
   }
 }

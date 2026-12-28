@@ -865,5 +865,26 @@
   },
   "importNothingRestored": {
     "message": "Ebből a fájlból semmit sem sikerült visszaállítani, ezért a jelenlegi beállításai nem változtak."
+  },
+  "hostAccessOff": {
+    "message": "A FitShield nem fér hozzá minden webhelyhez, ezért nem tud megbízhatóan blokkolni."
+  },
+  "hostAccessTurnOn": {
+    "message": "Webhely-hozzáférés bekapcsolása"
+  },
+  "hostAccessRefused": {
+    "message": "A FitShield továbbra sem fér hozzá minden webhelyhez. Semmi sem változott."
+  },
+  "diagHostAccessOff": {
+    "message": "Webhely-hozzáférés: nem minden webhely"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1” rajta van a blokkolólistán, de a FitShield nem fér hozzá a webhelyhez, ezért normálisan megnyílna."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Semmi sem változott. Az itt őrzött régebbi adatokkal együtt ez a biztonsági mentés a saját mentését túl naggyá tenné a visszaállításhoz ($1 KB; a korlát $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Semmi sem változott. Ez a biztonsági mentés a telefonon lévő régebbi adatokkal együtt túl nagy lenne ahhoz, hogy újra menteni lehessen."
   }
 }

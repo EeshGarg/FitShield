@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Níorbh fhéidir aon rud sa chomhad seo a aischur, mar sin níor athraíodh do shocruithe reatha."
+  },
+  "hostAccessOff": {
+    "message": "Níl rochtain ag FitShield ar gach suíomh, mar sin ní féidir leis blocáil go hiontaofa."
+  },
+  "hostAccessTurnOn": {
+    "message": "Cas air rochtain ar shuímh"
+  },
+  "hostAccessRefused": {
+    "message": "Níl rochtain ag FitShield ar gach suíomh go fóill. Níor athraíodh aon rud."
+  },
+  "diagHostAccessOff": {
+    "message": "Rochtain ar shuímh: ní gach suíomh"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "Tá “$1” ar an liosta blocála, ach níl rochtain ag FitShield ar an suíomh, mar sin d'osclódh sé go hiondúil."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Níor athraíodh aon rud. In éineacht leis na sonraí níos sine a choinnítear anseo, dhéanfadh an cúltaca seo do chúltaca féin rómhór le haischur ($1 KB; is é $2 KB an teorainn)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Níor athraíodh aon rud. Bheadh an cúltaca seo mar aon leis na sonraí níos sine ar an bhfón seo rómhór le cúltacú arís."
   }
 }

@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Nimic din acest fișier nu a putut fi restaurat, așa că setările tale actuale nu au fost modificate."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nu are acces la toate site-urile, așa că nu poate bloca în mod fiabil."
+  },
+  "hostAccessTurnOn": {
+    "message": "Activează accesul la site-uri"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield încă nu are acces la toate site-urile. Nu s-a modificat nimic."
+  },
+  "diagHostAccessOff": {
+    "message": "Acces la site-uri: nu toate site-urile"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1” se află în lista de blocare, dar FitShield nu are acces la site, așa că s-ar deschide normal."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nu s-a modificat nimic. Adăugată la datele mai vechi păstrate aici, această copie de rezervă ar face ca propria ta copie să fie prea mare pentru a fi restaurată ($1 KB; limita este $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nu s-a modificat nimic. Această copie de rezervă împreună cu datele mai vechi de pe acest telefon ar fi prea mare pentru a fi salvată din nou."
   }
 }

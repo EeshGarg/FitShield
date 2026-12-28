@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Ekkert í þessari skrá var hægt að endurheimta, svo núverandi stillingum þínum var ekki breytt."
+  },
+  "hostAccessOff": {
+    "message": "FitShield hefur ekki aðgang að öllum vefsvæðum og getur því ekki lokað á áreiðanlegan hátt."
+  },
+  "hostAccessTurnOn": {
+    "message": "Kveikja á aðgangi að vefsvæðum"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield hefur enn ekki aðgang að öllum vefsvæðum. Engu var breytt."
+  },
+  "diagHostAccessOff": {
+    "message": "Aðgangur að vefsvæðum: ekki öll vefsvæði"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ er á lokunarlistanum, en FitShield hefur ekki aðgang að vefsvæðinu, svo það myndi opnast venjulega."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Engu var breytt. Ásamt eldri gögnunum sem eru geymd hér myndi þetta öryggisafrit gera þitt eigið öryggisafrit of stórt til að endurheimta ($1 KB; hámarkið er $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Engu var breytt. Þetta öryggisafrit ásamt eldri gögnunum á þessum síma yrði of stórt til að afrita aftur."
   }
 }

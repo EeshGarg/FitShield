@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Inget i den här filen kunde återställas, så dina nuvarande inställningar ändrades inte."
+  },
+  "hostAccessOff": {
+    "message": "FitShield har inte åtkomst till alla webbplatser och kan därför inte blockera tillförlitligt."
+  },
+  "hostAccessTurnOn": {
+    "message": "Slå på webbplatsåtkomst"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield har fortfarande inte åtkomst till alla webbplatser. Inget har ändrats."
+  },
+  "diagHostAccessOff": {
+    "message": "Webbplatsåtkomst: inte alla webbplatser"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "”$1” finns på blocklistan, men FitShield har inte åtkomst till webbplatsen, så den skulle öppnas som vanligt."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Inget har ändrats. Tillsammans med de äldre data som sparas här skulle den här säkerhetskopian göra din egen säkerhetskopia för stor att återställa ($1 kB; gränsen är $2 kB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Inget har ändrats. Den här säkerhetskopian plus de äldre data på den här telefonen skulle bli för stor att säkerhetskopiera igen."
   }
 }

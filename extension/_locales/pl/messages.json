@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Nie udało się niczego przywrócić z tego pliku, więc obecne ustawienia nie zostały zmienione."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nie ma dostępu do wszystkich witryn, więc nie może niezawodnie blokować."
+  },
+  "hostAccessTurnOn": {
+    "message": "Włącz dostęp do witryn"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield nadal nie ma dostępu do wszystkich witryn. Nic nie zostało zmienione."
+  },
+  "diagHostAccessOff": {
+    "message": "Dostęp do witryn: nie wszystkie witryny"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "Strona „$1” jest na liście blokowania, ale FitShield nie ma do niej dostępu, więc otworzyłaby się normalnie."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nic nie zostało zmienione. Po dodaniu do przechowywanych tu starszych danych ta kopia zapasowa sprawiłaby, że Twoja własna kopia byłaby zbyt duża do przywrócenia ($1 KB; limit to $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nic nie zostało zmienione. Ta kopia zapasowa razem ze starszymi danymi w tym telefonie byłaby zbyt duża, aby ponownie utworzyć kopię zapasową."
   }
 }

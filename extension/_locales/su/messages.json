@@ -1078,5 +1078,26 @@
   },
   "importNothingRestored": {
     "message": "Teu aya nu tiasa dipulihkeun tina berkas ieu, janten setélan anjeun ayeuna teu dirobih."
+  },
+  "hostAccessOff": {
+    "message": "FitShield teu gaduh aksés ka sadaya situs, janten teu tiasa meungpeuk kalayan tiasa diandelkeun."
+  },
+  "hostAccessTurnOn": {
+    "message": "Hurungkeun aksés situs"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield masih teu gaduh aksés ka sadaya situs. Teu aya nu robah."
+  },
+  "diagHostAccessOff": {
+    "message": "Aksés situs: teu sadaya situs"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” aya dina daptar blokir, tapi FitShield teu gaduh aksés ka situs éta, jadi bakal muka normal."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Teu aya nu robah. Upami ditambihkeun kana data heubeul anu disimpen di dieu, cadangan ieu bakal ngajantenkeun cadangan anjeun nyalira ageung teuing pikeun dipulihkeun ($1 KB; watesna $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Teu aya nu robah. Cadangan ieu ditambah data heubeul dina telepon ieu bakal ageung teuing pikeun dicadangkeun deui."
   }
 }

@@ -865,5 +865,26 @@
   },
   "importNothingRestored": {
     "message": "Iš šio failo nepavyko nieko atkurti, todėl dabartiniai jūsų nustatymai nepakeisti."
+  },
+  "hostAccessOff": {
+    "message": "„FitShield“ neturi prieigos prie visų svetainių, todėl negali patikimai blokuoti."
+  },
+  "hostAccessTurnOn": {
+    "message": "Įjungti prieigą prie svetainių"
+  },
+  "hostAccessRefused": {
+    "message": "„FitShield“ vis dar neturi prieigos prie visų svetainių. Niekas nepakeista."
+  },
+  "diagHostAccessOff": {
+    "message": "Prieiga prie svetainių: ne visos svetainės"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ yra blokavimo sąraše, bet „FitShield“ neturi prieigos prie šios svetainės, todėl ji atsivertų įprastai."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Niekas nepakeista. Kartu su čia saugomais senesniais duomenimis dėl šios atsarginės kopijos jūsų pačių kopija taptų per didelė atkurti ($1 KB; riba – $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Niekas nepakeista. Ši atsarginė kopija kartu su senesniais šio telefono duomenimis būtų per didelė, kad būtų galima vėl sukurti atsarginę kopiją."
   }
 }

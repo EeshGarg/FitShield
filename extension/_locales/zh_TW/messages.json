@@ -937,5 +937,26 @@
   },
   "importNothingRestored": {
     "message": "無法從此檔案還原任何內容，因此您目前的設定未變更。"
+  },
+  "hostAccessOff": {
+    "message": "FitShield 沒有所有網站的存取權，因此無法可靠地封鎖。"
+  },
+  "hostAccessTurnOn": {
+    "message": "開啟網站存取權"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield 仍然沒有所有網站的存取權。未變更任何內容。"
+  },
+  "diagHostAccessOff": {
+    "message": "網站存取權：並非所有網站"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "「$1」在封鎖清單中，但 FitShield 沒有該網站的存取權，因此會正常開啟。"
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "未變更任何內容。加上此處保留的舊資料後，這份備份會使您自己的備份過大而無法還原（$1 KB；上限為 $2 KB）。"
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "未變更任何內容。這份備份加上這支手機上的舊資料會過大，無法再次備份。"
   }
 }

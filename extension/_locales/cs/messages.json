@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Z tohoto souboru se nepodařilo nic obnovit, proto se vaše současná nastavení nezměnila."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nemá přístup ke všem webům, takže nemůže spolehlivě blokovat."
+  },
+  "hostAccessTurnOn": {
+    "message": "Zapnout přístup k webům"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield stále nemá přístup ke všem webům. Nic se nezměnilo."
+  },
+  "diagHostAccessOff": {
+    "message": "Přístup k webům: ne všechny weby"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "Web „$1“ je v seznamu blokování, ale FitShield k němu nemá přístup, takže by se otevřel normálně."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nic se nezměnilo. Spolu se staršími daty, která se tu uchovávají, by tato záloha způsobila, že by vaše vlastní záloha byla pro obnovení příliš velká ($1 KB; maximum je $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nic se nezměnilo. Tato záloha spolu se staršími daty v tomto telefonu by byla příliš velká na další zálohování."
   }
 }

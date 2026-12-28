@@ -1138,5 +1138,26 @@
   },
   "importNothingRestored": {
     "message": "Aus dieser Datei konnte nichts wiederhergestellt werden, daher wurden deine aktuellen Einstellungen nicht geändert."
+  },
+  "hostAccessOff": {
+    "message": "FitShield hat keinen Zugriff auf alle Websites und kann daher nicht zuverlässig blockieren."
+  },
+  "hostAccessTurnOn": {
+    "message": "Websitezugriff aktivieren"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield hat weiterhin keinen Zugriff auf alle Websites. Es wurde nichts geändert."
+  },
+  "diagHostAccessOff": {
+    "message": "Websitezugriff: nicht alle Websites"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ steht auf der Blockliste, aber FitShield hat keinen Zugriff auf die Website, daher würde die Seite normal geöffnet."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Es wurde nichts geändert. Zusammen mit den hier aufbewahrten älteren Daten würde diese Sicherung deine eigene Sicherung zu groß zum Wiederherstellen machen ($1 KB; das Limit ist $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Es wurde nichts geändert. Diese Sicherung plus die älteren Daten auf diesem Telefon wären zu groß, um erneut gesichert zu werden."
   }
 }

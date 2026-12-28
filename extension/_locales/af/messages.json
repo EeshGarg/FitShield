@@ -865,5 +865,26 @@
   },
   "importNothingRestored": {
     "message": "Niks in hierdie lêer kon herstel word nie, daarom is jou huidige instellings nie verander nie."
+  },
+  "hostAccessOff": {
+    "message": "FitShield het nie toegang tot alle werwe nie, so dit kan nie betroubaar blokkeer nie."
+  },
+  "hostAccessTurnOn": {
+    "message": "Skakel werftoegang aan"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield het steeds nie toegang tot alle werwe nie. Niks is verander nie."
+  },
+  "diagHostAccessOff": {
+    "message": "Werftoegang: nie alle werwe nie"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” is op die blokkeerlys, maar FitShield het nie toegang tot die werf nie, so dit sou normaal oopmaak."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Niks is verander nie. Saam met die ouer data wat hier gehou word, sou hierdie rugsteun jou eie rugsteun te groot maak om te herstel ($1 KB; die perk is $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Niks is verander nie. Hierdie rugsteun plus die ouer data op hierdie foon sou te groot wees om weer te rugsteun."
   }
 }
