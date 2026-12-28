@@ -51,6 +51,8 @@
     invalid_backup: ["androidFailureInvalidBackup", "That file isn\u2019t a valid FitShield backup."],
     // The app dropped the held file when it left the screen; the file itself is fine.
     import_expired: ["importExpired", "The file is no longer open. Choose it again to restore."],
+    // The app restarted while the save picker was open, so no file was written.
+    export_expired: ["exportExpired", "FitShield restarted before the encrypted backup could be saved, so nothing was written. Export again."],
     bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."],
     // Encrypted backup (the codes native reports and the page raises itself).
     passphraseEmpty: ["backupError_passphraseEmpty", "Enter a passphrase."],

@@ -326,7 +326,8 @@ async function loadAnswers() {
       const preset = core.normalizeSchedule(core.schedulePresetValues(id));
       return preset.mode === schedule.mode && JSON.stringify(preset.windows) === JSON.stringify(schedule.windows);
     });
-    answers.when = match || "always";
+    // A schedule no preset describes presses no chip, as for friction below.
+    answers.when = match || (schedule.mode === "always" ? "always" : "custom");
   }
 
   // "custom" is a real answer here: no chip is highlighted, which is honest,
