@@ -1144,8 +1144,8 @@
       // newest 70 days are kept. Only valid recorded values are summed; a key no
       // duplicate recorded stays an empty cell, never 0.
       const at = now instanceof Date ? now : new Date(Number.isFinite(now) ? now : Date.now());
-      const tomorrow = new Date(at);
-      tomorrow.setDate(tomorrow.getDate() + 1);
+      // Noon, as in the engine, so a DST gap cannot roll the day over.
+      const tomorrow = new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 12);
       const pad = (n) => String(n).padStart(2, "0");
       const limit = tomorrow.getFullYear() + "-" + pad(tomorrow.getMonth() + 1) + "-" + pad(tomorrow.getDate());
       const byDay = new Map();
