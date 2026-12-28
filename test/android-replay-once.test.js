@@ -1,9 +1,12 @@
 "use strict";
 /**
  * Android: a backup result recorded before the page listened is read back from
- * Android.lastResult() on load. Only the two "expired" failures are replayed, each
- * once (marked in localStorage), and starting a new export or import forgets the
- * mark so a later identical failure is news again.
+ * Android.lastResult() on load. Only the two "expired" failures and the
+ * not-carried line of an import are replayed, each once, marked in localStorage by
+ * the result's id. A shown id stays shown, whatever is started afterwards.
+ *
+ * The per-kind marks are the fallback for results without an id: there, starting a
+ * new export or import forgets the mark so a later identical failure is news again.
  *
  * Real index.html + theme.js + app.js in the shared vm harness. No randomness.
  */
@@ -75,6 +78,49 @@ for (const c of CASES) {
     assert.equal(second.toast(), "", "premise: already shown");
     await start(second, c.kind);
     assert.equal((await load(store, result)).toast(), c.text);
+  });
+}
+
+const WITH_ID = [
+  ...CASES.map((c) => ({ name: c.reason, kind: c.kind, text: c.text, result: { action: c.action, ok: false, reason: c.reason } })),
+  {
+    name: "the not-carried line",
+    kind: "import",
+    text: toastText("importNotCarriedTheme"),
+    result: { action: "importSettings", ok: true, count: 3, notCarried: ["theme"] }
+  }
+];
+
+for (const c of WITH_ID) {
+  const first = { ...c.result, id: "1000-1" };
+  const later = { ...c.result, id: "1000-2" };
+
+  test(`${c.name}: the same id shows on one load and not the next`, async () => {
+    const store = memStorage();
+    assert.equal((await load(store, first)).toast(), c.text);
+    assert.equal((await load(store, first)).toast(), "");
+  });
+
+  test(`${c.name}: a different id with the same content shows`, async () => {
+    const store = memStorage();
+    assert.equal((await load(store, first)).toast(), c.text);
+    assert.equal((await load(store, later)).toast(), c.text);
+  });
+
+  test(`${c.name}: a result shown live is not replayed`, async () => {
+    const store = memStorage();
+    const live = await load(store, null);
+    await live.fire(first);
+    assert.equal(live.toast(), c.text, "premise: shown live");
+    assert.equal((await load(store, first)).toast(), "");
+  });
+
+  test(`${c.name}: starting a new ${c.kind} does not bring back a shown id`, async () => {
+    const store = memStorage();
+    await load(store, first);
+    const second = await load(store, first);
+    await start(second, c.kind);
+    assert.equal((await load(store, first)).toast(), "");
   });
 }
 
