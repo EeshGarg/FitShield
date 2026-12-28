@@ -99,7 +99,9 @@ APK). It never signs, publishes or holds secrets.
 Three audits (`validate:a11y`, `validate:announce`, `validate:firefox`) drive real
 browsers and only do so against a **built** package, so
 run `node build.js` before `npm run validate` on a fresh checkout. Set
-`FS_CHROME` / `FS_FIREFOX` if browser discovery fails. Locally a missing browser
+`FS_CHROME` / `FS_FIREFOX` if browser discovery fails. The two Chromium audits
+(`validate:a11y`, `validate:announce`) also need `FS_CHROMIUM_ALLOWED=1`; without
+it they report `SUSPENDED`. Locally a missing browser
 makes those audits warn and pass; CI uses guards (`.github/ci/run-validate.js`,
 `run-a11y.js`, `run-firefox.js`) that fail on a skip. For a release, make sure
 they really ran.
@@ -189,7 +191,7 @@ flowchart LR
 Re-verify, do not assume, whenever Chrome or Firefox ships a major change to
 Manifest V3, `declarativeNetRequest`, service-worker lifetime, or add-on policy:
 
-- `npm run validate:a11y` (computed accessibility tree in a real Chromium) and
+- `FS_CHROMIUM_ALLOWED=1 npm run validate:a11y` (computed accessibility tree in a real Chromium) and
   `npm run validate:firefox` (built package installed in a real Firefox blocking a
   real brand);
 - the service-worker audit (`npm run validate:sw`) and extension audit
@@ -454,7 +456,7 @@ dates); each is a prompt to check the source, not a known deadline:
 | 5 | `changelog/<v>.md`, `changelog.json`, `npm run sync`, README table, ROADMAP | x | x | `npm run validate:docs`, `validate:sync` |
 | 6 | `npm test`: 0 failures | x | x | |
 | 7 | `node build.js`: chrome and firefox zips in `dist/` | x | | `test/package-integrity.test.js` |
-| 8 | `npm run validate`: 0 errors, browser audits actually ran (build first) | x | x | `node .github/ci/run-validate.js` |
+| 8 | `npm run validate`: 0 errors, browser audits actually ran (build first; Chromium audits need `FS_CHROMIUM_ALLOWED=1`) | x | x | `node .github/ci/run-validate.js` |
 | 9 | `node tools/build-android.js --bundle --versionCode=N` produces a signed `.aab` | | x | `BUILD.txt` |
 | 10 | `jarsigner -verify` says "jar verified"; SHA-256 and size recorded | | x | |
 | 11 | No permission added; no `INTERNET`, VPN or boot receiver | x | x | `test/android-no-vpn.test.js` |

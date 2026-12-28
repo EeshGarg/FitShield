@@ -13,7 +13,7 @@ How FitShield is built, verified and kept efficient. Governance lives in
 | Chrome and Firefox packages | `npm run build` | locally and in CI |
 | Engine sync into the extension | `npm run sync` | locally; drift fails validation |
 | Android debug APK | `npm run build:android` | locally (after `npm run toolchain:android`) and in CI |
-| Real-browser checks | `npm run validate:a11y`, `npm run validate:firefox` | CI always; locally where the browser is allowed to run |
+| Real-browser checks | `npm run validate:a11y`, `npm run validate:firefox` | CI always; locally with `FS_CHROMIUM_ALLOWED=1` for the Chromium checks (Firefox needs no opt-in), and only where Chromium is not suspended |
 
 CI is [`.github/workflows/verify.yml`](.github/workflows/verify.yml) and runs on
 every push. In CI a skipped or suspended check counts as a failure (the one

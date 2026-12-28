@@ -57,9 +57,9 @@ Commands are in `package.json`; tests are under `test/`. "CI" is
 
 | Criterion | Threshold | Evidence |
 | --- | --- | --- |
-| Computed accessibility tree | 0 audit errors in a real browser | `npm run validate:a11y`; CI `real-browsers`; `test/accessibility.test.js` |
+| Computed accessibility tree | 0 audit errors in a real browser | `FS_CHROMIUM_ALLOWED=1 npm run validate:a11y` (locally); CI `real-browsers`; `test/accessibility.test.js` |
 | Contrast of accent-derived text | 4.5:1 on any user-picked accent, extension and Android | `test/accent-contrast.test.js` |
-| Announcements | Announcements present and ready | `npm run validate:announce`, `test/announcement-readiness.test.js` |
+| Announcements | Announcements present and ready | `FS_CHROMIUM_ALLOWED=1 npm run validate:announce` (locally), `test/announcement-readiness.test.js` |
 | Useful to a screen-reader user | Announcements judged useful, not merely present | Human step: a person listening with a screen reader (CLAUDE.md section 3) |
 | Android flow | Accessibility app-block flow works with TalkBack | Human/device step: a physical Android device |
 
