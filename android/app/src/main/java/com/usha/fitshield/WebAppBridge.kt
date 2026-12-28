@@ -8,6 +8,7 @@ import android.webkit.JavascriptInterface
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Native bridge exposed to the WebView as `Android`. android-shim.js builds the
@@ -37,6 +38,10 @@ import org.json.JSONObject
  *     while nothing listens. `reason` is `cancelled` when the user backed out; that
  *     is not an error and shows no toast.
  *  4. Keep the latest one readable via [lastResult] (JSON, or "" before any).
+ *
+ * Every result that is dispatched or kept for [lastResult] ends with a string `id`,
+ * `"<process start epoch ms>-<counter>"`, unique across process restarts, so a page
+ * can tell a result it has already shown from a new identical one.
  *
  * Reason codes: consent_required, no_activity, cannot_open, blocked_url,
  * protected_key, save_failed, write_failed, no_handler, cancelled, too_large,
@@ -557,6 +562,10 @@ class WebAppBridge(host: AppCompatActivity) {
         @Volatile
         internal var lastResultJson: String = ""
 
+        /** The two halves of a result `id`: the start time separates processes, the counter results. */
+        private val processStartMs = System.currentTimeMillis()
+        private val resultCounter = AtomicLong()
+
         /** The one JSON shape every result takes; see the contract above. */
         internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList(), status: String? = null): String =
             JSONObject().put("action", action).put("ok", ok).apply {
@@ -565,6 +574,7 @@ class WebAppBridge(host: AppCompatActivity) {
                 if (status != null) put("status", status)
                 // Settings from the other platform that this device could not carry exactly.
                 if (notCarried.isNotEmpty()) put("notCarried", org.json.JSONArray(notCarried))
+                put("id", "$processStartMs-${resultCounter.incrementAndGet()}")
             }.toString()
     }
 }
