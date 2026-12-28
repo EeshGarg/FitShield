@@ -113,6 +113,7 @@
   let pendingTimer;
   const kindOf = (action) => (/^export/i.test(String(action || "")) ? "export" : (/^import/i.test(String(action || "")) ? "import" : ""));
   function setPending(kind) {
+    if (kind) forgetShown(kind);
     pending = kind ? { kind, phase: "picker" } : null;
     clearTimeout(pendingTimer);
     if (pending) pendingTimer = setTimeout(() => { pending = null; syncBackupButtons(); }, PENDING_FAILSAFE_MS);
@@ -189,6 +190,7 @@
       setPending(null);
     }
     if (detail.ok === false) {
+      if (isExpired(detail)) markShown(kind, detail.reason);
       if (detail.reason === "cancelled") return;   // the user backed out: not an error
       toast(nativeFailureText(detail.reason, detail.action), "error");
     }
@@ -197,10 +199,26 @@
     // platform (the import then reloads the page; see announceNotCarried).
     else if (detail.ok === true && detail.action === "importSettings") announceNotCarried(detail);
   }
-  // Settings an import could not carry, one honest line each. Same live region as every
-  // other native result. The import reloads the page right after the event, so the
-  // result is also read back from the bridge on load; a marker in sessionStorage makes
-  // the event and the read-back announce once.
+  // Some results can reach a page that is not listening yet (the reload after an import,
+  // a recreated Activity), so they are also read back from Android.lastResult() on load.
+  // That lasts as long as the process and carries no id, so what was shown is marked per
+  // kind, in localStorage (a recreated WebView has an empty sessionStorage). Starting a
+  // new export/import forgets the mark: its result is news even if it reads the same.
+  const shownStore = () => (typeof localStorage !== "undefined" ? localStorage : sessionStorage);
+  // Without storage the worst case is a line announced again.
+  function wasShown(kind, mark) {
+    try { return shownStore().getItem("fsShown_" + kind) === mark; } catch (e) { return false; }
+  }
+  function markShown(kind, mark) {
+    try { shownStore().setItem("fsShown_" + kind, mark); } catch (e) { /* see wasShown */ }
+  }
+  function forgetShown(kind) {
+    try { shownStore().removeItem("fsShown_" + kind); } catch (e) { /* see wasShown */ }
+  }
+  // The app restarted under an export, or no longer holds the file of an import.
+  const isExpired = (r) => r.ok === false && ((r.action === "exportSettings" && r.reason === "export_expired") || (r.action === "importSettings" && r.reason === "import_expired"));
+  // Settings an import could not carry, one honest line each, in the same live region as
+  // every other native result.
   const NOT_CARRIED_TEXT = {
     schedule: ["importNotCarriedSchedule", "Your schedule has more than one window or only some days, which this app can\u2019t follow, so blocking is on all day. You can set a daily window in Schedule."],
     theme: ["importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over."]
@@ -213,20 +231,17 @@
   }
   function announceNotCarried(detail) {
     const text = notCarriedText(detail && detail.notCarried);
-    if (!text) return;
-    try {
-      if (typeof sessionStorage !== "undefined") {
-        if (sessionStorage.getItem("fsNotCarriedShown") === text) return;
-        sessionStorage.setItem("fsNotCarriedShown", text);
-      }
-    } catch (e) { /* no sessionStorage: worst case the line is announced twice */ }
+    if (!text || wasShown("import", text)) return;
+    markShown("import", text);
     toast(text, "info", 20000);
   }
-  function announceLastImportResult() {
+  function replayLastResult() {
     try {
       if (typeof Android === "undefined" || !Android || typeof Android.lastResult !== "function") return;
       const last = JSON.parse(Android.lastResult() || "null");
-      if (last && last.ok === true && last.action === "importSettings") announceNotCarried(last);
+      if (!last || pending) return;   // a request already under way makes it old news
+      if (last.ok === true && last.action === "importSettings") announceNotCarried(last);
+      else if (isExpired(last) && !wasShown(kindOf(last.action), last.reason)) onNativeResult(last);
     } catch (e) { /* no bridge, or an unreadable result: nothing to announce */ }
   }
   // The result of STARTING an export/import: ok:true only means the picker opened
@@ -239,7 +254,7 @@
     if (typeof Android !== "undefined" && Android && typeof Android.resultListenerReady === "function") Android.resultListenerReady();
   } catch (e) { /* no bridge (tests, preview): nothing to tell */ }
   // After the catalog is ready, so the line is in the user's language.
-  Promise.resolve(self.FitShieldI18n && self.FitShieldI18n.ready).catch(() => {}).then(announceLastImportResult);
+  Promise.resolve(self.FitShieldI18n && self.FitShieldI18n.ready).catch(() => {}).then(replayLastResult);
 
   // Await a save. Resolves true when it stuck; on failure says so and resolves
   // false, so the caller can put the screen back instead of showing a lie.
