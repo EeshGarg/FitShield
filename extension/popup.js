@@ -985,39 +985,43 @@ async function renderMadePrompt() {
 }
 
 // The worker owns pendingAlternatives; a page-side read-filter-write would race
-// its serialised chain, so the dismissal is a message.
-async function clearPending(id) {
+// its serialised chain, so both answers are messages. The worker replies
+// {ok:false} when the write fails: the question is then still unanswered, so it
+// goes back on screen with the reason, and the same button can be tried again.
+async function answerMadePrompt(button, send) {
+  const id = madePrompt.dataset.alternativeId;
+  madePrompt.hidden = true;
+  let saved = false;
+  let failure = null;
+
   try {
-    await chrome.runtime.sendMessage({ type: "dismissAlternative", id });
+    const response = await send(id);
+    saved = Boolean(response && response.ok);
+    failure = response && response.error;
   } catch (error) {
-    console.error("Failed to dismiss the alternative:", error);
+    failure = error;
   }
-  await loadState();
+
+  if (saved) {
+    await loadState();
+    return;
+  }
+
+  madePrompt.hidden = false;
+  button.focus();
+  await reportSaveFailure(failure);
 }
 
 if (markMadeButton) {
-  markMadeButton.addEventListener("click", async () => {
-    const id = madePrompt.dataset.alternativeId;
-    madePrompt.hidden = true;
-
-    try {
-      await chrome.runtime.sendMessage({ type: "markAlternativeMade", id });
-    } catch (error) {
-      console.error("Failed to record that the alternative was made:", error);
-    }
-
-    await loadState();
-  });
+  markMadeButton.addEventListener("click", () => answerMadePrompt(markMadeButton,
+    (id) => chrome.runtime.sendMessage({ type: "markAlternativeMade", id })));
 }
 
 if (dismissMadeButton) {
-  dismissMadeButton.addEventListener("click", async () => {
-    // Dismissing records nothing at all. Not making it is not a failure and is
-    // not something FitShield keeps a number for.
-    const id = madePrompt.dataset.alternativeId;
-    madePrompt.hidden = true;
-    await clearPending(id);
-  });
+  // Dismissing records nothing at all. Not making it is not a failure and is
+  // not something FitShield keeps a number for.
+  dismissMadeButton.addEventListener("click", () => answerMadePrompt(dismissMadeButton,
+    (id) => chrome.runtime.sendMessage({ type: "dismissAlternative", id })));
 }
 
 // "X of Y passes left today", shown only when the user set a daily limit; when

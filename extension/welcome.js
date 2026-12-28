@@ -371,7 +371,8 @@ importInput.addEventListener("change", async () => {
 
   if (maxBytes && typeof file.size === "number" && file.size > maxBytes) {
     const limitKb = maxBytes / 1024;
-    const actualKb = Math.round(file.size / 1024);
+    // Rounded up, so a file over the limit never reads as being at it.
+    const actualKb = Math.ceil(file.size / 1024);
     const tooLarge = t("backupErrorTooLarge", [String(actualKb), String(limitKb)]);
     importNotice.textContent = tooLarge && tooLarge !== "backupErrorTooLarge"
       ? tooLarge
