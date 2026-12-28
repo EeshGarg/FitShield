@@ -378,6 +378,7 @@ async function getSettingsAndRaw() {
   // change that has come due is applied, on every read and on the safety alarm.
   await persistPassLimits(raw);
   const settings = FitShieldCore.readSettings(raw);
+  settings.passes = unrevoked(settings.passes);
 
   // readSettings has already normalized customSites through core. This used to
   // re-derive them with a local, more permissive normalizer and overwrite core's
@@ -1312,6 +1313,12 @@ const CLOCK_HIGH_WATER_KEY = "clockHighWater";
 const CLOCK_STEP_TOLERANCE_MS = 60 * 1000;
 const CLOCK_HIGH_WATER_WRITE_MS = 30 * 1000;
 
+// createdAt of every pass a clock step revoked: a refused write leaves it stored.
+const steppedOut = new Set();
+const unrevoked = (passes) => passes.filter((pass) => !steppedOut.has(pass.createdAt));
+// The mark is bookkeeping: a refused write must not stop the rules being updated.
+const saveClock = (changes) => storageSet(changes).catch((error) => fsError("Could not save the clock mark", error));
+
 function observeClock(own) {
   return queuePassUpdate(async () => {
     const now = Date.now();
@@ -1330,9 +1337,10 @@ function observeClock(own) {
       if (hadPasses) {
         revokeGeneration += 1;
         if (own) own.bumps += 1;
+        stored.passes.forEach((pass) => steppedOut.add(Number(pass && pass.createdAt)));
       }
 
-      await storageSet(
+      await saveClock(
         hadPasses ? { passes: [], [CLOCK_HIGH_WATER_KEY]: now } : { [CLOCK_HIGH_WATER_KEY]: now }
       );
       return { stepped: true };
@@ -1344,7 +1352,7 @@ function observeClock(own) {
     const hasPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
 
     if (hasPasses && (highWater === null || now > highWater + CLOCK_HIGH_WATER_WRITE_MS)) {
-      await storageSet({ [CLOCK_HIGH_WATER_KEY]: now });
+      await saveClock({ [CLOCK_HIGH_WATER_KEY]: now });
     }
 
     return { stepped: false };
@@ -1370,7 +1378,7 @@ async function getSettingsObservingClock(own) {
 function prunePassesOnChain() {
   return queuePassUpdate(async () => {
     const stored = await chrome.storage.local.get(["passes"]);
-    const live = FitShieldCore.activePasses(stored.passes, Date.now(), { openTabIds: await openTabIds() });
+    const live = unrevoked(FitShieldCore.activePasses(stored.passes, Date.now(), { openTabIds: await openTabIds() }));
 
     // Every refresh calls this, and for the ordinary profile `live` and what is
     // stored are both `[]`. Writing that back was a disk write per refresh, and
@@ -1378,7 +1386,7 @@ function prunePassesOnChain() {
     // unchanged set(), it was also a refresh that queued another refresh.
     // Same comparison pruneStoredRepeatHistory already uses.
     if (JSON.stringify(stored.passes ?? null) !== JSON.stringify(live)) {
-      await storageSet({ passes: live });
+      await storageSet({ passes: live }).catch((error) => fsError("Could not prune ended passes", error));
     }
 
     return live;
@@ -1821,7 +1829,7 @@ async function grantPass(request) {
       return;
     }
     const tabs = await openTabIds();
-    const live = FitShieldCore.activePasses(stored.passes, Date.now(), { openTabIds: tabs });
+    const live = unrevoked(FitShieldCore.activePasses(stored.passes, Date.now(), { openTabIds: tabs }));
 
     // Only written while repeat friction is actually switched on: this map
     // exists to make the SECOND visit to a brand cost more, and nothing else
@@ -1990,6 +1998,7 @@ async function persistPassLimits(raw) {
     return;
   }
 
+  // A refused write must not stop the read: readSettings reports the limits in force.
   await queueLimitUpdate(async () => {
     const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
     const result = FitShieldCore.resolvePassLimits({
@@ -2013,7 +2022,7 @@ async function persistPassLimits(raw) {
     } else {
       delete raw[PASS_LIMIT_PENDING_KEY];
     }
-  });
+  }).catch((error) => fsError("Could not save the pass limits", error));
 }
 
 // Custom-site and pending-alternative changes are read-modify-write of one array.
@@ -2397,7 +2406,8 @@ chrome.runtime.onInstalled.addListener(async (details) => {
         dietPreference: settings.dietPreference,
         stats: settings.stats
       }, raw), raw);
-      if (Object.keys(changes).length) await storageSet(changes);
+      // Refused (quota, IO): the next start seeds again; the rules are still installed below.
+      if (Object.keys(changes).length) await storageSet(changes).catch((error) => fsError("onInstalled seed failed", error));
     })));
 
     await queueRefreshBlockingState();
