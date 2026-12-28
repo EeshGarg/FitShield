@@ -555,6 +555,11 @@ class MainActivity : AppCompatActivity() {
                 .setMessage(resources.getQuantityString(R.plurals.import_dialog_message, count, count) + skippedNote)
                 .setPositiveButton(R.string.import_dialog_confirm) { _, _ ->
                     val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+                    // Refused before anything is edited: preserved data only ever grows.
+                    if (SettingsJson.mergeTooLarge(prefs.all, accepted)) {
+                        reportResult("importSettings", false, "too_large_after_merge", message = getString(R.string.import_failed, getString(R.string.import_reason_too_large)))
+                        return@setPositiveButton
+                    }
                     val editor = prefs.edit()
                     // The limit and cooldown take the same tighten-now / loosen-at-midnight
                     // rule as the settings page: a looser imported value is held.

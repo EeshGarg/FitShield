@@ -68,6 +68,32 @@ internal object SettingsJson {
         return merged.toString()
     }
 
+    /**
+     * True when adding the file's `legacy` would leave a profile whose own backup
+     * cannot be restored: over the import byte cap, or a `legacy` that
+     * SettingsSchema rejects whole. Mirrors the guard in extension/backup.js.
+     * A merge that adds nothing is never refused.
+     */
+    fun mergeTooLarge(current: Map<String, *>, accepted: Map<String, String>): Boolean {
+        val incoming = accepted["legacy"] ?: return false
+        val stored = current["legacy"] as? String
+        val merged = mergeLegacy(Result.success(stored), incoming) ?: return false
+        val legacy = runCatching { JSONObject(merged) }.getOrNull() ?: return false
+        val before = stored?.let { runCatching { JSONObject(it).toString() }.getOrNull() } ?: "{}"
+        if (legacy.toString().length <= before.length) return false
+        if (SettingsSchema.sanitize("legacy", legacy) == null) return true
+        val settings = JSONObject()
+        (current + accepted + ("legacy" to merged)).forEach { (k, v) ->
+            if (k in DEVICE_LOCAL_KEYS || v !is String) return@forEach
+            runCatching { settings.put(k, parseStored(v)) }
+        }
+        val size = JSONObject().put("settings", settings).toString(2).toByteArray(Charsets.UTF_8).size
+        return size > BackupSizes.MAX_IMPORT_BYTES - BACKUP_HEADER_BYTES
+    }
+
+    /** Room for the wrapper fields BackupExport adds around `settings`. */
+    private const val BACKUP_HEADER_BYTES = 512
+
     /** Parse stored JSON text into a typed value; text that is not JSON stays a String. */
     fun parseStored(raw: String): Any {
         if (!isJsonText(raw)) return raw
