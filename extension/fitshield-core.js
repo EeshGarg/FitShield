@@ -1588,6 +1588,13 @@
       "com.et com.jo com.om com.bh com.mt com.mk com.ba com.al com.ee com.lv com.lt com.by com.kz com.uz com.az com.am").split(" ")
   );
 
+  // Trailing dots, in linear time: /\.+$/ is quadratic on an inner dot run.
+  function stripDots(h) {
+    let end = h.length;
+    while (h[end - 1] === ".") end -= 1;
+    return h.slice(0, end);
+  }
+
   // Why a custom-site entry was refused, for the UI: "empty", "invalid" or
   // "public-suffix"; { domain } when it is accepted.
   function parseCustomDomain(value) {
@@ -1601,18 +1608,10 @@
     const withoutScheme = text.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
     // Drop path/query/fragment (and "\\" after a scheme, per WHATWG), userinfo, ":port".
     let host = withoutScheme.split(withoutScheme !== text ? /[/\\?#]/ : /[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
-    // Same fixed-point rule as the canonical normalizeHostname (FS Engine/
-    // hostnames.js): "www.www.a.com" must settle in one call, so strip repeated
-    // "www." prefixes and trailing dots until nothing changes.
-    const stripHost = (h) => {
-      let prev;
-      do {
-        prev = h;
-        h = h.replace(/^(?:www\.)+/, "").replace(/\.+$/, "");
-      } while (h !== prev);
-      return h;
-    };
-    host = stripHost(host);
+    // One pass is a fixed point: "+" takes every "www.", and cutting dots exposes none.
+    const stripHost = (h) => stripDots(h.replace(/^(?:www\.)+/, ""));
+    // Cap before URL/punycode work; "" is refused below.
+    host = stripHost(host.length > 2048 ? "" : host);
 
     // Unicode IDN -> punycode so it validates and matches browser hostnames.
     if (/[^\x00-\x7f]/.test(host)) {
@@ -2103,9 +2102,7 @@
       const url = new URL(looksLikeUrl ? text : `https://${text}`);
       // Strip "www.", a trailing root dot, and the brackets an IPv6 literal
       // carries. What is left is a host and nothing else.
-      const host = url.hostname
-        .replace(/^www\./, "")
-        .replace(/\.+$/, "")
+      const host = stripDots(url.hostname.replace(/^www\./, ""))
         .replace(/^\[|\]$/g, "")
         .toLowerCase();
 
