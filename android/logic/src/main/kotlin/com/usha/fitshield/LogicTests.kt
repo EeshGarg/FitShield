@@ -620,6 +620,38 @@ private fun foregroundRecheckTests() {
     }
 }
 
+private fun ownWindowAndAnchoredRecheckTests() {
+    check("ForegroundEventFilter.ownWindowEndsWatch: only our MainActivity ends a pending re-check") {
+        yes(ForegroundEventFilter.ownWindowEndsWatch("com.usha.fitshield.MainActivity"), "dashboard")
+        yes(!ForegroundEventFilter.ownWindowEndsWatch("com.usha.fitshield.BlockActivity"), "block screen")
+        yes(!ForegroundEventFilter.ownWindowEndsWatch("android.widget.Toast"), "toast")
+        yes(!ForegroundEventFilter.ownWindowEndsWatch(null), "no class name")
+    }
+    val now = 1_000_000_000_000L
+    val expiry = now + 35 * MIN
+    val anchor = UnlockRules.Anchor(expiry, 0L, "c1", 300_000L)
+    check("Unlock.remainingMs: the monotonic anchor bounds the wait after the clock is set back") {
+        eq(UnlockRules.remainingMs(expiry, now, anchor, "c1", 60_000L), 240_000L, "anchored")
+        eq(UnlockRules.remainingMs(expiry, now, anchor, "c1", 300_000L), 0L, "duration reached")
+        eq(UnlockRules.remainingMs(expiry, now, anchor, "c1", 900_000L), 0L, "never negative")
+        eq(UnlockRules.remainingMs(expiry, expiry - 1_000L, anchor, "c1", 60_000L), 1_000L, "wall ends first")
+    }
+    check("Unlock.remainingMs: an unusable anchor or a dead expiry follows the wall clock") {
+        eq(UnlockRules.remainingMs(expiry, now, null, "c1", 60_000L), 35 * MIN, "legacy record")
+        eq(UnlockRules.remainingMs(expiry, now, anchor, "c2", 60_000L), 35 * MIN, "another boot")
+        eq(UnlockRules.remainingMs(expiry, now, UnlockRules.Anchor(expiry - 1, 0L, "c1", 300_000L), "c1", 60_000L), 35 * MIN, "another expiry")
+        eq(UnlockRules.remainingMs(expiry, now, UnlockRules.Anchor(expiry, 120_000L, "c1", 300_000L), "c1", 60_000L), 35 * MIN, "elapsed before grant")
+        eq(UnlockRules.remainingMs(now, now, anchor, "c1", 60_000L), 0L, "expired")
+        eq(UnlockRules.remainingMs(Long.MAX_VALUE, -5L, null, "c1", 0L), 0L, "hostile expiry")
+    }
+    check("ForegroundRecheck.nextDelayMs waits for the anchored remainder, not the stepped wall clock") {
+        val left = UnlockRules.remainingMs(expiry, now, anchor, "c1", 60_000L)
+        eq(ForegroundRecheck.nextDelayMs(expiry, now, false, "18:00", "23:00", java.time.ZoneOffset.UTC, left), 240_250L, "anchored")
+        eq(ForegroundRecheck.nextDelayMs(expiry, now, false, "18:00", "23:00", java.time.ZoneOffset.UTC), ForegroundRecheck.MAX_DELAY_MS, "wall only")
+        eq(ForegroundRecheck.nextDelayMs(expiry, now, false, "18:00", "23:00", java.time.ZoneOffset.UTC, 0L), null, "already over: no 1s spin")
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Cross-engine parity: replays tools/gen-logic-parity.js's fixture (the JS engine's
 // answers) against the Kotlin functions. Format and input mappings are documented
@@ -1060,6 +1092,7 @@ fun main() {
     scheduleTests()
     crossPlatformTests()
     foregroundRecheckTests()
+    ownWindowAndAnchoredRecheckTests()
     breakerFixTests()
     round21Tests()
     backupCryptoTests()

@@ -20,6 +20,7 @@ kotlin {
         'com/usha/fitshield/SettingsRules.kt',
         'com/usha/fitshield/Schedule.kt',
         'com/usha/fitshield/ForegroundRecheck.kt',
+        'com/usha/fitshield/ForegroundEventFilter.kt',
         'com/usha/fitshield/CountRules.kt',
         'com/usha/fitshield/StatsHistoryRules.kt',
         'com/usha/fitshield/CrossPlatformImport.kt',
