@@ -102,7 +102,8 @@ const KNOWN_REGIONS = new Set(["NA", "SA", "EU", "AS", "AF", "OC", "AN"]);
 // A generic second level directly under a country code ("com.zm", "co.ls") is a
 // registry suffix, never a brand. The engine's suffix list names only the common
 // ones, so curated data is held to the shape as well: stricter than the engine,
-// never looser.
+// never looser. It can over-refuse a legitimate brand such as "co.de"; the fix
+// then is an explicit allowlist entry for that domain, not a looser rule.
 const REGISTRY_SUFFIX = /^(?:ac|co|com|edu|gov|net|org)\.[a-z]{2}$/;
 
 // True for a clean apex domain: lowercase, no scheme/path/port/userinfo/wildcard/

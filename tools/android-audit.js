@@ -23,6 +23,7 @@ const fs = require("fs");
 const path = require("path");
 const { Reporter, runCli } = require("./lib/report");
 const load = require("./lib/load");
+const { packagedFiles, isLeftover } = require("./lib/packaged-files");
 const genPackages = require("./generate-android-packages");
 const { WEB_COPIES, WEB_DIR_COPIES, WEB_DIR } = require("./lib/android-web");
 
@@ -172,8 +173,14 @@ function androidAudit() {
   // of this manifest used to do: a second directory added to the builder was
   // staged into the APK and checked by nothing.
   let dirsVerified = 0;
-  WEB_DIR_COPIES.forEach(([src, dest]) => {
-    const drift = compareTree(path.join(load.ROOT, src), path.join(webDir, dest));
+  WEB_DIR_COPIES.forEach(([src, dest, type]) => {
+    let drift;
+    try {
+      drift = compareTree(path.join(load.ROOT, src), path.join(webDir, dest), type);
+    } catch (error) {
+      reporter.fail(error.message);
+      return;
+    }
     if (drift === null) {
       reporter.fail(`web bundle missing ${dest} (run npm run build:android)`);
     } else if (drift > 0) {
@@ -471,27 +478,29 @@ function kotlinSources() {
   return out;
 }
 
-// Compare a canonical dir against a bundled copy. Returns the count of
-// differing/missing files, or null if the bundled dir is absent entirely.
-function compareTree(canonicalDir, bundledDir) {
+// Compare a canonical dir against a bundled copy, filtered as bundleWeb filters
+// it. Returns the count of differing, missing and extra files, or null if the
+// bundled dir is absent entirely. Throws on a stray file in the canonical dir.
+function compareTree(canonicalDir, bundledDir, type) {
   if (!fs.existsSync(bundledDir)) {
     return null;
   }
+  const expected = new Set();
   let diffs = 0;
-  (function walk(rel) {
-    const here = path.join(canonicalDir, rel);
-    for (const entry of fs.readdirSync(here, { withFileTypes: true })) {
-      const childRel = path.join(rel, entry.name);
-      if (entry.isDirectory()) {
-        walk(childRel);
-      } else if (entry.isFile()) {
-        const bundled = path.join(bundledDir, childRel);
-        if (!fs.existsSync(bundled) || !fs.readFileSync(path.join(canonicalDir, childRel)).equals(fs.readFileSync(bundled))) {
-          diffs += 1;
-        }
-      }
+  for (const file of packagedFiles(canonicalDir, type)) {
+    const rel = path.relative(canonicalDir, file);
+    const bundled = path.join(bundledDir, rel);
+    expected.add(rel);
+    if (!fs.existsSync(bundled) || !fs.readFileSync(file).equals(fs.readFileSync(bundled))) {
+      diffs += 1;
     }
-  })("");
+  }
+  for (const entry of fs.readdirSync(bundledDir, { withFileTypes: true, recursive: true })) {
+    const rel = path.relative(bundledDir, path.join(entry.parentPath || entry.path, entry.name));
+    if (entry.isFile() && !expected.has(rel) && !isLeftover(rel)) {
+      diffs += 1;
+    }
+  }
   return diffs;
 }
 
@@ -525,3 +534,4 @@ module.exports.sync = androidAudit;
 module.exports.manifestViolations = manifestViolations;
 module.exports.sourceViolations = sourceViolations;
 module.exports.APPROVED_PERMISSIONS = APPROVED_PERMISSIONS;
+module.exports.compareTree = compareTree;
