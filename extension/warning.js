@@ -1070,11 +1070,24 @@ function setPassNote(message) {
   }
 }
 
-function showPassChooser() {
+// Fresh option buttons start enabled, so every render of them has to re-apply a
+// pass limit that still stands: lock them and say why. A limit that has run out
+// reads as none, and the note is cleared.
+function renderPassChoices() {
   renderPassOptions();
-  setPassNote("");
+
+  if (passLimitReason()) {
+    Array.from(ui.passOptions.children).forEach((b) => { b.disabled = true; });
+  }
+
+  setPassNote(passLimitMessage());
+}
+
+function showPassChooser() {
+  renderPassChoices();
   ui.passPanel.hidden = false;
-  const first = ui.passOptions.querySelector("button");
+  // A locked option cannot take focus; "Never mind" is then the way on.
+  const first = passLimitReason() ? ui.passCancel : ui.passOptions.querySelector("button");
   if (first) {
     first.focus();
   }
@@ -1470,8 +1483,7 @@ if (typeof window.addEventListener === "function") window.addEventListener("page
   ui.passCancel.disabled = false;
 
   if (!ui.passPanel.hidden) {
-    renderPassOptions();
-    setPassNote("");
+    renderPassChoices();
   }
 });
 
