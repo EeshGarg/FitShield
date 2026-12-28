@@ -151,9 +151,9 @@ let blocklistLoadPromise = null;
 // implementation and both callers use it.
 
 // True/false, or null when it cannot be asked. Redirect rules do nothing without it.
-async function hostAccess() {
+async function hostAccess(origin = "<all_urls>") {
   try {
-    return await chrome.permissions.contains({ origins: ["<all_urls>"] });
+    return await chrome.permissions.contains({ origins: [origin] });
   } catch {
     return null;
   }
@@ -2226,7 +2226,7 @@ async function getDiagnostics(testDomain) {
     lastRuleCount: FS_DIAG.lastRuleCount,
     // Asked now, not at the last refresh: installed rules are inert without access.
     lastDecision:
-      access === false && FS_DIAG.lastDecision.startsWith("active") ? "inactive — site access is off" : FS_DIAG.lastDecision,
+      access === false && FS_DIAG.lastDecision.startsWith("active") ? "limited — site access is not granted for all websites" : FS_DIAG.lastDecision,
     lastError: FS_DIAG.lastError,
     blockPageUrl: chrome.runtime.getURL("warning.html")
   };
@@ -2253,7 +2253,8 @@ async function getDiagnostics(testDomain) {
             input: domain,
             ...explainHost(settings, host, {
               now: Date.now(),
-              hostAccess: access,
+              // "On specific sites" may still cover this one.
+              hostAccess: access === false ? await hostAccess(`https://${toUrlFilterHost(host)}/*`) : access,
               tabs: await openTabIds(),
               schedule: FitShieldCore.evaluateSchedule(settings.schedule)
             })
