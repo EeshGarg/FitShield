@@ -115,11 +115,14 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 // claiming a restore for an unusable one) (budget 114,000 -> 115,000, +0.9%).
 // Raised 2026-12-28: background.js 112,009 -> 113,543 for the round-46 refresh-boundary redo and
 // startup tab-pass removal (budget 112,500 -> 114,000, +1.3%).
+// Raised 2026-12-28: background.js 113,543 -> 114,121 for the round-49 per-host site access check,
+// so a partial grant ("on specific sites") is answered for the tested host (budget 114,000 ->
+// 114,500, +0.4%).
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
   "fitshield-core.js": 113000,
-  "background.js": 114000,
+  "background.js": 114500,
   "settings.js": 115000
 };
 
