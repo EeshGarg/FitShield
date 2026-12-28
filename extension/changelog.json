@@ -16,7 +16,8 @@
         "Android: the System theme follows your phone, a double tap can no longer factory reset, the recap and limits are fresh when you return, and restoring an encrypted backup no longer stalls after a pause.",
         "Passes and schedules: if a pass expires or a blocking window starts while the rules are updating, blocking resumes at once. It could stay off for up to 15 minutes. \"Until I close this tab\" passes now end when the browser restarts.",
         "Block page: Back after using a pass runs the countdown again, \"Never mind\" shows the prepared alternative, the repeat-visit note states the real extra wait, and screen readers hear the status messages.",
-        "Android: an encrypted export is never saved as plain text, and an encrypted backup that arrives after you leave the app is not held.",
+        "Android: an encrypted export is never saved as plain text, because it is treated as encrypted from the moment you start it. Before, a restart around the roughly one-second encryption step or the file picker could leave it unencrypted. An encrypted backup that arrives after you leave the app is not held.",
+        "Android: after the screen is recreated, a message that an export or restore expired, or that some settings were not carried over, appears once and is not repeated on later reloads.",
         "Failed saves are announced next to the control you used, and import messages say what was left out. The setup wizard no longer shows \"Always\" selected over a custom schedule.",
         "The catalog is unchanged: 2,500 brands across 111 markets, answered by 88 alternatives - 46 full recipes and 42 quick fixes.",
         "Permissions are unchanged: storage, declarativeNetRequest and alarms. Still no telemetry, accounts or network calls of its own."
