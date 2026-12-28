@@ -247,11 +247,23 @@ function renderQuestions() {
       return;
     }
 
+    // Picking an answer rebuilds every question, so the button that had focus
+    // is removed and focus falls to the page body. Put it back on the same
+    // answer, so a keyboard user stays where they were and a screen reader
+    // reads the answer's new pressed state.
+    const active = document.activeElement;
+    const refocus =
+      active && active !== container && typeof container.contains === "function" && container.contains(active) &&
+      active.dataset && typeof active.dataset.value === "string"
+        ? active.dataset.value
+        : null;
+
     container.replaceChildren();
 
     question.options.forEach((option) => {
       const button = document.createElement("button");
       button.type = "button";
+      button.dataset.value = String(option.value);
       button.setAttribute("aria-pressed", String(answers[question.key] === option.value));
 
       const label = document.createElement("span");
@@ -268,6 +280,10 @@ function renderQuestions() {
 
       button.addEventListener("click", () => applyOption(question, option));
       container.appendChild(button);
+
+      if (refocus !== null && refocus === String(option.value)) {
+        button.focus();
+      }
     });
   });
 }
