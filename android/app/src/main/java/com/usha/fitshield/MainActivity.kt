@@ -156,9 +156,10 @@ class MainActivity : AppCompatActivity() {
      *
      * The switch is a stored preference, but the service it controls does not
      * survive a reboot or an app update (FitShield declares no boot receiver and
-     * no RECEIVE_BOOT_COMPLETED), so "on" could silently mean "not running". Opening
-     * the app is the one moment that is both foreground (a foreground service may
-     * start) and user-initiated, so reconcile here. Never throws.
+     * no RECEIVE_BOOT_COMPLETED), so "on" could silently mean "not running". The
+     * accessibility service makes a best-effort start when the system re-binds it;
+     * opening the app is the moment a foreground service is sure to be allowed to
+     * start, so reconcile here too. Never throws.
      */
     private fun reconcileKeepAlive() {
         val on = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
