@@ -193,6 +193,7 @@ order", "Your stats stay on-device".
 > • The System theme follows your phone
 > • A double tap can no longer factory reset
 > • Unlocks expire more reliably
+> • An encrypted export is never saved as plain text
 > • Failed saves are reported instead of silently lost
 
 **versionName 1.0.1 (never uploaded; superseded by 1.0.2):**
