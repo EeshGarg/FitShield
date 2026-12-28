@@ -40,8 +40,9 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const { execFileSync } = require("node:child_process");
 const path = require("node:path");
+
+const { committedSigningMaterial } = require("./helpers/signing-material");
 
 const ROOT = path.join(__dirname, "..");
 
@@ -1052,15 +1053,10 @@ test("no signing material is tracked, and the ignore rules that keep it out are 
    * following §3 has android/keystore.properties sitting in their working tree
    * on purpose — that is the documented setup, and a test that failed on it
    * would be telling them their own key is a defect. Only git can tell the two
-   * apart, so git is asked.
+   * apart, so git is asked; a snapshot without git is committed content only,
+   * and is walked instead (test/helpers/signing-material.js).
    */
-  const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" })
-    .split("\0")
-    .filter(Boolean);
-
-  const committed = tracked.filter(
-    (file) => /\.(jks|keystore)$/i.test(file) || path.basename(file) === "keystore.properties"
-  );
+  const committed = committedSigningMaterial(ROOT);
 
   assert.deepEqual(
     committed,
