@@ -103,6 +103,45 @@ const DIRS = [
   [path.join(EXTENSION_DIR, "icons"), "icons"]
 ];
 
+// The one file type each packaged directory holds, by destination. A directory is
+// copied wholesale, and `npm run build` does not run the test suite, so without
+// this an editor or OS leftover present at build time ships in both store zips.
+const DIR_TYPES = { _locales: ".json", blocklists: ".json", icons: ".png" };
+const OS_JUNK = new Set(["thumbs.db", "ehthumbs.db", "desktop.ini", "__macosx"]);
+
+/**
+ * The files of one packaged directory, as absolute paths. Dot-names and known OS
+ * junk are skipped with a log line. Anything else of the wrong type fails the
+ * build by name, so a misplaced real asset is never dropped silently.
+ */
+function packagedFiles(src, dest) {
+  const files = [];
+  const strays = [];
+
+  for (const entry of fs.readdirSync(src, { withFileTypes: true, recursive: true })) {
+    if (!entry.isFile()) continue;
+    const from = path.join(entry.parentPath || entry.path, entry.name);
+    const segments = path.relative(src, from).split(path.sep);
+    if (segments.some((s) => s.startsWith(".") || OS_JUNK.has(s.toLowerCase()))) {
+      console.log(`Not packaged (OS or editor leftover): ${path.relative(ROOT, from)}`);
+    } else if (path.extname(entry.name) !== DIR_TYPES[dest]) {
+      strays.push(path.relative(ROOT, from));
+    } else {
+      files.push(from);
+    }
+  }
+
+  if (strays.length > 0) {
+    throw new Error(
+      `Unexpected file in a packaged directory (${dest}/ takes only ${DIR_TYPES[dest]}):\n  ` +
+        strays.sort().join("\n  ") +
+        "\nDelete the leftover, or move the file out of the packaged directory."
+    );
+  }
+
+  return files;
+}
+
 // Android-only payload, as package-relative path prefixes. Named here so the
 // exclusion is a checked contract rather than an absence nobody would notice
 // being undone — re-adding either directory to DIRS now fails the build.
@@ -247,11 +286,8 @@ function copyInto(stageDir) {
       throw new Error(`Missing required directory: ${path.relative(ROOT, src)}`);
     }
 
-    for (const entry of fs.readdirSync(src, { withFileTypes: true, recursive: true })) {
-      if (entry.isFile()) {
-        const from = path.join(entry.parentPath || entry.path, entry.name);
-        stageFile(from, path.join(stageDir, dest, path.relative(src, from)));
-      }
+    for (const from of packagedFiles(src, dest)) {
+      stageFile(from, path.join(stageDir, dest, path.relative(src, from)));
     }
   }
 

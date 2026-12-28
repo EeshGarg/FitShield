@@ -6,6 +6,8 @@
 
 const fs = require("fs");
 const path = require("path");
+const { domainToASCII } = require("url");
+const core = require("../../extension/fitshield-core.js");
 
 // Repo layout: the blocking engine (code only) lives in "FS Engine/", every
 // canonical dataset in data/ (blocklists/, recipes.json, android/, generated/),
@@ -97,23 +99,28 @@ const ISO_COUNTRIES = new Set([
 
 const KNOWN_REGIONS = new Set(["NA", "SA", "EU", "AS", "AF", "OC", "AN"]);
 
-// True for a clean apex domain: lowercase, no scheme/path/port/whitespace, has
-// at least one dot, and parses to a hostname. Accepts internationalized (IDN)
-// domains such as "saemaeul식당.com" — the extension punycodes them at
-// rule-build time, so they are valid blocklist entries.
+// A generic second level directly under a country code ("com.zm", "co.ls") is a
+// registry suffix, never a brand. The engine's suffix list names only the common
+// ones, so curated data is held to the shape as well: stricter than the engine,
+// never looser.
+const REGISTRY_SUFFIX = /^(?:ac|co|com|edu|gov|net|org)\.[a-z]{2}$/;
+
+// True for a clean apex domain: lowercase, no scheme/path/port/userinfo/wildcard/
+// whitespace, and accepted unchanged (in punycode form) by the engine's own
+// custom-domain parser, so a public suffix or a malformed host is refused by the
+// same rules the extension applies. Accepts internationalized (IDN) domains such
+// as "saemaeul식당.com" — the extension punycodes them at rule-build time, so
+// they are valid blocklist entries.
 function isApexDomain(value) {
   const domain = String(value || "");
   if (!domain || domain !== domain.toLowerCase()) {
     return false;
   }
-  if (/[\s/:?#]/.test(domain) || !domain.includes(".") || domain.startsWith("www.")) {
+  if (/[\s/\\:?#@*]/.test(domain) || domain.startsWith("www.") || REGISTRY_SUFFIX.test(domain)) {
     return false;
   }
-  try {
-    return new URL(`https://${domain}`).hostname.length > 0;
-  } catch {
-    return false;
-  }
+  const ascii = domainToASCII(domain);
+  return ascii !== "" && core.parseCustomDomain(domain).domain === ascii;
 }
 
 // Country -> continent/region tag, used to flag entries whose `regions` are
