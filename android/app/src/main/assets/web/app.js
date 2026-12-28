@@ -54,6 +54,8 @@
     import_expired: ["importExpired", "The file is no longer open. Choose it again to restore."],
     // The app restarted while the save picker was open, so no file was written.
     export_expired: ["exportExpired", "FitShield restarted before the encrypted backup could be saved, so nothing was written. Export again."],
+    // A refused pass-limit write; the fields are then redrawn from storage.
+    invalid_value: ["saveFailedNotice", "Could not save that change. Showing what is stored."],
     bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."],
     // Encrypted backup (the codes native reports and the page raises itself).
     passphraseEmpty: ["backupError_passphraseEmpty", "Enter a passphrase."],
