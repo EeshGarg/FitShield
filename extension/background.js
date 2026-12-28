@@ -1522,9 +1522,12 @@ async function recordBlockedBrand(meta, options) {
   }
 
   const info = meta && typeof meta === "object" ? meta : {};
-  const domain = FitShieldBlocklist.normalizeHostname(info.domain);
-  const category = String(info.category || "").trim().toLowerCase();
-  const countries = normalizeStringList(info.countries).map((code) => code.toUpperCase());
+  // These become stored keys, so oversized or malformed values are dropped.
+  const host = FitShieldBlocklist.normalizeHostname(info.domain);
+  const domain = host.length > 253 ? "" : host;
+  const name = String(info.category || "").trim().toLowerCase();
+  const category = name.length > 64 ? "" : name;
+  const countries = normalizeStringList(info.countries).map((code) => code.toUpperCase()).filter((code) => /^[A-Z]{2}$/.test(code));
 
   if (!domain && !category && countries.length === 0) {
     return { ok: true, recorded: false };
@@ -2672,7 +2675,9 @@ async function senderMayRun(type, surface) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  const handler = message && HANDLERS[message.type];
+  // Strings and own keys only: ["grantPass"] coerces past the token check.
+  const type = message && message.type;
+  const handler = typeof type === "string" && Object.hasOwn(HANDLERS, type) && HANDLERS[type];
 
   if (!handler) {
     return false;

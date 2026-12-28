@@ -602,6 +602,9 @@
   "warningTriggeredByPrefix": {
     "message": "Has obert"
   },
+  "importExpired": {
+    "message": "El fitxer ja no està obert. Torna a triar-lo per restaurar."
+  },
   "quickAddEnabledCategory": {
     "message": "S'ha afegit $1 i s'han activat els llocs personalitzats perquè quedi bloquejat."
   },

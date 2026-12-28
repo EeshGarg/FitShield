@@ -30,6 +30,34 @@
   }
   function presetFor(mode) { return { ...PRESETS[resolveMode(mode)] }; }
 
+  // Colour sets nobody hand-picked: the two above (earlier builds stored one when
+  // "System" was chosen) and the extension's two system presets, which a restored
+  // extension backup carries over.
+  const UNTOUCHED = [PRESETS.dark, PRESETS.light,
+    { bg: "#0f141b", panel: "#1a212b", text: "#edf2f7", accent: "#7ef0a8" },
+    { bg: "#f4f6fa", panel: "#ffffff", text: "#1b2430", accent: "#15a05a" }];
+  const COLOR_KEYS = ["bg", "panel", "text", "accent"];
+  // The colours to show for a stored set. In "system" mode an untouched preset
+  // follows the phone (core's shouldUseResolvedPreset); only the corner radius is
+  // kept. Hand-picked colours are never overwritten.
+  function resolveColors(stored, mode) {
+    const base = presetFor(mode);
+    if (!stored || typeof stored !== "object") return base;
+    const untouched = mode !== "light" && mode !== "dark" && UNTOUCHED.some((p) =>
+      COLOR_KEYS.every((k) => stored[k] == null || String(stored[k]).toLowerCase() === p[k]));
+    if (!untouched) return { ...base, ...stored };
+    return stored.radius == null ? base : { ...base, radius: stored.radius };
+  }
+
+  // Call `onChange` when the phone switches between dark and light while the app
+  // stays alive (uiMode is in configChanges, so the page is not reloaded).
+  function watchSystem(onChange) {
+    const query = global.matchMedia && global.matchMedia("(prefers-color-scheme: dark)");
+    if (!query) return;
+    if (query.addEventListener) query.addEventListener("change", onChange);
+    else if (query.addListener) query.addListener(onChange);
+  }
+
   // --- WCAG contrast helpers -------------------------------------------------
   // The accent is user-pickable, so text derived from it must be computed, not
   // assumed: pure yellow on the light theme is ~3.9:1 under a fixed 45% mix.
@@ -145,10 +173,10 @@
   async function applyStored(storage) {
     const s = await storage.get(["themeMode", "themeColors"]);
     document.documentElement.setAttribute("data-theme", s.themeMode || "system");
-    const colors = (s.themeColors && s.themeColors.bg) ? { ...presetFor(s.themeMode), ...s.themeColors } : presetFor(s.themeMode);
+    const colors = resolveColors(s.themeColors, s.themeMode);
     applyThemeColors(colors);
     return colors;
   }
 
-  global.FitShieldTheme = { PRESETS, hexToRgb, hexToRgba, isLightColor, resolveMode, presetFor, applyThemeColors, applyStored, accentTextColors, readableText, contrast, surfaces };
+  global.FitShieldTheme = { PRESETS, hexToRgb, hexToRgba, isLightColor, resolveMode, presetFor, resolveColors, watchSystem, applyThemeColors, applyStored, accentTextColors, readableText, contrast, surfaces };
 })(typeof self !== "undefined" ? self : globalThis);

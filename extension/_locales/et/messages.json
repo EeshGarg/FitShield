@@ -602,6 +602,9 @@
   "catLabelVenueOrdering": {
     "message": "Tellimine kohapeal"
   },
+  "importExpired": {
+    "message": "Fail ei ole enam avatud. Taastamiseks valige see uuesti."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 lisati ja Kohandatud saidid lülitati sisse, et see blokeeritaks."
   },

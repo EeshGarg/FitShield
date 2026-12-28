@@ -866,6 +866,9 @@
   "catLabelVenueOrdering": {
     "message": "הזמנה במתחם"
   },
+  "importExpired": {
+    "message": "הקובץ כבר לא פתוח. כדי לשחזר, בחרו אותו שוב."
+  },
   "quickAddEnabledCategory": {
     "message": "‏$1 נוסף, ו\"אתרים מותאמים אישית\" הופעלו כדי שייחסם."
   },

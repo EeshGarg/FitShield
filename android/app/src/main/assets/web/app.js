@@ -49,6 +49,8 @@
     newer_format: ["androidFailureNewerFormat", "That backup was made by a newer version of FitShield. Update FitShield and try again."],
     no_settings: ["androidFailureNoSettings", "That file has no FitShield settings in it."],
     invalid_backup: ["androidFailureInvalidBackup", "That file isn\u2019t a valid FitShield backup."],
+    // The app dropped the held file when it left the screen; the file itself is fine.
+    import_expired: ["importExpired", "The file is no longer open. Choose it again to restore."],
     bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."],
     // Encrypted backup (the codes native reports and the page raises itself).
     passphraseEmpty: ["backupError_passphraseEmpty", "Enter a passphrase."],
@@ -146,6 +148,7 @@
     clearField(input);
     if (PASSPHRASE_RETRY.includes(code)) {
       pending.phase = "passphrase";
+      clearTimeout(pendingTimer); // the submit failsafe; the page waits on the user again
       $("backupImportGo").disabled = false;
       showFieldError($("backupImportError"), input, passphraseText(code));
       input.focus();
@@ -165,6 +168,8 @@
       const dlg = $("backupImportDialog");
       if (!dlg) return;
       pending.phase = "passphrase";
+      // Waiting on the user, not on native: the failsafe would leave Restore dead.
+      clearTimeout(pendingTimer);
       clearField($("backupImportPass"));
       clearFieldError($("backupImportError"), [$("backupImportPass")]);
       $("backupImportGo").disabled = false;
@@ -499,6 +504,7 @@
   }
   self.FitShieldAndroidRecap = { weeklyRecap: androidWeeklyRecap, text: recapText };
   let currentRecap = null;
+  let recapDrawn = "";
   async function renderRecap() {
     const wrap = $("recapWrap");
     if (!wrap) return;
@@ -506,12 +512,16 @@
     try { data = (await fs.storage.get(["stats"])) || {}; } catch (e) { data = {}; }
     currentRecap = androidWeeklyRecap(data.stats, Date.now());
     setText($("recapCopy"), tr("androidRecapCopy", "Copy recap"));
-    const grid = $("recapGrid");
-    grid.replaceChildren();
-    RECAP_FIGURES.forEach(([event, labelOf]) => {
-      grid.append(el("dt", null, labelOf()),
-        el("dd", null, recapValue(currentRecap, event)));
-    });
+    // Rebuilt only when a label or figure changed: this runs on the status poll,
+    // and new nodes would move a screen reader off the one it is reading.
+    const figures = RECAP_FIGURES.map(([event, labelOf]) => [labelOf(), recapValue(currentRecap, event)]);
+    const signature = JSON.stringify(figures);
+    if (signature !== recapDrawn) {
+      recapDrawn = signature;
+      const grid = $("recapGrid");
+      grid.replaceChildren();
+      figures.forEach(([label, value]) => grid.append(el("dt", null, label), el("dd", null, value)));
+    }
     setText($("recapQuiet"), currentRecap && !currentRecap.hasActivity && RECAP_FIGURES.some(([e]) => currentRecap.recorded[e]) ? tr("recapNoActivity", "Nothing to summarize for the last 7 days.") : "");
   }
   async function copyRecap() {
@@ -770,7 +780,7 @@
   // ---- theme (mode + full color customization; glass-preserving) ----------
   // Color math + application live in the shared theme.js (FitShieldTheme), used
   // by both this dashboard and the block screen.
-  const { presetFor, applyThemeColors } = self.FitShieldTheme;
+  const { presetFor, resolveColors, watchSystem, applyThemeColors } = self.FitShieldTheme;
   function populateThemeInputs(c) {
     $("bgColor").value = c.bg; $("panelColor").value = c.panel; $("textColor").value = c.text; $("accentColor").value = c.accent;
     $("radiusRange").value = c.radius; $("radiusValue").textContent = String(c.radius);
@@ -784,9 +794,19 @@
     document.documentElement.setAttribute("data-theme", mode || "system");
     $("themeMode").value = mode;
     let savedMode = mode; // the last mode that actually reached storage
-    const colors = (stored && stored.bg) ? { ...presetFor(mode), ...stored } : presetFor(mode);
+    const colors = resolveColors(stored, mode);
     populateThemeInputs(colors);
     applyThemeColors(colors);
+
+    // The phone switched dark/light: redraw, inputs included, so a later edit
+    // does not save the previous scheme's colours.
+    watchSystem(async () => {
+      try {
+        const now = resolveColors((await fs.storage.get(["themeColors"])).themeColors, savedMode);
+        populateThemeInputs(now);
+        applyThemeColors(now);
+      } catch (e) { /* unreadable storage: keep what is on screen */ }
+    });
 
     $("themeMode").addEventListener("change", async () => {
       const m = $("themeMode").value;
@@ -797,7 +817,11 @@
       document.documentElement.setAttribute("data-theme", m);
       populateThemeInputs(preset);
       applyThemeColors(preset);
-      await saved(fs.storage.set({ themeColors: preset }));
+      // "System" stores no colours, or it would stop following the phone; only a
+      // chosen radius is kept.
+      if (m !== "system") await saved(fs.storage.set({ themeColors: preset }));
+      else if (preset.radius === presetFor(m).radius) await saved(fs.storage.remove(["themeColors"]));
+      else await saved(fs.storage.set({ themeColors: { radius: preset.radius } }));
     });
     const onColor = async () => { const c = readThemeInputs(); $("radiusValue").textContent = String(c.radius); applyThemeColors(c); await saved(fs.storage.set({ themeColors: c })); };
     ["bgColor", "panelColor", "textColor", "accentColor"].forEach((id) => $(id).addEventListener("input", onColor));
@@ -854,12 +878,15 @@
   }
 
   // ---- reset (tap-again confirm; no JS dialog dependency) ------------------
-  // First tap arms, second tap (within 3 s) confirms. The armed state is spoken
+  // First tap arms, second tap (within 3 s, but not within the first half second,
+  // which is the second half of a double tap) confirms. The armed state is spoken
   // through #resetNote (role=status) together with what the action removes, so the
   // label change on the button is not the only signal.
   const armedResets = new Set(); // disarm(): put a button back without announcing
+  const CONFIRM_GUARD_MS = 500;
+  const clockNow = () => (self.performance && self.performance.now ? self.performance.now() : Date.now());
   function armConfirm(btn, action, removes) {
-    let armed = false, timer, orig = "";
+    let armed = false, armedAt = 0, timer, orig = "";
     const disarm = () => { clearTimeout(timer); if (armed) { armed = false; btn.textContent = orig; } };
     armedResets.add(disarm);
     const note = $("resetNote");
@@ -872,11 +899,13 @@
         armedResets.forEach((d) => { if (d !== disarm) d(); });
         orig = btn.textContent;
         armed = true;
+        armedAt = clockNow();
         btn.textContent = tr("androidResetTapAgain", "Tap again to confirm");
         say(tr("androidResetArmed", "$1: this removes $2. Tap the button again within 3 seconds to confirm.", [orig, removes()]));
         timer = setTimeout(() => { armed = false; btn.textContent = orig; say(tr("androidResetCancelled", "$1 canceled. Nothing was changed.", [orig])); }, 3000);
         return;
       }
+      if (clockNow() - armedAt < CONFIRM_GUARD_MS) return;
       clearTimeout(timer); armed = false; btn.textContent = orig;
       await action();
     });
@@ -969,6 +998,7 @@
   // change handler in start() calls them.
   let appCountDraw = () => {};
   let appListDraw = () => {};
+  let limitsDraw = () => {};
 
   // Mirrors the stored `appBlockingEnabled`, defaulting ON like AppBlockPolicy.
   // Held here rather than re-read inside refreshStatuses so renderAppBlocking
@@ -1235,6 +1265,7 @@
         setText(note, pending ? tr("passLimitPending", "Your looser limit takes effect at $1.", [timeOf(pending.effectiveAt)]) : "");
       }
     }
+    limitsDraw = () => showLimits().catch(() => {});
     await showLimits();
     LIMIT_KEYS.forEach((key) => {
       $(key).addEventListener("change", async () => {
@@ -1390,6 +1421,11 @@
       if (!value) { showFieldError($("backupImportError"), impPass, passphraseText("passphraseEmpty")); impPass.focus(); return; }
       clearField(impPass);
       pending.phase = "submitting";
+      clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(() => {
+        pending = null; closeImportDialog(); syncBackupButtons();
+        toast(nativeFailureText("bridge_error", "importSettings"), "error"); // after the close, which clears the dialog's own message
+      }, PENDING_FAILSAFE_MS);
       $("backupImportGo").disabled = true;
       const fail = (r) => { if (pending && pending.kind === "import" && pending.phase === "submitting") onPassphraseResult(r); };
       fs.importExport.importWithPassphrase(value).then((r) => {
@@ -1465,7 +1501,7 @@
 
     // Everything the poll refreshes, in one place, so the poll and the resume
     // path cannot drift apart.
-    const tick = () => { safe(renderStatus()); safe(renderStats()); safe(refreshPermissionStatuses()); };
+    const tick = () => { safe(renderStatus()); safe(renderStats()); safe(renderRecap()); safe(refreshPermissionStatuses()); };
 
     // ONE resume refresh, and it covers all three.
     //
@@ -1475,7 +1511,8 @@
     // paused while hidden, that would have been the difference between "nothing
     // is stale on resume" and "two thirds of the screen is". It is registered
     // here, unconditionally, rather than behind renderAppBlocking's early return.
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+    // Pass limits are re-read on resume only: a looser limit may have taken effect.
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { tick(); limitsDraw(); } });
 
     // A language change re-localizes the static markup by itself (i18n.js); this
     // redraws the text this file builds. It is fired by setLanguage, whichever
@@ -1486,6 +1523,7 @@
         renderRecipes();
         appCountDraw();
         appListDraw();
+        limitsDraw();
         refreshPermissionStatuses();
       });
     }

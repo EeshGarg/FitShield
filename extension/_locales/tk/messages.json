@@ -839,6 +839,9 @@
   "catLabelRestaurantGroup": {
     "message": "Restoranlar topary"
   },
+  "importExpired": {
+    "message": "Faýl indi açyk däl. Dikeltmek üçin ony täzeden saýlaň."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 goşuldy we ol petiklener ýaly Ýörite sahypalar açyldy."
   },

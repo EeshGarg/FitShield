@@ -599,6 +599,9 @@
   "warningTriggeredByPrefix": {
     "message": "Ftaħt"
   },
+  "importExpired": {
+    "message": "Il-fajl m'għadux miftuħ. Erġa' agħżlu biex tirrestawra."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ġie miżjud, u s-siti personalizzati ġew attivati biex jiġi mblukkat."
   },

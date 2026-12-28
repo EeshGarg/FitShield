@@ -836,6 +836,9 @@
   "catLabelRestaurantSoftware": {
     "message": "Нармафзори тарабхона"
   },
+  "importExpired": {
+    "message": "Файл дигар кушода нест. Барои барқарор кардан онро аз нав интихоб кунед."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 илова шуд ва сайтҳои фармоишӣ фаъол карда шуданд, то он баста шавад."
   },

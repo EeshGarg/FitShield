@@ -269,7 +269,7 @@ test("reset: #resetNote is a status region and receives the 'removes' text when 
     assert.equal(note.textContent, MESSAGES.androidResetCancelled.message.replace("$1", original), id + " announces the disarm");
   }
   assert.equal(p.storage.calls.remove.length, 0, "arming alone removes nothing");
-  p.$("resetStats").click(); await p.settle();
+  p.$("resetStats").click(); await p.advance(500);
   p.$("resetStats").click(); await p.settle();
   assert.equal(p.storage.calls.remove.length, 1, "second tap performs it");
   assert.ok(p.storage.calls.remove[0].includes("blockedVisits"));

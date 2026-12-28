@@ -605,6 +605,9 @@
   "catLabelVenueOrdering": {
     "message": "Naročilo na prizorišču"
   },
+  "importExpired": {
+    "message": "Datoteka ni več odprta. Za obnovitev jo znova izberite."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 je bil dodan, vključena pa so bila tudi spletna mesta po meri, da bo blokiran."
   },

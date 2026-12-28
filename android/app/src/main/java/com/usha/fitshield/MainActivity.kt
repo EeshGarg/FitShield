@@ -221,9 +221,10 @@ class MainActivity : AppCompatActivity() {
      * other outcome clears them. The passphrase is only ever a local, never stored or logged.
      */
     fun importWithPassphrase(passphrase: String) {
+        // Null once onStop() or a page reload dropped the bytes: the file itself may be fine.
         val held = heldBackup
         if (held == null) {
-            reportResult("importSettings", false, "invalid_backup", message = getString(R.string.import_failed, getString(R.string.import_reason_invalid)))
+            reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
             return
         }
         if (!decrypting.compareAndSet(false, true)) return   // already decrypting: ignore a repeat

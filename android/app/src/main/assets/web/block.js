@@ -70,6 +70,7 @@
   async function applyTheme() {
     if (self.FitShieldTheme) { try { await self.FitShieldTheme.applyStored(fs.storage); } catch (e) {} }
   }
+  if (self.FitShieldTheme) self.FitShieldTheme.watchSystem(applyTheme);
 
   // ---- category-aware messaging --------------------------------------------
   // One entry per APP GROUPING (= one per Settings pill). Kept exactly in step

@@ -545,6 +545,9 @@
   "catLabelVenueOrdering": {
     "message": "Замовлення на місці"
   },
+  "importExpired": {
+    "message": "Файл більше не відкритий. Виберіть його знову, щоб відновити."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 додано, а «Власні сайти» увімкнено, щоб його було заблоковано."
   },

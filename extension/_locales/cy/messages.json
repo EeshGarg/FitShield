@@ -605,6 +605,9 @@
   "warningTriggeredByPrefix": {
     "message": "Rydych wedi agor"
   },
+  "importExpired": {
+    "message": "Nid yw'r ffeil ar agor bellach. Dewiswch hi eto i adfer."
+  },
   "quickAddEnabledCategory": {
     "message": "Ychwanegwyd $1, a throwyd safleoedd personol ymlaen i'w rwystro."
   },

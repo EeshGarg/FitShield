@@ -605,6 +605,9 @@
   "warningTriggeredByPrefix": {
     "message": "Du åbnede"
   },
+  "importExpired": {
+    "message": "Filen er ikke længere åben. Vælg den igen for at gendanne."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 blev tilføjet, og Egne websteder blev slået til, så det blokeres."
   },

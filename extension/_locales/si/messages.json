@@ -860,6 +860,9 @@
   "catLabelRestaurantSoftware": {
     "message": "අවන්හල් මෘදුකාංග"
   },
+  "importExpired": {
+    "message": "ගොනුව තවදුරටත් විවෘතව නැත. ප්‍රතිස්ථාපනය කිරීමට එය නැවත තෝරන්න."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 එක් කරන ලදී, එය අවහිර වීමට අභිරුචි අඩවි සක්‍රිය කරන ලදී."
   },

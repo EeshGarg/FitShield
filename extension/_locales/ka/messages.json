@@ -863,6 +863,9 @@
   "catLabelVenueOrdering": {
     "message": "შეკვეთა ადგილზე"
   },
+  "importExpired": {
+    "message": "ფაილი აღარ არის გახსნილი. აღსადგენად აირჩიეთ ის ხელახლა."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 დაემატა და მორგებული საიტები ჩაირთო, რათა დაიბლოკოს."
   },

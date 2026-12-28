@@ -686,6 +686,9 @@
   "warningSentenceEnd": {
     "message": "。"
   },
+  "importExpired": {
+    "message": "ファイルは開かれていない状態になりました。復元するには、もう一度選択してください。"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 を追加し、ブロックされるようにカスタムサイトをオンにしました。"
   },

@@ -833,6 +833,9 @@
   "catLabelRestaurantGroup": {
     "message": "ৰেষ্টুৰেণ্ট গোট"
   },
+  "importExpired": {
+    "message": "ফাইলটো আৰু খোলা নাই। পুনৰুদ্ধাৰ কৰিবলৈ ইয়াক পুনৰ বাছনি কৰক।"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 যোগ কৰা হ'ল, আৰু ব্লক কৰিবলৈ স্বনিৰ্বাচিত চাইটসমূহ চালু কৰা হ'ল।"
   },

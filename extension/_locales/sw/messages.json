@@ -875,6 +875,9 @@
   "catLabelVenueOrdering": {
     "message": "Kuagiza ukumbini"
   },
+  "importExpired": {
+    "message": "Faili haijafunguliwa tena. Ichague tena ili kurejesha."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 imeongezwa, na Tovuti Maalum zimewashwa ili izuiwe."
   },
