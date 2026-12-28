@@ -113,11 +113,13 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 // site is not blocked; +616 reporting a failed made-prompt save and checking a backup's size
 // before reading it; +545 the import note saying what was left out of a damaged file and not
 // claiming a restore for an unusable one) (budget 114,000 -> 115,000, +0.9%).
+// Raised 2026-12-28: background.js 112,009 -> 113,543 for the round-46 refresh-boundary redo and
+// startup tab-pass removal (budget 112,500 -> 114,000, +1.3%).
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
   "fitshield-core.js": 113000,
-  "background.js": 112500,
+  "background.js": 114000,
   "settings.js": 115000
 };
 
