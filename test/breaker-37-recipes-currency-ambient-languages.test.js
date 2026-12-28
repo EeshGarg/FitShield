@@ -258,9 +258,11 @@ test("avgMealCost: negative, string and NaN stored values fall back to the local
   }
 });
 
-test("avgMealCost: a stored cost above what a backup accepts (1e6) is bounded on the settings page", async () => {
+// 10,000,000 is MAX_AVG_MEAL_COST (settings.js) and the backup bound: the IRR
+// default meal cost is 1,500,000, which the old 1e6 ceiling cut off.
+test("avgMealCost: a stored cost above what a backup accepts (10,000,000) is bounded on the settings page", async () => {
   const doc = await settingsPage({ uiLanguage: "de", showEstimates: true, mealStatsCustomized: true, avgMealCost: 1e300, stats: stats(1e300) });
-  assert.ok(Number(doc.getById("avgMealCost").value) <= 1e6, `cost field shows ${doc.getById("avgMealCost").value}`);
+  assert.equal(Number(doc.getById("avgMealCost").value), 1e7, `cost field shows ${doc.getById("avgMealCost").value}`);
   assert.doesNotMatch(doc.getById("estimateBasis").textContent, /\d{15}/, "no 100-digit price");
   assert.notEqual(doc.getById("estimateValue").textContent.replace(/\s/g, " "), "0 €", "an overflowed estimate must not read as zero");
 });

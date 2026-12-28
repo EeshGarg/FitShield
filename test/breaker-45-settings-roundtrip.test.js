@@ -70,7 +70,7 @@ test("Android's import bound holds every default meal cost the product seeds", (
 
 test("guard: every currency, friction profile and schedule preset round-trips", async () => {
   for (const code of currency.currencyCodes()) {
-    const cost = Math.min(currency.defaultCost(code), 1e6);
+    const cost = currency.defaultCost(code);
     const { fresh, result } = await roundTrip({ currency: code, avgMealCost: cost, mealStatsCustomized: true });
     assert.deepEqual(result.notCarried, [], code);
     assert.equal(fresh.currency, code);
