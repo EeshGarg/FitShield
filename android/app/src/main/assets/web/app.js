@@ -65,6 +65,7 @@
     cryptoUnavailable: ["backupError_cryptoUnavailable", "Encryption is not available on this device."]
   };
   let toastTimer;
+  let unseenToast = null;   // written while the page was hidden: its clock has not started
   // While a modal dialog is open the page behind it (including #nativeToast) is
   // inert, so a message written there is never announced. The message goes to a
   // role=status region inside the open dialog instead (and only there, so it is
@@ -90,10 +91,20 @@
     node.dataset.kind = kind || "info";
     setText(node, message);
     clearTimeout(toastTimer);
+    unseenToast = null;
+    if (document.hidden) unseenToast = { node, message, kind, holdMs };
     // Cleared after a while so a stale message is not announced again on re-focus;
     // long enough to read, and the text is also in the live region's history.
-    toastTimer = setTimeout(() => { node.textContent = ""; }, holdMs || 9000);
+    else toastTimer = setTimeout(() => { node.textContent = ""; }, holdMs || 9000);
   }
+  // Back on screen: write the held message afresh, so a screen reader announces it now,
+  // and start its clock.
+  document.addEventListener("visibilitychange", () => {
+    const held = unseenToast;
+    if (document.hidden || !held || held.node.textContent !== held.message) return;
+    held.node.textContent = "";
+    toast(held.message, held.kind, held.holdMs);
+  });
   function nativeFailureText(reason, action) {
     if (reason === "no_handler" && action === "exportSettings") return tr("androidFailureNoHandlerExport", "No app on this phone can save or share the backup.");
     if (reason === "no_handler" && action === "importSettings") return tr("androidFailureNoHandlerImport", "This phone has no file picker to choose a backup with.");
