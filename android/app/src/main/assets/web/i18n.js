@@ -583,10 +583,24 @@
       } catch (error) {
         console.error("Failed to persist language:", error);
 
-        // The choice is not saved: do not keep showing it. Put the previous
-        // language back (unless a newer call already took over) and tell the caller.
+        // The choice is not saved: do not keep showing it. Show the stored
+        // language (unless a newer call already took over) and tell the caller.
+        // Not the previous one, which may itself never have been saved.
+        let restored = previousLocale;
+
+        try {
+          const result = await FS.storage.get([STORAGE_KEY]);
+          restored = normalizeLocale(result[STORAGE_KEY] || "") || defaultLocale();
+
+          if (restored) {
+            await fetchLocaleMessages(restored);
+          }
+        } catch (readError) {
+          console.error("Failed to read stored language:", readError);
+        }
+
         if (token === languageToken) {
-          overrideLocale = previousLocale;
+          overrideLocale = restored;
           localizeDocument();
           notify();
         }

@@ -872,6 +872,9 @@
   "quickAddEnabledCategory": {
     "message": "تمت إضافة $1 وتم تشغيل «المواقع المخصصة» ليتم حظره."
   },
+  "quickAddEnableFailed": {
+    "message": "تمت إضافة $1، لكن تعذّر تشغيل «المواقع المخصصة»، لذا لم يتم حظره بعد."
+  },
   "customSiteSaveFailed": {
     "message": "تعذّر حفظ هذا الموقع. لم تتغير قائمة الحظر."
   },

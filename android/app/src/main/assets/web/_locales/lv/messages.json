@@ -605,6 +605,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 tika pievienots, un pielāgotās vietnes tika ieslēgtas, lai tas tiktu bloķēts."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 tika pievienots, taču “Pielāgotas vietnes” neizdevās ieslēgt, tāpēc tas vēl netiek bloķēts."
+  },
   "customSiteSaveFailed": {
     "message": "Šo vietni neizdevās saglabāt. Jūsu bloķēšanas saraksts netika mainīts."
   },

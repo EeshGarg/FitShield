@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "U shtua $1 dhe sajtet e personalizuara u aktivizuan që ai të bllokohet."
   },
+  "quickAddEnableFailed": {
+    "message": "U shtua $1, por “Sajte të personalizuara” nuk u aktivizua dot, prandaj ai ende nuk është i bllokuar."
+  },
   "customSiteSaveFailed": {
     "message": "Faqja nuk u ruajt dot. Lista juaj e bllokimit nuk u ndryshua."
   },

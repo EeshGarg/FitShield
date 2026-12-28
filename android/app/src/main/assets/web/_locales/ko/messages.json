@@ -686,6 +686,9 @@
   "quickAddEnabledCategory": {
     "message": "$1을(를) 추가했고, 차단되도록 사용자 지정 사이트를 켰습니다."
   },
+  "quickAddEnableFailed": {
+    "message": "$1을(를) 추가했지만 ‘사용자 지정 사이트’를 켜지 못해 아직 차단되지 않습니다."
+  },
   "customSiteSaveFailed": {
     "message": "해당 사이트를 저장하지 못했습니다. 차단 목록은 변경되지 않았습니다."
   },

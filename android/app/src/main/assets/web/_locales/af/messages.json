@@ -605,6 +605,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 is bygevoeg en Eie werwe is aangeskakel sodat dit geblokkeer word."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 is bygevoeg, maar “Eie werwe” kon nie aangeskakel word nie, so dit word nog nie geblokkeer nie."
+  },
   "customSiteSaveFailed": {
     "message": "Kon nie daardie werf stoor nie. Jou blokkeerlys is nie verander nie."
   },

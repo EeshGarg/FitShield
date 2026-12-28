@@ -842,6 +842,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 goşuldy we ol petiklener ýaly Ýörite sahypalar açyldy."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 goşuldy, ýöne “Ýörite sahypalar” açylyp bilinmedi, şonuň üçin ol entek petiklenenok."
+  },
   "customSiteSaveFailed": {
     "message": "Ol sahypany ýatda saklap bolmady. Blokirleme sanawyňyz üýtgemedi."
   },

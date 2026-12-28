@@ -854,6 +854,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ ጣቢያዎች ተከፍተዋል።"
   },
+  "quickAddEnableFailed": {
+    "message": "$1 ታክሏል፣ ነገር ግን «ብጁ ጣቢያዎች»ን ማብራት ስላልተቻለ እስካሁን አልታገደም።"
+  },
   "customSiteSaveFailed": {
     "message": "ያንን ጣቢያ ማስቀመጥ አልተቻለም። የማገጃ ዝርዝርዎ አልተለወጠም።"
   },

@@ -602,6 +602,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 ble lagt til, og Egne nettsteder ble slått på slik at det blokkeres."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 ble lagt til, men Egne nettsteder kunne ikke slås på, så det blokkeres ikke ennå."
+  },
   "customSiteSaveFailed": {
     "message": "Kunne ikke lagre det nettstedet. Blokkeringslisten din ble ikke endret."
   },

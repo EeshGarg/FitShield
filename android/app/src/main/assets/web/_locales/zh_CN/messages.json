@@ -692,6 +692,9 @@
   "quickAddEnabledCategory": {
     "message": "已添加 $1，并已开启自定义网站，使其被屏蔽。"
   },
+  "quickAddEnableFailed": {
+    "message": "已添加 $1，但无法开启“自定义网站”，因此它尚未被屏蔽。"
+  },
   "customSiteSaveFailed": {
     "message": "无法保存该网站。你的屏蔽列表未更改。"
   },

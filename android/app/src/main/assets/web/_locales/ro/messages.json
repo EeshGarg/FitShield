@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 a fost adăugat, iar site-urile personalizate au fost activate pentru ca site-ul să fie blocat."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 a fost adăugat, dar „Site-uri personalizate” nu a putut fi activată, așa că site-ul nu este încă blocat."
+  },
   "customSiteSaveFailed": {
     "message": "Nu am putut salva acest site. Lista ta de blocare nu a fost modificată."
   },

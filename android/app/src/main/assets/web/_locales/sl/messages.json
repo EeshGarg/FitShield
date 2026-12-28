@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 je bil dodan, vključena pa so bila tudi spletna mesta po meri, da bo blokiran."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 je bil dodan, vendar možnosti »Spletna mesta po meri« ni bilo mogoče vključiti, zato še ni blokiran."
+  },
   "customSiteSaveFailed": {
     "message": "Tega spletnega mesta ni bilo mogoče shraniti. Vaš seznam blokiranja ni bil spremenjen."
   },

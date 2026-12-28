@@ -680,6 +680,9 @@
   "quickAddEnabledCategory": {
     "message": "已加入 $1，並已開啟自訂網站，令佢被封鎖。"
   },
+  "quickAddEnableFailed": {
+    "message": "已加入 $1，但無法開啟「自訂網站」，所以佢仲未被封鎖。"
+  },
   "customSiteSaveFailed": {
     "message": "無法儲存嗰個網站。你嘅封鎖清單冇改動。"
   },

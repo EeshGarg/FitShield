@@ -605,6 +605,9 @@
   "quickAddEnabledCategory": {
     "message": "S'ha afegit $1 i s'han activat els llocs personalitzats perquè quedi bloquejat."
   },
+  "quickAddEnableFailed": {
+    "message": "S'ha afegit $1, però no s'ha pogut activar «Llocs personalitzats», de manera que encara no està bloquejat."
+  },
   "customSiteSaveFailed": {
     "message": "No s'ha pogut desar aquest lloc. La llista de bloqueig no s'ha modificat."
   },

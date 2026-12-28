@@ -605,6 +605,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 gehitu da, eta gune pertsonalizatuak aktibatu dira blokeatuta egon dadin."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 gehitu da, baina ezin izan da «Gune pertsonalizatuak» aktibatu; beraz, oraindik ez dago blokeatuta."
+  },
   "customSiteSaveFailed": {
     "message": "Ezin izan da gune hori gorde. Zure blokeo-zerrenda ez da aldatu."
   },

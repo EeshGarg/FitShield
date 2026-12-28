@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 bylo přidáno a Vlastní weby byly zapnuty, aby byl blokován."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 bylo přidáno, ale Vlastní weby se nepodařilo zapnout, takže zatím není blokován."
+  },
   "customSiteSaveFailed": {
     "message": "Tento web se nepodařilo uložit. Váš seznam blokování se nezměnil."
   },

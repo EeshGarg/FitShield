@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "Ychwanegwyd $1, a throwyd safleoedd personol ymlaen i'w rwystro."
   },
+  "quickAddEnableFailed": {
+    "message": "Ychwanegwyd $1, ond doedd dim modd troi “Safleoedd personol” ymlaen, felly nid yw wedi'i rwystro eto."
+  },
   "customSiteSaveFailed": {
     "message": "Doedd dim modd cadw'r wefan honno. Ni newidiwyd eich rhestr rwystro."
   },

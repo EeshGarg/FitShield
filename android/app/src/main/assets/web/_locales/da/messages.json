@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 blev tilføjet, og Egne websteder blev slået til, så det blokeres."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 blev tilføjet, men Egne websteder kunne ikke slås til, så det blokeres ikke endnu."
+  },
   "customSiteSaveFailed": {
     "message": "Kunne ikke gemme det websted. Din blokeringsliste blev ikke ændret."
   },

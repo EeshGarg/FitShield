@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 je dodan i prilagođene stranice su uključene kako bi bio blokiran."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 je dodan, ali „Prilagođene stranice” nije bilo moguće uključiti, pa još nije blokiran."
+  },
   "customSiteSaveFailed": {
     "message": "Nije moguće spremiti to web-mjesto. Vaš popis blokiranja nije promijenjen."
   },

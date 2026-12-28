@@ -869,6 +869,9 @@
   "quickAddEnabledCategory": {
     "message": "Đã thêm $1 và bật trang web tùy chỉnh để trang này bị chặn."
   },
+  "quickAddEnableFailed": {
+    "message": "Đã thêm $1 nhưng không thể bật “Trang web tùy chỉnh” nên trang này chưa bị chặn."
+  },
   "customSiteSaveFailed": {
     "message": "Không thể lưu trang đó. Danh sách chặn của bạn không thay đổi."
   },

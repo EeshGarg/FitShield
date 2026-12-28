@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "Dodano $1 i włączono Własne witryny, aby witryna była blokowana."
   },
+  "quickAddEnableFailed": {
+    "message": "Dodano $1, ale nie udało się włączyć opcji „Własne witryny”, więc witryna nie jest jeszcze blokowana."
+  },
   "customSiteSaveFailed": {
     "message": "Nie udało się zapisać tej witryny. Twoja lista blokowania nie została zmieniona."
   },

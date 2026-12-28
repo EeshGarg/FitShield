@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 var bætt við og Sérsniðnar síður voru kveiktar svo það sé lokað."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 var bætt við, en ekki tókst að kveikja á „Sérsniðnar síður“, svo það er ekki lokað enn."
+  },
   "customSiteSaveFailed": {
     "message": "Ekki tókst að vista þann vef. Lokunarlistinn þinn breyttist ekki."
   },

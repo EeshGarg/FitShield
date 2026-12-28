@@ -680,6 +680,9 @@
   "quickAddEnabledCategory": {
     "message": "Se agregó $1 y se activaron los sitios personalizados para que quede bloqueado."
   },
+  "quickAddEnableFailed": {
+    "message": "Se agregó $1, pero no se pudo activar “Sitios personalizados”, así que todavía no está bloqueado."
+  },
   "customSiteSaveFailed": {
     "message": "No se pudo guardar ese sitio. Tu lista de bloqueo no cambió."
   },

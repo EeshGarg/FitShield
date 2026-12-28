@@ -605,6 +605,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 eklendi ve engellenmesi için Özel siteler açıldı."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 eklendi ancak “Özel siteler” açılamadı, bu yüzden henüz engellenmiyor."
+  },
   "customSiteSaveFailed": {
     "message": "Bu site kaydedilemedi. Engelleme listeniz değiştirilmedi."
   },

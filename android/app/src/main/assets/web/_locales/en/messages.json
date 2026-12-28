@@ -2442,6 +2442,10 @@
     "message": "$1 was added, and Custom sites was turned on so it is blocked.",
     "description": "Popup quick-add success when the Custom sites switch had been off and adding the site turned it on. $1 is a domain."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 was added, but Custom sites could not be turned on, so it is not blocked yet.",
+    "description": "Popup quick add error when the site was saved but turning the Custom sites switch on failed, so it is not blocked yet. $1 is a domain."
+  },
   "customSiteSaveFailed": {
     "message": "Couldn't save that site. Your blocklist was not changed.",
     "description": "Shown when saving a custom site to storage fails."

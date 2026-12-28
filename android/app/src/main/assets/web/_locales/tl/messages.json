@@ -857,6 +857,9 @@
   "quickAddEnabledCategory": {
     "message": "Naidagdag ang $1, at in-on ang Mga custom na site para ma-block ito."
   },
+  "quickAddEnableFailed": {
+    "message": "Naidagdag ang $1, pero hindi ma-on ang “Mga custom na site”, kaya hindi pa ito naka-block."
+  },
   "customSiteSaveFailed": {
     "message": "Hindi ma-save ang site na iyon. Hindi nabago ang iyong blocklist."
   },

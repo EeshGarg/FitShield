@@ -818,6 +818,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 ditambahkeun, sarta Loka Khusus diaktipkeun supaya diblokir."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 ditambahkeun, tapi “Loka khusus” teu tiasa diaktipkeun, janten teu acan diblokir."
+  },
   "customSiteSaveFailed": {
     "message": "Situs éta teu bisa disimpen. Daptar blokir anjeun teu robih."
   },

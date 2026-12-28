@@ -602,6 +602,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 is toegevoegd en Eigen sites is ingeschakeld zodat het wordt geblokkeerd."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 is toegevoegd, maar “Eigen sites” kon niet worden ingeschakeld, dus het wordt nog niet geblokkeerd."
+  },
   "customSiteSaveFailed": {
     "message": "Die site kon niet worden opgeslagen. Je blokkeerlijst is niet gewijzigd."
   },
