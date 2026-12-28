@@ -484,3 +484,21 @@ test("property: count maps keep or drop an entry identically on every pass (no 0
       assert.deepEqual(twice, once, fail(g, i));
     }
   });
+
+test("restoring a 0.54 backup with a calorie estimate shows the estimate panel, as an in-place upgrade does", () => {
+  const old = { timerSeconds: 60, blockedVisits: 12, recipesChosen: 3, caloriesAvoided: 5000 };
+
+  // The same profile upgraded in place keeps the panel on.
+  assert.equal(core.migrateState({ ...old }).state.showEstimates, true);
+
+  const restored = backup.normalizeImported(backup.parseBackup(JSON.stringify(old)));
+  assert.equal(restored.showEstimates, true);
+
+  // A zero estimate says nothing about the panel, so the device's choice stays.
+  const zero = backup.normalizeImported(backup.parseBackup(JSON.stringify({ timerSeconds: 60, caloriesAvoided: 0 })));
+  assert.equal(Object.prototype.hasOwnProperty.call(zero, "showEstimates"), false);
+
+  // A file that carries the choice itself keeps it.
+  const chosen = backup.normalizeImported(backup.parseBackup(JSON.stringify({ caloriesAvoided: 5000, showEstimates: false })));
+  assert.equal(chosen.showEstimates, false);
+});
