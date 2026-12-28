@@ -229,23 +229,63 @@ test("a migration that throws leaves the profile untouched and keeps blocking", 
 // Schema round-trip through export/import
 // ---------------------------------------------------------------------------
 
-test("a backup file carrying a corrupt profile imports as a clean, blocking profile", () => {
+test("a backup file carrying a corrupt profile never loosens or overwrites the profile it is imported into", async () => {
   const backup = require("../extension/backup.js");
 
   // Someone exported while their profile was already damaged, so the damage is
-  // inside the backup file itself. Restoring it must repair, not propagate.
+  // inside the backup file itself. Restoring it must not propagate the damage,
+  // and must not replace the importing profile's choices with defaults.
   const file = JSON.stringify({
     _type: backup.BACKUP_TYPE,
     schema: backup.SCHEMA_VERSION,
     settings: { schedule: "evenings", passes: "none", timerSeconds: NaN, enabled: null }
   });
 
-  const settings = backup.normalizeImported(backup.extractSettings(backup.parseBackup(file)));
+  const parsed = backup.parseBackup(file);
+  const normalized = backup.normalizeImported(parsed);
+  // passes is install-local: parseBackup strips it, so it is not "left out" by type.
+  assert.deepEqual(Object.keys(normalized), [SCHEMA_KEY]);
+  assert.deepEqual(backup.notCarried(normalized).sort(), ["enabled", "schedule", "timerSeconds"]);
 
+  async function importOver(initial) {
+    const store = JSON.parse(JSON.stringify(initial));
+    global.chrome = {
+      storage: {
+        local: {
+          get: async (keys) => (keys === null ? { ...store } : Object.fromEntries(
+            [].concat(keys).filter((key) => key in store).map((key) => [key, store[key]])
+          )),
+          set: async (values) => { Object.assign(store, JSON.parse(JSON.stringify(values))); },
+          remove: async (keys) => { [].concat(keys).forEach((key) => delete store[key]); }
+        }
+      }
+    };
+    try {
+      const result = await backup.importFromTextDetailed(file);
+      assert.equal(result.count, 0);
+      assert.deepEqual(result.notCarried.sort(), ["enabled", "schedule", "timerSeconds"]);
+    } finally {
+      delete global.chrome;
+    }
+    return store;
+  }
+
+  const fresh = await importOver({});
+  const settings = core.readSettings(fresh);
   assert.equal(settings.enabled, true, "a damaged backup must not import as 'blocking off'");
   assert.ok(Number.isFinite(settings.timerSeconds));
   assert.equal(core.evaluateSchedule(settings.schedule).active, true);
   assert.deepEqual(core.activePasses(settings.passes), []);
+  assert.equal(Object.values(fresh).some((value) => Number.isNaN(value) || value === null), false);
+
+  // The user's own choices, including blocking off, are never overwritten.
+  const chosen = {
+    [SCHEMA_KEY]: SCHEMA_VERSION,
+    enabled: false,
+    timerSeconds: 90,
+    schedule: { mode: "windows", windows: [{ days: [1, 2], start: "18:00", end: "22:00" }], until: null }
+  };
+  assert.deepEqual(await importOver(chosen), chosen);
 });
 
 // ---------------------------------------------------------------------------
