@@ -850,5 +850,14 @@
   },
   "diagReasonTooBroad": {
     "message": "„$1“ patenka į išsaugotą įrašą, kuris per platus, kad būtų užblokuotas, todėl jis atsivertų įprastai."
+  },
+  "customAltLimitReached": {
+    "message": "Pasiekėte $1 pasirinktinių alternatyvų ribą. Pašalinkite vieną, kad pridėtumėte kitą."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Kai kurie šio failo nustatymai buvo sugadinti, todėl jiems palikti dabartiniai jūsų nustatymai."
+  },
+  "importNothingRestored": {
+    "message": "Iš šio failo nepavyko nieko atkurti, todėl dabartiniai jūsų nustatymai nepakeisti."
   }
 }

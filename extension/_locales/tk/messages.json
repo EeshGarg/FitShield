@@ -1087,5 +1087,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” böwet etmek üçin gaty giň saklanan ýazgynyň astyna düşýär, şonuň üçin ol adaty açylardy."
+  },
+  "customAltLimitReached": {
+    "message": "Siz $1 ýörite alternatiwa çäklendirmesine ýetdiňiz. Başga birini goşmak üçin birini aýyryň."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Bu faýldaky käbir sazlamalar zaýalanan, şonuň üçin olar üçin häzirki sazlamalaryňyz saklandy."
+  },
+  "importNothingRestored": {
+    "message": "Bu faýldan hiç zat dikeldilip bilinmedi, şonuň üçin häzirki sazlamalaryňyz üýtgedilmedi."
   }
 }

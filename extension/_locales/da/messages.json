@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” hører under en gemt post, der er for bred til at blive blokeret, så den ville åbne som normalt."
+  },
+  "customAltLimitReached": {
+    "message": "Du har nået grænsen på $1 egne alternativer. Fjern ét for at tilføje et andet."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Nogle indstillinger i denne fil var beskadigede, så dine nuværende indstillinger blev beholdt for dem."
+  },
+  "importNothingRestored": {
+    "message": "Intet i denne fil kunne gendannes, så dine nuværende indstillinger blev ikke ændret."
   }
 }

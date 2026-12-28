@@ -847,5 +847,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” valt onder een opgeslagen vermelding die te breed is om te blokkeren, dus de site zou normaal openen."
+  },
+  "customAltLimitReached": {
+    "message": "Je hebt de limiet van $1 eigen alternatieven bereikt. Verwijder er een om een ander toe te voegen."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sommige instellingen in dit bestand waren beschadigd, dus daarvoor zijn je huidige instellingen behouden."
+  },
+  "importNothingRestored": {
+    "message": "Er kon niets uit dit bestand worden hersteld, dus je huidige instellingen zijn niet gewijzigd."
   }
 }

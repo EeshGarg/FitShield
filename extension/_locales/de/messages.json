@@ -1123,5 +1123,14 @@
   },
   "diagReasonTooBroad": {
     "message": "„$1“ fällt unter einen gespeicherten Eintrag, der zu weit gefasst ist, um blockiert zu werden, daher würde die Seite normal geöffnet."
+  },
+  "customAltLimitReached": {
+    "message": "Du hast das Limit von $1 eigenen Alternativen erreicht. Entferne eine, um eine weitere hinzuzufügen."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Einige Einstellungen in dieser Datei waren beschädigt, daher wurden dafür deine aktuellen Einstellungen beibehalten."
+  },
+  "importNothingRestored": {
+    "message": "Aus dieser Datei konnte nichts wiederhergestellt werden, daher wurden deine aktuellen Einstellungen nicht geändert."
   }
 }

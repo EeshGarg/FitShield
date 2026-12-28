@@ -847,5 +847,14 @@
   },
   "diagReasonTooBroad": {
     "message": "«$1» está abrangido por uma entrada guardada demasiado abrangente para ser bloqueada, por isso abriria normalmente."
+  },
+  "customAltLimitReached": {
+    "message": "Atingiu o limite de $1 alternativas personalizadas. Remova uma para adicionar outra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Algumas definições neste ficheiro estavam danificadas, por isso as suas definições atuais foram mantidas nesses casos."
+  },
+  "importNothingRestored": {
+    "message": "Não foi possível restaurar nada a partir deste ficheiro, por isso as suas definições atuais não foram alteradas."
   }
 }

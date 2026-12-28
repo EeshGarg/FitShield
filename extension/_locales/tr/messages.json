@@ -850,5 +850,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” engellenemeyecek kadar geniş olan kayıtlı bir girdinin kapsamında, bu yüzden normal şekilde açılırdı."
+  },
+  "customAltLimitReached": {
+    "message": "$1 özel alternatif sınırına ulaştınız. Başka bir alternatif eklemek için birini kaldırın."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Bu dosyadaki bazı ayarlar hasarlıydı, bu yüzden onlar için mevcut ayarlarınız korundu."
+  },
+  "importNothingRestored": {
+    "message": "Bu dosyadan hiçbir şey geri yüklenemedi, bu yüzden mevcut ayarlarınız değiştirilmedi."
   }
 }

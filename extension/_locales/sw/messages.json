@@ -1123,5 +1123,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” iko chini ya ingizo lililohifadhiwa ambalo ni pana mno kuzuiwa, kwa hivyo ingefunguka kawaida."
+  },
+  "customAltLimitReached": {
+    "message": "Umefikia kikomo cha mbadala maalum $1. Ondoa mmoja ili kuongeza mwingine."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Baadhi ya mipangilio katika faili hii ilikuwa imeharibika, kwa hivyo mipangilio yako ya sasa ilihifadhiwa kwa hiyo."
+  },
+  "importNothingRestored": {
+    "message": "Hakuna kitu katika faili hii kingeweza kurejeshwa, kwa hivyo mipangilio yako ya sasa haikubadilishwa."
   }
 }
