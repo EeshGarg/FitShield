@@ -56,5 +56,7 @@ test("the block page for the second site names it, and Continue passes it", asyn
   assert.equal(context.site.domain, SECOND, "block page names a different site");
 
   await quiet(() => bg.message({ type: "grantPass", site, presetId: "site10" }));
-  assert.deepEqual((bg.store.passes || []).map((p) => p.target), [SECOND], "pass granted for a different site");
+  // The worker's arrays come from the vm realm; Array.from copies them into this
+  // realm so the strict comparison does not fail on prototype identity.
+  assert.deepStrictEqual(Array.from(bg.store.passes || [], (p) => p.target), [SECOND], "pass granted for a different site");
 });
