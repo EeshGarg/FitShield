@@ -57,6 +57,7 @@ const ui = {
   timer: el("timer"),
   timerUnit: el("timerUnit"),
   timerAnnounce: el("timerAnnounce"),
+  statusAnnounce: el("statusAnnounce"),
   hint: el("hint"),
   repeatNote: el("repeatNote"),
   back: el("back"),
@@ -680,7 +681,8 @@ function applyIntent(intentId) {
     // Nothing here should make food more appealing to someone who is not
     // actually hungry, so the alternative is collapsed and leaving is the focus.
     ui.altPanel.hidden = true;
-    ui.altAnnounce.textContent = t("intentBrowsingAnnounce");
+    // Spoken from the pause card: #altAnnounce is hidden along with its card.
+    ui.statusAnnounce.textContent = t("intentBrowsingAnnounce");
     ui.back.focus();
     return;
   }
@@ -977,7 +979,9 @@ function showAlternative(options) {
 
   if (!selection.entry) {
     ui.altPanel.hidden = true;
-    ui.altAnnounce.textContent = t("noAlternativeFound");
+    if (!opts.silent) {
+      ui.statusAnnounce.textContent = t("noAlternativeFound");
+    }
     return;
   }
 
@@ -1102,6 +1106,9 @@ function showPassChooser() {
 // belongs to the grant, so a page restored from the back/forward cache starts
 // clean while a reply from before the restore still goes nowhere.
 let activeGrant = null;
+// Set once the worker has granted a pass to this document. A back/forward restore
+// after that is a new visit and owes its own pause.
+let passGranted = false;
 
 function abandonGrant() {
   if (activeGrant) {
@@ -1150,6 +1157,11 @@ async function grantPass(grant, presetId, button, labelEl, original) {
   }
 
   const response = await send("grantPass", { site: siteKey, presetId, intent: state.intent });
+
+  // Recorded before anything else: the pass exists even if the user has left.
+  if (response && response.ok) {
+    passGranted = true;
+  }
 
   // The user left while this was in flight: redirect nowhere. The controls are
   // still unlocked in case the navigation never happens and the page stays.
@@ -1248,7 +1260,15 @@ ui.continue.addEventListener("click", () => {
 ui.passCancel.addEventListener("click", () => {
   setPassNote("");
   ui.passPanel.hidden = true;
-  ui.continue.focus();
+
+  // A real-order answer opened the chooser straight from the prompt, so the
+  // prepared alternative was never uncovered. Declining must not leave only Back.
+  if (state.intent === "legitimate" || state.intent === "someone-else") {
+    revealAlternative();
+  }
+
+  // A locked Continue cannot take focus.
+  (ui.continue.disabled ? ui.back : ui.continue).focus();
 });
 
 ui.anotherAlt.addEventListener("click", () => {
@@ -1473,7 +1493,8 @@ if (typeof window.addEventListener === "function") window.addEventListener("page
 
 // A block page restored from the back/forward cache keeps its old DOM, which
 // can be frozen mid-grant ("Opening…", every option disabled). Start the
-// chooser over rather than leave controls that do nothing.
+// chooser over rather than leave controls that do nothing. One restored after a
+// pass was granted is different: its countdown is spent, so it starts again.
 if (typeof window.addEventListener === "function") window.addEventListener("pageshow", (event) => {
   if (!event || !event.persisted) {
     return;
@@ -1481,6 +1502,17 @@ if (typeof window.addEventListener === "function") window.addEventListener("page
 
   activeGrant = null;
   ui.passCancel.disabled = false;
+
+  if (passGranted) {
+    // Nothing is pressable while the reload is on its way.
+    state.unlocked = false;
+    ui.continue.disabled = true;
+    ui.passPanel.hidden = true;
+    if (typeof window.location.reload === "function") {
+      window.location.reload();
+    }
+    return;
+  }
 
   if (!ui.passPanel.hidden) {
     renderPassChoices();
