@@ -264,8 +264,13 @@ test("a concurrent import while an export runs: the export is one consistent sna
   assert.equal(inner.settings.timerSeconds, 20);
   // and an import that succeeds while a second export is in flight does not tear the first
   const gate2 = new Promise((r) => { release = r; });
-  global.chrome.storage.local.get = async (k) => { await gate2; return k === null ? { ...store } : {}; };
+  // Hold only the first read, which is the export's. An import reads storage too (the restore-size
+  // check), so gating every read would deadlock: the gate opens only after the import returns.
+  // The import's own read is answered at once from the store.
+  let held = false;
+  global.chrome.storage.local.get = async (k) => { if (!held) { held = true; await gate2; } return k === null ? { ...store } : {}; };
   const exp2 = backup.exportEncrypted(null, "pw pw", IT);
+  assert.equal(held, true, "the held read is the export's, taken before the import starts");
   await backup.importAny(await backup.exportEncrypted(JSON.stringify({ _type: "fitshield-settings-backup", schema: 2, settings: { timerSeconds: 40 } }), "pw pw", IT), "pw pw", LOW);
   release();
   const snap = JSON.parse(await backup.decryptEnvelope(await exp2, "pw pw", LOW));
