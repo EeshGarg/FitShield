@@ -1653,14 +1653,10 @@
       return { reason: "invalid" };
     }
 
-    return PUBLIC_SUFFIXES.has(host) ? { reason: "public-suffix" } : { domain: host };
+    return PUBLIC_SUFFIXES.has(host) ? { reason: "public-suffix", suffix: host } : { domain: host };
   }
 
-  function normalizeCustomDomainValue(value) {
-    return parseCustomDomain(value).domain || "";
-  }
-
-  function normalizeCustomSites(value) {
+  function normalizeCustomSites(value, keepBroad) {
     if (!Array.isArray(value)) {
       return [];
     }
@@ -1669,10 +1665,13 @@
 
     value.slice(0, MAX_CUSTOM_SITES).forEach((entry) => {
       const source = typeof entry === "string" ? { domain: entry } : safeObject(entry);
-      const domain = normalizeCustomDomainValue(source.domain);
+      // Storage paths pass keepBroad: a saved suffix is user data, kept, marked, never a rule.
+      // Input validation does not, so a typed suffix is still refused.
+      const parsed = parseCustomDomain(source.domain);
+      const domain = parsed.domain || (keepBroad && parsed.suffix);
 
       if (domain && !byDomain.has(domain)) {
-        byDomain.set(domain, { domain, enabled: source.enabled !== false });
+        byDomain.set(domain, { domain, enabled: source.enabled !== false, ...(parsed.suffix && { tooBroad: true }) });
       }
     });
 
@@ -2670,7 +2669,7 @@
       customSitesEnabled: get("customSitesEnabled") !== false,
       // Was absent, so an export/import round trip replaced every custom blocked
       // domain with the empty default and called it a success.
-      customSites: normalizeCustomSites(get("customSites")),
+      customSites: normalizeCustomSites(get("customSites"), true),
       disabledDeliverySiteKeys: toStringList(get("disabledDeliverySiteKeys"), 5000),
       disabledFastFoodSiteKeys: toStringList(get("disabledFastFoodSiteKeys"), 5000),
       enabledCountries: toStringList(get("enabledCountries"), 500),

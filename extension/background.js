@@ -410,7 +410,7 @@ function getRuleCatalog(settings) {
 
   if (settings.customSitesEnabled) {
     settings.customSites
-      .filter((site) => site.enabled)
+      .filter((site) => site.enabled && !site.tooBroad)
       .forEach((site) =>
         addSite(
           {
@@ -487,11 +487,12 @@ function explainHost(settings, host, ctx) {
   }
 
   // Not blocked: say which switch is responsible when the host IS listed.
-  const custom = settings.customSites.find((site) => covers({ match: site.domain }));
+  const custom = settings.customSites.find((site) => !site.tooBroad && covers({ match: site.domain }));
   const brand = [...settings.deliverySites, ...settings.fastFoodSites].find((site) => covers(site));
   const listed = custom || brand;
 
-  if (!listed) return { host, blocked: false, reason: "not-listed" };
+  const broad = () => settings.customSites.some((s) => s.tooBroad && covers({ match: s.domain }));
+  if (!listed) return { host, blocked: false, reason: broad() ? "public-suffix" : "not-listed" };
 
   const matchedDomain = custom ? covers({ match: custom.domain }) : covers(brand);
   const base = { host, matchedDomain, key: custom ? getCustomSiteKey(custom.domain) : brand.key, category: custom ? "custom" : brand.type === "delivery" ? "delivery" : "fastfood" };
@@ -1105,7 +1106,7 @@ function queueRefreshBlockingState() {
 // ---------------------------------------------------------------------------
 
 function customRecordsFor(settings) {
-  return settings.customSites.map((site) => ({
+  return settings.customSites.filter((site) => !site.tooBroad).map((site) => ({
     key: getCustomSiteKey(site.domain),
     label: site.domain,
     match: site.domain,
@@ -2025,15 +2026,22 @@ function updateCustomSites(request, change) {
 
   const parsed = FitShieldCore.parseCustomDomain(input.domain);
 
-  if (!parsed.domain) {
+  const domain = parsed.domain || parsed.suffix;
+
+  if (!domain) {
     return Promise.resolve({ ok: false, error: parsed.reason === "public-suffix" ? "public-suffix" : "invalid-domain" });
   }
 
   return serialised(async () => {
     await ensureMigrated();
     const stored = await chrome.storage.local.get(["customSites"]);
-    const sites = FitShieldCore.normalizeCustomSites(stored.customSites);
-    const result = change(sites, parsed.domain);
+    const sites = FitShieldCore.normalizeCustomSites(stored.customSites, true);
+    // A suffix can only be switched or removed where one is already stored.
+    if (parsed.suffix && !sites.some((entry) => entry.domain === domain)) {
+      return { ok: false, error: "public-suffix" };
+    }
+
+    const result = change(sites, domain);
 
     if (result.changed) {
       await storageSet({ customSites: result.sites });
@@ -2067,6 +2075,8 @@ function setCustomSiteEnabled(request) {
 function addCustomSite(request) {
   return updateCustomSites(request, (sites, domain) => {
     const site = sites.find((entry) => entry.domain === domain);
+
+    if (site?.tooBroad) return { sites, error: "public-suffix" };
 
     if (site) {
       return { sites: sites.map((entry) => (entry === site ? { ...entry, enabled: true } : entry)), changed: !site.enabled, existed: true };
