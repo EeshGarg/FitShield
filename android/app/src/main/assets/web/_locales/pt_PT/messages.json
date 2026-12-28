@@ -841,5 +841,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Janela $1: hora de fim"
+  },
+  "customSiteTooBroad": {
+    "message": "Demasiado abrangente, não bloqueado. Isto é uma terminação de domínio inteira; remova-a e adicione um site específico."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» está abrangido por uma entrada guardada demasiado abrangente para ser bloqueada, por isso abriria normalmente."
   }
 }

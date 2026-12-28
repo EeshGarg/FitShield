@@ -1108,5 +1108,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Khung giờ $1: giờ kết thúc"
+  },
+  "customSiteTooBroad": {
+    "message": "Quá rộng, không bị chặn. Đây là toàn bộ phần đuôi miền; hãy xóa đi và thêm một trang cụ thể."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” thuộc một mục đã lưu quá rộng nên không thể chặn, nên trang sẽ mở bình thường."
   }
 }

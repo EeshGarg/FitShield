@@ -844,5 +844,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Venster $1: eindtyd"
+  },
+  "customSiteTooBroad": {
+    "message": "Te breed, nie geblokkeer nie. Dit is 'n hele domeinuitgang; verwyder dit en voeg 'n spesifieke werf by."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” val onder 'n gestoorde inskrywing wat te breed is om te blokkeer, so dit sou normaal oopmaak."
   }
 }

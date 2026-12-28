@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Interval $1: ora de sfârșit"
+  },
+  "customSiteTooBroad": {
+    "message": "Prea larg, nu este blocat. Aceasta este o terminație de domeniu întreagă; elimin-o și adaugă un site anume."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1” intră sub o intrare salvată prea largă pentru a fi blocată, așa că s-ar deschide normal."
   }
 }

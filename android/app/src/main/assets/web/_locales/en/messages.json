@@ -2632,5 +2632,13 @@
   "customSitePublicSuffix": {
     "message": "That is a whole domain ending like “.com”, which would block far too much. Enter a specific site such as example.com.",
     "description": "Shown in Settings and the popup when an added custom site is only a public suffix such as com or co.uk."
+  },
+  "customSiteTooBroad": {
+    "message": "Too broad, not blocked. This is a whole domain ending; remove it and add a specific site.",
+    "description": "Settings custom-site row, for a saved entry that is a public suffix such as co.uk, which is kept but not blocked."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” falls under a saved entry that is too broad to block, so it would open normally.",
+    "description": "Diagnostics explanation when a host matches a saved custom entry that is a public suffix. $1 is a hostname."
   }
 }

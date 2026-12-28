@@ -844,5 +844,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Pencere $1: bitiş saati"
+  },
+  "customSiteTooBroad": {
+    "message": "Çok geniş, engellenmedi. Bu, alan adı uzantısının tamamı; kaldırıp belirli bir site ekleyin."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” engellenemeyecek kadar geniş olan kayıtlı bir girdinin kapsamında, bu yüzden normal şekilde açılırdı."
   }
 }

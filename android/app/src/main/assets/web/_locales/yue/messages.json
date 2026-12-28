@@ -916,5 +916,11 @@
   },
   "scheduleWindowEnd": {
     "message": "時段 $1：結束時間"
+  },
+  "customSiteTooBroad": {
+    "message": "範圍太廣，冇封鎖到。呢個係成個網域結尾；請移除佢，再新增特定網站。"
+  },
+  "diagReasonTooBroad": {
+    "message": "「$1」屬於一個已儲存但範圍太廣、封鎖唔到嘅項目，所以會正常開啟。"
   }
 }

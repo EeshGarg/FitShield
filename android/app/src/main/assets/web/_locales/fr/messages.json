@@ -910,5 +910,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Plage $1 : heure de fin"
+  },
+  "customSiteTooBroad": {
+    "message": "Trop large, non bloqué. Il s'agit d'une terminaison de domaine entière ; supprimez-la et ajoutez un site précis."
+  },
+  "diagReasonTooBroad": {
+    "message": "« $1 » relève d'une entrée enregistrée trop large pour être bloquée, donc il s'ouvrirait normalement."
   }
 }

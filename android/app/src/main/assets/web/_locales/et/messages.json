@@ -844,5 +844,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Ajaaken $1: lõppaeg"
+  },
+  "customSiteTooBroad": {
+    "message": "Liiga lai, ei ole blokeeritud. See on terve domeeni lõpp; eemaldage see ja lisage konkreetne sait."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ kuulub salvestatud kirje alla, mis on blokeerimiseks liiga lai, seega avaneks see tavapäraselt."
   }
 }

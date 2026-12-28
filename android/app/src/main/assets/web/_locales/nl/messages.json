@@ -841,5 +841,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Tijdvenster $1: eindtijd"
+  },
+  "customSiteTooBroad": {
+    "message": "Te breed, niet geblokkeerd. Dit is een volledig domeineinde; verwijder het en voeg een specifieke site toe."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” valt onder een opgeslagen vermelding die te breed is om te blokkeren, dus de site zou normaal openen."
   }
 }

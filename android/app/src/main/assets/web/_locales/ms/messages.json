@@ -1105,5 +1105,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Tetingkap $1: masa tamat"
+  },
+  "customSiteTooBroad": {
+    "message": "Terlalu luas, tidak disekat. Ini ialah keseluruhan hujung domain; alih keluarnya dan tambah tapak tertentu."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” termasuk dalam entri tersimpan yang terlalu luas untuk disekat, jadi ia akan dibuka seperti biasa."
   }
 }

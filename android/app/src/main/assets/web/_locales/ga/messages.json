@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Fuinneog $1: am deiridh"
+  },
+  "customSiteTooBroad": {
+    "message": "Róleathan, níor blocáladh é. Is deireadh fearainn iomlán é seo; bain é agus cuir suíomh ar leith leis."
+  },
+  "diagReasonTooBroad": {
+    "message": "Tagann “$1” faoi iontráil shábháilte atá róleathan le blocáil, mar sin d'osclódh sé go hiondúil."
   }
 }

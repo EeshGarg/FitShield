@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Prozor $1: vrijeme završetka"
+  },
+  "customSiteTooBroad": {
+    "message": "Preširoko, nije blokirano. To je cijeli nastavak domene; uklonite ga i dodajte određeno web-mjesto."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ potpada pod spremljeni unos koji je preširok za blokiranje, pa bi se otvorio normalno."
   }
 }

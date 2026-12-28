@@ -1063,5 +1063,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Jendhela $1: wektu rampung"
+  },
+  "customSiteTooBroad": {
+    "message": "Ambane kakehan, ora diblokir. Iki kabeh pungkasan domain; busak lan tambahna situs tartamtu."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” kalebu ing entri sing disimpen sing ambane kakehan kanggo diblokir, dadi bakal dibukak kaya biasane."
   }
 }

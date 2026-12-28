@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Fascia $1: ora di fine"
+  },
+  "customSiteTooBroad": {
+    "message": "Troppo ampio, non bloccato. È un'intera terminazione di dominio; rimuovila e aggiungi un sito specifico."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» rientra in una voce salvata troppo ampia per essere bloccata, quindi si aprirebbe normalmente."
   }
 }

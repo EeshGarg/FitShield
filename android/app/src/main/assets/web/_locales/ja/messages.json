@@ -925,5 +925,11 @@
   },
   "scheduleWindowEnd": {
     "message": "時間帯 $1: 終了時刻"
+  },
+  "customSiteTooBroad": {
+    "message": "範囲が広すぎるため、ブロックされていません。これはドメイン末尾全体です。削除して、特定のサイトを追加してください。"
+  },
+  "diagReasonTooBroad": {
+    "message": "「$1」は、範囲が広すぎてブロックできない保存済みの項目に含まれるため、通常どおり開きます。"
   }
 }
