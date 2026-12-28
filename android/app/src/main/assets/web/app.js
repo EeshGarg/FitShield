@@ -112,12 +112,16 @@
   const PENDING_FAILSAFE_MS = 5 * 60 * 1000;   // a lost result must not leave the buttons dead
   let pending = null;   // { kind: "export" | "import", phase: "picker" | "passphrase" | "submitting" }
   let pendingTimer;
+  // The failsafe ran out while an import was still in the file picker. The buttons are
+  // freed, but the passphrase prompt for the file the user then picks is still honoured.
+  let latePicker = false;
   const kindOf = (action) => (/^export/i.test(String(action || "")) ? "export" : (/^import/i.test(String(action || "")) ? "import" : ""));
   function setPending(kind) {
     if (kind) forgetShown(kind);
     pending = kind ? { kind, phase: "picker" } : null;
+    latePicker = false;
     clearTimeout(pendingTimer);
-    if (pending) pendingTimer = setTimeout(() => { pending = null; syncBackupButtons(); }, PENDING_FAILSAFE_MS);
+    if (pending) pendingTimer = setTimeout(() => { latePicker = kind === "import"; pending = null; syncBackupButtons(); }, PENDING_FAILSAFE_MS);
     syncBackupButtons();
   }
   function syncBackupButtons() {
@@ -168,6 +172,8 @@
     // Native needs the passphrase of an encrypted backup. Only meaningful while
     // an import is waiting; a late or duplicate prompt is ignored.
     if (detail.status === "needs_passphrase") {
+      if (!pending && latePicker && kind === "import") { pending = { kind, phase: "picker" }; syncBackupButtons(); }
+      latePicker = false;
       if (!pending || pending.kind !== "import" || kind !== "import") return;
       const dlg = $("backupImportDialog");
       if (!dlg) return;
@@ -182,6 +188,7 @@
     }
     // Every failure from here on is shown (a backing-out is not), so record it.
     if (detail.ok === false && detail.reason !== "cancelled" && (detail.id || isExpired(detail))) markShown(detail, kind, detail.reason);
+    if (kind === "import" && (detail.ok === true || detail.ok === false)) latePicker = false;
     // A result for the other action is stale: it must not end this request.
     const mine = pending && kind && kind === pending.kind;
     if (detail.ok === false && PASSPHRASE_FAILURES.includes(detail.reason) && mine && pending.kind === "import") {
