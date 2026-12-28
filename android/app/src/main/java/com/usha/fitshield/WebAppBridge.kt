@@ -45,8 +45,9 @@ import java.util.concurrent.atomic.AtomicLong
  *
  * Reason codes: consent_required, no_activity, cannot_open, blocked_url,
  * protected_key, save_failed, write_failed, no_handler, cancelled, too_large,
- * newer_format, no_settings, invalid_backup, import_expired (the held encrypted
- * backup was dropped before its passphrase arrived). Codes are fixed words; no backup
+ * newer_format, no_settings, invalid_backup, import_expired (the chosen file was
+ * dropped before the import could finish), export_expired (the Activity went away
+ * before the encrypted backup was saved). Codes are fixed words; no backup
  * content, key values or paths ever appear in a result, toast or log.
  *
  * READ-ONLY HELP QUERIES (no permission, no result event)

@@ -71,7 +71,8 @@ internal object SettingsJson {
     /**
      * True when the restore would leave a profile whose own backup cannot be restored:
      * its export is over the import byte cap and bigger than the current one, or its
-     * `legacy` grew into one SettingsSchema rejects whole. Mirrors the guard in
+     * `legacy` grew from one SettingsSchema accepts (or none) into one it rejects whole
+     * (a stored one already rejected does not refuse the restore). Mirrors the guard in
      * extension/backup.js. A restore that does not make things bigger is never refused.
      * [accepted] and [forced] are the values the import is about to write.
      */
@@ -108,8 +109,10 @@ internal object SettingsJson {
         if (merged != null) {
             next["legacy"] = merged
             val legacy = runCatching { JSONObject(merged) }.getOrNull()
-            val before = stored?.let { runCatching { JSONObject(it).toString() }.getOrNull() } ?: "{}"
-            if (legacy != null && legacy.toString().length > before.length &&
+            val previous = stored?.let { runCatching { JSONObject(it) }.getOrNull() }
+            val wasAccepted = previous == null || SettingsSchema.sanitize("legacy", previous) != null
+            val before = previous?.toString() ?: "{}"
+            if (wasAccepted && legacy != null && legacy.toString().length > before.length &&
                 SettingsSchema.sanitize("legacy", legacy) == null
             ) return true
         }
