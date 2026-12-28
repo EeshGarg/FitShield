@@ -121,11 +121,14 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 // Raised 2026-12-28: background.js 113,543 -> 114,121 for the round-49 per-host site access check,
 // so a partial grant ("on specific sites") is answered for the tested host (budget 114,000 ->
 // 114,500, +0.4%).
+// Raised 2026-12-28: background.js 114,495 -> 115,429 for breaker round 54: refused storage
+// writes no longer stop rule updates, and a clock-step revoke holds in memory (budget 114,500 ->
+// 115,500, +0.9%).
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
   "fitshield-core.js": 113000,
-  "background.js": 114500,
+  "background.js": 115500,
   "settings.js": 115000
 };
 
