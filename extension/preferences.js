@@ -123,17 +123,35 @@
   // Shared chip control
   // ---------------------------------------------------------------------------
 
+  // The chips of a group never change in number, so a redraw updates the buttons
+  // already there: replacing them would take focus away from the one just used.
   function renderChips(container, options, isOn, onToggle) {
     if (!container) {
       return;
     }
 
-    container.replaceChildren();
+    const drawn = Array.from(container.children);
+    const reuse = drawn.length === options.length &&
+      options.every((option, index) => drawn[index].dataset && drawn[index].dataset.value === String(option.value));
 
-    options.forEach((option) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "pref-chip";
+    if (!reuse) {
+      container.replaceChildren();
+    }
+
+    options.forEach((option, index) => {
+      let button = reuse ? drawn[index] : null;
+
+      if (!button) {
+        const created = document.createElement("button");
+        created.type = "button";
+        created.className = "pref-chip";
+        created.dataset.value = String(option.value);
+        // The second argument is what the user asked for, judged by what they saw.
+        created.addEventListener("click", () => created.chipToggle(created.getAttribute("aria-pressed") !== "true"));
+        container.appendChild(created);
+        button = created;
+      }
+
       button.textContent = option.label;
       button.setAttribute("aria-pressed", String(isOn(option.value)));
 
@@ -141,10 +159,33 @@
         button.title = option.title;
       }
 
-      // The second argument is what the user asked for, judged by what they saw.
-      button.addEventListener("click", () => onToggle(option.value, button.getAttribute("aria-pressed") !== "true"));
-      container.appendChild(button);
+      button.chipToggle = (wanted) => onToggle(option.value, wanted);
     });
+  }
+
+  // For lists whose rows come and go, so they have to be redrawn. Each control
+  // carries data-focus-row and data-focus-field; if one of them had focus, the
+  // same field of the same row (or the nearest remaining one) gets it back.
+  function redrawKeepingFocus(container, redraw, fallback) {
+    const controls = () => Array.from(container.querySelectorAll("button, input"));
+    const active = document.activeElement;
+    const focused = active ? controls().find((control) => control === active) : null;
+
+    redraw();
+
+    if (!focused) {
+      return;
+    }
+
+    const row = Number(focused.dataset.focusRow);
+    const distance = (control) => Math.abs(Number(control.dataset.focusRow) - row);
+    const usable = controls().filter((control) => !control.disabled);
+    const same = usable.filter((control) => control.dataset.focusField === focused.dataset.focusField);
+    const next = (same.length > 0 ? same : usable).sort((a, b) => distance(a) - distance(b))[0] || fallback();
+
+    if (next) {
+      next.focus();
+    }
   }
 
   const toOptions = (values, labeller) =>
@@ -326,8 +367,12 @@
     }, "FitShield: could not remove the schedule window");
   }
 
-  function updateWindow(row, index, patchOf) {
+  function updateWindow(row, index, patchOf, onTurn) {
     return editSchedule((schedule) => {
+      if (onTurn) {
+        onTurn();
+      }
+
       const found = findWindow(schedule, row.window, index);
       const patch = found === -1 ? null : patchOf(schedule.windows[found]);
 
@@ -358,6 +403,156 @@
     return t(count === 1 ? "scheduleWindowsSummaryOne" : "scheduleWindowsSummary", [String(count)]);
   }
 
+  // The rows on screen, by position. While the number of windows is unchanged
+  // they are updated in place: rebuilding the row in use would drop keyboard
+  // focus, and a time field replaced by its own change event loses whatever the
+  // user had still to type.
+  let scheduleRows = [];
+
+  function buildScheduleRow(index) {
+    const record = { state: null, days: [], times: {}, unsaved: { start: 0, end: 0 }, removing: false };
+    const mark = (control, field) => {
+      control.dataset.focusRow = String(index);
+      control.dataset.focusField = field;
+      return control;
+    };
+
+    const row = document.createElement("div");
+    row.className = "pref-window";
+    record.row = row;
+
+    const days = document.createElement("div");
+    days.className = "days";
+    days.setAttribute("role", "group");
+    record.dayGroup = days;
+
+    core.ALL_DAYS.forEach((day) => {
+      const button = mark(document.createElement("button"), `day-${day}`);
+      button.type = "button";
+      button.className = "day";
+      button.addEventListener("click", () => {
+        // The change is computed from the window as stored when this click's
+        // turn comes (see updateWindow), never from the render-time object.
+        updateWindow(record.state, index, (current) => {
+          const next = current.days.includes(day)
+            ? current.days.filter((value) => value !== day)
+            : [...current.days, day];
+
+          // A window with no days would silently never fire, so the last day
+          // cannot be removed.
+          return next.length === 0 ? null : { days: next };
+        });
+      });
+      record.days.push({ day, button });
+      days.appendChild(button);
+    });
+
+    const makeTime = (key) => {
+      const wrapper = document.createElement("div");
+      const label = document.createElement("label");
+      const id = `window-${index}-${key}`;
+      label.setAttribute("for", id);
+
+      const input = mark(document.createElement("input"), key);
+      input.type = "time";
+      input.id = id;
+      input.addEventListener("change", () => {
+        const typed = input.value;
+
+        // An empty value means part of the time is missing: nothing to store.
+        // While the field has focus the user may still be typing, so the stored
+        // time only comes back once they leave it (see blur).
+        if (!typed) {
+          if (document.activeElement !== input) {
+            input.value = record.state.window[key];
+          }
+          return;
+        }
+
+        // Until this edit's turn comes, a redraw must not put the old time back.
+        let waiting = true;
+        const turn = () => {
+          if (waiting) {
+            waiting = false;
+            record.unsaved[key] -= 1;
+          }
+        };
+        record.unsaved[key] += 1;
+        updateWindow(record.state, index, (current) => ({ [key]: core.normalizeTime(typed, current[key]) }), turn)
+          .then(turn);
+      });
+      input.addEventListener("blur", () => {
+        if (!input.value) {
+          input.value = record.state.window[key];
+        }
+      });
+
+      record.times[key] = { label, input };
+      wrapper.append(label, input);
+      return wrapper;
+    };
+
+    const actions = document.createElement("div");
+    actions.className = "pref-item-actions";
+
+    const copy = mark(document.createElement("button"), "copy");
+    copy.type = "button";
+    copy.className = "secondary";
+    copy.addEventListener("click", () => {
+      const rowState = record.state;
+      editSchedule((schedule) => {
+        const found = findWindow(schedule, rowState.window, index);
+        return found === -1 ? null : core.copyScheduleDay(schedule, schedule.windows[found].days[0], core.ALL_DAYS);
+      }, "FitShield: could not copy the schedule day");
+    });
+
+    const remove = mark(document.createElement("button"), "remove");
+    remove.type = "button";
+    remove.className = "secondary";
+    remove.addEventListener("click", () => {
+      // One click is one removal: a double click must not remove a second,
+      // identical-looking window.
+      if (record.removing) {
+        return;
+      }
+      record.removing = true;
+      removeWindow(record.state, index).then(() => {
+        record.removing = false;
+      });
+    });
+
+    record.copy = copy;
+    record.remove = remove;
+    actions.append(copy, remove);
+    row.append(days, makeTime("start"), makeTime("end"), actions);
+    return record;
+  }
+
+  function paintScheduleRow(record, window, index) {
+    const number = String(index + 1);
+
+    record.state = { window };
+    record.dayGroup.setAttribute("aria-label", windowName("scheduleWindowDays", "Window $1: days", number));
+    record.days.forEach(({ day, button }) => {
+      button.textContent = t(DAY_KEYS[day]);
+      button.setAttribute("aria-pressed", String(window.days.includes(day)));
+    });
+
+    ["start", "end"].forEach((key) => {
+      const { label, input } = record.times[key];
+      label.textContent = t(key === "start" ? "startTimeLabel" : "endTimeLabel");
+      input.setAttribute("aria-label", windowName(key === "start" ? "scheduleWindowStart" : "scheduleWindowEnd", key === "start" ? "Window $1: start time" : "Window $1: end time", number));
+
+      if (record.unsaved[key] === 0 && input.value !== window[key]) {
+        input.value = window[key];
+      }
+    });
+
+    record.copy.textContent = t("scheduleCopyToAll");
+    record.remove.textContent = t("removeButton");
+    record.remove.setAttribute("aria-label", t("scheduleRemoveWindow", [number]));
+  }
+
   function renderScheduleWindows() {
     const container = el("scheduleWindows");
 
@@ -365,96 +560,24 @@
       return;
     }
 
-    container.replaceChildren();
+    const windows = settings.schedule.windows;
+    const inPlace = scheduleRows.length === windows.length &&
+      scheduleRows.every((record, index) => container.children[index] === record.row);
 
-    settings.schedule.windows.forEach((window, index) => {
-      const rowState = { window };
-      const number = String(index + 1);
-      const row = document.createElement("div");
-      row.className = "pref-window";
+    if (inPlace) {
+      scheduleRows.forEach((record, index) => paintScheduleRow(record, windows[index], index));
+      return;
+    }
 
-      const days = document.createElement("div");
-      days.className = "days";
-      days.setAttribute("role", "group");
-      days.setAttribute("aria-label", windowName("scheduleWindowDays", "Window $1: days", number));
-
-      core.ALL_DAYS.forEach((day) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "day";
-        button.textContent = t(DAY_KEYS[day]);
-        button.setAttribute("aria-pressed", String(window.days.includes(day)));
-        button.addEventListener("click", () => {
-          // The change is computed from the window as stored when this click's
-          // turn comes (see updateWindow), never from the render-time object.
-          updateWindow(rowState, index, (current) => {
-            const next = current.days.includes(day)
-              ? current.days.filter((value) => value !== day)
-              : [...current.days, day];
-
-            // A window with no days would silently never fire, so the last day
-            // cannot be removed.
-            return next.length === 0 ? null : { days: next };
-          });
-        });
-        days.appendChild(button);
+    redrawKeepingFocus(container, () => {
+      container.replaceChildren();
+      scheduleRows = windows.map((window, index) => {
+        const record = buildScheduleRow(index);
+        paintScheduleRow(record, window, index);
+        container.appendChild(record.row);
+        return record;
       });
-
-      const makeTime = (value, key) => {
-        const wrapper = document.createElement("div");
-        const label = document.createElement("label");
-        const id = `window-${index}-${key}`;
-        label.setAttribute("for", id);
-        label.textContent = t(key === "start" ? "startTimeLabel" : "endTimeLabel");
-
-        const input = document.createElement("input");
-        input.type = "time";
-        input.id = id;
-        input.setAttribute("aria-label", windowName(key === "start" ? "scheduleWindowStart" : "scheduleWindowEnd", key === "start" ? "Window $1: start time" : "Window $1: end time", number));
-        input.value = value;
-        input.addEventListener("change", () => {
-          const typed = input.value;
-          updateWindow(rowState, index, (current) => ({ [key]: core.normalizeTime(typed, current[key]) }));
-        });
-
-        wrapper.append(label, input);
-        return wrapper;
-      };
-
-      const actions = document.createElement("div");
-      actions.className = "pref-item-actions";
-
-      const copy = document.createElement("button");
-      copy.type = "button";
-      copy.className = "secondary";
-      copy.textContent = t("scheduleCopyToAll");
-      copy.addEventListener("click", () => {
-        editSchedule((schedule) => {
-          const found = findWindow(schedule, rowState.window, index);
-          return found === -1 ? null : core.copyScheduleDay(schedule, schedule.windows[found].days[0], core.ALL_DAYS);
-        }, "FitShield: could not copy the schedule day");
-      });
-
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "secondary";
-      remove.textContent = t("removeButton");
-      remove.setAttribute("aria-label", t("scheduleRemoveWindow", [String(index + 1)]));
-      let removeRequested = false;
-      remove.addEventListener("click", () => {
-        // One click is one removal: a double click must not remove a second,
-        // identical-looking window.
-        if (removeRequested) {
-          return;
-        }
-        removeRequested = true;
-        removeWindow(rowState, index);
-      });
-
-      actions.append(copy, remove);
-      row.append(days, makeTime(window.start, "start"), makeTime(window.end, "end"), actions);
-      container.appendChild(row);
-    });
+    }, () => el("addScheduleWindow"));
   }
 
   function renderSchedule() {
@@ -482,9 +605,25 @@
     );
 
     el("scheduleStatus").textContent = describeSchedule(current);
-    el("clearScheduleOverride").hidden = !(current.until && current.until > Date.now());
-    renderScheduleWindows();
+
+    const clear = el("clearScheduleOverride");
+    const clearHadFocus = !!clear && document.activeElement === clear;
+    clear.hidden = !(current.until && current.until > Date.now());
+
+    // A button that is hidden or disabled cannot keep focus.
+    if (clearHadFocus && clear.hidden) {
+      el("blockUntilTomorrow").focus();
+    }
+
+    const add = el("addScheduleWindow");
+    const addHadFocus = !!add && document.activeElement === add;
+
     renderAddWindowAvailability();
+    renderScheduleWindows();
+
+    if (addHadFocus && add.disabled && scheduleRows.length > 0) {
+      scheduleRows[scheduleRows.length - 1].remove.focus();
+    }
   }
 
   // `normalizeSchedule` truncates the window list to core.MAX_WINDOWS with no
@@ -653,6 +792,14 @@
     }
 
     const list = el("customAltList");
+
+    redrawKeepingFocus(list, () => drawRecipeRows(list), () => el("customAltName"));
+
+    el("customAltEmpty").hidden = settings.customAlternatives.length > 0;
+    renderRecipeFormControls();
+  }
+
+  function drawRecipeRows(list) {
     list.replaceChildren();
 
     settings.customAlternatives.forEach((entry, index) => {
@@ -700,13 +847,18 @@
         removeRecipe(entry, index);
       });
 
+      [[edit, "edit"], [remove, "remove"]].forEach(([button, field]) => {
+        button.dataset.focusRow = String(index);
+        button.dataset.focusField = field;
+      });
+
       actions.append(edit, remove);
       item.append(main, actions);
       list.appendChild(item);
     });
+  }
 
-    el("customAltEmpty").hidden = settings.customAlternatives.length > 0;
-
+  function renderRecipeFormControls() {
     const dietSelect = el("customAltDiet");
     if (dietSelect.childElementCount === 0) {
       core.DIETS.forEach((value) => {
