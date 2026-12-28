@@ -2078,8 +2078,6 @@ function resolvedCurrency() {
 
 // Largest cost a backup accepts (backup.js).
 const MAX_AVG_MEAL_COST = 1e7;
-// Overrides the markup's max, so a typed rial price is valid.
-if (avgMealCostInput) avgMealCostInput.max = MAX_AVG_MEAL_COST;
 
 function normalizeMealCost(value) {
   const parsed = Number.parseFloat(value);
