@@ -20,9 +20,7 @@ yet published: store uploads are not done and the signed Android bundle
 upload 1.0.1.
 
 1. Merge the 1.0.2 release branch into `main` once CI is green, including the
-   `android` job (it compiles the Kotlin). First confirm that the "pending
-   round 45" section of [`changelog/1.0.2.md`](../changelog/1.0.2.md) has been
-   resolved, because that file becomes the release notes.
+   `android` job (it compiles the Kotlin).
 2. Tag the merged commit and push the tag:
    `git tag 1.0.2`, then `git push origin 1.0.2`.
 3. From a clean checkout of the `1.0.2` tag, run `node build.js`. It writes

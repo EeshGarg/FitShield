@@ -10,6 +10,8 @@
         "The 61st custom alternative is refused with a clear message instead of disappearing.",
         "A saved custom site that is a whole domain ending, such as co.uk, is kept and marked as not blocked instead of being erased. More country domain endings, such as com.zm, are no longer accepted.",
         "Favourites and settings saved from two open pages no longer overwrite each other.",
+        "Updating keeps every custom site you saved: any this version refuses are kept aside in your profile instead of being deleted. A change made while the update runs is no longer undone.",
+        "Custom sites that differ only by \".\" and \"-\" are now told apart, and meal costs up to 10,000,000 are kept, including rial amounts.",
         "Block page: going Back while a pass is being granted no longer sends you to the site, and a daily pass limit stays in force when you return to the page.",
         "Android: the System theme follows your phone, a double tap can no longer factory reset, the recap and limits are fresh when you return, and restoring an encrypted backup no longer stalls after a pause.",
         "Failed saves are announced next to the control you used, and import messages say what was left out.",
