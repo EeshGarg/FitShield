@@ -931,5 +931,14 @@
   },
   "diagReasonTooBroad": {
     "message": "「$1」は、範囲が広すぎてブロックできない保存済みの項目に含まれるため、通常どおり開きます。"
+  },
+  "customAltLimitReached": {
+    "message": "カスタム代替案の上限($1 件)に達しました。別の代替案を追加するには、1 件削除してください。"
+  },
+  "importNotCarriedDamaged": {
+    "message": "このファイルの一部の設定が破損していたため、それらは現在の設定のままにしました。"
+  },
+  "importNothingRestored": {
+    "message": "このファイルからは何も復元できなかったため、現在の設定は変更されていません。"
   }
 }

@@ -922,5 +922,14 @@
   },
   "diagReasonTooBroad": {
     "message": "「$1」屬於一個已儲存但範圍太廣、封鎖唔到嘅項目，所以會正常開啟。"
+  },
+  "customAltLimitReached": {
+    "message": "你已經達到 $1 個自訂替代選擇嘅上限。請移除一個先可以加另一個。"
+  },
+  "importNotCarriedDamaged": {
+    "message": "呢個檔案入面有啲設定損毀咗，所以嗰啲會保留你而家嘅設定。"
+  },
+  "importNothingRestored": {
+    "message": "呢個檔案冇任何嘢可以還原，所以你而家嘅設定冇被更改。"
   }
 }

@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "Strona „$1” podpada pod zapisany wpis, który jest zbyt szeroki, aby go blokować, więc otworzyłaby się normalnie."
+  },
+  "customAltLimitReached": {
+    "message": "Osiągnięto limit $1 własnych alternatyw. Usuń jedną, aby dodać kolejną."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Niektóre ustawienia w tym pliku były uszkodzone, więc w ich przypadku zachowano obecne ustawienia."
+  },
+  "importNothingRestored": {
+    "message": "Nie udało się niczego przywrócić z tego pliku, więc obecne ustawienia nie zostały zmienione."
   }
 }

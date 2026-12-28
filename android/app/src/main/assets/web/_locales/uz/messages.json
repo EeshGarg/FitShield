@@ -1111,5 +1111,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” bloklash uchun juda keng bo‘lgan saqlangan yozuv ostiga tushadi, shuning uchun u odatdagidek ochilardi."
+  },
+  "customAltLimitReached": {
+    "message": "Maxsus muqobillar chegarasi — $1 taga yetdingiz. Boshqasini qo‘shish uchun bittasini olib tashlang."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Bu fayldagi ayrim sozlamalar shikastlangan edi, shuning uchun ular uchun joriy sozlamalaringiz saqlab qolindi."
+  },
+  "importNothingRestored": {
+    "message": "Bu fayldan hech narsani tiklab bo‘lmadi, shuning uchun joriy sozlamalaringiz o‘zgartirilmadi."
   }
 }

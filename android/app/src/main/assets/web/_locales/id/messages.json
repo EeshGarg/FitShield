@@ -1108,5 +1108,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” termasuk dalam entri tersimpan yang terlalu luas untuk diblokir, jadi situs itu akan terbuka seperti biasa."
+  },
+  "customAltLimitReached": {
+    "message": "Anda telah mencapai batas $1 alternatif khusus. Hapus satu untuk menambahkan yang lain."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Beberapa pengaturan dalam file ini rusak, jadi pengaturan Anda saat ini dipertahankan untuk bagian tersebut."
+  },
+  "importNothingRestored": {
+    "message": "Tidak ada yang dapat dipulihkan dari file ini, jadi pengaturan Anda saat ini tidak diubah."
   }
 }

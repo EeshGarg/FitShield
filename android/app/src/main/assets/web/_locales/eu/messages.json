@@ -850,5 +850,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” blokeatzeko zabalegia den gordetako sarrera baten barruan dago, beraz ohiko moduan irekiko litzateke."
+  },
+  "customAltLimitReached": {
+    "message": "$1 alternatiba pertsonalizaturen mugara iritsi zara. Kendu bat beste bat gehitzeko."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Fitxategi honetako ezarpen batzuk hondatuta zeuden, beraz horietarako oraingo ezarpenak mantendu dira."
+  },
+  "importNothingRestored": {
+    "message": "Fitxategi honetatik ezin izan da ezer leheneratu, beraz zure oraingo ezarpenak ez dira aldatu."
   }
 }

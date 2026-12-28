@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "”$1” kuuluu tallennetun merkinnän alle, joka on liian laaja estettäväksi, joten se avautuisi normaalisti."
+  },
+  "customAltLimitReached": {
+    "message": "Olet saavuttanut $1 oman vaihtoehdon rajan. Poista yksi, jotta voit lisätä toisen."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Osa tämän tiedoston asetuksista oli vioittunut, joten niiden kohdalla nykyiset asetuksesi säilytettiin."
+  },
+  "importNothingRestored": {
+    "message": "Tästä tiedostosta ei voitu palauttaa mitään, joten nykyisiä asetuksiasi ei muutettu."
   }
 }
