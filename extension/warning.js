@@ -1070,11 +1070,24 @@ function setPassNote(message) {
   }
 }
 
-function showPassChooser() {
+// Fresh option buttons start enabled, so every render of them has to re-apply a
+// pass limit that still stands: lock them and say why. A limit that has run out
+// reads as none, and the note is cleared.
+function renderPassChoices() {
   renderPassOptions();
-  setPassNote("");
+
+  if (passLimitReason()) {
+    Array.from(ui.passOptions.children).forEach((b) => { b.disabled = true; });
+  }
+
+  setPassNote(passLimitMessage());
+}
+
+function showPassChooser() {
+  renderPassChoices();
   ui.passPanel.hidden = false;
-  const first = ui.passOptions.querySelector("button");
+  // A locked option cannot take focus; "Never mind" is then the way on.
+  const first = passLimitReason() ? ui.passCancel : ui.passOptions.querySelector("button");
   if (first) {
     first.focus();
   }
@@ -1082,7 +1095,19 @@ function showPassChooser() {
 
 // One decision mints one pass: while a grant is in flight every option and
 // "Never mind" is locked, so a second option cannot request a second pass.
-let grantPending = false;
+// The grant in flight, or null. Its `leaving` flag is set when the user walks away
+// while the worker is still answering: history.back() and location.href are
+// asynchronous, so the reply can arrive on a page that is still running, and it
+// must not replace the exit they chose with the site they just left. The flag
+// belongs to the grant, so a page restored from the back/forward cache starts
+// clean while a reply from before the restore still goes nowhere.
+let activeGrant = null;
+
+function abandonGrant() {
+  if (activeGrant) {
+    activeGrant.leaving = true;
+  }
+}
 
 function setGrantControlsDisabled(disabled) {
   Array.from(ui.passOptions.children).forEach((b) => { b.disabled = disabled; });
@@ -1090,24 +1115,28 @@ function setGrantControlsDisabled(disabled) {
 }
 
 async function requestPass(presetId, button, labelEl) {
-  if (grantPending) {
+  if (activeGrant) {
     return;
   }
 
-  grantPending = true;
+  const grant = { leaving: false };
+  activeGrant = grant;
   setGrantControlsDisabled(true);
   const original = labelEl.textContent;
   labelEl.textContent = t("passOpening");
 
   try {
-    await grantPass(presetId, button, labelEl, original);
+    await grantPass(grant, presetId, button, labelEl, original);
   } finally {
-    grantPending = false;
-    ui.passCancel.disabled = false;
+    // A restore may already have reset the chooser, and a newer grant may own it.
+    if (activeGrant === grant) {
+      activeGrant = null;
+      ui.passCancel.disabled = false;
+    }
   }
 }
 
-async function grantPass(presetId, button, labelEl, original) {
+async function grantPass(grant, presetId, button, labelEl, original) {
 
   if (isPreview) {
     // Preview mode grants nothing on purpose, so saying so belongs beside the
@@ -1121,6 +1150,16 @@ async function grantPass(presetId, button, labelEl, original) {
   }
 
   const response = await send("grantPass", { site: siteKey, presetId, intent: state.intent });
+
+  // The user left while this was in flight: redirect nowhere. The controls are
+  // still unlocked in case the navigation never happens and the page stays.
+  if (grant.leaving) {
+    if (activeGrant === grant) {
+      setGrantControlsDisabled(false);
+      labelEl.textContent = original;
+    }
+    return;
+  }
 
   if (!response || !response.ok) {
     // A block page left open across a browser restart can be holding a token
@@ -1175,6 +1214,8 @@ async function grantPass(presetId, button, labelEl, original) {
 let leftRecorded = false;
 
 ui.back.addEventListener("click", () => {
+  abandonGrant();
+
   if (!leftRecorded) {
     leftRecorded = true;
     send("recordLeft", {});
@@ -1427,6 +1468,9 @@ async function fallbackTimerSeconds() {
   }
 }
 
+// The browser's own Back button leaves without pressing ours.
+if (typeof window.addEventListener === "function") window.addEventListener("pagehide", abandonGrant);
+
 // A block page restored from the back/forward cache keeps its old DOM, which
 // can be frozen mid-grant ("Opening…", every option disabled). Start the
 // chooser over rather than leave controls that do nothing.
@@ -1435,12 +1479,11 @@ if (typeof window.addEventListener === "function") window.addEventListener("page
     return;
   }
 
-  grantPending = false;
+  activeGrant = null;
   ui.passCancel.disabled = false;
 
   if (!ui.passPanel.hidden) {
-    renderPassOptions();
-    setPassNote("");
+    renderPassChoices();
   }
 });
 
