@@ -866,6 +866,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 qo‘shildi va u bloklanishi uchun Maxsus saytlar yoqildi."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 qo‘shildi, lekin “Maxsus saytlar”ni yoqib bo‘lmadi, shuning uchun u hali bloklanmagan."
+  },
   "customSiteSaveFailed": {
     "message": "Bu saytni saqlab bo‘lmadi. Bloklash ro‘yxatingiz o‘zgarmadi."
   },

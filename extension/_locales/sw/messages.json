@@ -878,6 +878,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 imeongezwa, na Tovuti Maalum zimewashwa ili izuiwe."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 imeongezwa, lakini “Tovuti maalum” haikuweza kuwashwa, kwa hivyo bado haijazuiwa."
+  },
   "customSiteSaveFailed": {
     "message": "Imeshindwa kuhifadhi tovuti hiyo. Orodha yako ya kuzuia haikubadilishwa."
   },

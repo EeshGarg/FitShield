@@ -821,6 +821,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 اضافه شو او دودیز سایټونه فعال شول څو بلاک شي."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 اضافه شو، خو «دودیز سایټونه» فعال نه شول، نو لا تر اوسه بلاک نه دی."
+  },
   "customSiteSaveFailed": {
     "message": "دا سایټ خوندي نه شو. ستاسو د بلاک لیست نه دی بدل شوی."
   },

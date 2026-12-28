@@ -602,6 +602,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 lades till och Egna webbplatser slogs på så att den blockeras."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 lades till, men Egna webbplatser kunde inte slås på, så den blockeras inte än."
+  },
   "customSiteSaveFailed": {
     "message": "Det gick inte att spara webbplatsen. Din blockeringslista ändrades inte."
   },

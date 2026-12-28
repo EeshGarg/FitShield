@@ -605,6 +605,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 lisati ja Kohandatud saidid lülitati sisse, et see blokeeritaks."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 lisati, kuid valikut „Kohandatud saidid“ ei õnnestunud sisse lülitada, seega seda veel ei blokeerita."
+  },
   "customSiteSaveFailed": {
     "message": "Seda saiti ei õnnestunud salvestada. Teie blokeerimisloendit ei muudetud."
   },

@@ -689,6 +689,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 を追加し、ブロックされるようにカスタムサイトをオンにしました。"
   },
+  "quickAddEnableFailed": {
+    "message": "$1 を追加しましたが、「カスタムサイト」をオンにできなかったため、まだブロックされていません。"
+  },
   "customSiteSaveFailed": {
     "message": "そのサイトを保存できませんでした。ブロックリストは変更されていません。"
   },

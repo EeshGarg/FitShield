@@ -824,6 +824,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 wis ditambahake, lan Situs Khusus diaktifake supaya diblokir."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 wis ditambahake, nanging “Situs khusus” ora bisa diaktifake, mula durung diblokir."
+  },
   "customSiteSaveFailed": {
     "message": "Situs kuwi ora bisa disimpen. Dhaptar blokir sampeyan ora owah."
   },

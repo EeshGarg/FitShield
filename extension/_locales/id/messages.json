@@ -863,6 +863,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 ditambahkan, dan Situs Khusus diaktifkan agar situs ini diblokir."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 ditambahkan, tetapi “Situs khusus” tidak dapat diaktifkan, jadi situs ini belum diblokir."
+  },
   "customSiteSaveFailed": {
     "message": "Tidak dapat menyimpan situs itu. Daftar blokir Anda tidak berubah."
   },

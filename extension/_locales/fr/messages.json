@@ -671,6 +671,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 a été ajouté et les sites personnalisés ont été activés pour qu'il soit bloqué."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 a été ajouté, mais « Sites personnalisés » n'a pas pu être activé ; il n'est donc pas encore bloqué."
+  },
   "customSiteSaveFailed": {
     "message": "Impossible d'enregistrer ce site. Votre liste de blocage n'a pas été modifiée."
   },

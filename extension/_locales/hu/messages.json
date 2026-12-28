@@ -605,6 +605,9 @@
   "quickAddEnabledCategory": {
     "message": "A(z) $1 hozzáadva, és az Egyéni webhelyek be lettek kapcsolva, hogy blokkolva legyen."
   },
+  "quickAddEnableFailed": {
+    "message": "A(z) $1 hozzáadva, de az „Egyéni webhelyek” bekapcsolása nem sikerült, ezért még nincs blokkolva."
+  },
   "customSiteSaveFailed": {
     "message": "Nem sikerült menteni az oldalt. A tiltólista nem változott."
   },

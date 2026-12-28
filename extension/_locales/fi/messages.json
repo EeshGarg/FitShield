@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 lisättiin ja Omat sivustot otettiin käyttöön, jotta se estetään."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 lisättiin, mutta kohtaa ”Omat sivustot” ei voitu ottaa käyttöön, joten sitä ei vielä estetä."
+  },
   "customSiteSaveFailed": {
     "message": "Sivustoa ei voitu tallentaa. Estolistaasi ei muutettu."
   },

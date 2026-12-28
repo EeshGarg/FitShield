@@ -602,6 +602,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 ġie miżjud, u s-siti personalizzati ġew attivati biex jiġi mblukkat."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 ġie miżjud, iżda “Siti personalizzati” ma setax jiġi attivat, għalhekk għadu mhux imblukkat."
+  },
   "customSiteSaveFailed": {
     "message": "Ma stajniex naħżnu dak is-sit. Il-lista tal-blokk tiegħek ma nbidlitx."
   },

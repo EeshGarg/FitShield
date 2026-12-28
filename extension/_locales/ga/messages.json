@@ -608,6 +608,9 @@
   "quickAddEnabledCategory": {
     "message": "Cuireadh $1 leis, agus cuireadh suíomhanna saincheaptha ar siúl le go mbeidh sé blocáilte."
   },
+  "quickAddEnableFailed": {
+    "message": "Cuireadh $1 leis, ach níorbh fhéidir “Suíomhanna saincheaptha” a chur ar siúl, mar sin níl sé blocáilte fós."
+  },
   "customSiteSaveFailed": {
     "message": "Níorbh fhéidir an suíomh sin a shábháil. Níor athraíodh do liosta blocála."
   },

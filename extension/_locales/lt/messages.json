@@ -605,6 +605,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 pridėtas ir įjungtos pasirinktinės svetainės, kad jis būtų blokuojamas."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 pridėtas, bet nepavyko įjungti „Pasirinktinės svetainės“, todėl jis dar neblokuojamas."
+  },
   "customSiteSaveFailed": {
     "message": "Nepavyko išsaugoti šios svetainės. Jūsų blokavimo sąrašas nepakeistas."
   },

@@ -881,6 +881,9 @@
   "quickAddEnabledCategory": {
     "message": "$1 wurde hinzugefügt und „Eigene Seiten“ wurde eingeschaltet, damit es gesperrt wird."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 wurde hinzugefügt, aber „Eigene Seiten“ konnte nicht eingeschaltet werden, daher wird es noch nicht gesperrt."
+  },
   "customSiteSaveFailed": {
     "message": "Diese Website konnte nicht gespeichert werden. Deine Sperrliste wurde nicht geändert."
   },
