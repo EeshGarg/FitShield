@@ -33,7 +33,7 @@ internal object StatsHistoryRules {
     private val DAY = Regex("\\d{4}-\\d{2}-\\d{2}")
 
     fun dayKey(epochMs: Long, zone: ZoneId): String =
-        LocalDate.ofInstant(Instant.ofEpochMilli(epochMs), zone).toString()
+        Instant.ofEpochMilli(epochMs).atZone(zone).toLocalDate().toString()
 
     private fun validDay(day: String): Boolean =
         DAY.matches(day) && runCatching { LocalDate.parse(day) }.isSuccess
