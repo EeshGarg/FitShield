@@ -1941,6 +1941,21 @@ if (importSettingsButton && importSettingsInput) {
       return;
     }
 
+    // Refused before it is read. KB rounds up, so it never equals the limit.
+    const maxBytes = typeof FitShieldBackup !== "undefined" ? FitShieldBackup.MAX_BYTES : 0;
+
+    if (maxBytes && typeof file.size === "number" && file.size > maxBytes) {
+      const limitKb = maxBytes / 1024;
+      const actualKb = Math.ceil(file.size / 1024);
+      setBackupNotice(tOr(
+        "backupErrorTooLarge",
+        `That file is too large to be a FitShield backup (${actualKb} KB; the limit is ${limitKb} KB).`,
+        [String(actualKb), String(limitKb)]
+      ));
+      importSettingsInput.value = "";
+      return;
+    }
+
     importPassphraseForm?.close();
 
     try {
