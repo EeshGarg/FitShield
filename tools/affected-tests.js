@@ -233,4 +233,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { select, changedFiles, parseArgs, CORE };
+module.exports = { select, changedFiles, parseArgs, loadTree, closure, CORE };

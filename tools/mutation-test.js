@@ -8,8 +8,10 @@
  * Run with --help for options. See tools/README.md.
  *
  * Isolation: the working tree is never written. Each worker has its own copy of
- * the repository (tracked and untracked-but-not-ignored files) under the OS temp
- * directory, removed on exit and on SIGINT/SIGTERM.
+ * the repository (tracked and untracked-but-not-ignored files; without git, what
+ * .gitignore does not exclude) under the OS temp directory, removed on exit and
+ * on SIGINT/SIGTERM. A file that cannot be copied is skipped with a warning
+ * unless the run needs it.
  *
  * Test selection: tools/affected-tests.js maps each target to test files. Running
  * all of them for every surviving mutant takes over twenty minutes, so each file
@@ -35,6 +37,7 @@ const affected = require("./affected-tests");
 const { generateMutants, applyMutant } = require("./lib/mutation-mutants");
 const pool = require("./lib/mutation-pool");
 const coverage = require("./lib/mutation-coverage");
+const { walkRepository, isUnreadable } = require("./lib/snapshot-files");
 
 const ROOT = path.join(__dirname, "..");
 const CORE_FILE = "extension/fitshield-core.js";
@@ -193,8 +196,6 @@ function selectTests(root, file) {
 /* ---- the temporary copies ------------------------------------------------ */
 
 const EXCLUDED_DIRS = new Set([".git", "node_modules", "dist", ".test-results"]);
-// Only used when the source is not a git checkout: never copy private folders.
-const PRIVATE_DIRS = new Set([".local", "releases", "site", "engine-mirror", "reports", "competitors", ".claude"]);
 
 function excluded(rel) {
   const parts = rel.split("/");
@@ -212,36 +213,70 @@ const isCheckout = (root) => {
   return r.status === 0 && r.stdout.trim() === "";
 };
 
-function walk(dir, rel = "") {
-  return fs.readdirSync(path.join(dir, rel), { withFileTypes: true }).flatMap((e) => {
-    const next = rel ? `${rel}/${e.name}` : e.name;
-    if (e.isDirectory()) return PRIVATE_DIRS.has(e.name) || excluded(`${next}/x`) ? [] : walk(dir, next);
-    return e.isFile() ? [next] : [];
-  });
+/**
+ * Copies the repository into `target` and gives the copy a throwaway repository
+ * of its own, which some tests need for `git ls-files`. The files are git's list
+ * in a checkout (so ignored material never travels), else a walk that honours
+ * .gitignore. Returns what could not be copied, as [{ rel, code }].
+ */
+function makeTemplate(root, target, { log = console.error, copyFile = fs.copyFileSync } = {}) {
+  const listed = isCheckout(root)
+    ? { files: git(root, ["ls-files", "-z", "--cached", "--others", "--exclude-standard"]).stdout.split("\0").filter(Boolean), unreadable: [] }
+    : walkRepository(root);
+  const skipped = [];
+  const skip = (rel, code) => {
+    skipped.push({ rel, code });
+    log(`mutation-test: warning: skipped ${rel} (${code}: held open by another process, or not permitted)`);
+  };
+  for (const { rel, code } of listed.unreadable) skip(rel, code);
+  fs.mkdirSync(target, { recursive: true });
+  for (const rel of listed.files) {
+    if (excluded(rel)) continue;
+    const from = path.join(root, rel);
+    const to = path.join(target, rel);
+    try {
+      if (!fs.statSync(from).isFile()) continue;
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      copyFile(from, to);
+    } catch (error) {
+      if (error.code === "ENOENT" && !fs.existsSync(from)) continue; // listed, since deleted
+      if (!isUnreadable(error)) throw error;
+      fs.rmSync(to, { force: true }); // never leave half a file behind
+      skip(rel, error.code);
+    }
+  }
+  const identity = ["-c", "user.name=mutation", "-c", "user.email=mutation@example.invalid", "-c", "commit.gpgsign=false"];
+  for (const args of [["init", "-q"], ["add", "-A"], [...identity, "commit", "-q", "--no-verify", "--allow-empty", "-m", "copy"]]) {
+    const r = git(target, args);
+    if (r.error && r.error.code === "ENOENT") {
+      log("mutation-test: warning: git is not installed, so the copy has no repository of its own");
+      break;
+    }
+    if (r.status !== 0) throw new Error(`git ${args.join(" ")} failed in the temporary copy: ${r.stderr}`);
+  }
+  return skipped;
 }
 
 /**
- * Copies the repository into `target`. A git checkout is copied by its file list
- * (so ignored material never travels) and the copy gets a throwaway repository
- * of its own, which some tests need for `git ls-files`.
+ * Stops the run if something it cannot do without was not copied: a mutation
+ * target, a selected test file, anything either loads, or a bundle input. A file
+ * a test only reads by path is caught by that test's clean run.
  */
-function makeTemplate(root, target) {
-  const checkout = isCheckout(root);
-  const files = checkout
-    ? git(root, ["ls-files", "-z", "--cached", "--others", "--exclude-standard"]).stdout.split("\0").filter(Boolean)
-    : walk(root);
-  for (const rel of files) {
-    const from = path.join(root, rel);
-    if (excluded(rel) || !fs.existsSync(from) || !fs.statSync(from).isFile()) continue;
-    fs.mkdirSync(path.dirname(path.join(target, rel)), { recursive: true });
-    fs.copyFileSync(from, path.join(target, rel));
-  }
-  if (!checkout) return;
-  const identity = ["-c", "user.name=mutation", "-c", "user.email=mutation@example.invalid", "-c", "commit.gpgsign=false"];
-  for (const args of [["init", "-q"], ["add", "-A"], [...identity, "commit", "-q", "--no-verify", "-m", "copy"]]) {
-    const r = git(target, args);
-    if (r.status !== 0) throw new Error(`git ${args.join(" ")} failed in the temporary copy: ${r.stderr}`);
-  }
+function requireCopied(skipped, root, targets) {
+  if (!skipped.length) return;
+  const tree = affected.loadTree(root);
+  const cache = new Map();
+  const bundled = fs.existsSync(path.join(root, "build.js")) && fs.existsSync(path.join(root, BUNDLE));
+  const starts = [...targets.keys(), ...[...targets.values()].flatMap((s) => s.tests), ...(bundled ? ["build.js", BUNDLE] : [])];
+  const needed = new Set(starts.flatMap((f) => [...affected.closure(f, tree, cache)]));
+  const missing = skipped
+    .map((s) => s.rel)
+    .filter((rel) =>
+      needed.has(rel) ||
+      (bundled && rel.startsWith("FS Engine/")) ||
+      (rel.endsWith("/") && [...needed].some((n) => n.startsWith(rel)))
+    );
+  if (missing.length) throw new Error(`cannot copy what the run needs: ${missing.join(", ")}`);
 }
 
 function syncBundle(copy) {
@@ -361,7 +396,7 @@ function summary(report) {
 /**
  * Runs the whole measurement. Resolves to { exitCode, report }.
  * Options are those of the command line plus `signal`, `freemem`, `log`,
- * `minTimeoutMs` and `onWorkDir`.
+ * `minTimeoutMs`, `copyFile` and `onWorkDir`.
  */
 async function run(options = {}) {
   const root = path.resolve(options.root || ROOT);
@@ -393,7 +428,12 @@ async function run(options = {}) {
   try {
     if (options.onWorkDir) options.onWorkDir(work);
     const template = path.join(work, "template");
-    makeTemplate(root, template);
+    const skipped = makeTemplate(root, template, { log, copyFile: options.copyFile });
+
+    // The mapping's choice per target file.
+    const targets = new Map(); // file -> selection
+    for (const file of [...new Set(planned.map((m) => m.file))]) targets.set(file, selectTests(root, file));
+    requireCopied(skipped, root, targets);
     syncBundle(template);
 
     const copies = [];
@@ -407,13 +447,10 @@ async function run(options = {}) {
       return copies[slot];
     };
 
-    // The mapping's choice per target file.
-    const targets = new Map(); // file -> selection
     const bundlePath = path.join(template, BUNDLE);
     const bundle = fs.existsSync(bundlePath) ? fs.readFileSync(bundlePath, "utf8") : null;
     const wanted = [];
-    for (const file of [...new Set(planned.map((m) => m.file))]) {
-      targets.set(file, selectTests(root, file));
+    for (const file of targets.keys()) {
       const source = fs.readFileSync(path.join(template, file), "utf8");
       const mine = planned.filter((m) => m.file === file);
       for (const s of coverage.scriptsFor(file, source, bundle)) {
@@ -568,4 +605,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { run, main, parseArgs, collectMutants, sampleMutants, shardMutants, selectTests, batches, summary, CORE_FUNCTIONS, DEFAULT_TESTS, HELP };
+module.exports = { run, main, makeTemplate, parseArgs, collectMutants, sampleMutants, shardMutants, selectTests, batches, summary, CORE_FUNCTIONS, DEFAULT_TESTS, HELP };

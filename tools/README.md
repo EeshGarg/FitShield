@@ -80,7 +80,7 @@ Gradle daemon residency: `android/gradle.properties` sets `org.gradle.daemon.idl
 
 `node tools/mutation-test.js --help` lists the options (`--files`, `--functions`, `--jobs`, `--min-free-gib`, `--sample`, `--shard i/N` or `SHARD_INDEX`/`SHARD_COUNT`, `--timeout-factor`, `--fail-under`, `--list`).
 
-- **Isolation.** The working tree is never written. Each worker mutates its own copy under the OS temp directory (tracked and unignored files only), removed on exit, SIGINT and SIGTERM.
+- **Isolation.** The working tree is never written. Each worker mutates its own copy under the OS temp directory (tracked and unignored files only; in a snapshot without git, a walk that honours the root `.gitignore`), removed on exit, SIGINT and SIGTERM. A file held open by another process, or not permitted, is skipped with a warning; the run stops only if a mutation target, a selected test or something either loads is among them.
 - **Engine bundle.** Some tests require `FS Engine/`, others load the generated `extension/blocklist.js`, so an engine mutant is applied to the source and the bundle is rebuilt in the copy with `build.bundleEngine()`, as `npm run sync` does.
 - **Test selection.** The `affected-tests.js` mapping picks the files; if it finds only its always-run core, a default set is used (`DEFAULT_TESTS` in the tool). Each mapped file first runs once, unmutated, recording V8 block coverage; if one fails, the targets that map to it are reported and not mutated (exit 2). A mutant then runs only the mapped files that executed the mutated code, plus files that evaluate source text and name its function (coverage cannot trace those); `--all-selected` runs every mapped file. A survivor with no tests means no mapped test executes that code. A mutant stops at its first failing test.
 - **Limits.** At most CPUs - 2 workers. Before every test run starts, free memory must be above 2.5 GiB (`--min-free-gib`) plus 1 GiB per running worker; otherwise it waits and retries. The per-mutant timeout is 3 x the clean run of its tests (at least 10 s). No browser is launched.
@@ -99,6 +99,7 @@ how the test suite drives them.
 tools/
   lib/
     report.js   # Reporter class + CLI runner
+    snapshot-files.js # file list of a source snapshot without git (.gitignore rules)
     load.js     # paths, loaders, locale dirs, ISO country set,
                 # country→region map, isApexDomain()
     packaged-files.js # which files of a copied directory may be packaged
