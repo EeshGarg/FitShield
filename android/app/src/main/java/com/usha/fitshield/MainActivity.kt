@@ -8,6 +8,7 @@ import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.provider.DocumentsContract
 import android.util.Log
 import android.webkit.ConsoleMessage
@@ -51,10 +52,16 @@ class MainActivity : AppCompatActivity() {
     private val exportInFlight = java.util.concurrent.atomic.AtomicBoolean(false)
     private val decrypting = java.util.concurrent.atomic.AtomicBoolean(false)
 
-    // An encrypted backup waiting for its passphrase. Memory only, never written to disk.
+    // An encrypted backup waiting for its passphrase: the file's bytes as read, still
+    // encrypted (no plaintext, key or passphrase). Memory only, never written to disk.
     // The generation token makes a decrypt that finishes after cancelImport() a no-op.
     private var heldBackup: ByteArray? = null
     private val importGeneration = java.util.concurrent.atomic.AtomicInteger(0)
+    // elapsedRealtime() (counts deep sleep, ignores clock changes) when the file was picked.
+    // Past HELD_BACKUP_MS from then, the bytes do not stay through a stop.
+    private var heldPickedAt = 0L
+    private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val expireHeldBackup = Runnable { clearHeldBackup() }
 
     // Ciphertext of an encrypted export, held only between the encrypt step and the file picker.
     private var pendingExportText: String? = null
@@ -138,6 +145,13 @@ class MainActivity : AppCompatActivity() {
         outState.putBoolean(STATE_EXPORT_ENCRYPTED, pendingExportEncrypted)
     }
 
+    override fun onStart() {
+        super.onStart()
+        // The posted expiry does not count deep sleep, so the deadline is checked again here.
+        mainHandler.removeCallbacks(expireHeldBackup)
+        if (heldBackup != null && heldBackupTimeLeft() <= 0) clearHeldBackup()
+    }
+
     override fun onResume() {
         super.onResume()
         webView.onResume()
@@ -150,12 +164,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onStop() {
-        // Leaving the app strands an encrypted backup the page can no longer finish.
-        // (An export in flight is unaffected: it uses pendingExportText, not heldBackup.)
-        // A decrypt still running is dropped with it, so the waiting page is told. Not in
+        // A backup waiting at the passphrase prompt stays for a bounded time, so the user
+        // can fetch the passphrase from another app. A file still being read is dropped, and
+        // so is a decrypt still running, so the waiting page is told. Not in
         // clearHeldBackup(): Cancel and a new import stay silent.
+        // (An export in flight is unaffected: it uses pendingExportText, not heldBackup.)
         val decryptDropped = decrypting.get()
-        clearHeldBackup()
+        val timeLeft = heldBackupTimeLeft()
+        if (heldBackup != null && !decryptDropped && !isFinishing && timeLeft > 0) {
+            mainHandler.postDelayed(expireHeldBackup, timeLeft)
+        } else {
+            clearHeldBackup()
+        }
         if (decryptDropped) reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
         super.onStop()
     }
@@ -229,8 +249,11 @@ class MainActivity : AppCompatActivity() {
             }
     }
 
+    private fun heldBackupTimeLeft(): Long = heldPickedAt + HELD_BACKUP_MS - SystemClock.elapsedRealtime()
+
     /** Drop the held encrypted backup (zeroed) and invalidate any decrypt still running. */
     private fun clearHeldBackup() {
+        mainHandler.removeCallbacks(expireHeldBackup)
         importGeneration.incrementAndGet()
         heldBackup?.fill(0)
         heldBackup = null
@@ -252,7 +275,7 @@ class MainActivity : AppCompatActivity() {
      * other outcome clears them. The passphrase is only ever a local, never stored or logged.
      */
     fun importWithPassphrase(passphrase: String) {
-        // Null once onStop() or a page reload dropped the bytes: the file itself may be fine.
+        // Null once a stop (see onStop) or a page reload dropped the bytes: the file itself may be fine.
         val held = heldBackup
         if (held == null) {
             reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
@@ -455,6 +478,7 @@ class MainActivity : AppCompatActivity() {
     private fun importSettingsFrom(uri: Uri) {
         // openInputStream and the read can block on a cloud provider: off the main thread.
         val generation = importGeneration.get()
+        heldPickedAt = SystemClock.elapsedRealtime()
         readingImport = true
         ioExecutor.execute {
             val read = runCatching {
@@ -704,6 +728,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val REQUEST_NOTIFICATIONS = 1003
+        private const val HELD_BACKUP_MS = 10 * 60 * 1000L
         private const val STATE_EXPORT_ENCRYPTED = "exportEncrypted"
         private const val MAX_ENCRYPTED_IMPORT_BYTES = BackupSizes.MAX_ENCRYPTED_IMPORT_BYTES
         private fun importByteCap(encrypted: Boolean): Int = BackupSizes.importByteCap(encrypted)
