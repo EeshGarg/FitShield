@@ -103,6 +103,7 @@ jobs:
     env:
       FS_CHROME: /usr/bin/google-chrome
       FS_FIREFOX: /usr/bin/firefox
+      FS_CHROMIUM_ALLOWED: "1"
 
     strategy:
       # One Node version failing should not hide the result of the other.
@@ -255,6 +256,7 @@ jobs:
       # path is ever wrong, and FAIL when nothing is found.
       FS_CHROME: /usr/bin/google-chrome
       FS_FIREFOX: /usr/bin/firefox
+      FS_CHROMIUM_ALLOWED: "1"
 
     steps:
       - name: Check out

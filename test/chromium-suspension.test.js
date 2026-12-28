@@ -11,7 +11,7 @@ const os = require("node:os");
 const path = require("node:path");
 const childProcess = require("node:child_process");
 
-const ENV_KEYS = ["FS_CHROMIUM_SUSPEND_FILE", "FS_CHROMIUM_SUSPENDED", "CI", "FS_CHROME"];
+const ENV_KEYS = ["FS_CHROMIUM_SUSPEND_FILE", "FS_CHROMIUM_SUSPENDED", "FS_CHROMIUM_ALLOWED", "CI", "FS_CHROME"];
 
 function withEnv(env, fn) {
   const saved = {};
@@ -81,7 +81,7 @@ test("FS_CHROMIUM_SUSPENDED set: same refusal, no spawn", async () => {
     await withEnv({ FS_CHROMIUM_SUSPEND_FILE: path.join(dir, "absent"), FS_CHROMIUM_SUSPENDED: "1" }, async () => {
       await assert.rejects(cdp.launch({ chrome: FAKE_BINARY }), { code: "CHROMIUM_SUSPENDED" });
     });
-    await withEnv({ FS_CHROMIUM_SUSPEND_FILE: path.join(dir, "absent"), FS_CHROMIUM_SUSPENDED: "0" }, async () => {
+    await withEnv({ FS_CHROMIUM_SUSPEND_FILE: path.join(dir, "absent"), FS_CHROMIUM_SUSPENDED: "0", FS_CHROMIUM_ALLOWED: "1" }, async () => {
       assert.equal(cdp.chromiumSuspension(), null, "an explicit 0 does not suspend");
     });
     assert.equal(calls.length, 0);
@@ -91,12 +91,13 @@ test("FS_CHROMIUM_SUSPENDED set: same refusal, no spawn", async () => {
   }
 });
 
-test("no marker and no env: launch proceeds to spawn", async () => {
+// Launching is opt-in: "no suspension" alone no longer permits a spawn.
+test("allowed and not suspended: launch proceeds to spawn", async () => {
   const dir = scratch();
   const { cdp, calls, restore } = loadCdp();
 
   try {
-    await withEnv({ FS_CHROMIUM_SUSPEND_FILE: path.join(dir, "absent") }, async () => {
+    await withEnv({ FS_CHROMIUM_SUSPEND_FILE: path.join(dir, "absent"), FS_CHROMIUM_ALLOWED: "1" }, async () => {
       assert.equal(cdp.chromiumSuspension(), null);
       await assert.rejects(cdp.launch({ chrome: FAKE_BINARY }), /stub spawn reached/);
     });
@@ -155,7 +156,7 @@ const { EventEmitter } = require("node:events");
 // "chromium launches: N" figure that real runs print at exit.
 process.env.FS_QUIET_LAUNCH_COUNT = "1";
 
-const REUSE_ENV_KEYS = ["FS_CHROMIUM_SUSPEND_FILE", "FS_CHROMIUM_SUSPENDED", "FS_CHROME"];
+const REUSE_ENV_KEYS = ["FS_CHROMIUM_SUSPEND_FILE", "FS_CHROMIUM_SUSPENDED", "FS_CHROMIUM_ALLOWED", "FS_CHROME"];
 
 function fakeEnvironment() {
   const saved = {};
@@ -166,6 +167,9 @@ function fakeEnvironment() {
   // Point the marker at a path that cannot exist so a real marker on the host
   // does not interfere with the logic under test.
   process.env.FS_CHROMIUM_SUSPEND_FILE = require("node:path").join(require("node:os").tmpdir(), "fs-no-such-marker-xyz");
+
+  // These tests exercise launch mechanics, so they opt in; spawn is faked below.
+  process.env.FS_CHROMIUM_ALLOWED = "1";
 
   const procs = [];
   const sent = [];

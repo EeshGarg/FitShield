@@ -51,6 +51,9 @@ Source-text assertions are kept only where the text itself is the contract.
 
 Some checks drive an actual Chromium or Firefox. All of them **warn and skip**
 (and say so) when the browser is absent; none needs a download or a package.
+Chromium is opt-in: without `FS_CHROMIUM_ALLOWED=1` no Chrome, Chromium or Edge
+is launched and these checks report `SUSPENDED` (in CI that is a failure). See
+[the circuit breaker](../tools/README.md#chromium-circuit-breaker).
 
 | Check | Where | Needs |
 | --- | --- | --- |

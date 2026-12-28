@@ -129,7 +129,7 @@ categories, recipes, and locales.
 
 ## Chromium circuit breaker
 
-`tools/lib/cdp.js` refuses to start any Chromium while a suspension is in force: the marker file `~/.fitshield-chromium-suspended` (override the path with `FS_CHROMIUM_SUSPEND_FILE`; its first line is the reason) or a truthy `FS_CHROMIUM_SUSPENDED`. `launch()` throws an error with `code = "CHROMIUM_SUSPENDED"` before any spawn. Locally the browser audits report `SUSPENDED (...)` and `validate-all` tallies them separately from ordinary skips; browser tests `t.skip` with the same text. With `CI` set a suspension fails instead. To lift it, verify the remediation and delete the marker. Firefox is unaffected.
+Chromium automation fails closed. `tools/lib/cdp.js` starts Chrome, Chromium or Edge only when `FS_CHROMIUM_ALLOWED=1` is set; the Linux CI jobs that run Chrome checks (`gate`, `real-browsers`) set it. It also refuses while a suspension is in force, even with `FS_CHROMIUM_ALLOWED=1`: the marker file `~/.fitshield-chromium-suspended` (override the path with `FS_CHROMIUM_SUSPEND_FILE`; its first line is the reason) or a truthy `FS_CHROMIUM_SUSPENDED`. `launch()` throws an error with `code = "CHROMIUM_SUSPENDED"` before any spawn. Locally the browser audits report `SUSPENDED (...)` and `validate-all` tallies them separately from ordinary skips; browser tests `t.skip` with the same text. With `CI` set a suspension fails instead. To lift a suspension, verify the remediation and delete the marker; a launch still needs `FS_CHROMIUM_ALLOWED=1`. Firefox is unaffected.
 
 ## SBOM
 
