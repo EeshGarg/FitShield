@@ -2306,52 +2306,53 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       return;
     }
 
-    // Seed anything a brand-new profile needs, without overwriting an existing
-    // one: every value is read first and only defaulted when absent.
-    const raw = await chrome.storage.local.get([...SETTINGS_KEYS, "legacy"]);
-    const settings = FitShieldCore.readSettings(raw);
+    // This read-modify-write holds every chain that owns a key it writes, so a
+    // block, pass or custom-site edit lands before or after it, never under it.
+    await serialised(() => queuePassUpdate(() => queueStatsUpdate(async () => {
+      // Seed anything a brand-new profile needs, without overwriting an existing
+      // one: every value is read first and only defaulted when absent.
+      const raw = await chrome.storage.local.get([...SETTINGS_KEYS, "legacy"]);
+      const settings = FitShieldCore.readSettings(raw);
 
-    // Never stamp a newer profile backwards. If the user has downgraded (or runs
-    // two channels against one profile), rewriting the stamp to OUR version
-    // would make the next migration replay steps against data that is already
-    // past them. migrateState deliberately leaves a future profile alone; this
-    // keeps the install path from undoing that protection.
-    // A newer-schema profile is not ours to rewrite: readSettings drops fields
-    // this build does not know, so seeding would strip them for good.
-    if (FitShieldCore.storedVersion(raw) > FitShieldCore.SCHEMA_VERSION) {
-      await queueRefreshBlockingState();
-      return;
-    }
+      // Never stamp a newer profile backwards. If the user has downgraded (or runs
+      // two channels against one profile), rewriting the stamp to OUR version
+      // would make the next migration replay steps against data that is already
+      // past them. migrateState deliberately leaves a future profile alone; this
+      // keeps the install path from undoing that protection.
+      // A newer-schema profile is not ours to rewrite: readSettings drops fields
+      // this build does not know, so seeding would strip them for good.
+      if (FitShieldCore.storedVersion(raw) > FitShieldCore.SCHEMA_VERSION) return;
 
-    const schemaVersion = Math.max(
-      FitShieldCore.storedVersion(raw),
-      FitShieldCore.SCHEMA_VERSION
-    );
+      const schemaVersion = Math.max(
+        FitShieldCore.storedVersion(raw),
+        FitShieldCore.SCHEMA_VERSION
+      );
 
-    // Saved sites this build refuses move to legacy.customSites in the same write.
-    await storageSet(FitShieldBlocklistRecords.keepRefusedSites(FitShieldCore, {
-      [FitShieldCore.SCHEMA_KEY]: schemaVersion,
-      enabled: settings.enabled,
-      timerSeconds: settings.timerSeconds,
-      passDurationMinutes: settings.passDurationMinutes,
-      frictionProfile: settings.frictionProfile,
-      schedule: settings.schedule,
-      deliverySitesEnabled: settings.deliverySitesEnabled,
-      fastFoodSitesEnabled: settings.fastFoodSitesEnabled,
-      customSitesEnabled: settings.customSitesEnabled,
-      disabledDeliverySiteKeys: settings.disabledDeliverySiteKeys,
-      disabledFastFoodSiteKeys: settings.disabledFastFoodSiteKeys,
-      customSites: settings.customSites,
-      passes: settings.passes,
-      enabledCountries: settings.enabledCountries,
-      enabledCategories: settings.enabledCategories,
-      quickAccessCountries: settings.quickAccessCountries,
-      quickAccessCategories: settings.quickAccessCategories,
-      pantry: settings.pantry,
-      equipment: settings.equipment,
-      dietPreference: settings.dietPreference,
-      stats: settings.stats
-    }, raw));
+      // Saved sites this build refuses move to legacy.customSites in the same write.
+      await storageSet(FitShieldBlocklistRecords.keepRefusedSites(FitShieldCore, {
+        [FitShieldCore.SCHEMA_KEY]: schemaVersion,
+        enabled: settings.enabled,
+        timerSeconds: settings.timerSeconds,
+        passDurationMinutes: settings.passDurationMinutes,
+        frictionProfile: settings.frictionProfile,
+        schedule: settings.schedule,
+        deliverySitesEnabled: settings.deliverySitesEnabled,
+        fastFoodSitesEnabled: settings.fastFoodSitesEnabled,
+        customSitesEnabled: settings.customSitesEnabled,
+        disabledDeliverySiteKeys: settings.disabledDeliverySiteKeys,
+        disabledFastFoodSiteKeys: settings.disabledFastFoodSiteKeys,
+        customSites: settings.customSites,
+        passes: settings.passes,
+        enabledCountries: settings.enabledCountries,
+        enabledCategories: settings.enabledCategories,
+        quickAccessCountries: settings.quickAccessCountries,
+        quickAccessCategories: settings.quickAccessCategories,
+        pantry: settings.pantry,
+        equipment: settings.equipment,
+        dietPreference: settings.dietPreference,
+        stats: settings.stats
+      }, raw));
+    })));
 
     await queueRefreshBlockingState();
   } catch (error) {
