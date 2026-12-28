@@ -584,6 +584,9 @@ class MainActivity : AppCompatActivity() {
             importDialog?.dismiss()
             importDialog = AlertDialog.Builder(this)
                 .setOnDismissListener { importInFlight.set(false) }
+                // Back or an outside tap cancels without pressing a button: the page still
+                // needs a terminal result. Buttons and dismiss() do not call this.
+                .setOnCancelListener { reportResult("importSettings", false, "cancelled") }
                 .setTitle(R.string.import_dialog_title)
                 .setMessage(resources.getQuantityString(R.plurals.import_dialog_message, count, count) + skippedNote)
                 .setPositiveButton(R.string.import_dialog_confirm) { _, _ ->
