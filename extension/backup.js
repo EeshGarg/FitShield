@@ -353,7 +353,7 @@
     }
 
     if (source.length > MAX_BYTES) {
-      const actualKb = Math.round(source.length / 1024);
+      const actualKb = Math.ceil(source.length / 1024);
       const limitKb = MAX_BYTES / 1024;
 
       throw backupError(
@@ -417,10 +417,97 @@
   }
 
   /**
+   * Pure: is a file's value of the right kind for this setting? core.readSettings
+   * turns anything else into the default, and writing that default would erase
+   * what the profile holds. A key that fails here is treated as not in the file.
+   * A list or map that holds something, none of which survives, fails too.
+   * Keys with no rule here are accepted.
+   */
+  function isCarriable(core, key, value) {
+    const bool = (v) => typeof v === "boolean";
+    // An out-of-range number is still a number (the core clamps or defaults it).
+    // A pass limit must also be finite: 1e999 reads as 0, which is a loosening.
+    const numeric = (v) => typeof v === "number" || (typeof v === "string" && /^\s*-?\d+(\.\d+)?\s*$/.test(v));
+    const limit = (v) => numeric(v) && Number.isFinite(Number(v));
+    const list = (v, survivors) => Array.isArray(v) && (v.length === 0 || survivors(v).length > 0);
+    const strings = (v) => list(v, (items) => items.filter((item) => typeof item === "string" && item.trim()));
+    const known = (allowed) => (v) =>
+      list(v, (items) => items.filter((item) => typeof item === "string" && allowed.includes(item.trim().toLowerCase())));
+    const map = (v, normalize) => isPlainObject(v) && (Object.keys(v).length === 0 || Object.keys(normalize(v)).length > 0);
+    const time = (v) => core.normalizeTime(v, null) !== null;
+
+    const rules = {
+      enabled: bool,
+      askIntent: bool,
+      repeatFrictionEnabled: bool,
+      deliverySitesEnabled: bool,
+      fastFoodSitesEnabled: bool,
+      customSitesEnabled: bool,
+      scheduleEnabled: bool,
+      showEstimates: bool,
+      recapEnabled: bool,
+      timerSeconds: numeric,
+      passDurationMinutes: numeric,
+      passDailyLimit: limit,
+      passCooldownMinutes: limit,
+      repeatExtraSeconds: numeric,
+      blockedVisits: numeric,
+      recipesChosen: numeric,
+      caloriesAvoided: numeric,
+      legacy: isPlainObject,
+      scheduleStart: time,
+      scheduleEnd: time,
+      frictionProfile: (v) => v === "custom" || core.FRICTION_PROFILE_IDS.includes(v),
+      themeMode: (v) => core.THEME_MODE_OPTIONS.includes(v),
+      dietPreference: (v) => typeof v === "string" && core.DIETS.includes(v.trim().toLowerCase()),
+      schedule: (v) => {
+        if (!isPlainObject(v) || !["always", "windows", undefined].includes(v.mode)) return false;
+        if (v.mode === undefined && v.windows === undefined) return false;
+        if (v.windows !== undefined && !Array.isArray(v.windows)) return false;
+        const kept = core.normalizeSchedule(v).windows.length;
+        return kept > 0 || (v.mode !== "windows" && !(v.windows && v.windows.length));
+      },
+      customSites: (v) => list(v, (items) => core.normalizeCustomSites(items, true)),
+      customAlternatives: (v) => list(v, core.normalizeCustomAlternatives),
+      disabledDeliverySiteKeys: strings,
+      disabledFastFoodSiteKeys: strings,
+      enabledCountries: strings,
+      enabledCategories: strings,
+      quickAccessCountries: strings,
+      quickAccessCategories: strings,
+      alternativeFavorites: strings,
+      pantry: known(core.PANTRY_ITEMS),
+      equipment: known(core.EQUIPMENT_ITEMS),
+      avoidAllergens: (v) => list(v, (items) => core.readSettings({ avoidAllergens: items }).avoidAllergens),
+      blockedByDomain: (v) => map(v, core.normalizeCountMap),
+      blockedByCategory: (v) => map(v, core.normalizeCountMap),
+      blockedByCountry: (v) => map(v, core.normalizeCountMap),
+      stats: (v) =>
+        isPlainObject(v) &&
+        (v.totals === undefined || (isPlainObject(v.totals) && Object.values(v.totals).every(numeric))) &&
+        (v.history === undefined || list(v.history, (items) => core.normalizeStatHistory(items))),
+      theme: (v) => map(v, core.normalizeTheme),
+      // Presentation keys core.readSettings does not know are copied raw, so each
+      // is held to the type and range the page that writes it uses.
+      uiLanguage: (v) => typeof v === "string" && (v === "" || v === "system" || /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v)),
+      currency: (v) => typeof v === "string" && (v === "" || /^[A-Za-z]{3}$/.test(v)),
+      avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e6,
+      avgMealCalories: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e5,
+      mealStatsCustomized: bool,
+      cardOrder: (v) =>
+        Array.isArray(v) && v.length <= 64 &&
+        v.every((id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id))
+    };
+
+    return !Object.prototype.hasOwnProperty.call(rules, key) || rules[key](value);
+  }
+
+  /**
    * Pure: run the imported map through the same normalization the runtime uses,
    * so a restore can never install a value the worker would then have to defend
-   * against. Anything unusable is replaced by its default rather than rejected,
-   * except where rejecting the whole file is safer (handled in parseBackup).
+   * against. A value of the wrong kind is left out and reported (notCarried), so
+   * the profile keeps what it has; rejecting the whole file is handled in
+   * parseBackup.
    */
   function normalizeImported(settings) {
     const core = getCore();
@@ -435,6 +522,41 @@
       );
     }
 
+    // A value of the wrong kind is dropped BEFORE migration and normalization,
+    // both of which would replace it with a default.
+    const source = {};
+    const notCarried = [];
+
+    Object.keys(settings).forEach((key) => {
+      if (key === core.SCHEMA_KEY || key === "themeColors" || isCarriable(core, key, settings[key])) {
+        source[key] = settings[key];
+      } else {
+        notCarried.push(key);
+      }
+    });
+
+    const DERIVED_FROM = {
+      stats: ["blockedVisits", "recipesChosen", "caloriesAvoided"],
+      schedule: ["scheduleEnabled", "scheduleStart", "scheduleEnd"],
+      passes: ["siteBypasses"],
+      alternativeFavorites: ["recipeFavorites"]
+    };
+
+    // A legacy key standing beside a newer form that was left out goes with it:
+    // on its own it would rebuild that setting over what the profile holds.
+    Object.keys(DERIVED_FROM).forEach((derived) => {
+      if (notCarried.includes(derived)) {
+        DERIVED_FROM[derived].forEach((key) => {
+          if (Object.prototype.hasOwnProperty.call(source, key)) {
+            delete source[key];
+            notCarried.push(key);
+          }
+        });
+      }
+    });
+
+    let uncounted = notCarried.length;
+
     // Bring an older file up to the current schema BEFORE normalizing it.
     //
     // This used to stamp SCHEMA_VERSION unconditionally at the end, which made
@@ -442,8 +564,8 @@
     // circuited on `from >= SCHEMA_VERSION` and a 0.54 backup's blockedVisits /
     // recipesChosen were never translated into `stats`. The counters were
     // physically present in storage and every one of the seven cards read zero.
-    const migrated = core.migrateState(settings);
-    const upgraded = migrated.error ? settings : migrated.state;
+    const migrated = core.migrateState(source);
+    const upgraded = migrated.error ? source : migrated.state;
 
     const normalized = core.readSettings(upgraded);
     const out = {};
@@ -453,18 +575,10 @@
     // NOT allowed to widen that set on its own — it fills in every default, and
     // adopting those would let a two-key backup overwrite the current profile's
     // schedule, passes and statistics.
-    const keys = new Set(Object.keys(settings));
-    const notCarried = [];
-    let uncounted = 0;
-
-    // Android writes `theme` as a short text and its colours as `themeColors`; this build stores
-    // an object. A non-object `theme` would normalize to {} and wipe the user's own theme, so it
-    // is left out and reported instead of being counted as restored.
-    if (keys.has("theme") && !isPlainObject(settings.theme)) {
-      keys.delete("theme");
-      notCarried.push("theme");
-      uncounted += 1;
-    }
+    //
+    // Android writes `theme` as a short text and its colours as `themeColors`;
+    // this build stores an object, so the text is one of the values left out above.
+    const keys = new Set(Object.keys(source));
 
     let mappedTheme = null;
 
@@ -483,7 +597,7 @@
         radius: colors.radius
       });
 
-      if (isPlainObject(settings.theme)) {
+      if (isPlainObject(source.theme)) {
         notCarried.push("themeColors");
         uncounted += 1;
       } else if (isPreset) {
@@ -498,21 +612,14 @@
 
     // …with one exception per legacy translation: a key the migration DERIVED
     // from something the file carried belongs to that file's data, and dropping
-    // it would throw the upgrade away again. Each entry is "the key produced"
+    // it would throw the upgrade away again. Each DERIVED_FROM entry is "the key produced"
     // -> "the legacy keys that produce it".
-    const DERIVED_FROM = {
-      stats: ["blockedVisits", "recipesChosen", "caloriesAvoided"],
-      schedule: ["scheduleEnabled", "scheduleStart", "scheduleEnd"],
-      passes: ["siteBypasses"],
-      alternativeFavorites: ["recipeFavorites"]
-    };
-
     Object.keys(DERIVED_FROM).forEach((derived) => {
       const carriedASource = DERIVED_FROM[derived].some((key) =>
-        Object.prototype.hasOwnProperty.call(settings, key)
+        Object.prototype.hasOwnProperty.call(source, key)
       );
 
-      if (carriedASource && !Object.prototype.hasOwnProperty.call(settings, derived)) {
+      if (carriedASource && !Object.prototype.hasOwnProperty.call(source, derived)) {
         keys.add(derived);
       }
     });
@@ -525,32 +632,11 @@
       }
     });
 
-    // Presentation keys core.readSettings does not know are copied raw by the
-    // loop above. Validate each to the type and range the page that writes it
-    // uses; an invalid value is dropped (never stored, never replaced by a
-    // default), so the importing profile keeps whatever it already has.
-    const PASS_THROUGH = {
-      uiLanguage: (v) => typeof v === "string" && (v === "" || v === "system" || /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v)),
-      currency: (v) => typeof v === "string" && (v === "" || /^[A-Za-z]{3}$/.test(v)),
-      avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e6,
-      avgMealCalories: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e5,
-      mealStatsCustomized: (v) => typeof v === "boolean",
-      cardOrder: (v) =>
-        Array.isArray(v) && v.length <= 64 &&
-        v.every((id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id))
-    };
-
-    Object.keys(PASS_THROUGH).forEach((key) => {
-      if (Object.prototype.hasOwnProperty.call(out, key) && !PASS_THROUGH[key](out[key])) {
-        delete out[key];
-      }
-    });
-
     // Custom alternatives are re-validated individually: a hostile entry is
     // dropped rather than allowed to reach the renderer, and duplicate ids are
     // re-issued so deleting one entry cannot delete several.
-    if (Object.prototype.hasOwnProperty.call(settings, "customAlternatives")) {
-      out.customAlternatives = withUniqueIds(core.normalizeCustomAlternatives(settings.customAlternatives));
+    if (Object.prototype.hasOwnProperty.call(source, "customAlternatives")) {
+      out.customAlternatives = withUniqueIds(core.normalizeCustomAlternatives(source.customAlternatives));
     }
 
     if (mappedTheme) {
@@ -771,8 +857,9 @@
   }
 
   /**
-   * Pure: the settings a validated import could not carry exactly (for example Android's text
-   * `theme`), so a surface can say so instead of implying everything was restored.
+   * Pure: the file's key names a validated import left out (a value of the wrong kind, such
+   * as Android's text `theme`, or `themeColors` that could not be used), so a surface can say
+   * so instead of implying everything was restored.
    */
   function notCarried(settings) {
     return isPlainObject(settings) && Array.isArray(settings[NOT_CARRIED]) ? settings[NOT_CARRIED].slice() : [];
