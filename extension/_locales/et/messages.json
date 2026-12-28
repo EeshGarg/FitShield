@@ -605,6 +605,9 @@
   "importExpired": {
     "message": "Fail ei ole enam avatud. Taastamiseks valige see uuesti."
   },
+  "exportExpired": {
+    "message": "FitShield taaskäivitus enne, kui krüptitud varukoopiat jõuti salvestada, seega ei kirjutatud midagi. Eksportige uuesti."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 lisati ja Kohandatud saidid lülitati sisse, et see blokeeritaks."
   },

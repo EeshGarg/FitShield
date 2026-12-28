@@ -680,6 +680,9 @@
   "importExpired": {
     "message": "個檔案已經唔再開住。請再揀一次嚟還原。"
   },
+  "exportExpired": {
+    "message": "FitShield 喺加密備份儲存之前重新啟動咗，所以冇寫入任何嘢。請再匯出一次。"
+  },
   "quickAddEnabledCategory": {
     "message": "已加入 $1，並已開啟自訂網站，令佢被封鎖。"
   },

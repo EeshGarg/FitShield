@@ -602,6 +602,9 @@
   "importExpired": {
     "message": "Het bestand is niet meer geopend. Kies het opnieuw om te herstellen."
   },
+  "exportExpired": {
+    "message": "FitShield is opnieuw gestart voordat de versleutelde back-up kon worden opgeslagen, dus er is niets weggeschreven. Exporteer opnieuw."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 is toegevoegd en Eigen sites is ingeschakeld zodat het wordt geblokkeerd."
   },

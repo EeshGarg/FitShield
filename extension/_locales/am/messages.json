@@ -854,6 +854,9 @@
   "importExpired": {
     "message": "ፋይሉ ከእንግዲህ ክፍት አይደለም። ወደነበረበት ለመመለስ እንደገና ይምረጡት።"
   },
+  "exportExpired": {
+    "message": "የተመሰጠረው ምትኬ ከመቀመጡ በፊት FitShield እንደገና ጀምሯል፣ ስለዚህ ምንም አልተጻፈም። እንደገና ይላኩ።"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ ጣቢያዎች ተከፍተዋል።"
   },

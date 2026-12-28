@@ -608,6 +608,9 @@
   "importExpired": {
     "message": "Fișierul nu mai este deschis. Alege-l din nou pentru a restaura."
   },
+  "exportExpired": {
+    "message": "FitShield a repornit înainte de a se putea salva copia de rezervă criptată, așa că nu s-a scris nimic. Exportă din nou."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 a fost adăugat, iar site-urile personalizate au fost activate pentru ca site-ul să fie blocat."
   },

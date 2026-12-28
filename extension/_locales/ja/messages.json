@@ -689,6 +689,9 @@
   "importExpired": {
     "message": "ファイルは開かれていない状態になりました。復元するには、もう一度選択してください。"
   },
+  "exportExpired": {
+    "message": "暗号化バックアップを保存する前に FitShield が再起動したため、何も書き込まれませんでした。もう一度エクスポートしてください。"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 を追加し、ブロックされるようにカスタムサイトをオンにしました。"
   },
