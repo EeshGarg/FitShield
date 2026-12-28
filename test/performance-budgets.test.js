@@ -72,7 +72,9 @@ const PACKAGE_BUDGET = {
   // Raised 2026-12-25: encrypted-backup, weekly-recap and CSV-export strings translated in
   // all 83 locales (packaged locales 1,825,701 -> 2,102,197) plus backup-passphrase.js and
   // backup-csv.js; measured 3,604,351 (Firefox) -> +10%.
-  totalBytes: 3965000,
+  // Raised 2026-12-28: the round-49 site-access and refused-merge strings in all 83 locales plus
+  // the popup/diagnostics/backup code for them; measured 4,037,793 (Firefox) -> +5%.
+  totalBytes: 4240000,
   // Measured 117 files -> +11%.
   fileCount: 130,
   // Measured 349,989 (blocklists/fast-food.json) -> +15%.
