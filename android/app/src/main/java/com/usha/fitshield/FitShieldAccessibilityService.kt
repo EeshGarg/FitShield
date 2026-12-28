@@ -158,7 +158,6 @@ class FitShieldAccessibilityService : AccessibilityService() {
         matcherTries = 1
         matcherTriedAt = SystemClock.uptimeMillis()
         registerUserPresent()
-        restoreKeepAlive()
         // Consent: the in-app disclosure records WebAppBridge.ACCESSIBILITY_CONSENT_KEY
         // before it opens the system Accessibility screen, so a service that connects
         // with no record was enabled some other way (system settings directly, or a
@@ -170,21 +169,6 @@ class FitShieldAccessibilityService : AccessibilityService() {
             .getString(WebAppBridge.ACCESSIBILITY_CONSENT_KEY, null)?.trim()?.trim('"').isNullOrEmpty().not()
         if (!consented) Log.w(TAG, "service connected without a recorded in-app disclosure")
         Log.i(TAG, "app-blocking active (${matcher?.size ?: 0} packages)")
-    }
-
-    /**
-     * The keep-alive does not survive a reboot and FitShield has no boot receiver, but
-     * the system re-binds this service after one, so bring it back from here if the user
-     * had opted in. Best effort: Android may refuse a foreground-service start from the
-     * background (ForegroundServiceStartNotAllowedException on API 31+), and
-     * MainActivity.onResume still reconciles it the next time the app is opened.
-     */
-    private fun restoreKeepAlive() {
-        runCatching {
-            if (AppBlockPolicy.isEnabled(this) && AppBlockKeepAliveService.enabledInPrefs(this)) {
-                AppBlockKeepAliveService.start(applicationContext)
-            }
-        }.onFailure { Log.w(TAG, "could not restart background protection", it) }
     }
 
     override fun onUnbind(intent: Intent?): Boolean {

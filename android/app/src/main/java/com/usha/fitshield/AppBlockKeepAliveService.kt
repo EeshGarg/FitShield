@@ -32,7 +32,7 @@ class AppBlockKeepAliveService : Service() {
         // A null intent is the system re-creating a START_STICKY service after it was
         // killed. If the user has since switched the keep-alive off (or reset the
         // app) there is nothing to resume.
-        if (intent == null && !enabledInPrefs(this)) {
+        if (intent == null && !enabledInPrefs()) {
             stopSelf()
             return START_NOT_STICKY
         }
@@ -46,6 +46,10 @@ class AppBlockKeepAliveService : Service() {
         }
         return START_STICKY
     }
+
+    private fun enabledInPrefs(): Boolean =
+        getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+            .getString("keepAliveEnabled", null)?.trim('"') == "true"
 
     private fun buildNotification(): Notification {
         val channelId = "fitshield_keepalive"
@@ -70,11 +74,6 @@ class AppBlockKeepAliveService : Service() {
     companion object {
         // Notification id: 2 = this keep-alive service (the only notification FitShield posts).
         private const val NOTIF_ID = 2
-
-        /** The user's opt-in (the "keepAliveEnabled" switch); off unless clearly "true". */
-        fun enabledInPrefs(context: Context): Boolean =
-            context.getSharedPreferences("fitshield", Context.MODE_PRIVATE)
-                .getString("keepAliveEnabled", null)?.trim('"') == "true"
 
         fun start(context: Context) {
             val i = Intent(context, AppBlockKeepAliveService::class.java)
