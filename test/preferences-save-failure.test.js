@@ -35,10 +35,15 @@ const failWrites = (doc) => {
   return () => { local.set = real; };
 };
 
-const notice = (doc, id = "blocklistNotice") => doc.getById(id).textContent;
+const notice = (doc, id) => doc.getById(id).textContent;
 const chips = (doc, id) => doc.getById(id).children;
 
-for (const [id, label] of [["frictionPresets", "friction chip"], ["allergenChips", "allergen chip"], ["equipmentChips", "equipment chip"], ["pantryChips", "pantry chip"]]) {
+for (const [id, label, region] of [
+  ["frictionPresets", "friction chip", "frictionNotice"],
+  ["allergenChips", "allergen chip", "kitchenNotice"],
+  ["equipmentChips", "equipment chip", "kitchenNotice"],
+  ["pantryChips", "pantry chip", "kitchenNotice"]
+]) {
   test(`preferences: rejected write on a ${label} announces and keeps the stored state`, async () => {
     const store = { uiLanguage: "en" };
     const doc = await boot(store);
@@ -51,7 +56,7 @@ for (const [id, label] of [["frictionPresets", "friction chip"], ["allergenChips
     restore();
     assert.deepEqual(rejected, []);
     assert.equal(JSON.stringify(store), before, "nothing was written");
-    assert.match(notice(doc), /could not save/i);
+    assert.match(notice(doc, region), /could not save/i);
     const after = chips(doc, id)[chips(doc, id).length - 1];
     assert.equal(after.getAttribute("aria-pressed"), pressedBefore, "chip still shows the stored state");
   });
