@@ -419,12 +419,22 @@ async function runImport(text, passphrase, cancelled) {
   // Decrypt first; a cancel during decryption must stop before anything is written.
   const plain = passphrase ? await FitShieldBackup.decryptEnvelope(text, passphrase) : text;
   if (cancelled && cancelled()) return;
+  // English fallbacks, so a catalog that predates a key never shows the identifier.
+  const say = (key, fallback) => (t(key) === key ? fallback : t(key));
+  // Nothing usable in the file: write nothing (a write would still clear passes) and say so.
+  const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(plain));
+  if (!FitShieldBackup.restoredCount(settings)) {
+    importNotice.textContent = say("importNothingRestored", "Nothing in this file could be restored, so your current settings were not changed.");
+    return;
+  }
   const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(plain);
-  // English fallback, so a catalog that predates the key never shows the identifier.
-  const themeNote = t("importNotCarriedTheme");
-  const carriedNote = notCarried.length
-    ? (themeNote === "importNotCarriedTheme" ? "Your theme colors couldn\u2019t be carried over." : themeNote)
-    : "";
+  // `theme` is Android's text form; any other key held a value of the wrong kind.
+  let carriedNote = "";
+  if (notCarried.length) {
+    carriedNote = notCarried.every((key) => key === "theme" || key === "themeColors")
+      ? say("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")
+      : say("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those.");
+  }
   importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
 }
 
