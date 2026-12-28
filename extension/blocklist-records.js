@@ -167,6 +167,14 @@
     return { ...changes, legacy: { ...legacy, customSites: [...merged.values()] } };
   }
 
+  // The entries of `changes` that differ from `stored`, ignoring object key
+  // order. Writing back an unchanged key would revert a page's write made since
+  // the read.
+  const canonical = (value) =>
+    JSON.stringify(value, (key, x) => (plain(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, x[k]])) : x));
+  const changedOnly = (changes, stored) =>
+    Object.fromEntries(Object.entries(changes).filter(([key, value]) => canonical(value) !== canonical(stored[key])));
+
   // Apply the user's disabled-key list. Mirrors
   // background.js:mergeSitesWithEnabledState.
   function mergeEnabledState(sites, disabledKeys) {
@@ -219,6 +227,7 @@
     NEWER_MERGE_KEYS,
     customRecords,
     keepRefusedSites,
+    changedOnly,
     mergeOntoNewer,
     legacyDomainToKey,
     domainToKey,

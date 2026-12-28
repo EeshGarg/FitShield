@@ -2310,7 +2310,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     // block, pass or custom-site edit lands before or after it, never under it.
     await serialised(() => queuePassUpdate(() => queueStatsUpdate(async () => {
       // Seed anything a brand-new profile needs, without overwriting an existing
-      // one: every value is read first and only defaulted when absent.
+      // one. Only values that differ are written: pages write storage directly.
       const raw = await chrome.storage.local.get([...SETTINGS_KEYS, "legacy"]);
       const settings = FitShieldCore.readSettings(raw);
 
@@ -2329,7 +2329,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       );
 
       // Saved sites this build refuses move to legacy.customSites in the same write.
-      await storageSet(FitShieldBlocklistRecords.keepRefusedSites(FitShieldCore, {
+      const changes = FitShieldBlocklistRecords.changedOnly(FitShieldBlocklistRecords.keepRefusedSites(FitShieldCore, {
         [FitShieldCore.SCHEMA_KEY]: schemaVersion,
         enabled: settings.enabled,
         timerSeconds: settings.timerSeconds,
@@ -2351,7 +2351,8 @@ chrome.runtime.onInstalled.addListener(async (details) => {
         equipment: settings.equipment,
         dietPreference: settings.dietPreference,
         stats: settings.stats
-      }, raw));
+      }, raw), raw);
+      if (Object.keys(changes).length) await storageSet(changes);
     })));
 
     await queueRefreshBlockingState();

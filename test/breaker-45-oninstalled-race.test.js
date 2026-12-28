@@ -77,3 +77,47 @@ test("a custom site added during an update is still listed", async () => {
   const bg = await sendDuringUpdate({ type: "addCustomSite", domain: "second.example" });
   assert.deepEqual(Array.from(bg.store.customSites, (s) => s.domain), ["mine.example", "second.example"]);
 });
+
+// Settings, Popup, Welcome and preferences write storage directly, off every
+// worker chain. The profile here is one a previous install already seeded.
+async function updateWith(pageWrite) {
+  const bg = loadBackground({});
+  await quiet(() => bg.listeners.installed({ reason: "install" }));
+  assert.equal(bg.store.enabled, true, "the first install seeded the profile");
+
+  const local = bg.context.chrome.storage.local;
+  const { get, set } = local;
+  const written = [];
+  let armed = true;
+  local.set = (changes) => { written.push(...Object.keys(changes)); return set(changes); };
+  local.get = async (keys) => {
+    const snapshot = await get(keys);
+    if (armed && Array.isArray(keys) && keys.includes("legacy") && keys.includes("stats")) {
+      armed = false;
+      if (pageWrite) await set(pageWrite);
+    }
+    return snapshot;
+  };
+
+  await quiet(() => bg.listeners.installed({ reason: "update" }));
+  assert.equal(armed, false, "the update read the profile");
+  return { bg, written };
+}
+
+for (const [key, value] of Object.entries({
+  enabled: false,
+  pantry: ["eggs"],
+  dietPreference: "vegan",
+  quickAccessCountries: ["CA"],
+  timerSeconds: 45
+})) {
+  test(`a page's ${key} change during an update survives it`, async () => {
+    const { bg } = await updateWith({ [key]: value });
+    assert.equal(JSON.stringify(bg.store[key]), JSON.stringify(value));
+  });
+}
+
+test("an update of an unchanged profile writes none of its settings back", async () => {
+  const { written } = await updateWith(null);
+  assert.deepEqual(written.filter((key) => key !== "lastSeenVersion"), []);
+});
