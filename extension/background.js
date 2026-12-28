@@ -876,7 +876,9 @@ async function setTabPassRules(passes) {
   return failure ? null : true;
 }
 
-async function syncAlarms(settings) {
+// `now` is the instant the refresh was decided at, so a schedule boundary that
+// passed since then is armed in the past (it fires at once), never skipped.
+async function syncAlarms(settings, now) {
   await chrome.alarms.clear(PASS_ALARM);
   await chrome.alarms.clear(SCHEDULE_ALARM);
 
@@ -892,7 +894,7 @@ async function syncAlarms(settings) {
   // create() with an existing name replaces it, so this never duplicates.
   await chrome.alarms.create(SAFETY_ALARM, { periodInMinutes: SAFETY_PERIOD_MINUTES });
 
-  const boundary = FitShieldCore.nextScheduleBoundary(settings.schedule);
+  const boundary = FitShieldCore.nextScheduleBoundary(settings.schedule, new Date(now));
 
   if (boundary) {
     await chrome.alarms.create(SCHEDULE_ALARM, { when: boundary });
@@ -928,10 +930,10 @@ async function pruneStoredRepeatHistory(settings) {
 
 async function refreshBlockingState(attempt = 0) {
   const settings = await getSettingsObservingClock();
-  const schedule = FitShieldCore.evaluateSchedule(settings.schedule);
   const tabs = await openTabIds();
-  // One instant for every pass decision in this refresh (rules, alarm, expiry check).
+  // One instant for every time decision: schedule, passes and the next boundary.
   const now = Date.now();
+  const schedule = FitShieldCore.evaluateSchedule(settings.schedule, new Date(now));
   const activePasses = FitShieldCore.activePasses(settings.passes, now, { openTabIds: tabs });
   const catalog = getRuleCatalog(settings);
   const hasActiveSites = catalog.length > 0;
@@ -981,6 +983,26 @@ async function refreshBlockingState(attempt = 0) {
     fsError("Failed to repair the category breakdown", error);
   });
 
+  // Arms the alarms, then redoes the refresh if time overtook it while it ran (a
+  // pass used above expired, or the schedule flipped). At most two redos; after
+  // that an immediate alarm takes over, so this can never loop.
+  const armAlarms = async () => {
+    await syncAlarms({ ...settings, passes: await prunePassesOnChain() }, now);
+
+    const later = Date.now();
+    const overtaken =
+      activePasses.some((pass) => pass.expiresAt <= later) ||
+      FitShieldCore.evaluateSchedule(settings.schedule, new Date(later)).active !== schedule.active;
+
+    if (!overtaken) {
+      return undefined;
+    }
+    if (attempt < 2) {
+      return refreshBlockingState(attempt + 1);
+    }
+    return chrome.alarms.create(SCHEDULE_ALARM, { when: later });
+  };
+
   if (!settings.enabled || !schedule.active || globalPause || !hasActiveSites || !hasBlockingRules) {
     const reason = !settings.enabled
       ? "master switch off"
@@ -996,8 +1018,7 @@ async function refreshBlockingState(attempt = 0) {
     FS_DIAG.lastDecision = `inactive — ${reason}${loadNote()}`;
     fsLog("blocking inactive —", reason);
     await updateDynamicRules([]);
-    await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
-    return;
+    return armAlarms();
   }
 
   // An over-cap batch is rejected whole by the browser, so the rules are cut to
@@ -1050,13 +1071,7 @@ async function refreshBlockingState(attempt = 0) {
     fsError("This browser rejected trailing-dot rule entries; blocking is active without them", error);
   }
 
-  await syncAlarms({ ...settings, passes: await prunePassesOnChain() });
-
-  // A pass that ran out while the rules were installing was left out of them but
-  // is gone from the list the alarm is armed from: redo once, now it has expired.
-  if (attempt < 2 && activePasses.some((pass) => pass.expiresAt <= Date.now())) {
-    return refreshBlockingState(attempt + 1);
-  }
+  return armAlarms();
 }
 
 // Coalesce refreshes that have not started yet. One user action commonly asks
@@ -1139,9 +1154,12 @@ async function getBlockContext(siteKey, options) {
   const site = findSite(settings, siteKey);
   const domain = site ? site.domain || site.match : "";
 
-  const repeat = FitShieldCore.repeatFrictionFor(settings.repeatHistory, domain, settings, Date.now());
+  const friction = FitShieldCore.repeatFrictionFor(settings.repeatHistory, domain, settings, Date.now());
   const baseSeconds = settings.timerSeconds;
-  const timerSeconds = Math.min(FitShieldCore.MAX_TIMER_SECONDS, baseSeconds + repeat.extraSeconds);
+  const timerSeconds = Math.min(FitShieldCore.MAX_TIMER_SECONDS, baseSeconds + friction.extraSeconds);
+  // Report what was actually added: the maximum can swallow some or all of it.
+  const extraSeconds = timerSeconds - baseSeconds;
+  const repeat = { ...friction, repeat: extraSeconds > 0, extraSeconds };
 
   return {
     ok: true,
@@ -2371,11 +2389,27 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   }
 });
 
+// Removes the tab-bound passes whose tab id matches, on the pass chain.
+function dropTabPasses(matches) {
+  return queuePassUpdate(async () => {
+    const { passes } = await chrome.storage.local.get(["passes"]);
+    const list = Array.isArray(passes) ? passes : [];
+    const kept = list.filter((pass) => !pass || !Number.isInteger(pass.tabId) || !matches(pass.tabId));
+
+    if (kept.length !== list.length) {
+      await storageSet({ passes: kept });
+    }
+  }).catch((error) => fsError("Failed to clear tab-scoped passes", error));
+}
+
 chrome.runtime.onStartup.addListener(() => {
   verifyInstalledRules = true;
-  // A browser restart is exactly when stale passes must disappear:
-  // refreshBlockingState re-reads them through activePasses, which drops
-  // anything already expired.
+  // A restart closed every tab, and the new session may reuse the ids (Firefox
+  // does), so every tab-bound pass ends. The refresh waits for that removal;
+  // it drops expired passes itself.
+  const dropped = dropTabPasses(() => true);
+  refreshChain = refreshChain.catch(() => {}).then(() => dropped);
+  refreshPending = false; // a refresh queued before the removal is not enough
   queueRefreshBlockingState().catch((error) => {
     fsError("Failed to refresh blocking state on startup", error);
   });
@@ -2383,14 +2417,7 @@ chrome.runtime.onStartup.addListener(() => {
 
 // Tab-scoped passes end when their tab does.
 chrome.tabs.onRemoved.addListener((tabId) => {
-  queuePassUpdate(async () => {
-    const { passes } = await chrome.storage.local.get(["passes"]);
-    const list = Array.isArray(passes) ? passes : [];
-
-    if (list.some((pass) => pass && pass.tabId === tabId)) {
-      await storageSet({ passes: list.filter((pass) => !pass || pass.tabId !== tabId) });
-    }
-  }).catch((error) => fsError("Failed to clear tab-scoped passes", error));
+  dropTabPasses((id) => id === tabId);
 });
 
 // Keys whose change requires the rule set to be rebuilt. Adding one that is not
