@@ -562,7 +562,13 @@ class MainActivity : AppCompatActivity() {
                     if (limitKeysSeen) {
                         PassLimitChange.apply(prefs, editor, accepted[PassLimitChange.KEY_LIMIT], accepted[PassLimitChange.KEY_COOLDOWN], System.currentTimeMillis())
                     }
-                    accepted.forEach { (k, v) -> if (k !in PassLimitChange.LIMIT_KEYS) editor.putString(k, v) }
+                    accepted.forEach { (k, v) ->
+                        if (k in PassLimitChange.LIMIT_KEYS) return@forEach
+                        if (k != "legacy") editor.putString(k, v)
+                        // `legacy` holds preserved data: the file adds to it, never replaces it.
+                        else SettingsJson.mergeLegacy(runCatching { prefs.getString(k, null) }, v)
+                            ?.let { editor.putString(k, it) }
+                    }
                     plan.forced.forEach { (k, v) -> editor.putString(k, v) }
                     // commit(): the success claim below is only true if it reached disk.
                     val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
