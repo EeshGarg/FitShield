@@ -159,6 +159,16 @@ async function hostAccess(origin = "<all_urls>") {
   }
 }
 
+// The grant may name "www.".
+async function typedHostAccess(input, host) {
+  const access = await hostAccess(`https://${host}/*`);
+  let typed;
+  try {
+    typed = toUrlFilterHost(new URL(input.includes("://") ? input : `https://${input}`).hostname.replace(/\.$/, ""));
+  } catch {}
+  return !access && typed === `www.${host}` ? hostAccess(`https://${typed}/*`) : access;
+}
+
 // Appended to the diagnostics decision when a catalog file could not be read, so
 // a partial catalog is never reported as a complete one.
 function loadNote() {
@@ -2254,7 +2264,7 @@ async function getDiagnostics(testDomain) {
             ...explainHost(settings, host, {
               now: Date.now(),
               // "On specific sites" may still cover this one.
-              hostAccess: access === false ? await hostAccess(`https://${toUrlFilterHost(host)}/*`) : access,
+              hostAccess: access === false ? await typedHostAccess(domain, toUrlFilterHost(host)) : access,
               tabs: await openTabIds(),
               schedule: FitShieldCore.evaluateSchedule(settings.schedule)
             })
