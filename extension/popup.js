@@ -1414,6 +1414,14 @@ function tOr(key, fallback, subs) {
 // is exported by the engine as FitShieldCore.MAX_CUSTOM_SITES.
 let quickAddBusy = false;
 
+// Clears the field only while it still holds what was submitted: anything typed
+// while the add was in flight is the user's next entry.
+function clearQuickAddIfUnchanged(submitted) {
+  if (quickAddInput.value.trim() === submitted) {
+    quickAddInput.value = "";
+  }
+}
+
 async function quickAddSite() {
   if (quickAddBusy) {
     return;
@@ -1436,6 +1444,7 @@ async function quickAddSite() {
   quickAddInput.removeAttribute("aria-invalid");
   quickAddBusy = true;
   quickAddButton.disabled = true;
+  const submitted = quickAddInput.value.trim();
 
   try {
     const stored = await chrome.storage.local.get(["customSitesEnabled"]);
@@ -1447,7 +1456,7 @@ async function quickAddSite() {
     if (!reply || !reply.ok) {
       const error = reply && reply.error;
       const cap = String(FitShieldCore.MAX_CUSTOM_SITES);
-      if (error === "public-suffix" || error === "invalid-domain") {
+      if ((error === "public-suffix" || error === "invalid-domain") && quickAddInput.value.trim() === submitted) {
         quickAddInput.setAttribute("aria-invalid", "true");
       }
       showQuickAddResult(
@@ -1472,7 +1481,7 @@ async function quickAddSite() {
     } catch (error) {
       console.error("Failed to turn Custom sites on:", error);
       if (!wasEnabled) {
-        quickAddInput.value = "";
+        clearQuickAddIfUnchanged(submitted);
         showQuickAddResult(
           tOr(
             "quickAddEnableFailed",
@@ -1487,7 +1496,7 @@ async function quickAddSite() {
       await loadState();
     }
     customSitesEnabledInput.checked = true;
-    quickAddInput.value = "";
+    clearQuickAddIfUnchanged(submitted);
 
     let message;
     // "so it is blocked" cannot be promised without access to all websites.

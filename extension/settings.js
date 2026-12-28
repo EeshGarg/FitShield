@@ -399,20 +399,10 @@ function setRangeDisplay(range, valueNode, value) {
   range.setAttribute("aria-valuetext", rendered.replace(/\s+/g, " ").trim());
 }
 
-// This page used to carry a SECOND schedule control: a start/end pair in
-// Blocking Options, projected from the canonical `schedule` object, with a
-// summary sentence, a time formatter, a flat-expressibility flag, an enable/
-// disable rule and a save path of its own. Two editable controls for one setting
-// is what finding F007 was, so the pair was deleted from settings.html and every
-// function that existed only to drive it has gone with it. What was left after
-// the markup went was unreachable by construction — each lookup returned null,
-// so each guard returned early — which is worse than wrong: it reads like a
-// feature.
-//
-// The schedule is now owned entirely by the presets + per-window editor in the
-// "When FitShield is on" section (#schedulePresets / #scheduleWindows /
-// #scheduleAdvanced), built by preferences.js. The popup keeps its own
-// at-a-glance pair on purpose; that is a different surface, in popup.js.
+// This page has one schedule editor: the presets and per-window rows in "When
+// FitShield is on", built by preferences.js. Do not add a second start/end pair
+// here (finding F007: two editable controls for one setting). The popup's
+// at-a-glance pair is a different surface, in popup.js.
 
 // One normalizer for the whole product: FitShieldCore.normalizeCustomSites, which
 // the worker and every import path also use. The local copy this replaces was
@@ -533,22 +523,47 @@ function createSiteRow(site, category) {
   return row;
 }
 
-// Build rows only for a list the user can actually see.
-//
-// The curated blocklist is 2,505 sites and createSiteRow() makes eight elements
-// plus two text nodes each, so rendering both curated lists unconditionally built
-// roughly 20,000 elements and 5,000 text nodes — straight into two containers
-// that the next three lines of renderBlocklist() set `hidden`, because both
-// lists start collapsed. And it did it again on every saveSettings() round trip:
-// every bucket toggle, every friction-slider release, every per-site checkbox,
-// every custom-site add or remove.
-//
-// Nothing outside the container reads those rows: the count labels come from the
-// unfiltered arrays, the "matched N" notice from the filtered lengths, and the
-// per-site `change` handlers rebuild from latestBlockState rather than from the
-// DOM. Every path that can expand a list (the toggle buttons, and
-// applyBlocklistSearch, which force-expands all three) re-renders afterwards, so
-// the rows are built the moment they become visible.
+// Build rows only for a list the user can actually see: the curated lists are
+// thousands of sites (eight elements each), they start collapsed, and every save
+// redraws them. Nothing outside the container reads the rows, and every path that
+// expands a list re-renders afterwards.
+
+// A redraw replaces the row holding keyboard focus: remember it by list, kind
+// and site key, so its new copy (or a neighbouring row's) takes focus back.
+const SITE_CONTROLS = { toggle: ["input", "key"], remove: ["button", "removeDomain"] };
+
+function siteControls(list, kind) {
+  const [tag, field] = SITE_CONTROLS[kind];
+  return Array.from(list.querySelectorAll(tag), (node) => [node.dataset[field], node]);
+}
+
+function focusedSiteControl(node) {
+  const lists = [[deliveryList, toggleDeliveryListButton], [fastFoodList, toggleFastFoodListButton], [customSiteList, customSiteInput]];
+
+  for (const [list, fallback] of lists) {
+    for (const kind in SITE_CONTROLS) {
+      const rows = siteControls(list, kind);
+      const at = rows.findIndex((row) => row[1] === node);
+
+      if (at !== -1) {
+        // Itself first, then the rows after it, then the rows before it.
+        const keys = [...rows.slice(at), ...rows.slice(0, at).reverse()].map((row) => row[0]);
+        return { list, fallback, kind, keys };
+      }
+    }
+  }
+
+  return null;
+}
+
+function restoreSiteFocus(held) {
+  if (held) {
+    const rows = new Map(held.list.hidden ? [] : siteControls(held.list, held.kind));
+    const key = held.keys.find((candidate) => rows.has(candidate));
+    (rows.get(key) || held.fallback).focus();
+  }
+}
+
 function renderSiteList(container, sites, category, emptyMessage, expanded) {
   container.replaceChildren();
 
@@ -741,6 +756,8 @@ function renderBlocklist(state) {
   fastFoodCount.textContent = t("fastFoodSitesEnabledCount", [String(fastFoodEnabledCount), String(fastFoodSites.length)])
     + searchMatchSuffix(filteredFastFoodSites.length);
 
+  const heldFocus = focusedSiteControl(document.activeElement);
+
   renderSiteList(deliveryList, filteredDeliverySites, "delivery", t("emptyDeliverySearch"), expandedSiteLists.delivery);
   renderSiteList(fastFoodList, filteredFastFoodSites, "fastfood", t("emptyFastFoodSearch"), expandedSiteLists.fastfood);
   renderCustomSites(filteredCustomSites);
@@ -751,6 +768,7 @@ function renderBlocklist(state) {
   updateListToggle(toggleDeliveryListButton, "delivery");
   updateListToggle(toggleFastFoodListButton, "fastfood");
   updateListToggle(toggleCustomListButton, "custom", t("showUrlsButton"), t("hideUrlsButton"));
+  restoreSiteFocus(heldFocus);
 
   if (currentSearch) {
     const matchCount = filteredDeliverySites.length + filteredFastFoodSites.length + filteredCustomSites.length;
@@ -1193,6 +1211,7 @@ addCustomSiteButton.addEventListener("click", async () => {
 
   addingCustomSite = true;
   addCustomSiteButton.disabled = true;
+  const submitted = customSiteInput.value.trim();
 
   try {
     let reply = null;
@@ -1207,7 +1226,10 @@ addCustomSiteButton.addEventListener("click", async () => {
       if (latestBlockState) {
         renderBlocklist({ ...latestBlockState, customSites: reply.customSites });
       }
-      customSiteInput.value = "";
+      // Anything typed while the add was in flight is the user's next entry.
+      if (customSiteInput.value.trim() === submitted) {
+        customSiteInput.value = "";
+      }
       setNotice(t(reply.existed ? "alreadyOnBlocklist" : "addedToBlocklist", [domain]));
     } else if (reply && reply.error === "limit") {
       const cap = String(core.MAX_CUSTOM_SITES);
@@ -2597,6 +2619,7 @@ function confirmAction(message) {
     // close; it used to land on <body>, so a keyboard user was returned to the
     // top of a 130-control page having lost their place entirely.
     const opener = document.activeElement;
+    const openerRow = focusedSiteControl(opener);
 
     // Open on the SAFE choice. This focused the destructive button, so the
     // Enter or Space that opened the dialog could confirm it on key repeat —
@@ -2612,7 +2635,9 @@ function confirmAction(message) {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("focusin", onFocusIn);
 
-      if (opener && typeof opener.focus === "function") {
+      if (openerRow && opener.isConnected === false) {
+        restoreSiteFocus(openerRow);
+      } else if (opener && typeof opener.focus === "function") {
         opener.focus();
       }
 
