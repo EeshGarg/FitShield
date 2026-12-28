@@ -608,6 +608,9 @@
   "importExpired": {
     "message": "Nid yw'r ffeil ar agor bellach. Dewiswch hi eto i adfer."
   },
+  "exportExpired": {
+    "message": "Ailgychwynnodd FitShield cyn bod modd cadw'r copi wrth gefn wedi'i amgryptio, felly ni ysgrifennwyd dim. Allforiwch eto."
+  },
   "quickAddEnabledCategory": {
     "message": "Ychwanegwyd $1, a throwyd safleoedd personol ymlaen i'w rwystro."
   },

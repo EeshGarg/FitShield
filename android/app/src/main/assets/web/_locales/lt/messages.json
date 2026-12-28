@@ -605,6 +605,9 @@
   "importExpired": {
     "message": "Failas nebėra atidarytas. Norėdami atkurti, pasirinkite jį dar kartą."
   },
+  "exportExpired": {
+    "message": "FitShield buvo paleista iš naujo, kol užšifruota atsarginė kopija dar nebuvo išsaugota, todėl niekas neįrašyta. Eksportuokite dar kartą."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 pridėtas ir įjungtos pasirinktinės svetainės, kad jis būtų blokuojamas."
   },

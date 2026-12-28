@@ -608,6 +608,9 @@
   "importExpired": {
     "message": "Tiedosto ei ole enää avoinna. Palauta valitsemalla se uudelleen."
   },
+  "exportExpired": {
+    "message": "FitShield käynnistyi uudelleen ennen kuin salattu varmuuskopio ehdittiin tallentaa, joten mitään ei kirjoitettu. Vie uudelleen."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 lisättiin ja Omat sivustot otettiin käyttöön, jotta se estetään."
   },

@@ -608,6 +608,9 @@
   "importExpired": {
     "message": "Plik nie jest już otwarty. Wybierz go ponownie, aby przywrócić."
   },
+  "exportExpired": {
+    "message": "FitShield uruchomił się ponownie, zanim udało się zapisać zaszyfrowaną kopię zapasową, więc nic nie zostało zapisane. Wyeksportuj ponownie."
+  },
   "quickAddEnabledCategory": {
     "message": "Dodano $1 i włączono Własne witryny, aby witryna była blokowana."
   },

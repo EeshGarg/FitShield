@@ -857,6 +857,9 @@
   "importExpired": {
     "message": "Hindi na nakabukas ang file. Piliin itong muli para maibalik."
   },
+  "exportExpired": {
+    "message": "Nag-restart ang FitShield bago na-save ang naka-encrypt na backup, kaya walang naisulat. Mag-export muli."
+  },
   "quickAddEnabledCategory": {
     "message": "Naidagdag ang $1, at in-on ang Mga custom na site para ma-block ito."
   },

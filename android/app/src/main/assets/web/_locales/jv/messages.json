@@ -824,6 +824,9 @@
   "importExpired": {
     "message": "Berkas wis ora kabuka maneh. Pilih maneh kanggo mulihake."
   },
+  "exportExpired": {
+    "message": "FitShield diwiwiti maneh sadurunge serep sing dienkripsi bisa disimpen, mula ora ana sing ditulis. Ekspor maneh."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 wis ditambahake, lan Situs Khusus diaktifake supaya diblokir."
   },

@@ -608,6 +608,9 @@
   "importExpired": {
     "message": "Datoteka više nije otvorena. Ponovno je odaberite za vraćanje."
   },
+  "exportExpired": {
+    "message": "FitShield se ponovno pokrenuo prije nego što se šifrirana sigurnosna kopija mogla spremiti, pa ništa nije zapisano. Ponovno izvezite."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 je dodan i prilagođene stranice su uključene kako bi bio blokiran."
   },
