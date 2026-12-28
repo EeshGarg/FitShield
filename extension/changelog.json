@@ -9,7 +9,7 @@
         "A damaged value in a backup file no longer overwrites the setting you have. FitShield keeps yours and says some settings were damaged, and a file with nothing usable changes nothing.",
         "The 61st custom alternative is refused with a clear message instead of disappearing.",
         "A saved custom site that is a whole domain ending, such as co.uk, is kept and marked as not blocked instead of being erased. More country domain endings, such as com.zm, are no longer accepted.",
-        "Favourites and settings saved from two open pages no longer overwrite each other.",
+        "Favorites and settings saved from two open pages no longer overwrite each other.",
         "Updating keeps every custom site you saved: any this version refuses are kept aside in your profile instead of being deleted. A change made while the update runs is no longer undone.",
         "Custom sites that differ only by \".\" and \"-\" are now told apart, and meal costs up to 10,000,000 are kept, including rial amounts.",
         "Block page: going Back while a pass is being granted no longer sends you to the site, and a daily pass limit stays in force when you return to the page.",
