@@ -872,6 +872,9 @@
   "warningTriggeredByPrefix": {
     "message": "Você abriu"
   },
+  "importExpired": {
+    "message": "O arquivo não está mais aberto. Escolha-o novamente para restaurar."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 foi adicionado e os sites personalizados foram ativados para que ele seja bloqueado."
   },

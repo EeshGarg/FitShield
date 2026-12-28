@@ -866,6 +866,9 @@
   "catLabelRestaurantSoftware": {
     "message": "રેસ્ટોરન્ટ સૉફ્ટવેર"
   },
+  "importExpired": {
+    "message": "ફાઇલ હવે ખુલ્લી નથી. પુનઃસ્થાપિત કરવા માટે તેને ફરીથી પસંદ કરો."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ઉમેરવામાં આવ્યું અને તેને અવરોધિત કરવા માટે કસ્ટમ સાઇટ્સ ચાલુ કરવામાં આવી."
   },

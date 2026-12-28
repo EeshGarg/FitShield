@@ -878,6 +878,9 @@
   "catLabelRecipe": {
     "message": "Rezepte"
   },
+  "importExpired": {
+    "message": "Die Datei ist nicht mehr geöffnet. Wähle sie erneut aus, um sie wiederherzustellen."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 wurde hinzugefügt und „Eigene Seiten“ wurde eingeschaltet, damit es gesperrt wird."
   },

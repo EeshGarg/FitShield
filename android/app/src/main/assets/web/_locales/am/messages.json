@@ -851,6 +851,9 @@
   "catLabelRestaurantSoftware": {
     "message": "የምግብ ቤት ሶፍትዌር"
   },
+  "importExpired": {
+    "message": "ፋይሉ ከእንግዲህ ክፍት አይደለም። ወደነበረበት ለመመለስ እንደገና ይምረጡት።"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ ጣቢያዎች ተከፍተዋል።"
   },

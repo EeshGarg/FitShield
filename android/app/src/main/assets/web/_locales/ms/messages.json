@@ -863,6 +863,9 @@
   "catLabelVenueOrdering": {
     "message": "Pesan dari tempat duduk"
   },
+  "importExpired": {
+    "message": "Fail ini tidak lagi dibuka. Pilihnya semula untuk memulihkan."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 telah ditambah, dan Tapak Tersuai dihidupkan supaya ia disekat."
   },

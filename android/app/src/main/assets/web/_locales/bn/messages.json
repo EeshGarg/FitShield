@@ -863,6 +863,9 @@
   "catLabelRestaurantSoftware": {
     "message": "রেস্তোরাঁ সফটওয়্যার"
   },
+  "importExpired": {
+    "message": "ফাইলটি আর খোলা নেই। পুনরুদ্ধার করতে এটি আবার বেছে নিন।"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 যোগ করা হয়েছে এবং ব্লক করার জন্য কাস্টম সাইট চালু করা হয়েছে।"
   },

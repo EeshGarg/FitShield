@@ -545,6 +545,9 @@
   "catLabelVenueOrdering": {
     "message": "Заказ на месте"
   },
+  "importExpired": {
+    "message": "Файл больше не открыт. Выберите его снова, чтобы восстановить."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 добавлен, а «Свои сайты» включены, чтобы он блокировался."
   },

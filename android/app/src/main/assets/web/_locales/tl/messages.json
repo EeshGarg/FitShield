@@ -854,6 +854,9 @@
   "catLabelVenueOrdering": {
     "message": "Pag-order sa upuan"
   },
+  "importExpired": {
+    "message": "Hindi na nakabukas ang file. Piliin itong muli para maibalik."
+  },
   "quickAddEnabledCategory": {
     "message": "Naidagdag ang $1, at in-on ang Mga custom na site para ma-block ito."
   },

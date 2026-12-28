@@ -821,6 +821,9 @@
   "catLabelRecipe": {
     "message": "Resep"
   },
+  "importExpired": {
+    "message": "Berkas wis ora kabuka maneh. Pilih maneh kanggo mulihake."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 wis ditambahake, lan Situs Khusus diaktifake supaya diblokir."
   },

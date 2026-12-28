@@ -602,6 +602,9 @@
   "catLabelVenueOrdering": {
     "message": "Pasūtīšana uz vietas"
   },
+  "importExpired": {
+    "message": "Fails vairs nav atvērts. Lai atjaunotu, izvēlieties to vēlreiz."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 tika pievienots, un pielāgotās vietnes tika ieslēgtas, lai tas tiktu bloķēts."
   },

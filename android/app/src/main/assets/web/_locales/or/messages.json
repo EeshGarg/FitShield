@@ -776,6 +776,9 @@
   "catLabelRestaurantSoftware": {
     "message": "ରେଷ୍ଟୁରାଣ୍ଟ ସଫ୍ଟୱେୟାର"
   },
+  "importExpired": {
+    "message": "ଫାଇଲ୍ ଆଉ ଖୋଲା ନାହିଁ। ପୁନରୁଦ୍ଧାର କରିବାକୁ ଏହାକୁ ପୁଣି ବାଛନ୍ତୁ।"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ଯୋଡାଗଲା, ଏବଂ ଏହାକୁ ବ୍ଲକ୍ କରିବାକୁ କଷ୍ଟମ୍ ସାଇଟ୍ ଚାଲୁ କରାଗଲା।"
   },

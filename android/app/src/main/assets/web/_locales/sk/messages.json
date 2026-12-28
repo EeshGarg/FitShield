@@ -605,6 +605,9 @@
   "catLabelVenueOrdering": {
     "message": "Objednávka na mieste"
   },
+  "importExpired": {
+    "message": "Súbor už nie je otvorený. Ak ho chcete obnoviť, vyberte ho znova."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 bolo pridané a Vlastné weby boli zapnuté, aby bolo blokované."
   },

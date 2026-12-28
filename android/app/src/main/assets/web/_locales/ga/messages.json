@@ -605,6 +605,9 @@
   "warningTriggeredByPrefix": {
     "message": "D'oscail tú"
   },
+  "importExpired": {
+    "message": "Níl an comhad oscailte a thuilleadh. Roghnaigh arís é chun é a aischur."
+  },
   "quickAddEnabledCategory": {
     "message": "Cuireadh $1 leis, agus cuireadh suíomhanna saincheaptha ar siúl le go mbeidh sé blocáilte."
   },

@@ -866,6 +866,9 @@
   "catLabelVenueOrdering": {
     "message": "Đặt món tại chỗ ngồi"
   },
+  "importExpired": {
+    "message": "Tệp không còn được mở. Hãy chọn lại tệp để khôi phục."
+  },
   "quickAddEnabledCategory": {
     "message": "Đã thêm $1 và bật trang web tùy chỉnh để trang này bị chặn."
   },

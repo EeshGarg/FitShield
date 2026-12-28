@@ -818,6 +818,9 @@
   "catLabelRestaurantGroup": {
     "message": "د رستورانتونو ډله"
   },
+  "importExpired": {
+    "message": "فایل نور خلاص نه دی. د بیرته راوړلو لپاره یې بیا وټاکئ."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 اضافه شو او دودیز سایټونه فعال شول څو بلاک شي."
   },

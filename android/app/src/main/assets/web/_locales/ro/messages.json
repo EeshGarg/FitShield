@@ -605,6 +605,9 @@
   "catLabelVenueOrdering": {
     "message": "Comandă la fața locului"
   },
+  "importExpired": {
+    "message": "Fișierul nu mai este deschis. Alege-l din nou pentru a restaura."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 a fost adăugat, iar site-urile personalizate au fost activate pentru ca site-ul să fie blocat."
   },

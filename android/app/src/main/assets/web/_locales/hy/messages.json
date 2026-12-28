@@ -863,6 +863,9 @@
   "catLabelVenueOrdering": {
     "message": "Տեղում պատվիրում"
   },
+  "importExpired": {
+    "message": "Ֆայլն այլևս բաց չէ։ Վերականգնելու համար ընտրեք այն կրկին։"
+  },
   "quickAddEnabledCategory": {
     "message": "$1-ը ավելացվեց, և «Հատուկ կայքեր»-ը միացվեց, որպեսզի այն արգելափակվի։"
   },

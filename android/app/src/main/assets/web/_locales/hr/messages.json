@@ -605,6 +605,9 @@
   "catLabelVenueOrdering": {
     "message": "Narudžba na licu mjesta"
   },
+  "importExpired": {
+    "message": "Datoteka više nije otvorena. Ponovno je odaberite za vraćanje."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 je dodan i prilagođene stranice su uključene kako bi bio blokiran."
   },

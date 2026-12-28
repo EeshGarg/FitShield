@@ -605,6 +605,9 @@
   "catLabelVenueOrdering": {
     "message": "Zamówienie na miejscu"
   },
+  "importExpired": {
+    "message": "Plik nie jest już otwarty. Wybierz go ponownie, aby przywrócić."
+  },
   "quickAddEnabledCategory": {
     "message": "Dodano $1 i włączono Własne witryny, aby witryna była blokowana."
   },
