@@ -1111,5 +1111,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” termasuk dalam entri tersimpan yang terlalu luas untuk disekat, jadi ia akan dibuka seperti biasa."
+  },
+  "customAltLimitReached": {
+    "message": "Anda telah mencapai had $1 alternatif tersuai. Alih keluar satu untuk menambah yang lain."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sesetengah tetapan dalam fail ini rosak, jadi tetapan semasa anda dikekalkan untuk tetapan tersebut."
+  },
+  "importNothingRestored": {
+    "message": "Tiada apa-apa dalam fail ini dapat dipulihkan, jadi tetapan semasa anda tidak diubah."
   }
 }

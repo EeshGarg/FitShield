@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "Mae “$1” yn dod o dan gofnod wedi'i gadw sy'n rhy eang i'w flocio, felly byddai'n agor yn arferol."
+  },
+  "customAltLimitReached": {
+    "message": "Rydych wedi cyrraedd y terfyn o $1 dewis amgen personol. Tynnwch un i ychwanegu un arall."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Roedd rhai gosodiadau yn y ffeil hon wedi'u difrodi, felly cadwyd eich gosodiadau presennol ar gyfer y rheini."
+  },
+  "importNothingRestored": {
+    "message": "Nid oedd modd adfer dim o'r ffeil hon, felly ni newidiwyd eich gosodiadau presennol."
   }
 }

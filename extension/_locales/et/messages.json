@@ -850,5 +850,14 @@
   },
   "diagReasonTooBroad": {
     "message": "„$1“ kuulub salvestatud kirje alla, mis on blokeerimiseks liiga lai, seega avaneks see tavapäraselt."
+  },
+  "customAltLimitReached": {
+    "message": "Olete jõudnud kohandatud alternatiivide piirmäärani ($1). Eemaldage üks, et lisada uus."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Mõned selle faili seaded olid rikutud, seega jäid nende puhul alles teie praegused seaded."
+  },
+  "importNothingRestored": {
+    "message": "Sellest failist ei õnnestunud midagi taastada, seega teie praeguseid seadeid ei muudetud."
   }
 }

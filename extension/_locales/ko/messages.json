@@ -928,5 +928,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1”은(는) 범위가 너무 넓어 차단할 수 없는 저장 항목에 해당하므로 정상적으로 열립니다."
+  },
+  "customAltLimitReached": {
+    "message": "사용자 지정 대안 한도($1개)에 도달했습니다. 다른 대안을 추가하려면 하나를 삭제하세요."
+  },
+  "importNotCarriedDamaged": {
+    "message": "이 파일의 일부 설정이 손상되어 해당 항목은 현재 설정을 그대로 유지했습니다."
+  },
+  "importNothingRestored": {
+    "message": "이 파일에서 복원할 수 있는 항목이 없어 현재 설정은 변경되지 않았습니다."
   }
 }

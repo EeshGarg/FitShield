@@ -850,5 +850,14 @@
   },
   "diagReasonTooBroad": {
     "message": "„$1“ ietilpst saglabātā ierakstā, kas ir pārāk plašs, lai to bloķētu, tāpēc tas atvērtos kā parasti."
+  },
+  "customAltLimitReached": {
+    "message": "Jūs esat sasniedzis $1 pielāgoto alternatīvu ierobežojumu. Noņemiet vienu, lai pievienotu citu."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Daži šī faila iestatījumi bija bojāti, tāpēc tiem tika saglabāti jūsu pašreizējie iestatījumi."
+  },
+  "importNothingRestored": {
+    "message": "No šī faila neko neizdevās atjaunot, tāpēc jūsu pašreizējie iestatījumi netika mainīti."
   }
 }

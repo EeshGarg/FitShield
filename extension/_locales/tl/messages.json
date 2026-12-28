@@ -1099,5 +1099,14 @@
   },
   "diagReasonTooBroad": {
     "message": "Sakop ang “$1” ng isang naka-save na entry na masyadong malawak para i-block, kaya magbubukas ito nang normal."
+  },
+  "customAltLimitReached": {
+    "message": "Naabot mo na ang limitasyong $1 custom na alternatibo. Mag-alis ng isa para makapagdagdag ng iba."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sira ang ilang setting sa file na ito, kaya pinanatili ang kasalukuyan mong mga setting para sa mga iyon."
+  },
+  "importNothingRestored": {
+    "message": "Walang maibalik mula sa file na ito, kaya hindi binago ang kasalukuyan mong mga setting."
   }
 }

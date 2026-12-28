@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” hyn nën një zë të ruajtur që është shumë i gjerë për t'u bllokuar, kështu që do të hapej normalisht."
+  },
+  "customAltLimitReached": {
+    "message": "Keni arritur kufirin prej $1 alternativash të personalizuara. Hiqni një për të shtuar një tjetër."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Disa cilësime në këtë skedar ishin të dëmtuara, prandaj për to u mbajtën cilësimet tuaja aktuale."
+  },
+  "importNothingRestored": {
+    "message": "Asgjë në këtë skedar nuk mund të rikthehej, prandaj cilësimet tuaja aktuale nuk u ndryshuan."
   }
 }

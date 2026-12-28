@@ -925,5 +925,14 @@
   },
   "diagReasonTooBroad": {
     "message": "«$1» está incluido en una entrada guardada demasiado amplia para bloquearla, así que se abriría con normalidad."
+  },
+  "customAltLimitReached": {
+    "message": "Has alcanzado el límite de $1 alternativas personalizadas. Elimina una para añadir otra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Algunos ajustes de este archivo estaban dañados, así que se han conservado los que tienes ahora."
+  },
+  "importNothingRestored": {
+    "message": "No se ha podido restaurar nada de este archivo, así que no se han cambiado tus ajustes actuales."
   }
 }

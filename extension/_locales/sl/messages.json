@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "»$1« spada pod shranjen vnos, ki je preširok za blokiranje, zato bi se odprl običajno."
+  },
+  "customAltLimitReached": {
+    "message": "Dosegli ste omejitev $1 alternativ po meri. Odstranite eno, če želite dodati drugo."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Nekatere nastavitve v tej datoteki so bile poškodovane, zato so zanje ostale vaše trenutne nastavitve."
+  },
+  "importNothingRestored": {
+    "message": "Iz te datoteke ni bilo mogoče ničesar obnoviti, zato vaše trenutne nastavitve niso bile spremenjene."
   }
 }

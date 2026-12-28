@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” taqa' taħt daħla ssejvjata li hija wiesgħa wisq biex tiġi mblukkata, għalhekk tinfetaħ normalment."
+  },
+  "customAltLimitReached": {
+    "message": "Laħaqt il-limitu ta' $1 alternattivi personalizzati. Neħħi waħda biex iżżid oħra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Xi partijiet mill-issettjar f'dan il-fajl kienu bil-ħsara, għalhekk l-issettjar attwali tiegħek inżamm għal dawk il-partijiet."
+  },
+  "importNothingRestored": {
+    "message": "Xejn minn dan il-fajl ma seta' jiġi rrestawrat, għalhekk l-issettjar attwali tiegħek ma nbidilx."
   }
 }

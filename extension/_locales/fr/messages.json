@@ -916,5 +916,14 @@
   },
   "diagReasonTooBroad": {
     "message": "« $1 » relève d'une entrée enregistrée trop large pour être bloquée, donc il s'ouvrirait normalement."
+  },
+  "customAltLimitReached": {
+    "message": "Vous avez atteint la limite de $1 alternatives personnalisées. Supprimez-en une pour en ajouter une autre."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Certains paramètres de ce fichier étaient endommagés ; vos paramètres actuels ont donc été conservés pour ceux-là."
+  },
+  "importNothingRestored": {
+    "message": "Rien dans ce fichier n’a pu être restauré ; vos paramètres actuels n’ont donc pas été modifiés."
   }
 }

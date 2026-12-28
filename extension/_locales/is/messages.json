@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "„$1“ fellur undir vistaða færslu sem er of víðtæk til að loka á, svo það myndi opnast venjulega."
+  },
+  "customAltLimitReached": {
+    "message": "Þú hefur náð hámarkinu, $1 sérsniðnum valkostum. Fjarlægðu einn til að bæta öðrum við."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sumar stillingar í þessari skrá voru skemmdar, svo núverandi stillingum þínum var haldið fyrir þær."
+  },
+  "importNothingRestored": {
+    "message": "Ekkert í þessari skrá var hægt að endurheimta, svo núverandi stillingum þínum var ekki breytt."
   }
 }

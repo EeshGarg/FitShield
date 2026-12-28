@@ -850,5 +850,14 @@
   },
   "diagReasonTooBroad": {
     "message": "„$1” egy olyan mentett bejegyzés alá tartozik, amely túl tág a blokkoláshoz, ezért normálisan megnyílna."
+  },
+  "customAltLimitReached": {
+    "message": "Elérte az egyéni alternatívák $1 darabos korlátját. Távolítson el egyet, hogy újat adhasson hozzá."
+  },
+  "importNotCarriedDamaged": {
+    "message": "A fájl egyes beállításai sérültek voltak, ezért azoknál a jelenlegi beállításai maradtak meg."
+  },
+  "importNothingRestored": {
+    "message": "Ebből a fájlból semmit sem sikerült visszaállítani, ezért a jelenlegi beállításai nem változtak."
   }
 }

@@ -853,5 +853,14 @@
   },
   "diagReasonTooBroad": {
     "message": "«$1» hører inn under en lagret oppføring som er for bred til å blokkeres, så den ville åpnet seg som vanlig."
+  },
+  "customAltLimitReached": {
+    "message": "Du har nådd grensen på $1 egne alternativer. Fjern ett for å legge til et annet."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Noen innstillinger i denne filen var skadet, så de nåværende innstillingene dine ble beholdt for dem."
+  },
+  "importNothingRestored": {
+    "message": "Ingenting i denne filen kunne gjenopprettes, så de nåværende innstillingene dine ble ikke endret."
   }
 }

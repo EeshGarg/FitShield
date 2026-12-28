@@ -1063,5 +1063,14 @@
   },
   "diagReasonTooBroad": {
     "message": "“$1” asup kana éntri nu disimpen anu lega teuing pikeun dipeungpeuk, jadi bakal muka normal."
+  },
+  "customAltLimitReached": {
+    "message": "Anjeun geus ngahontal wates $1 alternatif khusus. Pupus hiji pikeun nambahan nu séjén."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sababaraha setélan dina berkas ieu ruksak, janten setélan anjeun ayeuna dipertahankeun pikeun éta."
+  },
+  "importNothingRestored": {
+    "message": "Teu aya nu tiasa dipulihkeun tina berkas ieu, janten setélan anjeun ayeuna teu dirobih."
   }
 }
