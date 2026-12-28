@@ -1102,5 +1102,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Jendela $1: waktu selesai"
+  },
+  "customSiteTooBroad": {
+    "message": "Terlalu luas, tidak diblokir. Ini adalah akhiran domain utuh; hapus dan tambahkan situs tertentu."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” termasuk dalam entri tersimpan yang terlalu luas untuk diblokir, jadi situs itu akan terbuka seperti biasa."
   }
 }

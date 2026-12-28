@@ -844,5 +844,11 @@
   },
   "scheduleWindowEnd": {
     "message": "$1. időablak: befejezési idő"
+  },
+  "customSiteTooBroad": {
+    "message": "Túl tág, nincs blokkolva. Ez egy teljes tartományvégződés; távolítsd el, és adj hozzá egy konkrét webhelyet."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1” egy olyan mentett bejegyzés alá tartozik, amely túl tág a blokkoláshoz, ezért normálisan megnyílna."
   }
 }

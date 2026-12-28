@@ -1117,5 +1117,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Zeitfenster $1: Endzeit"
+  },
+  "customSiteTooBroad": {
+    "message": "Zu weit gefasst, nicht blockiert. Das ist eine ganze Domain-Endung; entferne sie und füge eine bestimmte Website hinzu."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ fällt unter einen gespeicherten Eintrag, der zu weit gefasst ist, um blockiert zu werden, daher würde die Seite normal geöffnet."
   }
 }

@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Gluggi $1: lokatími"
+  },
+  "customSiteTooBroad": {
+    "message": "Of víðtækt, ekki lokað. Þetta er heil lénsending; fjarlægðu hana og bættu við tilteknum vef."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ fellur undir vistaða færslu sem er of víðtæk til að loka á, svo það myndi opnast venjulega."
   }
 }

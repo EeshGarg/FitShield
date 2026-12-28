@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Aikaikkuna $1: päättymisaika"
+  },
+  "customSiteTooBroad": {
+    "message": "Liian laaja, ei estetty. Tämä on kokonainen verkkotunnuksen pääte; poista se ja lisää tietty sivusto."
+  },
+  "diagReasonTooBroad": {
+    "message": "”$1” kuuluu tallennetun merkinnän alle, joka on liian laaja estettäväksi, joten se avautuisi normaalisti."
   }
 }

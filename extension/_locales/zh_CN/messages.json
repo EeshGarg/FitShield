@@ -928,5 +928,11 @@
   },
   "scheduleWindowEnd": {
     "message": "时段 $1：结束时间"
+  },
+  "customSiteTooBroad": {
+    "message": "范围过大，未拦截。这是整个域名后缀；请移除它并添加具体的网站。"
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1”属于某个已保存但范围过大、无法拦截的条目，因此会正常打开。"
   }
 }

@@ -1093,5 +1093,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Window $1: oras ng pagtatapos"
+  },
+  "customSiteTooBroad": {
+    "message": "Masyadong malawak, hindi na-block. Buong dulo ng domain ito; alisin ito at magdagdag ng partikular na site."
+  },
+  "diagReasonTooBroad": {
+    "message": "Sakop ang “$1” ng isang naka-save na entry na masyadong malawak para i-block, kaya magbubukas ito nang normal."
   }
 }

@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Tidsfönster $1: sluttid"
+  },
+  "customSiteTooBroad": {
+    "message": "För brett, inte blockerat. Det här är en hel domänändelse; ta bort den och lägg till en specifik webbplats."
+  },
+  "diagReasonTooBroad": {
+    "message": "”$1” omfattas av en sparad post som är för bred för att blockeras, så den skulle öppnas som vanligt."
   }
 }
