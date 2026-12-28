@@ -59,9 +59,9 @@ class MainActivity : AppCompatActivity() {
     // Ciphertext of an encrypted export, held only between the encrypt step and the file picker.
     private var pendingExportText: String? = null
 
-    // True from an encrypted export's picker launch until its result. Saved in instance
-    // state (the flag only, never the text), so a recreated Activity that lost the
-    // ciphertext fails instead of writing plaintext.
+    // True from the request for an encrypted export (before encryption) until its picker
+    // result, share fallback or failure. Saved in instance state (the flag only, never the
+    // text), so a recreated Activity that lost the ciphertext fails instead of writing plaintext.
     private var pendingExportEncrypted = false
 
     // Registered at construction (before STARTED) as the ActivityResult API requires.
@@ -265,9 +265,12 @@ class MainActivity : AppCompatActivity() {
      * the device, fall back to the share sheet so export still works.
      */
     fun requestExportSettings(passphrase: String) {
+        // Queued by the bridge: the Activity may be gone, and ioExecutor shut down with it.
+        if (isDestroyed) return
         if (!exportInFlight.compareAndSet(false, true)) return   // one export at a time
+        // Set before encrypting: state saved while PBKDF2 runs must already say "encrypted".
+        pendingExportEncrypted = passphrase.isNotEmpty()
         if (passphrase.isEmpty()) {
-            pendingExportEncrypted = false
             launchExport(BackupExport.FILE_NAME)
             return
         }
@@ -275,11 +278,17 @@ class MainActivity : AppCompatActivity() {
         ioExecutor.execute {
             val sealed = runCatching { BackupCrypto.encrypt(BackupExport.build(this), passphrase) }
             runOnUiThread {
+                // No picker, held text or report on an Activity that is going away.
+                if (isFinishing || isDestroyed) {
+                    pendingExportEncrypted = false
+                    exportInFlight.set(false)
+                    return@runOnUiThread
+                }
                 sealed.onSuccess { text ->
                     pendingExportText = text
-                    pendingExportEncrypted = true
                     launchExport(BackupExport.ENCRYPTED_FILE_NAME)
                 }.onFailure { e ->
+                    pendingExportEncrypted = false
                     exportInFlight.set(false)
                     val code = (e as? BackupCrypto.CryptoException)?.code ?: "cryptoUnavailable"
                     reportResult("exportSettings", false, code, message = getString(R.string.export_write_failed))
