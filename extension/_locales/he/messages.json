@@ -1126,5 +1126,26 @@
   },
   "importNothingRestored": {
     "message": "לא ניתן היה לשחזר דבר מהקובץ הזה, ולכן ההגדרות הנוכחיות שלך לא שונו."
+  },
+  "hostAccessOff": {
+    "message": "ל-FitShield אין גישה לכל האתרים, ולכן הוא לא יכול לחסום באופן אמין."
+  },
+  "hostAccessTurnOn": {
+    "message": "הפעלת הגישה לאתרים"
+  },
+  "hostAccessRefused": {
+    "message": "ל-FitShield עדיין אין גישה לכל האתרים. דבר לא השתנה."
+  },
+  "diagHostAccessOff": {
+    "message": "גישה לאתרים: לא לכל האתרים"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל ל-FitShield אין גישה לאתר, ולכן הוא היה נפתח כרגיל."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "דבר לא השתנה. בצירוף לנתונים הישנים יותר שנשמרים כאן, הגיבוי הזה היה הופך את הגיבוי שלך לגדול מדי לשחזור ($1 KB; המגבלה היא $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "דבר לא השתנה. הגיבוי הזה יחד עם הנתונים הישנים יותר בטלפון הזה היו גדולים מדי לגיבוי חוזר."
   }
 }

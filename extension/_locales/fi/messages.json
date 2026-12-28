@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Tästä tiedostosta ei voitu palauttaa mitään, joten nykyisiä asetuksiasi ei muutettu."
+  },
+  "hostAccessOff": {
+    "message": "FitShieldillä ei ole käyttöoikeutta kaikkiin sivustoihin, joten se ei voi estää luotettavasti."
+  },
+  "hostAccessTurnOn": {
+    "message": "Ota sivustojen käyttöoikeus käyttöön"
+  },
+  "hostAccessRefused": {
+    "message": "FitShieldillä ei vieläkään ole käyttöoikeutta kaikkiin sivustoihin. Mitään ei muutettu."
+  },
+  "diagHostAccessOff": {
+    "message": "Sivustojen käyttöoikeus: ei kaikkiin sivustoihin"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "”$1” on estolistalla, mutta FitShieldillä ei ole sivuston käyttöoikeutta, joten se avautuisi normaalisti."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Mitään ei muutettu. Yhdessä täällä säilytettävien vanhempien tietojen kanssa tämä varmuuskopio tekisi omasta varmuuskopiostasi liian suuren palautettavaksi ($1 kt; raja on $2 kt)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Mitään ei muutettu. Tämä varmuuskopio ja tämän puhelimen vanhemmat tiedot olisivat yhdessä liian suuret varmuuskopioitaviksi uudelleen."
   }
 }

@@ -1126,5 +1126,26 @@
   },
   "importNothingRestored": {
     "message": "Bu fayldan hech narsani tiklab bo‘lmadi, shuning uchun joriy sozlamalaringiz o‘zgartirilmadi."
+  },
+  "hostAccessOff": {
+    "message": "FitShield barcha saytlarga kira olmaydi, shuning uchun ishonchli bloklay olmaydi."
+  },
+  "hostAccessTurnOn": {
+    "message": "Saytlarga kirish ruxsatini yoqish"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield hali ham barcha saytlarga kira olmaydi. Hech narsa o‘zgarmadi."
+  },
+  "diagHostAccessOff": {
+    "message": "Saytlarga kirish ruxsati: barcha saytlar emas"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” bloklash ro‘yxatida bor, lekin FitShield bu saytga kira olmaydi, shuning uchun u odatdagidek ochilardi."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Hech narsa o‘zgarmadi. Bu yerda saqlanayotgan eski ma’lumotlarga qo‘shilsa, bu zaxira nusxa o‘zingizning zaxirangizni tiklab bo‘lmaydigan darajada katta qilib qo‘yardi ($1 KB; cheklov $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Hech narsa o‘zgarmadi. Bu zaxira nusxa shu telefondagi eski ma’lumotlar bilan birga qayta zaxiralash uchun juda katta bo‘lardi."
   }
 }

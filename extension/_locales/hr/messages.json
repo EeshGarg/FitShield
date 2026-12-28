@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Iz ove datoteke ništa se nije moglo vratiti, pa vaše trenutačne postavke nisu promijenjene."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nema pristup svim stranicama, pa ne može pouzdano blokirati."
+  },
+  "hostAccessTurnOn": {
+    "message": "Uključi pristup stranicama"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield i dalje nema pristup svim stranicama. Ništa nije promijenjeno."
+  },
+  "diagHostAccessOff": {
+    "message": "Pristup stranicama: ne sve stranice"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ je na popisu blokiranja, ali FitShield nema pristup toj stranici, pa bi se otvorila normalno."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ništa nije promijenjeno. Zajedno sa starijim podacima koji se ovdje čuvaju, ova sigurnosna kopija učinila bi vašu vlastitu kopiju prevelikom za vraćanje ($1 KB; ograničenje je $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ništa nije promijenjeno. Ova sigurnosna kopija zajedno sa starijim podacima na ovom telefonu bila bi prevelika za ponovnu izradu sigurnosne kopije."
   }
 }

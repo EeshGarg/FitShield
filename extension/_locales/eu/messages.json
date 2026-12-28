@@ -865,5 +865,26 @@
   },
   "importNothingRestored": {
     "message": "Fitxategi honetatik ezin izan da ezer leheneratu, beraz zure oraingo ezarpenak ez dira aldatu."
+  },
+  "hostAccessOff": {
+    "message": "FitShield-ek ez du gune guztietarako sarbiderik, beraz ezin du modu fidagarrian blokeatu."
+  },
+  "hostAccessTurnOn": {
+    "message": "Aktibatu guneetarako sarbidea"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield-ek ez du oraindik gune guztietarako sarbiderik. Ez da ezer aldatu."
+  },
+  "diagHostAccessOff": {
+    "message": "Guneetarako sarbidea: ez gune guztiak"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” blokeo-zerrendan dago, baina FitShield-ek ez du gunerako sarbiderik, beraz ohiko moduan irekiko litzateke."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ez da ezer aldatu. Hemen gordetako datu zaharragoei gehituta, babeskopia honek zure babeskopia handiegia bihurtuko luke leheneratzeko ($1 KB; muga $2 KB da)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ez da ezer aldatu. Babeskopia hau eta telefono honetako datu zaharragoak handiegiak lirateke berriro babeskopia egiteko."
   }
 }
