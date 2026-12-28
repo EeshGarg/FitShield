@@ -939,3 +939,28 @@ test("an appliance swap that names no appliance is caught by the audit, not ship
 
   assert.deepEqual(silent, [], `appliance swaps the matcher cannot honour:\n  ${silent.join("\n  ")}`);
 });
+
+test("a custom alternative saved with no appliances is offered to a kitchen that has few", async () => {
+  // A user unticks every appliance for a no-cook recipe. Stored as "needs
+  // nothing", it must reach a microwave-and-kettle kitchen; stored as the five
+  // default appliances, equipmentAvailable required all of them and the
+  // user's own recipe never appeared.
+  await catalog();
+  const core = require("../extension/fitshield-core.js");
+  const saved = core.sanitizeCustomAlternative({
+    name: "Overnight pizza oats",
+    steps: ["Mix the oats and milk.", "Chill overnight."],
+    totalMinutes: 5,
+    equipment: [],
+    cravings: ["pizza"]
+  });
+  assert.equal(saved.ok, true);
+  assert.deepEqual(saved.value.equipment, []);
+
+  const ranked = recipes.rankAlternatives(PIZZA, {
+    equipment: ["microwave", "kettle"],
+    customAlternatives: [saved.value]
+  });
+  const ids = (ranked.matches || ranked).map((match) => (match.entry || match).id);
+  assert.ok(ids.includes(saved.value.id), `the no-appliance recipe was filtered out: ${ids.slice(0, 8).join(", ")}`);
+});
