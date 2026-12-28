@@ -150,6 +150,15 @@ let blocklistLoadPromise = null;
 // guard against a duplication that no longer needs to exist: there is now one
 // implementation and both callers use it.
 
+// True/false, or null when it cannot be asked. Redirect rules do nothing without it.
+async function hostAccess(origin = "<all_urls>") {
+  try {
+    return await chrome.permissions.contains({ origins: [origin] });
+  } catch {
+    return null;
+  }
+}
+
 // Appended to the diagnostics decision when a catalog file could not be read, so
 // a partial catalog is never reported as a complete one.
 function loadNote() {
@@ -469,6 +478,7 @@ function explainHost(settings, host, ctx) {
       FitShieldCore.findCoveringPass(active, { domain: site.domain || site.match, category: site.category }, ctx.now, { openTabIds: ctx.tabs });
 
     if (pass) return { ...base, blocked: false, reason: "pass", passExpiresAt: pass.expiresAt };
+    if (ctx.hostAccess === false) return { ...base, blocked: false, reason: "no-host-access" };
     return { ...base, blocked: true, reason: kind };
   }
 
@@ -2143,6 +2153,7 @@ async function getBlockState() {
     ok: true,
     ...settings,
     ...passLimit,
+    hostAccess: await hostAccess(),
     passes,
     scheduleActive: schedule.active,
     scheduleReason: schedule.reason,
@@ -2196,8 +2207,10 @@ async function getDiagnostics(testDomain) {
     dynamicRuleError = String(error && error.message ? error.message : error);
   }
 
+  const access = await hostAccess();
   const result = {
     ok: true,
+    hostAccess: access,
     manifestVersion: manifest.version,
     manifestName: manifest.name,
     engineLoaded: FS_DIAG.engineLoaded,
@@ -2211,7 +2224,9 @@ async function getDiagnostics(testDomain) {
     dynamicRuleCount,
     dynamicRuleError,
     lastRuleCount: FS_DIAG.lastRuleCount,
-    lastDecision: FS_DIAG.lastDecision,
+    // Asked now, not at the last refresh: installed rules are inert without access.
+    lastDecision:
+      access === false && FS_DIAG.lastDecision.startsWith("active") ? "limited — site access is not granted for all websites" : FS_DIAG.lastDecision,
     lastError: FS_DIAG.lastError,
     blockPageUrl: chrome.runtime.getURL("warning.html")
   };
@@ -2238,6 +2253,8 @@ async function getDiagnostics(testDomain) {
             input: domain,
             ...explainHost(settings, host, {
               now: Date.now(),
+              // "On specific sites" may still cover this one.
+              hostAccess: access === false ? await hostAccess(`https://${toUrlFilterHost(host)}/*`) : access,
               tabs: await openTabIds(),
               schedule: FitShieldCore.evaluateSchedule(settings.schedule)
             })
@@ -2516,6 +2533,12 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   }
 });
 
+for (const event of ["onAdded", "onRemoved"]) {
+  chrome.permissions?.[event]?.addListener(() => {
+    queueRefreshBlockingState().catch((error) => fsError("Failed to refresh after a permission change", error));
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Messaging
 // ---------------------------------------------------------------------------
@@ -2554,14 +2577,8 @@ const HANDLERS = {
   recordAlternativeDismissed: (message) => recordAlternativeDismissed(message.id, message),
   markAlternativeMade: (message) => markAlternativeMade(message.id, message),
   dismissAlternative: (message) => dismissAlternative(message.id, message)
-  // A "refreshBlocking" handler lived here. Nothing in the product ever sent it
-  // — no page, no shim, no shipped script — while it rebuilt every rule and
-  // rewrote passes and repeat history on demand. A message handler with no
-  // sender is attack surface with no user, and this one was reachable from the
-  // block page, which is the one FitShield surface a website can cause to load.
-  // Every real trigger still exists: chrome.storage.onChanged over REFRESH_KEYS,
-  // the pass and schedule alarms, onStartup and onInstalled. If a "rebuild the
-  // rules" button is ever wanted, it arrives together with the button.
+  // No "rebuild the rules" handler: storage changes, the alarms, onStartup and
+  // onInstalled cover every trigger, and an unsent message is attack surface.
 };
 
 // EVERY message must come from one of FitShield's own pages, unframed. Nothing

@@ -814,17 +814,23 @@
   function localMomentAt(at, offsetDays, minutes) {
     // Step from noon: a day step keeping a late time can land in a DST gap and roll over.
     const from = new Date(at);
-    const moment = new Date(from.getFullYear(), from.getMonth(), from.getDate() + offsetDays, 12);
+    const day = new Date(from.getFullYear(), from.getMonth(), from.getDate() + offsetDays, 12);
+    const moment = new Date(day);
     moment.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
 
     if (localWallMinutes(moment) === minutes) {
       return moment.getTime();
     }
 
-    const dayStart = new Date(moment);
+    // A late skipped time rolls `moment` over.
+    const dayStart = new Date(day);
     dayStart.setHours(0, 0, 0, 0);
 
-    const reached = (time) => localWallMinutes(new Date(time)) >= minutes;
+    // A later date counts as reached.
+    const reached = (time) => {
+      const probe = new Date(time);
+      return probe.getDate() !== day.getDate() || localWallMinutes(probe) >= minutes;
+    };
 
     let low = dayStart.getTime();
     let high = moment.getTime();
