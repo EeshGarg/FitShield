@@ -1,0 +1,571 @@
+#!/usr/bin/env node
+"use strict";
+/*
+ * Mutation tester: how many deliberately planted bugs in the blocking engine
+ * does the test suite notice? `npm run check` (all mutants of the default
+ * targets) and `npm run check:quick` (a 40-mutant sample). Node built-ins only.
+ *
+ * Run with --help for options. See tools/README.md.
+ *
+ * Isolation: the working tree is never written. Each worker has its own copy of
+ * the repository (tracked and untracked-but-not-ignored files) under the OS temp
+ * directory, removed on exit and on SIGINT/SIGTERM.
+ *
+ * Test selection: tools/affected-tests.js maps each target to test files. Running
+ * all of them for every surviving mutant takes over twenty minutes, so each file
+ * first runs once, unmutated, recording V8 block coverage (built into Node). A
+ * mutant then runs only the mapped files that executed the mutated code (or that
+ * evaluate source text and name the function, which coverage cannot trace).
+ * --all-selected turns that narrowing off.
+ *
+ * Generated engine bundle: tests load the engine two ways, by requiring
+ * "FS Engine/" and by loading the generated extension/blocklist.js. So a mutant
+ * in "FS Engine/" is applied to the source AND the bundle is rebuilt in the copy
+ * with the copy's own build.bundleEngine(), the function `npm run sync` uses.
+ * The rest of sync (datasets, Android web assets) does not depend on engine
+ * sources, so it is not run. Editing only the bundle would miss the tests that
+ * require the sources; editing only the sources would miss the bundle tests.
+ */
+const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawnSync } = require("child_process");
+const affected = require("./affected-tests");
+const { generateMutants, applyMutant } = require("./lib/mutation-mutants");
+const pool = require("./lib/mutation-pool");
+const coverage = require("./lib/mutation-coverage");
+
+const ROOT = path.join(__dirname, "..");
+const CORE_FILE = "extension/fitshield-core.js";
+const BUNDLE = "extension/blocklist.js";
+
+// The decision logic in fitshield-core.js: hostnames and custom sites, passes
+// and their limits, repeat friction, schedules, normalizers and migrations.
+// (Theming, colour, statistics and recipe helpers are not blocking decisions.)
+const CORE_FUNCTIONS = [
+  "isPlainObject", "str", "num", "safeObject", "clampInt", "toStringList",
+  "normalizeTimerSeconds", "normalizePassDurationMinutes", "normalizePassDailyLimit",
+  "normalizePassCooldownMinutes", "localMidnight", "isSaneClock", "normalizePassLedger",
+  "evaluatePassLimit", "appendPassLedger", "passLimitPair", "isPassLimitPairShape",
+  "normalizePassLimitPending", "resolvePassLimits", "detectFrictionProfile",
+  "frictionProfileValues", "normalizeTime", "timeToMinutes", "normalizeDays",
+  "normalizeWindow", "normalizeSchedule", "scheduleFromLegacy", "scheduleToLegacy",
+  "scheduleIsFlatExpressible", "windowCoversMoment", "evaluateSchedule",
+  "scheduleOverrideActive", "localWallMinutes", "localMomentAt", "lastLocalMomentAt",
+  "nextScheduleBoundary", "nextLocalMidnight", "schedulePresetValues", "copyScheduleDay",
+  "makePassId", "createPass", "normalizePass", "activePasses", "findCoveringPass",
+  "findCoveringActivePass", "repeatWindowMinutesFor", "repeatHistoryRetentionMs",
+  "normalizeRepeatHistory", "recordContinue", "repeatFrictionFor", "stripDots",
+  "parseCustomDomain", "normalizeCustomSites", "legacyBypassDomainCandidates",
+  "recoverLegacyBypassDomain", "defaultState", "migrateV1toV2", "storedVersion",
+  "migrateState", "readSettings"
+];
+
+// Used (with the always-run core) when the affected-tests mapping finds nothing
+// beyond that core for a target.
+const DEFAULT_TESTS = [
+  "blocking", "blocklist", "matching-adversarial", "property-matching",
+  "core-schema", "schedule", "passes"
+].map((n) => `test/${n}.test.js`);
+
+const HELP = `Usage: node tools/mutation-test.js [options]
+
+  --files a,b          target files, repo-relative (default: "FS Engine/*.js" and
+                       the decision functions of ${CORE_FILE})
+  --functions x,y      only mutate inside these functions (replaces the default list)
+  --jobs N             parallel workers, capped at CPUs - 2 (default: that cap)
+  --min-free-gib G     keep this much memory free: a test run starts only while free
+                       memory is above G + 1 GiB per running worker (default ${pool.DEFAULT_MIN_FREE_GIB})
+  --sample N           a deterministic sample of N mutants
+  --shard i/N          part i (from 1) of N; or env SHARD_INDEX (from 1) and SHARD_COUNT
+  --timeout-factor F   per-mutant timeout = F x the clean run of its tests (default 3, floor 10 s)
+  --all-selected       run every mapped test file for each mutant, not only those
+                       whose clean run executed the mutated code (far slower)
+  --fail-under S       exit 1 when the mutation score (percent) is below S
+  --report PATH        JSON report (default .test-results/mutation/report.json)
+  --root DIR           repository to test (default: this one)
+  --list               print the mutant ids and stop
+
+Exit status: 0 ran (survivors are findings, not failures), 1 below --fail-under,
+2 usage error or a target whose tests fail before mutation, 130 cancelled.
+
+Measured on Windows, 24 logical CPUs, other work running on the machine:
+  \`npm run check:quick\` (40 mutants, 185 test files)   --jobs 2   3360 s
+  40 mutants in three engine files, 10 test files       --jobs 1    445 s
+                                                        --jobs 2    206 s
+Both job counts gave the same verdict for the same sample (27 killed, 13 survived).
+Surviving mutants dominate the time: each runs all of its covering tests.
+`;
+
+function parseShard(value) {
+  const m = /^(\d+)\/(\d+)$/.exec(String(value));
+  const shard = m && { index: Number(m[1]), count: Number(m[2]) };
+  if (!shard || shard.index < 1 || shard.index > shard.count) throw new Error(`shard must be i/N with 1 <= i <= N, got "${value}"`);
+  return shard;
+}
+
+function parseArgs(argv, env = process.env) {
+  const o = {};
+  const list = (v) => v.split(",").map((s) => s.trim()).filter(Boolean);
+  const number = (name, v, min) => {
+    const n = Number(v);
+    if (String(v).trim() === "" || !Number.isFinite(n) || n < min) throw new Error(`${name} needs a number >= ${min}, got "${v}"`);
+    return n;
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    const value = () => {
+      if (i + 1 >= argv.length) throw new Error(`${a} needs a value`);
+      return argv[++i];
+    };
+    if (a === "--files") o.files = list(value());
+    else if (a === "--functions") o.functions = list(value());
+    else if (a === "--jobs") o.jobs = Math.floor(number(a, value(), 1));
+    else if (a === "--min-free-gib") o.minFreeGib = number(a, value(), 0);
+    else if (a === "--sample") o.sample = Math.floor(number(a, value(), 1));
+    else if (a === "--shard") o.shard = parseShard(value());
+    else if (a === "--timeout-factor") o.timeoutFactor = number(a, value(), 1);
+    else if (a === "--fail-under") o.failUnder = number(a, value(), 0);
+    else if (a === "--report") o.reportPath = path.resolve(value());
+    else if (a === "--root") o.root = path.resolve(value());
+    else if (a === "--list") o.list = true;
+    else if (a === "--all-selected") o.allSelected = true;
+    else if (a === "--help" || a === "-h") o.help = true;
+    else throw new Error(`unknown argument ${a}`);
+  }
+  if (!o.shard && (env.SHARD_INDEX || env.SHARD_COUNT)) o.shard = parseShard(`${env.SHARD_INDEX}/${env.SHARD_COUNT}`);
+  return o;
+}
+
+const posix = (p) => String(p).replace(/\\/g, "/").replace(/^\.\//, "");
+
+function defaultTargets(root) {
+  const engine = path.join(root, "FS Engine");
+  const files = fs.existsSync(engine)
+    ? fs.readdirSync(engine).filter((n) => n.endsWith(".js")).sort().map((n) => `FS Engine/${n}`)
+    : [];
+  if (fs.existsSync(path.join(root, CORE_FILE))) files.push(CORE_FILE);
+  return files;
+}
+
+function collectMutants(root, options) {
+  const files = (options.files || defaultTargets(root)).map(posix);
+  if (!files.length) throw new Error("no target files");
+  const mutants = [];
+  let discarded = 0;
+  const seen = new Set();
+  for (const file of files) {
+    const source = fs.readFileSync(path.join(root, file), "utf8");
+    const functions = options.functions || (file === CORE_FILE ? CORE_FUNCTIONS : null);
+    const made = generateMutants(source, { file, functions });
+    for (const name of made.functionNames) seen.add(name);
+    discarded += made.discarded;
+    mutants.push(...made.mutants);
+  }
+  const unknown = (options.functions || []).filter((n) => !seen.has(n));
+  if (unknown.length) throw new Error(`no such function in the target files: ${unknown.join(", ")}`);
+  return { files, mutants, discarded };
+}
+
+/** A sample spread across files by hashing ids, returned in the original order. */
+function sampleMutants(mutants, n) {
+  if (!n || n >= mutants.length) return mutants;
+  const hash = (m) => crypto.createHash("sha1").update(m.id).digest("hex");
+  const picked = new Set([...mutants].sort((a, b) => (hash(a) < hash(b) ? -1 : 1)).slice(0, n));
+  return mutants.filter((m) => picked.has(m));
+}
+
+const shardMutants = (mutants, shard) => (shard ? mutants.filter((_, k) => k % shard.count === shard.index - 1) : mutants);
+
+/** The test files for one target, with those that name or load it flagged. */
+function selectTests(root, file) {
+  const changed = [file];
+  if (file.startsWith("FS Engine/") && fs.existsSync(path.join(root, BUNDLE))) changed.push(BUNDLE);
+  const { files, reasons } = affected.select({ changed, root });
+  const exists = (f) => fs.existsSync(path.join(root, f));
+  const meaningful = files.some((f) => !affected.CORE.includes(f));
+  const tests = meaningful ? files : [...new Set([...DEFAULT_TESTS, ...affected.CORE])].filter(exists).sort();
+  const direct = new Set(tests.filter((t) => (reasons.get(t) || []).some((why) => /^\((a|c|d)\)/.test(why))));
+  return { tests, direct, fallback: !meaningful };
+}
+
+/* ---- the temporary copies ------------------------------------------------ */
+
+const EXCLUDED_DIRS = new Set([".git", "node_modules", "dist", ".test-results"]);
+// Only used when the source is not a git checkout: never copy private folders.
+const PRIVATE_DIRS = new Set([".local", "releases", "site", "engine-mirror", "reports", "competitors", ".claude"]);
+
+function excluded(rel) {
+  const parts = rel.split("/");
+  if (parts.some((p) => EXCLUDED_DIRS.has(p))) return true;
+  if (parts[0] === "android" && parts.slice(1, -1).includes("build")) return true;
+  return /(^|\/)(keystore\.properties|[^/]*\.(jks|keystore))$/.test(rel);
+}
+
+function git(cwd, args) {
+  return spawnSync("git", args, { cwd, env: pool.childEnv(os.tmpdir()), encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+}
+
+const isCheckout = (root) => {
+  const r = git(root, ["rev-parse", "--show-prefix"]);
+  return r.status === 0 && r.stdout.trim() === "";
+};
+
+function walk(dir, rel = "") {
+  return fs.readdirSync(path.join(dir, rel), { withFileTypes: true }).flatMap((e) => {
+    const next = rel ? `${rel}/${e.name}` : e.name;
+    if (e.isDirectory()) return PRIVATE_DIRS.has(e.name) || excluded(`${next}/x`) ? [] : walk(dir, next);
+    return e.isFile() ? [next] : [];
+  });
+}
+
+/**
+ * Copies the repository into `target`. A git checkout is copied by its file list
+ * (so ignored material never travels) and the copy gets a throwaway repository
+ * of its own, which some tests need for `git ls-files`.
+ */
+function makeTemplate(root, target) {
+  const checkout = isCheckout(root);
+  const files = checkout
+    ? git(root, ["ls-files", "-z", "--cached", "--others", "--exclude-standard"]).stdout.split("\0").filter(Boolean)
+    : walk(root);
+  for (const rel of files) {
+    const from = path.join(root, rel);
+    if (excluded(rel) || !fs.existsSync(from) || !fs.statSync(from).isFile()) continue;
+    fs.mkdirSync(path.dirname(path.join(target, rel)), { recursive: true });
+    fs.copyFileSync(from, path.join(target, rel));
+  }
+  if (!checkout) return;
+  const identity = ["-c", "user.name=mutation", "-c", "user.email=mutation@example.invalid", "-c", "commit.gpgsign=false"];
+  for (const args of [["init", "-q"], ["add", "-A"], [...identity, "commit", "-q", "--no-verify", "-m", "copy"]]) {
+    const r = git(target, args);
+    if (r.status !== 0) throw new Error(`git ${args.join(" ")} failed in the temporary copy: ${r.stderr}`);
+  }
+}
+
+function syncBundle(copy) {
+  const build = path.join(copy, "build.js");
+  if (!fs.existsSync(build) || !fs.existsSync(path.join(copy, BUNDLE))) return;
+  fs.writeFileSync(path.join(copy, BUNDLE), require(build).bundleEngine());
+}
+
+/** Applies a mutant in a copy and returns a function that restores the files. */
+function plant(copy, mutant) {
+  const engine = mutant.file.startsWith("FS Engine/");
+  const touched = [mutant.file, ...(engine ? [BUNDLE] : [])].map((rel) => path.join(copy, rel)).filter((f) => fs.existsSync(f));
+  const saved = touched.map((f) => [f, fs.readFileSync(f)]);
+  const restore = () => saved.forEach(([f, bytes]) => fs.writeFileSync(f, bytes));
+  try {
+    const target = path.join(copy, mutant.file);
+    fs.writeFileSync(target, applyMutant(fs.readFileSync(target, "utf8"), mutant));
+    if (engine) syncBundle(copy);
+  } catch (error) {
+    restore();
+    throw error;
+  }
+  return restore;
+}
+
+/** Cheap and likely tests first, in growing batches, so most mutants die early. */
+function batches(tests, direct, durations) {
+  const ms = (t) => durations.get(t) || 0;
+  const ordered = [...tests].sort((a, b) => Number(direct.has(b)) - Number(direct.has(a)) || ms(a) - ms(b) || (a < b ? -1 : 1));
+  const out = [];
+  for (let at = 0, size = 4; at < ordered.length; at += size, size *= 2) out.push(ordered.slice(at, at + size));
+  return out;
+}
+
+/* ---- the run -------------------------------------------------------------- */
+
+const round = (n) => Math.round(n * 10) / 10;
+
+function tally(results) {
+  const t = { mutants: results.length, killed: 0, survived: 0, timeout: 0, error: 0, score: null };
+  for (const r of results) t[r.status]++;
+  const scored = t.killed + t.timeout + t.survived;
+  if (scored) t.score = round((100 * (t.killed + t.timeout)) / scored);
+  return t;
+}
+
+function group(results, key) {
+  const groups = new Map();
+  for (const r of results) {
+    const k = key(r);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(r);
+  }
+  return Object.fromEntries([...groups].sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => [k, tally(v)]));
+}
+
+function buildReport(state) {
+  const order = new Map(state.planned.map((m, i) => [m.id, i]));
+  const results = [...state.results].sort((a, b) => order.get(a.id) - order.get(b.id));
+  return {
+    version: 1,
+    complete: state.complete,
+    cancelled: state.cancelled,
+    jobs: state.jobs,
+    shard: state.shard || null,
+    sample: state.sample || null,
+    planned: state.planned.length,
+    discardedAsSyntaxErrors: state.discarded,
+    seconds: round((Date.now() - state.started) / 1000),
+    totals: tally(results),
+    files: group(results, (r) => r.file),
+    functions: group(results, (r) => `${r.file}#${r.function || "(top level)"}`),
+    selections: state.selections,
+    aborted: state.aborted,
+    results
+  };
+}
+
+function writeReport(file, report) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(`${file}.tmp`, `${JSON.stringify(report, null, 2)}\n`);
+  fs.renameSync(`${file}.tmp`, file);
+}
+
+function summary(report) {
+  const t = report.totals;
+  const score = (x) => (x.score === null ? "n/a" : `${x.score}%`);
+  const line = (name, x) => `  ${score(x).padStart(6)}  ${x.killed + x.timeout}/${x.killed + x.timeout + x.survived}  ${name}`;
+  const out = [
+    `mutation-test: ${t.mutants} of ${report.planned} mutant(s) in ${report.seconds} s with ${report.jobs} job(s): ` +
+      `${t.killed} killed, ${t.timeout} timed out, ${t.survived} survived, ${t.error} error(s); score ${score(t)}`
+  ];
+  if (report.cancelled) out.push("CANCELLED: the figures cover only the mutants that ran.");
+  out.push("Score per file:", ...Object.entries(report.files).map(([k, v]) => line(k, v)));
+  out.push("Score per function:", ...Object.entries(report.functions).map(([k, v]) => line(k, v)));
+  for (const a of report.aborted) out.push(`Not mutated: ${a.file}: ${a.reason}`);
+  for (const r of report.results) {
+    if (r.status === "timeout") out.push(`Timed out (counted as killed): ${r.id}`);
+    if (r.status === "error") out.push(`Error: ${r.id}: ${r.message}`);
+  }
+  const survivors = report.results.filter((r) => r.status === "survived");
+  if (survivors.length) out.push(`Survived (${survivors.length}):`);
+  const used = new Set();
+  for (const r of survivors) {
+    const tests = report.selections[r.selection];
+    if (tests.length > 8) used.add(r.selection);
+    const shown = !tests.length
+      ? "none (no mapped test executes this code)"
+      : tests.length > 8 ? `the ${tests.length} files of ${r.selection}, listed below` : tests.join(" ");
+    const clip = (s) => (s.length > 70 ? `${s.slice(0, 67)}...` : s).replace(/\s+/g, " ");
+    out.push(`  ${r.file}:${r.line}:${r.column} [${r.operator}] ${clip(r.original)} -> ${clip(r.mutated)}  (${r.function || "top level"}); tests: ${shown}`);
+  }
+  for (const name of used) out.push(`${name}: ${report.selections[name].join(" ")}`);
+  return out.join("\n");
+}
+
+/**
+ * Runs the whole measurement. Resolves to { exitCode, report }.
+ * Options are those of the command line plus `signal`, `freemem`, `log`,
+ * `minTimeoutMs` and `onWorkDir`.
+ */
+async function run(options = {}) {
+  const root = path.resolve(options.root || ROOT);
+  const log = options.log || ((s) => console.error(s));
+  const signal = options.signal;
+  const aborted = () => Boolean(signal && signal.aborted);
+  const { mutants, discarded } = collectMutants(root, options);
+  const planned = shardMutants(sampleMutants(mutants, options.sample), options.shard);
+  const jobs = pool.poolSize(options.jobs);
+  const state = {
+    planned, discarded, jobs, shard: options.shard, sample: options.sample, started: Date.now(),
+    results: [], selections: {}, aborted: [], complete: false, cancelled: false
+  };
+  const reportPath = options.reportPath || path.join(root, ".test-results", "mutation", "report.json");
+  const admission = {
+    signal,
+    freemem: options.freemem,
+    minFreeBytes: (options.minFreeGib === undefined ? pool.DEFAULT_MIN_FREE_GIB : options.minFreeGib) * pool.GIB
+  };
+  let lastWaitNotice = 0;
+  admission.onWait = (running) => {
+    if (Date.now() - lastWaitNotice < 60000) return;
+    lastWaitNotice = Date.now();
+    log(`mutation-test: waiting for free memory (${running} worker(s) running)`);
+  };
+
+  log(`mutation-test: ${planned.length} mutant(s) (${mutants.length} generated), up to ${jobs} job(s)`);
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), "fs-mutation-"));
+  try {
+    if (options.onWorkDir) options.onWorkDir(work);
+    const template = path.join(work, "template");
+    makeTemplate(root, template);
+    syncBundle(template);
+
+    const copies = [];
+    const slotDirs = (slot) => {
+      if (!copies[slot]) {
+        const dir = { copy: path.join(work, `w${slot}`), tmp: path.join(work, `t${slot}`) };
+        fs.cpSync(template, dir.copy, { recursive: true });
+        fs.mkdirSync(dir.tmp, { recursive: true });
+        copies[slot] = dir;
+      }
+      return copies[slot];
+    };
+
+    // The mapping's choice per target file.
+    const targets = new Map(); // file -> selection
+    const bundlePath = path.join(template, BUNDLE);
+    const bundle = fs.existsSync(bundlePath) ? fs.readFileSync(bundlePath, "utf8") : null;
+    const wanted = [];
+    for (const file of [...new Set(planned.map((m) => m.file))]) {
+      targets.set(file, selectTests(root, file));
+      const source = fs.readFileSync(path.join(template, file), "utf8");
+      const mine = planned.filter((m) => m.file === file);
+      for (const s of coverage.scriptsFor(file, source, bundle)) {
+        const offsets = mine.map((m) => ({ id: m.id, offset: s.offset(m.start) })).sort((a, b) => a.offset - b.offset);
+        wanted.push({ name: s.name, length: s.length, targets: offsets });
+      }
+    }
+
+    // Each mapped test file runs once, unmutated, before anything is mutated.
+    const allTests = [...new Set([...targets.values()].flatMap((s) => s.tests))].sort();
+    const clean = new Map(); // test -> { ms, executed, problem }
+    log(`mutation-test: clean run of ${allTests.length} test file(s)`);
+    await pool.runPool({
+      ...admission,
+      items: allTests,
+      size: jobs,
+      task: async (testFile, slot) => {
+        const dirs = slotDirs(slot);
+        const record = path.join(dirs.tmp, "coverage");
+        const from = Date.now();
+        const r = await pool.runTests({
+          cwd: dirs.copy, files: [testFile], tmpDir: dirs.tmp, timeoutMs: 30 * 60000, signal, failFast: false,
+          env: { NODE_V8_COVERAGE: record }
+        });
+        const ms = Date.now() - from;
+        if (r.status === "cancelled" || aborted()) return;
+        const problem = r.status === "passed" ? null : `clean run ${r.status}: ${testFile}: ${r.failed.slice(0, 5).join("; ") || r.message || "no test name"}`;
+        clean.set(testFile, { ms, problem, executed: coverage.executedIds(record, wanted) });
+        fs.rmSync(record, { recursive: true, force: true });
+        log(`mutation-test: clean ${clean.size}/${allTests.length} ${r.status} ${testFile} (${round(ms / 1000)} s)`);
+      }
+    });
+
+    for (const [file, selection] of targets) {
+      let reason = selection.tests.length ? null : "no test files";
+      reason = reason || selection.tests.map((t) => clean.get(t) && clean.get(t).problem).find(Boolean) || null;
+      if (reason && !aborted()) {
+        state.aborted.push({ file, reason });
+        targets.delete(file);
+        log(`mutation-test: not mutating ${file}: ${reason}`);
+      }
+    }
+
+    const durations = new Map([...clean].map(([t, c]) => [t, c.ms]));
+    const texts = new Map(allTests.map((t) => [t, fs.readFileSync(path.join(root, t), "utf8")]));
+    const testsFor = (m) => {
+      const { tests } = targets.get(m.file);
+      if (options.allSelected) return tests;
+      return tests.filter((t) => clean.get(t).executed.has(m.id) || coverage.mayExtract(texts.get(t), m.function));
+    };
+    const selectionNames = new Map();
+    const selectionName = (tests) => {
+      const key = tests.join("\n");
+      if (!selectionNames.has(key)) {
+        selectionNames.set(key, `S${selectionNames.size + 1}`);
+        state.selections[selectionNames.get(key)] = tests;
+      }
+      return selectionNames.get(key);
+    };
+
+    let done = 0;
+    await pool.runPool({
+      ...admission,
+      items: aborted() ? [] : planned.filter((m) => targets.has(m.file)),
+      size: jobs,
+      task: async (mutant, slot) => {
+        const dirs = slotDirs(slot);
+        const tests = testsFor(mutant);
+        const expected = tests.reduce((ms, t) => ms + durations.get(t), 0);
+        const limit = Math.max(options.minTimeoutMs === undefined ? 10000 : options.minTimeoutMs, expected * (options.timeoutFactor || 3));
+        const from = Date.now();
+        let status = "survived";
+        let killedBy = null;
+        let message;
+        let restore = null;
+        try {
+          restore = tests.length ? plant(dirs.copy, mutant) : null;
+          for (const files of batches(tests, targets.get(mutant.file).direct, durations)) {
+            const timeoutMs = Math.max(1, from + limit - Date.now());
+            const r = await pool.runTests({ cwd: dirs.copy, files, tmpDir: dirs.tmp, timeoutMs, signal });
+            // Ctrl-C can reach a child before the handler here has run.
+            if (r.status === "cancelled" || aborted()) return;
+            if (r.status === "passed") continue;
+            status = r.status === "failed" ? "killed" : r.status;
+            killedBy = r.failed[0] || null;
+            message = r.message;
+            break;
+          }
+        } catch (error) {
+          status = "error";
+          message = error.message;
+        } finally {
+          if (restore) restore();
+        }
+        const { start, end, replacement, ...about } = mutant;
+        const result = { ...about, status, killedBy, message, selection: selectionName(tests), seconds: round((Date.now() - from) / 1000) };
+        state.results.push(result);
+        done++;
+        log(`mutation-test: ${done}/${planned.length} ${status} ${mutant.id} (${tests.length} test file(s), ${result.seconds} s)`);
+        if (done % 25 === 0) writeReport(reportPath, buildReport(state));
+      }
+    });
+    state.cancelled = aborted();
+    state.complete = !state.cancelled;
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
+  }
+
+  const report = buildReport(state);
+  writeReport(reportPath, report);
+  let exitCode = 0;
+  if (state.cancelled) exitCode = 130;
+  else if (state.aborted.length) exitCode = 2;
+  else if (options.failUnder !== undefined && (report.totals.score === null || report.totals.score < options.failUnder)) exitCode = 1;
+  return { exitCode, report, reportPath };
+}
+
+async function main(argv) {
+  const options = parseArgs(argv);
+  if (options.help) {
+    console.log(HELP);
+    return 0;
+  }
+  if (options.list) {
+    const { mutants } = collectMutants(options.root || ROOT, options);
+    for (const m of shardMutants(sampleMutants(mutants, options.sample), options.shard)) console.log(m.id);
+    return 0;
+  }
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  const signals = ["SIGINT", "SIGTERM", "SIGHUP"];
+  for (const s of signals) process.on(s, cancel);
+  try {
+    const { exitCode, report, reportPath } = await run({ ...options, signal: controller.signal });
+    console.log(summary(report));
+    console.log(`Report: ${reportPath}`);
+    return exitCode;
+  } finally {
+    for (const s of signals) process.removeListener(s, cancel);
+  }
+}
+
+if (require.main === module) {
+  main(process.argv.slice(2)).then(
+    (code) => {
+      process.exitCode = code;
+    },
+    (error) => {
+      console.error(`mutation-test: ${error.message}`);
+      process.exitCode = 2;
+    }
+  );
+}
+
+module.exports = { run, main, parseArgs, collectMutants, sampleMutants, shardMutants, selectTests, batches, summary, CORE_FUNCTIONS, DEFAULT_TESTS, HELP };
