@@ -803,7 +803,7 @@
       const sizes = [Math.ceil(size / 1024), MAX_BYTES / 1024];
       throw backupError(
         "backupErrorTooLargeAfterMerge",
-        `Nothing was changed. Added to the older data kept here, this backup would make your own backup too large to restore (${sizes[0]} KB; the limit is ${sizes[1]} KB).`,
+        `Nothing was changed. After restoring this backup, your own backup would be too large to restore (${sizes[0]} KB; the limit is ${sizes[1]} KB).`,
         sizes
       );
     }
