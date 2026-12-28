@@ -1117,5 +1117,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Dirisha $1: saa ya kumaliza"
+  },
+  "customSiteTooBroad": {
+    "message": "Ni pana mno, hakijazuiwa. Huu ni mwisho kamili wa kikoa; uondoe na uongeze tovuti mahususi."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” iko chini ya ingizo lililohifadhiwa ambalo ni pana mno kuzuiwa, kwa hivyo ingefunguka kawaida."
   }
 }

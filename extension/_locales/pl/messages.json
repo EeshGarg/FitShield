@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Okno $1: godzina zakończenia"
+  },
+  "customSiteTooBroad": {
+    "message": "Zbyt szerokie, nie jest blokowane. To całe zakończenie domeny; usuń je i dodaj konkretną witrynę."
+  },
+  "diagReasonTooBroad": {
+    "message": "Strona „$1” podpada pod zapisany wpis, który jest zbyt szeroki, aby go blokować, więc otworzyłaby się normalnie."
   }
 }

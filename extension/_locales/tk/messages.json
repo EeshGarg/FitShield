@@ -1081,5 +1081,11 @@
   },
   "scheduleWindowEnd": {
     "message": "$1-nji aýna: gutarýan wagt"
+  },
+  "customSiteTooBroad": {
+    "message": "Gaty giň, böwet edilmedi. Bu doly domen soňy; ony aýryp, belli bir sahypa goşuň."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” böwet etmek üçin gaty giň saklanan ýazgynyň astyna düşýär, şonuň üçin ol adaty açylardy."
   }
 }

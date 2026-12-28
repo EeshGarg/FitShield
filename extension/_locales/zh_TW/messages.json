@@ -916,5 +916,11 @@
   },
   "scheduleWindowEnd": {
     "message": "時段 $1：結束時間"
+  },
+  "customSiteTooBroad": {
+    "message": "範圍過大，未封鎖。這是整個網域後綴；請移除它並新增特定網站。"
+  },
+  "diagReasonTooBroad": {
+    "message": "「$1」屬於某個已儲存但範圍過大、無法封鎖的項目，因此會正常開啟。"
   }
 }

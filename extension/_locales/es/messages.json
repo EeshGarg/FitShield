@@ -919,5 +919,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Franja $1: hora de fin"
+  },
+  "customSiteTooBroad": {
+    "message": "Demasiado amplio, no se bloquea. Es una terminación de dominio completa; quítala y añade un sitio concreto."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» está incluido en una entrada guardada demasiado amplia para bloquearla, así que se abriría con normalidad."
   }
 }

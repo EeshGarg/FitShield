@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Vindu $1: sluttid"
+  },
+  "customSiteTooBroad": {
+    "message": "For bred, ikke blokkert. Dette er en hel domeneendelse; fjern den og legg til et bestemt nettsted."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» hører inn under en lagret oppføring som er for bred til å blokkeres, så den ville åpnet seg som vanlig."
   }
 }

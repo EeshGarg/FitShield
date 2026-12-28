@@ -844,5 +844,11 @@
   },
   "scheduleWindowEnd": {
     "message": "$1. leihoa: amaiera-ordua"
+  },
+  "customSiteTooBroad": {
+    "message": "Zabalegia, ez da blokeatu. Domeinu-amaiera oso bat da; kendu eta gehitu gune zehatz bat."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” blokeatzeko zabalegia den gordetako sarrera baten barruan dago, beraz ohiko moduan irekiko litzateke."
   }
 }

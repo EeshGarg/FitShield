@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Okno $1: končni čas"
+  },
+  "customSiteTooBroad": {
+    "message": "Preširoko, ni blokirano. To je cel domenski konec; odstranite ga in dodajte določeno spletno mesto."
+  },
+  "diagReasonTooBroad": {
+    "message": "»$1« spada pod shranjen vnos, ki je preširok za blokiranje, zato bi se odprl običajno."
   }
 }

@@ -844,5 +844,11 @@
   },
   "scheduleWindowEnd": {
     "message": "$1 langas: pabaigos laikas"
+  },
+  "customSiteTooBroad": {
+    "message": "Per plati, neužblokuota. Tai visa domeno galūnė; pašalinkite ją ir pridėkite konkrečią svetainę."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ patenka į išsaugotą įrašą, kuris per platus, kad būtų užblokuotas, todėl jis atsivertų įprastai."
   }
 }
