@@ -2635,10 +2635,10 @@
   },
   "customSiteTooBroad": {
     "message": "Too broad, not blocked. This is a whole domain ending; remove it and add a specific site.",
-    "description": "Settings custom-site row, for a saved entry that is a public suffix such as co.uk, which is kept but not blocked. [staged: settings.js]"
+    "description": "Settings custom-site row, for a saved entry that is a public suffix such as co.uk, which is kept but not blocked."
   },
   "diagReasonTooBroad": {
     "message": "“$1” falls under a saved entry that is too broad to block, so it would open normally.",
-    "description": "Diagnostics explanation when a host matches a saved custom entry that is a public suffix. $1 is a hostname. [staged: diagnostics.js]"
+    "description": "Diagnostics explanation when a host matches a saved custom entry that is a public suffix. $1 is a hostname."
   }
 }
