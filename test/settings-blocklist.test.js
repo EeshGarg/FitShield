@@ -933,3 +933,52 @@ test("a quick-access chip and a search result use the same two words", async () 
     );
   });
 });
+
+test("switching a custom site off with the keyboard keeps focus on its switch", async () => {
+  const store = { uiLanguage: "en", customSites: [{ domain: "a.fixture.test", enabled: true }, { domain: "b.fixture.test", enabled: true }] };
+  const doc = renderSettings(store, undefined);
+  const list = () => doc.getById("customSiteList");
+  assert.ok(await waitFor(() => list() && list().query("input").length === 2), "two rows rendered");
+  await new Promise((resolve) => setTimeout(resolve, 50));
+
+  const input = list().query("input").find((item) => item.dataset.key === "b.fixture.test");
+  input.focus();
+  input.checked = false;
+  await Promise.all((list()._listeners.change || []).map((fn) => fn({ target: { closest: () => input } })));
+  await waitFor(() => store.customSites.find((site) => site.domain === "b.fixture.test").enabled === false);
+  await new Promise((resolve) => setTimeout(resolve, 50));
+
+  const focused = doc.document.activeElement;
+  assert.notEqual(focused, input, "precondition: the list was rebuilt");
+  assert.ok(list().contains(focused), "focus must stay in the list, not fall to the page top");
+  assert.equal(focused.dataset.key, "b.fixture.test");
+  assert.equal(focused.checked, false);
+});
+
+test("removing a custom site moves focus to the next Remove button, then to the add field", async () => {
+  const store = { uiLanguage: "en", customSites: [{ domain: "a.fixture.test", enabled: true }, { domain: "b.fixture.test", enabled: true }] };
+  const doc = renderSettings(store, undefined);
+  const list = () => doc.getById("customSiteList");
+  assert.ok(await waitFor(() => list() && list().query("button").filter((b) => b.dataset.removeDomain).length === 2));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+
+  const remove = async (domain) => {
+    const button = list().query("button").find((b) => b.dataset.removeDomain === domain);
+    button.focus();
+    const pending = Promise.all((list()._listeners.click || []).map((fn) => fn({ target: { closest: () => button } })));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    const ok = doc.getById("confirmOk");
+    await Promise.all((ok._listeners.click || []).map((fn) => fn({ target: ok, preventDefault() {} })));
+    await pending;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  };
+
+  await remove("a.fixture.test");
+  assert.deepEqual(JSON.parse(JSON.stringify(store.customSites.map((site) => site.domain))), ["b.fixture.test"]);
+  assert.equal(doc.document.activeElement && doc.document.activeElement.dataset.removeDomain, "b.fixture.test",
+    "focus moves to the Remove button that took the removed row's place");
+
+  await remove("b.fixture.test");
+  assert.equal(store.customSites.length, 0);
+  assert.equal(doc.document.activeElement, doc.getById("customSiteInput"), "with no rows left, focus goes to the add field");
+});
