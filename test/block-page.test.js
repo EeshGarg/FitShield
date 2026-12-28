@@ -318,6 +318,19 @@ function renderBlockPage(bg, siteKey, options) {
       type === "navigation" ? [{ type: opts.navigationType || "navigate" }] : []
   };
 
+  // opts.clock: a hand-driven monotonic clock. The page's interval callbacks and
+  // document listeners are collected on it instead of running on their own, so a
+  // test decides how often the browser really ran them.
+  if (opts.clock) {
+    opts.clock.intervals = [];
+    opts.clock.listeners = {};
+    performance.now = () => opts.clock.ms;
+    win.setInterval = (fn) => { opts.clock.intervals.push(fn); return opts.clock.intervals.length; };
+    doc.document.addEventListener = (type, fn) => {
+      (opts.clock.listeners[type] = opts.clock.listeners[type] || []).push(fn);
+    };
+  }
+
   const sandbox = {
     chrome, document: Object.assign(doc.document, { hidden: false }), window: win, fetch: fetchImpl, console,
     URL, URLSearchParams, Math, Date, Number, String, Array, Object, JSON, Promise,
@@ -1229,4 +1242,61 @@ test("Latin-script locales keep the Latin full stop", async () => {
 
   const sentence = doc.getById("brand").textContent;
   assert.ok(sentence.trim().endsWith("."), `ko rendered "${sentence}"`);
+});
+
+// ---------------------------------------------------------------------------
+// The countdown measures time, not ticks
+//
+// It used to subtract one per interval callback. A browser does not run a
+// one-second interval once a second in a tab the user has switched away from:
+// Chrome slows such timers, and after five minutes hidden runs them about once
+// a minute. A 15-minute pause waited out in another tab then took hours.
+// ---------------------------------------------------------------------------
+
+async function timedBlockPage(timerSeconds) {
+  const bg = loadBackground();
+  bg.store.timerSeconds = timerSeconds;
+  bg.store.askIntent = false;
+  await bg.context.queueRefreshBlockingState();
+  const clock = { ms: 1000 };
+  const doc = renderBlockPage(bg, "delivery-doordash-com", { clock });
+  assert.ok(await waitFor(() => clock.intervals.length === 1), "the countdown starts");
+  return { doc, clock, tick: () => clock.intervals.forEach((fn) => fn()) };
+}
+
+test("a pause waited out in a throttled background tab ends on time", async () => {
+  const { doc, clock, tick } = await timedBlockPage(900);
+  assert.equal(doc.getById("timer").textContent, "900");
+
+  // Fifteen minutes pass, but the hidden tab ran the interval only 10 times.
+  for (let i = 0; i < 10; i += 1) {
+    clock.ms += 90 * 1000;
+    tick();
+  }
+
+  assert.equal(doc.getById("timer").textContent, "0", "the full pause has elapsed");
+  assert.equal(doc.getById("continue").disabled, false, "and Continue is open");
+});
+
+test("coming back to the tab shows the time really left, without waiting for a tick", async () => {
+  const { doc, clock } = await timedBlockPage(300);
+
+  clock.ms += 120 * 1000;
+  (clock.listeners.visibilitychange || []).forEach((fn) => fn({}));
+
+  assert.equal(doc.getById("timer").textContent, "180");
+  assert.equal(doc.getById("continue").disabled, true, "the pause is not over yet");
+});
+
+test("ticking faster than once a second does not shorten the pause", async () => {
+  const { doc, clock, tick } = await timedBlockPage(60);
+
+  // Sixty callbacks inside half a minute: the old counter reached zero here.
+  for (let i = 0; i < 60; i += 1) {
+    clock.ms += 500;
+    tick();
+  }
+
+  assert.equal(doc.getById("timer").textContent, "30");
+  assert.equal(doc.getById("continue").disabled, true, "Continue stays locked for the full pause");
 });
