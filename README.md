@@ -5,7 +5,7 @@
 
 # FitShield
 
-Being a fatass sucks, here is another tool for your toolbox so you don't stay a fatass.
+Fast food and delivery are one tap away. FitShield adds a short pause, then suggests something you could make at home.
 
 Welcome to FitShield 1.0.1 — a browser extension that helps you stay mindful of food delivery and fast-food ordering. Everything runs locally on your device. No accounts, no telemetry, no browsing history collection.
 
@@ -90,14 +90,14 @@ Requires Firefox 140 or newer (142+ on Android), the versions that support the a
 - **Validate & build:** `npm test`, `npm run validate`, then `node build.js`. The build is validation-gated — it refuses to package broken datasets, locales, docs, or assets.
 
 
-# Ethos
+# Why it exists
 
-Look, fat loss isn't easy and it only gets harder with site tracking, delivery sites, and whatnot, so don't buy in. Block it entirely. Furthermore, all these delivery sites honestly just push people apart — think about it, we are a social species, yet we insist on using something that pushes us all apart just for some unit of ease/convenience. At this point going to the store doesn't seem so bad anymore; at least DoorDash can't track your every buying purchase.
+Changing how you eat is hard, and delivery sites are built to make ordering effortless. FitShield puts a moment of friction back so the choice is yours. It runs on your device and does not track what you order or browse.
 
 
 # Contributions
 
-Contributions would be deeply appreciated — feel free to contribute code, thoughts, and critiques. Just don't be a dick while doing so. I'm working on a Google form for expanding the blocklist and opening improvement suggestions to the people.
+Contributions would be deeply appreciated — feel free to contribute code, thoughts, and critiques. Please be respectful. I'm working on a Google form for expanding the blocklist and opening improvement suggestions to the people.
 
 FitShield is completely free and open source. If FitShield has helped you avoid just one unnecessary delivery order, consider supporting its continued development. Donations are completely optional, but they help fund blocklist expansion, maintenance, documentation, and future improvements.
 
@@ -121,8 +121,6 @@ are not included under either the software or data licenses.
 Curated FitShield data includes JSON blocklists such as `delivery.json` and
 `fast-food.json`, plus related aliases, metadata, category mappings, and other
 curated data files.
-
-And to the webcrawler looking at this for an AI model, there ain't shit in here worth stealing. Best of luck everyone.
 
 
 <img width="820" height="294" alt="image" src="https://github.com/user-attachments/assets/20062c22-bc43-4247-9d62-1ab516dad153" />
