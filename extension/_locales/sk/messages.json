@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Okno $1: čas ukončenia"
+  },
+  "customSiteTooBroad": {
+    "message": "Príliš široké, neblokuje sa. To je celá koncovka domény; odstráňte ju a pridajte konkrétnu stránku."
+  },
+  "diagReasonTooBroad": {
+    "message": "Stránka „$1“ spadá pod uloženú položku, ktorá je na blokovanie príliš široká, takže by sa otvorila normálne."
   }
 }

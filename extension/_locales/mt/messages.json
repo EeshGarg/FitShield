@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Tieqa $1: ħin tat-tmiem"
+  },
+  "customSiteTooBroad": {
+    "message": "Wiesa' wisq, mhux imblukkat. Din hija tmiem sħiħ ta' dominju; neħħiha u żid sit speċifiku."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” taqa' taħt daħla ssejvjata li hija wiesgħa wisq biex tiġi mblukkata, għalhekk tinfetaħ normalment."
   }
 }

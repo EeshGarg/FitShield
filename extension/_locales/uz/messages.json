@@ -1105,5 +1105,11 @@
   },
   "scheduleWindowEnd": {
     "message": "$1-oyna: tugash vaqti"
+  },
+  "customSiteTooBroad": {
+    "message": "Juda keng, bloklanmagan. Bu domenning butun oxiri; uni olib tashlang va aniq sayt qo‘shing."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” bloklash uchun juda keng bo‘lgan saqlangan yozuv ostiga tushadi, shuning uchun u odatdagidek ochilardi."
   }
 }

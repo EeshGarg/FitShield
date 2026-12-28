@@ -1579,13 +1579,22 @@
   // would redirect every site under it ("co.uk" blocks all of *.co.uk), so a bare
   // suffix is refused as custom-site input. Single-label TLDs never pass (>= 2 labels).
   const PUBLIC_SUFFIXES = new Set(
-    ("co.uk org.uk ac.uk gov.uk me.uk net.uk ltd.uk plc.uk sch.uk com.au net.au org.au edu.au gov.au co.nz org.nz net.nz " +
-      "co.jp ne.jp or.jp ac.jp go.jp co.kr or.kr ne.kr com.br net.br org.br com.mx com.ar com.co com.tw com.hk com.sg " +
-      "com.my com.ph com.tr com.cn net.cn org.cn gov.cn co.in net.in org.in co.id co.th in.th co.za org.za co.il com.eg " +
-      "com.sa co.ke com.ng com.pk com.vn com.ua com.ru co.ve com.ve com.pe com.uy com.do com.gt com.sv com.hn com.ni " +
-      "com.pa com.ec com.bo com.py co.cr co.ao com.lb com.qa com.kw com.bd com.np com.lk com.kh com.la com.mm com.ge " +
-      "co.ug co.tz com.ar com.cy com.gr com.pt com.es com.fr com.de com.it co.at or.at co.hu co.ma co.zw co.bw com.gh " +
-      "com.et com.jo com.om com.bh com.mt com.mk com.ba com.al com.ee com.lv com.lt com.by com.kz com.uz com.az com.am").split(" ")
+    // "labels": the two-letter country codes, run together, that delegate each of them.
+    Object.entries({
+      "com net org gov edu": "afalamarauazbabbbdbhbmbnbobrbsbtbzcncocucydmdodzecegeretfmgegngrgugyhkiniqisjokgkhkikwkykzlalblclklrlvlymkmlmmmomsmvmwmyngnromphpkplprpsptpyqarusasbscsdsgslssstsytjtmtntotrtttwuavcvevnwsyezm",
+      com: "agaiawbibycicmcvcwdeeeesfjfrghgiglgpgthnhrhtimioitjmkmltmgmtmumxnanfninppapepfpgreroshsnsosvuguyuzvivu",
+      net: "aeagaicicmcwfjgggpgthnhtidilimioirjejmknmamemtmumxmznaninpnzpapepgrwshsothukuyuzvivuza",
+      org: "aeagaibicicvcweeesfjggghgigpgthnhthuilimioirjejmkmknlsmamemgmnmtmumxmznaninpnzpapepfpgrorsrwshsnsosvszugukuyuzvivuzazw",
+      gov: "aebfbycdcmcxeefjgdghgiieilioiritjmkmknkplsltmamemgmnmrmumznppnrsrwshsotlukzazw",
+      edu: "bicicvcweeesgdghgigpgthnhtitkmknkplsmemgmnmrmtmxmznipapepfpnrsrwsnsvuyvuza",
+      co: "aeagamaoatbbbwbzcickcrgggyhuidiliminioirjejpkekrlsmamemumwmznanzrsrwstszthtjtttzugukuzvevizazmzw",
+      ac: "aeatbdbecncrcyfjidiliminirjpkekrlklsmamemumwmznzpapgrsrwszthtjtzugukvnzazmzw",
+      gob: "arbocldoecesgthnmxnipapesvve", or: "atbicicriditjpkekrmunathtzug", go: "cicridjpkekrthtzug", ne: "jpkekrtzug",
+      me: "keuk", sc: "ketzug", sch: "aeidnguk", web: "idpktrza", "k12": "iltr", gen: "innztr", idv: "hktw",
+      "ltd plc": "uk", "asn id": "au", school: "nzza", "govt geek kiwi maori iwi": "nz", "ad ed gr lg": "jp",
+      "pe re": "kr", "firm ind res nic": "in", "nom law": "za", muni: "il", per: "sg", name: "myvn", biz: "idpktrvn",
+      my: "id", in: "th", gv: "at"
+    }).flatMap(([labels, codes]) => labels.split(" ").flatMap((label) => codes.match(/../g).map((cc) => `${label}.${cc}`)))
   );
 
   // Trailing dots, in linear time: /\.+$/ is quadratic on an inner dot run.
@@ -1644,14 +1653,10 @@
       return { reason: "invalid" };
     }
 
-    return PUBLIC_SUFFIXES.has(host) ? { reason: "public-suffix" } : { domain: host };
+    return PUBLIC_SUFFIXES.has(host) ? { reason: "public-suffix", suffix: host } : { domain: host };
   }
 
-  function normalizeCustomDomainValue(value) {
-    return parseCustomDomain(value).domain || "";
-  }
-
-  function normalizeCustomSites(value) {
+  function normalizeCustomSites(value, keepBroad) {
     if (!Array.isArray(value)) {
       return [];
     }
@@ -1660,10 +1665,13 @@
 
     value.slice(0, MAX_CUSTOM_SITES).forEach((entry) => {
       const source = typeof entry === "string" ? { domain: entry } : safeObject(entry);
-      const domain = normalizeCustomDomainValue(source.domain);
+      // Storage paths pass keepBroad: a saved suffix is user data, kept, marked, never a rule.
+      // Input validation does not, so a typed suffix is still refused.
+      const parsed = parseCustomDomain(source.domain);
+      const domain = parsed.domain || (keepBroad && parsed.suffix);
 
       if (domain && !byDomain.has(domain)) {
-        byDomain.set(domain, { domain, enabled: source.enabled !== false });
+        byDomain.set(domain, { domain, enabled: source.enabled !== false, ...(parsed.suffix && { tooBroad: true }) });
       }
     });
 
@@ -2661,7 +2669,7 @@
       customSitesEnabled: get("customSitesEnabled") !== false,
       // Was absent, so an export/import round trip replaced every custom blocked
       // domain with the empty default and called it a success.
-      customSites: normalizeCustomSites(get("customSites")),
+      customSites: normalizeCustomSites(get("customSites"), true),
       disabledDeliverySiteKeys: toStringList(get("disabledDeliverySiteKeys"), 5000),
       disabledFastFoodSiteKeys: toStringList(get("disabledFastFoodSiteKeys"), 5000),
       enabledCountries: toStringList(get("enabledCountries"), 500),

@@ -439,6 +439,8 @@ async function testDomain() {
         : tOr("diagReasonPassNoTime", "“$1” has a temporary pass, so it would open normally while the pass lasts.", [host]);
     } else if (reason === "category-off") {
       sentence = tOr("diagReasonCategoryOff", "“$1” is on the blocklist, but its whole group is switched off in Settings, so it would open normally.", [host]);
+    } else if (reason === "public-suffix") {
+      sentence = tOr("diagReasonTooBroad", "“$1” falls under a saved entry that is too broad to block, so it would open normally.", [host]);
     } else if (reason === "brand-off") {
       sentence = tOr("diagReasonBrandOff", "“$1” is on the blocklist, but you switched that site off, so it would open normally.", [host]);
     } else {

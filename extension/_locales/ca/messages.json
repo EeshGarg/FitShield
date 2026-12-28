@@ -844,5 +844,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Finestra $1: hora de finalització"
+  },
+  "customSiteTooBroad": {
+    "message": "Massa ampli, no s'ha bloquejat. És una terminació de domini sencera; elimina-la i afegeix un lloc concret."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» queda dins d'una entrada desada massa àmplia per bloquejar-la, així que s'obriria amb normalitat."
   }
 }

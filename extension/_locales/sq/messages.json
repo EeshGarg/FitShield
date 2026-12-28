@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Dritarja $1: ora e mbarimit"
+  },
+  "customSiteTooBroad": {
+    "message": "Shumë i gjerë, nuk u bllokua. Ky është një mbarim i plotë domeni; hiqeni dhe shtoni një faqe të veçantë."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” hyn nën një zë të ruajtur që është shumë i gjerë për t'u bllokuar, kështu që do të hapej normalisht."
   }
 }

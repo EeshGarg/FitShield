@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Vindue $1: sluttidspunkt"
+  },
+  "customSiteTooBroad": {
+    "message": "For bred, ikke blokeret. Det er en hel domæneendelse; fjern den, og tilføj et bestemt websted."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” hører under en gemt post, der er for bred til at blive blokeret, så den ville åbne som normalt."
   }
 }

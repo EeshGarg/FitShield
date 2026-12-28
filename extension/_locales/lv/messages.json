@@ -844,5 +844,11 @@
   },
   "scheduleWindowEnd": {
     "message": "$1. logs: beigu laiks"
+  },
+  "customSiteTooBroad": {
+    "message": "Pārāk plašs, nav bloķēts. Tas ir viss domēna beigu fragments; noņemiet to un pievienojiet konkrētu vietni."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ ietilpst saglabātā ierakstā, kas ir pārāk plašs, lai to bloķētu, tāpēc tas atvērtos kā parasti."
   }
 }

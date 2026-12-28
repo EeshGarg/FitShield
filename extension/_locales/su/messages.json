@@ -1057,5 +1057,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Jandela $1: waktos réngsé"
+  },
+  "customSiteTooBroad": {
+    "message": "Lega teuing, teu dipeungpeuk. Ieu mangrupa tungtung domain lengkep; piceun sarta tambahkeun situs husus."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” asup kana éntri nu disimpen anu lega teuing pikeun dipeungpeuk, jadi bakal muka normal."
   }
 }

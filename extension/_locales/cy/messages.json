@@ -847,5 +847,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Ffenestr $1: amser gorffen"
+  },
+  "customSiteTooBroad": {
+    "message": "Rhy eang, heb ei flocio. Dyma ddiwedd parth cyfan; tynnwch ef ac ychwanegwch wefan benodol."
+  },
+  "diagReasonTooBroad": {
+    "message": "Mae “$1” yn dod o dan gofnod wedi'i gadw sy'n rhy eang i'w flocio, felly byddai'n agor yn arferol."
   }
 }

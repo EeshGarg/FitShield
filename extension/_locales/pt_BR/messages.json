@@ -1114,5 +1114,11 @@
   },
   "scheduleWindowEnd": {
     "message": "Janela $1: horário de término"
+  },
+  "customSiteTooBroad": {
+    "message": "Amplo demais, não foi bloqueado. Isso é uma terminação de domínio inteira; remova e adicione um site específico."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” se enquadra em uma entrada salva ampla demais para ser bloqueada, então abriria normalmente."
   }
 }
