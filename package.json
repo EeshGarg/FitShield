@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node tools/run-tests.js",
     "test:affected": "node tools/affected-tests.js --run",
+    "check": "node tools/mutation-test.js",
+    "check:quick": "node tools/mutation-test.js --sample 40",
     "bench:hotpaths": "node tools/bench-hotpaths.js",
     "bench:history": "node tools/bench-history.js",
     "validate": "node tools/validate-all.js",
