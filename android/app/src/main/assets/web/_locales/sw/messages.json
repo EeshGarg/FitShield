@@ -1138,5 +1138,26 @@
   },
   "importNothingRestored": {
     "message": "Hakuna kitu katika faili hii kingeweza kurejeshwa, kwa hivyo mipangilio yako ya sasa haikubadilishwa."
+  },
+  "hostAccessOff": {
+    "message": "FitShield haina ruhusa ya kufikia tovuti zote, kwa hivyo haiwezi kuzuia kwa uhakika."
+  },
+  "hostAccessTurnOn": {
+    "message": "Washa ufikiaji wa tovuti"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield bado haina ruhusa ya kufikia tovuti zote. Hakuna kilichobadilishwa."
+  },
+  "diagHostAccessOff": {
+    "message": "Ufikiaji wa tovuti: si tovuti zote"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” iko kwenye orodha ya kuzuia, lakini FitShield haina ruhusa ya kufikia tovuti hiyo, kwa hivyo ingefunguka kawaida."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Hakuna kilichobadilishwa. Ikiongezwa kwenye data ya zamani iliyohifadhiwa hapa, hifadhi nakala hii ingefanya hifadhi nakala yako mwenyewe kuwa kubwa mno kurejeshwa (KB $1; kikomo ni KB $2)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Hakuna kilichobadilishwa. Hifadhi nakala hii pamoja na data ya zamani kwenye simu hii ingekuwa kubwa mno kuhifadhiwa nakala tena."
   }
 }

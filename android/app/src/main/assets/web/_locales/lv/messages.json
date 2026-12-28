@@ -865,5 +865,26 @@
   },
   "importNothingRestored": {
     "message": "No šī faila neko neizdevās atjaunot, tāpēc jūsu pašreizējie iestatījumi netika mainīti."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nav piekļuves visām vietnēm, tāpēc tas nevar uzticami bloķēt."
+  },
+  "hostAccessTurnOn": {
+    "message": "Ieslēgt piekļuvi vietnēm"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield joprojām nav piekļuves visām vietnēm. Nekas netika mainīts."
+  },
+  "diagHostAccessOff": {
+    "message": "Piekļuve vietnēm: ne visas vietnes"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet FitShield nav piekļuves šai vietnei, tāpēc tā atvērtos kā parasti."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nekas netika mainīts. Kopā ar šeit glabātajiem vecākajiem datiem šī dublējumkopija padarītu jūsu paša kopiju pārāk lielu, lai to atjaunotu ($1 KB; ierobežojums ir $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nekas netika mainīts. Šī dublējumkopija kopā ar vecākajiem datiem šajā tālrunī būtu pārāk liela, lai to vēlreiz dublētu."
   }
 }

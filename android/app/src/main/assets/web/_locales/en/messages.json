@@ -2660,5 +2660,33 @@
   "importNothingRestored": {
     "message": "Nothing in this file could be restored, so your current settings were not changed.",
     "description": "Shown instead of the success notice (Settings, welcome wizard, Android) when no value in the imported backup file was usable. Must make clear that the current settings are untouched."
+  },
+  "hostAccessOff": {
+    "message": "FitShield doesn't have access to all websites, so it can't block reliably.",
+    "description": "Warning in the toolbar popup (also shown on the Diagnostics page) when the browser's permission for FitShield to access all websites has been switched off or narrowed (Chrome's 'on specific sites' or 'on click'). Chrome calls this setting 'Site access'; Firefox calls it 'Access your data for all websites'."
+  },
+  "hostAccessTurnOn": {
+    "message": "Turn on site access",
+    "description": "Button under the toolbar popup warning that asks the browser to grant FitShield access to websites again."
+  },
+  "hostAccessRefused": {
+    "message": "FitShield still doesn't have access to all websites. Nothing was changed.",
+    "description": "Message in the toolbar popup after the refusal of the browser's permission request: the user pressed the button but did not grant site access."
+  },
+  "diagHostAccessOff": {
+    "message": "Site access: not all websites",
+    "description": "Row on the Diagnostics page, shown only when FitShield does not have access to all websites (access switched off or limited to some sites)."
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” is on the blocklist, but FitShield doesn't have access to the site, so it would open normally.",
+    "description": "Diagnostics domain check result when the site is on the blocklist but the browser has not given FitShield access to it. $1 is the domain."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nothing was changed. Added to the older data kept here, this backup would make your own backup too large to restore ($1 KB; the limit is $2 KB).",
+    "description": "Settings restore error in the extension. $1 is the size in KB, $2 the limit in KB. KB is the unit symbol."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nothing was changed. This backup plus the older data on this phone would be too large to back up again.",
+    "description": "Android: restore error shown when importing this backup would leave more data than can be backed up again."
   }
 }

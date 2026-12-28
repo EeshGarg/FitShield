@@ -946,5 +946,26 @@
   },
   "importNothingRestored": {
     "message": "このファイルからは何も復元できなかったため、現在の設定は変更されていません。"
+  },
+  "hostAccessOff": {
+    "message": "FitShield にはすべてのサイトへのアクセス権がないため、確実にブロックできません。"
+  },
+  "hostAccessTurnOn": {
+    "message": "サイトへのアクセスをオンにする"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield には引き続きすべてのサイトへのアクセス権がありません。何も変更されていません。"
+  },
+  "diagHostAccessOff": {
+    "message": "サイトへのアクセス: 一部のサイトのみ"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "「$1」はブロックリストに含まれていますが、FitShield にはこのサイトへのアクセス権がないため、通常どおり開きます。"
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "何も変更されていません。ここに保持されている古いデータに追加すると、このバックアップによって、ご自身のバックアップが大きすぎて復元できなくなります（$1 KB、上限は $2 KB）。"
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "何も変更されていません。このバックアップとこの端末の古いデータを合わせると、大きすぎて再びバックアップできなくなります。"
   }
 }

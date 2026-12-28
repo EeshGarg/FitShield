@@ -865,5 +865,26 @@
   },
   "importNothingRestored": {
     "message": "Sellest failist ei õnnestunud midagi taastada, seega teie praeguseid seadeid ei muudetud."
+  },
+  "hostAccessOff": {
+    "message": "FitShieldil puudub juurdepääs kõigile saitidele, seega ei saa see usaldusväärselt blokeerida."
+  },
+  "hostAccessTurnOn": {
+    "message": "Lülita saitidele juurdepääs sisse"
+  },
+  "hostAccessRefused": {
+    "message": "FitShieldil puudub endiselt juurdepääs kõigile saitidele. Midagi ei muudetud."
+  },
+  "diagHostAccessOff": {
+    "message": "Juurdepääs saitidele: mitte kõik saidid"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ on blokeerimisloendis, kuid FitShieldil puudub sellele saidile juurdepääs, seega avaneks see tavapäraselt."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Midagi ei muudetud. Koos siin hoitavate vanemate andmetega muudaks see varukoopia teie enda varukoopia taastamiseks liiga suureks ($1 KB; piirang on $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Midagi ei muudetud. See varukoopia koos selles telefonis olevate vanemate andmetega oleks uuesti varundamiseks liiga suur."
   }
 }

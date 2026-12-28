@@ -1114,5 +1114,26 @@
   },
   "importNothingRestored": {
     "message": "ከዚህ ፋይል ምንም ነገር ወደነበረበት መመለስ አልተቻለም፣ ስለዚህ የአሁኑ ቅንብሮችዎ አልተቀየሩም።"
+  },
+  "hostAccessOff": {
+    "message": "FitShield ወደ ሁሉም ጣቢያዎች መዳረሻ የለውም፣ ስለዚህ በአስተማማኝ ሁኔታ ማገድ አይችልም።"
+  },
+  "hostAccessTurnOn": {
+    "message": "የጣቢያ መዳረሻን አብራ"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield አሁንም ወደ ሁሉም ጣቢያዎች መዳረሻ የለውም። ምንም አልተለወጠም።"
+  },
+  "diagHostAccessOff": {
+    "message": "የጣቢያ መዳረሻ፦ ሁሉም ጣቢያዎች አይደሉም"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን FitShield ወደ ጣቢያው መዳረሻ የለውም፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "ምንም አልተለወጠም። እዚህ ከተቀመጠው የቆየ ውሂብ ጋር ሲደመር ይህ ምትኬ የራስዎን ምትኬ ወደነበረበት ለመመለስ በጣም ትልቅ ያደርገዋል ($1 KB፤ ገደቡ $2 KB ነው)።"
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "ምንም አልተለወጠም። ይህ ምትኬ እና በዚህ ስልክ ላይ ያለው የቆየ ውሂብ አንድ ላይ እንደገና ምትኬ ለመያዝ በጣም ትልቅ ይሆናሉ።"
   }
 }

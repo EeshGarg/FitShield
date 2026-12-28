@@ -1078,5 +1078,26 @@
   },
   "importNothingRestored": {
     "message": "له دې فایل څخه هېڅ شی بېرته رانه وړل شو، نو ستاسو اوسني تنظیمات بدل نه شول."
+  },
+  "hostAccessOff": {
+    "message": "FitShield ټولو سایټونو ته لاسرسی نه لري، نو په باوري ډول بلاک نه شي کولی."
+  },
+  "hostAccessTurnOn": {
+    "message": "سایټ ته لاسرسی چالان کړئ"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield لا هم ټولو سایټونو ته لاسرسی نه لري. هیڅ شی بدل نه شو."
+  },
+  "diagHostAccessOff": {
+    "message": "سایټ ته لاسرسی: ټول سایټونه نه"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "«$1» په بلاک لیست کې دی، خو FitShield دې سایټ ته لاسرسی نه لري، نو دا به په نورمال ډول خلاص شوی وای."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "هیڅ شی بدل نه شو. دلته ساتل شويو زړو معلوماتو سره په یوځای کېدو، دا بیکاپ به ستاسو خپل بیکاپ د بیا رغونې لپاره ډېر لوی کړي ($1 KB؛ حد $2 KB دی)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "هیڅ شی بدل نه شو. دا بیکاپ او په دې تلیفون کې زاړه معلومات به د بیا بیکاپ اخیستلو لپاره ډېر لوی شي."
   }
 }

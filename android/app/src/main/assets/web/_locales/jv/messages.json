@@ -1084,5 +1084,26 @@
   },
   "importNothingRestored": {
     "message": "Ora ana sing bisa dipulihake saka berkas iki, mula setelan sampeyan sing saiki ora diowahi."
+  },
+  "hostAccessOff": {
+    "message": "FitShield ora duwe akses menyang kabeh situs, mula ora bisa mblokir kanthi andal."
+  },
+  "hostAccessTurnOn": {
+    "message": "Uripake akses situs"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield isih ora duwe akses menyang kabeh situs. Ora ana sing diowahi."
+  },
+  "diagHostAccessOff": {
+    "message": "Akses situs: ora kabeh situs"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” ana ing dhaptar blokir, nanging FitShield ora duwe akses menyang situs kuwi, dadi bakal dibukak kaya biasane."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ora ana sing diowahi. Yen ditambahake menyang data lawas sing disimpen ing kene, serep iki bakal nggawe serep sampeyan dhewe kegedhen kanggo dipulihake ($1 KB; watese $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ora ana sing diowahi. Serep iki ditambah data lawas ing telpon iki bakal kegedhen kanggo diserep maneh."
   }
 }

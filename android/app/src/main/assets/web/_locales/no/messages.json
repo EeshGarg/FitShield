@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Ingenting i denne filen kunne gjenopprettes, så de nåværende innstillingene dine ble ikke endret."
+  },
+  "hostAccessOff": {
+    "message": "FitShield har ikke tilgang til alle nettsteder, så den kan ikke blokkere pålitelig."
+  },
+  "hostAccessTurnOn": {
+    "message": "Slå på nettstedstilgang"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield har fortsatt ikke tilgang til alle nettsteder. Ingenting er endret."
+  },
+  "diagHostAccessOff": {
+    "message": "Nettstedstilgang: ikke alle nettsteder"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "«$1» står på blokkeringslisten, men FitShield har ikke tilgang til nettstedet, så den ville åpnet seg som vanlig."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ingenting er endret. Lagt sammen med de eldre dataene som oppbevares her, ville denne sikkerhetskopien gjøre din egen sikkerhetskopi for stor til å gjenopprette ($1 KB; grensen er $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ingenting er endret. Denne sikkerhetskopien pluss de eldre dataene på denne telefonen ville blitt for stor til å sikkerhetskopiere på nytt."
   }
 }

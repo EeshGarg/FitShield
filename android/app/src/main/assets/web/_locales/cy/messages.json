@@ -868,5 +868,26 @@
   },
   "importNothingRestored": {
     "message": "Nid oedd modd adfer dim o'r ffeil hon, felly ni newidiwyd eich gosodiadau presennol."
+  },
+  "hostAccessOff": {
+    "message": "Nid oes gan FitShield fynediad at bob gwefan, felly ni all rwystro'n ddibynadwy."
+  },
+  "hostAccessTurnOn": {
+    "message": "Troi mynediad at wefannau ymlaen"
+  },
+  "hostAccessRefused": {
+    "message": "Nid oes gan FitShield fynediad at bob gwefan o hyd. Ni newidiwyd dim."
+  },
+  "diagHostAccessOff": {
+    "message": "Mynediad at wefannau: nid pob gwefan"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "Mae “$1” ar y rhestr flocio, ond nid oes gan FitShield fynediad at y wefan, felly byddai'n agor yn arferol."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ni newidiwyd dim. O'i ychwanegu at y data hŷn a gedwir yma, byddai'r copi wrth gefn hwn yn gwneud eich copi eich hun yn rhy fawr i'w adfer ($1 KB; y terfyn yw $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ni newidiwyd dim. Byddai'r copi wrth gefn hwn ynghyd â'r data hŷn ar y ffôn hwn yn rhy fawr i wneud copi wrth gefn ohono eto."
   }
 }

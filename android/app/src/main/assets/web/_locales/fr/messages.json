@@ -931,5 +931,26 @@
   },
   "importNothingRestored": {
     "message": "Rien dans ce fichier n’a pu être restauré ; vos paramètres actuels n’ont donc pas été modifiés."
+  },
+  "hostAccessOff": {
+    "message": "FitShield n’a pas accès à tous les sites, il ne peut donc pas bloquer de manière fiable."
+  },
+  "hostAccessTurnOn": {
+    "message": "Activer l’accès aux sites"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield n’a toujours pas accès à tous les sites. Rien n'a été modifié."
+  },
+  "diagHostAccessOff": {
+    "message": "Accès aux sites : pas tous les sites"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "« $1 » figure dans la liste de blocage, mais FitShield n’a pas accès au site, donc il s’ouvrirait normalement."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Rien n'a été modifié. Ajoutée aux anciennes données conservées ici, cette sauvegarde rendrait votre propre sauvegarde trop volumineuse pour être restaurée ($1 Ko ; la limite est de $2 Ko)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Rien n'a été modifié. Cette sauvegarde ajoutée aux anciennes données de ce téléphone serait trop volumineuse pour être sauvegardée à nouveau."
   }
 }
