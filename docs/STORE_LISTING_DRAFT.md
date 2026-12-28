@@ -187,6 +187,8 @@ order", "Your stats stay on-device".
 
 **versionName 1.0.2 (versionCode 11, not yet uploaded):**
 
+> • Android 8–13: fixes a crash in 1.0.1 that could stop the block screen
+> and app blocking
 > • A damaged backup no longer overwrites your settings
 > • New since 1.0, off by default: a daily pass limit, a wait between passes
 > and passphrase-encrypted backups
