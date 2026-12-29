@@ -429,14 +429,24 @@ async function runImport(text, passphrase, cancelled) {
     return;
   }
   const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(plain);
-  // `theme` is Android's text form; any other key held a value of the wrong kind.
-  let carriedNote = "";
-  if (notCarried.length) {
-    carriedNote = notCarried.every((key) => key === "theme" || key === "themeColors")
+  // `theme` is Android's text form; `legacy.customSites` means sites were saved but are
+  // not blocked; any other key held a value of the wrong kind.
+  const notes = [t("importSuccessNotice", [String(count)])];
+  const others = notCarried.filter((key) => key !== "legacy.customSites");
+  if (others.length) {
+    notes.push(others.every((key) => key === "theme" || key === "themeColors")
       ? say("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")
-      : say("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those.");
+      : say("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those."));
   }
-  importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
+  if (others.length < notCarried.length) {
+    // `settings` is the same validated file that was just imported.
+    const parked = String(settings.legacy.customSites.length);
+    const sites = t("importNotCarriedSites", [parked]);
+    notes.push(sites === "importNotCarriedSites"
+      ? `Custom sites from this file that were saved but aren't blocked: ${parked}. FitShield blocks at most 500 custom sites.`
+      : sites);
+  }
+  importNotice.textContent = notes.join(" ");
 }
 
 const importPassphraseForm = typeof FitShieldBackupPassphrase !== "undefined"

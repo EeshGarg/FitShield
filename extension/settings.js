@@ -1919,6 +1919,7 @@ if (exportSettingsButton && typeof FitShieldBackup !== "undefined") {
 /**
  * The success line for an import, plus one sentence when the file held settings that were not
  * carried. `theme` is Android's text form; any other key held a value of the wrong kind.
+ * `legacy.customSites` was saved, not left out: parkedSitesNote says that one.
  */
 function importResultNotice(restored, notCarried) {
   if (!restored) {
@@ -1926,14 +1927,29 @@ function importResultNotice(restored, notCarried) {
   }
 
   const base = t("importSuccessNotice", [String(restored)]);
+  const others = Array.isArray(notCarried) ? notCarried.filter((key) => key !== "legacy.customSites") : [];
 
-  if (!Array.isArray(notCarried) || !notCarried.length) {
+  if (!others.length) {
     return base;
   }
 
-  return notCarried.every((key) => key === "theme" || key === "themeColors")
+  return others.every((key) => key === "theme" || key === "themeColors")
     ? `${base} ${tOr("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")}`
     : `${base} ${tOr("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those.")}`;
+}
+
+/** The extra sentence, with its leading space, when the import kept sites it does not block. */
+function parkedSitesNote(settings) {
+  if (!FitShieldBackup.notCarried(settings).includes("legacy.customSites")) {
+    return "";
+  }
+
+  const parked = String(settings.legacy.customSites.length);
+  return ` ${tOr(
+    "importNotCarriedSites",
+    `Custom sites from this file that were saved but aren't blocked: ${parked}. FitShield blocks at most 500 custom sites.`,
+    [parked]
+  )}`;
 }
 
 let importPassphraseForm;
@@ -1968,7 +1984,7 @@ async function finishImport(text, passphrase, cancelled) {
   }
 
   const restored = await FitShieldBackup.applyImport(settings);
-  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)));
+  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)) + parkedSitesNote(settings));
   setTimeout(() => window.location.reload(), 900);
 }
 
