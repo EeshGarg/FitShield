@@ -568,6 +568,10 @@ class MainActivity : AppCompatActivity() {
                 // current value for them, and numbers/strings/lists are clamped.
                 var raw = settings.get(key)
                 if (legacy && raw is String && SettingsJson.isJsonText(raw)) raw = SettingsJson.parseStored(raw)
+                // The list caps count usable entries, so those go first.
+                if (raw is JSONArray && (key == "customSites" || key == "customAlternatives")) {
+                    raw = SettingsJson.acceptedFirst(key, raw)
+                }
                 val checked = SettingsSchema.sanitize(key, raw)
                 if (key == "schedule" && checked is JSONObject) { scheduleChecked = checked; continue }   // consumed below, never stored
                 if (key == "theme" && raw is JSONObject) { themeRaw = raw; continue }                                      // the extension's theme object: mapped below

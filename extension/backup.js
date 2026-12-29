@@ -569,8 +569,14 @@
 
     const checks = {
       alternativeFavorites: (raw, kept) => lost(raw, kept, same),
-      // Entries past the list's own cap are parked, so only the first ones are asked about.
-      customAlternatives: (raw) => Array.isArray(raw) && raw.slice(0, limits.total).some(cutAlternative),
+      // A list longer than the cap has every entry it does not show parked, so
+      // only the shown ones are asked about.
+      customAlternatives: (raw) =>
+        Array.isArray(raw) &&
+        (raw.length > limits.total
+          ? raw.filter((entry) => core.sanitizeCustomAlternative(entry).ok).slice(0, limits.total)
+          : raw
+        ).some(cutAlternative),
       stats: (raw, kept) => {
         const days = new Set(kept.history.map((row) => row.day));
         const badCount = (counts) =>
@@ -720,6 +726,9 @@
         uncounted += 1;
       } else if (candidate.bg) {
         mappedTheme = candidate;
+        // `theme` is written after all, so a text or damaged one is not "left out".
+        const at = notCarried.indexOf("theme");
+        if (at >= 0) notCarried.splice(at, 1);
       } else {
         notCarried.push("themeColors");
         uncounted += 1;
@@ -773,10 +782,17 @@
       }
     }
 
-    // Custom alternatives past the cap are kept the same way, unchanged.
-    const extra = Array.isArray(settings.customAlternatives)
-      ? settings.customAlternatives.slice(core.CUSTOM_LIMITS.total)
-      : [];
+    // Custom alternatives are kept the same way, unchanged: in a list longer
+    // than the cap, every entry that is not among those shown.
+    const alternatives = settings.customAlternatives;
+    const extra = [];
+    if (Array.isArray(alternatives) && alternatives.length > core.CUSTOM_LIMITS.total) {
+      let shown = 0;
+      alternatives.forEach((entry) => {
+        if (shown < core.CUSTOM_LIMITS.total && core.sanitizeCustomAlternative(entry).ok) shown += 1;
+        else if (entry !== null && !(typeof entry === "string" && !entry.trim())) extra.push(entry);
+      });
+    }
     if (extra.length) {
       out.legacy = getRecords().mergeLegacy(out.legacy || source.legacy, { customAlternatives: extra });
       notCarried.push("legacy.customAlternatives");

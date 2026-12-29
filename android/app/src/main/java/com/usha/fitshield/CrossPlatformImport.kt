@@ -38,6 +38,51 @@ object CrossPlatformImport {
         return SiteSplit(park, usable.size > MAX_CUSTOM_SITES)
     }
 
+    /**
+     * The order in which a list longer than [max] is handed to the cap, as indices: the first
+     * [max] usable distinct entries, then every other one, to be parked. The cap counts accepted
+     * entries (fitshield-core normalizeCustomSites), not raw ones. [keys] is one per entry, null
+     * when it is unusable; [blank] entries hold nothing and are left out, as are repeats of an
+     * accepted key.
+     */
+    fun capOrder(keys: List<String?>, blank: List<Boolean>, max: Int): List<Int> {
+        val accepted = LinkedHashMap<String, Int>()
+        val rest = ArrayList<Int>()
+        for (i in keys.indices) {
+            val key = keys[i]
+            when {
+                blank[i] -> Unit
+                key == null -> rest.add(i)
+                key in accepted -> Unit
+                accepted.size < max -> accepted[key] = i
+                else -> rest.add(i)
+            }
+        }
+        return accepted.values + rest
+    }
+
+    /**
+     * The domain the extension would block for [value], or null when it would refuse it
+     * (fitshield-core parseCustomDomain; public suffixes are kept there, so they count here).
+     */
+    fun domainKey(value: String?): String? {
+        val text = value?.trim()?.lowercase() ?: return null
+        val rest = text.replace(Regex("^[a-z][a-z0-9+.-]*://"), "")
+        val ends = if (rest != text) charArrayOf('/', '\\', '?', '#') else charArrayOf('/', '?', '#')
+        fun strip(h: String) = h.replace(Regex("^(?:www\\.)+"), "").trim('.')
+        var host = rest.split(*ends)[0].substringAfterLast('@').replace(Regex(":\\d*$"), "")
+        host = strip(if (host.length > 2048) "" else host)
+        if (host.any { it.code > 127 }) {
+            host = strip(runCatching { java.net.IDN.toASCII(host).lowercase() }.getOrNull() ?: return null)
+        }
+        val labels = host.split('.')
+        val label = Regex("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?")
+        val tld = Regex("[a-z]{2,}|xn--[a-z0-9-]+")
+        return host.takeIf {
+            it.length <= 253 && labels.size >= 2 && labels.all { l -> label.matches(l) } && tld.matches(labels.last())
+        }
+    }
+
     /** One extension schedule window. [days] null means the window did not say (= every day). */
     class Window(val days: List<Int>?, val start: String?, val end: String?)
 

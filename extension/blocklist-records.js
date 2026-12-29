@@ -145,10 +145,11 @@
     return new Map(disambiguateKeys(records).filter((r) => !r.tooBroad).map((r) => [r.domain, r]));
   }
 
-  // Stored entries first, then new ones; nothing stored is dropped.
+  // Stored entries first, then new ones; nothing stored is dropped. Storage may
+  // reorder object keys, so entries are compared by their canonical text.
   const union = (stored, added) => {
     const merged = new Map();
-    [].concat(stored || [], added || []).forEach((entry) => merged.set(JSON.stringify(entry), entry));
+    [].concat(stored || [], added || []).forEach((entry) => merged.set(canonical(entry), entry));
     return [...merged.values()];
   };
 
@@ -174,6 +175,8 @@
     const before = stored && stored.customSites;
     const kept = new Set(core.normalizeCustomSites(before, true).map((site) => site.domain));
     const refused = (Array.isArray(before) ? before : []).filter((entry) => {
+      // A blank or null entry holds nothing to keep.
+      if (entry === null || entry === undefined || (typeof entry === "string" && !entry.trim())) return false;
       const parsed = core.parseCustomDomain(typeof entry === "string" ? entry : entry && entry.domain);
       return !kept.has(parsed.domain || parsed.suffix);
     });
