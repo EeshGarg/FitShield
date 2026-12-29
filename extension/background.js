@@ -64,6 +64,15 @@ if (typeof importScripts === "function") {
       "then Load unpacked from extension/ or dist/chrome.";
     console.error("[FitShield] FATAL:", FS_DIAG.bootError, error);
   }
+
+  // Import and reset only: a failure here must not stop blocking.
+  try {
+    if (typeof FitShieldBackup === "undefined") {
+      importScripts("backup.js");
+    }
+  } catch (error) {
+    console.error("[FitShield] Could not load backup.js", error);
+  }
 }
 
 if (typeof FitShieldBlocklist !== "undefined") {
