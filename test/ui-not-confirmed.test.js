@@ -4,10 +4,6 @@
  * was not confirmed in time; it may still finish. A page that says "your
  * blocklist was not changed" then is making a claim it cannot know. Each sender
  * must say the change is unconfirmed and re-read what is stored.
- *
- * The stubbed chrome.i18n returns "" for every key, so the key asked for is
- * recorded by wrapping getMessage: the assertion is on the key and on the text
- * it produced, not on English that the locale files own.
  */
 
 const test = require("node:test");
@@ -16,7 +12,7 @@ const assert = require("node:assert/strict");
 const { renderPopup, settle, waitFor } = require("./helpers/popup-dom.js");
 const { renderSettings, waitFor: waitForSettings } = require("./helpers/settings-dom.js");
 
-const NOTICE = "NOT-CONFIRMED-NOTICE";
+const NOTICE = require("../extension/_locales/en/messages.json").saveNotConfirmed.message;
 const UNCONFIRMED = { ok: false, error: "Saving to storage timed out.", reason: "notConfirmed" };
 
 function blockState(extra) {
@@ -28,12 +24,10 @@ function blockState(extra) {
   };
 }
 
-/** Make `saveNotConfirmed` resolve, and record every message sent to the worker. */
+/** Record every message sent to the worker. */
 function stub(chrome, respond) {
   const sent = [];
-  const getMessage = chrome.i18n.getMessage;
   const send = chrome.runtime.sendMessage;
-  chrome.i18n.getMessage = (key, subs) => (key === "saveNotConfirmed" ? NOTICE : getMessage(key, subs));
   chrome.runtime.sendMessage = async (message) => {
     sent.push(message.type);
     const reply = respond(message);

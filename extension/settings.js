@@ -883,7 +883,7 @@ const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored."
 
 // The worker's notConfirmed reply: the write started and may still finish, so
 // the page must not say nothing changed.
-const SAVE_NOT_CONFIRMED_NOTICE = "That change is not confirmed yet and may still finish. Showing what is stored.";
+const SAVE_NOT_CONFIRMED_NOTICE = "That change wasn't confirmed. Check your list before trying again.";
 
 // Re-render from storage first: rendering can replace the notice (a search).
 async function reportNotConfirmed() {
