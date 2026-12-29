@@ -622,8 +622,13 @@ async function storageSet(changes) {
     changes = { ...changes };
     keys.forEach((k) => { changes[k] = R.mergeOntoNewer(k, stored[k], changes[k]); });
   }
-  return chrome.storage.local.set(changes);
+  return boundedWrite(chrome.storage.local.set(changes));
 }
+
+// A write that never settles would hold its chain for the worker's life. It
+// REJECTS (code "write_timeout", never reported as saved) and may still land.
+// 8 s: far above a healthy write, and two in a row stay under the 30 s idle kill.
+const boundedWrite = (write) => withTimeout(write, 8000, "Saving to storage", "write_timeout");
 
 // Always resolves an array. An unreadable list (lastError, non-array) is [] and sets
 // getDynamicRules.unreadable, so callers can clear by id instead of by listing.
@@ -640,10 +645,10 @@ function getDynamicRules() {
 // always cleared on settle so nothing leaks. Used where a hung platform call
 // would otherwise outlast the diagnostics page's own 4 s deadline.
 const DIAGNOSTICS_DEADLINE_MS = 2500;
-function withTimeout(promise, ms, label) {
+function withTimeout(promise, ms, label, code) {
   let timer = null;
   const deadline = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms} ms`)), ms);
+    timer = setTimeout(() => reject(Object.assign(new Error(`${label} timed out after ${ms} ms`), { code })), ms);
   });
   return Promise.race([Promise.resolve(promise), deadline]).finally(() => {
     if (typeof clearTimeout === "function") {
@@ -736,7 +741,7 @@ async function ensureBlockPageToken() {
       }
 
       try {
-        await chrome.storage.session.set({ [BLOCK_TOKEN_KEY]: token });
+        await boundedWrite(chrome.storage.session.set({ [BLOCK_TOKEN_KEY]: token }));
       } catch (error) {
         // Unstorable, but still usable for this worker generation.
       }
@@ -1973,7 +1978,7 @@ async function writePassLimits(result) {
   if (result.pending) {
     set[PASS_LIMIT_PENDING_KEY] = result.pending;
   } else {
-    await chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]);
+    await boundedWrite(chrome.storage.local.remove([PASS_LIMIT_PENDING_KEY]));
   }
 
   await storageSet(set);
