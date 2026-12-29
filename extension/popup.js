@@ -518,10 +518,16 @@ function getStatusMessage(state) {
 
   // Without access to all websites, "Shield up" and "Everything else is still
   // blocked" are untrue. Only a running pass is still worth a sentence; "" hides
-  // the line and leaves the site-access warning to speak.
+  // the line and leaves the site-access warning to speak. "Blocking resumes" is
+  // for a pass that paused all of it, so scoped passes name their sites.
   if (state.hostAccess === false) {
-    const until = Math.max(Number(bypassUntil) || 0, ...passes.map((pass) => Number(pass.expiresAt) || 0));
-    return until > now ? t("statusBypassActive", [formatTimeRemaining(until - now)]) : "";
+    if (passes.length === 0 ? bypassUntil > now : passes.some((pass) => pass.scope === "all")) {
+      const until = Math.max(Number(bypassUntil) || 0, ...passes.map((pass) => Number(pass.expiresAt) || 0));
+      return t("statusBypassActive", [formatTimeRemaining(until - now)]);
+    }
+
+    const targets = new Set(passes.map((pass) => String(pass.target || "").trim()).filter(Boolean));
+    return [...targets].map((site) => t("diagReasonPassNoTime", [site])).join(" ");
   }
 
   if (activeSiteCount === 0) {
