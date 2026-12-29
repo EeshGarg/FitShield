@@ -1314,7 +1314,8 @@ const CLOCK_HIGH_WATER_KEY = "clockHighWater";
 const CLOCK_STEP_TOLERANCE_MS = 60 * 1000;
 const CLOCK_HIGH_WATER_WRITE_MS = 30 * 1000;
 
-// createdAt of every pass a clock step revoked: a refused write leaves it stored.
+// createdAt of passes revoked by a clock step (a refused write leaves them
+// stored) or refused to the user as unconfirmed.
 const steppedOut = new Set();
 const unrevoked = (passes) => passes.filter((pass) => !steppedOut.has(pass.createdAt));
 // The mark is bookkeeping: a refused write must not stop the rules being updated.
@@ -1805,7 +1806,7 @@ async function grantPass(request) {
   let limitRefusal = null;
   let clockRefusal = false;
 
-  await queuePassUpdate(async () => {
+  const writing = queuePassUpdate(async () => {
     // A revoke issued after this grant started outranks it, however the two
     // ended up ordered on the chain.
     if (revokeGeneration - own.bumps !== generationAtStart) {
@@ -1868,6 +1869,19 @@ async function grantPass(request) {
     );
   });
 
+  try {
+    await writing;
+  } catch (error) {
+    if (error.code !== "write_timeout") throw error;
+    const { passes } = await chrome.storage.local.get(["passes"]);
+
+    if (!(Array.isArray(passes) && passes.some((p) => p && p.createdAt === pass.createdAt))) {
+      // Refused to the user, so it must open nothing if the write lands later.
+      steppedOut.add(pass.createdAt);
+      return { ok: false, granted: false, error: "The pass could not be confirmed.", reason: "notConfirmed" };
+    }
+  }
+
   if (clockRefusal) {
     return { ok: false, granted: false, error: "The device clock is not readable.", reason: "clockError" };
   }
@@ -1925,7 +1939,16 @@ async function revokeAllPasses(options) {
   // grant that was already in flight when the user pressed it. "End all passes"
   // has to mean it.
   revokeGeneration += 1;
-  await queuePassUpdate(() => storageSet({ passes: [] }));
+  try {
+    await queuePassUpdate(() => storageSet({ passes: [] }));
+  } catch (error) {
+    if (error.code !== "write_timeout") throw error;
+    const { passes } = await chrome.storage.local.get(["passes"]);
+
+    if (Array.isArray(passes) && passes.length > 0) {
+      return { ok: false, error: "Ending the passes could not be confirmed.", reason: "notConfirmed" };
+    }
+  }
   await queueRefreshBlockingState();
   return { ok: true };
 }
