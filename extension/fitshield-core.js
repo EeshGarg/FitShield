@@ -1452,6 +1452,12 @@
     return localDayKey(next);
   }
 
+  // A real YYYY-MM-DD date.
+  function isDayKey(day) {
+    const at = Date.parse(`${day}T00:00:00Z`);
+    return /^\d{4}-\d\d-\d\d$/.test(day) && at === at && new Date(at).toISOString().startsWith(day);
+  }
+
   // Duplicate day rows SUM (no data loss), matching Android's sanitize. When
   // `now` is given (READ paths: recap, display), rows later than tomorrow are
   // excluded. Write paths omit it: a backward clock jump makes the user's real
@@ -1467,7 +1473,8 @@
 
       const day = entry.day.slice(0, 10);
 
-      if (limit !== null && /^\d{4}-\d{2}-\d{2}$/.test(day) && day > limit) {
+      // A non-date sorts last, is never pruned and crowds real days out.
+      if (!isDayKey(day) || (limit !== null && day > limit)) {
         return;
       }
 
@@ -1526,17 +1533,9 @@
    * A local, non-judgmental summary of the last 7 local days.
    * Returns counts only — no scores, no streaks, no projections.
    *
-   * It also returns ONLY figures from those seven days. It used to add a
-   * `topCategory` computed from `blockedByCategory`, which is a lifetime running
-   * map with no per-day buckets, and the surfaces printed it under a heading
-   * that reads "This week" — so a customer who had not touched pizza in six
-   * months was still told their most interrupted category this week was pizza.
-   * It was the one row in the panel that could not be reconciled with the
-   * others. The all-time breakdown is still shown, honestly labelled, in
-   * Settings' "Most blocked categories" list, which reads `blockedByCategory`
-   * directly. Restoring it here means bucketing category counts per local day
-   * into `history` first, so the number comes from the same seven days as the
-   * rest of the panel.
+   * It also returns ONLY figures from those seven days: `blockedByCategory` is a
+   * lifetime map with no per-day buckets, so it has no place under "This week"
+   * until `history` buckets categories by day. Settings shows it as all-time.
    */
   function weeklyRecap(stats, now) {
     const source = safeObject(stats);
@@ -2815,6 +2814,7 @@
     MAX_COUNT_KEYS,
     MAX_STAT_TOTAL,
     normalizeStatHistory,
+    isDayKey,
     applyStatEvent,
     weeklyRecap,
     localDayKey,

@@ -491,7 +491,11 @@
       stats: (v) =>
         isPlainObject(v) &&
         (v.totals === undefined || (isPlainObject(v.totals) && Object.values(v.totals).every(numeric))) &&
-        (v.history === undefined || list(v.history, (items) => core.normalizeStatHistory(items))),
+        (v.history === undefined ||
+          list(v.history, (items) => core.normalizeStatHistory(items)) ||
+          // Rows whose dates are unusable are dropped; the totals beside them are real.
+          (v.totals !== undefined && Array.isArray(v.history) &&
+            v.history.every((row) => isPlainObject(row) && typeof row.day === "string"))),
       theme: (v) => map(v, core.normalizeTheme),
       // Presentation keys core.readSettings does not know are copied raw, so each
       // is held to the type and range the page that writes it uses.
@@ -1179,7 +1183,7 @@
           return;
         }
         const day = entry.day.slice(0, 10);
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day > limit) {
+        if (!getCore().isDayKey(day) || day > limit) {
           return;
         }
         const into = byDay.get(day) || {};
