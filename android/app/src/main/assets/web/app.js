@@ -277,6 +277,10 @@
       lines.push(tr("importNotCarriedSites", "Custom sites from this file that were saved but aren't blocked: $1.", [String(parked)]));
       if (detail.parkedOverLimit === true) lines.push(tr("importNotCarriedSitesLimit", "FitShield blocks at most 500 custom sites."));
     }
+    const alternatives = detail.parkedCustomAlternatives;
+    if (list.includes("legacy.customAlternatives") && Number.isInteger(alternatives) && alternatives > 0) {
+      lines.push(tr("importNotCarriedAlternatives", "Custom alternatives from this file that were saved but aren't shown: $1. FitShield shows at most 60.", [String(alternatives)]));
+    }
     return lines.join(" ");
   }
   // A live success is followed at once by MainActivity's reload, which throws this page

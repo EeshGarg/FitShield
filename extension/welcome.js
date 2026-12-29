@@ -429,16 +429,16 @@ async function runImport(text, passphrase, cancelled) {
     return;
   }
   const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(plain);
-  // `theme` is Android's text form; `legacy.customSites` means sites were saved but are
-  // not blocked; any other key held a value of the wrong kind.
+  // `theme` is Android's text form; the `legacy.` keys mean entries were saved but are
+  // not used; any other key held a value of the wrong kind.
   const notes = [t("importSuccessNotice", [String(count)])];
-  const others = notCarried.filter((key) => key !== "legacy.customSites");
+  const others = notCarried.filter((key) => key !== "legacy.customSites" && key !== "legacy.customAlternatives");
   if (others.length) {
     notes.push(others.every((key) => key === "theme" || key === "themeColors")
       ? say("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")
       : say("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those."));
   }
-  if (others.length < notCarried.length) {
+  if (notCarried.includes("legacy.customSites")) {
     // `settings` is the same validated file that was just imported.
     const parked = String(settings.legacy.customSites.length);
     const sites = t("importNotCarriedSites", [parked]);
@@ -454,6 +454,13 @@ async function runImport(text, passphrase, cancelled) {
     if (usable.size > FitShieldCore.MAX_CUSTOM_SITES) {
       notes.push(say("importNotCarriedSitesLimit", "FitShield blocks at most 500 custom sites."));
     }
+  }
+  if (notCarried.includes("legacy.customAlternatives")) {
+    const parked = String(settings.legacy.customAlternatives.length);
+    const alternatives = t("importNotCarriedAlternatives", [parked]);
+    notes.push(alternatives === "importNotCarriedAlternatives"
+      ? `Custom alternatives from this file that were saved but aren't shown: ${parked}. FitShield shows at most 60.`
+      : alternatives);
   }
   importNotice.textContent = notes.join(" ");
 }
