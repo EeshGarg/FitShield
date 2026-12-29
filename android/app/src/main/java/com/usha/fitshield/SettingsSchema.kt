@@ -74,7 +74,7 @@ internal object SettingsSchema {
         "customSitesEnabled" to bool(),
         "disabledDeliverySiteKeys" to list(5_000, 200),
         "disabledFastFoodSiteKeys" to list(5_000, 200),
-        "customSites" to Spec(Kind.TREE_LIST, maxItems = 500),  // fitshield-core MAX_CUSTOM_SITES
+        "customSites" to Spec(Kind.TREE_LIST, maxItems = CrossPlatformImport.MAX_CUSTOM_SITES),
         "enabledCountries" to list(300, 64),
         "enabledCategories" to list(100, 64),
         "quickAccessCountries" to list(300, 64),

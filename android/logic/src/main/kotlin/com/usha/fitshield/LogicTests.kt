@@ -846,6 +846,27 @@ private fun parityTests() {
 private fun crossPlatformTests() {
     val all = listOf(0, 1, 2, 3, 4, 5, 6)
     fun w(days: List<Int>?, s: String?, e: String?) = CrossPlatformImport.Window(days, s, e)
+    fun sites(n: Int) = (0 until n).map { "s$it.example" }
+    check("CrossPlatform: a custom site list at the cap parks nothing") {
+        val split = CrossPlatformImport.splitCustomSites(sites(500))
+        eq(split.park, emptyList<Int>())
+        eq(split.overLimit, false)
+    }
+    check("CrossPlatform: every custom site past the cap is parked") {
+        val split = CrossPlatformImport.splitCustomSites(sites(503))
+        eq(split.park, listOf(500, 501, 502))
+        eq(split.overLimit, true)
+    }
+    check("CrossPlatform: a repeat of a kept site is not parked, an unusable entry is") {
+        val split = CrossPlatformImport.splitCustomSites(sites(500) + listOf(" S0.Example ", null, "", "new.example"))
+        eq(split.park, listOf(501, 502, 503))
+        eq(split.overLimit, true)
+    }
+    check("CrossPlatform: junk past the cap is parked without claiming the limit") {
+        val split = CrossPlatformImport.splitCustomSites(sites(499) + listOf(null, "not a site"))
+        eq(split.park, listOf(500))
+        eq(split.overLimit, false)
+    }
     check("CrossPlatform: one daily window maps exactly") {
         eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(all, "19:30", "02:00"))),
             CrossPlatformImport.Flat(true, "19:30", "02:00", true))

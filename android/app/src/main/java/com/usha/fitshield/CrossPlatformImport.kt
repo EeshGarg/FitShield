@@ -12,6 +12,29 @@ package com.usha.fitshield
  */
 object CrossPlatformImport {
 
+    /** fitshield-core MAX_CUSTOM_SITES. */
+    const val MAX_CUSTOM_SITES = 500
+
+    /**
+     * [park]: indices past the cap that would otherwise be discarded. [overLimit]: the file
+     * holds more distinct usable sites than the cap.
+     */
+    class SiteSplit(val park: List<Int>, val overLimit: Boolean)
+
+    /**
+     * Which entries of an imported customSites list are past the cap and must be kept aside
+     * (extension/blocklist-records.js keepRefusedSites). [domains] is one per file entry, null
+     * when the entry names none. An entry repeating a kept domain loses nothing; only an exact
+     * repeat (case and edge spaces aside) counts, so this never parks less than it should.
+     */
+    fun splitCustomSites(domains: List<String?>): SiteSplit {
+        val keys = domains.map { d -> d?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } }
+        val kept = keys.take(MAX_CUSTOM_SITES).filterNotNull().toHashSet()
+        val park = (MAX_CUSTOM_SITES until keys.size).filter { keys[it] == null || keys[it] !in kept }
+        val usable = keys.filterNotNull().filter { k -> '.' in k && k.none { it.isWhitespace() } }.toHashSet()
+        return SiteSplit(park, usable.size > MAX_CUSTOM_SITES)
+    }
+
     /** One extension schedule window. [days] null means the window did not say (= every day). */
     class Window(val days: List<Int>?, val start: String?, val end: String?)
 
