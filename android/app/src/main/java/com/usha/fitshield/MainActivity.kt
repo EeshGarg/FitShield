@@ -416,9 +416,10 @@ class MainActivity : AppCompatActivity() {
      */
     fun reportResult(
         action: String, ok: Boolean, reason: String?, count: Int? = null,
-        message: String? = null, notCarried: List<String> = emptyList(), status: String? = null
+        message: String? = null, notCarried: List<String> = emptyList(), status: String? = null,
+        parkedCustomSites: Int = 0, parkedOverLimit: Boolean = false
     ): String {
-        val json = WebAppBridge.resultJson(action, ok, reason, count, notCarried, status)
+        val json = WebAppBridge.resultJson(action, ok, reason, count, notCarried, status, parkedCustomSites, parkedOverLimit)
         WebAppBridge.lastResultJson = json
         val text = when {
             message != null -> message
@@ -552,6 +553,7 @@ class MainActivity : AppCompatActivity() {
             val forced = LinkedHashMap<String, String>()
             var scheduleChecked: JSONObject? = null
             var themeRaw: JSONObject? = null
+            var sitesRaw: JSONArray? = null
             val keys = settings.keys()
             while (keys.hasNext()) {
                 val key = keys.next()
@@ -568,6 +570,25 @@ class MainActivity : AppCompatActivity() {
                 if (key == "theme" && raw is JSONObject) { themeRaw = raw; continue }                                      // the extension's theme object: mapped below
                 if (checked == null) { skipped++; continue }
                 accepted[key] = encodeForStore(checked, false)
+                if (key == "customSites") sitesRaw = raw as? JSONArray
+            }
+            // Sites past the cap are saved under legacy.customSites, never discarded.
+            var parked = sitesRaw?.let {
+                SettingsJson.parkCustomSites(it, JSONArray(accepted.getValue("customSites")), accepted["legacy"])
+            }
+            if (parked != null) {
+                val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+                val storable = parked.legacy?.let {
+                    SettingsJson.mergeLegacy(runCatching { prefs.getString("legacy", null) }, it)
+                } != null
+                if (storable) {
+                    notCarried.add("legacy.customSites")
+                } else {
+                    // Nowhere to keep them: the device's own list stays as it is.
+                    accepted.remove("customSites")
+                    notCarried.add("customSites"); skipped++
+                    parked = null
+                }
             }
             // The extension's structured schedule is the truth when the file has one: its flat
             // trio is only a projection and is the defaults for a schedule it cannot express.
@@ -596,12 +617,14 @@ class MainActivity : AppCompatActivity() {
                 else { notCarried.add("theme"); skipped++ }
             }
             require(accepted.isNotEmpty()) { "no valid settings" }
-            ImportPlan(accepted, skipped, notCarried.toList(), forced)
+            ImportPlan(accepted, skipped, notCarried.toList(), forced, parked)
         }
 
         result.onSuccess { plan ->
             val accepted = plan.accepted
             val count = accepted.size
+            // `legacy` made only of parked sites is written but is not one of the file's settings.
+            val writes = plan.parked?.legacy?.let { accepted + ("legacy" to it) } ?: accepted
             val skippedNote = if (plan.skipped > 0)
                 resources.getQuantityString(R.plurals.import_dialog_skipped_note, plan.skipped, plan.skipped) else ""
             importDialog?.setOnDismissListener(null)
@@ -617,7 +640,7 @@ class MainActivity : AppCompatActivity() {
                     val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
                     // Refused before anything is edited: our own backup must stay restorable.
                     if (SettingsJson.restoreTooLarge(
-                            prefs.all, accepted, plan.forced,
+                            prefs.all, writes, plan.forced,
                             BackupExport.versionName(this), System.currentTimeMillis()
                         )
                     ) {
@@ -631,7 +654,7 @@ class MainActivity : AppCompatActivity() {
                     if (limitKeysSeen) {
                         PassLimitChange.apply(prefs, editor, accepted[PassLimitChange.KEY_LIMIT], accepted[PassLimitChange.KEY_COOLDOWN], System.currentTimeMillis())
                     }
-                    accepted.forEach { (k, v) ->
+                    writes.forEach { (k, v) ->
                         if (k in PassLimitChange.LIMIT_KEYS) return@forEach
                         if (k != "legacy") editor.putString(k, v)
                         // `legacy` holds preserved data: the file adds to it, never replaces it.
@@ -649,7 +672,10 @@ class MainActivity : AppCompatActivity() {
                         resources.getQuantityString(R.plurals.import_done, count, count) +
                             if (plan.skipped > 0) getString(R.string.import_done_skipped_suffix, plan.skipped) else ""
                     )
-                    reportResult("importSettings", true, null, count = count, message = null, notCarried = plan.notCarried)
+                    reportResult(
+                        "importSettings", true, null, count = count, message = null, notCarried = plan.notCarried,
+                        parkedCustomSites = plan.parked?.count ?: 0, parkedOverLimit = plan.parked?.overLimit == true
+                    )
                     webView.reload()
                 }
                 .setNegativeButton(R.string.import_dialog_cancel) { _, _ -> reportResult("importSettings", false, "cancelled") }
@@ -680,7 +706,8 @@ class MainActivity : AppCompatActivity() {
 
     private class ImportPlan(
         val accepted: Map<String, String>, val skipped: Int,
-        val notCarried: List<String> = emptyList(), val forced: Map<String, String> = emptyMap()
+        val notCarried: List<String> = emptyList(), val forced: Map<String, String> = emptyMap(),
+        val parked: SettingsJson.ParkedSites? = null
     )
 
     /** The window objects of a validated structured schedule, as plain values for [CrossPlatformImport]. */

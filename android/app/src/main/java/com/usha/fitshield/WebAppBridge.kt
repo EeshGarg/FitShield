@@ -570,13 +570,18 @@ class WebAppBridge(host: AppCompatActivity) {
         private val resultCounter = AtomicLong()
 
         /** The one JSON shape every result takes; see the contract above. */
-        internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList(), status: String? = null): String =
+        internal fun resultJson(
+            action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList(), status: String? = null,
+            parkedCustomSites: Int = 0, parkedOverLimit: Boolean = false
+        ): String =
             JSONObject().put("action", action).put("ok", ok).apply {
                 if (reason != null) put("reason", reason)
                 if (count != null) put("count", count)
                 if (status != null) put("status", status)
                 // Settings from the other platform that this device could not carry exactly.
                 if (notCarried.isNotEmpty()) put("notCarried", org.json.JSONArray(notCarried))
+                // Custom sites an import saved under legacy.customSites but does not block.
+                if (parkedCustomSites > 0) put("parkedCustomSites", parkedCustomSites).put("parkedOverLimit", parkedOverLimit)
                 put("id", "$processStartMs-${resultCounter.incrementAndGet()}")
             }.toString()
     }

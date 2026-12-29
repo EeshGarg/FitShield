@@ -69,6 +69,39 @@ internal object SettingsJson {
     }
 
     /**
+     * What an import does with the custom sites past the cap. [legacy] is the file's own
+     * `legacy` text plus those entries, or null when they cannot be stored (the caller must
+     * then leave the device's customSites alone). [count] is how many sites it sets aside.
+     */
+    class ParkedSites(val legacy: String?, val count: Int, val overLimit: Boolean)
+
+    /**
+     * [raw] is the file's customSites, [kept] the capped list SettingsSchema accepted and
+     * [fileLegacy] the accepted `legacy` text. Null when the cap discards nothing.
+     */
+    fun parkCustomSites(raw: JSONArray, kept: JSONArray, fileLegacy: String?): ParkedSites? {
+        if (raw.length() <= CrossPlatformImport.MAX_CUSTOM_SITES) return null
+        val entries = ArrayList<Any>(raw.length())
+        for (i in 0 until kept.length()) entries.add(kept.get(i))
+        for (i in kept.length() until raw.length()) {
+            // Each entry meets the same bounds as a kept one, with its own node budget.
+            val one = SettingsSchema.sanitize("customSites", JSONArray().put(raw.opt(i))) as? JSONArray
+                ?: return ParkedSites(null, 0, false)
+            entries.add(one.get(0))
+        }
+        val split = CrossPlatformImport.splitCustomSites(entries.map {
+            (if (it is JSONObject) it.opt("domain") else it) as? String
+        })
+        if (split.park.isEmpty()) return null
+        val parked = JSONObject().put("customSites", JSONArray(split.park.map { entries[it] }))
+        // Merged onto an object even when the file has no legacy, so repeats are removed.
+        val legacy = mergeLegacy(Result.success(fileLegacy ?: "{}"), parked.toString())
+            ?: return ParkedSites(null, 0, false)
+        val count = JSONObject(legacy).optJSONArray("customSites")?.length() ?: 0
+        return ParkedSites(legacy, count, split.overLimit)
+    }
+
+    /**
      * True when the restore would leave a profile whose own backup cannot be restored:
      * its export is over the import byte cap and bigger than the current one, or its
      * `legacy` grew from one SettingsSchema accepts (or none) into one it rejects whole
