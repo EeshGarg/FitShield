@@ -657,6 +657,10 @@ function withTimeout(promise, ms, label, code) {
   });
 }
 
+// Waits a moment for work nothing depends on; it carries on in its own chain.
+// The task must handle its own errors.
+const briefly = (task) => withTimeout(task, 500).catch(() => {});
+
 // ---------------------------------------------------------------------------
 // Block-page provenance
 // ---------------------------------------------------------------------------
@@ -930,10 +934,8 @@ let refreshChain = Promise.resolve();
 // machine can read. Every refresh (startup, alarm, settings change) writes the
 // pruned map back, so nothing outlives its window just because the user stopped
 // continuing to blocked sites.
-async function pruneStoredRepeatHistory(settings) {
-  const { repeatHistory } = await chrome.storage.local.get(["repeatHistory"]);
-
-  if (!repeatHistory) {
+async function pruneStoredRepeatHistory() {
+  if (!(await chrome.storage.local.get(["repeatHistory"])).repeatHistory) {
     return;
   }
 
@@ -942,11 +944,16 @@ async function pruneStoredRepeatHistory(settings) {
   // in, kept on disk for a feature that is not running — which is precisely the
   // data the product promises it does not accumulate. Switching the feature off
   // therefore deletes it, rather than freezing it in place forever.
-  const wanted = settings.repeatFrictionEnabled ? settings.repeatHistory : {};
+  // On the pass chain, read afresh: grantPass writes this map too.
+  await queuePassUpdate(async () => {
+    const raw = await chrome.storage.local.get(SETTINGS_KEYS);
+    const settings = FitShieldCore.readSettings({ ...raw, ...migratedFallback });
+    const wanted = settings.repeatFrictionEnabled ? settings.repeatHistory : {};
 
-  if (JSON.stringify(repeatHistory) !== JSON.stringify(wanted)) {
-    await storageSet({ repeatHistory: wanted });
-  }
+    if (raw.repeatHistory && JSON.stringify(raw.repeatHistory) !== JSON.stringify(wanted)) {
+      await storageSet({ repeatHistory: wanted });
+    }
+  });
 }
 
 async function refreshBlockingState(attempt = 0) {
@@ -991,24 +998,18 @@ async function refreshBlockingState(attempt = 0) {
   const hasBlockingRules = rules.length > 0;
   const globalPause = activePasses.some((pass) => pass.scope === "all");
 
-  // Hygiene only: a rejected write (quota) must not stop rules being updated.
-  try {
-    await pruneStoredRepeatHistory(settings);
-  } catch (error) {
-    fsError("Could not prune repeat history", error);
-  }
-
-  // Stats hygiene, not blocking: a failure here must never stop rules being
-  // written, so it is caught rather than allowed to reject the refresh.
-  await pruneRuleBucketCategoryStats().catch((error) => {
-    fsError("Failed to repair the category breakdown", error);
-  });
+  // Hygiene only: it runs beside the rule update, which never waits for it.
+  const hygiene = briefly(Promise.all([
+    pruneStoredRepeatHistory().catch((error) => fsError("Could not prune repeat history", error)),
+    pruneRuleBucketCategoryStats().catch((error) => fsError("Failed to repair the category breakdown", error))
+  ]));
 
   // Arms the alarms, then redoes the refresh if time overtook it while it ran (a
   // pass used above expired, or the schedule flipped). At most two redos; after
   // that an immediate alarm takes over, so this can never loop.
   const armAlarms = async () => {
     await syncAlarms({ ...settings, passes: await prunePassesOnChain() }, now);
+    await hygiene;
 
     const later = Date.now();
     const overtaken =
@@ -1319,12 +1320,13 @@ const unrevoked = (passes) => passes.filter((pass) => !steppedOut.has(pass.creat
 // The mark is bookkeeping: a refused write must not stop the rules being updated.
 const saveClock = (changes) => storageSet(changes).catch((error) => fsError("Could not save the clock mark", error));
 
+// Answers once the clock is judged; only the chain waits for the mark's write.
 function observeClock(own) {
-  return queuePassUpdate(async () => {
+  return new Promise((answer, fail) => queuePassUpdate(async () => {
     const now = Date.now();
 
     if (!Number.isFinite(now)) {
-      return { stepped: false };
+      return answer({ stepped: false });
     }
 
     const stored = await chrome.storage.local.get([CLOCK_HIGH_WATER_KEY, "passes"]);
@@ -1340,11 +1342,12 @@ function observeClock(own) {
         stored.passes.forEach((pass) => steppedOut.add(Number(pass && pass.createdAt)));
       }
 
-      await saveClock(
+      answer({ stepped: true });
+      return saveClock(
         hadPasses ? { passes: [], [CLOCK_HIGH_WATER_KEY]: now } : { [CLOCK_HIGH_WATER_KEY]: now }
       );
-      return { stepped: true };
     }
+    answer({ stepped: false });
 
     // Only a live pass needs the mark, so a profile with no passes (the cold
     // start) costs no write. grantPass seeds it in the same write that stores
@@ -1354,9 +1357,7 @@ function observeClock(own) {
     if (hasPasses && (highWater === null || now > highWater + CLOCK_HIGH_WATER_WRITE_MS)) {
       await saveClock({ [CLOCK_HIGH_WATER_KEY]: now });
     }
-
-    return { stepped: false };
-  });
+  }).catch(fail));
 }
 
 // Settings, with the clock check applied. The check only matters while a pass
@@ -1998,8 +1999,8 @@ async function persistPassLimits(raw) {
     return;
   }
 
-  // A refused write must not stop the read: readSettings reports the limits in force.
-  await queueLimitUpdate(async () => {
+  // The read never depends on this write: readSettings reports the limits in force.
+  await briefly(queueLimitUpdate(async () => {
     const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
     const result = FitShieldCore.resolvePassLimits({
       stored: current,
@@ -2022,7 +2023,7 @@ async function persistPassLimits(raw) {
     } else {
       delete raw[PASS_LIMIT_PENDING_KEY];
     }
-  }).catch((error) => fsError("Could not save the pass limits", error));
+  }).catch((error) => fsError("Could not save the pass limits", error)));
 }
 
 // Custom-site and pending-alternative changes are read-modify-write of one array.
@@ -2166,8 +2167,8 @@ async function getBlockState() {
   const passes = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
   const passLimit = await readPassLimitState(settings);
 
-  await expirePendingAlternatives();
-  await repairSettings(); // a woken worker gets no onStartup
+  await briefly(expirePendingAlternatives());
+  await briefly(repairSettings()); // a woken worker gets no onStartup
 
   return {
     ok: true,
@@ -2432,10 +2433,11 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       return;
     }
 
-    // A refused write must not stop the rules being installed below.
-    await seedSettings().catch((error) => fsError("onInstalled seed failed", error));
+    // The rules must not wait for the seed, refused or slow.
+    const seeded = seedSettings().catch((error) => fsError("onInstalled seed failed", error));
 
     await queueRefreshBlockingState();
+    await seeded;
   } catch (error) {
     fsError("onInstalled setup failed", error);
   } finally {
