@@ -150,10 +150,10 @@ let blocklistLoadPromise = null;
 // guard against a duplication that no longer needs to exist: there is now one
 // implementation and both callers use it.
 
-// True/false, or null when it cannot be asked. Redirect rules do nothing without it.
-async function hostAccess(origin = "<all_urls>") {
+// Default: every web page, never file://. Null when it cannot be asked.
+async function hostAccess(origins = ["*://*/*"]) {
   try {
-    return await chrome.permissions.contains({ origins: [origin] });
+    return await chrome.permissions.contains({ origins });
   } catch {
     return null;
   }
@@ -168,7 +168,7 @@ async function typedHostAccess(input, host) {
     name = toUrlFilterHost(url.hostname.replace(/\.$/, "")) || host;
     if (url.protocol === "http:") scheme = "http";
   } catch {}
-  return hostAccess(`${scheme}://${name}/*`);
+  return hostAccess([`${scheme}://${name}/*`]);
 }
 
 // Appended to the diagnostics decision when a catalog file could not be read, so
