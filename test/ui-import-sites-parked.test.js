@@ -74,6 +74,10 @@ async function welcomeImport(settings) {
     },
     URL, URLSearchParams, Intl, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}
   };
+  // The wizard reads the English catalog, as it does in the browser.
+  sandbox.FitShieldI18n = {
+    t: (key, subs) => (EN[key] ? EN[key].message.replace(/\$([1-9])/g, (m, n) => String([].concat(subs)[n - 1])) : key)
+  };
   sandbox.self = sandbox;
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
