@@ -872,6 +872,9 @@
   "importNotCarriedSitesLimit": {
     "message": "A FitShield legfeljebb 500 egyéni webhelyet blokkol."
   },
+  "importNotCarriedAlternatives": {
+    "message": "A fájlból elmentett, de meg nem jelenített egyéni alternatívák száma: $1. A FitShield legfeljebb 60-at jelenít meg."
+  },
   "importNothingRestored": {
     "message": "Ebből a fájlból semmit sem sikerült visszaállítani, ezért a jelenlegi beállításai nem változtak."
   },

@@ -1145,6 +1145,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield huzuia tovuti maalum zisizozidi 500."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Mbadala maalum kutoka kwenye faili hii iliyohifadhiwa lakini haionyeshwi: $1. FitShield huonyesha isiyozidi 60."
+  },
   "importNothingRestored": {
     "message": "Hakuna kitu katika faili hii kingeweza kurejeshwa, kwa hivyo mipangilio yako ya sasa haikubadilishwa."
   },

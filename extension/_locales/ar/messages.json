@@ -1136,6 +1136,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield يحظر 500 موقع مخصص كحد أقصى."
   },
+  "importNotCarriedAlternatives": {
+    "message": "البدائل المخصصة من هذا الملف التي حُفظت لكنها غير معروضة: $1. FitShield يعرض 60 كحد أقصى."
+  },
   "importNothingRestored": {
     "message": "تعذّرت استعادة أي شيء من هذا الملف، لذلك لم تتغير إعداداتك الحالية."
   },

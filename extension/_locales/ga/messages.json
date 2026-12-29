@@ -875,6 +875,9 @@
   "importNotCarriedSitesLimit": {
     "message": "Ní bhlocálann FitShield níos mó ná 500 suíomh saincheaptha."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Roghanna malartacha saincheaptha ón gcomhad seo a sábháladh ach nach bhfuil á dtaispeáint: $1. Ní thaispeánann FitShield níos mó ná 60."
+  },
   "importNothingRestored": {
     "message": "Níorbh fhéidir aon rud sa chomhad seo a aischur, mar sin níor athraíodh do shocruithe reatha."
   },

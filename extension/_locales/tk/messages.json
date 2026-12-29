@@ -1109,6 +1109,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield iň köp 500 ýörite sahypany petikleýär."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Bu faýldan ýatda saklanan, ýöne görkezilmeýän ýörite alternatiwalar: $1. FitShield iň köp 60 sanysyny görkezýär."
+  },
   "importNothingRestored": {
     "message": "Bu faýldan hiç zat dikeldilip bilinmedi, şonuň üçin häzirki sazlamalaryňyz üýtgedilmedi."
   },

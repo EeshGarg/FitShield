@@ -944,6 +944,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield บล็อกเว็บไซต์ที่กำหนดเองได้สูงสุด 500 รายการ"
   },
+  "importNotCarriedAlternatives": {
+    "message": "ทางเลือกที่กำหนดเองจากไฟล์นี้ที่บันทึกแล้วแต่ไม่ได้แสดง: $1 รายการ FitShield แสดงได้สูงสุด 60 รายการ"
+  },
   "importNothingRestored": {
     "message": "ไม่สามารถกู้คืนสิ่งใดจากไฟล์นี้ได้ การตั้งค่าปัจจุบันของคุณจึงไม่ถูกเปลี่ยนแปลง"
   },

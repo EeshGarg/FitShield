@@ -1145,6 +1145,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield blockiert höchstens 500 eigene Websites."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Eigene Alternativen aus dieser Datei, die gespeichert wurden, aber nicht angezeigt werden: $1. FitShield zeigt höchstens 60."
+  },
   "importNothingRestored": {
     "message": "Aus dieser Datei konnte nichts wiederhergestellt werden, daher wurden deine aktuellen Einstellungen nicht geändert."
   },

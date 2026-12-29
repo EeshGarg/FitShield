@@ -875,6 +875,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield blokkerer høyst 500 egne nettsteder."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Egne alternativer fra denne filen som ble lagret, men ikke vises: $1. FitShield viser høyst 60."
+  },
   "importNothingRestored": {
     "message": "Ingenting i denne filen kunne gjenopprettes, så de nåværende innstillingene dine ble ikke endret."
   },

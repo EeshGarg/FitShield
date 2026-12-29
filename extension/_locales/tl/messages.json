@@ -1121,6 +1121,9 @@
   "importNotCarriedSitesLimit": {
     "message": "Hanggang 500 custom na site lang ang bina-block ng FitShield."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Mga custom na alternatibo mula sa file na ito na na-save pero hindi ipinapakita: $1. Hanggang 60 lang ang ipinapakita ng FitShield."
+  },
   "importNothingRestored": {
     "message": "Walang maibalik mula sa file na ito, kaya hindi binago ang kasalukuyan mong mga setting."
   },
