@@ -1668,7 +1668,9 @@
 
     const byDomain = new Map();
 
-    value.slice(0, MAX_CUSTOM_SITES).forEach((entry) => {
+    // The cap counts accepted domains: refused and repeated entries take no place.
+    for (const entry of value) {
+      if (byDomain.size >= MAX_CUSTOM_SITES) break;
       const source = typeof entry === "string" ? { domain: entry } : safeObject(entry);
       // Storage paths pass keepBroad: a saved suffix is user data, kept, marked, never a rule.
       // Input validation does not, so a typed suffix is still refused.
@@ -1678,7 +1680,7 @@
       if (domain && !byDomain.has(domain)) {
         byDomain.set(domain, { domain, enabled: source.enabled !== false, ...(parsed.suffix && { tooBroad: true }) });
       }
-    });
+    }
 
     return [...byDomain.values()];
   }
@@ -1849,11 +1851,15 @@
   }
 
   function normalizeCustomAlternatives(value) {
-    return (Array.isArray(value) ? value : [])
-      .slice(0, CUSTOM_LIMITS.total)
-      .map((entry, index) => sanitizeCustomAlternative(entry, { seq: index }))
-      .filter((result) => result.ok)
-      .map((result) => result.value);
+    const out = [];
+
+    for (const [seq, entry] of (Array.isArray(value) ? value : []).entries()) {
+      if (out.length >= CUSTOM_LIMITS.total) break;
+      const result = sanitizeCustomAlternative(entry, { seq });
+      if (result.ok) out.push(result.value);
+    }
+
+    return out;
   }
 
   // ===========================================================================
