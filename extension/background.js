@@ -255,67 +255,22 @@ async function ensureMigrated() {
       schemaAhead = FitShieldCore.storedVersion(stamp) > FitShieldCore.SCHEMA_VERSION;
 
       if (FitShieldCore.storedVersion(stamp) >= FitShieldCore.SCHEMA_VERSION) {
+        migratedFallback = null;
         FS_DIAG.schemaVersion = FitShieldCore.SCHEMA_VERSION;
         FS_DIAG.migration = "up to date";
         return;
       }
 
-      // A 0.54 site key flattened dots AND hyphens to "-", so recovering the
-      // domain behind "delivery-just-eat-com" needs the real catalog to say
-      // whether it was just-eat.com or just.eat.com. Loading it here is best
-      // effort: a dataset that will not load must never block a migration, and
-      // the recovery falls back to dropping only the ambiguous keys.
-      let resolveDomain = null;
-
-      try {
-        await ensureBlocklistsLoaded();
-        resolveDomain = (domain) => FitShieldBlocklist.isBlockedHost(domain) === true;
-      } catch (error) {
-        fsError("Blocklists unavailable during migration — ambiguous legacy passes will be dropped", error);
-      }
-
-      const raw = await chrome.storage.local.get(null);
-      const result = FitShieldCore.migrateState(raw, { resolveDomain });
-
-      FS_DIAG.schemaVersion = result.to;
-
-      if (result.error) {
-        // A failed migration leaves storage untouched. Blocking still works off
-        // the legacy keys, so this degrades rather than breaks.
-        migrationFailed = true;
-        FS_DIAG.migration = `failed: ${result.error}`;
-        fsError("Storage migration failed — the profile was left untouched", result.error);
-        return;
-      }
-
-      migrationFailed = false;
-
-      if (result.changed) {
-        // Only changed keys: a newer user write must not be overwritten.
-        const changes = {};
-        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-        Object.keys(result.state).forEach((key) => {
-          if (!(key in raw) || !same(raw[key], result.state[key])) {
-            changes[key] = result.state[key];
-          }
-        });
-        changes[FitShieldCore.SCHEMA_KEY] = result.state[FitShieldCore.SCHEMA_KEY];
-
-        try {
-          await storageSet(changes);
-          migratedFallback = null;
-          FS_DIAG.migration = result.notes.join("; ");
-          fsLog(`storage migrated: ${result.notes.join("; ")}`);
-        } catch (error) {
-          // Never switch blocking off: serve the migrated state from memory, retry next call.
-          migratedFallback = changes;
-          FS_DIAG.migration = "write failed";
-          fsError("Storage migration write failed; serving from memory", error);
-          migrationPromise = null;
-        }
-      } else {
-        FS_DIAG.migration = "up to date";
-      }
+      // Read and write hold every user-data chain until storage settles, so no
+      // later write can be overtaken. Only the READERS stop waiting: they are
+      // then served the migrated copy from memory.
+      const migration = serialised(() => queuePassUpdate(() => queueStatsUpdate(() => queueLimitUpdate(runMigration))));
+      migration.catch(() => { migrationPromise = null; });
+      await withTimeout(migration, WRITE_WAIT_MS, "Migrating storage", WRITE_TIMEOUT).catch((error) => {
+        if (error.code !== WRITE_TIMEOUT) throw error;
+        FS_DIAG.migration = "write pending";
+        fsError("Storage migration has not finished; serving from memory", error);
+      });
     })().catch((error) => {
       migrationPromise = null;
       throw error;
@@ -323,6 +278,69 @@ async function ensureMigrated() {
   }
 
   return migrationPromise;
+}
+
+async function runMigration() {
+  // A 0.54 site key flattened dots AND hyphens to "-", so recovering the
+  // domain behind "delivery-just-eat-com" needs the real catalog to say
+  // whether it was just-eat.com or just.eat.com. Loading it here is best
+  // effort: a dataset that will not load must never block a migration, and
+  // the recovery falls back to dropping only the ambiguous keys.
+  let resolveDomain = null;
+
+  try {
+    await ensureBlocklistsLoaded();
+    resolveDomain = (domain) => FitShieldBlocklist.isBlockedHost(domain) === true;
+  } catch (error) {
+    fsError("Blocklists unavailable during migration — ambiguous legacy passes will be dropped", error);
+  }
+
+  const raw = await chrome.storage.local.get(null);
+  const result = FitShieldCore.migrateState(raw, { resolveDomain });
+
+  FS_DIAG.schemaVersion = result.to;
+
+  if (result.error) {
+    // A failed migration leaves storage untouched. Blocking still works off
+    // the legacy keys, so this degrades rather than breaks.
+    migrationFailed = true;
+    FS_DIAG.migration = `failed: ${result.error}`;
+    fsError("Storage migration failed — the profile was left untouched", result.error);
+    return;
+  }
+
+  migrationFailed = false;
+
+  if (!result.changed) {
+    migratedFallback = null;
+    FS_DIAG.migration = "up to date";
+    return;
+  }
+
+  // Only changed keys: a newer user write must not be overwritten.
+  const changes = {};
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  Object.keys(result.state).forEach((key) => {
+    if (!(key in raw) || !same(raw[key], result.state[key])) {
+      changes[key] = result.state[key];
+    }
+  });
+  changes[FitShieldCore.SCHEMA_KEY] = result.state[FitShieldCore.SCHEMA_KEY];
+
+  // Set before the write: it is what readers see if the write hangs.
+  migratedFallback = { ...changes };
+
+  try {
+    await storageSet(changes);
+    migratedFallback = null;
+    FS_DIAG.migration = result.notes.join("; ");
+    fsLog(`storage migrated: ${result.notes.join("; ")}`);
+  } catch (error) {
+    // Never switch blocking off: serve the migrated state from memory, retry next call.
+    FS_DIAG.migration = "write failed";
+    fsError("Storage migration write failed; serving from memory", error);
+    migrationPromise = null;
+  }
 }
 
 // Open tab ids for tab-scoped passes (tabs.query needs no "tabs" permission). If the
@@ -355,7 +373,7 @@ async function getSettings() {
   return (await getSettingsAndRaw()).settings;
 }
 
-async function getSettingsAndRaw() {
+async function getSettingsAndRaw(hygiene) {
   await ensureMigrated();
   await ensureBlocklistsLoaded();
 
@@ -371,7 +389,7 @@ async function getSettingsAndRaw() {
   // already reports the limits in force; this makes storage agree, so a direct
   // write of a looser value is held instead of silently honoured, and a pending
   // change that has come due is applied, on every read and on the safety alarm.
-  await persistPassLimits(raw);
+  await persistPassLimits(raw, hygiene);
   const settings = FitShieldCore.readSettings(raw);
   settings.passes = unrevoked(settings.passes);
 
@@ -622,7 +640,8 @@ async function storageSet(changes) {
     changes = { ...changes };
     keys.forEach((k) => { changes[k] = R.mergeOntoNewer(k, stored[k], changes[k]); });
   }
-  return chrome.storage.local.set(changes);
+  await chrome.storage.local.set(changes);
+  if (migratedFallback) Object.keys(changes).forEach((key) => delete migratedFallback[key]);
 }
 
 // Always resolves an array. An unreadable list (lastError, non-array) is [] and sets
@@ -640,10 +659,10 @@ function getDynamicRules() {
 // always cleared on settle so nothing leaks. Used where a hung platform call
 // would otherwise outlast the diagnostics page's own 4 s deadline.
 const DIAGNOSTICS_DEADLINE_MS = 2500;
-function withTimeout(promise, ms, label) {
+function withTimeout(promise, ms, label, code) {
   let timer = null;
   const deadline = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms} ms`)), ms);
+    timer = setTimeout(() => reject(Object.assign(new Error(`${label} timed out after ${ms} ms`), { code })), ms);
   });
   return Promise.race([Promise.resolve(promise), deadline]).finally(() => {
     if (typeof clearTimeout === "function") {
@@ -651,6 +670,27 @@ function withTimeout(promise, ms, label) {
     }
   });
 }
+
+// Storage writes are never abandoned: a user-data chain link is held until the
+// real write settles, so writes stay strictly ordered. Only the WAIT is bounded.
+// 8 s: far above a healthy write, and under the 30 s idle kill.
+const WRITE_WAIT_MS = 8000;
+const WRITE_TIMEOUT = "write_timeout";
+const saving = (work) => withTimeout(work, WRITE_WAIT_MS, "Saving to storage", WRITE_TIMEOUT);
+
+// The caller is answered within WRITE_WAIT_MS. `call.abandoned` tells a task
+// that has not started yet to do nothing: its caller was told it failed.
+function answerWithin(work) {
+  const call = { abandoned: false };
+  return saving(work(call)).catch((error) => {
+    if (error.code === WRITE_TIMEOUT) call.abandoned = true;
+    throw error;
+  });
+}
+
+// Waits a moment for work nothing depends on; it carries on in its own chain.
+// The task must handle its own errors.
+const briefly = (work, ms = 500) => withTimeout(work, ms, "Waiting").catch(() => {});
 
 // ---------------------------------------------------------------------------
 // Block-page provenance
@@ -736,7 +776,8 @@ async function ensureBlockPageToken() {
       }
 
       try {
-        await chrome.storage.session.set({ [BLOCK_TOKEN_KEY]: token });
+        // Memory-only and nothing to reorder, so a hung write is simply left.
+        await saving(chrome.storage.session.set({ [BLOCK_TOKEN_KEY]: token }));
       } catch (error) {
         // Unstorable, but still usable for this worker generation.
       }
@@ -925,10 +966,8 @@ let refreshChain = Promise.resolve();
 // machine can read. Every refresh (startup, alarm, settings change) writes the
 // pruned map back, so nothing outlives its window just because the user stopped
 // continuing to blocked sites.
-async function pruneStoredRepeatHistory(settings) {
-  const { repeatHistory } = await chrome.storage.local.get(["repeatHistory"]);
-
-  if (!repeatHistory) {
+async function pruneStoredRepeatHistory() {
+  if (!(await chrome.storage.local.get(["repeatHistory"])).repeatHistory) {
     return;
   }
 
@@ -937,15 +976,23 @@ async function pruneStoredRepeatHistory(settings) {
   // in, kept on disk for a feature that is not running — which is precisely the
   // data the product promises it does not accumulate. Switching the feature off
   // therefore deletes it, rather than freezing it in place forever.
-  const wanted = settings.repeatFrictionEnabled ? settings.repeatHistory : {};
+  // On the pass chain, read afresh: grantPass writes this map too.
+  await queuePassUpdate(async () => {
+    const raw = await chrome.storage.local.get(SETTINGS_KEYS);
+    const settings = FitShieldCore.readSettings({ ...raw, ...migratedFallback });
+    const wanted = settings.repeatFrictionEnabled ? settings.repeatHistory : {};
 
-  if (JSON.stringify(repeatHistory) !== JSON.stringify(wanted)) {
-    await storageSet({ repeatHistory: wanted });
-  }
+    if (raw.repeatHistory && JSON.stringify(raw.repeatHistory) !== JSON.stringify(wanted)) {
+      await storageSet({ repeatHistory: wanted });
+    }
+  });
 }
 
 async function refreshBlockingState(attempt = 0) {
-  const settings = await getSettingsObservingClock();
+  // The rules never wait on a user-data chain: everything is judged in memory
+  // from one read, and the matching storage hygiene is queued behind the chains.
+  const hygiene = [];
+  const settings = await getSettingsObservingClock(undefined, hygiene);
   const tabs = await openTabIds();
   // One instant for every time decision: schedule, passes and the next boundary.
   const now = Date.now();
@@ -986,24 +1033,20 @@ async function refreshBlockingState(attempt = 0) {
   const hasBlockingRules = rules.length > 0;
   const globalPause = activePasses.some((pass) => pass.scope === "all");
 
-  // Hygiene only: a rejected write (quota) must not stop rules being updated.
-  try {
-    await pruneStoredRepeatHistory(settings);
-  } catch (error) {
-    fsError("Could not prune repeat history", error);
-  }
-
-  // Stats hygiene, not blocking: a failure here must never stop rules being
-  // written, so it is caught rather than allowed to reject the refresh.
-  await pruneRuleBucketCategoryStats().catch((error) => {
-    fsError("Failed to repair the category breakdown", error);
-  });
+  // Hygiene only: neither a refused nor a hung write may stop rule updates.
+  hygiene.push(
+    prunePassesOnChain().catch((error) => fsError("Could not prune ended passes", error)),
+    pruneStoredRepeatHistory().catch((error) => fsError("Could not prune repeat history", error)),
+    pruneRuleBucketCategoryStats().catch((error) => fsError("Failed to repair the category breakdown", error))
+  );
 
   // Arms the alarms, then redoes the refresh if time overtook it while it ran (a
   // pass used above expired, or the schedule flipped). At most two redos; after
   // that an immediate alarm takes over, so this can never loop.
   const armAlarms = async () => {
-    await syncAlarms({ ...settings, passes: await prunePassesOnChain() }, now);
+    await syncAlarms({ ...settings, passes: activePasses }, now);
+    // With healthy storage the hygiene is done when the refresh resolves.
+    await briefly(Promise.all(hygiene));
 
     const later = Date.now();
     const overtaken =
@@ -1308,66 +1351,84 @@ const CLOCK_HIGH_WATER_KEY = "clockHighWater";
 const CLOCK_STEP_TOLERANCE_MS = 60 * 1000;
 const CLOCK_HIGH_WATER_WRITE_MS = 30 * 1000;
 
-// createdAt of every pass a clock step revoked: a refused write leaves it stored.
+// Passes that must open nothing even while still stored: createdAt of those
+// revoked (clock step, End all passes) and id of those refused to the user. A
+// write that is refused or still pending leaves them on disk. Memory only: a
+// refused pass whose write lands after this worker died is honoured by the next
+// one, never beyond its own expiresAt.
 const steppedOut = new Set();
-const unrevoked = (passes) => passes.filter((pass) => !steppedOut.has(pass.createdAt));
+const unrevoked = (passes) => passes.filter((pass) => !steppedOut.has(pass.createdAt) && !steppedOut.has(pass.id));
 // The mark is bookkeeping: a refused write must not stop the rules being updated.
 const saveClock = (changes) => storageSet(changes).catch((error) => fsError("Could not save the clock mark", error));
 
-function observeClock(own) {
+// True when the clock reads well below the mark. Every stored pass is then
+// revoked in memory at once; the write that removes them follows on the chain.
+function judgeClock(mark, passes, own) {
+  const now = Date.now();
+
+  if (!(Number.isFinite(now) && typeof mark === "number" && Number.isFinite(mark) && mark > 0 && now < mark - CLOCK_STEP_TOLERANCE_MS)) {
+    return false;
+  }
+
+  const fresh = (Array.isArray(passes) ? passes : []).map((pass) => Number(pass && pass.createdAt)).filter((at) => !steppedOut.has(at));
+
+  if (fresh.length > 0) {
+    revokeGeneration += 1;
+    if (own) own.bumps += 1;
+    fresh.forEach((at) => steppedOut.add(at));
+  }
+
+  return true;
+}
+
+function observeClock() {
   return queuePassUpdate(async () => {
     const now = Date.now();
 
     if (!Number.isFinite(now)) {
-      return { stepped: false };
+      return;
     }
 
     const stored = await chrome.storage.local.get([CLOCK_HIGH_WATER_KEY, "passes"]);
     const raw = stored[CLOCK_HIGH_WATER_KEY];
     const highWater = typeof raw === "number" && Number.isFinite(raw) && raw > 0 ? raw : null;
+    const hasPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
 
-    if (highWater !== null && now < highWater - CLOCK_STEP_TOLERANCE_MS) {
-      const hadPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
-
-      if (hadPasses) {
-        revokeGeneration += 1;
-        if (own) own.bumps += 1;
-        stored.passes.forEach((pass) => steppedOut.add(Number(pass && pass.createdAt)));
-      }
-
-      await saveClock(
-        hadPasses ? { passes: [], [CLOCK_HIGH_WATER_KEY]: now } : { [CLOCK_HIGH_WATER_KEY]: now }
-      );
-      return { stepped: true };
+    if (judgeClock(highWater, stored.passes)) {
+      await saveClock(hasPasses ? { passes: [], [CLOCK_HIGH_WATER_KEY]: now } : { [CLOCK_HIGH_WATER_KEY]: now });
+      return;
     }
 
     // Only a live pass needs the mark, so a profile with no passes (the cold
     // start) costs no write. grantPass seeds it in the same write that stores
     // the pass, so protection starts with the first pass.
-    const hasPasses = Array.isArray(stored.passes) && stored.passes.length > 0;
-
     if (hasPasses && (highWater === null || now > highWater + CLOCK_HIGH_WATER_WRITE_MS)) {
       await saveClock({ [CLOCK_HIGH_WATER_KEY]: now });
     }
-
-    return { stepped: false };
   });
 }
 
 // Settings, with the clock check applied. The check only matters while a pass
 // exists, so a profile without passes (every cold start) pays no extra storage
-// read; after a revoke the settings are read again so callers never see the
-// revoked passes.
-async function getSettingsObservingClock(own) {
-  const { settings, raw } = await getSettingsAndRaw();
+// read. The verdict comes from this read, never from the pass chain; the write
+// is queued, collected in `hygiene` or waited on briefly.
+async function getSettingsObservingClock(own, hygiene) {
+  const { settings, raw } = await getSettingsAndRaw(hygiene);
 
   // Decide from the RAW stored passes: readSettings drops a pass whose createdAt
   // is in the future, which is exactly what a backward clock step produces.
-  if (Array.isArray(raw && raw.passes) && raw.passes.length > 0 && (await observeClock(own)).stepped) {
-    return getSettings();
+  if (!(Array.isArray(raw && raw.passes) && raw.passes.length > 0)) {
+    return settings;
   }
 
-  return settings;
+  const stored = await chrome.storage.local.get([CLOCK_HIGH_WATER_KEY]);
+  judgeClock(stored[CLOCK_HIGH_WATER_KEY], raw.passes, own);
+  const saved = observeClock().catch((error) => fsError("Could not observe the clock", error));
+
+  if (hygiene) hygiene.push(saved);
+  else await briefly(saved);
+
+  return { ...settings, passes: unrevoked(settings.passes) };
 }
 
 function prunePassesOnChain() {
@@ -1380,7 +1441,7 @@ function prunePassesOnChain() {
     // `passes` is a REFRESH_KEY — so on an engine that fires onChanged for an
     // unchanged set(), it was also a refresh that queued another refresh.
     // Same comparison pruneStoredRepeatHistory already uses.
-    if (JSON.stringify(stored.passes ?? null) !== JSON.stringify(live)) {
+    if (JSON.stringify(stored.passes ?? []) !== JSON.stringify(live)) {
       await storageSet({ passes: live }).catch((error) => fsError("Could not prune ended passes", error));
     }
 
@@ -1414,6 +1475,11 @@ async function recordEvent(event, options, also) {
 
   await ensureMigrated();
 
+  return countEvent(event, also);
+}
+
+// Callers inside another chain use this: they have already awaited the migration.
+function countEvent(event, also) {
   return queueStatsUpdate(async () => {
     // Until the migration has persisted, counting on the unmigrated profile would
     // replace the legacy counters with a fresh stats object. Build on the
@@ -1425,9 +1491,6 @@ async function recordEvent(event, options, also) {
     const stats = migratedFallback && migratedFallback.stats ? migratedFallback.stats : stored;
     const next = FitShieldCore.applyStatEvent(stats, event, Date.now());
     await storageSet({ ...also, stats: next });
-    if (migratedFallback && migratedFallback.stats) {
-      migratedFallback.stats = next;
-    }
 
     return { ok: true, recorded: true, totals: next.totals };
   });
@@ -1700,7 +1763,7 @@ async function takePending(id, event) {
     const found = rest.length !== pending.length;
 
     if (found && event) {
-      return recordEvent(event, null, { pendingAlternatives: rest });
+      return countEvent(event, { pendingAlternatives: rest });
     }
     await storageSet({ pendingAlternatives: rest });
     return found;
@@ -1740,6 +1803,48 @@ async function grantPass(request) {
     return { ok: false, granted: false, error: "The device clock is not readable.", reason: "clockError" };
   }
 
+  const call = { abandoned: false, committed: null };
+
+  try {
+    const refusal = await saving(commitPass(input, generationAtStart, call));
+    if (refusal) return refusal;
+  } catch (error) {
+    if (error.code !== WRITE_TIMEOUT) throw error;
+
+    if (!call.committed) {
+      // Told "not confirmed": it must open nothing, however the write ends.
+      call.abandoned = true;
+      if (call.pass) {
+        steppedOut.add(call.pass.id);
+        queueRefreshBlockingState().catch((e) => fsError("Failed to refresh after an unconfirmed pass", e));
+      }
+      return { ok: false, granted: false, error: "The pass could not be confirmed.", reason: "notConfirmed" };
+    }
+  }
+
+  const { pass, site } = call.committed;
+
+  // The pass is committed: statistics are best-effort and must not turn a live
+  // pass into an error (the user would retry and stack passes).
+  const counted = async () => {
+    await recordEvent("passesUsed");
+    await recordEvent("continued");
+  };
+  await briefly(counted().catch((error) => fsError("Could not record the pass statistics after granting a pass", error)), 2000);
+  await queueRefreshBlockingState();
+
+  return {
+    ok: true,
+    granted: true,
+    pass,
+    destination: site ? site.home : "",
+    label: site ? site.label : "",
+    expiresAt: pass.expiresAt
+  };
+}
+
+// Writes the pass. Resolves the refusal to send, or nothing once call.committed is set.
+async function commitPass(input, generationAtStart, call) {
   // Bumps this call's own clock observation makes: a step it detects is not a
   // revoke that overtook the grant (the pass is made with the new clock).
   const own = { bumps: 0 };
@@ -1800,6 +1905,8 @@ async function grantPass(request) {
   let clockRefusal = false;
 
   await queuePassUpdate(async () => {
+    if (call.abandoned) return;
+
     // A revoke issued after this grant started outranks it, however the two
     // ended up ordered on the chain.
     if (revokeGeneration - own.bumps !== generationAtStart) {
@@ -1850,16 +1957,36 @@ async function grantPass(request) {
       settings.passDailyLimit > 0 || settings.passCooldownMinutes > 0 || !!settings.passLimitPending;
     const grantedAt = Date.now();
 
-    await storageSet(
-      limited
-        ? {
-            passes: [...kept, pass],
-            repeatHistory,
-            [CLOCK_HIGH_WATER_KEY]: grantedAt,
-            [PASS_LEDGER_KEY]: FitShieldCore.appendPassLedger(stored[PASS_LEDGER_KEY], grantedAt)
-          }
-        : { passes: [...kept, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: grantedAt }
+    const changes = limited
+      ? {
+          passes: [...kept, pass],
+          repeatHistory,
+          [CLOCK_HIGH_WATER_KEY]: grantedAt,
+          [PASS_LEDGER_KEY]: FitShieldCore.appendPassLedger(stored[PASS_LEDGER_KEY], grantedAt)
+        }
+      : { passes: [...kept, pass], repeatHistory, [CLOCK_HIGH_WATER_KEY]: grantedAt };
+
+    if (call.abandoned) return;
+    call.pass = pass;
+    writingPass = pass;
+
+    try {
+      await storageSet(changes);
+    } finally {
+      writingPass = null;
+    }
+
+    if (!call.abandoned) {
+      call.committed = { pass, site };
+      return;
+    }
+
+    // The write landed after the caller was told it failed: take it back before
+    // anything else on this chain runs.
+    await undoGrant(pass, live.filter((p) => !kept.includes(p)), stored, changes, settings).catch((error) =>
+      fsError("Could not undo an unconfirmed pass", error)
     );
+    queueRefreshBlockingState().catch((error) => fsError("Failed to refresh after undoing a pass", error));
   });
 
   if (clockRefusal) {
@@ -1887,24 +2014,24 @@ async function grantPass(request) {
     return { ok: false, error: "Passes were ended while this one was being granted.", reason: "revoked" };
   }
 
-  // The pass is committed: statistics are best-effort and must not turn a live
-  // pass into an error (the user would retry and stack passes).
-  try {
-    await recordEvent("passesUsed");
-    await recordEvent("continued");
-  } catch (error) {
-    fsError("Could not record the pass statistics after granting a pass", error);
-  }
-  await queueRefreshBlockingState();
+  return undefined;
+}
 
-  return {
-    ok: true,
-    granted: true,
-    pass,
-    destination: site ? site.home : "",
-    label: site ? site.label : "",
-    expiresAt: pass.expiresAt
-  };
+// The pass whose write is in flight, so End all passes can cover it too.
+let writingPass = null;
+
+// Removes an unconfirmed pass, puts back the one it replaced, and refunds the
+// ledger and repeat history, each only where storage still holds what was written.
+async function undoGrant(pass, replaced, before, written, settings) {
+  const now = await chrome.storage.local.get(["passes", "repeatHistory", PASS_LEDGER_KEY]);
+  const same = (key) => key in written && JSON.stringify(now[key]) === JSON.stringify(written[key]);
+  const passes = (Array.isArray(now.passes) ? now.passes : []).filter((p) => !p || p.id !== pass.id);
+  const changes = { passes: [...passes, ...replaced.filter((old) => !passes.some((p) => p && p.id === old.id))] };
+
+  if (settings.repeatFrictionEnabled && same("repeatHistory")) changes.repeatHistory = before.repeatHistory || {};
+  if (same(PASS_LEDGER_KEY)) changes[PASS_LEDGER_KEY] = before[PASS_LEDGER_KEY] || [];
+
+  await storageSet(changes);
 }
 
 async function revokeAllPasses(options) {
@@ -1919,8 +2046,29 @@ async function revokeAllPasses(options) {
   // grant that was already in flight when the user pressed it. "End all passes"
   // has to mean it.
   revokeGeneration += 1;
-  await queuePassUpdate(() => storageSet({ passes: [] }));
-  await queueRefreshBlockingState();
+
+  // Tightening fails closed: the passes stop opening anything now, whether or
+  // not the write is confirmed. The write is never cancelled.
+  if (writingPass) steppedOut.add(writingPass.id);
+  // Read first, then queue at once: a later grant must stay behind this write.
+  const reading = chrome.storage.local.get(["passes"]);
+  const write = saving(queuePassUpdate(() => storageSet({ passes: [] })));
+  write.catch(() => {});
+
+  try {
+    const { passes } = await reading;
+    // By id, so a pass granted afterwards is never caught by a shared instant.
+    [passes, migratedFallback && migratedFallback.passes].forEach((list) => {
+      if (Array.isArray(list)) list.forEach((p) => p && steppedOut.add(p.id || Number(p.createdAt)));
+    });
+    await write;
+  } catch (error) {
+    if (error.code !== WRITE_TIMEOUT) throw error;
+    return { ok: false, error: "Ending the passes could not be confirmed.", reason: "notConfirmed" };
+  } finally {
+    await queueRefreshBlockingState();
+  }
+
   return { ok: true };
 }
 
@@ -1981,7 +2129,7 @@ async function writePassLimits(result) {
 
 // Make storage agree with the limits in force. `raw` is what the caller just
 // read; the work is redone from storage inside the chain. Idempotent.
-async function persistPassLimits(raw) {
+async function persistPassLimits(raw, hygiene) {
   const first = FitShieldCore.resolvePassLimits({
     stored: raw,
     enforced: raw[PASS_LIMIT_ENFORCED_KEY],
@@ -1993,8 +2141,8 @@ async function persistPassLimits(raw) {
     return;
   }
 
-  // A refused write must not stop the read: readSettings reports the limits in force.
-  await queueLimitUpdate(async () => {
+  // The read never depends on this write: readSettings reports the limits in force.
+  const saved = queueLimitUpdate(async () => {
     const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
     const result = FitShieldCore.resolvePassLimits({
       stored: current,
@@ -2018,6 +2166,9 @@ async function persistPassLimits(raw) {
       delete raw[PASS_LIMIT_PENDING_KEY];
     }
   }).catch((error) => fsError("Could not save the pass limits", error));
+
+  if (hygiene) hygiene.push(saved);
+  else await briefly(saved);
 }
 
 // Custom-site and pending-alternative changes are read-modify-write of one array.
@@ -2046,8 +2197,10 @@ function updateCustomSites(request, change) {
     return Promise.resolve({ ok: false, error: parsed.reason === "public-suffix" ? "public-suffix" : "invalid-domain" });
   }
 
-  return serialised(async () => {
+  return answerWithin(async (call) => {
     await ensureMigrated();
+    return serialised(async () => {
+    if (call.abandoned) return undefined;
     const stored = await chrome.storage.local.get(["customSites", "legacy"]);
     const sites = FitShieldCore.normalizeCustomSites(stored.customSites, true);
     // A suffix can only be switched or removed where one is already stored.
@@ -2064,6 +2217,7 @@ function updateCustomSites(request, change) {
     return result.error
       ? { ok: false, error: result.error, customSites: result.sites }
       : { ok: true, customSites: result.sites, ...(result.existed && { existed: true }) };
+    });
   });
 }
 
@@ -2123,9 +2277,10 @@ async function setPassLimits(request) {
     return { ok: true, preview: true };
   }
 
-  await ensureMigrated();
-
-  return queueLimitUpdate(async () => {
+  return answerWithin(async (call) => {
+    await ensureMigrated();
+    return queueLimitUpdate(async () => {
+    if (call.abandoned) return undefined;
     const current = await chrome.storage.local.get(PASS_LIMIT_KEYS);
     const now = Date.now();
     const settled = FitShieldCore.resolvePassLimits({
@@ -2151,6 +2306,7 @@ async function setPassLimits(request) {
     await writePassLimits(result);
 
     return { ok: true, effective: result.effective, pending: result.pending };
+    });
   });
 }
 
@@ -2161,8 +2317,8 @@ async function getBlockState() {
   const passes = FitShieldCore.activePasses(settings.passes, Date.now(), { openTabIds: tabs });
   const passLimit = await readPassLimitState(settings);
 
-  await expirePendingAlternatives();
-  await repairSettings(); // a woken worker gets no onStartup
+  await briefly(expirePendingAlternatives());
+  await briefly(repairSettings()); // a woken worker gets no onStartup
 
   return {
     ok: true,
@@ -2313,7 +2469,7 @@ async function showOnboardingOrWhatsNew(reason) {
   if (reason === "install") {
     // Guarded: a storage failure must never keep the welcome page from opening.
     try {
-      await storageSet({ lastSeenVersion: currentVersion });
+      await saving(storageSet({ lastSeenVersion: currentVersion }));
     } catch (error) {
       fsError("Failed to stamp lastSeenVersion on install", error);
     }
@@ -2331,7 +2487,7 @@ async function showOnboardingOrWhatsNew(reason) {
 
     if (order === null ? lastSeenVersion !== currentVersion : order > 0) {
       // Opens even if the stamp is refused: whats-new.js stamps it on load.
-      await storageSet({ lastSeenVersion: currentVersion }).catch((error) => fsError("Failed to stamp lastSeenVersion on update", error));
+      await saving(storageSet({ lastSeenVersion: currentVersion })).catch((error) => fsError("Failed to stamp lastSeenVersion on update", error));
       openExtensionPage("whats-new.html");
     }
   }
@@ -2370,7 +2526,7 @@ function seedSettings(repair) {
       disabledDeliverySiteKeys: settings.disabledDeliverySiteKeys,
       disabledFastFoodSiteKeys: settings.disabledFastFoodSiteKeys,
       customSites: settings.customSites,
-      passes: settings.passes,
+      passes: unrevoked(settings.passes),
       enabledCountries: settings.enabledCountries,
       enabledCategories: settings.enabledCategories,
       quickAccessCountries: settings.quickAccessCountries,
@@ -2427,10 +2583,11 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       return;
     }
 
-    // A refused write must not stop the rules being installed below.
-    await seedSettings().catch((error) => fsError("onInstalled seed failed", error));
+    // The rules must not wait for the seed, refused or slow.
+    const seeded = seedSettings().catch((error) => fsError("onInstalled seed failed", error));
 
     await queueRefreshBlockingState();
+    await briefly(seeded, WRITE_WAIT_MS);
   } catch (error) {
     fsError("onInstalled setup failed", error);
   } finally {
@@ -2454,6 +2611,8 @@ function dropTabPasses(matches) {
     const kept = list.filter((pass) => !pass || !Number.isInteger(pass.tabId) || !matches(pass.tabId));
 
     if (kept.length !== list.length) {
+      // Ended in memory first: a hung write must not let a reused tab id reopen.
+      list.filter((pass) => !kept.includes(pass)).forEach((pass) => steppedOut.add(pass.id || Number(pass.createdAt)));
       await storageSet({ passes: kept });
     }
   }).catch((error) => fsError("Failed to clear tab-scoped passes", error));
@@ -2465,7 +2624,7 @@ chrome.runtime.onStartup.addListener(() => {
   // does), so every tab-bound pass ends. The refresh waits for that removal;
   // it drops expired passes itself.
   const dropped = dropTabPasses(() => true);
-  refreshChain = refreshChain.catch(() => {}).then(() => dropped);
+  refreshChain = refreshChain.catch(() => {}).then(() => briefly(dropped));
   refreshPending = false; // a refresh queued before the removal is not enough
   queueRefreshBlockingState().catch((error) => {
     fsError("Failed to refresh blocking state on startup", error);
@@ -2551,6 +2710,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
     return;
   }
 
+  // A newer stored value outranks the unsaved migrated copy.
+  if (migratedFallback) Object.keys(changes).forEach((key) => delete migratedFallback[key]);
+
   if (changes.scheduleEnabled || changes.scheduleStart || changes.scheduleEnd) {
     syncLegacySchedule().catch((error) => fsError("Failed to sync the legacy schedule keys", error));
   }
@@ -2610,14 +2772,15 @@ const HANDLERS = {
   setCustomSiteEnabled: (message) => setCustomSiteEnabled(message),
   removeCustomSite: (message) => removeCustomSite(message),
   addCustomSite: (message) => addCustomSite(message),
-  recordInterruption: (message) => recordEvent("interruptions", message),
-  recordLeft: (message, sender) => (isRepeatLeft(message, sender) ? { ok: true, duplicate: true } : recordEvent("left", message)),
-  recordBlockedBrand: (message) => recordBlockedBrand(message.meta, message),
-  recordAlternativeShown: (message) => recordAlternativeShown(message.id, message),
-  recordAlternativeSelected: (message) => recordAlternativeSelected(message.id, message),
-  recordAlternativeDismissed: (message) => recordAlternativeDismissed(message.id, message),
-  markAlternativeMade: (message) => markAlternativeMade(message.id, message),
-  dismissAlternative: (message) => dismissAlternative(message.id, message)
+  // Observed events: the reply is bounded, the queued record is never dropped.
+  recordInterruption: (message) => saving(recordEvent("interruptions", message)),
+  recordLeft: (message, sender) => (isRepeatLeft(message, sender) ? { ok: true, duplicate: true } : saving(recordEvent("left", message))),
+  recordBlockedBrand: (message) => saving(recordBlockedBrand(message.meta, message)),
+  recordAlternativeShown: (message) => saving(recordAlternativeShown(message.id, message)),
+  recordAlternativeSelected: (message) => saving(recordAlternativeSelected(message.id, message)),
+  recordAlternativeDismissed: (message) => saving(recordAlternativeDismissed(message.id, message)),
+  markAlternativeMade: (message) => saving(markAlternativeMade(message.id, message)),
+  dismissAlternative: (message) => saving(dismissAlternative(message.id, message))
   // No "rebuild the rules" handler: storage changes, the alarms, onStartup and
   // onInstalled cover every trigger, and an unsent message is attack surface.
 };
@@ -2787,7 +2950,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     .then((result) => sendResponse(result || { ok: true }))
     .catch((error) => {
       fsError(`Message "${message.type}" failed`, error);
-      sendResponse({ ok: false, error: String(error && error.message ? error.message : error) });
+      const unconfirmed = error && error.code === WRITE_TIMEOUT;
+      sendResponse({ ok: false, error: String(error && error.message ? error.message : error), ...(unconfirmed && { reason: "notConfirmed" }) });
     });
 
   return true;
