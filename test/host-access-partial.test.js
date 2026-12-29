@@ -22,10 +22,15 @@ async function workerGranting(...granted) {
     vm.createContext = realCreateContext;
   }
   const asked = [];
+  // Chrome answers by pattern coverage, not by string equality: <all_urls>
+  // covers every web pattern, and *://*/* covers every http(s) pattern.
+  const covers = (held, wanted) =>
+    held === wanted || held === "<all_urls>" ||
+    (held === "*://*/*" && /^(\*|https?):\/\//.test(wanted));
   sandbox.chrome.permissions = {
     contains: async ({ origins }) => {
       asked.push(...origins);
-      return origins.every((origin) => granted.includes(origin));
+      return origins.every((wanted) => granted.some((held) => covers(held, wanted)));
     }
   };
   await vm.runInContext("queueRefreshBlockingState()", sandbox);
@@ -58,10 +63,20 @@ test("the last decision does not call partial access off", async () => {
 });
 
 test("full access reports the refresh decision and never asks per host", async () => {
-  const { asked, diagnose } = await workerGranting("<all_urls>");
+  const { asked, diagnose } = await workerGranting("*://*/*");
   const reply = await diagnose("doordash.com");
 
   assert.match(reply.lastDecision, /^active /);
   assert.equal(reply.test.blocked, true);
-  assert.deepEqual([...new Set(asked)], ["<all_urls>"]);
+  assert.deepEqual([...new Set(asked)], ["*://*/*"]);
+});
+
+test("a default install, granted <all_urls>, still reports full access", async () => {
+  const { asked, diagnose } = await workerGranting("<all_urls>");
+  const reply = await diagnose("doordash.com");
+
+  assert.equal(reply.hostAccess, true);
+  assert.match(reply.lastDecision, /^active /);
+  assert.equal(reply.test.blocked, true);
+  assert.deepEqual([...new Set(asked)], ["*://*/*"]);
 });
