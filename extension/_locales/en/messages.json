@@ -2460,7 +2460,7 @@
   },
   "saveNotConfirmed": {
     "message": "That change wasn't confirmed. Check your list before trying again.",
-    "description": "Shown in the popup and Settings when a save of a custom site or pass limit was started but the browser did not confirm it in time; it may still finish. [staged: popup.js]"
+    "description": "Shown in the popup and Settings when a save of a custom site or pass limit was started but the browser did not confirm it in time; it may still finish."
   },
   "customSitesLimitReached": {
     "message": "You've reached the limit of $1 custom sites. Remove one to add another.",
