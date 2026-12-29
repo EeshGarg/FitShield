@@ -1085,6 +1085,9 @@
   "importNotCarriedDamaged": {
     "message": "Sawetara setelan ing berkas iki rusak, mula setelan sampeyan sing saiki tetep dienggo kanggo sing kuwi."
   },
+  "importNotCarriedSites": {
+    "message": "$1 situs kustom saka berkas iki wis disimpen nanging ora diblokir, amarga FitShield mblokir paling akeh 500 situs kustom."
+  },
   "importNothingRestored": {
     "message": "Ora ana sing bisa dipulihake saka berkas iki, mula setelan sampeyan sing saiki ora diowahi."
   },

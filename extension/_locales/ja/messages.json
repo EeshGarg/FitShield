@@ -947,6 +947,9 @@
   "importNotCarriedDamaged": {
     "message": "このファイルの一部の設定が破損していたため、それらは現在の設定のままにしました。"
   },
+  "importNotCarriedSites": {
+    "message": "このファイルのカスタムサイトのうち $1 件は保存されましたが、ブロックされません。FitShield がブロックできるカスタムサイトは最大 500 件です。"
+  },
   "importNothingRestored": {
     "message": "このファイルからは何も復元できなかったため、現在の設定は変更されていません。"
   },

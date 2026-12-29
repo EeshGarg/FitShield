@@ -869,6 +869,9 @@
   "importNotCarriedDamaged": {
     "message": "Nekatere nastavitve v tej datoteki so bile poškodovane, zato so zanje ostale vaše trenutne nastavitve."
   },
+  "importNotCarriedSites": {
+    "message": "Spletna mesta po meri iz te datoteke, ki so shranjena, a niso blokirana: $1. FitShield blokira največ 500 spletnih mest po meri."
+  },
   "importNothingRestored": {
     "message": "Iz te datoteke ni bilo mogoče ničesar obnoviti, zato vaše trenutne nastavitve niso bile spremenjene."
   },

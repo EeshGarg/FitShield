@@ -938,6 +938,9 @@
   "importNotCarriedDamaged": {
     "message": "此檔案中的部分設定已損毀，因此這些項目保留了您目前的設定。"
   },
+  "importNotCarriedSites": {
+    "message": "此檔案中有 $1 個自訂網站已儲存但未封鎖，因為 FitShield 最多封鎖 500 個自訂網站。"
+  },
   "importNothingRestored": {
     "message": "無法從此檔案還原任何內容，因此您目前的設定未變更。"
   },

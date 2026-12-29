@@ -869,6 +869,9 @@
   "importNotCarriedDamaged": {
     "message": "Xi partijiet mill-issettjar f'dan il-fajl kienu bil-ħsara, għalhekk l-issettjar attwali tiegħek inżamm għal dawk il-partijiet."
   },
+  "importNotCarriedSites": {
+    "message": "Siti personalizzati minn dan il-fajl li ġew salvati iżda mhumiex imblukkati: $1. Dan għax FitShield jimblokka massimu ta' 500 sit personalizzat."
+  },
   "importNothingRestored": {
     "message": "Xejn minn dan il-fajl ma seta' jiġi rrestawrat, għalhekk l-issettjar attwali tiegħek ma nbidilx."
   },

@@ -1127,6 +1127,9 @@
   "importNotCarriedDamaged": {
     "message": "Bu fayldagi ayrim sozlamalar shikastlangan edi, shuning uchun ular uchun joriy sozlamalaringiz saqlab qolindi."
   },
+  "importNotCarriedSites": {
+    "message": "Bu fayldan saqlangan, lekin bloklanmagan maxsus saytlar: $1. Sababi FitShield ko‘pi bilan 500 ta maxsus saytni bloklaydi."
+  },
   "importNothingRestored": {
     "message": "Bu fayldan hech narsani tiklab bo‘lmadi, shuning uchun joriy sozlamalaringiz o‘zgartirilmadi."
   },

@@ -866,6 +866,9 @@
   "importNotCarriedDamaged": {
     "message": "Alguns paràmetres d’aquest fitxer estaven malmesos, així que s’han conservat els que tens ara."
   },
+  "importNotCarriedSites": {
+    "message": "Llocs personalitzats d’aquest fitxer desats però no bloquejats: $1. El FitShield bloqueja com a màxim 500 llocs personalitzats."
+  },
   "importNothingRestored": {
     "message": "No s’ha pogut restaurar res d’aquest fitxer, així que la configuració actual no s’ha canviat."
   },

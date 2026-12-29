@@ -1130,6 +1130,9 @@
   "importNotCarriedDamaged": {
     "message": "Một số cài đặt trong tệp này bị hỏng, nên cài đặt hiện tại của bạn được giữ nguyên cho các mục đó."
   },
+  "importNotCarriedSites": {
+    "message": "$1 trang tùy chỉnh trong tệp này đã được lưu nhưng không bị chặn, vì FitShield chỉ chặn tối đa 500 trang tùy chỉnh."
+  },
   "importNothingRestored": {
     "message": "Không thể khôi phục gì từ tệp này, nên cài đặt hiện tại của bạn không bị thay đổi."
   },
