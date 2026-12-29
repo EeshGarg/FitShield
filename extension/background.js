@@ -159,14 +159,16 @@ async function hostAccess(origin = "<all_urls>") {
   }
 }
 
-// The grant may name "www.".
+// Typed scheme and host: granting "www." or the bare host covers only itself.
 async function typedHostAccess(input, host) {
-  const access = await hostAccess(`https://${host}/*`);
-  let typed;
+  let name = host;
+  let scheme = "https";
   try {
-    typed = toUrlFilterHost(new URL(input.includes("://") ? input : `https://${input}`).hostname.replace(/\.$/, ""));
+    const url = new URL(input.includes("://") ? input : `https://${input}`);
+    name = toUrlFilterHost(url.hostname.replace(/\.$/, "")) || host;
+    if (url.protocol === "http:") scheme = "http";
   } catch {}
-  return !access && typed === `www.${host}` ? hostAccess(`https://${typed}/*`) : access;
+  return hostAccess(`${scheme}://${name}/*`);
 }
 
 // Appended to the diagnostics decision when a catalog file could not be read, so
