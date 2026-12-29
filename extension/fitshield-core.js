@@ -1851,15 +1851,15 @@
   }
 
   function normalizeCustomAlternatives(value) {
-    const out = [];
+    let room = CUSTOM_LIMITS.total;
 
-    for (const [seq, entry] of (Array.isArray(value) ? value : []).entries()) {
-      if (out.length >= CUSTOM_LIMITS.total) break;
-      const result = sanitizeCustomAlternative(entry, { seq });
-      if (result.ok) out.push(result.value);
-    }
-
-    return out;
+    // The cap counts accepted entries. flatMap keeps the caller's kind of array.
+    return (Array.isArray(value) ? value : []).flatMap((entry, seq) => {
+      const result = room > 0 && sanitizeCustomAlternative(entry, { seq });
+      if (!result.ok) return [];
+      room -= 1;
+      return [result.value];
+    });
   }
 
   // ===========================================================================
