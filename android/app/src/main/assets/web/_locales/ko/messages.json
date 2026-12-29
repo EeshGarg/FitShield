@@ -950,6 +950,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield는 사용자 지정 사이트를 최대 500개까지 차단합니다."
   },
+  "importNotCarriedAlternatives": {
+    "message": "이 파일의 사용자 지정 대안 중 $1개는 저장되었지만 표시되지 않습니다. FitShield는 최대 60개까지 표시합니다."
+  },
+  "importNotCarriedEntries": {
+    "message": "이 파일의 일부 항목은 가져오지 않았습니다."
+  },
   "importNothingRestored": {
     "message": "이 파일에서 복원할 수 있는 항목이 없어 현재 설정은 변경되지 않았습니다."
   },

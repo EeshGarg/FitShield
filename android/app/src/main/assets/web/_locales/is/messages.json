@@ -875,6 +875,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield lokar í mesta lagi á 500 sérsniðin vefsvæði."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Sérsniðnir valkostir úr þessari skrá sem voru vistaðir en eru ekki sýndir: $1. FitShield sýnir í mesta lagi 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Sumar færslur í þessari skrá voru ekki fluttar."
+  },
   "importNothingRestored": {
     "message": "Ekkert í þessari skrá var hægt að endurheimta, svo núverandi stillingum þínum var ekki breytt."
   },

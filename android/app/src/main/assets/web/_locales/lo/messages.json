@@ -1088,6 +1088,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield ບລັອກເວັບໄຊແບບກຳນົດເອງໄດ້ສູງສຸດ 500 ເວັບ."
   },
+  "importNotCarriedAlternatives": {
+    "message": "ທາງເລືອກແບບກຳນົດເອງຈາກໄຟລ໌ນີ້ທີ່ບັນທຶກແລ້ວ ແຕ່ບໍ່ໄດ້ສະແດງ: $1. FitShield ສະແດງສູງສຸດ 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "ບາງລາຍການໃນໄຟລ໌ນີ້ບໍ່ໄດ້ຖືກຖ່າຍໂອນ."
+  },
   "importNothingRestored": {
     "message": "ບໍ່ສາມາດກູ້ຄືນຫຍັງໄດ້ຈາກໄຟລ໌ນີ້, ດັ່ງນັ້ນການຕັ້ງຄ່າປັດຈຸບັນຂອງທ່ານຈຶ່ງບໍ່ຖືກປ່ຽນແປງ."
   },

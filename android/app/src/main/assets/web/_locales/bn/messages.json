@@ -1130,6 +1130,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield সর্বাধিক 500টি কাস্টম সাইট ব্লক করে।"
   },
+  "importNotCarriedAlternatives": {
+    "message": "এই ফাইল থেকে সংরক্ষণ করা হলেও দেখানো হয়নি এমন কাস্টম বিকল্প: $1টি। FitShield সর্বাধিক 60টি দেখায়।"
+  },
+  "importNotCarriedEntries": {
+    "message": "এই ফাইলের কিছু এন্ট্রি স্থানান্তর করা হয়নি।"
+  },
   "importNothingRestored": {
     "message": "এই ফাইল থেকে কিছুই পুনরুদ্ধার করা যায়নি, তাই আপনার বর্তমান সেটিংস পরিবর্তন করা হয়নি।"
   },

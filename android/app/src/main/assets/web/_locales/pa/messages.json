@@ -941,6 +941,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield ਵੱਧ ਤੋਂ ਵੱਧ 500 ਕਸਟਮ ਸਾਈਟਾਂ ਬਲਾਕ ਕਰਦਾ ਹੈ।"
   },
+  "importNotCarriedAlternatives": {
+    "message": "ਇਸ ਫ਼ਾਈਲ ਤੋਂ ਸੰਭਾਲੇ ਪਰ ਨਾ ਦਿਖਾਏ ਗਏ ਕਸਟਮ ਵਿਕਲਪ: $1। FitShield ਵੱਧ ਤੋਂ ਵੱਧ 60 ਦਿਖਾਉਂਦਾ ਹੈ।"
+  },
+  "importNotCarriedEntries": {
+    "message": "ਇਸ ਫ਼ਾਈਲ ਦੀਆਂ ਕੁਝ ਐਂਟਰੀਆਂ ਟ੍ਰਾਂਸਫਰ ਨਹੀਂ ਕੀਤੀਆਂ ਗਈਆਂ।"
+  },
   "importNothingRestored": {
     "message": "ਇਸ ਫ਼ਾਈਲ ਤੋਂ ਕੁਝ ਵੀ ਬਹਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ, ਇਸ ਲਈ ਤੁਹਾਡੀਆਂ ਮੌਜੂਦਾ ਸੈਟਿੰਗਾਂ ਨਹੀਂ ਬਦਲੀਆਂ ਗਈਆਂ।"
   },

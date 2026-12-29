@@ -1130,6 +1130,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield дээд тал нь 500 тусгай сайтыг хориглодог."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Энэ файлаас хадгалагдсан боловч харуулаагүй тусгай хувилбар: $1. FitShield дээд тал нь 60-ыг харуулдаг."
+  },
+  "importNotCarriedEntries": {
+    "message": "Энэ файлын зарим бичлэг шилжээгүй."
+  },
   "importNothingRestored": {
     "message": "Энэ файлаас юуг ч сэргээж чадсангүй тул таны одоогийн тохиргоо өөрчлөгдөөгүй."
   },

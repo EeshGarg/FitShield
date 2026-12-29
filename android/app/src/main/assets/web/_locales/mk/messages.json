@@ -812,6 +812,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield блокира најмногу 500 сопствени страници."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Сопствени алтернативи од оваа датотека што се зачувани, но не се прикажуваат: $1. FitShield прикажува најмногу 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Некои записи во оваа датотека не беа пренесени."
+  },
   "importNothingRestored": {
     "message": "Ништо од оваа датотека не можеше да се врати, па вашите тековни поставки не се променети."
   },

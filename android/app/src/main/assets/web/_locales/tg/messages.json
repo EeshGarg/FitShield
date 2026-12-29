@@ -1103,6 +1103,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield ҳадди аксар 500 сайти фармоиширо мебандад."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Алтернативаҳои фармоишии ин файл, ки захира шуданд, аммо нишон дода намешаванд: $1. FitShield ҳадди аксар 60-то нишон медиҳад."
+  },
+  "importNotCarriedEntries": {
+    "message": "Баъзе сабтҳои ин файл интиқол дода нашуданд."
+  },
   "importNothingRestored": {
     "message": "Аз ин файл ҳеҷ чиз барқарор карда нашуд, бинобар ин танзимоти ҷории шумо тағйир наёфт."
   },

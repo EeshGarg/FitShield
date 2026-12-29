@@ -875,6 +875,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield blockerar högst 500 egna webbplatser."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Egna alternativ från den här filen som sparades men inte visas: $1. FitShield visar högst 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Vissa poster i den här filen fördes inte över."
+  },
   "importNothingRestored": {
     "message": "Inget i den här filen kunde återställas, så dina nuvarande inställningar ändrades inte."
   },

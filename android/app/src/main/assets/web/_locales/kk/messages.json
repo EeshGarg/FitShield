@@ -1130,6 +1130,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield ең көбі 500 өз сайтын бұғаттайды."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Осы файлдан сақталған, бірақ көрсетілмейтін өз баламалары: $1. FitShield ең көбі 60 көрсетеді."
+  },
+  "importNotCarriedEntries": {
+    "message": "Бұл файлдағы кейбір жазбалар көшірілмеді."
+  },
   "importNothingRestored": {
     "message": "Бұл файлдан ештеңе қалпына келтірілмеді, сондықтан қазіргі параметрлеріңіз өзгертілмеді."
   },

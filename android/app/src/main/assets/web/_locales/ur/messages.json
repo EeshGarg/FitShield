@@ -1133,6 +1133,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield زیادہ سے زیادہ 500 حسب ضرورت سائٹس مسدود کرتا ہے۔"
   },
+  "importNotCarriedAlternatives": {
+    "message": "اس فائل کے وہ حسب ضرورت متبادلات جو محفوظ ہو گئے مگر دکھائے نہیں جا رہے: $1۔ FitShield زیادہ سے زیادہ 60 دکھاتا ہے۔"
+  },
+  "importNotCarriedEntries": {
+    "message": "اس فائل کے کچھ اندراجات منتقل نہیں ہوئے۔"
+  },
   "importNothingRestored": {
     "message": "اس فائل سے کچھ بھی بحال نہیں کیا جا سکا، اس لیے آپ کی موجودہ ترتیبات تبدیل نہیں کی گئیں۔"
   },

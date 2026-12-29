@@ -812,6 +812,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield блокирует не более 500 своих сайтов."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Свои альтернативы из этого файла, которые сохранены, но не показываются: $1. FitShield показывает не более 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Некоторые записи из этого файла не были перенесены."
+  },
   "importNothingRestored": {
     "message": "Из этого файла не удалось ничего восстановить, поэтому ваши текущие настройки не изменены."
   },
