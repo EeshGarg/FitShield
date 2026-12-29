@@ -69,7 +69,43 @@ internal object SettingsJson {
             is JSONArray -> (0 until list.length()).map { list.get(it) }
             else -> listOf(list)
         }
-    }) { JSONArray().put(it).toString() }
+    }) { canonical(it) }
+
+    /** JSON text with object keys sorted, so the same entry written in another key order matches. */
+    private fun canonical(v: Any?): String = when (v) {
+        is JSONObject -> v.keys().asSequence().toList().sorted()
+            .joinToString(",", "{", "}") { JSONObject.quote(it) + ":" + canonical(v.opt(it)) }
+        is JSONArray -> (0 until v.length()).joinToString(",", "[", "]") { canonical(v.opt(it)) }
+        else -> JSONArray().put(v).toString()
+    }
+
+    private fun isBlank(v: Any?): Boolean = v == null || v == JSONObject.NULL || (v is String && v.isBlank())
+
+    /**
+     * A file's customSites or customAlternatives in the order the cap should take them
+     * (CrossPlatformImport.capOrder). A list within the cap is returned unchanged.
+     */
+    fun acceptedFirst(key: String, raw: JSONArray): JSONArray {
+        val sites = key == "customSites"
+        val max = if (sites) CrossPlatformImport.MAX_CUSTOM_SITES else CrossPlatformImport.MAX_CUSTOM_ALTERNATIVES
+        if (raw.length() <= max) return raw
+        val entries = (0 until raw.length()).map { raw.opt(it) }
+        val keys = entries.mapIndexed { i, e ->
+            if (sites) CrossPlatformImport.domainKey((if (e is JSONObject) e.opt("domain") else e) as? String)
+            // Repeated alternatives are each shown, so every usable one has its own key.
+            else i.toString().takeIf { e is JSONObject && isUsableAlternative(e) }
+        }
+        val out = JSONArray()
+        CrossPlatformImport.capOrder(keys, entries.map { isBlank(it) }, max).forEach { out.put(entries[it]) }
+        return out
+    }
+
+    /** fitshield-core sanitizeCustomAlternative accepts it: it has a name and at least one step. */
+    private fun isUsableAlternative(e: JSONObject): Boolean {
+        fun text(v: Any?) = !isBlank(v) && v.toString().any { !it.isWhitespace() && !it.isISOControl() }
+        val steps = e.optJSONArray("steps") ?: return false
+        return (text(e.opt("name")) || text(e.opt("title"))) && (0 until steps.length()).any { text(steps.opt(it)) }
+    }
 
     /**
      * [legacy] (the text this import would otherwise write, or null) plus the file's custom

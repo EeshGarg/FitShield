@@ -867,6 +867,28 @@ private fun crossPlatformTests() {
         eq(split.park, listOf(500))
         eq(split.overLimit, false)
     }
+    check("CrossPlatform: the site cap counts usable distinct entries, not raw ones") {
+        val list = listOf("not a site", null) + sites(499) + listOf("https://www.S0.example/x", "new.example", "over.example")
+        val keys = list.map { CrossPlatformImport.domainKey(it) }
+        val order = CrossPlatformImport.capOrder(keys, list.map { it.isNullOrBlank() }, 500)
+        eq(order.take(500).map { keys[it] }, sites(499) + "new.example")
+        eq(order.drop(500).map { list[it] }, listOf("not a site", "over.example"))
+    }
+    check("CrossPlatform: 500 repeats of one domain do not displace the next") {
+        val keys = List(500) { "a.com" } + "b.com"
+        eq(CrossPlatformImport.capOrder(keys, keys.map { false }, 500), listOf(0, 500))
+    }
+    check("CrossPlatform: an unusable alternative does not take one of the 60 places") {
+        val keys = listOf<String?>(null) + (1..60).map { it.toString() }
+        val order = CrossPlatformImport.capOrder(keys, keys.map { false }, 60)
+        eq(order, (1..60).toList() + 0)
+    }
+    check("CrossPlatform: the domain key follows the extension's parser") {
+        eq(CrossPlatformImport.domainKey(" HTTPS://user@www.Example.com.:8443/a?b "), "example.com")
+        eq(CrossPlatformImport.domainKey("bücher.de"), "xn--bcher-kva.de")
+        eq(CrossPlatformImport.domainKey("co.uk"), "co.uk")
+        for (bad in listOf("", "localhost", "not a host", "a.1", "1.2.3.4")) eq(CrossPlatformImport.domainKey(bad), null, bad)
+    }
     check("CrossPlatform: one daily window maps exactly") {
         eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(all, "19:30", "02:00"))),
             CrossPlatformImport.Flat(true, "19:30", "02:00", true))
