@@ -40,4 +40,29 @@ internal object SettingsRules {
         c.isISOControl() || c in '\u202A'..'\u202E' || c in '\u2066'..'\u2069' || c == '\u200E' || c == '\u200F' || c == '\uFEFF'
 
     fun isClean(s: String): Boolean = s.none { isHostileChar(it) }
+
+    /** Bounds for one structured value: nesting, total values and the longest string. */
+    class TreeLimits(val depth: Int, val nodes: Int, val string: Int)
+
+    /**
+     * `legacy` holds the lists an import set aside, which may be as long as the file: a tighter
+     * bound would reject a real export whole. The import byte cap already bounds memory (a JSON
+     * value takes at least two bytes, so no accepted file reaches this many).
+     */
+    val LEGACY_LIMITS = TreeLimits(16, BackupSizes.MAX_IMPORT_BYTES, BackupSizes.MAX_IMPORT_BYTES)
+
+    /**
+     * True when an imported list holds something [kept] does not. [raw] has null for a JSON
+     * null; neither that nor an empty string is anybody's data, and a repeat of a kept entry
+     * loses nothing.
+     */
+    fun dropsEntries(raw: List<Any?>, kept: Set<String>): Boolean =
+        raw.any { it != null && !(it is String && (it.isEmpty() || it in kept)) }
+
+    /** The lists joined, earlier entries first, each distinct [identity] once. */
+    fun <T> union(lists: List<List<T>>, identity: (T) -> String): List<T> {
+        val out = LinkedHashMap<String, T>()
+        lists.forEach { list -> list.forEach { out[identity(it)] = it } }
+        return out.values.toList()
+    }
 }

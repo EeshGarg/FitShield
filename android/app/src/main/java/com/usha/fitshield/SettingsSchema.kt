@@ -27,7 +27,8 @@ internal object SettingsSchema {
         val max: Double = 0.0,
         val maxLen: Int = 0,
         val maxItems: Int = 0,
-        val values: Set<String> = emptySet()
+        val values: Set<String> = emptySet(),
+        val limits: SettingsRules.TreeLimits = SettingsRules.TreeLimits(MAX_DEPTH, MAX_NODES, MAX_STRING)
     )
 
     // Hard bounds for generic structured values (stats, schedule, custom recipes...).
@@ -85,7 +86,7 @@ internal object SettingsSchema {
         "equipment" to list(100, 64),
         "avoidAllergens" to list(50, 64),
         "alternativeFavorites" to list(2_000, 200),
-        "customAlternatives" to Spec(Kind.TREE_LIST, maxItems = 500),
+        "customAlternatives" to Spec(Kind.TREE_LIST, maxItems = CrossPlatformImport.MAX_CUSTOM_ALTERNATIVES),
         // statistics
         "stats" to Spec(Kind.TREE_OBJECT),
         "blockedByDomain" to counts(),
@@ -97,7 +98,7 @@ internal object SettingsSchema {
         "blockedVisits" to int(0, 1_000_000_000),
         "recipesChosen" to int(0, 1_000_000_000),
         "caloriesAvoided" to number(0.0, MAX_COUNT),
-        "legacy" to Spec(Kind.TREE_OBJECT),
+        "legacy" to Spec(Kind.TREE_OBJECT, limits = SettingsRules.LEGACY_LIMITS),
         // presentation + preferences
         "theme" to text(40),
         "themeMode" to enumOf("system", "light", "dark"),
@@ -138,6 +139,19 @@ internal object SettingsSchema {
         return runCatching { check(spec, value) }.getOrNull()
     }
 
+    /**
+     * True when [checked], what [sanitize] made of a list or count map, lost entries of
+     * [value] (past the cap or unusable), so the import can name [key] as not carried.
+     */
+    fun dropsEntries(key: String, value: Any?, checked: Any?): Boolean = when (TABLE[key]?.kind) {
+        Kind.TEXT_LIST -> value is JSONArray && checked is JSONArray && SettingsRules.dropsEntries(
+            (0 until value.length()).map { value.opt(it).takeUnless { v -> v == JSONObject.NULL } },
+            (0 until checked.length()).mapTo(HashSet()) { checked.getString(it) }
+        )
+        Kind.COUNT_MAP -> value is JSONObject && checked is JSONObject && checked.length() < value.length()
+        else -> false
+    }
+
     private fun finite(v: Any?): Double? = SettingsRules.finite(v)
 
     private fun check(spec: Spec, v: Any?): Any? {
@@ -173,13 +187,13 @@ internal object SettingsSchema {
                 }
                 out
             }
-            Kind.TREE_OBJECT -> (v as? JSONObject)?.let { tree(it, 0, intArrayOf(0)) as? JSONObject }
+            Kind.TREE_OBJECT -> (v as? JSONObject)?.let { tree(it, 0, intArrayOf(0), spec.limits) as? JSONObject }
             Kind.TREE_LIST -> {
                 val arr = v as? JSONArray ?: return null
                 // Over-long lists are truncated (the engine itself slices to its cap), not rejected.
                 val capped = JSONArray()
                 for (i in 0 until minOf(arr.length(), spec.maxItems)) capped.put(arr.opt(i))
-                tree(capped, 0, intArrayOf(0)) as? JSONArray
+                tree(capped, 0, intArrayOf(0), spec.limits) as? JSONArray
             }
             Kind.COLORS -> {
                 val obj = v as? JSONObject ?: return null
@@ -196,20 +210,20 @@ internal object SettingsSchema {
 
     /**
      * Copy a generic JSON value with prototype-polluting keys removed. Returns
-     * null when it is deeper than [MAX_DEPTH], has more than [MAX_NODES] nodes,
-     * contains a non-finite number or a string over [MAX_STRING]: the whole field
+     * null when it is deeper than [limits] allow, has more nodes than they allow,
+     * contains a non-finite number or a longer string: the whole field
      * is then rejected rather than half-kept.
      */
-    private fun tree(v: Any?, depth: Int, budget: IntArray): Any? {
-        if (depth > MAX_DEPTH || ++budget[0] > MAX_NODES) return null
+    private fun tree(v: Any?, depth: Int, budget: IntArray, limits: SettingsRules.TreeLimits): Any? {
+        if (depth > limits.depth || ++budget[0] > limits.nodes) return null
         return when (v) {
             null, JSONObject.NULL -> JSONObject.NULL
             is Boolean -> v
             is Number -> if (v.toDouble().isFinite()) v else null
-            is String -> if (v.length <= MAX_STRING) v.filter { !isHostileChar(it) } else null
+            is String -> if (v.length <= limits.string) v.filter { !isHostileChar(it) } else null
             is JSONArray -> {
                 val out = JSONArray()
-                for (i in 0 until v.length()) out.put(tree(v.opt(i), depth + 1, budget) ?: return null)
+                for (i in 0 until v.length()) out.put(tree(v.opt(i), depth + 1, budget, limits) ?: return null)
                 out
             }
             is JSONObject -> {
@@ -220,7 +234,7 @@ internal object SettingsSchema {
                     if (k in FORBIDDEN) continue
                     if (k.length > 200) return null
                     if (!isClean(k)) continue
-                    out.put(k, tree(v.opt(k), depth + 1, budget) ?: return null)
+                    out.put(k, tree(v.opt(k), depth + 1, budget, limits) ?: return null)
                 }
                 out
             }

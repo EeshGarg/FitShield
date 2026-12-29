@@ -1103,6 +1103,28 @@ private fun statsHistoryTests() {
     }
 }
 
+private fun importCapsTests() {
+    check("an import list reports every entry the schema did not keep") {
+        yes(!SettingsRules.dropsEntries(listOf("a", "b", "a", "", null), setOf("a", "b")), "repeats, blanks and nulls lose nothing")
+        yes(SettingsRules.dropsEntries(listOf("a", "b"), setOf("a")), "past the cap")
+        yes(SettingsRules.dropsEntries(listOf("a", 7), setOf("a")), "a non-string is dropped")
+        yes(SettingsRules.dropsEntries(listOf("x"), emptySet()), "nothing usable")
+    }
+    check("parked lists are joined, stored entries first, each once") {
+        eq(SettingsRules.union(listOf(listOf("old", "both"), listOf("both", "new"))) { it }, listOf("old", "both", "new"), "union")
+        eq(SettingsRules.union(listOf(listOf("kept"), emptyList())) { it }, listOf("kept"), "a file without the list keeps the stored one")
+    }
+    check("legacy bounds cannot be reached by a file under the import cap") {
+        val l = SettingsRules.LEGACY_LIMITS
+        yes(l.nodes >= BackupSizes.MAX_ENCRYPTED_IMPORT_BYTES / 2, "a value takes at least two bytes")
+        yes(l.string >= BackupSizes.MAX_IMPORT_BYTES, "a string is no longer than the file")
+        yes(l.depth > 12, "deeper than the extension's scrub keeps")
+    }
+    check("the custom alternative cap is the engine's") {
+        eq(CrossPlatformImport.MAX_CUSTOM_ALTERNATIVES, 60, "CUSTOM_LIMITS.total")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -1118,6 +1140,7 @@ fun main() {
     round21Tests()
     backupCryptoTests()
     statsHistoryTests()
+    importCapsTests()
     parityTests()
     println("1..$total")
     println("# tests $total")

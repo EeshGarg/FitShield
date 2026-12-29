@@ -44,8 +44,8 @@ internal object SettingsJson {
     /**
      * The `legacy` text an import should write, or null to leave the stored one
      * alone. Mirrors mergeLegacy in extension/blocklist-records.js: stored keys
-     * the file does not set survive and the two customSites lists are combined,
-     * stored entries first. A stored value that cannot be read or is not an
+     * the file does not set survive and the parked lists (customSites,
+     * customAlternatives) are combined, stored entries first. A stored value that cannot be read or is not an
      * object is left as it is, and so is the stored one when the file's is not.
      */
     fun mergeLegacy(stored: Result<String?>, incoming: String): String? {
@@ -54,18 +54,33 @@ internal object SettingsJson {
         val text = stored.getOrNull()
         if (text == null || text.trim() == "null") return incoming
         val merged = runCatching { JSONObject(text) }.getOrNull() ?: return null
-        val sites = LinkedHashMap<String, Any>()
-        for (list in listOf(merged.opt("customSites"), added.opt("customSites"))) {
-            val entries = when (list) {
-                null, JSONObject.NULL -> emptyList<Any>()
-                is JSONArray -> (0 until list.length()).map { list.get(it) }
-                else -> listOf(list)
-            }
-            entries.forEach { sites[JSONArray().put(it).toString()] = it }
-        }
+        val sites = union(listOf(merged.opt("customSites"), added.opt("customSites")))
+        val alternatives = union(listOf(merged.opt("customAlternatives"), added.opt("customAlternatives")))
         added.keys().forEach { merged.put(it, added.get(it)) }
-        if (sites.isNotEmpty()) merged.put("customSites", JSONArray(sites.values.toList()))
+        if (sites.isNotEmpty()) merged.put("customSites", JSONArray(sites))
+        if (alternatives.isNotEmpty()) merged.put("customAlternatives", JSONArray(alternatives))
         return merged.toString()
+    }
+
+    /** The entries of two parked lists (a lone value counts as a list of one), repeats once. */
+    private fun union(lists: List<Any?>): List<Any> = SettingsRules.union(lists.map { list ->
+        when (list) {
+            null, JSONObject.NULL -> emptyList<Any>()
+            is JSONArray -> (0 until list.length()).map { list.get(it) }
+            else -> listOf(list)
+        }
+    }) { JSONArray().put(it).toString() }
+
+    /**
+     * [legacy] (the text this import would otherwise write, or null) plus the file's custom
+     * alternatives past the engine's cap, unchanged. Null when they cannot be stored; the
+     * caller must then leave the device's customAlternatives alone.
+     */
+    fun parkAlternatives(raw: JSONArray, legacy: String?): String? {
+        val extra = JSONArray()
+        for (i in CrossPlatformImport.MAX_CUSTOM_ALTERNATIVES until raw.length()) extra.put(raw.opt(i))
+        val clean = SettingsSchema.sanitize("legacy", JSONObject().put("customAlternatives", extra)) ?: return null
+        return mergeLegacy(Result.success(legacy ?: "{}"), clean.toString())
     }
 
     /**
@@ -84,10 +99,10 @@ internal object SettingsJson {
         val entries = ArrayList<Any>(raw.length())
         for (i in 0 until kept.length()) entries.add(kept.get(i))
         for (i in kept.length() until raw.length()) {
-            // Each entry meets the same bounds as a kept one, with its own node budget.
-            val one = SettingsSchema.sanitize("customSites", JSONArray().put(raw.opt(i))) as? JSONArray
+            // A parked entry only has to fit under `legacy`, where it is going.
+            val one = SettingsSchema.sanitize("legacy", JSONObject().put("customSites", JSONArray().put(raw.opt(i)))) as? JSONObject
                 ?: return ParkedSites(null, 0, false)
-            entries.add(one.get(0))
+            entries.add(one.getJSONArray("customSites").get(0))
         }
         val split = CrossPlatformImport.splitCustomSites(entries.map {
             (if (it is JSONObject) it.opt("domain") else it) as? String
