@@ -869,6 +869,9 @@
   "importNotCarriedDamaged": {
     "message": "Vissa inställningar i den här filen var skadade, så dina nuvarande inställningar behölls för dem."
   },
+  "importNotCarriedSites": {
+    "message": "Egna webbplatser från den här filen som sparades men inte blockeras: $1. FitShield blockerar högst 500 egna webbplatser."
+  },
   "importNothingRestored": {
     "message": "Inget i den här filen kunde återställas, så dina nuvarande inställningar ändrades inte."
   },

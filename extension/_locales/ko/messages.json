@@ -944,6 +944,9 @@
   "importNotCarriedDamaged": {
     "message": "이 파일의 일부 설정이 손상되어 해당 항목은 현재 설정을 그대로 유지했습니다."
   },
+  "importNotCarriedSites": {
+    "message": "이 파일의 사용자 지정 사이트 중 $1개는 저장되었지만 차단되지 않습니다. FitShield는 사용자 지정 사이트를 최대 500개까지 차단하기 때문입니다."
+  },
   "importNothingRestored": {
     "message": "이 파일에서 복원할 수 있는 항목이 없어 현재 설정은 변경되지 않았습니다."
   },

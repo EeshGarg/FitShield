@@ -869,6 +869,9 @@
   "importNotCarriedDamaged": {
     "message": "Nogle indstillinger i denne fil var beskadigede, så dine nuværende indstillinger blev beholdt for dem."
   },
+  "importNotCarriedSites": {
+    "message": "Egne websteder fra denne fil, der blev gemt, men ikke blokeres: $1. FitShield blokerer højst 500 egne websteder."
+  },
   "importNothingRestored": {
     "message": "Intet i denne fil kunne gendannes, så dine nuværende indstillinger blev ikke ændret."
   },

@@ -869,6 +869,9 @@
   "importNotCarriedDamaged": {
     "message": "Bhí roinnt socruithe sa chomhad seo damáistithe, mar sin coinníodh do shocruithe reatha ina n-áit."
   },
+  "importNotCarriedSites": {
+    "message": "Suíomhanna saincheaptha ón gcomhad seo a sábháladh ach nach bhfuil á mblocáil: $1. Ní bhlocálann FitShield níos mó ná 500 suíomh saincheaptha."
+  },
   "importNothingRestored": {
     "message": "Níorbh fhéidir aon rud sa chomhad seo a aischur, mar sin níor athraíodh do shocruithe reatha."
   },

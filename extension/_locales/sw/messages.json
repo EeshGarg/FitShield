@@ -1139,6 +1139,9 @@
   "importNotCarriedDamaged": {
     "message": "Baadhi ya mipangilio katika faili hii ilikuwa imeharibika, kwa hivyo mipangilio yako ya sasa ilihifadhiwa kwa hiyo."
   },
+  "importNotCarriedSites": {
+    "message": "Tovuti maalum kutoka kwenye faili hii zilizohifadhiwa lakini hazijazuiwa: $1. Hii ni kwa sababu FitShield huzuia tovuti maalum zisizozidi 500."
+  },
   "importNothingRestored": {
     "message": "Hakuna kitu katika faili hii kingeweza kurejeshwa, kwa hivyo mipangilio yako ya sasa haikubadilishwa."
   },

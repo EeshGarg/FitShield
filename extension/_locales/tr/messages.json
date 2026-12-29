@@ -866,6 +866,9 @@
   "importNotCarriedDamaged": {
     "message": "Bu dosyadaki bazı ayarlar hasarlıydı, bu yüzden onlar için mevcut ayarlarınız korundu."
   },
+  "importNotCarriedSites": {
+    "message": "Bu dosyadaki $1 özel site kaydedildi ancak engellenmiyor, çünkü FitShield en fazla 500 özel siteyi engeller."
+  },
   "importNothingRestored": {
     "message": "Bu dosyadan hiçbir şey geri yüklenemedi, bu yüzden mevcut ayarlarınız değiştirilmedi."
   },

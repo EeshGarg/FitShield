@@ -932,6 +932,9 @@
   "importNotCarriedDamaged": {
     "message": "Certains paramètres de ce fichier étaient endommagés ; vos paramètres actuels ont donc été conservés pour ceux-là."
   },
+  "importNotCarriedSites": {
+    "message": "Sites personnalisés de ce fichier enregistrés mais non bloqués : $1. FitShield bloque au maximum 500 sites personnalisés."
+  },
   "importNothingRestored": {
     "message": "Rien dans ce fichier n’a pu être restauré ; vos paramètres actuels n’ont donc pas été modifiés."
   },

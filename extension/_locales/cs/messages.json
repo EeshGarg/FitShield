@@ -869,6 +869,9 @@
   "importNotCarriedDamaged": {
     "message": "Některá nastavení v tomto souboru byla poškozená, proto u nich zůstala vaše současná nastavení."
   },
+  "importNotCarriedSites": {
+    "message": "Vlastní weby z tohoto souboru, které byly uloženy, ale nejsou blokovány: $1. FitShield blokuje nejvýše 500 vlastních webů."
+  },
   "importNothingRestored": {
     "message": "Z tohoto souboru se nepodařilo nic obnovit, proto se vaše současná nastavení nezměnila."
   },

@@ -869,6 +869,9 @@
   "importNotCarriedDamaged": {
     "message": "Disa cilësime në këtë skedar ishin të dëmtuara, prandaj për to u mbajtën cilësimet tuaja aktuale."
   },
+  "importNotCarriedSites": {
+    "message": "Sajte të personalizuara nga ky skedar që u ruajtën, por nuk bllokohen: $1. FitShield bllokon maksimumi 500 sajte të personalizuara."
+  },
   "importNothingRestored": {
     "message": "Asgjë në këtë skedar nuk mund të rikthehej, prandaj cilësimet tuaja aktuale nuk u ndryshuan."
   },

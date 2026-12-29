@@ -869,6 +869,9 @@
   "importNotCarriedDamaged": {
     "message": "Unele setări din acest fișier erau deteriorate, așa că pentru ele s-au păstrat setările tale actuale."
   },
+  "importNotCarriedSites": {
+    "message": "Site-uri personalizate din acest fișier salvate, dar neblocate: $1. FitShield blochează cel mult 500 de site-uri personalizate."
+  },
   "importNothingRestored": {
     "message": "Nimic din acest fișier nu a putut fi restaurat, așa că setările tale actuale nu au fost modificate."
   },

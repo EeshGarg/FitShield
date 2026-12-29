@@ -1139,6 +1139,9 @@
   "importNotCarriedDamaged": {
     "message": "Einige Einstellungen in dieser Datei waren beschädigt, daher wurden dafür deine aktuellen Einstellungen beibehalten."
   },
+  "importNotCarriedSites": {
+    "message": "Eigene Websites aus dieser Datei, die gespeichert wurden, aber nicht blockiert werden: $1. FitShield blockiert höchstens 500 eigene Websites."
+  },
   "importNothingRestored": {
     "message": "Aus dieser Datei konnte nichts wiederhergestellt werden, daher wurden deine aktuellen Einstellungen nicht geändert."
   },
