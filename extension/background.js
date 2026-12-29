@@ -277,7 +277,7 @@ async function ensureMigrated() {
       // Read and write hold every user-data chain until storage settles, so no
       // later write can be overtaken. Only the READERS stop waiting: they are
       // then served the migrated copy from memory.
-      const migration = serialised(() => queuePassUpdate(() => queueStatsUpdate(() => queueLimitUpdate(runMigration))));
+      const migration = holdingAllChains(runMigration);
       migration.catch(() => { migrationPromise = null; });
       await withTimeout(migration, WRITE_WAIT_MS, "Migrating storage", WRITE_TIMEOUT).catch((error) => {
         if (error.code !== WRITE_TIMEOUT) throw error;
@@ -2348,6 +2348,54 @@ function removeCustomSite(request) {
   });
 }
 
+const holdingAllChains = (task) =>
+  serialised(() => queuePassUpdate(() => queueStatsUpdate(() => queueLimitUpdate(task))));
+
+// Import and reset replace whole records, so they run holding every chain.
+function replaceProfile(write) {
+  // A grant already under way must not put a pass back.
+  revokeGeneration += 1;
+
+  return answerWithin(async (call) => {
+    await ensureMigrated();
+    return holdingAllChains(async () => (call.abandoned ? undefined : write()));
+  });
+}
+
+// importBackup {text} (the plain JSON; a page decrypts first) -> {ok, count,
+// notCarried, trimmed}, or {ok:false, error, i18nKey, i18nSubs}.
+async function importBackup(request) {
+  if (request.preview === true) {
+    return { ok: true, preview: true };
+  }
+
+  try {
+    // A non-string reads as an empty file; parseBackup bounds the size.
+    const text = typeof request.text === "string" ? request.text : "";
+    const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(text));
+    const count = FitShieldBackup.restoredCount(settings);
+
+    // Nothing usable: a write would still clear passes.
+    if (count) await replaceProfile(() => FitShieldBackup.applyImport(settings));
+
+    return { ok: true, count, notCarried: FitShieldBackup.notCarried(settings), trimmed: FitShieldBackup.trimmed(settings) };
+  } catch (error) {
+    if (error.code === WRITE_TIMEOUT) throw error;
+    const { message, i18nKey, i18nSubs, settingsWritten, restored } = error;
+    return { ok: false, error: message, i18nKey, i18nSubs, settingsWritten, restored };
+  }
+}
+
+// resetAll {} -> {ok, reset}.
+async function resetAll(request) {
+  if (request.preview === true) {
+    return { ok: true, preview: true };
+  }
+
+  await replaceProfile(() => FitShieldBackup.resetAll());
+  return { ok: true, reset: true };
+}
+
 // setSettings {settings?, remove?}: the pages' own writes, ordered on the same
 // chains as the worker's, so neither lands under the other.
 function setSettings(request) {
@@ -2373,9 +2421,7 @@ function setSettings(request) {
       return { ok: true, saved: Object.keys(write.settings), removed: write.remove };
     };
     // A removal can take passes, stats and limits too: hold their chains as well.
-    return serialised(write.remove.length
-      ? () => queuePassUpdate(() => queueStatsUpdate(() => queueLimitUpdate(apply)))
-      : apply);
+    return write.remove.length ? holdingAllChains(apply) : serialised(apply);
   });
 }
 
@@ -2891,18 +2937,16 @@ const HANDLERS = {
       ...message,
       tabId: sender && sender.tab && Number.isInteger(sender.tab.id) ? sender.tab.id : message.tabId
     }),
-  // Both of these take the message, because both write durable state and both
-  // must honour `preview`. They used to be called with no argument at all, so
-  // the flag the worker had already resolved never reached them — preview was
-  // honoured by seven of the nine handlers and asserted of all nine. Preview is
-  // the one surface reachable without the redirect token, so a handler that
-  // ignores it is the one place a page could write.
+  // These write durable state, so they take the message and honour `preview`:
+  // it is the one surface reachable without the redirect token.
   revokeAllPasses: (message) => revokeAllPasses(message),
   setPassLimits: (message) => setPassLimits(message),
   setCustomSiteEnabled: (message) => setCustomSiteEnabled(message),
   removeCustomSite: (message) => removeCustomSite(message),
   addCustomSite: (message) => addCustomSite(message),
   setSettings: (message) => setSettings(message),
+  importBackup: (message) => importBackup(message),
+  resetAll: (message) => resetAll(message),
   // Observed events: the reply is bounded, the queued record is never dropped.
   recordInterruption: (message) => saving(recordEvent("interruptions", message)),
   recordLeft: (message, sender) => (isRepeatLeft(message, sender) ? { ok: true, duplicate: true } : saving(recordEvent("left", message))),
@@ -2983,11 +3027,17 @@ const WEB_FORGEABLE = new Set([
   "setCustomSiteEnabled",
   "removeCustomSite",
   "addCustomSite",
-  "setSettings"
+  "setSettings",
+  "importBackup",
+  "resetAll"
 ]);
 
-// The only pages with settings controls; never the web-reachable block page.
-const SETTINGS_PAGES = ["popup.html", "settings.html", "welcome.html"];
+// The only pages that may send these; never the web-reachable block page.
+const PAGE_ONLY = {
+  setSettings: ["popup.html", "settings.html", "welcome.html"],
+  importBackup: ["settings.html", "welcome.html"],
+  resetAll: ["settings.html", "welcome.html"]
+};
 
 /**
  * May this sender run this message?
@@ -2999,7 +3049,7 @@ const SETTINGS_PAGES = ["popup.html", "settings.html", "welcome.html"];
  *     worker now enforces that from the URL rather than trusting the page.
  */
 async function senderMayRun(type, surface) {
-  if (!surface || (type === "setSettings" && !SETTINGS_PAGES.includes(surface.path))) {
+  if (!surface || (PAGE_ONLY[type] && !PAGE_ONLY[type].includes(surface.path))) {
     return false;
   }
 
