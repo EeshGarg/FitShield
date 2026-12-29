@@ -1882,7 +1882,7 @@ if (exportSettingsButton && typeof FitShieldBackup !== "undefined") {
 /**
  * The success line for an import, plus one sentence when the file held settings that were not
  * carried. `theme` is Android's text form; any other key held a value of the wrong kind.
- * `legacy.customSites` was saved, not left out: parkedSitesNote says that one.
+ * The `legacy.` keys were saved, not left out: parkedNote says those.
  */
 function importResultNotice(restored, notCarried) {
   if (!restored) {
@@ -1890,7 +1890,7 @@ function importResultNotice(restored, notCarried) {
   }
 
   const base = t("importSuccessNotice", [String(restored)]);
-  const others = Array.isArray(notCarried) ? notCarried.filter((key) => key !== "legacy.customSites") : [];
+  const others = Array.isArray(notCarried) ? notCarried.filter((key) => !/^legacy\.custom(Sites|Alternatives)$/.test(key)) : [];
 
   if (!others.length) {
     return base;
@@ -1911,7 +1911,24 @@ function customSitesOverLimit(settings) {
   return usable.size > FitShieldCore.MAX_CUSTOM_SITES;
 }
 
-/** The extra sentences, with their leading space, when the import kept sites it does not block. */
+/** The extra sentences, with their leading space, for what the import saved but does not use. */
+function parkedNote(settings) {
+  return parkedSitesNote(settings) + parkedAlternativesNote(settings);
+}
+
+function parkedAlternativesNote(settings) {
+  if (!FitShieldBackup.notCarried(settings).includes("legacy.customAlternatives")) {
+    return "";
+  }
+
+  const parked = String(settings.legacy.customAlternatives.length);
+  return ` ${tOr(
+    "importNotCarriedAlternatives",
+    `Custom alternatives from this file that were saved but aren't shown: ${parked}. FitShield shows at most 60.`,
+    [parked]
+  )}`;
+}
+
 function parkedSitesNote(settings) {
   if (!FitShieldBackup.notCarried(settings).includes("legacy.customSites")) {
     return "";
@@ -1960,7 +1977,7 @@ async function finishImport(text, passphrase, cancelled) {
   }
 
   const restored = await FitShieldBackup.applyImport(settings);
-  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)) + parkedSitesNote(settings));
+  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)) + parkedNote(settings));
   setTimeout(() => window.location.reload(), 900);
 }
 

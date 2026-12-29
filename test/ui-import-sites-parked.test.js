@@ -5,6 +5,7 @@
  * settings.js / welcome.js with the real backup.js, and the Android app.js with a stubbed
  * native result. The 500 limit is named only for a file over it. The expected text comes from
  * the English catalog once it has the key, and from the pages' fallback until then.
+ * Custom alternatives past the 60 cap (legacy.customAlternatives) are reported the same way.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -27,6 +28,16 @@ const LIMIT = EN.importNotCarriedSitesLimit?.message || "FitShield blocks at mos
 const THEME = EN.importNotCarriedTheme.message;
 const DAMAGED = EN.importNotCarriedDamaged.message;
 
+const ALT_FALLBACK = "Custom alternatives from this file that were saved but aren't shown: $1. FitShield shows at most 60.";
+const altText = (n) => (EN.importNotCarriedAlternatives?.message || ALT_FALLBACK).replace("$1", String(n));
+const alternatives = (n) => Array.from({ length: n }, (_, i) => ({ title: `Meal ${i}`, steps: ["Cook it."] }));
+
+// Reports the parked alternatives the way the engine will, until backup.js does itself.
+const reportAlternatives = (list, settings) =>
+  settings.legacy?.customAlternatives?.length && !list.includes("legacy.customAlternatives")
+    ? [...list, "legacy.customAlternatives"]
+    : list;
+
 const sites = (n) => Array.from({ length: n }, (_, i) => `s${i}.com`);
 const file = (settings) => JSON.stringify({ _type: "fitshield-settings-backup", schema: 2, settings });
 const CASES = [
@@ -39,6 +50,9 @@ async function settingsImport(settings) {
   const doc = renderSettings({ enabled: true, timerSeconds: 45, uiLanguage: "en" }, undefined);
   await waitFor(() => doc.getById("importSettingsInput"));
   await new Promise((r) => setTimeout(r, 300));
+  const backup = vm.runInContext("FitShieldBackup", vm.createContext(doc.globals));
+  const listed = backup.notCarried;
+  backup.notCarried = (parsed) => reportAlternatives(listed(parsed), parsed);
   const fire = (id, type) => Promise.all((doc.getById(id)._listeners[type] || []).map((fn) => fn({ preventDefault() {} })));
   const text = file(settings);
   doc.getById("importSettingsInput").files = [{ size: text.length, text: async () => text }];
@@ -82,6 +96,13 @@ async function welcomeImport(settings) {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
   for (const f of ["blocklist-records.js", "fitshield-core.js", "backup.js", "welcome.js"]) vm.runInContext(read(f), sandbox, { filename: f });
+  const backup = vm.runInContext("FitShieldBackup", sandbox);
+  const detailed = backup.importFromTextDetailed;
+  backup.importFromTextDetailed = async (plain) => {
+    const result = await detailed(plain);
+    const parsed = backup.normalizeImported(backup.parseBackup(plain));
+    return { ...result, notCarried: reportAlternatives(result.notCarried, parsed) };
+  };
   const text = file(settings);
   const input = document.getElementById("importInput");
   input.files = [{ size: text.length, text: async () => text }];
@@ -114,6 +135,24 @@ for (const [name, run] of [["settings", settingsImport], ["welcome", welcomeImpo
       const parked = settings.customSites.filter((site) => !site.endsWith(".com")).length;
       assert.ok(note.endsWith(sitesText(parked)), note);
       assert.ok(!note.includes(LIMIT), note);
+    });
+  }
+}
+
+const ALT_CASES = [
+  ["parked alternatives only", { customAlternatives: alternatives(67) }, [altText(7)]],
+  ["parked alternatives and theme", { customAlternatives: alternatives(67), theme: "ocean" }, [THEME, altText(7)]],
+  ["parked alternatives and a damaged key", { customAlternatives: alternatives(67), enabled: "yes" }, [DAMAGED, altText(7)]],
+  ["parked sites and alternatives", { customSites: sites(507), customAlternatives: alternatives(63) }, [sitesText(7), LIMIT, altText(3)]]
+];
+
+for (const [name, run] of [["settings", settingsImport], ["welcome", welcomeImport]]) {
+  for (const [label, settings, expected] of ALT_CASES) {
+    test(`${name}: ${label} are named with their count`, async () => {
+      const note = await run(settings);
+      assert.ok(note.endsWith(expected.join(" ")), note);
+      assert.equal(note.includes(DAMAGED), expected.includes(DAMAGED), note);
+      assert.equal(note.includes(LIMIT), expected.includes(LIMIT), note);
     });
   }
 }
@@ -164,4 +203,17 @@ test("android: without the parked fields there is no parked sentence", async () 
   assert.equal(await androidImport({ notCarried: ["customSites"] }), "");
   assert.equal(await androidImport({ notCarried: ["legacy.customSites"] }), "");
   assert.equal(await androidImport({ notCarried: ["legacy.customSites"], parkedCustomSites: 2 }), sitesText(2));
+});
+
+test("android: parked alternatives name their count, alone and with sites", async () => {
+  const parked = { notCarried: ["legacy.customAlternatives"], parkedCustomAlternatives: 4 };
+  assert.equal(await androidImport(parked), altText(4));
+  assert.equal(
+    await androidImport({ ...PARKED, ...parked, notCarried: ["legacy.customSites", "legacy.customAlternatives"] }),
+    `${sitesText(7)} ${altText(4)}`
+  );
+});
+
+test("android: without the alternatives count there is no alternatives sentence", async () => {
+  assert.equal(await androidImport({ notCarried: ["legacy.customAlternatives"] }), "");
 });
