@@ -348,20 +348,9 @@ async function openTabIds() {
 const mergeSitesWithEnabledState = (sites, disabledKeys) =>
   FitShieldBlocklistRecords.mergeEnabledState(sites, disabledKeys);
 
-// Custom-site normalization lives in FitShieldCore.normalizeCustomSites, and it
-// is now the only copy. This file and settings.js each carried their own, built on
-// `new URL()`, which accepted anything the URL parser could parse:
-//
-//   "doordash"     -> a rule for ||doordash, which matches nothing, while the
-//                     Settings page said "Added to blocklist: doordash"
-//   ".com"         -> the same
-//   "example.com." -> a rule with the trailing dot, which never matches, and a
-//                     block page that could not resolve it either
-//
-// So the product confirmed a block it was not performing. Core requires the value
-// to look like a domain and returns the same host for a pasted URL, a "www."
-// prefix or a trailing dot — and it already deduplicates and caps the list, which
-// is why getSettings no longer does either.
+// Custom-site normalization lives only in FitShieldCore.normalizeCustomSites: it
+// requires a real domain (so nothing is confirmed that no rule can block),
+// deduplicates and caps the list.
 async function getSettings() {
   return (await getSettingsAndRaw()).settings;
 }
@@ -2173,6 +2162,7 @@ async function getBlockState() {
   const passLimit = await readPassLimitState(settings);
 
   await expirePendingAlternatives();
+  await repairSettings(); // a woken worker gets no onStartup
 
   return {
     ok: true,
@@ -2340,10 +2330,83 @@ async function showOnboardingOrWhatsNew(reason) {
     const order = compareVersions(currentVersion, lastSeenVersion);
 
     if (order === null ? lastSeenVersion !== currentVersion : order > 0) {
-      await storageSet({ lastSeenVersion: currentVersion });
+      // Opens even if the stamp is refused: whats-new.js stamps it on load.
+      await storageSet({ lastSeenVersion: currentVersion }).catch((error) => fsError("Failed to stamp lastSeenVersion on update", error));
       openExtensionPage("whats-new.html");
     }
   }
+}
+
+// Writes the settings a profile lacks. onInstalled runs it in full; a later start
+// reruns it as a repair, judged from what is stored, so a refused write heals.
+function seedSettings(repair) {
+  // This read-modify-write holds every chain that owns a key it writes, so a
+  // block, pass or custom-site edit lands before or after it, never under it.
+  return serialised(() => queuePassUpdate(() => queueStatsUpdate(async () => {
+    // Only values that differ are written: pages write storage directly.
+    const raw = await chrome.storage.local.get([...SETTINGS_KEYS, "legacy"]);
+    const settings = FitShieldCore.readSettings(raw);
+
+    // A newer-schema profile is not ours to rewrite: readSettings drops fields
+    // this build does not know, and an older stamp would replay migrations.
+    if (FitShieldCore.storedVersion(raw) > FitShieldCore.SCHEMA_VERSION) return;
+
+    const schemaVersion = Math.max(
+      FitShieldCore.storedVersion(raw),
+      FitShieldCore.SCHEMA_VERSION
+    );
+
+    // Saved sites this build refuses move to legacy.customSites in the same write.
+    const wanted = FitShieldBlocklistRecords.keepRefusedSites(FitShieldCore, {
+      [FitShieldCore.SCHEMA_KEY]: schemaVersion,
+      enabled: settings.enabled,
+      timerSeconds: settings.timerSeconds,
+      passDurationMinutes: settings.passDurationMinutes,
+      frictionProfile: settings.frictionProfile,
+      schedule: settings.schedule,
+      deliverySitesEnabled: settings.deliverySitesEnabled,
+      fastFoodSitesEnabled: settings.fastFoodSitesEnabled,
+      customSitesEnabled: settings.customSitesEnabled,
+      disabledDeliverySiteKeys: settings.disabledDeliverySiteKeys,
+      disabledFastFoodSiteKeys: settings.disabledFastFoodSiteKeys,
+      customSites: settings.customSites,
+      passes: settings.passes,
+      enabledCountries: settings.enabledCountries,
+      enabledCategories: settings.enabledCategories,
+      quickAccessCountries: settings.quickAccessCountries,
+      quickAccessCategories: settings.quickAccessCategories,
+      pantry: settings.pantry,
+      equipment: settings.equipment,
+      dietPreference: settings.dietPreference,
+      stats: settings.stats
+    }, raw);
+    // A repair only fills absent settings (absent stats/passes already mean
+    // none), plus the refused-site move.
+    if (repair) {
+      for (const key of Object.keys(wanted)) {
+        const keep = raw[key] === undefined ? key !== "stats" && key !== "passes" : wanted.legacy && (key === "customSites" || key === "legacy");
+        if (!keep) delete wanted[key];
+      }
+    }
+    const changes = FitShieldBlocklistRecords.changedOnly(wanted, raw);
+    // Refused (quota, IO): repairSettings retries; the rules are still installed.
+    if (Object.keys(changes).length) await storageSet(changes);
+  })));
+}
+
+// Never rejects. Once it succeeds, this worker does not look again.
+let repaired = null;
+function repairSettings() {
+  repaired = repaired || ensureMigrated()
+    .then(() => {
+      if (!migratedFallback && !migrationFailed) return seedSettings(true);
+      repaired = null; // the migration has to persist first
+    })
+    .catch((error) => {
+      repaired = null;
+      fsError("Could not save the default settings", error);
+    });
+  return repaired;
 }
 
 chrome.runtime.onInstalled.addListener(async (details) => {
@@ -2364,55 +2427,8 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       return;
     }
 
-    // This read-modify-write holds every chain that owns a key it writes, so a
-    // block, pass or custom-site edit lands before or after it, never under it.
-    await serialised(() => queuePassUpdate(() => queueStatsUpdate(async () => {
-      // Seed anything a brand-new profile needs, without overwriting an existing
-      // one. Only values that differ are written: pages write storage directly.
-      const raw = await chrome.storage.local.get([...SETTINGS_KEYS, "legacy"]);
-      const settings = FitShieldCore.readSettings(raw);
-
-      // Never stamp a newer profile backwards. If the user has downgraded (or runs
-      // two channels against one profile), rewriting the stamp to OUR version
-      // would make the next migration replay steps against data that is already
-      // past them. migrateState deliberately leaves a future profile alone; this
-      // keeps the install path from undoing that protection.
-      // A newer-schema profile is not ours to rewrite: readSettings drops fields
-      // this build does not know, so seeding would strip them for good.
-      if (FitShieldCore.storedVersion(raw) > FitShieldCore.SCHEMA_VERSION) return;
-
-      const schemaVersion = Math.max(
-        FitShieldCore.storedVersion(raw),
-        FitShieldCore.SCHEMA_VERSION
-      );
-
-      // Saved sites this build refuses move to legacy.customSites in the same write.
-      const changes = FitShieldBlocklistRecords.changedOnly(FitShieldBlocklistRecords.keepRefusedSites(FitShieldCore, {
-        [FitShieldCore.SCHEMA_KEY]: schemaVersion,
-        enabled: settings.enabled,
-        timerSeconds: settings.timerSeconds,
-        passDurationMinutes: settings.passDurationMinutes,
-        frictionProfile: settings.frictionProfile,
-        schedule: settings.schedule,
-        deliverySitesEnabled: settings.deliverySitesEnabled,
-        fastFoodSitesEnabled: settings.fastFoodSitesEnabled,
-        customSitesEnabled: settings.customSitesEnabled,
-        disabledDeliverySiteKeys: settings.disabledDeliverySiteKeys,
-        disabledFastFoodSiteKeys: settings.disabledFastFoodSiteKeys,
-        customSites: settings.customSites,
-        passes: settings.passes,
-        enabledCountries: settings.enabledCountries,
-        enabledCategories: settings.enabledCategories,
-        quickAccessCountries: settings.quickAccessCountries,
-        quickAccessCategories: settings.quickAccessCategories,
-        pantry: settings.pantry,
-        equipment: settings.equipment,
-        dietPreference: settings.dietPreference,
-        stats: settings.stats
-      }, raw), raw);
-      // Refused (quota, IO): the next start seeds again; the rules are still installed below.
-      if (Object.keys(changes).length) await storageSet(changes).catch((error) => fsError("onInstalled seed failed", error));
-    })));
+    // A refused write must not stop the rules being installed below.
+    await seedSettings().catch((error) => fsError("onInstalled seed failed", error));
 
     await queueRefreshBlockingState();
   } catch (error) {
@@ -2454,6 +2470,7 @@ chrome.runtime.onStartup.addListener(() => {
   queueRefreshBlockingState().catch((error) => {
     fsError("Failed to refresh blocking state on startup", error);
   });
+  return repairSettings();
 });
 
 // Tab-scoped passes end when their tab does.
