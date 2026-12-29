@@ -153,14 +153,16 @@
   };
 
   // `legacy` holds data this build cannot use, so a write adds to it and never
-  // replaces it: stored keys the change does not set survive, and the two
-  // customSites lists are combined.
+  // replaces it: stored keys the change does not set survive, and the parked
+  // lists (customSites, customAlternatives) are combined.
   function mergeLegacy(stored, next) {
     const old = plain(stored) ? stored : {};
     const added = plain(next) ? next : {};
     const merged = { ...old, ...added };
-    const sites = union(old.customSites, added.customSites);
-    if (sites.length) merged.customSites = sites;
+    ["customSites", "customAlternatives"].forEach((key) => {
+      const list = union(old[key], added[key]);
+      if (list.length) merged[key] = list;
+    });
     return merged;
   }
 
