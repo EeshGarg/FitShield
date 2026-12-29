@@ -866,6 +866,9 @@
   "customSiteSaveFailed": {
     "message": "ያንን ጣቢያ ማስቀመጥ አልተቻለም። የማገጃ ዝርዝርዎ አልተለወጠም።"
   },
+  "saveNotConfirmed": {
+    "message": "ያ ለውጥ አልተረጋገጠም። እንደገና ከመሞከርዎ በፊት ዝርዝርዎን ይፈትሹ።"
+  },
   "customSitesLimitReached": {
     "message": "የ$1 ብጁ ጣቢያዎች ገደብ ላይ ደርሰዋል። ሌላ ለመጨመር አንዱን ያስወግዱ።"
   },
@@ -1111,6 +1114,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "በዚህ ፋይል ውስጥ ያሉ አንዳንድ ቅንብሮች ተበላሽተው ስለነበር፣ ለእነዚያ የአሁኑ ቅንብሮችዎ እንዳሉ ቀርተዋል።"
+  },
+  "importNotCarriedSites": {
+    "message": "ከዚህ ፋይል ተቀምጠው ነገር ግን ያልታገዱ ብጁ ጣቢያዎች፦ $1።"
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield ቢበዛ 500 ብጁ ጣቢያዎችን ነው የሚያግደው።"
   },
   "importNothingRestored": {
     "message": "ከዚህ ፋይል ምንም ነገር ወደነበረበት መመለስ አልተቻለም፣ ስለዚህ የአሁኑ ቅንብሮችዎ አልተቀየሩም።"

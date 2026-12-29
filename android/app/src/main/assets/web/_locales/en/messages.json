@@ -2458,6 +2458,10 @@
     "message": "Couldn't save that site. Your blocklist was not changed.",
     "description": "Shown when saving a custom site to storage fails."
   },
+  "saveNotConfirmed": {
+    "message": "That change wasn't confirmed. Check your list before trying again.",
+    "description": "Shown in the popup and Settings when a save of a custom site or pass limit was started but the browser did not confirm it in time; it may still finish."
+  },
   "customSitesLimitReached": {
     "message": "You've reached the limit of $1 custom sites. Remove one to add another.",
     "description": "Shown when adding a custom site would exceed the maximum number of custom sites. $1 is the number (500)."
@@ -2656,6 +2660,14 @@
   "importNotCarriedDamaged": {
     "message": "Some settings in this file were damaged, so your current ones were kept for those.",
     "description": "Appended to the import-success notice (Settings, welcome wizard, Android) when some values in the imported backup file were unreadable, so the existing values stayed for those. \"those\" means the damaged settings."
+  },
+  "importNotCarriedSites": {
+    "message": "Custom sites from this file that were saved but aren't blocked: $1.",
+    "description": "Settings and welcome page, after importing a backup with custom sites that could not be blocked (unusable entries, or more than 500 sites); they are kept in the backup data but not blocked. $1 is the number of those sites (for example 100)."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blocks at most 500 custom sites.",
+    "description": "Shown after importNotCarriedSites when the file had more than 500 usable custom sites."
   },
   "importNothingRestored": {
     "message": "Nothing in this file could be restored, so your current settings were not changed.",

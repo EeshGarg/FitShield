@@ -833,6 +833,9 @@
   "customSiteSaveFailed": {
     "message": "دا سایټ خوندي نه شو. ستاسو د بلاک لیست نه دی بدل شوی."
   },
+  "saveNotConfirmed": {
+    "message": "دا بدلون تایید نه شو. د بیا هڅې دمخه خپل لیست وګورئ."
+  },
   "customSitesLimitReached": {
     "message": "تاسو د $1 دودیزو سایټونو حد ته رسېدلي یاست. بل اضافه کولو لپاره یو لرې کړئ."
   },
@@ -1075,6 +1078,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "د دې فایل ځینې تنظیمات زیانمن وو، نو د هغو لپاره ستاسو اوسني تنظیمات وساتل شول."
+  },
+  "importNotCarriedSites": {
+    "message": "د دې فایل هغه دودیز سایټونه چې خوندي شول خو نه دي بلاک شوي: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield تر ټولو ډېر 500 دودیز سایټونه بلاکوي."
   },
   "importNothingRestored": {
     "message": "له دې فایل څخه هېڅ شی بېرته رانه وړل شو، نو ستاسو اوسني تنظیمات بدل نه شول."

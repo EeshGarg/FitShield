@@ -30,7 +30,7 @@
     "message": "Timerns längd"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Fortsätt appears."
+    "message": "Justera nedräkningen innan Fortsätt visas."
   },
   "customSecondsLabel": {
     "message": "Egna sekunder"
@@ -614,6 +614,9 @@
   "customSiteSaveFailed": {
     "message": "Det gick inte att spara webbplatsen. Din blockeringslista ändrades inte."
   },
+  "saveNotConfirmed": {
+    "message": "Ändringen bekräftades inte. Kontrollera din lista innan du försöker igen."
+  },
   "customSitesLimitReached": {
     "message": "Du har nått gränsen på $1 egna webbplatser. Ta bort en för att lägga till en annan."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Vissa inställningar i den här filen var skadade, så dina nuvarande inställningar behölls för dem."
+  },
+  "importNotCarriedSites": {
+    "message": "Egna webbplatser från den här filen som sparades men inte blockeras: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blockerar högst 500 egna webbplatser."
   },
   "importNothingRestored": {
     "message": "Inget i den här filen kunde återställas, så dina nuvarande inställningar ändrades inte."

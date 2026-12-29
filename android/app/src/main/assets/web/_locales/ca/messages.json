@@ -30,7 +30,7 @@
     "message": "Durada del temporitzador"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Continua appears."
+    "message": "Ajusta el compte enrere abans que aparegui Continua."
   },
   "customSecondsLabel": {
     "message": "Segons personalitzats"
@@ -617,6 +617,9 @@
   "customSiteSaveFailed": {
     "message": "No s'ha pogut desar aquest lloc. La llista de bloqueig no s'ha modificat."
   },
+  "saveNotConfirmed": {
+    "message": "Aquest canvi no s'ha confirmat. Comprova la llista abans de tornar-ho a provar."
+  },
   "customSitesLimitReached": {
     "message": "Has arribat al límit de $1 llocs personalitzats. Elimina'n un per afegir-ne un altre."
   },
@@ -862,6 +865,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Alguns paràmetres d’aquest fitxer estaven malmesos, així que s’han conservat els que tens ara."
+  },
+  "importNotCarriedSites": {
+    "message": "Llocs personalitzats d’aquest fitxer desats però no bloquejats: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "El FitShield bloqueja com a màxim 500 llocs personalitzats."
   },
   "importNothingRestored": {
     "message": "No s’ha pogut restaurar res d’aquest fitxer, així que la configuració actual no s’ha canviat."

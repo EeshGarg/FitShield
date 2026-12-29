@@ -692,6 +692,9 @@
   "customSiteSaveFailed": {
     "message": "無法儲存該網站。你的封鎖清單未變更。"
   },
+  "saveNotConfirmed": {
+    "message": "該變更未獲確認。請先檢查你的清單，然後再試一次。"
+  },
   "customSitesLimitReached": {
     "message": "你已達到 $1 個自訂網站的上限。請移除一個後再新增其他網站。"
   },
@@ -934,6 +937,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "此檔案中的部分設定已損毀，因此這些項目保留了您目前的設定。"
+  },
+  "importNotCarriedSites": {
+    "message": "此檔案中有 $1 個自訂網站已儲存但未封鎖。"
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield 最多封鎖 500 個自訂網站。"
   },
   "importNothingRestored": {
     "message": "無法從此檔案還原任何內容，因此您目前的設定未變更。"

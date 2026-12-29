@@ -869,6 +869,9 @@
   "customSiteSaveFailed": {
     "message": "Hindi ma-save ang site na iyon. Hindi nabago ang iyong blocklist."
   },
+  "saveNotConfirmed": {
+    "message": "Hindi nakumpirma ang pagbabagong iyon. Tingnan ang iyong listahan bago subukang muli."
+  },
   "customSitesLimitReached": {
     "message": "Naabot mo na ang limitasyong $1 custom na site. Mag-alis ng isa para makapagdagdag ng iba."
   },
@@ -1111,6 +1114,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Sira ang ilang setting sa file na ito, kaya pinanatili ang kasalukuyan mong mga setting para sa mga iyon."
+  },
+  "importNotCarriedSites": {
+    "message": "Mga custom na site mula sa file na ito na na-save pero hindi naka-block: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "Hanggang 500 custom na site lang ang bina-block ng FitShield."
   },
   "importNothingRestored": {
     "message": "Walang maibalik mula sa file na ito, kaya hindi binago ang kasalukuyan mong mga setting."

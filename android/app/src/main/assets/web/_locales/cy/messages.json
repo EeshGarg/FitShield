@@ -30,7 +30,7 @@
     "message": "Hyd yr amserydd"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Parhau appears."
+    "message": "Addaswch y cyfrif i lawr cyn i Parhau ymddangos."
   },
   "customSecondsLabel": {
     "message": "Eiliadau personol"
@@ -620,6 +620,9 @@
   "customSiteSaveFailed": {
     "message": "Doedd dim modd cadw'r wefan honno. Ni newidiwyd eich rhestr rwystro."
   },
+  "saveNotConfirmed": {
+    "message": "Ni chadarnhawyd y newid hwnnw. Gwiriwch eich rhestr cyn rhoi cynnig arall arni."
+  },
   "customSitesLimitReached": {
     "message": "Rydych wedi cyrraedd y terfyn o $1 gwefan bersonol. Tynnwch un i ychwanegu un arall."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Roedd rhai gosodiadau yn y ffeil hon wedi'u difrodi, felly cadwyd eich gosodiadau presennol ar gyfer y rheini."
+  },
+  "importNotCarriedSites": {
+    "message": "Gwefannau personol o'r ffeil hon a gadwyd ond nad ydynt wedi'u rhwystro: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "Mae FitShield yn rhwystro 500 o wefannau personol ar y mwyaf."
   },
   "importNothingRestored": {
     "message": "Nid oedd modd adfer dim o'r ffeil hon, felly ni newidiwyd eich gosodiadau presennol."

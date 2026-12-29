@@ -854,6 +854,9 @@
   "customSiteSaveFailed": {
     "message": "Ol sahypany ýatda saklap bolmady. Blokirleme sanawyňyz üýtgemedi."
   },
+  "saveNotConfirmed": {
+    "message": "Bu üýtgeşme tassyklanmady. Gaýtadan synanyşmazdan öň sanawyňyzy barlaň."
+  },
   "customSitesLimitReached": {
     "message": "Siz $1 ýörite sahypa çäklendirmesine ýetdiňiz. Başga birini goşmak üçin birini aýyryň."
   },
@@ -1099,6 +1102,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Bu faýldaky käbir sazlamalar zaýalanan, şonuň üçin olar üçin häzirki sazlamalaryňyz saklandy."
+  },
+  "importNotCarriedSites": {
+    "message": "Bu faýldan ýatda saklanan, ýöne petiklenmeýän ýörite sahypalar: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield iň köp 500 ýörite sahypany petikleýär."
   },
   "importNothingRestored": {
     "message": "Bu faýldan hiç zat dikeldilip bilinmedi, şonuň üçin häzirki sazlamalaryňyz üýtgedilmedi."

@@ -881,6 +881,9 @@
   "customSiteSaveFailed": {
     "message": "Không thể lưu trang đó. Danh sách chặn của bạn không thay đổi."
   },
+  "saveNotConfirmed": {
+    "message": "Thay đổi đó chưa được xác nhận. Hãy kiểm tra danh sách của bạn trước khi thử lại."
+  },
   "customSitesLimitReached": {
     "message": "Bạn đã đạt giới hạn $1 trang tùy chỉnh. Hãy xóa một trang để thêm trang khác."
   },
@@ -1126,6 +1129,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Một số cài đặt trong tệp này bị hỏng, nên cài đặt hiện tại của bạn được giữ nguyên cho các mục đó."
+  },
+  "importNotCarriedSites": {
+    "message": "$1 trang tùy chỉnh trong tệp này đã được lưu nhưng không bị chặn."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield chỉ chặn tối đa 500 trang tùy chỉnh."
   },
   "importNothingRestored": {
     "message": "Không thể khôi phục gì từ tệp này, nên cài đặt hiện tại của bạn không bị thay đổi."

@@ -30,7 +30,7 @@
     "message": "Fad an ama"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Lean ar aghaidh appears."
+    "message": "Coigeartaigh an comhaireamh síos sula dtaispeántar Lean ar aghaidh."
   },
   "customSecondsLabel": {
     "message": "Soicindí saincheaptha"
@@ -620,6 +620,9 @@
   "customSiteSaveFailed": {
     "message": "Níorbh fhéidir an suíomh sin a shábháil. Níor athraíodh do liosta blocála."
   },
+  "saveNotConfirmed": {
+    "message": "Níor deimhníodh an t-athrú sin. Seiceáil do liosta sula ndéanann tú iarracht arís."
+  },
   "customSitesLimitReached": {
     "message": "Tá teorainn $1 suíomh saincheaptha sroichte agat. Bain ceann amach chun ceann eile a chur leis."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Bhí roinnt socruithe sa chomhad seo damáistithe, mar sin coinníodh do shocruithe reatha ina n-áit."
+  },
+  "importNotCarriedSites": {
+    "message": "Suíomhanna saincheaptha ón gcomhad seo a sábháladh ach nach bhfuil á mblocáil: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "Ní bhlocálann FitShield níos mó ná 500 suíomh saincheaptha."
   },
   "importNothingRestored": {
     "message": "Níorbh fhéidir aon rud sa chomhad seo a aischur, mar sin níor athraíodh do shocruithe reatha."

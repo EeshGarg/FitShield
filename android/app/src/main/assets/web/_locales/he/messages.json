@@ -881,6 +881,9 @@
   "customSiteSaveFailed": {
     "message": "לא ניתן היה לשמור את האתר. רשימת החסימות שלך לא שונתה."
   },
+  "saveNotConfirmed": {
+    "message": "השינוי לא אושר. כדאי לבדוק את הרשימה לפני שמנסים שוב."
+  },
   "customSitesLimitReached": {
     "message": "הגעת למגבלה של $1 אתרים מותאמים. הסר אתר כדי להוסיף אחר."
   },
@@ -1123,6 +1126,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "חלק מההגדרות בקובץ זה היו פגומות, ולכן ההגדרות הנוכחיות שלך נשמרו עבורן."
+  },
+  "importNotCarriedSites": {
+    "message": "אתרים מותאמים אישית מהקובץ הזה שנשמרו אך אינם חסומים: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield חוסם לכל היותר 500 אתרים מותאמים אישית."
   },
   "importNothingRestored": {
     "message": "לא ניתן היה לשחזר דבר מהקובץ הזה, ולכן ההגדרות הנוכחיות שלך לא שונו."

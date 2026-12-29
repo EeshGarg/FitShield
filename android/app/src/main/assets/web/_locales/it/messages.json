@@ -30,7 +30,7 @@
     "message": "Durata del timer"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Continua appears."
+    "message": "Regola il conto alla rovescia prima che compaia Continua."
   },
   "customSecondsLabel": {
     "message": "Secondi personalizzati"
@@ -614,6 +614,9 @@
   "customSiteSaveFailed": {
     "message": "Impossibile salvare quel sito. La tua lista di blocco non è stata modificata."
   },
+  "saveNotConfirmed": {
+    "message": "La modifica non è stata confermata. Controlla la tua lista prima di riprovare."
+  },
   "customSitesLimitReached": {
     "message": "Hai raggiunto il limite di $1 siti personalizzati. Rimuovine uno per aggiungerne un altro."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Alcune impostazioni di questo file erano danneggiate, quindi per quelle sono state mantenute le impostazioni attuali."
+  },
+  "importNotCarriedSites": {
+    "message": "Siti personalizzati di questo file salvati ma non bloccati: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blocca al massimo 500 siti personalizzati."
   },
   "importNothingRestored": {
     "message": "Non è stato possibile ripristinare nulla da questo file, quindi le impostazioni attuali non sono state modificate."

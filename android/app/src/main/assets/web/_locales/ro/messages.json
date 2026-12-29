@@ -30,7 +30,7 @@
     "message": "Durata cronometrului"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Continuă appears."
+    "message": "Reglează numărătoarea inversă înainte să apară Continuă."
   },
   "customSecondsLabel": {
     "message": "Secunde personalizate"
@@ -620,6 +620,9 @@
   "customSiteSaveFailed": {
     "message": "Nu am putut salva acest site. Lista ta de blocare nu a fost modificată."
   },
+  "saveNotConfirmed": {
+    "message": "Modificarea nu a fost confirmată. Verifică lista înainte de a încerca din nou."
+  },
   "customSitesLimitReached": {
     "message": "Ai atins limita de $1 site-uri personalizate. Elimină unul pentru a adăuga altul."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Unele setări din acest fișier erau deteriorate, așa că pentru ele s-au păstrat setările tale actuale."
+  },
+  "importNotCarriedSites": {
+    "message": "Site-uri personalizate din acest fișier salvate, dar neblocate: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blochează cel mult 500 de site-uri personalizate."
   },
   "importNothingRestored": {
     "message": "Nimic din acest fișier nu a putut fi restaurat, așa că setările tale actuale nu au fost modificate."

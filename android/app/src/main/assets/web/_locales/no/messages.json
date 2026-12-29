@@ -30,7 +30,7 @@
     "message": "Varighet for timer"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Fortsett appears."
+    "message": "Juster nedtellingen før Fortsett vises."
   },
   "customSecondsLabel": {
     "message": "Egne sekunder"
@@ -614,6 +614,9 @@
   "customSiteSaveFailed": {
     "message": "Kunne ikke lagre det nettstedet. Blokkeringslisten din ble ikke endret."
   },
+  "saveNotConfirmed": {
+    "message": "Endringen ble ikke bekreftet. Sjekk listen din før du prøver igjen."
+  },
   "customSitesLimitReached": {
     "message": "Du har nådd grensen på $1 egne nettsteder. Fjern ett for å legge til et annet."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Noen innstillinger i denne filen var skadet, så de nåværende innstillingene dine ble beholdt for dem."
+  },
+  "importNotCarriedSites": {
+    "message": "Egne nettsteder fra denne filen som ble lagret, men ikke blokkeres: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokkerer høyst 500 egne nettsteder."
   },
   "importNothingRestored": {
     "message": "Ingenting i denne filen kunne gjenopprettes, så de nåværende innstillingene dine ble ikke endret."

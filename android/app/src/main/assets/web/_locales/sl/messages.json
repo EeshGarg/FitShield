@@ -30,7 +30,7 @@
     "message": "Trajanje časovnika"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Nadaljuj appears."
+    "message": "Prilagodite odštevanje, preden se prikaže Nadaljuj."
   },
   "customSecondsLabel": {
     "message": "Sekunde po meri"
@@ -620,6 +620,9 @@
   "customSiteSaveFailed": {
     "message": "Tega spletnega mesta ni bilo mogoče shraniti. Vaš seznam blokiranja ni bil spremenjen."
   },
+  "saveNotConfirmed": {
+    "message": "Ta sprememba ni bila potrjena. Preden poskusite znova, preverite svoj seznam."
+  },
   "customSitesLimitReached": {
     "message": "Dosegli ste omejitev $1 spletnih mest po meri. Odstranite eno, če želite dodati drugo."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Nekatere nastavitve v tej datoteki so bile poškodovane, zato so zanje ostale vaše trenutne nastavitve."
+  },
+  "importNotCarriedSites": {
+    "message": "Spletna mesta po meri iz te datoteke, ki so shranjena, a niso blokirana: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokira največ 500 spletnih mest po meri."
   },
   "importNothingRestored": {
     "message": "Iz te datoteke ni bilo mogoče ničesar obnoviti, zato vaše trenutne nastavitve niso bile spremenjene."

@@ -30,7 +30,7 @@
     "message": "Tul tat-timer"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Kompli appears."
+    "message": "Aġġusta l-għadd lura qabel jidher Kompli."
   },
   "customSecondsLabel": {
     "message": "Sekondi personalizzati"
@@ -614,6 +614,9 @@
   "customSiteSaveFailed": {
     "message": "Ma stajniex naħżnu dak is-sit. Il-lista tal-blokk tiegħek ma nbidlitx."
   },
+  "saveNotConfirmed": {
+    "message": "Dik il-bidla ma ġietx ikkonfermata. Iċċekkja l-lista tiegħek qabel terġa' tipprova."
+  },
   "customSitesLimitReached": {
     "message": "Laħaqt il-limitu ta' $1 siti personalizzati. Neħħi wieħed biex iżżid ieħor."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Xi partijiet mill-issettjar f'dan il-fajl kienu bil-ħsara, għalhekk l-issettjar attwali tiegħek inżamm għal dawk il-partijiet."
+  },
+  "importNotCarriedSites": {
+    "message": "Siti personalizzati minn dan il-fajl li ġew salvati iżda mhumiex imblukkati: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield jimblokka massimu ta' 500 sit personalizzat."
   },
   "importNothingRestored": {
     "message": "Xejn minn dan il-fajl ma seta' jiġi rrestawrat, għalhekk l-issettjar attwali tiegħek ma nbidilx."

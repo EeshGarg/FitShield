@@ -30,7 +30,7 @@
     "message": "Időzítő időtartama"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Folytatás appears."
+    "message": "Állítsa be a visszaszámlálást, amely a Folytatás megjelenése előtt fut."
   },
   "customSecondsLabel": {
     "message": "Egyéni másodpercek"
@@ -617,6 +617,9 @@
   "customSiteSaveFailed": {
     "message": "Nem sikerült menteni az oldalt. A tiltólista nem változott."
   },
+  "saveNotConfirmed": {
+    "message": "A módosítás nem lett megerősítve. Mielőtt újra próbálkozna, ellenőrizze a listát."
+  },
   "customSitesLimitReached": {
     "message": "Elérte az egyéni oldalak $1 darabos korlátját. Távolítson el egyet, hogy újat adhasson hozzá."
   },
@@ -862,6 +865,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "A fájl egyes beállításai sérültek voltak, ezért azoknál a jelenlegi beállításai maradtak meg."
+  },
+  "importNotCarriedSites": {
+    "message": "A fájlból elmentett, de nem blokkolt egyéni webhelyek száma: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "A FitShield legfeljebb 500 egyéni webhelyet blokkol."
   },
   "importNothingRestored": {
     "message": "Ebből a fájlból semmit sem sikerült visszaállítani, ezért a jelenlegi beállításai nem változtak."

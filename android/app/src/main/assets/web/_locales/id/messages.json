@@ -875,6 +875,9 @@
   "customSiteSaveFailed": {
     "message": "Tidak dapat menyimpan situs itu. Daftar blokir Anda tidak berubah."
   },
+  "saveNotConfirmed": {
+    "message": "Perubahan itu belum dikonfirmasi. Periksa daftar Anda sebelum mencoba lagi."
+  },
   "customSitesLimitReached": {
     "message": "Anda telah mencapai batas $1 situs khusus. Hapus satu untuk menambahkan yang lain."
   },
@@ -1120,6 +1123,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Beberapa pengaturan dalam file ini rusak, jadi pengaturan Anda saat ini dipertahankan untuk bagian tersebut."
+  },
+  "importNotCarriedSites": {
+    "message": "$1 situs khusus dari file ini telah disimpan tetapi tidak diblokir."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield memblokir paling banyak 500 situs khusus."
   },
   "importNothingRestored": {
     "message": "Tidak ada yang dapat dipulihkan dari file ini, jadi pengaturan Anda saat ini tidak diubah."

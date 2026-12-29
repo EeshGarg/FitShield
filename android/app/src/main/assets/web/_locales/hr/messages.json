@@ -30,7 +30,7 @@
     "message": "Trajanje mjerača vremena"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Nastavi appears."
+    "message": "Prilagodite odbrojavanje prije nego što se pojavi Nastavi."
   },
   "customSecondsLabel": {
     "message": "Prilagođene sekunde"
@@ -620,6 +620,9 @@
   "customSiteSaveFailed": {
     "message": "Nije moguće spremiti to web-mjesto. Vaš popis blokiranja nije promijenjen."
   },
+  "saveNotConfirmed": {
+    "message": "Ta promjena nije potvrđena. Provjerite svoj popis prije ponovnog pokušaja."
+  },
   "customSitesLimitReached": {
     "message": "Dosegnuli ste ograničenje od $1 prilagođenih web-mjesta. Uklonite jedno da biste dodali drugo."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Neke postavke u ovoj datoteci bile su oštećene, pa su za njih zadržane vaše trenutačne postavke."
+  },
+  "importNotCarriedSites": {
+    "message": "Prilagođene web-stranice iz ove datoteke koje su spremljene, ali nisu blokirane: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokira najviše 500 prilagođenih web-stranica."
   },
   "importNothingRestored": {
     "message": "Iz ove datoteke ništa se nije moglo vratiti, pa vaše trenutačne postavke nisu promijenjene."

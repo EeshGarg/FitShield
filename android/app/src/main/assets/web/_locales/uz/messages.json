@@ -878,6 +878,9 @@
   "customSiteSaveFailed": {
     "message": "Bu saytni saqlab bo‘lmadi. Bloklash ro‘yxatingiz o‘zgarmadi."
   },
+  "saveNotConfirmed": {
+    "message": "Bu o‘zgarish tasdiqlanmadi. Qayta urinishdan oldin ro‘yxatingizni tekshiring."
+  },
   "customSitesLimitReached": {
     "message": "Maxsus saytlar chegarasi — $1 taga yetdingiz. Boshqasini qo‘shish uchun bittasini olib tashlang."
   },
@@ -1123,6 +1126,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Bu fayldagi ayrim sozlamalar shikastlangan edi, shuning uchun ular uchun joriy sozlamalaringiz saqlab qolindi."
+  },
+  "importNotCarriedSites": {
+    "message": "Bu fayldan saqlangan, lekin bloklanmagan maxsus saytlar: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield ko‘pi bilan 500 ta maxsus saytni bloklaydi."
   },
   "importNothingRestored": {
     "message": "Bu fayldan hech narsani tiklab bo‘lmadi, shuning uchun joriy sozlamalaringiz o‘zgartirilmadi."

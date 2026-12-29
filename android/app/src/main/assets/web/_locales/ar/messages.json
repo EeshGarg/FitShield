@@ -884,6 +884,9 @@
   "customSiteSaveFailed": {
     "message": "تعذّر حفظ هذا الموقع. لم تتغير قائمة الحظر."
   },
+  "saveNotConfirmed": {
+    "message": "لم يتم تأكيد هذا التغيير. تحقق من قائمتك قبل المحاولة مرة أخرى."
+  },
   "customSitesLimitReached": {
     "message": "لقد بلغت الحد الأقصى وهو $1 من المواقع المخصصة. أزل موقعًا لإضافة آخر."
   },
@@ -1126,6 +1129,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "كانت بعض الإعدادات في هذا الملف تالفة، لذلك تم الإبقاء على إعداداتك الحالية بدلًا منها."
+  },
+  "importNotCarriedSites": {
+    "message": "المواقع المخصصة من هذا الملف التي حُفظت لكنها غير محظورة: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield يحظر 500 موقع مخصص كحد أقصى."
   },
   "importNothingRestored": {
     "message": "تعذّرت استعادة أي شيء من هذا الملف، لذلك لم تتغير إعداداتك الحالية."

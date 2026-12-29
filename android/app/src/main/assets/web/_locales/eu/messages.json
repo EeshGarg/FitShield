@@ -30,7 +30,7 @@
     "message": "Tenporizadorearen iraupena"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Jarraitu appears."
+    "message": "Doitu Jarraitu agertu aurreko atzera-kontaketa."
   },
   "customSecondsLabel": {
     "message": "Segundo pertsonalizatuak"
@@ -617,6 +617,9 @@
   "customSiteSaveFailed": {
     "message": "Ezin izan da gune hori gorde. Zure blokeo-zerrenda ez da aldatu."
   },
+  "saveNotConfirmed": {
+    "message": "Aldaketa hori ez da berretsi. Egiaztatu zure zerrenda berriro saiatu aurretik."
+  },
   "customSitesLimitReached": {
     "message": "$1 gune pertsonalizatuen mugara iritsi zara. Kendu bat beste bat gehitzeko."
   },
@@ -862,6 +865,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Fitxategi honetako ezarpen batzuk hondatuta zeuden, beraz horietarako oraingo ezarpenak mantendu dira."
+  },
+  "importNotCarriedSites": {
+    "message": "Fitxategi honetatik gorde diren baina blokeatzen ez diren gune pertsonalizatuak: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShieldek gehienez 500 gune pertsonalizatu blokeatzen ditu."
   },
   "importNothingRestored": {
     "message": "Fitxategi honetatik ezin izan da ezer leheneratu, beraz zure oraingo ezarpenak ez dira aldatu."

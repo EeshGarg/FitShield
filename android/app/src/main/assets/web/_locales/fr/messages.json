@@ -683,6 +683,9 @@
   "customSiteSaveFailed": {
     "message": "Impossible d'enregistrer ce site. Votre liste de blocage n'a pas été modifiée."
   },
+  "saveNotConfirmed": {
+    "message": "Cette modification n'a pas été confirmée. Vérifiez votre liste avant de réessayer."
+  },
   "customSitesLimitReached": {
     "message": "Vous avez atteint la limite de $1 sites personnalisés. Supprimez-en un pour en ajouter un autre."
   },
@@ -928,6 +931,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Certains paramètres de ce fichier étaient endommagés ; vos paramètres actuels ont donc été conservés pour ceux-là."
+  },
+  "importNotCarriedSites": {
+    "message": "Sites personnalisés de ce fichier enregistrés mais non bloqués : $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield bloque au maximum 500 sites personnalisés."
   },
   "importNothingRestored": {
     "message": "Rien dans ce fichier n’a pu être restauré ; vos paramètres actuels n’ont donc pas été modifiés."

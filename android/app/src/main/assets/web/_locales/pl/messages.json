@@ -30,7 +30,7 @@
     "message": "Czas trwania licznika"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Kontynuuj appears."
+    "message": "Ustaw odliczanie, po którym pojawi się Kontynuuj."
   },
   "customSecondsLabel": {
     "message": "Własne sekundy"
@@ -620,6 +620,9 @@
   "customSiteSaveFailed": {
     "message": "Nie udało się zapisać tej witryny. Twoja lista blokowania nie została zmieniona."
   },
+  "saveNotConfirmed": {
+    "message": "Ta zmiana nie została potwierdzona. Sprawdź swoją listę, zanim spróbujesz ponownie."
+  },
   "customSitesLimitReached": {
     "message": "Osiągnięto limit $1 własnych witryn. Usuń jedną, aby dodać kolejną."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Niektóre ustawienia w tym pliku były uszkodzone, więc w ich przypadku zachowano obecne ustawienia."
+  },
+  "importNotCarriedSites": {
+    "message": "Własne witryny z tego pliku, które zapisano, ale nie są blokowane: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokuje maksymalnie 500 własnych witryn."
   },
   "importNothingRestored": {
     "message": "Nie udało się niczego przywrócić z tego pliku, więc obecne ustawienia nie zostały zmienione."

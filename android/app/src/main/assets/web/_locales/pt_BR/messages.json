@@ -887,6 +887,9 @@
   "customSiteSaveFailed": {
     "message": "Não foi possível salvar esse site. Sua lista de bloqueio não foi alterada."
   },
+  "saveNotConfirmed": {
+    "message": "Essa alteração não foi confirmada. Confira sua lista antes de tentar de novo."
+  },
   "customSitesLimitReached": {
     "message": "Você atingiu o limite de $1 sites personalizados. Remova um para adicionar outro."
   },
@@ -1132,6 +1135,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Algumas configurações deste arquivo estavam danificadas, então suas configurações atuais foram mantidas para elas."
+  },
+  "importNotCarriedSites": {
+    "message": "Sites personalizados deste arquivo que foram salvos, mas não são bloqueados: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "O FitShield bloqueia no máximo 500 sites personalizados."
   },
   "importNothingRestored": {
     "message": "Não foi possível restaurar nada deste arquivo, então suas configurações atuais não foram alteradas."

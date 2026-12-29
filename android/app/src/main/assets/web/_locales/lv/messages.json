@@ -30,7 +30,7 @@
     "message": "Taimera ilgums"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Turpināt appears."
+    "message": "Pielāgojiet atpakaļskaitīšanu, pirms parādās Turpināt."
   },
   "customSecondsLabel": {
     "message": "Pielāgotas sekundes"
@@ -617,6 +617,9 @@
   "customSiteSaveFailed": {
     "message": "Šo vietni neizdevās saglabāt. Jūsu bloķēšanas saraksts netika mainīts."
   },
+  "saveNotConfirmed": {
+    "message": "Šīs izmaiņas netika apstiprinātas. Pirms mēģināt vēlreiz, pārbaudiet savu sarakstu."
+  },
   "customSitesLimitReached": {
     "message": "Jūs esat sasniedzis $1 pielāgoto vietņu ierobežojumu. Noņemiet vienu, lai pievienotu citu."
   },
@@ -862,6 +865,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Daži šī faila iestatījumi bija bojāti, tāpēc tiem tika saglabāti jūsu pašreizējie iestatījumi."
+  },
+  "importNotCarriedSites": {
+    "message": "Šī faila pielāgotās vietnes, kas saglabātas, bet netiek bloķētas: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield bloķē ne vairāk kā 500 pielāgotas vietnes."
   },
   "importNothingRestored": {
     "message": "No šī faila neko neizdevās atjaunot, tāpēc jūsu pašreizējie iestatījumi netika mainīti."

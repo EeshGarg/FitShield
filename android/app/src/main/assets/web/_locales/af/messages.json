@@ -30,7 +30,7 @@
     "message": "Tydhouer-duur"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Gaan voort appears."
+    "message": "Stel die aftelling in wat loop voordat Gaan voort verskyn."
   },
   "customSecondsLabel": {
     "message": "Eie sekondes"
@@ -617,6 +617,9 @@
   "customSiteSaveFailed": {
     "message": "Kon nie daardie werf stoor nie. Jou blokkeerlys is nie verander nie."
   },
+  "saveNotConfirmed": {
+    "message": "Daardie verandering is nie bevestig nie. Gaan jou lys na voordat jy weer probeer."
+  },
   "customSitesLimitReached": {
     "message": "Jy het die limiet van $1 eie werwe bereik. Verwyder een om nog een by te voeg."
   },
@@ -862,6 +865,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Sommige instellings in hierdie lêer was beskadig, daarom is jou huidige instellings vir dié behou."
+  },
+  "importNotCarriedSites": {
+    "message": "Eie werwe uit hierdie lêer wat gestoor is maar nie geblokkeer word nie: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokkeer hoogstens 500 eie werwe."
   },
   "importNothingRestored": {
     "message": "Niks in hierdie lêer kon herstel word nie, daarom is jou huidige instellings nie verander nie."

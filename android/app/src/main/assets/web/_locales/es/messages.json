@@ -695,6 +695,9 @@
   "customSiteSaveFailed": {
     "message": "No se pudo guardar ese sitio. Tu lista de bloqueo no ha cambiado."
   },
+  "saveNotConfirmed": {
+    "message": "Ese cambio no se ha confirmado. Revisa tu lista antes de volver a intentarlo."
+  },
   "customSitesLimitReached": {
     "message": "Has alcanzado el límite de $1 sitios personalizados. Elimina uno para añadir otro."
   },
@@ -937,6 +940,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Algunos ajustes de este archivo estaban dañados, así que se han conservado los que tienes ahora."
+  },
+  "importNotCarriedSites": {
+    "message": "Sitios personalizados de este archivo guardados pero no bloqueados: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield bloquea como máximo 500 sitios personalizados."
   },
   "importNothingRestored": {
     "message": "No se ha podido restaurar nada de este archivo, así que no se han cambiado tus ajustes actuales."

@@ -701,6 +701,9 @@
   "customSiteSaveFailed": {
     "message": "そのサイトを保存できませんでした。ブロックリストは変更されていません。"
   },
+  "saveNotConfirmed": {
+    "message": "その変更は確認できませんでした。もう一度試す前にリストを確認してください。"
+  },
   "customSitesLimitReached": {
     "message": "カスタムサイトの上限($1 件)に達しました。別のサイトを追加するには、1 件削除してください。"
   },
@@ -943,6 +946,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "このファイルの一部の設定が破損していたため、それらは現在の設定のままにしました。"
+  },
+  "importNotCarriedSites": {
+    "message": "このファイルのカスタムサイトのうち $1 件は保存されましたが、ブロックされません。"
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield がブロックできるカスタムサイトは最大 500 件です。"
   },
   "importNothingRestored": {
     "message": "このファイルからは何も復元できなかったため、現在の設定は変更されていません。"

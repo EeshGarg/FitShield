@@ -30,7 +30,7 @@
     "message": "Timerens varighed"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Fortsæt appears."
+    "message": "Juster nedtællingen, før Fortsæt vises."
   },
   "customSecondsLabel": {
     "message": "Egne sekunder"
@@ -620,6 +620,9 @@
   "customSiteSaveFailed": {
     "message": "Kunne ikke gemme det websted. Din blokeringsliste blev ikke ændret."
   },
+  "saveNotConfirmed": {
+    "message": "Ændringen blev ikke bekræftet. Tjek din liste, før du prøver igen."
+  },
   "customSitesLimitReached": {
     "message": "Du har nået grænsen på $1 egne websteder. Fjern ét for at tilføje et andet."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Nogle indstillinger i denne fil var beskadigede, så dine nuværende indstillinger blev beholdt for dem."
+  },
+  "importNotCarriedSites": {
+    "message": "Egne websteder fra denne fil, der blev gemt, men ikke blokeres: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokerer højst 500 egne websteder."
   },
   "importNothingRestored": {
     "message": "Intet i denne fil kunne gendannes, så dine nuværende indstillinger blev ikke ændret."

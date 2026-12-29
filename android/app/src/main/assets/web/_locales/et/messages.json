@@ -30,7 +30,7 @@
     "message": "Taimeri kestus"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Jätka appears."
+    "message": "Reguleerige loendurit, mis kulub enne nupu Jätka ilmumist."
   },
   "customSecondsLabel": {
     "message": "Kohandatud sekundid"
@@ -617,6 +617,9 @@
   "customSiteSaveFailed": {
     "message": "Seda saiti ei õnnestunud salvestada. Teie blokeerimisloendit ei muudetud."
   },
+  "saveNotConfirmed": {
+    "message": "Seda muudatust ei kinnitatud. Enne uuesti proovimist kontrollige oma loendit."
+  },
   "customSitesLimitReached": {
     "message": "Olete jõudnud kohandatud saitide piirmäärani ($1). Eemaldage üks, et lisada uus."
   },
@@ -862,6 +865,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Mõned selle faili seaded olid rikutud, seega jäid nende puhul alles teie praegused seaded."
+  },
+  "importNotCarriedSites": {
+    "message": "Sellest failist salvestatud, kuid blokeerimata kohandatud saite: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokeerib kuni 500 kohandatud saiti."
   },
   "importNothingRestored": {
     "message": "Sellest failist ei õnnestunud midagi taastada, seega teie praeguseid seadeid ei muudetud."

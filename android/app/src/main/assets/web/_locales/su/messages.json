@@ -830,6 +830,9 @@
   "customSiteSaveFailed": {
     "message": "Situs éta teu bisa disimpen. Daptar blokir anjeun teu robih."
   },
+  "saveNotConfirmed": {
+    "message": "Parobahan éta teu acan dikonfirmasi. Pariksa daptar anjeun sateuacan nyobian deui."
+  },
   "customSitesLimitReached": {
     "message": "Anjeun geus ngahontal wates $1 loka khusus. Pupus hiji pikeun nambahan nu séjén."
   },
@@ -1075,6 +1078,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Sababaraha setélan dina berkas ieu ruksak, janten setélan anjeun ayeuna dipertahankeun pikeun éta."
+  },
+  "importNotCarriedSites": {
+    "message": "$1 loka khusus tina berkas ieu parantos disimpen tapi henteu diblokir."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield ngablokir paling seueur 500 loka khusus."
   },
   "importNothingRestored": {
     "message": "Teu aya nu tiasa dipulihkeun tina berkas ieu, janten setélan anjeun ayeuna teu dirobih."

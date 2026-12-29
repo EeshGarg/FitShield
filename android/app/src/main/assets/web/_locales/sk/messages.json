@@ -30,7 +30,7 @@
     "message": "Trvanie časovača"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Pokračovať appears."
+    "message": "Upravte odpočítavanie, po ktorom sa zobrazí Pokračovať."
   },
   "customSecondsLabel": {
     "message": "Vlastné sekundy"
@@ -620,6 +620,9 @@
   "customSiteSaveFailed": {
     "message": "Túto stránku sa nepodarilo uložiť. Váš zoznam blokovania sa nezmenil."
   },
+  "saveNotConfirmed": {
+    "message": "Táto zmena nebola potvrdená. Pred ďalším pokusom skontrolujte svoj zoznam."
+  },
   "customSitesLimitReached": {
     "message": "Dosiahli ste limit $1 vlastných stránok. Ak chcete pridať ďalšiu, jednu odstráňte."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Niektoré nastavenia v tomto súbore boli poškodené, preto pri nich zostali vaše súčasné nastavenia."
+  },
+  "importNotCarriedSites": {
+    "message": "Vlastné stránky z tohto súboru, ktoré boli uložené, ale nie sú blokované: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokuje najviac 500 vlastných stránok."
   },
   "importNothingRestored": {
     "message": "Z tohto súboru sa nepodarilo nič obnoviť, preto sa vaše súčasné nastavenia nezmenili."

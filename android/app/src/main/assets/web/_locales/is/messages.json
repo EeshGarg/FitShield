@@ -30,7 +30,7 @@
     "message": "Lengd teljara"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Halda áfram appears."
+    "message": "Stilltu niðurtalninguna áður en Halda áfram birtist."
   },
   "customSecondsLabel": {
     "message": "Sérsniðnar sekúndur"
@@ -620,6 +620,9 @@
   "customSiteSaveFailed": {
     "message": "Ekki tókst að vista þann vef. Lokunarlistinn þinn breyttist ekki."
   },
+  "saveNotConfirmed": {
+    "message": "Breytingin var ekki staðfest. Athugaðu listann þinn áður en þú reynir aftur."
+  },
   "customSitesLimitReached": {
     "message": "Þú hefur náð hámarkinu, $1 sérsniðnum vefsvæðum. Fjarlægðu eitt til að bæta öðru við."
   },
@@ -865,6 +868,12 @@
   },
   "importNotCarriedDamaged": {
     "message": "Sumar stillingar í þessari skrá voru skemmdar, svo núverandi stillingum þínum var haldið fyrir þær."
+  },
+  "importNotCarriedSites": {
+    "message": "Sérsniðin vefsvæði úr þessari skrá sem voru vistuð en er ekki lokað á: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield lokar í mesta lagi á 500 sérsniðin vefsvæði."
   },
   "importNothingRestored": {
     "message": "Ekkert í þessari skrá var hægt að endurheimta, svo núverandi stillingum þínum var ekki breytt."
