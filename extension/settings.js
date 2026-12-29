@@ -367,15 +367,9 @@ function minuteUnit(value) {
 }
 
 /**
- * A range input is announced by its accessible name and its NUMBER, and the
- * unit lives in a separate element beside it. So "Timer duration" was announced
- * as "60" and "Site open time" as "5" — one is seconds, the other is minutes,
- * and neither said which. `aria-valuetext` replaces the bare number with the
- * number and its unit.
- *
- * Written through the same helpers that write the visible chip, so the spoken
- * value cannot drift from the rendered one — including on a language change,
- * which re-runs renderBlocklist -> updateBlockingControls.
+ * A range input is announced by name and bare NUMBER; `aria-valuetext` adds the unit.
+ * Written through the helpers that write the visible chip, so the two cannot drift,
+ * including on a language change.
  */
 function setTimerDisplay(seconds) {
   timerDisplay.textContent = formatTimerDisplay(seconds);
@@ -404,11 +398,8 @@ function setRangeDisplay(range, valueNode, value) {
 // here (finding F007: two editable controls for one setting). The popup's
 // at-a-glance pair is a different surface, in popup.js.
 
-// One normalizer for the whole product: FitShieldCore.normalizeCustomSites, which
-// the worker and every import path also use. The local copy this replaces was
-// built on `new URL()` and accepted anything parseable, so typing "doordash" or
-// ".com" was confirmed with "Added to blocklist" while the rule it produced could
-// never match, and "example.com." kept its trailing dot for the same result.
+// One normalizer for the whole product: FitShieldCore.normalizeCustomSites, shared with
+// the worker and every import path, so nothing is confirmed that could never match.
 // Returns the normalized host, or null when the value is not a domain.
 function normalizeCustomDomain(value) {
   const [record] = core.normalizeCustomSites([{ domain: value, enabled: true }]);
@@ -703,14 +694,9 @@ function searchMatchSuffix(count) {
   return t(count === 1 ? "searchMatchSuffixOne" : "searchMatchSuffix", [String(count)]);
 }
 
-// Index the curated brands by the domain brandLabelForDomain() is asked about.
-//
-// Delivery is inserted first and an existing key is never overwritten, which
-// reproduces exactly what the previous linear `find` over
-// [...deliverySites, ...fastFoodSites] resolved to: the FIRST record for a
-// domain wins, so a domain in both buckets keeps its delivery label. A
-// label-less first record is still recorded (as ""), because `find` would have
-// stopped on it too and fallen back to the domain rather than looking further.
+// Index the curated brands by domain for brandLabelForDomain(). Delivery goes first
+// and an existing key is never overwritten: the FIRST record for a domain wins, and a
+// label-less one is still recorded (as ""), so it falls back to the domain.
 function indexBrandLabels(state) {
   const map = new Map();
 
@@ -961,21 +947,9 @@ resetThemeButton.addEventListener("click", async () => {
 });
 
 // ---------------------------------------------------------------------------
-// Friction values, and the label that has to keep up with them.
-//
-// Onboarding and this page both print `frictionIntro`: "You can change any value
-// afterwards — doing so simply moves you to Custom." Nothing ever wrote
-// `frictionProfile: "custom"`, so the promise was never kept: a user who dragged
-// the timer to 300 seconds still saw "Standard" selected, above the sentence
-// "60-second pause, then the site stays open for 5 minutes".
-//
-// The comparison is derived from `frictionProfileValues` itself rather than a
-// hand-written field list, so it cannot drift from what a preset actually
-// writes. It lives in core: this page, popup.js and preferences.js each carried
-// an identical private copy, because core.detectFrictionProfile compared only
-// timerSeconds and passDurationMinutes and so never moved the label when "Ask
-// what brought me here" was turned off. Core compares all six fields now, and
-// resolves each one the way readSettings does.
+// Friction values, and the label that keeps up with them: `frictionIntro` promises that
+// changing any value moves you to "Custom". The comparison is core's
+// detectFrictionProfile, derived from the presets themselves over all six fields.
 const FRICTION_VALUE_KEYS = Object.keys(core.frictionProfileValues("standard")).filter(
   (key) => key !== "frictionProfile"
 );
@@ -1033,17 +1007,11 @@ passDurationMinutesInput.addEventListener("change", async () => {
   await saveFrictionValues({ passDurationMinutes });
 });
 
-// Pass limits: clamp with the engine's own normalizers (empty or junk reads as
-// 0 = off, anything above the maximum is held at it), show the clamped value
-// back so what is stored is what is displayed, then save.
-// Both limits go to the worker in one message. A stricter value applies at once;
-// a looser one (higher, off, shorter wait) is held until local midnight, so the
-// reply carries the limits in force and, when something is waiting, `pending`.
-// What the reply says is what the inputs show, so the page never displays a
-// limit that is not being enforced.
-// Only the field the user changed is sent: the worker treats a resent, unchanged
-// field as "cancel its pending change", so sending both would silently undo a
-// looser daily limit that is waiting for midnight whenever the cooldown is edited.
+// Pass limits: clamp with the engine's normalizers (empty or junk is 0 = off) and save
+// through the worker. A stricter value applies at once; a looser one waits for local
+// midnight, so the inputs show the limits in force from the reply, plus `pending`.
+// Send only the field the user changed: the worker treats a resent, unchanged field as
+// "cancel its pending change".
 async function savePassLimits(changed) {
   const passDailyLimit = core.normalizePassDailyLimit(passDailyLimitInput.value);
   const passCooldownMinutes = core.normalizePassCooldownMinutes(passCooldownMinutesInput.value);
@@ -1859,14 +1827,9 @@ function setBackupNotice(message) {
 }
 
 /**
- * The reason an import failed, in the user's language where possible.
- *
- * backup.js goes to real trouble to produce actionable reasons — "that backup
- * was written by a newer version of FitShield, update it first", "that file is
- * 3,204 KB", "reload the page". All of them used to be caught and thrown away
- * for one message: "That file isn't a valid FitShield backup." A backup written
- * by a newer FitShield IS a valid FitShield backup, and telling a user it is not
- * invites them to delete the only copy of their settings.
+ * The reason an import failed, in the user's language where possible. backup.js gives
+ * actionable reasons (newer version, too large, reload); calling a newer backup
+ * "invalid" invites the user to delete the only copy of their settings.
  */
 function backupErrorMessage(error) {
   if (error && error.i18nKey) {
@@ -2065,33 +2028,17 @@ if (importSettingsButton && importSettingsInput) {
 }
 
 // ===========================================================================
-// Your Stats — the honest counters, plus one optional estimate.
-//
-// Every figure here is a count of something FitShield actually observed, read
-// from the single `stats` object the worker maintains (see fitshield-core.js
-// for what each event means). Nothing is derived from a page block: a block
-// tells FitShield that a page was interrupted and nothing whatsoever about
-// whether an order would have happened.
-//
-// This panel used to read `blockedVisits` and `caloriesAvoided` and present
-// "Blocked visits", "Estimated savings" (visits x meal cost) and "Calories
-// avoided". Both of those keys stopped being written when the statistics
-// vocabulary was rebuilt, so the whole panel had quietly frozen — a new install
-// showed zeros forever while the popup's recap counted correctly.
+// Your Stats: honest counts read from the `stats` object the worker maintains
+// (see fitshield-core.js for each event), plus one optional estimate. Nothing is
+// derived from a page block, which says nothing about whether an order would
+// have happened.
 // ===========================================================================
 
 const DEFAULT_AVG_MEAL_COST = 15;
 
-// The counters, in the order they tell the story: what happened, what you did
-// about it, and what came of the alternative. The labels are shared with the
-// popup's weekly recap so the two surfaces cannot drift into two vocabularies.
-// `passesUsed` is deliberately absent. fitshield-core.js documents it and
-// `continued` as ONE event under two names: grantPass is the only writer of
-// either, so the two numbers are mathematically incapable of differing.
-// Rendering both side by side padded the panel with a second figure that was
-// not a second observation, and invited the reader to draw a conclusion from an
-// agreement guaranteed by construction. The popup and the weekly recap already
-// showed only one; this panel was the last surface that did not.
+// The counters, in story order, with labels shared with the popup's weekly recap.
+// `passesUsed` is deliberately absent: it and `continued` are one event under two
+// names (grantPass writes both), so showing both would suggest two observations.
 const STAT_CARDS = [
   ["interruptions", "recapInterrupted"],
   ["left", "recapLeft"],
@@ -2247,17 +2194,9 @@ function renderEstimate() {
   }
 }
 
-// Resolve a curated brand's apex domain to its display label (e.g.
-// "doordash.com" -> "DoorDash") from the loaded blocklist. Falls back to the
-// domain itself for custom sites or anything not currently loaded.
-//
-// This used to spread both curated arrays into one fresh 2,505-element array and
-// linear-scan it, per row. renderMostBlocked() shows MOST_BLOCKED_LIMIT (5) rows
-// and runs from renderBlocklist(), renderProtectionStatus() AND the
-// storage.onChanged handler, so every stats write the worker made while Settings
-// was open copied ~12,525 array elements to answer five lookups. The index is
-// built once per block state (indexBrandLabels, above) and resolves the same
-// label with one Map.get.
+// A curated brand's display label for its apex domain (e.g. "doordash.com" ->
+// "DoorDash"), else the domain itself. One Map.get on the index indexBrandLabels
+// builds once per block state: this runs per row on every stats write.
 function brandLabelForDomain(domain) {
   return brandLabelByDomain.get(domain) || domain;
 }
@@ -2788,14 +2727,9 @@ const BLOCKING_KEYS = [
 ];
 
 const APPEARANCE_KEYS = ["theme", "themeMode", "cardOrder"];
-// "Reset statistics & estimates" — everything the numbers are made of, and the
-// assumptions behind the optional estimate. NOT the blocklist, the schedule,
-// the kitchen, or the alternatives the user wrote themselves: those are content
-// and settings, and deleting them here would be data loss the button does not
-// warn about.
-//
-// This list previously named only the pre-0.55 counters, so pressing it left
-// the live `stats` object — every number actually on screen — untouched.
+// "Reset statistics & estimates": everything the numbers are made of, including the
+// live `stats` object, and the estimate's assumptions. NOT the blocklist, schedule,
+// kitchen or the user's own alternatives: deleting those would be unwarned data loss.
 const PREFERENCE_KEYS = [
   // the live vocabulary and the aggregate brand breakdowns
   "stats",
