@@ -1788,7 +1788,8 @@ function freshPendingAlternatives(value, now) {
     const at = Number(item.at);
     // An entry written before `at` existed has no age; treat it as expired
     // rather than keep asking about it forever.
-    return Number.isFinite(at) && at <= now && at >= oldest;
+    // A day ahead is a clock set back since the choice, not a reason to erase it.
+    return Number.isFinite(at) && at <= now + 24 * 60 * 60 * 1000 && at >= oldest;
   });
 }
 
