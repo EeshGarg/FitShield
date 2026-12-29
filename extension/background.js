@@ -2416,7 +2416,7 @@ function setSettings(request) {
     await ensureMigrated();
     const apply = async () => {
       if (call.abandoned) return undefined;
-      if (write.remove.length) await chrome.storage.local.remove(write.remove);
+      if (write.remove.length) await FitShieldBackup.removeHoldingLimits(write.remove);
       if (Object.keys(write.settings).length) await storageSet(write.settings);
       return { ok: true, saved: Object.keys(write.settings), removed: write.remove };
     };

@@ -1003,28 +1003,38 @@
     const kept = [PASS_LEDGER_KEY, PASS_LIMIT_ENFORCED_KEY, PASS_LIMIT_PENDING_KEY];
     const doomed = Object.keys(all).filter((key) => kept.indexOf(key) === -1);
 
-    // A limit the worker has not yet recorded as enforced must still be held: record it
-    // before the values are removed, or the reset would read as "no limit was ever set".
-    const limit = Number(all.passDailyLimit);
-    const cooldown = Number(all.passCooldownMinutes);
-    // "Recorded" means well-formed: the worker reads a malformed record as absent, so a
-    // corrupt one must be rewritten here too or the reset would release the limits at once.
-    const core = getCore();
-    const recorded = core && typeof core.isPassLimitPairShape === "function"
-      ? core.isPassLimitPairShape(all[PASS_LIMIT_ENFORCED_KEY])
-      : all[PASS_LIMIT_ENFORCED_KEY] !== undefined;
-    if (!recorded && ((limit > 0) || (cooldown > 0))) {
-      await chrome.storage.local.set({
-        [PASS_LIMIT_ENFORCED_KEY]: {
-          passDailyLimit: Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 20) : 0,
-          passCooldownMinutes: Number.isFinite(cooldown) && cooldown > 0 ? Math.min(Math.floor(cooldown), 240) : 0
-        }
-      });
+    if (doomed.length > 0) {
+      await removeHoldingLimits(doomed);
+    }
+  }
+
+  /**
+   * Remove keys without releasing a pass limit. Shared by resetAll and the worker's
+   * setSettings removals. A limit not yet recorded as enforced is recorded before its
+   * value goes, or the removal would read as "no limit was ever set".
+   */
+  async function removeHoldingLimits(doomed) {
+    if (doomed.indexOf("passDailyLimit") !== -1 || doomed.indexOf("passCooldownMinutes") !== -1) {
+      const held = await chrome.storage.local.get(["passDailyLimit", "passCooldownMinutes", PASS_LIMIT_ENFORCED_KEY]);
+      const limit = Number(held.passDailyLimit);
+      const cooldown = Number(held.passCooldownMinutes);
+      // "Recorded" means well-formed: the worker reads a malformed record as absent, so a
+      // corrupt one must be rewritten here too or the removal would release the limits at once.
+      const core = getCore();
+      const recorded = core && typeof core.isPassLimitPairShape === "function"
+        ? core.isPassLimitPairShape(held[PASS_LIMIT_ENFORCED_KEY])
+        : held[PASS_LIMIT_ENFORCED_KEY] !== undefined;
+      if (!recorded && ((limit > 0) || (cooldown > 0))) {
+        await chrome.storage.local.set({
+          [PASS_LIMIT_ENFORCED_KEY]: {
+            passDailyLimit: Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 20) : 0,
+            passCooldownMinutes: Number.isFinite(cooldown) && cooldown > 0 ? Math.min(Math.floor(cooldown), 240) : 0
+          }
+        });
+      }
     }
 
-    if (doomed.length > 0) {
-      await chrome.storage.local.remove(doomed);
-    }
+    await chrome.storage.local.remove(doomed);
   }
 
   /**
@@ -1439,6 +1449,7 @@
     importFromTextDetailed,
     downloadBackup,
     applyImport,
+    removeHoldingLimits,
     resetAll,
     importFromText
   };
