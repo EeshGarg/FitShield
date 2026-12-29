@@ -213,6 +213,9 @@
 
   // Recursively strip prototype-polluting keys from anything parsed out of a
   // file. JSON.parse itself will happily produce a literal "__proto__" key.
+  // Arrays are never cut here: MAX_BYTES already bounds what was parsed, and a cut
+  // would drop the user's entries before anything could keep or report them. Each
+  // setting is bounded by the code that normalizes it.
   function scrub(value, depth) {
     const level = depth || 0;
 
@@ -221,7 +224,7 @@
     }
 
     if (Array.isArray(value)) {
-      return value.slice(0, 5000).map((item) => scrub(item, level + 1));
+      return value.map((item) => scrub(item, level + 1));
     }
 
     if (isPlainObject(value)) {
@@ -665,6 +668,14 @@
         // Its own name: `customSites` means the whole key was left out.
         notCarried.push("legacy.customSites");
       }
+    }
+
+    // Custom alternatives past the cap are kept the same way, unchanged.
+    const extra = Array.isArray(settings.customAlternatives)
+      ? settings.customAlternatives.slice(core.CUSTOM_LIMITS.total)
+      : [];
+    if (extra.length) {
+      out.legacy = getRecords().mergeLegacy(out.legacy || source.legacy, { customAlternatives: extra });
     }
 
     out[core.SCHEMA_KEY] = core.SCHEMA_VERSION;
