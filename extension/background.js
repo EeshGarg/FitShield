@@ -141,32 +141,38 @@ let FAST_FOOD_SITES = [];
 let blocklistsLoaded = false;
 let blocklistLoadPromise = null;
 
-// Site-record shape and key derivation come from FitShieldBlocklistRecords
-// (blocklist-records.js). This file used to carry its own copies of
-// legacyDomainToKey, domainToKey, entryToSiteRecord and the type:domain dedupe,
-// byte-identical to that module by hand — the site keys the settings page writes
-// (disabled*SiteKeys) are the ones this worker reads, so any drift silently
-// unblocks or re-blocks brands. A test pinned the two copies equal, which is a
-// guard against a duplication that no longer needs to exist: there is now one
-// implementation and both callers use it.
+// Site-record shape and keys come only from FitShieldBlocklistRecords, which the
+// settings page shares: a drifting copy of the disabled*SiteKeys would unblock brands.
 
-// True/false, or null when it cannot be asked. Redirect rules do nothing without it.
-async function hostAccess(origin = "<all_urls>") {
+// Default: every web page, never file://. Null when it cannot be asked.
+async function hostAccess(origins = ["*://*/*"]) {
   try {
-    return await chrome.permissions.contains({ origins: [origin] });
+    return await chrome.permissions.contains({ origins });
   } catch {
     return null;
   }
 }
 
-// The grant may name "www.".
+// Typed scheme and host: granting "www." or the bare host covers only itself.
 async function typedHostAccess(input, host) {
-  const access = await hostAccess(`https://${host}/*`);
-  let typed;
+  let name = host;
+  let scheme = "https";
   try {
-    typed = toUrlFilterHost(new URL(input.includes("://") ? input : `https://${input}`).hostname.replace(/\.$/, ""));
+    const url = new URL(input.includes("://") ? input : `https://${input}`);
+    name = toUrlFilterHost(url.hostname.replace(/\.$/, "")) || host;
+    if (url.protocol === "http:") scheme = "http";
   } catch {}
-  return !access && typed === `www.${host}` ? hostAccess(`https://${typed}/*`) : access;
+  return hostAccess([`${scheme}://${name}/*`]);
+}
+
+// True when no web page at all is granted, false when some is, null if unknown.
+async function hostAccessNone() {
+  try {
+    const { origins } = await chrome.permissions.getAll();
+    return !origins.some((origin) => /^(<all_urls>|\*:|https?:)/.test(origin));
+  } catch {
+    return null;
+  }
 }
 
 // Appended to the diagnostics decision when a catalog file could not be read, so
@@ -2173,15 +2179,13 @@ async function getBlockState() {
     ...settings,
     ...passLimit,
     hostAccess: await hostAccess(),
+    hostAccessNone: await hostAccessNone(),
     passes,
     scheduleActive: schedule.active,
     scheduleReason: schedule.reason,
     // Kept for older UI code and the popup's "paused" message.
     bypassUntil: passes.length > 0 ? Math.max(...passes.map((pass) => pass.expiresAt)) : 0,
-    // No blockedByCategory here any more: weeklyRecap used it to compute an
-    // ALL-TIME "most interrupted category" that the surfaces printed inside a
-    // panel headed "This week". The all-time breakdown still has an honest home
-    // in Settings' "Most blocked categories" list.
+    // No all-time blockedByCategory: the recap is headed "This week".
     recap: FitShieldCore.weeklyRecap(settings.stats, Date.now())
   };
 }
