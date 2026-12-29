@@ -273,14 +273,41 @@ test("settings: with no worker to ask, writes and resets still land", async () =
   assert.equal(worker.sent.length, 2);
 });
 
-test("settings: the 101st pinned country is stored, not refused", async () => {
-  const pinned = Array.from({ length: 100 }, (_, i) => `C${i}`);
-  const { doc, worker } = await settingsPage("ok", { quickAccessCountries: pinned });
+const FULL = /quick access already holds 100 shortcuts/;
+const pins = (n) => Array.from({ length: n }, (_, i) => `C${i}`);
+
+for (const [kind, set] of [["Countries", "setCountryEnabled"], ["Categories", "setCategoryEnabled"]]) {
+  test(`settings ${kind}: the 101st pin is refused with a message and the pins stay`, async () => {
+    const before = pins(100);
+    const { doc, store, worker, $ } = await settingsPage("ok", { [`quickAccess${kind}`]: before });
+    await doc.globals[set]("US", true);
+    await settle();
+    assert.deepEqual(sentWith(worker, `enabled${kind}`).settings, { [`enabled${kind}`]: ["US"] });
+    assert.deepEqual(store[`quickAccess${kind}`], before);
+    assert.match($("mbNotice").textContent, FULL);
+    assert.equal($("mbNotice").getAttribute("aria-live"), "polite");
+  });
+}
+
+test("settings: the 100th pin, an already pinned one and an unpin raise no limit message", async () => {
+  const { doc, store, $ } = await settingsPage("ok", { quickAccessCountries: pins(99) });
   await doc.globals.setCountryEnabled("US", true);
-  const { settings } = sentWith(worker, "enabledCountries");
-  assert.deepEqual(settings.enabledCountries, ["US"]);
-  assert.equal(settings.quickAccessCountries.length, 100);
-  assert.equal(settings.quickAccessCountries.at(-1), "US");
+  assert.deepEqual(store.quickAccessCountries, [...pins(99), "US"]);
+  await doc.globals.setCountryEnabled("C5", true);
+  assert.equal(store.quickAccessCountries.length, 100);
+  assert.equal($("mbNotice").textContent, "");
+  await doc.globals.setCountryEnabled("FR", true);
+  assert.match($("mbNotice").textContent, FULL);
+  await doc.globals.unpinCountry("C5");
+  assert.equal($("mbNotice").textContent, "");
+  assert.equal(store.quickAccessCountries.length, 99);
+});
+
+test("settings: a list already past 100 keeps every pin it has", async () => {
+  const before = pins(130);
+  const { doc, store } = await settingsPage("ok", { quickAccessCountries: before });
+  await doc.globals.setCountryEnabled("US", true);
+  assert.deepEqual(store.quickAccessCountries, before);
 });
 
 // --- welcome ---------------------------------------------------------------

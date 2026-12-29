@@ -1515,17 +1515,25 @@ async function changeMbSelection(kind, id, enabled, pin) {
     // Storage unreadable: fall through to the in-memory lists; persist reports a failed write.
   }
   const partial = {};
+  const notice = document.getElementById("mbNotice");
+  if (notice) notice.textContent = "";
+  let full = false;
   if (pin !== false) {
     metadataBlocking[on] = enabled ? addUnique(metadataBlocking[on], id) : removeValue(metadataBlocking[on], id);
     partial[on] = metadataBlocking[on];
   }
   if (enabled || pin === false) {
-    metadataBlocking[quick] = pin === false ? removeValue(metadataBlocking[quick], id) : addUnique(metadataBlocking[quick], id);
-    // The worker refuses more than 100 shortcuts; the oldest one goes.
-    metadataBlocking[quick] = metadataBlocking[quick].slice(-100);
-    partial[quick] = metadataBlocking[quick];
+    // The core reads only the first 100 shortcuts, so a new one past that is
+    // refused; the block itself still goes on.
+    full = pin !== false && metadataBlocking[quick].length >= 100 && !metadataBlocking[quick].includes(id);
+    if (!full) {
+      metadataBlocking[quick] = pin === false ? removeValue(metadataBlocking[quick], id) : addUnique(metadataBlocking[quick], id);
+      partial[quick] = metadataBlocking[quick];
+    }
   }
-  await persistMetadataBlocking(partial);
+  if ((await persistMetadataBlocking(partial)) && full && notice) {
+    notice.textContent = tOr("quickAccessLimitReached", "The block is on, but quick access already holds 100 shortcuts, so it wasn't pinned. Remove a shortcut to make room.", ["100"]);
+  }
 }
 
 // Toggle = enable/disable the block. Enabling also pins it to quick access.
