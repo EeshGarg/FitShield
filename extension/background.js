@@ -1403,7 +1403,7 @@ function prunePassesOnChain() {
     // `passes` is a REFRESH_KEY — so on an engine that fires onChanged for an
     // unchanged set(), it was also a refresh that queued another refresh.
     // Same comparison pruneStoredRepeatHistory already uses.
-    if (JSON.stringify(stored.passes ?? null) !== JSON.stringify(live)) {
+    if (JSON.stringify(stored.passes ?? []) !== JSON.stringify(live)) {
       await storageSet({ passes: live }).catch((error) => fsError("Could not prune ended passes", error));
     }
 
