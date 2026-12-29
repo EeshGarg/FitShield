@@ -1938,18 +1938,31 @@ function importResultNotice(restored, notCarried) {
     : `${base} ${tOr("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those.")}`;
 }
 
-/** The extra sentence, with its leading space, when the import kept sites it does not block. */
+/** The file held more usable sites than FitShield blocks: the imported list plus the parked entries. */
+function customSitesOverLimit(settings) {
+  const usable = new Set((settings.customSites || []).map((site) => site.domain));
+  settings.legacy.customSites.forEach((entry) => {
+    const { domain } = FitShieldCore.parseCustomDomain(typeof entry === "string" ? entry : entry && entry.domain);
+    if (domain) usable.add(domain);
+  });
+  return usable.size > FitShieldCore.MAX_CUSTOM_SITES;
+}
+
+/** The extra sentences, with their leading space, when the import kept sites it does not block. */
 function parkedSitesNote(settings) {
   if (!FitShieldBackup.notCarried(settings).includes("legacy.customSites")) {
     return "";
   }
 
   const parked = String(settings.legacy.customSites.length);
-  return ` ${tOr(
+  const sites = tOr(
     "importNotCarriedSites",
-    `Custom sites from this file that were saved but aren't blocked: ${parked}. FitShield blocks at most 500 custom sites.`,
+    `Custom sites from this file that were saved but aren't blocked: ${parked}.`,
     [parked]
-  )}`;
+  );
+  return customSitesOverLimit(settings)
+    ? ` ${sites} ${tOr("importNotCarriedSitesLimit", "FitShield blocks at most 500 custom sites.")}`
+    : ` ${sites}`;
 }
 
 let importPassphraseForm;

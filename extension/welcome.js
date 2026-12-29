@@ -443,8 +443,17 @@ async function runImport(text, passphrase, cancelled) {
     const parked = String(settings.legacy.customSites.length);
     const sites = t("importNotCarriedSites", [parked]);
     notes.push(sites === "importNotCarriedSites"
-      ? `Custom sites from this file that were saved but aren't blocked: ${parked}. FitShield blocks at most 500 custom sites.`
+      ? `Custom sites from this file that were saved but aren't blocked: ${parked}.`
       : sites);
+    // The limit is named only when the file held more usable sites than FitShield blocks.
+    const usable = new Set((settings.customSites || []).map((site) => site.domain));
+    settings.legacy.customSites.forEach((entry) => {
+      const { domain } = FitShieldCore.parseCustomDomain(typeof entry === "string" ? entry : entry && entry.domain);
+      if (domain) usable.add(domain);
+    });
+    if (usable.size > FitShieldCore.MAX_CUSTOM_SITES) {
+      notes.push(say("importNotCarriedSitesLimit", "FitShield blocks at most 500 custom sites."));
+    }
   }
   importNotice.textContent = notes.join(" ");
 }
