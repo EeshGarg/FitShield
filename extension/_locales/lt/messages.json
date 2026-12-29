@@ -867,7 +867,10 @@
     "message": "Kai kurie šio failo nustatymai buvo sugadinti, todėl jiems palikti dabartiniai jūsų nustatymai."
   },
   "importNotCarriedSites": {
-    "message": "Išsaugotos, bet neblokuojamos pasirinktinės svetainės iš šio failo: $1. „FitShield“ blokuoja daugiausia 500 pasirinktinių svetainių."
+    "message": "Išsaugotos, bet neblokuojamos pasirinktinės svetainės iš šio failo: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "„FitShield“ blokuoja daugiausia 500 pasirinktinių svetainių."
   },
   "importNothingRestored": {
     "message": "Iš šio failo nepavyko nieko atkurti, todėl dabartiniai jūsų nustatymai nepakeisti."

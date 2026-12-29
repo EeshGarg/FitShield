@@ -265,18 +265,26 @@
     schedule: ["importNotCarriedSchedule", "Your schedule has more than one window or only some days, which this app can\u2019t follow, so blocking is on all day. You can set a daily window in Schedule."],
     theme: ["importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over."]
   };
-  function notCarriedText(list) {
+  function notCarriedText(detail) {
+    const list = detail && detail.notCarried;
     if (!Array.isArray(list)) return "";
     const seen = [];
     list.forEach((item) => { if (NOT_CARRIED_TEXT[item] && !seen.includes(item)) seen.push(item); });
-    return seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1])).join(" ");
+    const lines = seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1]));
+    // Custom sites that were saved but are not blocked, with the native count.
+    const parked = detail.parkedCustomSites;
+    if (list.includes("legacy.customSites") && Number.isInteger(parked) && parked > 0) {
+      lines.push(tr("importNotCarriedSites", "Custom sites from this file that were saved but aren't blocked: $1.", [String(parked)]));
+      if (detail.parkedOverLimit === true) lines.push(tr("importNotCarriedSitesLimit", "FitShield blocks at most 500 custom sites."));
+    }
+    return lines.join(" ");
   }
   // A live success is followed at once by MainActivity's reload, which throws this page
   // away, so it is marked as awaiting that reload. shownHere stops one page saying one
   // result twice.
   const shownHere = new Set();
   function announceNotCarried(detail, live) {
-    const text = notCarriedText(detail && detail.notCarried);
+    const text = notCarriedText(detail);
     if (!text) return;
     const key = markOf(detail, "import", text).join("|");
     if (shownHere.has(key)) return;

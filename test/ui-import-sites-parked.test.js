@@ -2,8 +2,9 @@
 /**
  * Sites an import parks under legacy.customSites are saved but not blocked. Settings and the
  * welcome wizard say that, with the count, instead of calling the file damaged. Real
- * settings.js / welcome.js with the real backup.js. The expected text comes from the English
- * catalog once it has the key, and from the pages' fallback until then.
+ * settings.js / welcome.js with the real backup.js, and the Android app.js with a stubbed
+ * native result. The 500 limit is named only for a file over it. The expected text comes from
+ * the English catalog once it has the key, and from the pages' fallback until then.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -12,6 +13,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { renderSettings, waitFor } = require("./helpers/settings-dom.js");
 const { makeLazyDocument } = require("./helpers/lazy-dom.js");
+const { loadPage, makeStorage } = require("./helpers/android-page.js");
 
 const EXT = path.join(__dirname, "..", "extension");
 const read = (f) => fs.readFileSync(path.join(EXT, f), "utf8");
@@ -19,8 +21,9 @@ const EN = JSON.parse(read(path.join("_locales", "en", "messages.json")));
 const quiet = { log() {}, warn() {}, error() {}, info() {} };
 const settle = () => new Promise((r) => setTimeout(r, 50));
 
-const FALLBACK = "Custom sites from this file that were saved but aren't blocked: $1. FitShield blocks at most 500 custom sites.";
+const FALLBACK = "Custom sites from this file that were saved but aren't blocked: $1.";
 const sitesText = (n) => (EN.importNotCarriedSites?.message || FALLBACK).replace("$1", String(n));
+const LIMIT = EN.importNotCarriedSitesLimit?.message || "FitShield blocks at most 500 custom sites.";
 const THEME = EN.importNotCarriedTheme.message;
 const DAMAGED = EN.importNotCarriedDamaged.message;
 
@@ -71,6 +74,10 @@ async function welcomeImport(settings) {
     },
     URL, URLSearchParams, Intl, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}
   };
+  // The wizard reads the English catalog, as it does in the browser.
+  sandbox.FitShieldI18n = {
+    t: (key, subs) => (EN[key] ? EN[key].message.replace(/\$([1-9])/g, (m, n) => String([].concat(subs)[n - 1])) : key)
+  };
   sandbox.self = sandbox;
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
@@ -87,9 +94,74 @@ for (const [name, run] of [["settings", settingsImport], ["welcome", welcomeImpo
   for (const [label, settings, others] of CASES) {
     test(`${name}: ${label} are named with their count`, async () => {
       const note = await run(settings);
-      assert.ok(note.endsWith([...others, sitesText(7)].join(" ")), note);
+      assert.ok(note.endsWith([...others, sitesText(7), LIMIT].join(" ")), note);
       assert.equal(note.includes(DAMAGED), others.includes(DAMAGED), note);
       assert.equal(note.includes(THEME), others.includes(THEME), note);
     });
   }
 }
+
+// Parked without the file being over the limit: the count only.
+const UNDER = [
+  ["an unusable-only parked entry", { customSites: ["a.com", "intranet"] }],
+  ["a full list plus an unusable entry", { customSites: [...sites(499), "intranet", "also unusable"] }]
+];
+
+for (const [name, run] of [["settings", settingsImport], ["welcome", welcomeImport]]) {
+  for (const [label, settings] of UNDER) {
+    test(`${name}: ${label} does not mention the limit`, async () => {
+      const note = await run(settings);
+      const parked = settings.customSites.filter((site) => !site.endsWith(".com")).length;
+      assert.ok(note.endsWith(sitesText(parked)), note);
+      assert.ok(!note.includes(LIMIT), note);
+    });
+  }
+}
+
+async function androidImport(detail) {
+  const memory = new Map();
+  const off = async () => ({});
+  const fitshield = {
+    storage: makeStorage({ androidWelcomed: true }),
+    blocking: { isEnabled: async () => true, flags: async (spec) => ({ ...spec }), enable: off, disable: off, rulesVersion: async () => "1.0.0" },
+    stats: { get: async () => ({ blockedVisits: 0, blockedByApp: {} }) },
+    theme: { getMode: async () => "dark", setMode: off },
+    recipes: { loadEntries: async () => [] },
+    importExport: { export() {}, import() {} },
+    tabs: { create() {} },
+    appBlocking: {
+      available: true, accessibilityEnabled: async () => true, overlayEnabled: async () => true,
+      packageCount: async () => 10, list: async () => [], openSettings() {}, openOverlaySettings() {},
+      consentGiven: async () => true, recordConsent: off
+    }
+  };
+  const page = loadPage({ html: "index.html", scripts: ["languages.js", "theme.js"], fitshield, android: {} });
+  page.sb.sessionStorage = { getItem: (k) => (memory.has(k) ? memory.get(k) : null), setItem: (k, v) => memory.set(k, String(v)) };
+  page.sb.performance.getEntriesByType = () => [{ type: "reload" }];
+  const app = path.join(EXT, "..", "android", "app", "src", "main", "assets", "web", "app.js");
+  vm.runInContext(fs.readFileSync(app, "utf8"), page.sb, { filename: "app.js" });
+  await page.settle();
+  page.sb.__fire({ action: "importSettings", ok: true, count: 3, ...detail, id: "1700000000000-1" });
+  return page.$("nativeToast").textContent;
+}
+
+const PARKED = { notCarried: ["legacy.customSites"], parkedCustomSites: 7 };
+
+test("android: an over-limit import names the parked count and the limit", async () => {
+  assert.equal(await androidImport({ ...PARKED, parkedOverLimit: true }), `${sitesText(7)} ${LIMIT}`);
+  assert.equal(
+    await androidImport({ ...PARKED, notCarried: ["theme", "legacy.customSites"], parkedOverLimit: true }),
+    `${THEME} ${sitesText(7)} ${LIMIT}`
+  );
+});
+
+test("android: parked entries under the limit show the count only", async () => {
+  assert.equal(await androidImport({ ...PARKED, parkedOverLimit: false }), sitesText(7));
+});
+
+// The bridge sends neither field unless something was parked: missing is 0 and false.
+test("android: without the parked fields there is no parked sentence", async () => {
+  assert.equal(await androidImport({ notCarried: ["customSites"] }), "");
+  assert.equal(await androidImport({ notCarried: ["legacy.customSites"] }), "");
+  assert.equal(await androidImport({ notCarried: ["legacy.customSites"], parkedCustomSites: 2 }), sitesText(2));
+});

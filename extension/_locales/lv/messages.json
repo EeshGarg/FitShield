@@ -867,7 +867,10 @@
     "message": "Daži šī faila iestatījumi bija bojāti, tāpēc tiem tika saglabāti jūsu pašreizējie iestatījumi."
   },
   "importNotCarriedSites": {
-    "message": "Šī faila pielāgotās vietnes, kas saglabātas, bet netiek bloķētas: $1. FitShield bloķē ne vairāk kā 500 pielāgotas vietnes."
+    "message": "Šī faila pielāgotās vietnes, kas saglabātas, bet netiek bloķētas: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield bloķē ne vairāk kā 500 pielāgotas vietnes."
   },
   "importNothingRestored": {
     "message": "No šī faila neko neizdevās atjaunot, tāpēc jūsu pašreizējie iestatījumi netika mainīti."

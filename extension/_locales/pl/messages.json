@@ -870,7 +870,10 @@
     "message": "Niektóre ustawienia w tym pliku były uszkodzone, więc w ich przypadku zachowano obecne ustawienia."
   },
   "importNotCarriedSites": {
-    "message": "Własne witryny z tego pliku, które zapisano, ale nie są blokowane: $1. FitShield blokuje maksymalnie 500 własnych witryn."
+    "message": "Własne witryny z tego pliku, które zapisano, ale nie są blokowane: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokuje maksymalnie 500 własnych witryn."
   },
   "importNothingRestored": {
     "message": "Nie udało się niczego przywrócić z tego pliku, więc obecne ustawienia nie zostały zmienione."

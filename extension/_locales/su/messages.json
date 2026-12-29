@@ -1080,7 +1080,10 @@
     "message": "Sababaraha setélan dina berkas ieu ruksak, janten setélan anjeun ayeuna dipertahankeun pikeun éta."
   },
   "importNotCarriedSites": {
-    "message": "$1 loka khusus tina berkas ieu parantos disimpen tapi henteu diblokir, sabab FitShield ngablokir paling seueur 500 loka khusus."
+    "message": "$1 loka khusus tina berkas ieu parantos disimpen tapi henteu diblokir."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield ngablokir paling seueur 500 loka khusus."
   },
   "importNothingRestored": {
     "message": "Teu aya nu tiasa dipulihkeun tina berkas ieu, janten setélan anjeun ayeuna teu dirobih."
