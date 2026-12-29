@@ -22,6 +22,9 @@ const { loadBackground } = require("./helpers/background-harness.js");
 
 const ROOT = path.join(__dirname, "..");
 
+// What the Firefox manifest loads ahead of background.js.
+const PRELOAD = build.BACKGROUND_SCRIPTS.slice(0, -1);
+
 function firefoxHarness({ preload }) {
   return (store, options) => loadBackground(store, { ...options, engineScripts: preload });
 }
@@ -31,7 +34,7 @@ test("the Firefox manifest lists the engine modules before background.js and eve
   const ff = build.firefoxManifest(base);
   const scripts = ff.background.scripts;
   assert.equal(scripts[scripts.length - 1], "background.js");
-  ["blocklist.js", "fitshield-core.js", "blocklist-records.js"].forEach((f) => {
+  ["blocklist.js", "fitshield-core.js", "blocklist-records.js", "backup.js"].forEach((f) => {
     assert.ok(scripts.indexOf(f) >= 0 && scripts.indexOf(f) < scripts.indexOf("background.js"), `${f} must load before background.js`);
   });
   scripts.forEach((f) => assert.ok(build.FILES.some((x) => (Array.isArray(x) ? x[1] : x) === f) || fs.existsSync(path.join(ROOT, "extension", f)), `${f} is not packaged`));
@@ -39,7 +42,7 @@ test("the Firefox manifest lists the engine modules before background.js and eve
 });
 
 test("Firefox event page (no importScripts, globals preloaded): boots clean and blocks", async () => {
-  const load = firefoxHarness({ preload: ["blocklist.js", "fitshield-core.js", "blocklist-records.js"] });
+  const load = firefoxHarness({ preload: PRELOAD });
   const bg = load({ customSites: [{ domain: "ff.fixture.test", enabled: true }] });
   assert.equal(typeof bg.context.importScripts, "undefined", "precondition: this is the Firefox shape");
   await bg.context.queueRefreshBlockingState();
@@ -50,7 +53,7 @@ test("Firefox event page (no importScripts, globals preloaded): boots clean and 
 });
 
 test("Firefox: no MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES constant still installs every rule in one update", async () => {
-  const load = firefoxHarness({ preload: ["blocklist.js", "fitshield-core.js", "blocklist-records.js"] });
+  const load = firefoxHarness({ preload: PRELOAD });
   const bg = load({});
   assert.equal(bg.context.chrome.declarativeNetRequest.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES, undefined);
   await bg.context.queueRefreshBlockingState();
@@ -60,7 +63,7 @@ test("Firefox: no MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES constant still installs eve
 });
 
 test("Firefox event page restarts: booting twice over the same profile never duplicates rules, alarms or passes", async () => {
-  const load = firefoxHarness({ preload: ["blocklist.js", "fitshield-core.js", "blocklist-records.js"] });
+  const load = firefoxHarness({ preload: PRELOAD });
   const first = load({});
   await first.context.queueRefreshBlockingState();
   const g = await first.message({ type: "grantPass", site: "delivery-doordash-com", presetId: "site10" });

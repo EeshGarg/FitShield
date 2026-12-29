@@ -108,7 +108,7 @@ function serviceWorkerAudit() {
     } else {
       reporter.fail(
         `background.js importScripts an unexpected target "${target}" ` +
-          `(only ${Object.keys(ALLOWED_IMPORTS).map((name) => `"${name}"`).join(" and ")} are packaged)`
+          `(expected only ${Object.keys(ALLOWED_IMPORTS).map((name) => `"${name}"`).join(", ")})`
       );
     }
   }
@@ -135,6 +135,29 @@ function serviceWorkerAudit() {
         `fitshield-core.js threw when evaluated as a classic worker script ` +
           `(no require/module/importScripts): ${error.message}`
       );
+    }
+  }
+
+  // Chromium's importScripts calls and Firefox's background.scripts are two
+  // spellings of one load list; a script missing from either breaks that browser.
+  const imported = [...new Set(targets)];
+  const firefoxList = build.BACKGROUND_SCRIPTS.slice(0, -1);
+  reporter.check(
+    JSON.stringify(imported) === JSON.stringify(firefoxList),
+    `background.js importScripts ${JSON.stringify(imported)} but build.BACKGROUND_SCRIPTS loads ${JSON.stringify(firefoxList)} before it`
+  );
+
+  // The shared modules, evaluated in load order in one worker global.
+  const shared = { console };
+  shared.self = shared;
+  shared.globalThis = shared;
+  const sharedContext = vm.createContext(shared);
+  for (const name of ["fitshield-core.js", "blocklist-records.js", "backup.js"]) {
+    try {
+      vm.runInContext(fs.readFileSync(path.join(load.EXTENSION_DIR, name), "utf8"), sharedContext, { filename: name });
+      reporter.check(Boolean(shared[ALLOWED_IMPORTS[name]]), `${name} must define ${ALLOWED_IMPORTS[name]} in a worker`);
+    } catch (error) {
+      reporter.fail(`${name} threw when evaluated as a classic worker script: ${error.message}`);
     }
   }
 
