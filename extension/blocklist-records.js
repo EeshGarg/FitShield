@@ -242,7 +242,93 @@
     return next;
   }
 
+  // ---------------------------------------------------------------------------
+  // What a page may ask the worker to store (the setSettings message)
+  // ---------------------------------------------------------------------------
+  // A strict allowlist: each validator returns the value to store, or undefined
+  // to refuse the whole request. Passes, stats, custom sites and the pass limits
+  // have their own messages and are never writable here.
+  const bool = (v) => (typeof v === "boolean" ? v : undefined);
+  const finite = (v) => typeof v === "number" && Number.isFinite(v);
+  const strings = (max) => (v) =>
+    Array.isArray(v) && v.length <= max && v.every((s) => typeof s === "string" && s.length <= 300) ? v : undefined;
+  const object = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  const time = (v) => (typeof v === "string" && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined);
+  const list = (normalize) => (v, core) => (strings(500)(v) ? normalize(core)(v) : undefined);
+
+  const SETTING_RULES = {
+    enabled: bool,
+    bypassUntil: (v) => (v === 0 ? 0 : undefined), // the popup only ever clears it
+    timerSeconds: (v, core) => (finite(v) ? core.normalizeTimerSeconds(v) : undefined),
+    passDurationMinutes: (v, core) => (finite(v) ? core.normalizePassDurationMinutes(v) : undefined),
+    frictionProfile: (v, core) => (v === "custom" || core.FRICTION_PROFILE_IDS.includes(v) ? v : undefined),
+    askIntent: bool,
+    repeatFrictionEnabled: bool,
+    repeatExtraSeconds: (v) => (finite(v) ? Math.min(120, Math.max(0, Math.round(v))) : undefined),
+    schedule: (v, core) => (object(v) && Array.isArray(v.windows) ? core.normalizeSchedule(v) : undefined),
+    scheduleEnabled: bool,
+    scheduleStart: time,
+    scheduleEnd: time,
+    deliverySitesEnabled: bool,
+    fastFoodSitesEnabled: bool,
+    customSitesEnabled: bool,
+    disabledDeliverySiteKeys: strings(5000),
+    disabledFastFoodSiteKeys: strings(5000),
+    enabledCountries: strings(500),
+    enabledCategories: strings(500),
+    quickAccessCountries: strings(100),
+    quickAccessCategories: strings(100),
+    dietPreference: (v, core) => (core.DIETS.includes(v) ? v : undefined),
+    avoidAllergens: strings(100),
+    pantry: list((core) => core.normalizePantry),
+    equipment: list((core) => core.normalizeEquipment),
+    customAlternatives: (v, core) =>
+      Array.isArray(v) && v.length <= core.CUSTOM_LIMITS.total ? core.normalizeCustomAlternatives(v) : undefined,
+    recapEnabled: bool,
+    showEstimates: bool,
+    mealStatsCustomized: bool,
+    currency: (v) => (typeof v === "string" && /^([A-Z]{3})?$/.test(v) ? v : undefined),
+    avgMealCost: (v) => (finite(v) && v >= 0 && v <= 1e9 ? v : undefined),
+    themeMode: (v, core) => (core.normalizeThemeMode(v) === v ? v : undefined),
+    theme: (v, core) => (object(v) ? core.normalizeTheme(v) : undefined),
+    cardOrder: strings(100)
+  };
+
+  // Keys the Settings reset buttons may remove: every setting above, plus the
+  // data those resets cover. The pass ledger and enforced limits are not here.
+  const REMOVABLE_KEYS = new Set([
+    ...Object.keys(SETTING_RULES),
+    "passDailyLimit", "passCooldownMinutes", "customSites", "passes", "siteBypasses", "repeatHistory",
+    "stats", "blockedByDomain", "blockedByCategory", "blockedByCountry", "avgMealCalories",
+    "blockedVisits", "caloriesAvoided", "recipesChosen", "legacy", "alternativeFavorites",
+    "recentAlternatives", "dismissedAlternatives", "pendingAlternatives", "recapDismissedFor"
+  ]);
+
+  // {settings?, remove?} -> {ok:true, settings, remove} or {ok:false, error, key?}.
+  function sanitizeSettingsWrite(core, request) {
+    const settings = request && request.settings !== undefined ? request.settings : {};
+    const remove = request && request.remove !== undefined ? request.remove : [];
+    const refuse = (key) => ({ ok: false, error: "invalid-settings", ...(typeof key === "string" && { key }) });
+
+    if (!object(settings) || !Array.isArray(remove)) return refuse();
+
+    const clean = {};
+    for (const key of Object.keys(settings)) {
+      const rule = Object.prototype.hasOwnProperty.call(SETTING_RULES, key) ? SETTING_RULES[key] : null;
+      const value = rule ? rule(settings[key], core) : undefined;
+      if (value === undefined) return refuse(key);
+      clean[key] = value;
+    }
+
+    const bad = remove.findIndex((key) => !REMOVABLE_KEYS.has(key));
+    if (bad !== -1) return refuse(remove[bad]);
+    if (!remove.length && !Object.keys(clean).length) return refuse();
+
+    return { ok: true, settings: clean, remove: [...new Set(remove)] };
+  }
+
   const api = {
+    sanitizeSettingsWrite,
     NEWER_MERGE_KEYS,
     customRecords,
     keepRefusedSites,

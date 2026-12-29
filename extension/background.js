@@ -1172,12 +1172,8 @@ function queueRefreshBlockingState() {
 // Block-page support
 // ---------------------------------------------------------------------------
 
-// WHO was interrupted is answered from the branded records, not the rule catalog.
-// getRuleCatalog overwrites each entry's `category` with its rule BUCKET (delivery /
-// fastfood / custom); reading it here made the block page and the "Most blocked
-// categories" stats count buckets instead of curated categories. These records carry
-// the curated `category`, `type`, `countries` and `specialties`, and a custom site
-// resolves to its full record. getBlockContext is the single reader.
+// WHO was interrupted comes from the branded records, not the rule catalog,
+// whose `category` is the rule BUCKET rather than the curated category.
 function findSite(settings, siteKey) {
   const matches = (entry) => entry.key === siteKey;
 
@@ -1308,37 +1304,10 @@ function queuePassUpdate(task) {
   return next;
 }
 
-/**
- * Prune expired passes and persist the result, ON THE PASS CHAIN.
- *
- * refreshBlockingState used to compute this from the `settings` it read at its
- * top, then write it back AFTER installing ~2,500 rules — hundreds of
- * milliseconds later, from a snapshot taken before the wait. Serializing
- * grantPass alone did not help, because refreshBlockingState runs on a
- * different chain and every grant ENDS by queueing one, so the racing writer
- * was on the path every grant took.
- *
- * Measured: two block pages granting at once were both told yes, `passesUsed`
- * reached 2, and one pass was stored — the second tab was re-blocked the
- * instant it followed the destination it had just been handed. Worse, changing
- * any setting and then pressing "End all passes" left the pass alive: the
- * refresh queued by the settings change restored it from its stale snapshot.
- *
- * Re-reading inside the chain is what makes the write safe; the caller gets the
- * list back so it can hand the same one to syncAlarms rather than re-deriving.
- */
-// When the user last said "end all passes".
-//
-// Serializing the writes is not enough on its own: a grant that began before
-// the revoke can still be queued behind it, and its pass then lands in an
-// emptied list. Nothing is corrupted — the ordering is simply not the one the
-// user expressed. They pressed End all passes knowing a grant was under way,
-// and the button has to mean it.
-//
-// A monotonic generation counter, not a timestamp: both ends of a timestamp
-// comparison come from Date.now(), so after End all passes a backward clock step
-// (NTP correction, manual change) left the stamp in the future and every later
-// grant was dropped until the clock caught up, while still answering granted.
+// When the user last said "end all passes". Serializing writes is not enough: a
+// grant begun before the revoke can be queued behind it and land in an emptied
+// list. A monotonic counter, not a timestamp, which a backward clock step would
+// leave in the future, dropping every later grant.
 let revokeGeneration = 0;
 
 // Highest wall-clock time this worker has observed, persisted so a worker
@@ -2370,6 +2339,37 @@ function removeCustomSite(request) {
   });
 }
 
+// setSettings {settings?, remove?}: the pages' own writes, ordered on the same
+// chains as the worker's, so neither lands under the other.
+function setSettings(request) {
+  if (request.preview === true) {
+    return Promise.resolve({ ok: true, preview: true });
+  }
+
+  const write = FitShieldBlocklistRecords.sanitizeSettingsWrite(FitShieldCore, request);
+
+  if (!write.ok) {
+    return Promise.resolve(write);
+  }
+
+  // A grant already under way must not put back a pass this reset removes.
+  if (write.remove.includes("passes")) revokeGeneration += 1;
+
+  return answerWithin(async (call) => {
+    await ensureMigrated();
+    const apply = async () => {
+      if (call.abandoned) return undefined;
+      if (write.remove.length) await chrome.storage.local.remove(write.remove);
+      if (Object.keys(write.settings).length) await storageSet(write.settings);
+      return { ok: true, saved: Object.keys(write.settings), removed: write.remove };
+    };
+    // A removal can take passes, stats and limits too: hold their chains as well.
+    return serialised(write.remove.length
+      ? () => queuePassUpdate(() => queueStatsUpdate(() => queueLimitUpdate(apply)))
+      : apply);
+  });
+}
+
 /**
  * setPassLimits {passDailyLimit, passCooldownMinutes}. Values are clamped; a
  * field that is missing or not a number keeps the value in force. Stricter
@@ -2893,6 +2893,7 @@ const HANDLERS = {
   setCustomSiteEnabled: (message) => setCustomSiteEnabled(message),
   removeCustomSite: (message) => removeCustomSite(message),
   addCustomSite: (message) => addCustomSite(message),
+  setSettings: (message) => setSettings(message),
   // Observed events: the reply is bounded, the queued record is never dropped.
   recordInterruption: (message) => saving(recordEvent("interruptions", message)),
   recordLeft: (message, sender) => (isRepeatLeft(message, sender) ? { ok: true, duplicate: true } : saving(recordEvent("left", message))),
@@ -2906,31 +2907,12 @@ const HANDLERS = {
   // onInstalled cover every trigger, and an unsent message is attack surface.
 };
 
-// EVERY message must come from one of FitShield's own pages, unframed. Nothing
-// FitShield ships runs in a frame, so a framed sender is either the block page
-// embedded by a hostile site or something else entirely; both are refused,
-// including for the read-only handlers, which return the user's diet, allergens,
-// pantry and custom recipes.
-//
-// warning.html is web_accessible_resources with `<all_urls>` — it has to be, it
-// is the declarativeNetRequest redirect target — so any site could embed it in a
-// hidden iframe and silently run up the user's interruption count, brand
-// breakdown and rotation history. Statistics FitShield presents as observed
-// events must not be forgeable by the pages it is meant to be interrupting.
-// Chrome's extension id is fixed and public for a listed extension, which is
-// what makes that reachable. (Firefox randomises the moz-extension UUID per
-// profile, so the exposure was always Chrome-side; the guard is not.)
-/**
- * Which FitShield surface a message came from, or null if it did not come from
- * one at all.
- *
- * A message from an extension page carries a sender.url on our own origin. One
- * from a web page does not. The origin check alone is not enough: warning.html
- * is reachable at a stable chrome-extension:// URL from every site, so a hostile
- * page can put it in a 1x1 hidden iframe and every load is a message from OUR
- * origin. The real block page is always a top-level main_frame redirect (see the
- * rule condition in createRules), so a FRAMED sender is never one.
- */
+// EVERY message, reads included (they return diet, allergens, pantry and
+// recipes), must come from one of FitShield's own pages, unframed. warning.html
+// is web-accessible to <all_urls> as the redirect target, so any site could put
+// it in a hidden iframe and run up the statistics; the real block page is always
+// a top-level main_frame redirect, so a framed sender is never one.
+/** Which FitShield surface a message came from, or null if not from one. */
 function senderSurface(sender) {
   if (!sender) {
     return null;
@@ -2991,8 +2973,12 @@ const WEB_FORGEABLE = new Set([
   "setPassLimits",
   "setCustomSiteEnabled",
   "removeCustomSite",
-  "addCustomSite"
+  "addCustomSite",
+  "setSettings"
 ]);
+
+// The only pages with settings controls; never the web-reachable block page.
+const SETTINGS_PAGES = ["popup.html", "settings.html", "welcome.html"];
 
 /**
  * May this sender run this message?
@@ -3004,7 +2990,7 @@ const WEB_FORGEABLE = new Set([
  *     worker now enforces that from the URL rather than trusting the page.
  */
 async function senderMayRun(type, surface) {
-  if (!surface) {
+  if (!surface || (type === "setSettings" && !SETTINGS_PAGES.includes(surface.path))) {
     return false;
   }
 
@@ -3044,18 +3030,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       if (!(await senderMayRun(message.type, surface))) {
         fsError(`Refused "${message.type}" from outside the extension`, sender && sender.url);
 
-        // A genuine block page holding a token this worker no longer knows is
-        // not an attack, it is a tab the user left open. Pause FitShield, close
-        // the browser, reopen with session restore: there are no rules to adopt
-        // a token from, so a new one is minted and the restored tab holds the
-        // old. It is told apart from a forgery by being one of our own pages,
-        // unframed, WITH a token — a hostile page has no token to be stale.
-        //
-        // It is refused all the same, because accepting a retired token means
-        // remembering retired tokens, and the only durable place to keep them
-        // is disk — where the block-page token deliberately never goes. What it
-        // gets instead is a way forward: the page is told to ask for the site
-        // again, which the browser redirects into a fresh block page.
+        // A genuine block page with a retired token is a tab left open across a
+        // restart (it is our own page, unframed, WITH a token). Still refused,
+        // since retired tokens are never stored; the page is told to ask for the
+        // site again, which lands on a fresh block page.
         const stale = surface && surface.isBlockPage && !surface.preview && surface.token !== "";
 
         return stale

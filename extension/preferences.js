@@ -72,12 +72,15 @@
 
   // `sectionNotice` is the live region beside the control that failed; a page
   // without that region falls back to the blocklist notice.
-  function announceSaveFailed(sectionNotice) {
+  function announceSaveFailed(sectionNotice, reason) {
     const region = (sectionNotice && el(sectionNotice)) ||
       el("blocklistNotice") || el("customAltNotice") || el("scheduleStatus");
 
     if (region) {
-      region.textContent = tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
+      // notConfirmed: the write started and may still finish.
+      region.textContent = reason === "notConfirmed"
+        ? tOr("saveNotConfirmed", "That change wasn't confirmed. Check your list before trying again.")
+        : tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
     }
   }
 
@@ -92,15 +95,36 @@
     }
   }
 
+  // Through the worker, so the write is ordered with its own and the wait is
+  // bounded. Written directly only when no worker takes the request.
+  async function store(partial) {
+    let reply = null;
+
+    try {
+      reply = await chrome.runtime.sendMessage({ type: "setSettings", settings: partial });
+    } catch (error) {
+      // No worker to ask.
+    }
+
+    if (reply && reply.ok === false) {
+      throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
+    }
+
+    if (!(reply && Array.isArray(reply.saved))) {
+      await chrome.storage.local.set(partial);
+    }
+  }
+
   // Resolves true when the write landed. A rejected write (quota, a closing
   // profile) reloads what storage really holds, announces the failure and
   // resolves false; every caller re-renders from `settings` afterwards, so the
   // control cannot keep showing a value storage does not hold.
+  let saveFailure; // the last failed save's reason
   async function save(partial, sectionNotice) {
     clearSaveNotice(sectionNotice);
 
     try {
-      await chrome.storage.local.set(partial);
+      await store(partial);
     } catch (error) {
       console.error("FitShield: could not save settings", error);
 
@@ -110,7 +134,8 @@
         console.error("FitShield: could not reload settings", loadError);
       }
 
-      announceSaveFailed(sectionNotice);
+      saveFailure = error.reason;
+      announceSaveFailed(sectionNotice, saveFailure);
       return false;
     }
 
@@ -290,7 +315,7 @@
 
     // The render has just written the summary into the same live region.
     if (!saved) {
-      announceSaveFailed("scheduleStatus");
+      announceSaveFailed("scheduleStatus", saveFailure);
     }
   }
 
@@ -309,9 +334,8 @@
   // `build(stored)` returns the schedule to write, or null for "nothing to do".
   //
   // Two tabs committing at the very same instant can still interleave between
-  // the read and the write (storage.local has no compare-and-set), but the
-  // window is the few milliseconds of one get plus one set, not the time since
-  // the tab was drawn, so it is not routed through the worker.
+  // the read and the write, but the window is the few milliseconds of one get
+  // plus one save, not the time since the tab was drawn.
   let scheduleQueue = Promise.resolve();
 
   function editSchedule(build, failure) {
