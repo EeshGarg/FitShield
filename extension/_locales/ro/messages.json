@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Elimină $1 din accesul rapid"
   },
+  "quickAccessLimitReached": {
+    "message": "Blocarea este activă, dar accesul rapid conține deja $1 de comenzi rapide, așa că nu a fost fixată. Elimină o comandă rapidă pentru a face loc."
+  },
   "themeHeading": {
     "message": "Temă"
   },

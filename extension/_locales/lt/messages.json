@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Pašalinti $1 iš greitosios prieigos"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokavimas įjungtas, bet greitoje prieigoje jau yra $1 nuorodų, todėl jis neprisegtas. Pašalinkite nuorodą, kad atlaisvintumėte vietos."
+  },
   "themeHeading": {
     "message": "Tema"
   },

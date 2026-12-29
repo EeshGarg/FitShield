@@ -263,6 +263,9 @@
   "mbChipRemoveAria": {
     "message": "Fjern $1 fra hurtigtilgang"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokkeringen er på, men hurtigtilgangen har allerede $1 snarveier, så den ble ikke festet. Fjern en snarvei for å få plass."
+  },
   "themeHeading": {
     "message": "Tema"
   },

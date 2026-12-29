@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Ukloni $1 iz brzog pristupa"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokiranje je uključeno, ali brzi pristup već sadrži $1 prečaca, pa nije prikvačeno. Uklonite neki prečac da biste oslobodili mjesto."
+  },
   "themeHeading": {
     "message": "Tema"
   },

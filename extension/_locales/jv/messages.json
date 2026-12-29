@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "Copot $1 saka akses cepet"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokiran urip, nanging akses cepet wis ngemot $1 trabasan, mula ora disematake. Busak siji trabasan supaya ana panggonan."
+  },
   "themeHeading": {
     "message": "Tema"
   },

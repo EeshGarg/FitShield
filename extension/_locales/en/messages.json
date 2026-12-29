@@ -675,6 +675,10 @@
     "message": "Remove $1 from quick access",
     "description": "$1 is a country or category label."
   },
+  "quickAccessLimitReached": {
+    "message": "The block is on, but quick access already holds $1 shortcuts, so it wasn't pinned. Remove a shortcut to make room.",
+    "description": "Settings, country & category blocking: a block was turned on but not pinned because quick access is full ($1 = 100)."
+  },
   "themeHeading": {
     "message": "Theme"
   },

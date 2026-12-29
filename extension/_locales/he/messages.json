@@ -530,6 +530,9 @@
   "mbChipRemoveAria": {
     "message": "הסר את $1 מגישה מהירה"
   },
+  "quickAccessLimitReached": {
+    "message": "החסימה פעילה, אבל בגישה המהירה כבר יש $1 קיצורי דרך, ולכן היא לא הוצמדה. הסר קיצור דרך כדי לפנות מקום."
+  },
   "themeHeading": {
     "message": "נושא"
   },

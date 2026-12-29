@@ -332,6 +332,9 @@
   "mbChipRemoveAria": {
     "message": "从快速访问中移除 $1"
   },
+  "quickAccessLimitReached": {
+    "message": "屏蔽已开启，但快速访问中已有 $1 个快捷方式，因此未能固定。请移除一个快捷方式以腾出空间。"
+  },
   "themeHeading": {
     "message": "主题"
   },

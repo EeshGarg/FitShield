@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Noņemt $1 no ātrās piekļuves"
   },
+  "quickAccessLimitReached": {
+    "message": "Bloķēšana ir ieslēgta, taču ātrajā piekļuvē jau ir $1 saīsnes, tāpēc tā netika piesprausta. Noņemiet kādu saīsni, lai atbrīvotu vietu."
+  },
   "themeHeading": {
     "message": "Motīvs"
   },

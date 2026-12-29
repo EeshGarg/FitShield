@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Verwyder $1 uit vinnige toegang"
   },
+  "quickAccessLimitReached": {
+    "message": "Die blok is aan, maar vinnige toegang hou reeds $1 kortpaaie, daarom is dit nie vasgespeld nie. Verwyder ’n kortpad om plek te maak."
+  },
   "themeHeading": {
     "message": "Tema"
   },

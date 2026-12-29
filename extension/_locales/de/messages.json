@@ -563,6 +563,9 @@
   "mbChipRemoveAria": {
     "message": "$1 aus dem Schnellzugriff entfernen"
   },
+  "quickAccessLimitReached": {
+    "message": "Die Blockierung ist aktiv, aber der Schnellzugriff enthält bereits $1 Verknüpfungen, daher wurde sie nicht angeheftet. Entferne eine Verknüpfung, um Platz zu schaffen."
+  },
   "themeHeading": {
     "message": "Design"
   },

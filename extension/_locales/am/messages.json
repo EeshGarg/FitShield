@@ -539,6 +539,9 @@
   "mbChipRemoveAria": {
     "message": "$1 ከፈጣን መዳረሻ ያስወግዱ"
   },
+  "quickAccessLimitReached": {
+    "message": "እገዳው በርቷል፣ ነገር ግን ፈጣን መዳረሻ አስቀድሞ $1 አቋራጮችን ስለያዘ አልተሰካም። ቦታ ለማስለቀቅ አንድ አቋራጭ ያስወግዱ።"
+  },
   "resetThemeButton": {
     "message": "ገጽታን ዳግም አስጀምር"
   },

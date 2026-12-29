@@ -332,6 +332,9 @@
   "mbChipRemoveAria": {
     "message": "Quitar $1 del acceso rápido"
   },
+  "quickAccessLimitReached": {
+    "message": "El bloqueo está activado, pero el acceso rápido ya tiene $1 atajos, así que no se ha fijado. Quita un atajo para hacer sitio."
+  },
   "themeHeading": {
     "message": "Tema"
   },
