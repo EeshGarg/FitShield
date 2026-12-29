@@ -151,7 +151,11 @@ test("hot shipped files stay inside their per-file byte budgets", () => {
 // customSitePublicSuffix) translated in all 83 locales (830 entries) plus 28 restored
 // translations; shipped catalogs grew about 145,000 bytes (+6.8%) over main and no
 // description or android* key is stored in non-en locales. Measured 2,264,165 total -> +9.5%.
-const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 2480000, count: 90 };
+// 2026-12-29: 2,293,320 (1.0.1) -> 2,497,737 (+8.9%): 14 new keys translated in all 83 locales
+// (backupErrorTooLargeAfterMerge, diagReason*, import/host-access notices, saveNotConfirmed,
+// importNotCarriedSites/Limit); no duplicate messages found; descriptions already stripped from
+// the package.
+const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 2740000, count: 90 };
 
 test("locale files stay inside their size budget", () => {
   const locales = packages.chrome.filter((f) => /^_locales\/[^/]+\/messages\.json$/.test(f.rel));
