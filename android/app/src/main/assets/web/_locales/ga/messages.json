@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Bain $1 den rochtain thapa"
   },
+  "quickAccessLimitReached": {
+    "message": "Tá an bhlocáil ar siúl, ach tá $1 aicearra sa rochtain thapa cheana féin, mar sin níor pionnáladh é. Bain aicearra chun spás a dhéanamh."
+  },
   "themeHeading": {
     "message": "Téama"
   },

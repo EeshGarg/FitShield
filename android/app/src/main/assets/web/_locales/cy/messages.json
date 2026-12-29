@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Tynnu $1 o fynediad cyflym"
   },
+  "quickAccessLimitReached": {
+    "message": "Mae'r rhwystr ymlaen, ond mae mynediad cyflym eisoes yn dal $1 llwybr byr, felly ni chafodd ei binio. Tynnwch lwybr byr i wneud lle."
+  },
   "themeHeading": {
     "message": "Thema"
   },

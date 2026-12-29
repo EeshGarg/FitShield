@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Hiq $1 nga qasja e shpejtë"
   },
+  "quickAccessLimitReached": {
+    "message": "Bllokimi është aktiv, por qasja e shpejtë ka tashmë $1 shkurtore, prandaj nuk u fiksua. Hiqni një shkurtore për të liruar vend."
+  },
   "themeHeading": {
     "message": "Tema"
   },

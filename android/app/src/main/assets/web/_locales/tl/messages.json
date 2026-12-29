@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "Alisin ang $1 mula sa mabilis na pag-access"
   },
+  "quickAccessLimitReached": {
+    "message": "Naka-on ang block, pero may $1 shortcut na ang mabilis na pag-access, kaya hindi ito na-pin. Mag-alis ng shortcut para magkaroon ng puwang."
+  },
   "themeHeading": {
     "message": "Tema"
   },

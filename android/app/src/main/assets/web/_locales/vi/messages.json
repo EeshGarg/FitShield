@@ -530,6 +530,9 @@
   "mbChipRemoveAria": {
     "message": "Xóa $1 khỏi quyền truy cập nhanh"
   },
+  "quickAccessLimitReached": {
+    "message": "Đã bật chặn, nhưng truy cập nhanh đã có $1 lối tắt nên mục này không được ghim. Hãy xóa một lối tắt để có chỗ trống."
+  },
   "themeHeading": {
     "message": "chủ đề"
   },

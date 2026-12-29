@@ -332,6 +332,9 @@
   "mbChipRemoveAria": {
     "message": "$1 をクイックアクセスから削除"
   },
+  "quickAccessLimitReached": {
+    "message": "ブロックはオンですが、クイックアクセスにはすでに $1 件のショートカットがあるため、ピン留めされませんでした。空きを作るにはショートカットを削除してください。"
+  },
   "themeHeading": {
     "message": "テーマ"
   },

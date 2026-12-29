@@ -266,6 +266,9 @@
   "mbChipRemoveAria": {
     "message": "Elimina $1 de l'accés ràpid"
   },
+  "quickAccessLimitReached": {
+    "message": "El bloqueig està activat, però l’accés ràpid ja té $1 dreceres, així que no s’ha fixat. Elimina una drecera per fer lloc."
+  },
   "themeHeading": {
     "message": "Tema"
   },

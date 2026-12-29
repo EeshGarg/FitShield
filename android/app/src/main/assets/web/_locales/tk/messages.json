@@ -530,6 +530,9 @@
   "mbChipRemoveAria": {
     "message": "$1 çalt girişden aýyryň"
   },
+  "quickAccessLimitReached": {
+    "message": "Petikleme açyk, ýöne çalt girişde eýýäm $1 ýorgütli ýol bar, şonuň üçin ol berkidilmedi. Ýer açmak üçin bir ýorgütli ýoly aýyryň."
+  },
   "themeHeading": {
     "message": "Mowzuk"
   },

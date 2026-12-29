@@ -263,6 +263,9 @@
   "mbChipRemoveAria": {
     "message": "Neħħi $1 mill-aċċess rapidu"
   },
+  "quickAccessLimitReached": {
+    "message": "Il-blokk huwa mixgħul, iżda l-aċċess rapidu diġà fih $1 shortcut, għalhekk ma twaħħalx. Neħħi shortcut biex tagħmel il-wisa'."
+  },
   "themeHeading": {
     "message": "Tema"
   },

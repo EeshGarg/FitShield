@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "د چټک لاسرسي څخه $1 لرې کړئ"
   },
+  "quickAccessLimitReached": {
+    "message": "بلاک فعال دی، خو په چټک لاسرسي کې لا دمخه $1 لنډلارې شته، نو پن نه شو. د ځای جوړولو لپاره یوه لنډلار لرې کړئ."
+  },
   "themeHeading": {
     "message": "موضوع"
   },

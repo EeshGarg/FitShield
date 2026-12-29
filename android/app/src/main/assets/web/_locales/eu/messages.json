@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Kendu $1 sarbide azkarretik"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokeoa aktibatuta dago, baina sarbide azkarrak $1 lasterbide ditu dagoeneko, beraz ez da ainguratu. Kendu lasterbide bat lekua egiteko."
+  },
   "themeHeading": {
     "message": "Gaia"
   },

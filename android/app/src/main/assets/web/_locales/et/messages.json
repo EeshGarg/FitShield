@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Eemalda $1 kiirpääsust"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokeering on sees, kuid kiirjuurdepääsus on juba $1 otseteed, seega seda ei kinnitatud. Ruumi tegemiseks eemaldage mõni otsetee."
+  },
   "themeHeading": {
     "message": "Teema"
   },

@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "Alih keluar $1 daripada akses pantas"
   },
+  "quickAccessLimitReached": {
+    "message": "Sekatan dihidupkan, tetapi akses cepat sudah mengandungi $1 pintasan, jadi ia tidak disemat. Alih keluar satu pintasan untuk memberi ruang."
+  },
   "themeHeading": {
     "message": "Tema"
   },

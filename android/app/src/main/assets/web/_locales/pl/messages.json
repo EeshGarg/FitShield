@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Usuń $1 z szybkiego dostępu"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokada jest włączona, ale w szybkim dostępie jest już $1 skrótów, więc nie została przypięta. Usuń któryś skrót, aby zrobić miejsce."
+  },
   "themeHeading": {
     "message": "Motyw"
   },

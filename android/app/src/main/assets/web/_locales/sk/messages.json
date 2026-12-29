@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Odstrániť $1 z rýchleho prístupu"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokovanie je zapnuté, ale v rýchlom prístupe je už $1 skratiek, takže nebolo pripnuté. Uvoľnite miesto odstránením niektorej skratky."
+  },
   "themeHeading": {
     "message": "Téma"
   },

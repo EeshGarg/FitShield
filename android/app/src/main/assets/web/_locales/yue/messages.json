@@ -329,6 +329,9 @@
   "mbChipRemoveAria": {
     "message": "從快速存取移除 $1"
   },
+  "quickAccessLimitReached": {
+    "message": "封鎖已開啟，但快速存取已經有 $1 個捷徑，所以冇釘選到。請移除一個捷徑騰出空位。"
+  },
   "themeHeading": {
     "message": "主題"
   },

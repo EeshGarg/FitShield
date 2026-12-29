@@ -332,6 +332,9 @@
   "mbChipRemoveAria": {
     "message": "Supprimer $1 de l’accès rapide"
   },
+  "quickAccessLimitReached": {
+    "message": "Le blocage est activé, mais l’accès rapide contient déjà $1 raccourcis, il n’a donc pas été épinglé. Supprimez un raccourci pour faire de la place."
+  },
   "themeHeading": {
     "message": "Thème"
   },

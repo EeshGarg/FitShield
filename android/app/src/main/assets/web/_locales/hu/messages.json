@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "$1 eltávolítása a gyorselérésből"
   },
+  "quickAccessLimitReached": {
+    "message": "A blokkolás be van kapcsolva, de a gyors hozzáférésben már $1 parancsikon van, ezért nem lett kitűzve. Helyfelszabadításhoz távolítson el egy parancsikont."
+  },
   "themeHeading": {
     "message": "Téma"
   },

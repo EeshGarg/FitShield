@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Fjern $1 fra hurtig adgang"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokeringen er slået til, men hurtig adgang har allerede $1 genveje, så den blev ikke fastgjort. Fjern en genvej for at gøre plads."
+  },
   "themeHeading": {
     "message": "Tema"
   },

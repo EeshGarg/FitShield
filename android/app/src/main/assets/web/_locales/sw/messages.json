@@ -539,6 +539,9 @@
   "mbChipRemoveAria": {
     "message": "Ondoa $1 kutoka kwa ufikiaji wa haraka"
   },
+  "quickAccessLimitReached": {
+    "message": "Kizuizi kimewashwa, lakini ufikiaji wa haraka tayari una njia za mkato $1, kwa hivyo hakikubandikwa. Ondoa njia moja ya mkato ili kupata nafasi."
+  },
   "systemThemeHint": {
     "message": "Upendeleo wa kifaa au hali isiyobadilika."
   },

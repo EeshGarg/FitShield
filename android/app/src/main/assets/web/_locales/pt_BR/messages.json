@@ -542,6 +542,9 @@
   "mbChipRemoveAria": {
     "message": "Remover $1 do acesso rápido"
   },
+  "quickAccessLimitReached": {
+    "message": "O bloqueio está ativado, mas o acesso rápido já tem $1 atalhos, então não foi fixado. Remova um atalho para liberar espaço."
+  },
   "systemThemeHint": {
     "message": "Preferência de dispositivo ou modo fixo."
   },

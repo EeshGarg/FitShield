@@ -263,6 +263,9 @@
   "mbChipRemoveAria": {
     "message": "$1 verwijderen uit snelle toegang"
   },
+  "quickAccessLimitReached": {
+    "message": "De blokkade staat aan, maar snelle toegang bevat al $1 snelkoppelingen, dus is deze niet vastgezet. Verwijder een snelkoppeling om ruimte te maken."
+  },
   "themeHeading": {
     "message": "Thema"
   },

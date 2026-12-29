@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Poista $1 pikakäytöstä"
   },
+  "quickAccessLimitReached": {
+    "message": "Esto on päällä, mutta pikakäytössä on jo $1 pikakuvaketta, joten sitä ei kiinnitetty. Tee tilaa poistamalla pikakuvake."
+  },
   "themeHeading": {
     "message": "Teema"
   },

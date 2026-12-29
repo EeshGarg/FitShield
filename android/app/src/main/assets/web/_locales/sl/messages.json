@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Odstrani $1 iz hitrega dostopa"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokada je vklopljena, a hitri dostop že vsebuje $1 bližnjic, zato ni bila pripeta. Odstranite bližnjico, da naredite prostor."
+  },
   "themeHeading": {
     "message": "Tema"
   },

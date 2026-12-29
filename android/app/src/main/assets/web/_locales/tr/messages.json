@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "$1 öğesini hızlı erişimden kaldır"
   },
+  "quickAccessLimitReached": {
+    "message": "Engel açık, ancak hızlı erişimde zaten $1 kısayol var, bu yüzden sabitlenmedi. Yer açmak için bir kısayolu kaldırın."
+  },
   "themeHeading": {
     "message": "Tema"
   },

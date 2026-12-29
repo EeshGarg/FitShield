@@ -530,6 +530,9 @@
   "mbChipRemoveAria": {
     "message": "$1-ni tezkor kirishdan olib tashlang"
   },
+  "quickAccessLimitReached": {
+    "message": "Bloklash yoqilgan, lekin tez kirishda allaqachon $1 ta yorliq bor, shuning uchun u mahkamlanmadi. Joy ochish uchun bitta yorliqni olib tashlang."
+  },
   "themeHeading": {
     "message": "Mavzu"
   },

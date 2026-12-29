@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "Hapus $1 dari akses cepat"
   },
+  "quickAccessLimitReached": {
+    "message": "Pemblokiran aktif, tetapi akses cepat sudah berisi $1 pintasan, jadi tidak disematkan. Hapus satu pintasan untuk memberi ruang."
+  },
   "themeHeading": {
     "message": "Tema"
   },

@@ -269,6 +269,9 @@
   "mbChipRemoveAria": {
     "message": "Fjarlægja $1 úr flýtiaðgangi"
   },
+  "quickAccessLimitReached": {
+    "message": "Lokunin er virk, en fljótur aðgangur geymir þegar $1 flýtileiðir, svo hún var ekki fest. Fjarlægðu flýtileið til að búa til pláss."
+  },
   "themeHeading": {
     "message": "Þema"
   },

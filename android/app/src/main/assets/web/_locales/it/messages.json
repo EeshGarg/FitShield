@@ -263,6 +263,9 @@
   "mbChipRemoveAria": {
     "message": "Rimuovi $1 dall'accesso rapido"
   },
+  "quickAccessLimitReached": {
+    "message": "Il blocco è attivo, ma l’accesso rapido contiene già $1 scorciatoie, quindi non è stato fissato. Rimuovi una scorciatoia per fare spazio."
+  },
   "themeHeading": {
     "message": "Tema"
   },
