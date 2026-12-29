@@ -32,12 +32,6 @@ const ALT_FALLBACK = "Custom alternatives from this file that were saved but are
 const altText = (n) => (EN.importNotCarriedAlternatives?.message || ALT_FALLBACK).replace("$1", String(n));
 const alternatives = (n) => Array.from({ length: n }, (_, i) => ({ title: `Meal ${i}`, steps: ["Cook it."] }));
 
-// Reports the parked alternatives the way the engine will, until backup.js does itself.
-const reportAlternatives = (list, settings) =>
-  settings.legacy?.customAlternatives?.length && !list.includes("legacy.customAlternatives")
-    ? [...list, "legacy.customAlternatives"]
-    : list;
-
 const sites = (n) => Array.from({ length: n }, (_, i) => `s${i}.com`);
 const file = (settings) => JSON.stringify({ _type: "fitshield-settings-backup", schema: 2, settings });
 const CASES = [
@@ -50,9 +44,6 @@ async function settingsImport(settings) {
   const doc = renderSettings({ enabled: true, timerSeconds: 45, uiLanguage: "en" }, undefined);
   await waitFor(() => doc.getById("importSettingsInput"));
   await new Promise((r) => setTimeout(r, 300));
-  const backup = vm.runInContext("FitShieldBackup", vm.createContext(doc.globals));
-  const listed = backup.notCarried;
-  backup.notCarried = (parsed) => reportAlternatives(listed(parsed), parsed);
   const fire = (id, type) => Promise.all((doc.getById(id)._listeners[type] || []).map((fn) => fn({ preventDefault() {} })));
   const text = file(settings);
   doc.getById("importSettingsInput").files = [{ size: text.length, text: async () => text }];
@@ -96,13 +87,6 @@ async function welcomeImport(settings) {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
   for (const f of ["blocklist-records.js", "fitshield-core.js", "backup.js", "welcome.js"]) vm.runInContext(read(f), sandbox, { filename: f });
-  const backup = vm.runInContext("FitShieldBackup", sandbox);
-  const detailed = backup.importFromTextDetailed;
-  backup.importFromTextDetailed = async (plain) => {
-    const result = await detailed(plain);
-    const parsed = backup.normalizeImported(backup.parseBackup(plain));
-    return { ...result, notCarried: reportAlternatives(result.notCarried, parsed) };
-  };
   const text = file(settings);
   const input = document.getElementById("importInput");
   input.files = [{ size: text.length, text: async () => text }];
@@ -241,3 +225,33 @@ test("android: several left-out names share one sentence, beside the specific on
   );
   assert.equal(await androidImport({ notCarried: [null, 5, ""] }), "");
 });
+
+// Entries dropped from a list the import still writes (FitShieldBackup.trimmed).
+const CUT = { alternativeFavorites: ["mine", true] };
+const TRIMMED_CASES = [
+  ["a trimmed list", CUT, [PARTIAL]],
+  ["two trimmed lists", { ...CUT, enabledCountries: ["us", true] }, [PARTIAL]],
+  ["a trimmed list, theme and a damaged key", { ...CUT, theme: "ocean", enabled: "yes" }, [DAMAGED, PARTIAL]],
+  ["a trimmed list and theme", { ...CUT, theme: "ocean" }, [THEME, PARTIAL]],
+  [
+    "a trimmed list, parked sites and alternatives",
+    { ...CUT, customSites: sites(507), customAlternatives: alternatives(63) },
+    [PARTIAL, sitesText(7), LIMIT, altText(3)]
+  ]
+];
+
+for (const [name, run] of [["settings", settingsImport], ["welcome", welcomeImport]]) {
+  for (const [label, settings, expected] of TRIMMED_CASES) {
+    test(`${name}: ${label} says entries were left out, once`, async () => {
+      const note = await run(settings);
+      assert.ok(note.endsWith(expected.join(" ")), note);
+      assert.equal(note.split(PARTIAL).length, 2, note);
+      assert.equal(note.includes(DAMAGED), expected.includes(DAMAGED), note);
+    });
+  }
+
+  test(`${name}: a clean list is not called trimmed`, async () => {
+    const note = await run({ alternativeFavorites: ["mine"] });
+    assert.ok(!note.includes(PARTIAL), note);
+  });
+}

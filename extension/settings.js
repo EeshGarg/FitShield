@@ -1911,6 +1911,13 @@ function customSitesOverLimit(settings) {
   return usable.size > FitShieldCore.MAX_CUSTOM_SITES;
 }
 
+/** The extra sentence, with its leading space, when a setting was written with entries dropped. */
+function trimmedNote(settings) {
+  return FitShieldBackup.trimmed(settings).length
+    ? ` ${tOr("importNotCarriedEntries", "Some entries in this file weren't carried over.")}`
+    : "";
+}
+
 /** The extra sentences, with their leading space, for what the import saved but does not use. */
 function parkedNote(settings) {
   return parkedSitesNote(settings) + parkedAlternativesNote(settings);
@@ -1977,7 +1984,7 @@ async function finishImport(text, passphrase, cancelled) {
   }
 
   const restored = await FitShieldBackup.applyImport(settings);
-  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)) + parkedNote(settings));
+  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)) + trimmedNote(settings) + parkedNote(settings));
   setTimeout(() => window.location.reload(), 900);
 }
 

@@ -428,7 +428,7 @@ async function runImport(text, passphrase, cancelled) {
     importNotice.textContent = say("importNothingRestored", "Nothing in this file could be restored, so your current settings were not changed.");
     return;
   }
-  const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(plain);
+  const { count, notCarried, trimmed = [] } = await FitShieldBackup.importFromTextDetailed(plain);
   // `theme` is Android's text form; the `legacy.` keys mean entries were saved but are
   // not used; any other key held a value of the wrong kind.
   const notes = [t("importSuccessNotice", [String(count)])];
@@ -437,6 +437,9 @@ async function runImport(text, passphrase, cancelled) {
     notes.push(others.every((key) => key === "theme" || key === "themeColors")
       ? say("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")
       : say("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those."));
+  }
+  if (trimmed.length) {
+    notes.push(say("importNotCarriedEntries", "Some entries in this file weren't carried over."));
   }
   if (notCarried.includes("legacy.customSites")) {
     // `settings` is the same validated file that was just imported.
