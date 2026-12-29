@@ -878,6 +878,9 @@
   "importNotCarriedAlternatives": {
     "message": "Egne alternativer fra denne fil, der blev gemt, men ikke vises: $1. FitShield viser højst 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Nogle poster i denne fil blev ikke overført."
+  },
   "importNothingRestored": {
     "message": "Intet i denne fil kunne gendannes, så dine nuværende indstillinger blev ikke ændret."
   },

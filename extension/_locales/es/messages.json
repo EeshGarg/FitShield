@@ -950,6 +950,9 @@
   "importNotCarriedAlternatives": {
     "message": "Alternativas personalizadas de este archivo guardadas pero no mostradas: $1. FitShield muestra como máximo 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Algunas entradas de este archivo no se han trasladado."
+  },
   "importNothingRestored": {
     "message": "No se ha podido restaurar nada de este archivo, así que no se han cambiado tus ajustes actuales."
   },

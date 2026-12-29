@@ -1094,6 +1094,9 @@
   "importNotCarriedAlternatives": {
     "message": "$1 alternatif kustom saka berkas iki wis disimpen nanging ora ditampilake. FitShield nampilake paling akeh 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Sawetara entri ing berkas iki ora digawa."
+  },
   "importNothingRestored": {
     "message": "Ora ana sing bisa dipulihake saka berkas iki, mula setelan sampeyan sing saiki ora diowahi."
   },

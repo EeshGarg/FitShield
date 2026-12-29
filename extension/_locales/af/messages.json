@@ -875,6 +875,9 @@
   "importNotCarriedAlternatives": {
     "message": "Eie alternatiewe uit hierdie lêer wat gestoor is maar nie gewys word nie: $1. FitShield wys hoogstens 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Sommige inskrywings in hierdie lêer is nie oorgedra nie."
+  },
   "importNothingRestored": {
     "message": "Niks in hierdie lêer kon herstel word nie, daarom is jou huidige instellings nie verander nie."
   },

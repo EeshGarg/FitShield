@@ -1112,6 +1112,9 @@
   "importNotCarriedAlternatives": {
     "message": "Bu faýldan ýatda saklanan, ýöne görkezilmeýän ýörite alternatiwalar: $1. FitShield iň köp 60 sanysyny görkezýär."
   },
+  "importNotCarriedEntries": {
+    "message": "Bu faýldaky käbir ýazgylar geçirilmedi."
+  },
   "importNothingRestored": {
     "message": "Bu faýldan hiç zat dikeldilip bilinmedi, şonuň üçin häzirki sazlamalaryňyz üýtgedilmedi."
   },

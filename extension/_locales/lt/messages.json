@@ -875,6 +875,9 @@
   "importNotCarriedAlternatives": {
     "message": "Išsaugotos, bet nerodomos pasirinktinės alternatyvos iš šio failo: $1. „FitShield“ rodo daugiausia 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Kai kurie šio failo įrašai nebuvo perkelti."
+  },
   "importNothingRestored": {
     "message": "Iš šio failo nepavyko nieko atkurti, todėl dabartiniai jūsų nustatymai nepakeisti."
   },

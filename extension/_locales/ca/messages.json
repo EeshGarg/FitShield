@@ -875,6 +875,9 @@
   "importNotCarriedAlternatives": {
     "message": "Alternatives personalitzades d’aquest fitxer desades però no mostrades: $1. El FitShield en mostra com a màxim 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Algunes entrades d’aquest fitxer no s’han transferit."
+  },
   "importNothingRestored": {
     "message": "No s’ha pogut restaurar res d’aquest fitxer, així que la configuració actual no s’ha canviat."
   },

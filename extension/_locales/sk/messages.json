@@ -878,6 +878,9 @@
   "importNotCarriedAlternatives": {
     "message": "Vlastné alternatívy z tohto súboru, ktoré boli uložené, ale nezobrazujú sa: $1. FitShield zobrazuje najviac 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Niektoré položky z tohto súboru sa nepreniesli."
+  },
   "importNothingRestored": {
     "message": "Z tohto súboru sa nepodarilo nič obnoviť, preto sa vaše súčasné nastavenia nezmenili."
   },

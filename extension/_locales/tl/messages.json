@@ -1124,6 +1124,9 @@
   "importNotCarriedAlternatives": {
     "message": "Mga custom na alternatibo mula sa file na ito na na-save pero hindi ipinapakita: $1. Hanggang 60 lang ang ipinapakita ng FitShield."
   },
+  "importNotCarriedEntries": {
+    "message": "Hindi nailipat ang ilang entry sa file na ito."
+  },
   "importNothingRestored": {
     "message": "Walang maibalik mula sa file na ito, kaya hindi binago ang kasalukuyan mong mga setting."
   },

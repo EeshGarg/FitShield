@@ -1136,6 +1136,9 @@
   "importNotCarriedAlternatives": {
     "message": "חלופות מותאמות מהקובץ הזה שנשמרו אך אינן מוצגות: $1. FitShield מציג לכל היותר 60."
   },
+  "importNotCarriedEntries": {
+    "message": "חלק מהרשומות בקובץ הזה לא הועברו."
+  },
   "importNothingRestored": {
     "message": "לא ניתן היה לשחזר דבר מהקובץ הזה, ולכן ההגדרות הנוכחיות שלך לא שונו."
   },

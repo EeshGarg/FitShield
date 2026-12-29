@@ -426,7 +426,7 @@
     "message": "Je kunt de kleuren later in Instellingen verfijnen."
   },
   "welcomeImportBody": {
-    "message": "Kom je van een ander apparaat? Importeer een FitShield-instellingenbestand om alles over te zetten. Anders ga je gewoon verder."
+    "message": "Kom je van een ander apparaat? Importeer een FitShield-instellingenbestand om alles mee te nemen. Anders ga je gewoon verder."
   },
   "welcomeImportButton": {
     "message": "Instellingenbestand importeren"
@@ -871,6 +871,9 @@
   },
   "importNotCarriedAlternatives": {
     "message": "Eigen alternatieven uit dit bestand die zijn opgeslagen maar niet worden getoond: $1. FitShield toont er maximaal 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Sommige items in dit bestand zijn niet overgenomen."
   },
   "importNothingRestored": {
     "message": "Er kon niets uit dit bestand worden hersteld, dus je huidige instellingen zijn niet gewijzigd."

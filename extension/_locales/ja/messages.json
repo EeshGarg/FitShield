@@ -956,6 +956,9 @@
   "importNotCarriedAlternatives": {
     "message": "このファイルのカスタム代替案のうち $1 件は保存されましたが、表示されません。FitShield が表示するのは最大 60 件です。"
   },
+  "importNotCarriedEntries": {
+    "message": "このファイルの一部の項目は引き継がれませんでした。"
+  },
   "importNothingRestored": {
     "message": "このファイルからは何も復元できなかったため、現在の設定は変更されていません。"
   },

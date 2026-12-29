@@ -959,6 +959,9 @@
   "importNotCarriedAlternatives": {
     "message": "此文件中有 $1 个自定义替代选项已保存但未显示。FitShield 最多显示 60 个。"
   },
+  "importNotCarriedEntries": {
+    "message": "此文件中的部分条目未带过来。"
+  },
   "importNothingRestored": {
     "message": "无法从此文件还原任何内容，因此您当前的设置未更改。"
   },

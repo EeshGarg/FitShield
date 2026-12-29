@@ -1088,6 +1088,9 @@
   "importNotCarriedAlternatives": {
     "message": "د دې فایل هغه دودیز بدیلونه چې خوندي شول خو نه ښودل کېږي: $1. FitShield تر ټولو ډېر 60 ښيي."
   },
+  "importNotCarriedEntries": {
+    "message": "د دې فایل ځینې داخلې ونه لیږدول شوې."
+  },
   "importNothingRestored": {
     "message": "له دې فایل څخه هېڅ شی بېرته رانه وړل شو، نو ستاسو اوسني تنظیمات بدل نه شول."
   },

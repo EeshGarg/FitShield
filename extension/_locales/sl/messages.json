@@ -878,6 +878,9 @@
   "importNotCarriedAlternatives": {
     "message": "Alternative po meri iz te datoteke, ki so shranjene, a niso prikazane: $1. FitShield prikaže največ 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Nekateri vnosi iz te datoteke niso bili preneseni."
+  },
   "importNothingRestored": {
     "message": "Iz te datoteke ni bilo mogoče ničesar obnoviti, zato vaše trenutne nastavitve niso bile spremenjene."
   },

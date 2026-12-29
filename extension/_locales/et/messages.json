@@ -875,6 +875,9 @@
   "importNotCarriedAlternatives": {
     "message": "Sellest failist salvestatud, kuid näitamata kohandatud alternatiive: $1. FitShield näitab kuni 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Mõnda selle faili kirjet ei võetud üle."
+  },
   "importNothingRestored": {
     "message": "Sellest failist ei õnnestunud midagi taastada, seega teie praeguseid seadeid ei muudetud."
   },

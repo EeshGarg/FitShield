@@ -1133,6 +1133,9 @@
   "importNotCarriedAlternatives": {
     "message": "$1 alternatif khusus dari file ini telah disimpan tetapi tidak ditampilkan. FitShield menampilkan paling banyak 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Beberapa entri dalam file ini tidak dibawa."
+  },
   "importNothingRestored": {
     "message": "Tidak ada yang dapat dipulihkan dari file ini, jadi pengaturan Anda saat ini tidak diubah."
   },

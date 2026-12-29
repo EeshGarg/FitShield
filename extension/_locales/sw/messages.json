@@ -1148,6 +1148,9 @@
   "importNotCarriedAlternatives": {
     "message": "Mbadala maalum kutoka kwenye faili hii iliyohifadhiwa lakini haionyeshwi: $1. FitShield huonyesha isiyozidi 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Baadhi ya maingizo katika faili hii hayakuhamishwa."
+  },
   "importNothingRestored": {
     "message": "Hakuna kitu katika faili hii kingeweza kurejeshwa, kwa hivyo mipangilio yako ya sasa haikubadilishwa."
   },

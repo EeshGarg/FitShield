@@ -1136,6 +1136,9 @@
   "importNotCarriedAlternatives": {
     "message": "આ ફાઇલમાંથી સાચવેલા પણ ન બતાવાતા કસ્ટમ વિકલ્પ: $1. FitShield વધુમાં વધુ 60 બતાવે છે."
   },
+  "importNotCarriedEntries": {
+    "message": "આ ફાઇલમાંની કેટલીક એન્ટ્રી ટ્રાન્સફર થઈ નથી."
+  },
   "importNothingRestored": {
     "message": "આ ફાઇલમાંથી કંઈ પુનઃસ્થાપિત કરી શકાયું નથી, તેથી તમારી હાલની સેટિંગ્સ બદલાઈ નથી."
   },

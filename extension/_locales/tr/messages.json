@@ -875,6 +875,9 @@
   "importNotCarriedAlternatives": {
     "message": "Bu dosyadaki $1 özel alternatif kaydedildi ancak gösterilmiyor. FitShield en fazla 60 tane gösterir."
   },
+  "importNotCarriedEntries": {
+    "message": "Bu dosyadaki bazı girdiler aktarılmadı."
+  },
   "importNothingRestored": {
     "message": "Bu dosyadan hiçbir şey geri yüklenemedi, bu yüzden mevcut ayarlarınız değiştirilmedi."
   },

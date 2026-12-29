@@ -1133,6 +1133,9 @@
   "importNotCarriedAlternatives": {
     "message": "جایگزین‌های سفارشی این فایل که ذخیره شدند اما نمایش داده نمی‌شوند: $1. FitShield حداکثر 60 مورد را نمایش می‌دهد."
   },
+  "importNotCarriedEntries": {
+    "message": "برخی از موارد این فایل منتقل نشدند."
+  },
   "importNothingRestored": {
     "message": "هیچ چیزی از این فایل بازیابی نشد، بنابراین تنظیمات فعلی شما تغییر نکرد."
   },

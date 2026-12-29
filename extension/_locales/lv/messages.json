@@ -875,6 +875,9 @@
   "importNotCarriedAlternatives": {
     "message": "Šī faila pielāgotās alternatīvas, kas saglabātas, bet netiek rādītas: $1. FitShield rāda ne vairāk kā 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Daži šī faila ieraksti netika pārnesti."
+  },
   "importNothingRestored": {
     "message": "No šī faila neko neizdevās atjaunot, tāpēc jūsu pašreizējie iestatījumi netika mainīti."
   },

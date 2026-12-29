@@ -878,6 +878,9 @@
   "importNotCarriedAlternatives": {
     "message": "Alternattivi personalizzati minn dan il-fajl li ġew salvati iżda mhumiex murija: $1. FitShield juri massimu ta' 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Xi entrati f'dan il-fajl ma nġarrewx."
+  },
   "importNothingRestored": {
     "message": "Xejn minn dan il-fajl ma seta' jiġi rrestawrat, għalhekk l-issettjar attwali tiegħek ma nbidilx."
   },

@@ -1139,6 +1139,9 @@
   "importNotCarriedAlternatives": {
     "message": "$1 lựa chọn thay thế tùy chỉnh trong tệp này đã được lưu nhưng không hiển thị. FitShield chỉ hiển thị tối đa 60."
   },
+  "importNotCarriedEntries": {
+    "message": "Một số mục trong tệp này không được chuyển sang."
+  },
   "importNothingRestored": {
     "message": "Không thể khôi phục gì từ tệp này, nên cài đặt hiện tại của bạn không bị thay đổi."
   },

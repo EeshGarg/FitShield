@@ -875,6 +875,9 @@
   "importNotCarriedAlternatives": {
     "message": "Fitxategi honetatik gorde diren baina erakusten ez diren alternatiba pertsonalizatuak: $1. FitShieldek gehienez 60 erakusten ditu."
   },
+  "importNotCarriedEntries": {
+    "message": "Fitxategi honetako sarrera batzuk ez dira eraman."
+  },
   "importNothingRestored": {
     "message": "Fitxategi honetatik ezin izan da ezer leheneratu, beraz zure oraingo ezarpenak ez dira aldatu."
   },
