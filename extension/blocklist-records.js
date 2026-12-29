@@ -250,11 +250,31 @@
   // have their own messages and are never writable here.
   const bool = (v) => (typeof v === "boolean" ? v : undefined);
   const finite = (v) => typeof v === "number" && Number.isFinite(v);
-  const strings = (max) => (v) =>
-    Array.isArray(v) && v.length <= max && v.every((s) => typeof s === "string" && s.length <= 300) ? v : undefined;
+  // One size bound for every list, the largest the core keeps: it only stops a
+  // runaway write. The core's smaller caps apply when a list is READ, as they did
+  // when the pages wrote directly; refusing here would lose the user's choice.
+  const MAX_LIST = 5000;
+  const strings = (v) =>
+    Array.isArray(v) && v.length <= MAX_LIST && v.every((s) => typeof s === "string") ? v : undefined;
   const object = (v) => !!v && typeof v === "object" && !Array.isArray(v);
   const time = (v) => (typeof v === "string" && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined);
-  const list = (normalize) => (v, core) => (strings(500)(v) ? normalize(core)(v) : undefined);
+  const list = (normalize) => (v, core) => (strings(v) ? normalize(core)(v) : undefined);
+
+  // The user's own values, exactly as picked: contrast is adjusted only when a
+  // page draws. A value that is neither a colour nor a layout number (it would
+  // reach a CSS property) is left out. Judged one at a time, so nothing is adjusted.
+  function theme(v, core) {
+    if (!object(v)) return undefined;
+    const usable = (key) => Object.prototype.hasOwnProperty.call(core.normalizeTheme({ [key]: v[key] }), key);
+    return Object.fromEntries(Object.keys(v).filter(usable).map((key) => [key, v[key]]));
+  }
+
+  // The core stops at its cap of usable entries; one more would be silently cut.
+  function alternatives(v, core) {
+    if (!Array.isArray(v) || v.length > MAX_LIST) return undefined;
+    const usable = v.filter((entry) => core.sanitizeCustomAlternative(entry).ok).length;
+    return usable <= core.CUSTOM_LIMITS.total ? core.normalizeCustomAlternatives(v) : undefined;
+  }
 
   const SETTING_RULES = {
     enabled: bool,
@@ -272,26 +292,25 @@
     deliverySitesEnabled: bool,
     fastFoodSitesEnabled: bool,
     customSitesEnabled: bool,
-    disabledDeliverySiteKeys: strings(5000),
-    disabledFastFoodSiteKeys: strings(5000),
-    enabledCountries: strings(500),
-    enabledCategories: strings(500),
-    quickAccessCountries: strings(100),
-    quickAccessCategories: strings(100),
+    disabledDeliverySiteKeys: strings,
+    disabledFastFoodSiteKeys: strings,
+    enabledCountries: strings,
+    enabledCategories: strings,
+    quickAccessCountries: strings,
+    quickAccessCategories: strings,
     dietPreference: (v, core) => (core.DIETS.includes(v) ? v : undefined),
-    avoidAllergens: strings(100),
+    avoidAllergens: strings,
     pantry: list((core) => core.normalizePantry),
     equipment: list((core) => core.normalizeEquipment),
-    customAlternatives: (v, core) =>
-      Array.isArray(v) && v.length <= core.CUSTOM_LIMITS.total ? core.normalizeCustomAlternatives(v) : undefined,
+    customAlternatives: alternatives,
     recapEnabled: bool,
     showEstimates: bool,
     mealStatsCustomized: bool,
-    currency: (v) => (typeof v === "string" && /^([A-Z]{3})?$/.test(v) ? v : undefined),
+    currency: (v) => (typeof v === "string" && /^([A-Za-z]{3})?$/.test(v) ? v : undefined),
     avgMealCost: (v) => (finite(v) && v >= 0 && v <= 1e9 ? v : undefined),
     themeMode: (v, core) => (core.normalizeThemeMode(v) === v ? v : undefined),
-    theme: (v, core) => (object(v) ? core.normalizeTheme(v) : undefined),
-    cardOrder: strings(100)
+    theme,
+    cardOrder: strings
   };
 
   // Keys the Settings reset buttons may remove: every setting above, plus the
