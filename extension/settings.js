@@ -881,6 +881,16 @@ async function loadBlocklist() {
 // English until localization adds a "saveFailedNotice" message (no locale key yet).
 const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
 
+// The worker's notConfirmed reply: the write started and may still finish, so
+// the page must not say nothing changed.
+const SAVE_NOT_CONFIRMED_NOTICE = "That change is not confirmed yet and may still finish. Showing what is stored.";
+
+// Re-render from storage first: rendering can replace the notice (a search).
+async function reportNotConfirmed() {
+  await loadBlocklist();
+  setRepeatableNotice(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE));
+}
+
 // A rejected write (quota, a closing profile) must not leave the control showing
 // a state storage does not hold: re-render from what is really stored and say so.
 async function saveSettings(partialState) {
@@ -1060,6 +1070,11 @@ async function savePassLimits(changed) {
     return;
   }
 
+  if (reply && reply.reason === "notConfirmed") {
+    await reportNotConfirmed();
+    return;
+  }
+
   // The worker did not take it: show what is really stored, not what was typed.
   await loadBlocklist();
 }
@@ -1231,6 +1246,8 @@ addCustomSiteButton.addEventListener("click", async () => {
         customSiteInput.value = "";
       }
       setNotice(t(reply.existed ? "alreadyOnBlocklist" : "addedToBlocklist", [domain]));
+    } else if (reply && reply.reason === "notConfirmed") {
+      await reportNotConfirmed();
     } else if (reply && reply.error === "limit") {
       const cap = String(core.MAX_CUSTOM_SITES);
       setNotice(tOr("customSitesLimitReached", `You've reached the limit of ${cap} custom sites. Remove one to add another.`, [cap]));
@@ -1271,6 +1288,11 @@ async function sendCustomSiteChange(pending) {
       renderBlocklist({ ...latestBlockState, customSites: reply.customSites });
     }
     return true;
+  }
+
+  if (reply && reply.reason === "notConfirmed") {
+    await reportNotConfirmed();
+    return false;
   }
 
   setNotice(tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."));

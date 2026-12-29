@@ -607,9 +607,11 @@ function ensureEndPassButton() {
     button.disabled = true;
 
     let ended = false;
+    let unconfirmed = false;
 
     try {
       const response = await chrome.runtime.sendMessage({ type: "revokeAllPasses" });
+      unconfirmed = Boolean(response && response.reason === "notConfirmed");
       ended = Boolean(response && response.ok);
     } catch (error) {
       console.error("Failed to end the temporary pass:", error);
@@ -620,7 +622,9 @@ function ensureEndPassButton() {
 
     if (!ended) {
       showQuickAddResult(
-        tOr("saveFailedNotice", SAVE_FAILED_NOTICE),
+        unconfirmed
+          ? tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE)
+          : tOr("saveFailedNotice", SAVE_FAILED_NOTICE),
         "error"
       );
     }
@@ -1090,9 +1094,11 @@ async function answerMadePrompt(button, send) {
   madePrompt.hidden = true;
   let saved = false;
   let failure = null;
+  let reason = null;
 
   try {
     const response = await send(id);
+    reason = response && response.reason;
     saved = Boolean(response && response.ok);
     failure = response && response.error;
   } catch (error) {
@@ -1106,7 +1112,7 @@ async function answerMadePrompt(button, send) {
 
   madePrompt.hidden = false;
   button.focus();
-  await reportSaveFailure(failure);
+  await reportSaveFailure(failure, reason);
 }
 
 if (markMadeButton) {
@@ -1336,16 +1342,25 @@ async function renderUnreachable() {
 // English until localization adds a "saveFailedNotice" message (no locale key yet).
 const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
 
+// The worker's notConfirmed reply: the write started and may still finish, so
+// the page must not say nothing changed.
+const SAVE_NOT_CONFIRMED_NOTICE = "That change is not confirmed yet and may still finish. Showing what is stored.";
+
 // A rejected write must not leave a control showing a state storage does not
 // hold: re-render from what is stored and say so in the existing live region.
-async function reportSaveFailure(error) {
+async function reportSaveFailure(error, reason) {
   console.error("Failed to save settings:", error);
   try {
     await loadState();
   } catch (reloadError) {
     // The worker is unreachable; the next tick repaints from the last state.
   }
-  showQuickAddResult(tOr("saveFailedNotice", SAVE_FAILED_NOTICE), "error");
+  showQuickAddResult(
+    reason === "notConfirmed"
+      ? tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE)
+      : tOr("saveFailedNotice", SAVE_FAILED_NOTICE),
+    "error"
+  );
 }
 
 // `rethrow` lets a caller with its own error reporting (quick add) keep it.
@@ -1466,6 +1481,13 @@ async function quickAddSite() {
     // The worker applies the add as one serialised read-modify-write, so a Settings
     // tab or a second popup cannot overwrite it with a stale whole-list write.
     const reply = await chrome.runtime.sendMessage({ type: "addCustomSite", domain: record.domain });
+
+    if (reply && !reply.ok && reply.reason === "notConfirmed") {
+      // Reload first: the message must be the last thing the live region says.
+      await loadState();
+      showQuickAddResult(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE), "error");
+      return;
+    }
 
     if (!reply || !reply.ok) {
       const error = reply && reply.error;
