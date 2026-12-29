@@ -30,7 +30,7 @@
     "message": "Tul tat-timer"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Kompli appears."
+    "message": "Aġġusta l-għadd lura qabel jidher Kompli."
   },
   "customSecondsLabel": {
     "message": "Sekondi personalizzati"
@@ -613,6 +613,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Ma stajniex naħżnu dak is-sit. Il-lista tal-blokk tiegħek ma nbidlitx."
+  },
+  "saveNotConfirmed": {
+    "message": "Dik il-bidla ma ġietx ikkonfermata. Iċċekkja l-lista tiegħek qabel terġa' tipprova."
   },
   "customSitesLimitReached": {
     "message": "Laħaqt il-limitu ta' $1 siti personalizzati. Neħħi wieħed biex iżżid ieħor."

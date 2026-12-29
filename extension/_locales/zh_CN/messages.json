@@ -704,6 +704,9 @@
   "customSiteSaveFailed": {
     "message": "无法保存该网站。你的屏蔽列表未更改。"
   },
+  "saveNotConfirmed": {
+    "message": "该更改未得到确认。请先检查你的列表，然后再试。"
+  },
   "customSitesLimitReached": {
     "message": "你已达到 $1 个自定义网站的上限。请移除一个后再添加其他网站。"
   },

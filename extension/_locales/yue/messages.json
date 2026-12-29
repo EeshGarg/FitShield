@@ -692,6 +692,9 @@
   "customSiteSaveFailed": {
     "message": "無法儲存嗰個網站。你嘅封鎖清單冇改動。"
   },
+  "saveNotConfirmed": {
+    "message": "嗰個更改未獲確認。再試之前，請檢查你嘅清單。"
+  },
   "customSitesLimitReached": {
     "message": "你已經達到 $1 個自訂網站嘅上限。請移除一個先可以加另一個。"
   },

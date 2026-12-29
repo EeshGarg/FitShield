@@ -890,6 +890,9 @@
   "customSiteSaveFailed": {
     "message": "Imeshindwa kuhifadhi tovuti hiyo. Orodha yako ya kuzuia haikubadilishwa."
   },
+  "saveNotConfirmed": {
+    "message": "Badiliko hilo halikuthibitishwa. Angalia orodha yako kabla ya kujaribu tena."
+  },
   "customSitesLimitReached": {
     "message": "Umefikia kikomo cha tovuti maalum $1. Ondoa moja ili kuongeza nyingine."
   },

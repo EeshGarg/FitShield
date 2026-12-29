@@ -30,7 +30,7 @@
     "message": "Timerduur"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Doorgaan appears."
+    "message": "Pas het aftellen aan voordat Doorgaan verschijnt."
   },
   "customSecondsLabel": {
     "message": "Eigen seconden"
@@ -613,6 +613,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Die site kon niet worden opgeslagen. Je blokkeerlijst is niet gewijzigd."
+  },
+  "saveNotConfirmed": {
+    "message": "Die wijziging is niet bevestigd. Controleer je lijst voordat je het opnieuw probeert."
   },
   "customSitesLimitReached": {
     "message": "Je hebt de limiet van $1 eigen sites bereikt. Verwijder er een om een andere toe te voegen."

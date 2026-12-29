@@ -30,7 +30,7 @@
     "message": "Időzítő időtartama"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Folytatás appears."
+    "message": "Állítsa be a visszaszámlálást, amely a Folytatás megjelenése előtt fut."
   },
   "customSecondsLabel": {
     "message": "Egyéni másodpercek"
@@ -616,6 +616,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Nem sikerült menteni az oldalt. A tiltólista nem változott."
+  },
+  "saveNotConfirmed": {
+    "message": "A módosítás nem lett megerősítve. Mielőtt újra próbálkozna, ellenőrizze a listát."
   },
   "customSitesLimitReached": {
     "message": "Elérte az egyéni oldalak $1 darabos korlátját. Távolítson el egyet, hogy újat adhasson hozzá."

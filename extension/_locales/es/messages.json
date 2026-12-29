@@ -695,6 +695,9 @@
   "customSiteSaveFailed": {
     "message": "No se pudo guardar ese sitio. Tu lista de bloqueo no ha cambiado."
   },
+  "saveNotConfirmed": {
+    "message": "Ese cambio no se ha confirmado. Revisa tu lista antes de volver a intentarlo."
+  },
   "customSitesLimitReached": {
     "message": "Has alcanzado el límite de $1 sitios personalizados. Elimina uno para añadir otro."
   },

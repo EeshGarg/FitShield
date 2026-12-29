@@ -30,7 +30,7 @@
     "message": "Zamanlayıcı süresi"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Devam et appears."
+    "message": "Devam et görünmeden önceki geri sayımı ayarlayın."
   },
   "customSecondsLabel": {
     "message": "Özel saniye"
@@ -616,6 +616,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Bu site kaydedilemedi. Engelleme listeniz değiştirilmedi."
+  },
+  "saveNotConfirmed": {
+    "message": "Bu değişiklik onaylanmadı. Tekrar denemeden önce listenizi kontrol edin."
   },
   "customSitesLimitReached": {
     "message": "$1 özel site sınırına ulaştınız. Başka bir site eklemek için birini kaldırın."

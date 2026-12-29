@@ -854,6 +854,9 @@
   "customSiteSaveFailed": {
     "message": "Ol sahypany ýatda saklap bolmady. Blokirleme sanawyňyz üýtgemedi."
   },
+  "saveNotConfirmed": {
+    "message": "Bu üýtgeşme tassyklanmady. Gaýtadan synanyşmazdan öň sanawyňyzy barlaň."
+  },
   "customSitesLimitReached": {
     "message": "Siz $1 ýörite sahypa çäklendirmesine ýetdiňiz. Başga birini goşmak üçin birini aýyryň."
   },

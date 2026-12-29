@@ -30,7 +30,7 @@
     "message": "Taimeri kestus"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Jätka appears."
+    "message": "Reguleerige loendurit, mis kulub enne nupu Jätka ilmumist."
   },
   "customSecondsLabel": {
     "message": "Kohandatud sekundid"
@@ -616,6 +616,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Seda saiti ei õnnestunud salvestada. Teie blokeerimisloendit ei muudetud."
+  },
+  "saveNotConfirmed": {
+    "message": "Seda muudatust ei kinnitatud. Enne uuesti proovimist kontrollige oma loendit."
   },
   "customSitesLimitReached": {
     "message": "Olete jõudnud kohandatud saitide piirmäärani ($1). Eemaldage üks, et lisada uus."

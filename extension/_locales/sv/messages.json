@@ -30,7 +30,7 @@
     "message": "Timerns längd"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Fortsätt appears."
+    "message": "Justera nedräkningen innan Fortsätt visas."
   },
   "customSecondsLabel": {
     "message": "Egna sekunder"
@@ -613,6 +613,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Det gick inte att spara webbplatsen. Din blockeringslista ändrades inte."
+  },
+  "saveNotConfirmed": {
+    "message": "Ändringen bekräftades inte. Kontrollera din lista innan du försöker igen."
   },
   "customSitesLimitReached": {
     "message": "Du har nått gränsen på $1 egna webbplatser. Ta bort en för att lägga till en annan."

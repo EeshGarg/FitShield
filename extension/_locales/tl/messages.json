@@ -869,6 +869,9 @@
   "customSiteSaveFailed": {
     "message": "Hindi ma-save ang site na iyon. Hindi nabago ang iyong blocklist."
   },
+  "saveNotConfirmed": {
+    "message": "Hindi nakumpirma ang pagbabagong iyon. Tingnan ang iyong listahan bago subukang muli."
+  },
   "customSitesLimitReached": {
     "message": "Naabot mo na ang limitasyong $1 custom na site. Mag-alis ng isa para makapagdagdag ng iba."
   },
