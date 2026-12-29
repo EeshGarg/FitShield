@@ -205,6 +205,16 @@ Force-stopping the app makes Android drop the AccessibilityService; app blocking
 stays off until the user re-enables it in system Accessibility settings. The
 dashboard says so rather than failing silently.
 
+**Known limit: split-screen, freeform and picture-in-picture.** The service is
+told only when a window changes and cannot read what is on the screen. That is
+deliberate, for privacy. So if you unlock a blocked app and then keep it open
+in another pane (split-screen, a freeform window or picture-in-picture) without
+it opening a new screen, FitShield cannot tell that the app is still visible,
+and it does not block the app again when the unlock runs out. The app is
+blocked again the next time it opens a new screen or comes back to the
+foreground. Closing this gap would mean giving the service permission to read
+screen content, which FitShield does not do.
+
 ---
 
 ## 4. Privacy
