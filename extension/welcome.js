@@ -1,5 +1,5 @@
-// First-run onboarding wizard. All choices are written straight to
-// chrome.storage.local; nothing leaves the device.
+// First-run onboarding wizard. Choices are saved to chrome.storage.local (through
+// the worker, see writeSettings); nothing leaves the device.
 
 const THEME_PRESETS = {
   dark: { bg: "#0f141b", panel: "#1a212b", border: "#2c3644", text: "#edf2f7", muted: "#a9b4c2", accent: "#7ef0a8" },
@@ -49,18 +49,46 @@ function applyTheme(mode) {
 const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
 let saveNoticeFlip = false;
 
-function announceSaveFailure() {
+// notConfirmed: the write started and may still finish.
+const SAVE_NOT_CONFIRMED_NOTICE = "That change wasn't confirmed. Check your list before trying again.";
+
+function announceSaveFailure(reason) {
   const note = document.getElementById("saveNotice");
 
   if (!note) {
     return;
   }
 
-  const translated = t("saveFailedNotice");
-  const message = translated && translated !== "saveFailedNotice" ? translated : SAVE_FAILED_NOTICE;
+  const key = reason === "notConfirmed" ? "saveNotConfirmed" : "saveFailedNotice";
+  const fallback = reason === "notConfirmed" ? SAVE_NOT_CONFIRMED_NOTICE : SAVE_FAILED_NOTICE;
+  const translated = t(key);
+  const message = translated && translated !== key ? translated : fallback;
   // Alternate a trailing no-break space so a repeated failure is announced again.
   saveNoticeFlip = !saveNoticeFlip;
   note.textContent = saveNoticeFlip ? message : message + "\u00a0";
+}
+
+// Through the worker, so the write is ordered with its own. Written directly
+// only when no worker takes the request, as preferences.js does.
+async function writeSettings(settings) {
+  let reply = null;
+  let timer;
+  try {
+    // Past the worker's own 8s wait; it may still write, so not confirmed.
+    reply = await Promise.race([
+      chrome.runtime.sendMessage({ type: "setSettings", settings }),
+      new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, error: "No answer.", reason: "notConfirmed" }), 10000); })
+    ]);
+  } catch (error) {
+    // No worker to ask.
+  }
+  clearTimeout(timer);
+  if (reply && reply.ok === false) {
+    throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
+  }
+  if (!(reply && Array.isArray(reply.saved))) {
+    await chrome.storage.local.set(settings);
+  }
 }
 
 async function setTheme(mode) {
@@ -68,10 +96,10 @@ async function setTheme(mode) {
   const theme = { ...preset, radius: 16, popupWidth: 516 };
 
   try {
-    await chrome.storage.local.set({ theme, themeMode: mode });
+    await writeSettings({ theme, themeMode: mode });
   } catch (error) {
     console.error("Failed to save the theme:", error);
-    announceSaveFailure();
+    announceSaveFailure(error.reason);
     return false;
   }
 
@@ -210,7 +238,7 @@ async function applyOption(question, option) {
     await writeOption(option);
   } catch (error) {
     console.error("Failed to save the answer:", error);
-    announceSaveFailure();
+    announceSaveFailure(error.reason);
     // Show what is stored: an earlier click may have been saved since this one.
     try {
       await loadAnswers();
@@ -227,14 +255,14 @@ async function applyOption(question, option) {
 
 async function writeOption(option) {
   if (option.settings) {
-    await chrome.storage.local.set(option.settings);
+    await writeSettings(option.settings);
   }
 
   if (option.preset && core) {
     const schedule = core.schedulePresetValues(option.preset);
     const single = schedule.windows.length === 1 ? schedule.windows[0] : null;
 
-    await chrome.storage.local.set({
+    await writeSettings({
       schedule,
       // Keep the three flat keys in step so the popup's simple controls agree.
       scheduleEnabled: schedule.mode === "windows",
@@ -244,7 +272,7 @@ async function writeOption(option) {
   }
 
   if (option.friction && core) {
-    await chrome.storage.local.set(core.frictionProfileValues(option.friction));
+    await writeSettings(core.frictionProfileValues(option.friction));
   }
 }
 
