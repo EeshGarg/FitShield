@@ -2662,7 +2662,7 @@
     "description": "Appended to the import-success notice (Settings, welcome wizard, Android) when some values in the imported backup file were unreadable, so the existing values stayed for those. \"those\" means the damaged settings."
   },
   "importNotCarriedSites": {
-    "message": "$1 custom sites from this file were saved but aren't blocked, because FitShield blocks at most 500 custom sites.",
+    "message": "Custom sites from this file that were saved but aren't blocked: $1. FitShield blocks at most 500 custom sites.",
     "description": "Settings and welcome page, after importing a backup with more than 500 custom sites; the extra sites are kept in the backup data but not blocked. $1 is the number of extra sites (for example 100). [staged: settings.js]"
   },
   "importNothingRestored": {
