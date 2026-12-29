@@ -265,12 +265,18 @@
     schedule: ["importNotCarriedSchedule", "Your schedule has more than one window or only some days, which this app can\u2019t follow, so blocking is on all day. You can set a daily window in Schedule."],
     theme: ["importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over."]
   };
+  // The other names the native import reports. `legacy.custom*` entries were saved: said below.
+  const LEFT_OUT = /^(customSites|customAlternatives|legacy|alternativeFavorites|pantry|equipment|avoidAllergens|cardOrder|appAllowBrands|(enabled|quickAccess)(Countries|Categories)|disabled\w*SiteKeys|blockedBy\w+)$/;
   function notCarriedText(detail) {
     const list = detail && detail.notCarried;
     if (!Array.isArray(list)) return "";
     const seen = [];
     list.forEach((item) => { if (NOT_CARRIED_TEXT[item] && !seen.includes(item)) seen.push(item); });
     const lines = seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1]));
+    // A list or setting that was cut, lost entries or was refused whole.
+    if (list.some((item) => LEFT_OUT.test(item))) {
+      lines.push(tr("importNotCarriedEntries", "Some entries in this file weren't carried over."));
+    }
     // Custom sites that were saved but are not blocked, with the native count.
     const parked = detail.parkedCustomSites;
     if (list.includes("legacy.customSites") && Number.isInteger(parked) && parked > 0) {

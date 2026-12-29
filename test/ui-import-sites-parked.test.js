@@ -200,7 +200,6 @@ test("android: parked entries under the limit show the count only", async () => 
 
 // The bridge sends neither field unless something was parked: missing is 0 and false.
 test("android: without the parked fields there is no parked sentence", async () => {
-  assert.equal(await androidImport({ notCarried: ["customSites"] }), "");
   assert.equal(await androidImport({ notCarried: ["legacy.customSites"] }), "");
   assert.equal(await androidImport({ notCarried: ["legacy.customSites"], parkedCustomSites: 2 }), sitesText(2));
 });
@@ -216,4 +215,29 @@ test("android: parked alternatives name their count, alone and with sites", asyn
 
 test("android: without the alternatives count there is no alternatives sentence", async () => {
   assert.equal(await androidImport({ notCarried: ["legacy.customAlternatives"] }), "");
+});
+
+// Names the Android import reports for what it cut or refused. One sentence, true for all of
+// them: no claim that the file was damaged or that the current values were kept.
+const PARTIAL = EN.importNotCarriedEntries?.message || "Some entries in this file weren't carried over.";
+const LEFT_OUT = [
+  "customSites", "customAlternatives", "legacy", "alternativeFavorites", "pantry", "equipment",
+  "avoidAllergens", "enabledCountries", "quickAccessCountries", "enabledCategories",
+  "quickAccessCategories", "cardOrder", "disabledDeliverySiteKeys", "disabledFastFoodSiteKeys",
+  "appAllowBrands", "blockedByDomain", "blockedByCategory", "blockedByCountry"
+];
+
+for (const key of LEFT_OUT) {
+  test(`android: ${key} not carried is said once`, async () => {
+    assert.equal(await androidImport({ notCarried: [key] }), PARTIAL);
+  });
+}
+
+test("android: several left-out names share one sentence, beside the specific ones", async () => {
+  assert.equal(await androidImport({ notCarried: ["pantry", "theme", "cardOrder"] }), `${THEME} ${PARTIAL}`);
+  assert.equal(
+    await androidImport({ ...PARKED, notCarried: ["legacy", "legacy.customSites"] }),
+    `${PARTIAL} ${sitesText(7)}`
+  );
+  assert.equal(await androidImport({ notCarried: [null, 5, ""] }), "");
 });
