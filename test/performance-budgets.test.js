@@ -124,11 +124,14 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 // Raised 2026-12-28: background.js 114,495 -> 115,429 for breaker round 54: refused storage
 // writes no longer stop rule updates, and a clock-step revoke holds in memory (budget 114,500 ->
 // 115,500, +0.9%).
+// Raised 2026-12-29: background.js 115,354 -> 126,497 for breaker round 58: storage writes stay
+// ordered while only the caller's wait is bounded; refused grants are compensated; ended passes
+// survive a worker restart; migration holds every chain (budget 115,500 -> 127,000, +10.0%).
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
   "fitshield-core.js": 113000,
-  "background.js": 115500,
+  "background.js": 127000,
   "settings.js": 115000
 };
 

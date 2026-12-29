@@ -148,6 +148,7 @@ const NOT_USER_DATA = {
   passLimitEnforced: "derived enforcement flag",
   passLimitPending: "derived pending limit change",
   blockPageToken: "per-install anti-spoof token for the block page URL",
+  hiddenPasses: "storage.session only: ids of ended or refused passes",
   repeatWindowMinutes: "retired default; now a named engine constant, never read from storage"
 };
 
