@@ -261,7 +261,7 @@ function persistTheme(build) {
       } catch (reloadError) {
         // Storage is unreadable too; the notice below is still true.
       }
-      noticeSaveFailure(error);
+      noticeSaveFailure(error, setRepeatableNotice);
     }
   });
   return themeQueue;
@@ -898,11 +898,11 @@ function writeSettings(settings, remove) {
 }
 
 // The notice for a write that failed; notConfirmed may still land.
-function noticeSaveFailure(error) {
+function noticeSaveFailure(error, failed = setNotice) {
   if (error && error.reason === "notConfirmed") {
     setRepeatableNotice(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE));
   } else {
-    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    failed(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
   }
 }
 
@@ -2021,7 +2021,15 @@ async function finishImport(text, passphrase, cancelled) {
     return;
   }
 
-  const restored = await FitShieldBackup.applyImport(settings);
+  let restored;
+  try {
+    ({ count: restored } = await FitShieldBackup.requestImport(plain));
+  } catch (error) {
+    if (error.reason !== "notConfirmed") throw error;
+    setBackupNotice(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE));
+    reloadStored();
+    return;
+  }
   setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)) + trimmedNote(settings) + parkedNote(settings));
   setTimeout(() => window.location.reload(), 900);
 }
@@ -2762,25 +2770,16 @@ const BLOCKING_KEYS = [
   "disabledDeliverySiteKeys",
   "disabledFastFoodSiteKeys",
   "customSites",
-  // The LIVE pass list. This named only the retired `siteBypasses` key, so
-  // "Reset blocking settings" left an active temporary pass running: the user
-  // reset everything and the site they had unblocked stayed unblocked.
+  // The LIVE pass list, so a reset ends an active pass.
   "passes",
   "siteBypasses",
-  // The schedule the worker actually enforces. Clearing only the flat mirror
-  // left the structured schedule in place, so blocking hours survived a reset
-  // that claimed to have cleared them.
+  // The schedule the worker enforces, not only its flat mirror.
   "schedule",
-  // Friction is a blocking setting; leaving it behind made Settings show
-  // "Strict" over freshly-defaulted Standard values.
+  // Friction is a blocking setting.
   "frictionProfile",
   "askIntent",
   "repeatFrictionEnabled",
   "repeatExtraSeconds",
-  // `settingsDelaySeconds` and `repeatWindowMinutes` were both here. Each has
-  // been retired from the runtime — written, documented and tested, and read by
-  // nothing — so a reset must not name a key the extension no longer owns.
-  // Repeat retention is a documented constant now; a stored value is ignored.
   "repeatHistory",
   "enabledCountries",
   "enabledCategories",
@@ -2819,6 +2818,10 @@ const PREFERENCE_KEYS = [
   "recapDismissedFor"
 ];
 
+function reloadStored() {
+  Promise.allSettled([loadBlocklist(), loadTheme(), initProtectionStatus({ seed: false })]);
+}
+
 function reloadSoon() {
   if (resetNotice) {
     resetNotice.textContent = t("resetDoneNotice");
@@ -2836,7 +2839,7 @@ function resetFailed(error) {
   }
   if (unconfirmed) {
     // Show what is stored; a page reload would take the notice with it.
-    Promise.allSettled([loadBlocklist(), loadTheme(), initProtectionStatus({ seed: false })]);
+    reloadStored();
   }
 }
 
@@ -2877,10 +2880,10 @@ if (resetPreferencesButton) {
 if (factoryResetButton) {
   factoryResetButton.addEventListener("click", async () => {
     if (await confirmAction(t("confirmFactoryReset"))) {
-      // Not storage.local.clear(): resetAll keeps today's pass ledger so a reset
+      // Not storage.local.clear(): the reset keeps today's pass ledger so a reset
       // is not a one-click way past the daily limit. The limit settings reset.
       try {
-        await FitShieldBackup.resetAll();
+        await FitShieldBackup.requestReset();
       } catch (error) {
         resetFailed(error);
         return;

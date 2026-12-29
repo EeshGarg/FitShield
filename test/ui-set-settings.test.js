@@ -30,7 +30,7 @@ const plain = (v) => JSON.parse(JSON.stringify(v));
  * mode: "ok" | "notConfirmed" | "invalid" | "dead". `sent` holds the payloads.
  */
 function wire(chrome, store, mode = "ok") {
-  const state = { mode, sent: [], direct: [] };
+  const state = { mode, sent: [], direct: [], jobs: [] };
   const send = chrome.runtime.sendMessage;
   const { set } = chrome.storage.local;
 
@@ -40,6 +40,14 @@ function wire(chrome, store, mode = "ok") {
     [].concat(keys).forEach((k) => delete store[k]);
   };
   chrome.runtime.sendMessage = async (message) => {
+    // Import and Reset everything: the worker's replies, scripted.
+    if (message.type === "importBackup" || message.type === "resetAll") {
+      state.jobs.push(plain(message));
+      if (state.mode === "dead") throw new Error("Could not establish connection.");
+      if (state.mode === "notConfirmed") return { ok: false, reason: "notConfirmed", error: "Saving timed out." };
+      if (state.mode === "refused") return { ok: false, error: "Restored, but old passes remain.", settingsWritten: true, restored: 1 };
+      return message.type === "resetAll" ? { ok: true, reset: true } : { ok: true, count: 1, notCarried: [], trimmed: [] };
+    }
     if (message.type !== "setSettings") return send(message);
     const { type, ...request } = plain(message);
     state.sent.push(request);
@@ -356,4 +364,72 @@ test("welcome: with no worker to ask, the answer is still stored", async () => {
   const { store, pick } = await welcome("dead");
   await pick("interruptChoices", 3);
   assert.equal(store.deliverySitesEnabled, false);
+});
+
+// --- import and Reset everything -------------------------------------------
+
+const BACKUP = JSON.stringify({ _type: "fitshield-settings-backup", schema: 2, settings: { timerSeconds: 90 } });
+const NOTHING_CHANGED = /not changed|Nothing was changed|Could not save/i;
+
+async function importInSettings(mode) {
+  const page = await settingsPage(mode);
+  const done = page.doc.globals.finishImport(BACKUP);
+  await confirm(page.$);
+  await done.catch(() => {});
+  await settle();
+  return { ...page, done, notice: () => page.$("backupNotice").textContent };
+}
+
+test("settings import: the worker does the write", async () => {
+  const page = await importInSettings("ok");
+  assert.deepEqual(page.worker.jobs, [{ type: "importBackup", text: BACKUP }]);
+  assert.deepEqual(page.worker.direct, []);
+  assert.match(page.notice(), /1/);
+});
+
+test("settings import: notConfirmed is not called unchanged or done", async () => {
+  const page = await importInSettings("notConfirmed");
+  assert.equal(page.notice(), UNCONFIRMED_TEXT);
+  assert.doesNotMatch(page.notice(), NOTHING_CHANGED);
+  assert.deepEqual(page.worker.direct, []);
+});
+
+test("settings import: a worker error keeps its own sentence", async () => {
+  const page = await settingsPage("refused");
+  const done = page.doc.globals.finishImport(BACKUP);
+  await confirm(page.$);
+  await assert.rejects(done, (error) => error.settingsWritten === true && /old passes remain/.test(error.message));
+  assert.deepEqual(page.worker.direct, []);
+});
+
+test("settings import: with no worker to ask, the page imports itself", async () => {
+  const page = await importInSettings("dead");
+  assert.equal(page.store.timerSeconds, 90);
+});
+
+test("settings Reset everything: the worker does it; notConfirmed is not announced as done", async () => {
+  for (const mode of ["ok", "notConfirmed"]) {
+    const { worker, $ } = await settingsPage(mode);
+    fire($("factoryReset"), "click");
+    await confirm($);
+    await waitFor(() => $("resetNotice").textContent !== "", 3000);
+    await settle();
+    assert.deepEqual(worker.jobs, [{ type: "resetAll" }], mode);
+    assert.deepEqual(worker.direct, [], mode);
+    if (mode === "notConfirmed") assert.equal($("resetNotice").textContent, UNCONFIRMED_TEXT);
+    else assert.notEqual($("resetNotice").textContent, UNCONFIRMED_TEXT);
+  }
+});
+
+test("welcome import: the worker does the write; notConfirmed is reported as such", async () => {
+  const ok = await welcome("ok");
+  await ok.sandbox.runImport(BACKUP);
+  assert.deepEqual(ok.worker.jobs, [{ type: "importBackup", text: BACKUP }]);
+  assert.deepEqual(ok.worker.direct, []);
+  assert.match(ok.$("importNotice").textContent, /1|importSuccessNotice/);
+
+  const late = await welcome("notConfirmed");
+  await late.sandbox.runImport(BACKUP);
+  assert.equal(late.$("importNotice").textContent, UNCONFIRMED_TEXT);
+  assert.deepEqual(late.worker.direct, []);
 });

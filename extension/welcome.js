@@ -456,7 +456,16 @@ async function runImport(text, passphrase, cancelled) {
     importNotice.textContent = say("importNothingRestored", "Nothing in this file could be restored, so your current settings were not changed.");
     return;
   }
-  const { count, notCarried, trimmed = [] } = await FitShieldBackup.importFromTextDetailed(plain);
+  let result;
+  try {
+    result = await FitShieldBackup.requestImport(plain);
+  } catch (error) {
+    if (error.reason !== "notConfirmed") throw error;
+    // The write may still land: say so; the caller reloads what is stored.
+    importNotice.textContent = say("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE);
+    return;
+  }
+  const { count, notCarried, trimmed = [] } = result;
   // `theme` is Android's text form; the `legacy.` keys mean entries were saved but are
   // not used; any other key held a value of the wrong kind.
   const notes = [t("importSuccessNotice", [String(count)])];
