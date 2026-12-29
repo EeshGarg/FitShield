@@ -1085,6 +1085,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield ngablokir paling seueur 500 loka khusus."
   },
+  "importNotCarriedAlternatives": {
+    "message": "$1 alternatif khusus tina berkas ieu parantos disimpen tapi henteu dipidangkeun. FitShield midangkeun paling seueur 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Sababaraha éntri dina berkas ieu henteu dibawa."
+  },
   "importNothingRestored": {
     "message": "Teu aya nu tiasa dipulihkeun tina berkas ieu, janten setélan anjeun ayeuna teu dirobih."
   },

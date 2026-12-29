@@ -75,7 +75,9 @@ const PACKAGE_BUDGET = {
   // Raised 2026-12-28: the round-49 site-access and refused-merge strings in all 83 locales, plus
   // the popup, diagnostics and backup code for them; measured 4,037,376 (Chrome) and
   // 4,037,793 (Firefox) -> +2%.
-  totalBytes: 4120000,
+  // 2026-12-29: Chrome 4,123,905 / Firefox 4,124,322 after the import notices
+  // (importNotCarriedEntries ships in 83 catalogs now that the extension reads it, ~9.8 KB; JS +455 B).
+  totalBytes: 4160000,
   // Measured 117 files -> +11%.
   fileCount: 130,
   // Measured 349,989 (blocklists/fast-food.json) -> +15%.
@@ -176,7 +178,8 @@ test("locale files stay inside their size budget", () => {
 // -> +12%. The packaged copy drops both, so the browser user never downloads them.
 // Raised 2026-12-25 for the same encrypted-backup, recap and CSV-export strings:
 // measured 94,973 bytes -> +10%.
-const SOURCE_EN_BUDGET = 104500;
+// 2026-12-29: 104,494 after 1.0.2's import, save and host-access notices; ~5% headroom.
+const SOURCE_EN_BUDGET = 110000;
 
 test("source en catalog stays inside its own ceiling", () => {
   const size = fs.statSync(path.join(ROOT, "extension", "_locales", "en", "messages.json")).size;

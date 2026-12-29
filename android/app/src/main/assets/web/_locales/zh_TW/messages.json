@@ -944,6 +944,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield 最多封鎖 500 個自訂網站。"
   },
+  "importNotCarriedAlternatives": {
+    "message": "此檔案中有 $1 個自訂替代選項已儲存但未顯示。FitShield 最多顯示 60 個。"
+  },
+  "importNotCarriedEntries": {
+    "message": "此檔案中的部分項目未帶入。"
+  },
   "importNothingRestored": {
     "message": "無法從此檔案還原任何內容，因此您目前的設定未變更。"
   },

@@ -1130,6 +1130,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield പരമാവധി 500 ഇഷ്ടാനുസൃത സൈറ്റുകളേ തടയൂ."
   },
+  "importNotCarriedAlternatives": {
+    "message": "ഈ ഫയലിൽ നിന്ന് സംരക്ഷിച്ചെങ്കിലും കാണിക്കാത്ത ഇഷ്ടാനുസൃത ബദലുകൾ: $1. FitShield പരമാവധി 60 എണ്ണമേ കാണിക്കൂ."
+  },
+  "importNotCarriedEntries": {
+    "message": "ഈ ഫയലിലെ ചില എൻട്രികൾ കൊണ്ടുവന്നിട്ടില്ല."
+  },
   "importNothingRestored": {
     "message": "ഈ ഫയലിൽ നിന്ന് ഒന്നും പുനഃസ്ഥാപിക്കാനായില്ല, അതിനാൽ നിങ്ങളുടെ നിലവിലെ ക്രമീകരണങ്ങൾ മാറ്റിയിട്ടില്ല."
   },

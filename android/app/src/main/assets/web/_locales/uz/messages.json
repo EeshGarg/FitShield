@@ -1133,6 +1133,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield ko‘pi bilan 500 ta maxsus saytni bloklaydi."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Bu fayldan saqlangan, lekin ko‘rsatilmaydigan maxsus muqobillar: $1. FitShield ko‘pi bilan 60 tasini ko‘rsatadi."
+  },
+  "importNotCarriedEntries": {
+    "message": "Bu fayldagi ayrim yozuvlar o‘tkazilmadi."
+  },
   "importNothingRestored": {
     "message": "Bu fayldan hech narsani tiklab bo‘lmadi, shuning uchun joriy sozlamalaringiz o‘zgartirilmadi."
   },

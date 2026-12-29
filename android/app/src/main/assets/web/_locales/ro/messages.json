@@ -875,6 +875,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield blochează cel mult 500 de site-uri personalizate."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Alternative personalizate din acest fișier salvate, dar neafișate: $1. FitShield afișează cel mult 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Unele intrări din acest fișier nu au fost transferate."
+  },
   "importNothingRestored": {
     "message": "Nimic din acest fișier nu a putut fi restaurat, așa că setările tale actuale nu au fost modificate."
   },

@@ -812,6 +812,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield блокира највише 500 сопствених сајтова."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Сопствене алтернативе из ове датотеке које су сачуване, али нису приказане: $1. FitShield приказује највише 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Неки уноси из ове датотеке нису пренети."
+  },
   "importNothingRestored": {
     "message": "Ништа из ове датотеке није могло да се врати, па ваша тренутна подешавања нису промењена."
   },

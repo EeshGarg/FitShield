@@ -1121,6 +1121,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield ቢበዛ 500 ብጁ ጣቢያዎችን ነው የሚያግደው።"
   },
+  "importNotCarriedAlternatives": {
+    "message": "ከዚህ ፋይል ተቀምጠው ነገር ግን ያልታዩ ብጁ አማራጮች፦ $1። FitShield ቢበዛ 60 ነው የሚያሳየው።"
+  },
+  "importNotCarriedEntries": {
+    "message": "በዚህ ፋይል ውስጥ ያሉ አንዳንድ ግቤቶች አልተላለፉም።"
+  },
   "importNothingRestored": {
     "message": "ከዚህ ፋይል ምንም ነገር ወደነበረበት መመለስ አልተቻለም፣ ስለዚህ የአሁኑ ቅንብሮችዎ አልተቀየሩም።"
   },

@@ -1130,6 +1130,12 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield ბლოკავს მაქსიმუმ 500 მორგებულ საიტს."
   },
+  "importNotCarriedAlternatives": {
+    "message": "ამ ფაილიდან შენახული, მაგრამ არ ნაჩვენები მორგებული ალტერნატივები: $1. FitShield აჩვენებს მაქსიმუმ 60-ს."
+  },
+  "importNotCarriedEntries": {
+    "message": "ამ ფაილის ზოგიერთი ჩანაწერი არ გადმოვიდა."
+  },
   "importNothingRestored": {
     "message": "ამ ფაილიდან ვერაფერი აღდგა, ამიტომ თქვენი ამჟამინდელი პარამეტრები არ შეცვლილა."
   },
