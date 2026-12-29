@@ -141,7 +141,7 @@ async function androidImport(detail) {
   const app = path.join(EXT, "..", "android", "app", "src", "main", "assets", "web", "app.js");
   vm.runInContext(fs.readFileSync(app, "utf8"), page.sb, { filename: "app.js" });
   await page.settle();
-  page.sb.__fire({ action: "importSettings", ok: true, count: 3, ...detail });
+  page.sb.__fire({ action: "importSettings", ok: true, count: 3, ...detail, id: "1700000000000-1" });
   return page.$("nativeToast").textContent;
 }
 
@@ -157,4 +157,11 @@ test("android: an over-limit import names the parked count and the limit", async
 
 test("android: parked entries under the limit show the count only", async () => {
   assert.equal(await androidImport({ ...PARKED, parkedOverLimit: false }), sitesText(7));
+});
+
+// The bridge sends neither field unless something was parked: missing is 0 and false.
+test("android: without the parked fields there is no parked sentence", async () => {
+  assert.equal(await androidImport({ notCarried: ["customSites"] }), "");
+  assert.equal(await androidImport({ notCarried: ["legacy.customSites"] }), "");
+  assert.equal(await androidImport({ notCarried: ["legacy.customSites"], parkedCustomSites: 2 }), sitesText(2));
 });
