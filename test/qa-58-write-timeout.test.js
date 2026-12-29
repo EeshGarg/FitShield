@@ -2,7 +2,8 @@
 
 // QA round 58: consequences of bounding storage writes with a timeout.
 //
-// A timed-out write is abandoned by the worker but may still land. Two models:
+// The caller stops waiting for a slow write; the write itself keeps its place in
+// the chain and may still land. Two models:
 //   "late": the held set() is applied when released, after writes issued later
 //           (the model that lets reads keep working while one set() hangs);
 //   read delay: a read is answered from the moment it was issued, and resolves
@@ -80,9 +81,11 @@ test("late write: a stale prune cannot bring back a pass after End all passes re
   await refresh;
 
   const ended = await bg.evalIn("revokeAllPasses()");
-  assert.equal(ended.ok, true, "premise: the user was told the passes ended");
+  assert.equal(ended.reason, "notConfirmed");
+  assert.ok(blocks(bg, "doordash.com"), "End all passes did not fail closed");
 
   await held.release();
+  assert.equal(bg.store.passes.length, 0, "the ended pass is stored again");
   assert.ok(blocks(bg, "doordash.com"), "the ended pass opens the site again");
 });
 
@@ -91,12 +94,12 @@ test("late write: a custom site reported saved is not erased by an earlier timed
   const held = holdWrite(bg, (p) => "customSites" in p);
 
   await assert.rejects(bg.evalIn("addCustomSite({ domain: 'first.example' })"), /timed out/);
-  const second = await bg.evalIn("addCustomSite({ domain: 'second.example' })");
-  assert.equal(second.ok, true, "premise: the second add was reported saved");
-
+  await assert.rejects(bg.evalIn("addCustomSite({ domain: 'second.example' })"), /timed out/);
+  bg.context.setTimeout = setTimeout;
+  const third = bg.evalIn("addCustomSite({ domain: 'third.example' })");
   await held.release();
-  const domains = bg.store.customSites.map((s) => s.domain);
-  assert.ok(domains.includes("second.example"), `saved site lost, stored: ${domains}`);
+  assert.equal((await third).ok, true);
+  assert.equal(bg.store.customSites.map((s) => s.domain).join(), "first.example,third.example");
 });
 
 test("a pass refused as notConfirmed does not use up the daily limit", LIMIT, async () => {
@@ -135,10 +138,18 @@ test("a pass refused as notConfirmed opens nothing after a worker restart", LIMI
 
   assert.equal((await grant(bg)).reason, "notConfirmed", "premise");
   assert.equal(held.count, 1);
+  await sleep(100);
 
-  // The write lands after this worker is gone.
-  const next = await started({ ...bg.store, ...payload });
+  // The worker dies; the write lands; session storage outlives the worker.
+  const session = JSON.parse(JSON.stringify(bg.context.chrome.storage.session._data));
+  const next = loadBackground({ ...bg.store, ...payload });
+  Object.assign(next.context.chrome.storage.session._data, session);
+  await next.evalIn("queueRefreshBlockingState()");
+  await sleep(100);
+
   assert.ok(blocks(next, "doordash.com"), "the refused pass opens the site");
+  assert.equal(next.store.passes.length, 0, "the refused pass was not pruned");
+  assert.equal(next.context.chrome.storage.session._data.hiddenPasses.length, 0, "the entry was not cleared");
 });
 
 test("an unconfirmed End all passes still blocks (tightening fails closed)", LIMIT, async () => {
@@ -156,27 +167,16 @@ test("an unconfirmed End all passes still blocks (tightening fails closed)", LIM
 test("read delay: the migration retry does not overwrite a site added while it was reading", LIMIT, async () => {
   const bg = loadBackground({ enabled: true, customSites: ["old.example"] });
   fastTimers(bg);
-  const local = bg.context.chrome.storage.local;
-  const realGet = local.get;
-  let fullReads = 0;
-  let release;
-  const gate = new Promise((done) => { release = done; });
-  local.get = async (keys) => {
-    const answer = JSON.parse(JSON.stringify(await realGet(keys)));
-    if (keys === null && (fullReads += 1) === 2) await gate;
-    return answer;
-  };
   const held = holdWrite(bg, (p) => Core.SCHEMA_KEY in p);
 
   await bg.evalIn("ensureMigrated()");
-  assert.equal(held.count, 1, "premise: the first migration write is pending");
-  assert.ok(await until(() => fullReads === 2), "premise: the retry is reading");
+  assert.equal(held.count, 1, "premise: the migration write is pending");
+  await assert.rejects(bg.evalIn("addCustomSite({ domain: 'refused.example' })"), /timed out/);
 
-  const added = await bg.evalIn("addCustomSite({ domain: 'new.example' })");
-  assert.equal(added.ok, true, "premise: the add was reported saved");
-  release();
-  assert.ok(await until(() => Core.SCHEMA_KEY in bg.store), "premise: the retry wrote");
-
+  bg.context.setTimeout = setTimeout;
+  const added = bg.evalIn("addCustomSite({ domain: 'new.example' })");
+  await held.release();
+  assert.equal((await added).ok, true);
   const domains = bg.store.customSites.map((s) => (s && s.domain) || s);
-  assert.ok(domains.includes("new.example"), `saved site lost, stored: ${domains}`);
+  assert.equal(domains.join(), "old.example,new.example");
 });
