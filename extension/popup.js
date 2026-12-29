@@ -1363,15 +1363,45 @@ async function reportSaveFailure(error, reason) {
   );
 }
 
+// Through the worker, so the write is ordered with its own. Written directly
+// only when no worker takes the request, as preferences.js does. A refusal
+// throws, carrying the reply's reason. Read-modify-write callers await
+// pendingWrite so they never read behind a write still on its way.
+let pendingWrite = Promise.resolve();
+function writeSettings(settings, remove) {
+  const done = (async () => {
+    let reply = null;
+    let timer;
+    try {
+      // Past the worker's own 8s wait; it may still write, so not confirmed.
+      reply = await Promise.race([
+        chrome.runtime.sendMessage({ type: "setSettings", ...(settings && { settings }), ...(remove && { remove }) }),
+        new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, error: "No answer.", reason: "notConfirmed" }), 10000); })
+      ]);
+    } catch (error) {
+      // No worker to ask.
+    }
+    clearTimeout(timer);
+    if (reply && reply.ok === false) {
+      throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
+    }
+    if (reply && Array.isArray(reply.saved)) return;
+    if (remove) await chrome.storage.local.remove(remove);
+    if (settings) await chrome.storage.local.set(settings);
+  })();
+  pendingWrite = Promise.allSettled([pendingWrite, done]);
+  return done;
+}
+
 // `rethrow` lets a caller with its own error reporting (quick add) keep it.
 async function saveSettings(partialState, { rethrow = false } = {}) {
   try {
-    await chrome.storage.local.set(partialState);
+    await writeSettings(partialState);
   } catch (error) {
     if (rethrow) {
       throw error;
     }
-    await reportSaveFailure(error);
+    await reportSaveFailure(error, error.reason);
     return false;
   }
 
@@ -1380,9 +1410,7 @@ async function saveSettings(partialState, { rethrow = false } = {}) {
 }
 
 function saveLiveValue(partialState) {
-  Promise.resolve()
-    .then(() => chrome.storage.local.set(partialState))
-    .catch(reportSaveFailure);
+  writeSettings(partialState).catch((error) => reportSaveFailure(error, error.reason));
 }
 
 function openSettings(path = "settings.html") {
@@ -1513,23 +1541,31 @@ async function quickAddSite() {
     // Its own catch: the site is stored by now, so a failure here must not say
     // the blocklist is unchanged.
     try {
-      await saveSettings({ customSitesEnabled: true }, { rethrow: true });
+      if (wasEnabled) {
+        await loadState();
+      } else {
+        await saveSettings({ customSitesEnabled: true }, { rethrow: true });
+      }
     } catch (error) {
       console.error("Failed to turn Custom sites on:", error);
-      if (!wasEnabled) {
+      // The switch-on may still land: do not say it failed.
+      if (error.reason === "notConfirmed") {
         clearQuickAddIfUnchanged(submitted);
-        showQuickAddResult(
-          tOr(
-            "quickAddEnableFailed",
-            `${record.domain} was added, but Custom sites could not be turned on, so it is not blocked yet.`,
-            [record.domain]
-          ),
-          "error"
-        );
         await loadState();
+        showQuickAddResult(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE), "error");
         return;
       }
+      clearQuickAddIfUnchanged(submitted);
+      showQuickAddResult(
+        tOr(
+          "quickAddEnableFailed",
+          `${record.domain} was added, but Custom sites could not be turned on, so it is not blocked yet.`,
+          [record.domain]
+        ),
+        "error"
+      );
       await loadState();
+      return;
     }
     customSitesEnabledInput.checked = true;
     clearQuickAddIfUnchanged(submitted);
@@ -1597,6 +1633,7 @@ async function saveFrictionValues(partial) {
   let stored;
 
   try {
+    await pendingWrite;
     stored = await chrome.storage.local.get(FRICTION_VALUE_KEYS);
   } catch (error) {
     // Say so and re-render from what is stored, which reverts the control.

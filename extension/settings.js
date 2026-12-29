@@ -253,7 +253,7 @@ let themeQueue = Promise.resolve();
 function persistTheme(build) {
   themeQueue = themeQueue.then(async () => {
     try {
-      await chrome.storage.local.set(await build());
+      await writeSettings(await build());
     } catch (error) {
       console.error("Failed to save the theme:", error);
       try {
@@ -261,7 +261,7 @@ function persistTheme(build) {
       } catch (reloadError) {
         // Storage is unreadable too; the notice below is still true.
       }
-      setRepeatableNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+      noticeSaveFailure(error, setRepeatableNotice);
     }
   });
   return themeQueue;
@@ -871,6 +871,41 @@ const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored."
 // the page must not say nothing changed.
 const SAVE_NOT_CONFIRMED_NOTICE = "That change wasn't confirmed. Check your list before trying again.";
 
+// Ordered with the worker's writes; direct only if no worker answers (as in
+// preferences.js). Await pendingWrite before a read-modify-write.
+let pendingWrite = Promise.resolve();
+function writeSettings(settings, remove) {
+  const done = (async () => {
+    let reply = null;
+    let timer;
+    try {
+      reply = await Promise.race([
+        chrome.runtime.sendMessage({ type: "setSettings", ...(settings && { settings }), ...(remove && { remove }) }),
+        // Past the worker's 8s wait; it may still write.
+        new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, error: "No answer.", reason: "notConfirmed" }), 10000); })
+      ]);
+    } catch (error) {} // No worker.
+    clearTimeout(timer);
+    if (reply && reply.ok === false) {
+      throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
+    }
+    if (reply && Array.isArray(reply.saved)) return;
+    if (remove) await chrome.storage.local.remove(remove);
+    if (settings) await chrome.storage.local.set(settings);
+  })();
+  pendingWrite = Promise.allSettled([pendingWrite, done]);
+  return done;
+}
+
+// The notice for a write that failed; notConfirmed may still land.
+function noticeSaveFailure(error, failed = setNotice) {
+  if (error && error.reason === "notConfirmed") {
+    setRepeatableNotice(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE));
+  } else {
+    failed(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+  }
+}
+
 // Re-render from storage first: rendering can replace the notice (a search).
 async function reportNotConfirmed() {
   await loadBlocklist();
@@ -881,11 +916,11 @@ async function reportNotConfirmed() {
 // a state storage does not hold: re-render from what is really stored and say so.
 async function saveSettings(partialState) {
   try {
-    await chrome.storage.local.set(partialState);
+    await writeSettings(partialState);
   } catch (error) {
     console.error("Failed to save settings:", error);
     await loadBlocklist();
-    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    noticeSaveFailure(error);
     return false;
   }
 
@@ -895,13 +930,11 @@ async function saveSettings(partialState) {
 
 // Single-key live writes from the sliders: on failure show the stored values.
 function saveLiveValue(partialState) {
-  Promise.resolve()
-    .then(() => chrome.storage.local.set(partialState))
-    .catch(async (error) => {
-      console.error("Failed to save settings:", error);
-      await loadBlocklist();
-      setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
-    });
+  writeSettings(partialState).catch(async (error) => {
+    console.error("Failed to save settings:", error);
+    await loadBlocklist();
+    noticeSaveFailure(error);
+  });
 }
 
 function applyBlocklistSearch(value) {
@@ -943,7 +976,7 @@ resetThemeButton.addEventListener("click", async () => {
   populateInputs(theme);
   applyTheme(theme);
   applyThemeMode(DEFAULT_THEME_MODE);
-  await persistTheme({ theme, themeMode: DEFAULT_THEME_MODE });
+  await persistTheme(() => ({ theme, themeMode: DEFAULT_THEME_MODE }));
 });
 
 // ---------------------------------------------------------------------------
@@ -959,6 +992,7 @@ const frictionProfileFor = (values) => core.detectFrictionProfile(values);
 // Persist a friction value AND whichever profile now describes the result, so
 // every other surface reads a label that matches the numbers underneath it.
 async function saveFrictionValues(partial) {
+  await pendingWrite;
   const stored = await chrome.storage.local.get(FRICTION_VALUE_KEYS);
   const next = { ...core.readSettings(stored), ...partial };
 
@@ -1133,6 +1167,7 @@ clearBlocklistSearchButton.addEventListener("click", () => {
 async function saveBrandToggle(storageKey, siteKey, enabled) {
   let current;
   try {
+    await pendingWrite;
     const stored = await chrome.storage.local.get([storageKey]);
     current = Array.isArray(stored[storageKey]) ? stored[storageKey].filter((k) => typeof k === "string") : [];
   } catch (error) {
@@ -1447,7 +1482,7 @@ function buildQuickChip(label, enabled, onToggle, onRemove) {
 
 async function persistMetadataBlocking(partial) {
   try {
-    await chrome.storage.local.set(partial);
+    await writeSettings(partial);
     return true;
   } catch (error) {
     console.error("Failed to save settings:", error);
@@ -1456,7 +1491,7 @@ async function persistMetadataBlocking(partial) {
     } catch (reloadError) {
       // Storage unreadable; keep what is shown and say the save failed.
     }
-    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    noticeSaveFailure(error);
     return false;
   }
 }
@@ -1466,6 +1501,7 @@ async function persistMetadataBlocking(partial) {
 // Every toggle re-reads storage and changes only its own id, so a tab that went
 // stale (another tab blocked, or Reset ran) cannot write an old list back.
 async function readMbSelections() {
+  await pendingWrite;
   const stored = await chrome.storage.local.get(MB_KEYS);
   MB_KEYS.forEach((key) => { metadataBlocking[key] = asStringArray(stored[key]); });
 }
@@ -1485,6 +1521,8 @@ async function changeMbSelection(kind, id, enabled, pin) {
   }
   if (enabled || pin === false) {
     metadataBlocking[quick] = pin === false ? removeValue(metadataBlocking[quick], id) : addUnique(metadataBlocking[quick], id);
+    // The worker refuses more than 100 shortcuts; the oldest one goes.
+    metadataBlocking[quick] = metadataBlocking[quick].slice(-100);
     partial[quick] = metadataBlocking[quick];
   }
   await persistMetadataBlocking(partial);
@@ -1983,7 +2021,15 @@ async function finishImport(text, passphrase, cancelled) {
     return;
   }
 
-  const restored = await FitShieldBackup.applyImport(settings);
+  let restored;
+  try {
+    ({ count: restored } = await FitShieldBackup.requestImport(plain));
+  } catch (error) {
+    if (error.reason !== "notConfirmed") throw error;
+    setBackupNotice(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE));
+    reloadStored();
+    return;
+  }
   setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)) + trimmedNote(settings) + parkedNote(settings));
   setTimeout(() => window.location.reload(), 900);
 }
@@ -2428,7 +2474,7 @@ async function applyCurrencyDefaults(options) {
 
   if (seed && persist) {
     try {
-      await chrome.storage.local.set({ avgMealCost: protectionData.avgMealCost });
+      await writeSettings({ avgMealCost: protectionData.avgMealCost });
     } catch (error) {
       console.error("Failed to save settings:", error);
       try {
@@ -2436,7 +2482,7 @@ async function applyCurrencyDefaults(options) {
       } catch (reloadError) {
         // Storage unreadable; the notice below is still true.
       }
-      setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+      noticeSaveFailure(error);
     }
   }
 
@@ -2480,7 +2526,7 @@ async function initProtectionStatus(options) {
 // showing a value storage does not hold: re-read what is stored and announce it.
 async function persistProtection(partial) {
   try {
-    await chrome.storage.local.set(partial);
+    await writeSettings(partial);
     return true;
   } catch (error) {
     console.error("Failed to save settings:", error);
@@ -2489,7 +2535,7 @@ async function persistProtection(partial) {
     } catch (reloadError) {
       // Storage unreadable; the notice below is still true.
     }
-    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    noticeSaveFailure(error);
     return false;
   }
 }
@@ -2724,25 +2770,16 @@ const BLOCKING_KEYS = [
   "disabledDeliverySiteKeys",
   "disabledFastFoodSiteKeys",
   "customSites",
-  // The LIVE pass list. This named only the retired `siteBypasses` key, so
-  // "Reset blocking settings" left an active temporary pass running: the user
-  // reset everything and the site they had unblocked stayed unblocked.
+  // The LIVE pass list, so a reset ends an active pass.
   "passes",
   "siteBypasses",
-  // The schedule the worker actually enforces. Clearing only the flat mirror
-  // left the structured schedule in place, so blocking hours survived a reset
-  // that claimed to have cleared them.
+  // The schedule the worker enforces, not only its flat mirror.
   "schedule",
-  // Friction is a blocking setting; leaving it behind made Settings show
-  // "Strict" over freshly-defaulted Standard values.
+  // Friction is a blocking setting.
   "frictionProfile",
   "askIntent",
   "repeatFrictionEnabled",
   "repeatExtraSeconds",
-  // `settingsDelaySeconds` and `repeatWindowMinutes` were both here. Each has
-  // been retired from the runtime — written, documented and tested, and read by
-  // nothing — so a reset must not name a key the extension no longer owns.
-  // Repeat retention is a documented constant now; a stored value is ignored.
   "repeatHistory",
   "enabledCountries",
   "enabledCategories",
@@ -2781,6 +2818,10 @@ const PREFERENCE_KEYS = [
   "recapDismissedFor"
 ];
 
+function reloadStored() {
+  Promise.allSettled([loadBlocklist(), loadTheme(), initProtectionStatus({ seed: false })]);
+}
+
 function reloadSoon() {
   if (resetNotice) {
     resetNotice.textContent = t("resetDoneNotice");
@@ -2790,14 +2831,21 @@ function reloadSoon() {
 
 function resetFailed(error) {
   console.error("Failed to reset settings:", error);
+  const unconfirmed = !!error && error.reason === "notConfirmed";
   if (resetNotice) {
-    resetNotice.textContent = tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
+    resetNotice.textContent = unconfirmed
+      ? tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE)
+      : tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
+  }
+  if (unconfirmed) {
+    // Show what is stored; a page reload would take the notice with it.
+    reloadStored();
   }
 }
 
 async function resetKeys(keys) {
   try {
-    await chrome.storage.local.remove(keys);
+    await writeSettings(undefined, keys);
   } catch (error) {
     resetFailed(error);
     return;
@@ -2832,10 +2880,10 @@ if (resetPreferencesButton) {
 if (factoryResetButton) {
   factoryResetButton.addEventListener("click", async () => {
     if (await confirmAction(t("confirmFactoryReset"))) {
-      // Not storage.local.clear(): resetAll keeps today's pass ledger so a reset
+      // Not storage.local.clear(): the reset keeps today's pass ledger so a reset
       // is not a one-click way past the daily limit. The limit settings reset.
       try {
-        await FitShieldBackup.resetAll();
+        await FitShieldBackup.requestReset();
       } catch (error) {
         resetFailed(error);
         return;
@@ -2867,12 +2915,8 @@ if (factoryResetButton) {
 
   let draggingEl = null;
   let pointerActive = false;
-  // At most one card is tilted and at most one is armed for drag at any moment
-  // (a tilt is only written for the card the pointer is inside, and `draggable`
-  // is only armed by that card's own handle). Naming them means a press or a
-  // release touches one element instead of re-querying all fifteen sections and
-  // writing to every one of them — which the document-level pointerdown and
-  // pointerup handlers below used to do on every click anywhere on the page.
+  // At most one card is tilted and one armed for drag, so a press or release
+  // touches that element only, not every section.
   let tiltedSection = null;
   let armedSection = null;
 
@@ -2903,8 +2947,7 @@ if (factoryResetButton) {
 
   function persistOrder() {
     const order = getSections().map((section) => section.id).filter(Boolean);
-    Promise.resolve()
-      .then(() => chrome.storage.local.set({ [CARD_ORDER_KEY]: order }))
+    writeSettings({ [CARD_ORDER_KEY]: order })
       .catch(async (error) => {
         console.error("Failed to save the card order:", error);
         try {
@@ -2913,7 +2956,7 @@ if (factoryResetButton) {
         } catch (reloadError) {
           // Storage unreadable; the order stays as shown.
         }
-        setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+        noticeSaveFailure(error);
       });
   }
 
