@@ -242,7 +242,8 @@ screen content, which FitShield does not do.
   bounded by the file cap; control and bidirectional-override
   characters are stripped; prototype-pollution keys are dropped; at most 500
   keys are accepted. A `customSites` list over 500 entries or a
-  `customAlternatives` list over 60 is not rejected: the extra entries are set
+  `customAlternatives` list over 60 is not rejected: the places go to usable
+  entries first (for sites, distinct ones), and the rest are set
   aside under `legacy`, added to what is already there, and counted to the user.
   Other lists that lose entries to a limit or to unusable values are reported,
   and a list or count map with nothing usable is not written. Export is read

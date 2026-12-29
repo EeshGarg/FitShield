@@ -412,7 +412,8 @@ trusts:
 - values are re-normalized through the same rules the runtime uses, so a restore
   cannot install something the worker would then have to defend against;
 - custom alternatives are re-validated individually;
-- custom sites past 500 and custom alternatives past 60 are set aside under
+- custom sites past 500 and custom alternatives past 60, counting only usable
+  (and for sites distinct) entries toward each limit, are set aside under
   `legacy`, not discarded, and the user is told how many; other entries that
   cannot be written are reported as not carried over;
 - validated **in full before anything is written**, so a file that fails halfway
