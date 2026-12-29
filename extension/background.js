@@ -1367,30 +1367,54 @@ const steppedOut = new Set();
 const HIDDEN_PASSES_KEY = "hiddenPasses";
 // What the mirror holds: key -> when the entry stops mattering.
 const sessionHidden = new Map();
-let hiddenLoad = null;
+let hiddenRead = null;
+let hiddenKnown = false;
 
 async function readHidden() {
   if (!chrome.storage.session) return; // absent: memory only
-  const stored = (await chrome.storage.session.get([HIDDEN_PASSES_KEY]))[HIDDEN_PASSES_KEY];
+  const get = () => saving(chrome.storage.session.get([HIDDEN_PASSES_KEY]));
+  const list = (await get().catch(get))[HIDDEN_PASSES_KEY];
+  const stored = new Map(Array.isArray(list) ? list : []);
+  let found = false;
 
-  for (const [key, until] of Array.isArray(stored) ? stored : []) {
+  for (const [key, until] of stored) {
     if (until > Date.now()) {
+      found = found || !steppedOut.has(key);
       steppedOut.add(key);
       sessionHidden.set(key, until);
     }
   }
+
+  // Rules built while this read was outstanding may honour one of these.
+  if (found) queueRefreshBlockingState().catch((error) => fsError("Failed to refresh after reading ended passes", error));
 }
 
-// Never rejects and never holds a caller for long.
-const loadHidden = () => (hiddenLoad = hiddenLoad || briefly(readHidden()));
+// The one real read, shared; forgotten if it fails, so the next use retries.
+function readHiddenOnce() {
+  if (!hiddenRead) {
+    hiddenRead = readHidden().then(() => { hiddenKnown = true; });
+    hiddenRead.catch((error) => {
+      hiddenRead = null;
+      fsError("Could not read the ended passes", error);
+    });
+  }
 
-// Best effort, never awaited.
+  return hiddenRead;
+}
+
+// What the rules and pages wait for: never rejects, never long. An outstanding
+// read does not stop passes being honoured, which could block valid ones for as
+// long as it hangs; readHidden refreshes the rules when it arrives instead.
+const loadHidden = () => (hiddenKnown ? Promise.resolve() : briefly(readHiddenOnce()));
+
+// Best effort, never awaited. Waits for the real read, so entries not yet read
+// are merged, never overwritten.
 function saveHidden() {
   for (const [key, until] of sessionHidden) {
     if (until <= Date.now()) sessionHidden.delete(key);
   }
 
-  loadHidden()
+  readHiddenOnce()
     .then(() => chrome.storage.session && chrome.storage.session.set({ [HIDDEN_PASSES_KEY]: [...sessionHidden] }))
     .catch((error) => fsError("Could not keep the ended passes for a restart", error));
 }
@@ -2137,15 +2161,17 @@ async function revokeAllPasses(options) {
   revokeGeneration += 1;
 
   try {
-    await saving(endAllPasses());
+    // One bound for the write and the rule update: "ok" means the site is blocked.
+    await saving(endAllPasses().then(queueRefreshBlockingState));
   } catch (error) {
-    if (error.code !== WRITE_TIMEOUT) throw error;
+    // The rules are rebuilt from the in-memory revocation whatever the write did.
+    const refreshed = queueRefreshBlockingState().catch((e) => fsError("Failed to refresh after ending passes", e));
+    if (error.code !== WRITE_TIMEOUT) {
+      await refreshed;
+      throw error;
+    }
+    await briefly(refreshed);
     return { ok: false, error: "Ending the passes could not be confirmed.", reason: "notConfirmed" };
-  } finally {
-    // A failed rule update is still reported; a slow one is not waited for.
-    await withTimeout(queueRefreshBlockingState(), 500, "Updating the rules", WRITE_TIMEOUT).catch((error) => {
-      if (error.code !== WRITE_TIMEOUT) throw error;
-    });
   }
 
   return { ok: true };
