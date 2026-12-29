@@ -872,6 +872,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield en fazla 500 özel siteyi engeller."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Bu dosyadaki $1 özel alternatif kaydedildi ancak gösterilmiyor. FitShield en fazla 60 tane gösterir."
+  },
   "importNothingRestored": {
     "message": "Bu dosyadan hiçbir şey geri yüklenemedi, bu yüzden mevcut ayarlarınız değiştirilmedi."
   },

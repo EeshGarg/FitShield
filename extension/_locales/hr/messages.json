@@ -875,6 +875,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield blokira najviše 500 prilagođenih web-stranica."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Prilagođene alternative iz ove datoteke koje su spremljene, ali se ne prikazuju: $1. FitShield prikazuje najviše 60."
+  },
   "importNothingRestored": {
     "message": "Iz ove datoteke ništa se nije moglo vratiti, pa vaše trenutačne postavke nisu promijenjene."
   },

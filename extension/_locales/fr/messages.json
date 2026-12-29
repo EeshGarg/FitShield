@@ -938,6 +938,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield bloque au maximum 500 sites personnalisés."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Alternatives personnalisées de ce fichier enregistrées mais non affichées : $1. FitShield en affiche au maximum 60."
+  },
   "importNothingRestored": {
     "message": "Rien dans ce fichier n’a pu être restauré ; vos paramètres actuels n’ont donc pas été modifiés."
   },

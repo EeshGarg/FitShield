@@ -1130,6 +1130,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield memblokir paling banyak 500 situs khusus."
   },
+  "importNotCarriedAlternatives": {
+    "message": "$1 alternatif khusus dari file ini telah disimpan tetapi tidak ditampilkan. FitShield menampilkan paling banyak 60."
+  },
   "importNothingRestored": {
     "message": "Tidak ada yang dapat dipulihkan dari file ini, jadi pengaturan Anda saat ini tidak diubah."
   },

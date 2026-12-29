@@ -1133,6 +1133,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield વધુમાં વધુ 500 કસ્ટમ સાઇટ બ્લોક કરે છે."
   },
+  "importNotCarriedAlternatives": {
+    "message": "આ ફાઇલમાંથી સાચવેલા પણ ન બતાવાતા કસ્ટમ વિકલ્પ: $1. FitShield વધુમાં વધુ 60 બતાવે છે."
+  },
   "importNothingRestored": {
     "message": "આ ફાઇલમાંથી કંઈ પુનઃસ્થાપિત કરી શકાયું નથી, તેથી તમારી હાલની સેટિંગ્સ બદલાઈ નથી."
   },

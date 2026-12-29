@@ -2669,6 +2669,10 @@
     "message": "FitShield blocks at most 500 custom sites.",
     "description": "Shown after importNotCarriedSites when the file had more than 500 usable custom sites."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Custom alternatives from this file that were saved but aren't shown: $1. FitShield shows at most 60.",
+    "description": "Settings/welcome, after importing a backup with over 60 custom alternatives; extras kept. [staged: settings.js]"
+  },
   "importNothingRestored": {
     "message": "Nothing in this file could be restored, so your current settings were not changed.",
     "description": "Shown instead of the success notice (Settings, welcome wizard, Android) when no value in the imported backup file was usable. Must make clear that the current settings are untouched."

@@ -875,6 +875,9 @@
   "importNotCarriedSitesLimit": {
     "message": "Mae FitShield yn rhwystro 500 o wefannau personol ar y mwyaf."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Dewisiadau amgen personol o'r ffeil hon a gadwyd ond nad ydynt yn cael eu dangos: $1. Mae FitShield yn dangos 60 ar y mwyaf."
+  },
   "importNothingRestored": {
     "message": "Nid oedd modd adfer dim o'r ffeil hon, felly ni newidiwyd eich gosodiadau presennol."
   },

@@ -1133,6 +1133,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield ಗರಿಷ್ಠ 500 ಕಸ್ಟಮ್ ಸೈಟ್‌ಗಳನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತದೆ."
   },
+  "importNotCarriedAlternatives": {
+    "message": "ಈ ಫೈಲ್‌ನಿಂದ ಉಳಿಸಲಾದ ಆದರೆ ತೋರಿಸದ ಕಸ್ಟಮ್ ಪರ್ಯಾಯಗಳು: $1. FitShield ಗರಿಷ್ಠ 60 ಅನ್ನು ತೋರಿಸುತ್ತದೆ."
+  },
   "importNothingRestored": {
     "message": "ಈ ಫೈಲ್‌ನಿಂದ ಏನನ್ನೂ ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿಲ್ಲ."
   },

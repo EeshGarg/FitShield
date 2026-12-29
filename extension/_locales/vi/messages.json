@@ -1136,6 +1136,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield chỉ chặn tối đa 500 trang tùy chỉnh."
   },
+  "importNotCarriedAlternatives": {
+    "message": "$1 lựa chọn thay thế tùy chỉnh trong tệp này đã được lưu nhưng không hiển thị. FitShield chỉ hiển thị tối đa 60."
+  },
   "importNothingRestored": {
     "message": "Không thể khôi phục gì từ tệp này, nên cài đặt hiện tại của bạn không bị thay đổi."
   },

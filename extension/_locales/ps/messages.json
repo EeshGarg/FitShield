@@ -1085,6 +1085,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield تر ټولو ډېر 500 دودیز سایټونه بلاکوي."
   },
+  "importNotCarriedAlternatives": {
+    "message": "د دې فایل هغه دودیز بدیلونه چې خوندي شول خو نه ښودل کېږي: $1. FitShield تر ټولو ډېر 60 ښيي."
+  },
   "importNothingRestored": {
     "message": "له دې فایل څخه هېڅ شی بېرته رانه وړل شو، نو ستاسو اوسني تنظیمات بدل نه شول."
   },

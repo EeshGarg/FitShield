@@ -1133,6 +1133,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield menyekat paling banyak 500 tapak tersuai."
   },
+  "importNotCarriedAlternatives": {
+    "message": "$1 alternatif tersuai daripada fail ini telah disimpan tetapi tidak dipaparkan. FitShield memaparkan paling banyak 60."
+  },
   "importNothingRestored": {
     "message": "Tiada apa-apa dalam fail ini dapat dipulihkan, jadi tetapan semasa anda tidak diubah."
   },

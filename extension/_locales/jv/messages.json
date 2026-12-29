@@ -1091,6 +1091,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield mblokir paling akeh 500 situs kustom."
   },
+  "importNotCarriedAlternatives": {
+    "message": "$1 alternatif kustom saka berkas iki wis disimpen nanging ora ditampilake. FitShield nampilake paling akeh 60."
+  },
   "importNothingRestored": {
     "message": "Ora ana sing bisa dipulihake saka berkas iki, mula setelan sampeyan sing saiki ora diowahi."
   },

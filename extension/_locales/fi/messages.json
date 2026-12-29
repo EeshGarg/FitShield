@@ -875,6 +875,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield estää enintään 500 omaa sivustoa."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Tästä tiedostosta tallennettuja mutta ei näytettyjä omia vaihtoehtoja: $1. FitShield näyttää enintään 60."
+  },
   "importNothingRestored": {
     "message": "Tästä tiedostosta ei voitu palauttaa mitään, joten nykyisiä asetuksiasi ei muutettu."
   },

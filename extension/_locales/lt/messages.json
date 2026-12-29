@@ -872,6 +872,9 @@
   "importNotCarriedSitesLimit": {
     "message": "„FitShield“ blokuoja daugiausia 500 pasirinktinių svetainių."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Išsaugotos, bet nerodomos pasirinktinės alternatyvos iš šio failo: $1. „FitShield“ rodo daugiausia 60."
+  },
   "importNothingRestored": {
     "message": "Iš šio failo nepavyko nieko atkurti, todėl dabartiniai jūsų nustatymai nepakeisti."
   },

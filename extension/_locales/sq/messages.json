@@ -875,6 +875,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield bllokon maksimumi 500 sajte të personalizuara."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Alternativa të personalizuara nga ky skedar që u ruajtën, por nuk shfaqen: $1. FitShield shfaq maksimumi 60."
+  },
   "importNothingRestored": {
     "message": "Asgjë në këtë skedar nuk mund të rikthehej, prandaj cilësimet tuaja aktuale nuk u ndryshuan."
   },

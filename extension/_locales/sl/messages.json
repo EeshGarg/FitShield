@@ -875,6 +875,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield blokira največ 500 spletnih mest po meri."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Alternative po meri iz te datoteke, ki so shranjene, a niso prikazane: $1. FitShield prikaže največ 60."
+  },
   "importNothingRestored": {
     "message": "Iz te datoteke ni bilo mogoče ničesar obnoviti, zato vaše trenutne nastavitve niso bile spremenjene."
   },

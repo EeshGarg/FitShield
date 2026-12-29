@@ -872,6 +872,9 @@
   "importNotCarriedSitesLimit": {
     "message": "El FitShield bloqueja com a màxim 500 llocs personalitzats."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Alternatives personalitzades d’aquest fitxer desades però no mostrades: $1. El FitShield en mostra com a màxim 60."
+  },
   "importNothingRestored": {
     "message": "No s’ha pogut restaurar res d’aquest fitxer, així que la configuració actual no s’ha canviat."
   },

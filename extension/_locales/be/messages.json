@@ -812,6 +812,9 @@
   "importNotCarriedSitesLimit": {
     "message": "FitShield блакіруе не больш за 500 уласных сайтаў."
   },
+  "importNotCarriedAlternatives": {
+    "message": "Уласныя альтэрнатывы з гэтага файла, якія захаваны, але не паказваюцца: $1. FitShield паказвае не больш за 60."
+  },
   "importNothingRestored": {
     "message": "З гэтага файла нічога не ўдалося аднавіць, таму вашы бягучыя налады не зменены."
   },
