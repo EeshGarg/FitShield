@@ -4,8 +4,7 @@
  *
  * There is no JDK here, so the Kotlin cannot be executed; these assertions read
  * the source and are weaker than behaviour tests. They pin invariants a
- * refactor could silently drop. One reproduced-by-reading gap is marked todo; it
- * has NOT been confirmed on a device.
+ * refactor could silently drop, and one limit the owner has accepted.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -59,11 +58,39 @@ test("guard: blocking matches the package NAME only, so a clone, work-profile co
   assert.doesNotMatch(svc, /userId|UserHandle|myUserId/);
 });
 
-test("an unlocked app in one split-screen pane keeps its unlock-expiry recheck when another pane's activity takes focus", {
-  todo: "breaker-31 (source-read, NOT confirmed on a device; no JDK here): FitShieldAccessibilityService.kt onAccessibilityEvent, RESET branch (~line 183): any window of another package that resolves to an Activity calls cancelRecheck(), which clears `watched` and the pending unlock-expiry Runnable. In split-screen or picture-in-picture the blocked app can still be visible in its pane, so after the unlock expires nothing re-evaluates it until that app emits a new window-state event"
-}, () => {
-  const svc = read("FitShieldAccessibilityService.kt");
-  // Expected: the RESET branch must not cancel an unlock-expiry recheck for a window that can coexist (multi-window).
-  const reset = svc.slice(svc.indexOf("Action.RESET"), svc.indexOf("Action.INTERVENE ->"));
-  assert.doesNotMatch(reset, /isActivityWindow\(pkg[\s\S]*cancelRecheck\(\)/);
+// The accepted gap: in split-screen or freeform an unlocked app can stay visible
+// while another app's Activity takes focus. That window-state event takes the
+// RESET branch, which cancels the unlock-expiry recheck, so the app is not
+// blocked again at expiry until it opens a new window. The owner accepted this
+// as a documented limit (2026-12-29). Telling the two cases apart needs access
+// to the window list, so a future fix must not widen the service's access
+// without revisiting SECURITY.md and the in-app disclosure.
+// Source-read only; not confirmed on a device.
+// canRetrieveWindowContent="false" is asserted by play-release.test.js ("the
+// accessibility service reads only what the disclosure says it reads").
+test("split-screen: the unlock-expiry recheck is limited by design to window-state events (documented limit)", () => {
+  const config = fs
+    .readFileSync(path.join(path.dirname(MANIFEST), "res", "xml", "accessibility_service_config.xml"), "utf8")
+    .replace(/<!--[\s\S]*?-->/g, "");
+  assert.deepEqual(
+    [...config.matchAll(/android:accessibilityEventTypes\s*=\s*"([^"]*)"/g)].map((m) => m[1]),
+    ["typeWindowStateChanged"]
+  );
+  assert.doesNotMatch(config, /flagRetrieveInteractiveWindows/);
+
+  // Nor may the service widen itself at runtime.
+  assert.doesNotMatch(read("FitShieldAccessibilityService.kt"), /serviceInfo|setServiceInfo/);
+
+  // Comments are what is under test here, so this reads the unstripped source.
+  const raw = fs.readFileSync(path.join(KT, "FitShieldAccessibilityService.kt"), "utf8");
+  const start = raw.indexOf("Action.RESET ->");
+  const stop = raw.indexOf("Action.INTERVENE ->", start);
+  assert.ok(start >= 0 && stop > start, "RESET branch not found");
+  const reset = raw.slice(start, stop);
+  assert.match(
+    reset,
+    /\/\/ Known limit: in split-screen[^\n]*\n(?:\s*\/\/[^\n]*\n)+\s*if \([^\n]*\) cancelRecheck\(\)/,
+    "the split-screen limit is no longer documented next to the cancel"
+  );
+  assert.match(reset, /canRetrieveWindowContent=true/);
 });

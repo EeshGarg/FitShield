@@ -214,6 +214,13 @@ class FitShieldAccessibilityService : AccessibilityService() {
                 // unlocked app is still in front, so it must not cancel the unlock-expiry
                 // recheck; that re-verifies the wall clock at fire time. A pending debounce
                 // recheck is about one switch, so any real window ends it.
+                //
+                // Known limit: in split-screen or freeform the unlocked app can stay visible
+                // while another Activity takes focus, and it is then not re-blocked at expiry
+                // until it opens a new window. These events cannot tell that apart from the
+                // user having left, and getWindows() needs canRetrieveWindowContent=true,
+                // which this service deliberately does not declare. Keeping the timer armed
+                // without that knowledge would send the user home out of an unrelated app.
                 if (debounceWatch || (pkg != null && isActivityWindow(pkg, event.className?.toString()))) cancelRecheck()
                 return
             }
