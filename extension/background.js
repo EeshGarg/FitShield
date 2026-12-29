@@ -2705,13 +2705,15 @@ function seedSettings(repair) {
       dietPreference: settings.dietPreference,
       stats: settings.stats
     }, raw);
-    // A repair only fills absent settings (absent stats/passes already mean
-    // none), plus the refused-site move.
-    if (repair) {
-      for (const key of Object.keys(wanted)) {
-        const keep = raw[key] === undefined ? key !== "stats" && key !== "passes" : wanted.legacy && (key === "customSites" || key === "legacy");
-        if (!keep) delete wanted[key];
-      }
+    // Only absent settings are filled. A stored value is never rewritten:
+    // readSettings caps and drops on read, so writing it back would cut it. The
+    // exceptions lose nothing: the schema stamp, and the move of refused sites.
+    // To a repair, absent stats and passes already mean none.
+    for (const key of Object.keys(wanted)) {
+      const keep = raw[key] === undefined
+        ? !repair || (key !== "stats" && key !== "passes")
+        : key === FitShieldCore.SCHEMA_KEY || (wanted.legacy && (key === "customSites" || key === "legacy"));
+      if (!keep) delete wanted[key];
     }
     const changes = FitShieldBlocklistRecords.changedOnly(wanted, raw);
     // Refused (quota, IO): repairSettings retries; the rules are still installed.
