@@ -56,3 +56,6 @@ CLAUDE.local.md
 # Local, non-public working notes (reports and competitor research). Never committed.
 /reports/
 /competitors/
+
+# Per-shard mutation reports written under a job runner
+/run-mutation-shard-*.json

@@ -6,12 +6,17 @@
  */
 const os = require("os");
 const { spawn, spawnSync } = require("child_process");
+const fs = require("fs");
 
 const GIB = 1024 * 1024 * 1024;
 const DEFAULT_MIN_FREE_GIB = 2.5;
 const PER_WORKER_BYTES = GIB;
 const FIRST_BACKOFF_MS = 250;
 const MAX_BACKOFF_MS = 5000;
+// How long a child that has exited, or has been killed, may take to close its
+// output before the result is taken without it.
+const CLOSE_GRACE_MS = 5000;
+const TASKKILL_TIMEOUT_MS = 20000;
 
 /** May another worker start? Free memory must be ABOVE base + 1 GiB per running worker. */
 function canAdmit({ freeBytes, running, minFreeBytes = DEFAULT_MIN_FREE_GIB * GIB }) {
@@ -84,23 +89,85 @@ async function runPool({ items, size, task, signal, minFreeBytes, freemem = os.f
   if (failure) throw failure;
 }
 
-/** Kills a child and everything it started. */
-function killTree(child) {
-  if (!child.pid) return;
-  if (process.platform === "win32") {
-    spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
-  } else {
-    try {
-      process.kill(-child.pid, "SIGKILL");
-    } catch (e) {
-      child.kill("SIGKILL");
+/** Every descendant of `pid`, from /proc or ps. Test runs may nest process groups. */
+function descendants(pid) {
+  const parents = [];
+  try {
+    for (const name of fs.readdirSync("/proc")) {
+      if (!/^\d+$/.test(name)) continue;
+      try {
+        const stat = fs.readFileSync(`/proc/${name}/stat`, "utf8");
+        parents.push([Number(name), Number(stat.slice(stat.lastIndexOf(")") + 2).split(" ")[1])]);
+      } catch (e) {
+        // exited meanwhile
+      }
+    }
+  } catch (e) {
+    const r = spawnSync("ps", ["-A", "-o", "pid=,ppid="], { encoding: "utf8", timeout: 10000 });
+    for (const line of String(r.stdout || "").split("\n")) parents.push(line.trim().split(/\s+/).map(Number));
+  }
+  const found = new Set([pid]);
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const [child, parent] of parents) {
+      if (found.has(parent) && !found.has(child)) {
+        found.add(child);
+        grew = true;
+      }
     }
   }
+  found.delete(pid);
+  return [...found];
+}
+
+/**
+ * Kills a child and everything it started. Never blocks the event loop, and
+ * resolves even when the system kill tool hangs or is refused: the child itself
+ * is always terminated directly as well, which on Windows also ends the
+ * processes node started from it (libuv puts them in a kill-on-close job).
+ */
+function killTree(child, { spawnKill = spawn, platform = process.platform, timeoutMs = TASKKILL_TIMEOUT_MS } = {}) {
+  if (!child.pid) return Promise.resolve();
+  if (platform !== "win32") {
+    for (const pid of [-child.pid, ...descendants(child.pid), child.pid]) {
+      try {
+        process.kill(pid, "SIGKILL");
+      } catch (e) {
+        // already gone
+      }
+    }
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    let killer = null;
+    let timer = null;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      child.kill("SIGKILL");
+      resolve();
+    };
+    try {
+      killer = spawnKill("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+    } catch (e) {
+      return finish();
+    }
+    timer = setTimeout(() => {
+      killer.kill();
+      finish();
+    }, timeoutMs);
+    killer.on("error", finish);
+    killer.on("close", finish);
+  });
 }
 
 /** The test child environment: no browsers, no inherited runner or git state. */
 function childEnv(tmpDir, extra = {}, base = process.env) {
   const env = { ...base, FS_REAL_BROWSER: "0", TMPDIR: tmpDir, TMP: tmpDir, TEMP: tmpDir };
+  // A test that runs a tool must not inherit this run's shard.
+  for (const name of ["SHARD_INDEX", "SHARD_COUNT"]) delete env[name];
   // CI would override FS_REAL_BROWSER=0 (tools/lib/browser-gate.js).
   for (const name of ["CI", "FS_CHROMIUM_ALLOWED", "FS_CHROME", "FS_FIREFOX", "NODE_TEST_CONTEXT", "NODE_V8_COVERAGE", "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"]) {
     delete env[name];
@@ -114,14 +181,16 @@ const FAILED_LINE = /^\s*not ok \d+(?: - (.*))?$/;
  * Runs `node --test` on `files` in `cwd` and stops at the first failing test
  * unless `failFast` is false. Resolves (never rejects) to
  * { status: "passed"|"failed"|"timeout"|"cancelled"|"error", failed: [names] }.
+ * It resolves even if the process tree cannot be killed or something keeps the
+ * output open; `leaked: true` then says so.
  */
-function runTests({ cwd, files, tmpDir, timeoutMs, signal, failFast = true, env }) {
+function runTests({ cwd, files, tmpDir, timeoutMs, signal, failFast = true, env, kill = killTree, graceMs = CLOSE_GRACE_MS, spawnChild = spawn }) {
   return new Promise((resolve) => {
     if (signal && signal.aborted) return resolve({ status: "cancelled", failed: [] });
     const args = ["--test", "--test-concurrency=1", "--test-reporter=tap", "--test-reporter-destination=stdout", ...files];
     let child;
     try {
-      child = spawn(process.execPath, args, {
+      child = spawnChild(process.execPath, args, {
         cwd,
         env: childEnv(tmpDir, env),
         stdio: ["ignore", "pipe", "ignore"],
@@ -134,10 +203,24 @@ function runTests({ cwd, files, tmpDir, timeoutMs, signal, failFast = true, env 
     const failed = [];
     let pending = "";
     let outcome = null;
+    let settled = false;
+    let grace = null;
+    const judge = (code) => outcome || (code === 0 && !failed.length ? "passed" : "failed");
+    // 'close' waits for every holder of the output pipe, so it may never come.
+    const abandonAfterGrace = (code) => {
+      clearTimeout(grace);
+      grace = setTimeout(() => {
+        child.stdout.destroy();
+        child.unref();
+        finish({ status: judge(code), failed, leaked: true });
+      }, graceMs);
+    };
     const stop = (why) => {
-      if (outcome) return;
+      if (outcome || settled) return;
       outcome = why;
-      killTree(child);
+      Promise.resolve(kill(child)).finally(() => {
+        if (!settled) abandonAfterGrace(null);
+      });
     };
     const onAbort = () => stop("cancelled");
     const timer = setTimeout(() => stop("timeout"), timeoutMs);
@@ -154,16 +237,19 @@ function runTests({ cwd, files, tmpDir, timeoutMs, signal, failFast = true, env 
       }
     });
     const finish = (result) => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
+      clearTimeout(grace);
       if (signal) signal.removeEventListener("abort", onAbort);
       resolve(result);
     };
     child.on("error", (error) => finish({ status: "error", failed, message: error.message }));
-    child.on("close", (code) => {
-      if (outcome) finish({ status: outcome, failed });
-      else finish({ status: code === 0 && !failed.length ? "passed" : "failed", failed });
+    child.on("exit", (code) => {
+      if (!settled) abandonAfterGrace(code);
     });
+    child.on("close", (code) => finish({ status: judge(code), failed }));
   });
 }
 
-module.exports = { GIB, DEFAULT_MIN_FREE_GIB, canAdmit, poolSize, runPool, runTests, killTree, childEnv, delay };
+module.exports = { GIB, DEFAULT_MIN_FREE_GIB, descendants, canAdmit, poolSize, runPool, runTests, killTree, childEnv, delay };

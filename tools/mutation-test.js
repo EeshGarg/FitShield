@@ -7,6 +7,10 @@
  *
  * Run with --help for options. See tools/README.md.
  *
+ * Nothing may wait for ever: every test child has its stdin closed, no real
+ * browser, and a hard timeout that kills its whole process tree; the run itself
+ * has a wall-clock budget.
+ *
  * Isolation: the working tree is never written. Each worker has its own copy of
  * the repository (tracked and untracked-but-not-ignored files; without git, what
  * .gitignore does not exclude) under the OS temp directory, removed on exit and
@@ -42,6 +46,13 @@ const { walkRepository, isUnreadable } = require("./lib/snapshot-files");
 const ROOT = path.join(__dirname, "..");
 const CORE_FILE = "extension/fitshield-core.js";
 const BUNDLE = "extension/blocklist.js";
+const BASELINE_TIMEOUT_S = 900;
+const MIN_TIMEOUT_S = 30;
+const DEFAULT_BUDGET_MIN = 720;
+const MAX_SHARDS = 64;
+const HEARTBEAT_MS = 60000;
+const GIT_TIMEOUT_MS = 120000;
+const RESULT_MARK = "mutation-test: shard-result ";
 
 // The decision logic in fitshield-core.js: hostnames and custom sites, passes
 // and their limits, repeat friction, schedules, normalizers and migrations.
@@ -81,17 +92,33 @@ const HELP = `Usage: node tools/mutation-test.js [options]
   --min-free-gib G     keep this much memory free: a test run starts only while free
                        memory is above G + 1 GiB per running worker (default ${pool.DEFAULT_MIN_FREE_GIB})
   --sample N           a deterministic sample of N mutants
-  --shard i/N          part i (from 1) of N; or env SHARD_INDEX (from 1) and SHARD_COUNT
-  --timeout-factor F   per-mutant timeout = F x the clean run of its tests (default 3, floor 10 s)
+  --shard i/N          part i of N, i counted from 1 (1 <= i <= N)
+                       Or by environment, as a job runner sets it: SHARD_INDEX counted
+                       from 0 (0 to SHARD_COUNT - 1) and SHARD_COUNT (1 to ${MAX_SHARDS}), so
+                       SHARD_INDEX=0 is --shard 1/N. --shard wins over the environment.
+                       Each shard runs the whole baseline and its own part of the mutants.
+                       Combine the reports or logs with tools/mutation-merge.js
+  --baseline-timeout S hard limit for one test file's clean run (default ${BASELINE_TIMEOUT_S}); a file
+                       that exceeds it stops the run and is named
+  --timeout-factor F   mutant timeout = F x the clean run of its tests (default 3)
+  --min-timeout S      lower bound of a mutant timeout (default ${MIN_TIMEOUT_S})
+  --budget M           wall-clock limit for the whole run in minutes (default ${DEFAULT_BUDGET_MIN}, or
+                       env FS_MUTATION_BUDGET_MIN); the report so far is written
+  --real-browser       let tests launch a real browser (off: FS_REAL_BROWSER=0)
   --all-selected       run every mapped test file for each mutant, not only those
                        whose clean run executed the mutated code (far slower)
   --fail-under S       exit 1 when the mutation score (percent) is below S
-  --report PATH        JSON report (default .test-results/mutation/report.json)
+  --report PATH        JSON report (default .test-results/mutation/report.json, or
+                       report.shard-i-of-N.json; run-mutation-shard-i-of-N.json in the
+                       repository root under such a runner, which keeps only run-* files)
   --root DIR           repository to test (default: this one)
   --list               print the mutant ids and stop
 
+A mutant that times out counts as detected (killed), and is listed.
+
 Exit status: 0 ran (survivors are findings, not failures), 1 below --fail-under,
-2 usage error or a target whose tests fail before mutation, 130 cancelled.
+2 usage error, or a target whose tests fail or hang before mutation,
+3 budget exhausted, 130 cancelled.
 
 Measured on Windows, 24 logical CPUs, other work running on the machine:
   \`npm run check:quick\` (40 mutants, 185 test files)   --jobs 2   3360 s
@@ -106,6 +133,23 @@ function parseShard(value) {
   const shard = m && { index: Number(m[1]), count: Number(m[2]) };
   if (!shard || shard.index < 1 || shard.index > shard.count) throw new Error(`shard must be i/N with 1 <= i <= N, got "${value}"`);
   return shard;
+}
+
+/**
+ * SHARD_INDEX (from 0) and SHARD_COUNT to the 1-based shard used elsewhere, or
+ * undefined when neither is set. Anything else throws: a bad value must never
+ * fall back to running every mutant.
+ */
+function shardFromEnv({ SHARD_INDEX: index, SHARD_COUNT: count }) {
+  if (index === undefined && count === undefined) return undefined;
+  const whole = (v) => (/^\d+$/.test(v || "") ? Number(v) : NaN);
+  const i = whole(index);
+  const n = whole(count);
+  if (!(n >= 1 && n <= MAX_SHARDS && i >= 0 && i < n)) {
+    const shown = (v) => (v === undefined ? "unset" : `"${v}"`);
+    throw new Error(`shard environment needs SHARD_COUNT from 1 to ${MAX_SHARDS} and SHARD_INDEX from 0 to SHARD_COUNT - 1, got SHARD_INDEX ${shown(index)} and SHARD_COUNT ${shown(count)}`);
+  }
+  return { index: i + 1, count: n };
 }
 
 function parseArgs(argv, env = process.env) {
@@ -129,6 +173,10 @@ function parseArgs(argv, env = process.env) {
     else if (a === "--sample") o.sample = Math.floor(number(a, value(), 1));
     else if (a === "--shard") o.shard = parseShard(value());
     else if (a === "--timeout-factor") o.timeoutFactor = number(a, value(), 1);
+    else if (a === "--baseline-timeout") o.baselineTimeoutMs = number(a, value(), 1) * 1000;
+    else if (a === "--min-timeout") o.minTimeoutMs = number(a, value(), 1) * 1000;
+    else if (a === "--budget") o.budgetMs = number(a, value(), 0.01) * 60000;
+    else if (a === "--real-browser") o.realBrowser = true;
     else if (a === "--fail-under") o.failUnder = number(a, value(), 0);
     else if (a === "--report") o.reportPath = path.resolve(value());
     else if (a === "--root") o.root = path.resolve(value());
@@ -137,7 +185,9 @@ function parseArgs(argv, env = process.env) {
     else if (a === "--help" || a === "-h") o.help = true;
     else throw new Error(`unknown argument ${a}`);
   }
-  if (!o.shard && (env.SHARD_INDEX || env.SHARD_COUNT)) o.shard = parseShard(`${env.SHARD_INDEX}/${env.SHARD_COUNT}`);
+  const fromEnv = o.shard ? undefined : shardFromEnv(env);
+  if (fromEnv) o.shard = fromEnv;
+  if (o.budgetMs === undefined && env.FS_MUTATION_BUDGET_MIN) o.budgetMs = number("FS_MUTATION_BUDGET_MIN", env.FS_MUTATION_BUDGET_MIN, 0.01) * 60000;
   return o;
 }
 
@@ -205,7 +255,7 @@ function excluded(rel) {
 }
 
 function git(cwd, args) {
-  return spawnSync("git", args, { cwd, env: pool.childEnv(os.tmpdir()), encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  return spawnSync("git", args, { cwd, env: pool.childEnv(os.tmpdir()), encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: GIT_TIMEOUT_MS });
 }
 
 const isCheckout = (root) => {
@@ -252,7 +302,7 @@ function makeTemplate(root, target, { log = console.error, copyFile = fs.copyFil
       log("mutation-test: warning: git is not installed, so the copy has no repository of its own");
       break;
     }
-    if (r.status !== 0) throw new Error(`git ${args.join(" ")} failed in the temporary copy: ${r.stderr}`);
+    if (r.status !== 0) throw new Error(`git ${args.join(" ")} failed in the temporary copy: ${r.error ? r.error.message : r.stderr}`);
   }
   return skipped;
 }
@@ -340,6 +390,8 @@ function buildReport(state) {
     version: 1,
     complete: state.complete,
     cancelled: state.cancelled,
+    budgetExhausted: state.budgetExhausted,
+    mutantSet: state.mutantSet,
     jobs: state.jobs,
     shard: state.shard || null,
     sample: state.sample || null,
@@ -367,9 +419,11 @@ function summary(report) {
   const line = (name, x) => `  ${score(x).padStart(6)}  ${x.killed + x.timeout}/${x.killed + x.timeout + x.survived}  ${name}`;
   const out = [
     `mutation-test: ${t.mutants} of ${report.planned} mutant(s) in ${report.seconds} s with ${report.jobs} job(s): ` +
-      `${t.killed} killed, ${t.timeout} timed out, ${t.survived} survived, ${t.error} error(s); score ${score(t)}`
+      `${t.killed} killed, ${t.timeout} timed out, ${t.survived} survived, ${t.error} error(s); score ${score(t)}`,
+    "A timed out mutant counts as detected (killed)."
   ];
-  if (report.cancelled) out.push("CANCELLED: the figures cover only the mutants that ran.");
+  if (report.budgetExhausted) out.push("BUDGET EXHAUSTED: the figures cover only the mutants that ran.");
+  else if (report.cancelled) out.push("CANCELLED: the figures cover only the mutants that ran.");
   out.push("Score per file:", ...Object.entries(report.files).map(([k, v]) => line(k, v)));
   out.push("Score per function:", ...Object.entries(report.functions).map(([k, v]) => line(k, v)));
   for (const a of report.aborted) out.push(`Not mutated: ${a.file}: ${a.reason}`);
@@ -393,24 +447,48 @@ function summary(report) {
   return out.join("\n");
 }
 
+/** One ASCII line for the log, from which tools/mutation-merge.js rebuilds a shard. */
+function resultLine(report) {
+  const { shard, mutantSet, complete, aborted, results, seconds, jobs, planned } = report;
+  const rows = results.map((r) => [r.id, r.status, r.function || null]);
+  const json = JSON.stringify({ version: 1, shard, mutantSet, complete, aborted, seconds, jobs, planned, rows });
+  return RESULT_MARK + json.replace(/[^\x20-\x7e]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+}
+
+function defaultReportPath(root, shard, env = process.env) {
+  const dir = path.join(root, ".test-results", "mutation");
+  if (!shard) return path.join(dir, "report.json");
+  const part = `${shard.index}-of-${shard.count}`;
+  return env.SHARD_COUNT !== undefined ? path.join(root, `run-mutation-shard-${part}.json`) : path.join(dir, `report.shard-${part}.json`);
+}
+
 /**
  * Runs the whole measurement. Resolves to { exitCode, report }.
  * Options are those of the command line plus `signal`, `freemem`, `log`,
- * `minTimeoutMs`, `copyFile` and `onWorkDir`.
+ * `copyFile`, `onWorkDir` and `heartbeatMs`. There is no budget unless `budgetMs` is given.
  */
 async function run(options = {}) {
   const root = path.resolve(options.root || ROOT);
   const log = options.log || ((s) => console.error(s));
-  const signal = options.signal;
-  const aborted = () => Boolean(signal && signal.aborted);
+  // Stops everything: the caller's signal, the budget, or a hung baseline.
+  const stop = new AbortController();
+  const signal = stop.signal;
+  const cancel = () => stop.abort();
+  const external = options.signal;
+  const aborted = () => signal.aborted;
   const { mutants, discarded } = collectMutants(root, options);
-  const planned = shardMutants(sampleMutants(mutants, options.sample), options.shard);
+  const sampled = sampleMutants(mutants, options.sample);
+  const planned = shardMutants(sampled, options.shard);
+  const childOptions = options.realBrowser ? { FS_REAL_BROWSER: "1" } : {};
+  const baselineMs = options.baselineTimeoutMs || BASELINE_TIMEOUT_S * 1000;
+  const floorMs = options.minTimeoutMs === undefined ? MIN_TIMEOUT_S * 1000 : options.minTimeoutMs;
   const jobs = pool.poolSize(options.jobs);
   const state = {
     planned, discarded, jobs, shard: options.shard, sample: options.sample, started: Date.now(),
-    results: [], selections: {}, aborted: [], complete: false, cancelled: false
+    results: [], selections: {}, aborted: [], complete: false, cancelled: false, budgetExhausted: false,
+    mutantSet: { count: sampled.length, sha1: crypto.createHash("sha1").update(sampled.map((m) => m.id).join("\n")).digest("hex") }
   };
-  const reportPath = options.reportPath || path.join(root, ".test-results", "mutation", "report.json");
+  const reportPath = options.reportPath || defaultReportPath(root, options.shard);
   const admission = {
     signal,
     freemem: options.freemem,
@@ -425,6 +503,20 @@ async function run(options = {}) {
 
   log(`mutation-test: ${planned.length} mutant(s) (${mutants.length} generated), up to ${jobs} job(s)`);
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "fs-mutation-"));
+  if (external && external.aborted) cancel();
+  else if (external) external.addEventListener("abort", cancel);
+  const budget = options.budgetMs && setTimeout(() => {
+    state.budgetExhausted = true;
+    log(`mutation-test: budget of ${round(options.budgetMs / 60000)} min exhausted, stopping`);
+    cancel();
+  }, options.budgetMs);
+  // Names what is still running, so a slow or stuck file is visible in the log.
+  const running = new Map(); // what -> start time
+  const heartbeat = setInterval(() => {
+    for (const [what, from] of running) {
+      if (Date.now() - from >= (options.heartbeatMs || HEARTBEAT_MS)) log(`mutation-test: still running ${what} (${Math.round((Date.now() - from) / 1000)} s)`);
+    }
+  }, options.heartbeatMs || HEARTBEAT_MS);
   try {
     if (options.onWorkDir) options.onWorkDir(work);
     const template = path.join(work, "template");
@@ -471,12 +563,18 @@ async function run(options = {}) {
         const dirs = slotDirs(slot);
         const record = path.join(dirs.tmp, "coverage");
         const from = Date.now();
+        running.set(testFile, from);
         const r = await pool.runTests({
-          cwd: dirs.copy, files: [testFile], tmpDir: dirs.tmp, timeoutMs: 30 * 60000, signal, failFast: false,
-          env: { NODE_V8_COVERAGE: record }
+          cwd: dirs.copy, files: [testFile], tmpDir: dirs.tmp, timeoutMs: baselineMs, signal, failFast: false,
+          env: { ...childOptions, NODE_V8_COVERAGE: record }
         });
+        running.delete(testFile);
         const ms = Date.now() - from;
         if (r.status === "cancelled" || aborted()) return;
+        if (r.status === "timeout") {
+          cancel();
+          throw new Error(`baseline timed out: ${testFile} did not finish within ${round(baselineMs / 1000)} s unmutated; its process tree was killed (--baseline-timeout raises the limit)`);
+        }
         const problem = r.status === "passed" ? null : `clean run ${r.status}: ${testFile}: ${r.failed.slice(0, 5).join("; ") || r.message || "no test name"}`;
         clean.set(testFile, { ms, problem, executed: coverage.executedIds(record, wanted) });
         fs.rmSync(record, { recursive: true, force: true });
@@ -520,7 +618,8 @@ async function run(options = {}) {
         const dirs = slotDirs(slot);
         const tests = testsFor(mutant);
         const expected = tests.reduce((ms, t) => ms + durations.get(t), 0);
-        const limit = Math.max(options.minTimeoutMs === undefined ? 10000 : options.minTimeoutMs, expected * (options.timeoutFactor || 3));
+        const factor = options.timeoutFactor || 3;
+        const limit = Math.max(floorMs, expected * factor);
         const from = Date.now();
         let status = "survived";
         let killedBy = null;
@@ -529,8 +628,12 @@ async function run(options = {}) {
         try {
           restore = tests.length ? plant(dirs.copy, mutant) : null;
           for (const files of batches(tests, targets.get(mutant.file).direct, durations)) {
-            const timeoutMs = Math.max(1, from + limit - Date.now());
-            const r = await pool.runTests({ cwd: dirs.copy, files, tmpDir: dirs.tmp, timeoutMs, signal });
+            // Each child is also held to its own files, so a hang is caught early.
+            const own = Math.max(floorMs, factor * files.reduce((ms, t) => ms + durations.get(t), 0));
+            const timeoutMs = Math.max(1, Math.min(own, from + limit - Date.now()));
+            running.set(mutant.id, Date.now());
+            const r = await pool.runTests({ cwd: dirs.copy, files, tmpDir: dirs.tmp, timeoutMs, signal, env: childOptions });
+            running.delete(mutant.id);
             // Ctrl-C can reach a child before the handler here has run.
             if (r.status === "cancelled" || aborted()) return;
             if (r.status === "passed") continue;
@@ -556,13 +659,20 @@ async function run(options = {}) {
     state.cancelled = aborted();
     state.complete = !state.cancelled;
   } finally {
-    fs.rmSync(work, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
+    clearTimeout(budget);
+    clearInterval(heartbeat);
+    if (external) external.removeEventListener("abort", cancel);
+    try {
+      fs.rmSync(work, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
+    } catch (error) {
+      log(`mutation-test: warning: could not remove ${work} (${error.code || error.message})`);
+    }
   }
 
   const report = buildReport(state);
   writeReport(reportPath, report);
   let exitCode = 0;
-  if (state.cancelled) exitCode = 130;
+  if (state.cancelled) exitCode = state.budgetExhausted ? 3 : 130;
   else if (state.aborted.length) exitCode = 2;
   else if (options.failUnder !== undefined && (report.totals.score === null || report.totals.score < options.failUnder)) exitCode = 1;
   return { exitCode, report, reportPath };
@@ -579,14 +689,21 @@ async function main(argv) {
     for (const m of shardMutants(sampleMutants(mutants, options.sample), options.shard)) console.log(m.id);
     return 0;
   }
+  const budgetMs = options.budgetMs || DEFAULT_BUDGET_MIN * 60000;
+  // Last resort: if winding down itself hangs, give the slot back anyway.
+  setTimeout(() => {
+    console.error("mutation-test: did not stop within its budget, exiting");
+    process.exit(3);
+  }, budgetMs + 5 * 60000).unref();
   const controller = new AbortController();
   const cancel = () => controller.abort();
   const signals = ["SIGINT", "SIGTERM", "SIGHUP"];
   for (const s of signals) process.on(s, cancel);
   try {
-    const { exitCode, report, reportPath } = await run({ ...options, signal: controller.signal });
+    const { exitCode, report, reportPath } = await run({ ...options, budgetMs, signal: controller.signal });
     console.log(summary(report));
     console.log(`Report: ${reportPath}`);
+    if (report.shard) console.log(resultLine(report)); // last, so a log tail keeps it
     return exitCode;
   } finally {
     for (const s of signals) process.removeListener(s, cancel);
@@ -605,4 +722,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { run, main, makeTemplate, parseArgs, collectMutants, sampleMutants, shardMutants, selectTests, batches, summary, CORE_FUNCTIONS, DEFAULT_TESTS, HELP };
+module.exports = { run, main, makeTemplate, parseArgs, collectMutants, sampleMutants, shardMutants, selectTests, batches, summary, tally, group, resultLine, defaultReportPath, RESULT_MARK, CORE_FUNCTIONS, DEFAULT_TESTS, HELP };

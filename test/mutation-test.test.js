@@ -205,7 +205,7 @@ test("sampling and sharding split the mutants deterministically", () => {
   assert.deepEqual(sample, tool.sampleMutants(all, 10));
   const parts = [1, 2, 3].map((index) => tool.shardMutants(sample, { index, count: 3 }));
   assert.deepEqual(parts.flat().map((m) => m.id).sort(), sample.map((m) => m.id).sort());
-  assert.deepEqual(tool.parseArgs([], { SHARD_INDEX: "2", SHARD_COUNT: "3" }).shard, { index: 2, count: 3 });
+  assert.deepEqual(tool.parseArgs([], { SHARD_INDEX: "1", SHARD_COUNT: "3" }).shard, { index: 2, count: 3 });
   assert.deepEqual(tool.parseArgs(["--shard", "1/2"], {}).shard, { index: 1, count: 2 });
   assert.throws(() => tool.parseArgs(["--shard", "0/2"], {}), /shard/);
   assert.throws(() => tool.parseArgs([], { SHARD_INDEX: "1" }), /shard/);
