@@ -49,7 +49,9 @@ const ALLOWED_IMPORTS = {
   // The site-record helpers the settings page also uses. The worker used to carry
   // its own byte-identical copy of this logic; sharing the one module is what
   // stops the site keys the page writes drifting from the ones the worker reads.
-  "blocklist-records.js": "FitShieldBlocklistRecords"
+  "blocklist-records.js": "FitShieldBlocklistRecords",
+  // Backup import and "Reset everything" run in the worker, on its write chains.
+  "backup.js": "FitShieldBackup"
 };
 
 // Extract the string arguments of every importScripts(...) call in `source`,

@@ -355,9 +355,9 @@ function assertNoAndroidPayload(stageDir) {
 // Firefox needs an event page (background.scripts). Order matters: background.js
 // references FitShieldBlocklist (the engine bundle), FitShieldCore (the shared
 // decision layer) and FitShieldBlocklistRecords (the shared site-record helpers),
-// so all three must be evaluated first. On Chromium the same three files are
-// pulled in by background.js's own importScripts call.
-const BACKGROUND_SCRIPTS = ["blocklist.js", "fitshield-core.js", "blocklist-records.js", "background.js"];
+// and FitShieldBackup (import and reset), so all four must be evaluated first. On
+// Chromium the same files are pulled in by background.js's own importScripts calls.
+const BACKGROUND_SCRIPTS = ["blocklist.js", "fitshield-core.js", "blocklist-records.js", "backup.js", "background.js"];
 
 function firefoxManifest(base) {
   const manifest = JSON.parse(JSON.stringify(base));

@@ -1063,6 +1063,42 @@
     return lost.length ? { ...result, trimmed: lost } : result;
   }
 
+  // ---- What a page calls: the worker does the write --------------------------
+  // In the worker, import and reset hold its write chains, so a write of its own
+  // already under way cannot put old data back. The page does it itself only
+  // when no worker takes the request.
+  async function askWorker(send) {
+    let reply = null;
+    try {
+      reply = await send();
+    } catch (error) {
+      // No worker to ask.
+    }
+    if (reply && reply.ok === false) {
+      const { error: message, ok, ...details } = reply;
+      throw Object.assign(new Error(String(message)), details);
+    }
+    return reply;
+  }
+
+  /** importFromTextDetailed, run by the worker. Same result and errors, plus error.reason "notConfirmed". */
+  async function requestImport(text) {
+    const reply = await askWorker(() => chrome.runtime.sendMessage({ type: "importBackup", text }));
+    if (!reply || typeof reply.count !== "number") {
+      return importFromTextDetailed(text);
+    }
+    const result = { count: reply.count, notCarried: reply.notCarried };
+    return reply.trimmed && reply.trimmed.length ? { ...result, trimmed: reply.trimmed } : result;
+  }
+
+  /** resetAll, run by the worker. */
+  async function requestReset() {
+    const reply = await askWorker(() => chrome.runtime.sendMessage({ type: "resetAll" }));
+    if (!reply || reply.reset !== true) {
+      await resetAll();
+    }
+  }
+
   // ---- Optional passphrase-encrypted backups -------------------------------
   // Envelope: { format, v:1, kdf:{name:"PBKDF2-SHA256",iterations,salt}, cipher:{name:"AES-GCM-256",iv}, data }
   // (salt, iv, data are base64; data is ciphertext||tag). The plaintext is the ordinary backup
@@ -1376,6 +1412,8 @@
   }
 
   const api = {
+    requestImport,
+    requestReset,
     exportCsv,
     CSV_STAT_COLUMNS,
     FILE_NAME,
