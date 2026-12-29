@@ -870,7 +870,10 @@
     "message": "Alcune impostazioni di questo file erano danneggiate, quindi per quelle sono state mantenute le impostazioni attuali."
   },
   "importNotCarriedSites": {
-    "message": "Siti personalizzati di questo file salvati ma non bloccati: $1. FitShield blocca al massimo 500 siti personalizzati."
+    "message": "Siti personalizzati di questo file salvati ma non bloccati: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blocca al massimo 500 siti personalizzati."
   },
   "importNothingRestored": {
     "message": "Non è stato possibile ripristinare nulla da questo file, quindi le impostazioni attuali non sono state modificate."

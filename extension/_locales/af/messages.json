@@ -867,7 +867,10 @@
     "message": "Sommige instellings in hierdie lêer was beskadig, daarom is jou huidige instellings vir dié behou."
   },
   "importNotCarriedSites": {
-    "message": "Eie werwe uit hierdie lêer wat gestoor is maar nie geblokkeer word nie: $1. FitShield blokkeer hoogstens 500 eie werwe."
+    "message": "Eie werwe uit hierdie lêer wat gestoor is maar nie geblokkeer word nie: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokkeer hoogstens 500 eie werwe."
   },
   "importNothingRestored": {
     "message": "Niks in hierdie lêer kon herstel word nie, daarom is jou huidige instellings nie verander nie."

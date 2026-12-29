@@ -867,7 +867,10 @@
     "message": "Mõned selle faili seaded olid rikutud, seega jäid nende puhul alles teie praegused seaded."
   },
   "importNotCarriedSites": {
-    "message": "Sellest failist salvestatud, kuid blokeerimata kohandatud saite: $1. FitShield blokeerib kuni 500 kohandatud saiti."
+    "message": "Sellest failist salvestatud, kuid blokeerimata kohandatud saite: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokeerib kuni 500 kohandatud saiti."
   },
   "importNothingRestored": {
     "message": "Sellest failist ei õnnestunud midagi taastada, seega teie praeguseid seadeid ei muudetud."

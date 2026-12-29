@@ -1137,7 +1137,10 @@
     "message": "Algumas configurações deste arquivo estavam danificadas, então suas configurações atuais foram mantidas para elas."
   },
   "importNotCarriedSites": {
-    "message": "Sites personalizados deste arquivo que foram salvos, mas não são bloqueados: $1. O FitShield bloqueia no máximo 500 sites personalizados."
+    "message": "Sites personalizados deste arquivo que foram salvos, mas não são bloqueados: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "O FitShield bloqueia no máximo 500 sites personalizados."
   },
   "importNothingRestored": {
     "message": "Não foi possível restaurar nada deste arquivo, então suas configurações atuais não foram alteradas."

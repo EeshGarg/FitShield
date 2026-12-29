@@ -1104,7 +1104,10 @@
     "message": "Bu faýldaky käbir sazlamalar zaýalanan, şonuň üçin olar üçin häzirki sazlamalaryňyz saklandy."
   },
   "importNotCarriedSites": {
-    "message": "Bu faýldan ýatda saklanan, ýöne petiklenmeýän ýörite sahypalar: $1. Sebäbi FitShield iň köp 500 ýörite sahypany petikleýär."
+    "message": "Bu faýldan ýatda saklanan, ýöne petiklenmeýän ýörite sahypalar: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield iň köp 500 ýörite sahypany petikleýär."
   },
   "importNothingRestored": {
     "message": "Bu faýldan hiç zat dikeldilip bilinmedi, şonuň üçin häzirki sazlamalaryňyz üýtgedilmedi."
