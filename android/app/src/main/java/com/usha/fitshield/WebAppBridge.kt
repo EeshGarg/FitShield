@@ -572,7 +572,7 @@ class WebAppBridge(host: AppCompatActivity) {
         /** The one JSON shape every result takes; see the contract above. */
         internal fun resultJson(
             action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList(), status: String? = null,
-            parkedCustomSites: Int = 0, parkedOverLimit: Boolean = false
+            parkedCustomSites: Int = 0, parkedOverLimit: Boolean = false, parkedCustomAlternatives: Int = 0
         ): String =
             JSONObject().put("action", action).put("ok", ok).apply {
                 if (reason != null) put("reason", reason)
@@ -582,6 +582,8 @@ class WebAppBridge(host: AppCompatActivity) {
                 if (notCarried.isNotEmpty()) put("notCarried", org.json.JSONArray(notCarried))
                 // Custom sites an import saved under legacy.customSites but does not block.
                 if (parkedCustomSites > 0) put("parkedCustomSites", parkedCustomSites).put("parkedOverLimit", parkedOverLimit)
+                // Custom alternatives saved under legacy.customAlternatives but not used.
+                if (parkedCustomAlternatives > 0) put("parkedCustomAlternatives", parkedCustomAlternatives)
                 put("id", "$processStartMs-${resultCounter.incrementAndGet()}")
             }.toString()
     }

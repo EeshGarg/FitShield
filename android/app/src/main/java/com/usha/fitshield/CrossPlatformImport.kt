@@ -15,6 +15,9 @@ object CrossPlatformImport {
     /** fitshield-core MAX_CUSTOM_SITES. */
     const val MAX_CUSTOM_SITES = 500
 
+    /** fitshield-core CUSTOM_LIMITS.total: the engine keeps only this many custom alternatives. */
+    const val MAX_CUSTOM_ALTERNATIVES = 60
+
     /**
      * [park]: indices past the cap that would otherwise be discarded. [overLimit]: the file
      * holds more distinct usable sites than the cap.

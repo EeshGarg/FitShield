@@ -417,9 +417,11 @@ class MainActivity : AppCompatActivity() {
     fun reportResult(
         action: String, ok: Boolean, reason: String?, count: Int? = null,
         message: String? = null, notCarried: List<String> = emptyList(), status: String? = null,
-        parkedCustomSites: Int = 0, parkedOverLimit: Boolean = false
+        parkedCustomSites: Int = 0, parkedOverLimit: Boolean = false, parkedCustomAlternatives: Int = 0
     ): String {
-        val json = WebAppBridge.resultJson(action, ok, reason, count, notCarried, status, parkedCustomSites, parkedOverLimit)
+        val json = WebAppBridge.resultJson(
+            action, ok, reason, count, notCarried, status, parkedCustomSites, parkedOverLimit, parkedCustomAlternatives
+        )
         WebAppBridge.lastResultJson = json
         val text = when {
             message != null -> message
@@ -554,6 +556,7 @@ class MainActivity : AppCompatActivity() {
             var scheduleChecked: JSONObject? = null
             var themeRaw: JSONObject? = null
             var sitesRaw: JSONArray? = null
+            var alternativesRaw: JSONArray? = null
             val keys = settings.keys()
             while (keys.hasNext()) {
                 val key = keys.next()
@@ -568,26 +571,54 @@ class MainActivity : AppCompatActivity() {
                 val checked = SettingsSchema.sanitize(key, raw)
                 if (key == "schedule" && checked is JSONObject) { scheduleChecked = checked; continue }   // consumed below, never stored
                 if (key == "theme" && raw is JSONObject) { themeRaw = raw; continue }                                      // the extension's theme object: mapped below
-                if (checked == null) { skipped++; continue }
+                if (key == "customAlternatives") alternativesRaw = raw as? JSONArray
+                if (checked == null) {
+                    skipped++
+                    if (key == "legacy" || key == "customAlternatives") notCarried.add(key)
+                    continue
+                }
+                if (SettingsSchema.dropsEntries(key, raw, checked)) {
+                    notCarried.add(key)
+                    // Nothing usable at all: writing it would empty what the device has.
+                    if ((checked as? JSONArray)?.length() == 0 || (checked as? JSONObject)?.length() == 0) { skipped++; continue }
+                }
                 accepted[key] = encodeForStore(checked, false)
                 if (key == "customSites") sitesRaw = raw as? JSONArray
+            }
+            val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+            // False when the stored `legacy` cannot be read or added to, so it is left as it is.
+            fun storable(text: String?): Boolean = text != null &&
+                SettingsJson.mergeLegacy(runCatching { prefs.getString("legacy", null) }, text) != null
+            if ("legacy" in accepted && !storable(accepted["legacy"])) {
+                accepted.remove("legacy")
+                notCarried.add("legacy"); skipped++
             }
             // Sites past the cap are saved under legacy.customSites, never discarded.
             var parked = sitesRaw?.let {
                 SettingsJson.parkCustomSites(it, JSONArray(accepted.getValue("customSites")), accepted["legacy"])
             }
             if (parked != null) {
-                val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
-                val storable = parked.legacy?.let {
-                    SettingsJson.mergeLegacy(runCatching { prefs.getString("legacy", null) }, it)
-                } != null
-                if (storable) {
+                if (storable(parked.legacy)) {
                     notCarried.add("legacy.customSites")
                 } else {
                     // Nowhere to keep them: the device's own list stays as it is.
                     accepted.remove("customSites")
                     notCarried.add("customSites"); skipped++
                     parked = null
+                }
+            }
+            // Custom alternatives past the engine's cap are kept under legacy too.
+            var parkedLegacy = parked?.legacy
+            var parkedAlternatives = 0
+            alternativesRaw?.takeIf { it.length() > CrossPlatformImport.MAX_CUSTOM_ALTERNATIVES }?.let {
+                val next = SettingsJson.parkAlternatives(it, parkedLegacy ?: accepted["legacy"])
+                if (storable(next)) {
+                    parkedLegacy = next
+                    parkedAlternatives = next?.let { text -> JSONObject(text).optJSONArray("customAlternatives")?.length() } ?: 0
+                    notCarried.add("legacy.customAlternatives")
+                } else {
+                    accepted.remove("customAlternatives")
+                    notCarried.add("customAlternatives"); skipped++
                 }
             }
             // The extension's structured schedule is the truth when the file has one: its flat
@@ -617,14 +648,14 @@ class MainActivity : AppCompatActivity() {
                 else { notCarried.add("theme"); skipped++ }
             }
             require(accepted.isNotEmpty()) { "no valid settings" }
-            ImportPlan(accepted, skipped, notCarried.toList(), forced, parked)
+            ImportPlan(accepted, skipped, notCarried.toList(), forced, parked, parkedLegacy, parkedAlternatives)
         }
 
         result.onSuccess { plan ->
             val accepted = plan.accepted
             val count = accepted.size
-            // `legacy` made only of parked sites is written but is not one of the file's settings.
-            val writes = plan.parked?.legacy?.let { accepted + ("legacy" to it) } ?: accepted
+            // `legacy` made only of parked entries is written but is not one of the file's settings.
+            val writes = plan.parkedLegacy?.let { accepted + ("legacy" to it) } ?: accepted
             val skippedNote = if (plan.skipped > 0)
                 resources.getQuantityString(R.plurals.import_dialog_skipped_note, plan.skipped, plan.skipped) else ""
             importDialog?.setOnDismissListener(null)
@@ -674,7 +705,8 @@ class MainActivity : AppCompatActivity() {
                     )
                     reportResult(
                         "importSettings", true, null, count = count, message = null, notCarried = plan.notCarried,
-                        parkedCustomSites = plan.parked?.count ?: 0, parkedOverLimit = plan.parked?.overLimit == true
+                        parkedCustomSites = plan.parked?.count ?: 0, parkedOverLimit = plan.parked?.overLimit == true,
+                        parkedCustomAlternatives = plan.parkedAlternatives
                     )
                     webView.reload()
                 }
@@ -707,7 +739,8 @@ class MainActivity : AppCompatActivity() {
     private class ImportPlan(
         val accepted: Map<String, String>, val skipped: Int,
         val notCarried: List<String> = emptyList(), val forced: Map<String, String> = emptyMap(),
-        val parked: SettingsJson.ParkedSites? = null
+        val parked: SettingsJson.ParkedSites? = null, val parkedLegacy: String? = null,
+        val parkedAlternatives: Int = 0
     )
 
     /** The window objects of a validated structured schedule, as plain values for [CrossPlatformImport]. */

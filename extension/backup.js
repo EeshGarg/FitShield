@@ -676,6 +676,7 @@
       : [];
     if (extra.length) {
       out.legacy = getRecords().mergeLegacy(out.legacy || source.legacy, { customAlternatives: extra });
+      notCarried.push("legacy.customAlternatives");
     }
 
     out[core.SCHEMA_KEY] = core.SCHEMA_VERSION;
