@@ -560,6 +560,9 @@
   "customSiteSaveFailed": {
     "message": "Није могуће сачувати ту страницу. Ваша листа блокирања није промењена."
   },
+  "saveNotConfirmed": {
+    "message": "Та промена није потврђена. Проверите своју листу пре него што покушате поново."
+  },
   "customSitesLimitReached": {
     "message": "Достигли сте ограничење од $1 сопствених сајтова. Уклоните један да бисте додали други."
   },
@@ -603,7 +606,7 @@
     "message": "Ваше блаже ограничење ступа на снагу у $1."
   },
   "saveFailedNotice": {
-    "message": "Ta promena nije mogla da se sačuva. Prikazuje se ono što je sačuvano."
+    "message": "Та промена није могла да се сачува. Приказује се оно што је сачувано."
   },
   "importNotCarriedTheme": {
     "message": "Боје ваше теме нису могле да се пренесу."

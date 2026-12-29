@@ -878,6 +878,9 @@
   "customSiteSaveFailed": {
     "message": "Bu saytni saqlab bo‘lmadi. Bloklash ro‘yxatingiz o‘zgarmadi."
   },
+  "saveNotConfirmed": {
+    "message": "Bu o‘zgarish tasdiqlanmadi. Qayta urinishdan oldin ro‘yxatingizni tekshiring."
+  },
   "customSitesLimitReached": {
     "message": "Maxsus saytlar chegarasi — $1 taga yetdingiz. Boshqasini qo‘shish uchun bittasini olib tashlang."
   },

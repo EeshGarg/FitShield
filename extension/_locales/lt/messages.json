@@ -30,7 +30,7 @@
     "message": "Laikmačio trukmė"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Tęsti appears."
+    "message": "Nustatykite atgalinį skaičiavimą, po kurio pasirodo Tęsti."
   },
   "customSecondsLabel": {
     "message": "Pasirinktinės sekundės"
@@ -616,6 +616,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Nepavyko išsaugoti šios svetainės. Jūsų blokavimo sąrašas nepakeistas."
+  },
+  "saveNotConfirmed": {
+    "message": "Šis pakeitimas nepatvirtintas. Prieš bandydami dar kartą, patikrinkite savo sąrašą."
   },
   "customSitesLimitReached": {
     "message": "Pasiekėte $1 pasirinktinių svetainių ribą. Pašalinkite vieną, kad pridėtumėte kitą."

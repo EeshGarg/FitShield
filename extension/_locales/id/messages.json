@@ -875,6 +875,9 @@
   "customSiteSaveFailed": {
     "message": "Tidak dapat menyimpan situs itu. Daftar blokir Anda tidak berubah."
   },
+  "saveNotConfirmed": {
+    "message": "Perubahan itu belum dikonfirmasi. Periksa daftar Anda sebelum mencoba lagi."
+  },
   "customSitesLimitReached": {
     "message": "Anda telah mencapai batas $1 situs khusus. Hapus satu untuk menambahkan yang lain."
   },

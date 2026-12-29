@@ -701,6 +701,9 @@
   "customSiteSaveFailed": {
     "message": "そのサイトを保存できませんでした。ブロックリストは変更されていません。"
   },
+  "saveNotConfirmed": {
+    "message": "その変更は確認できませんでした。もう一度試す前にリストを確認してください。"
+  },
   "customSitesLimitReached": {
     "message": "カスタムサイトの上限($1 件)に達しました。別のサイトを追加するには、1 件削除してください。"
   },

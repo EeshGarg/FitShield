@@ -30,7 +30,7 @@
     "message": "Kohëzgjatja e kohëmatësit"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Vazhdo appears."
+    "message": "Rregulloni numërimin mbrapsht para se të shfaqet Vazhdo."
   },
   "customSecondsLabel": {
     "message": "Sekonda të personalizuara"
@@ -619,6 +619,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Faqja nuk u ruajt dot. Lista juaj e bllokimit nuk u ndryshua."
+  },
+  "saveNotConfirmed": {
+    "message": "Ky ndryshim nuk u konfirmua. Kontrolloni listën tuaj para se të provoni përsëri."
   },
   "customSitesLimitReached": {
     "message": "Keni arritur kufirin prej $1 faqesh të personalizuara. Hiqni një për të shtuar një tjetër."

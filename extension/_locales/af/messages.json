@@ -30,7 +30,7 @@
     "message": "Tydhouer-duur"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Gaan voort appears."
+    "message": "Stel die aftelling in wat loop voordat Gaan voort verskyn."
   },
   "customSecondsLabel": {
     "message": "Eie sekondes"
@@ -616,6 +616,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Kon nie daardie werf stoor nie. Jou blokkeerlys is nie verander nie."
+  },
+  "saveNotConfirmed": {
+    "message": "Daardie verandering is nie bevestig nie. Gaan jou lys na voordat jy weer probeer."
   },
   "customSitesLimitReached": {
     "message": "Jy het die limiet van $1 eie werwe bereik. Verwyder een om nog een by te voeg."

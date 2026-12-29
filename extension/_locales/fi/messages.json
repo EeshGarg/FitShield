@@ -30,7 +30,7 @@
     "message": "Ajastimen kesto"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Jatka appears."
+    "message": "Säädä lähtölaskentaa ennen kuin Jatka tulee näkyviin."
   },
   "customSecondsLabel": {
     "message": "Omat sekunnit"
@@ -619,6 +619,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Sivustoa ei voitu tallentaa. Estolistaasi ei muutettu."
+  },
+  "saveNotConfirmed": {
+    "message": "Muutosta ei vahvistettu. Tarkista luettelosi ennen kuin yrität uudelleen."
   },
   "customSitesLimitReached": {
     "message": "Olet saavuttanut $1 oman sivuston rajan. Poista yksi, jotta voit lisätä toisen."

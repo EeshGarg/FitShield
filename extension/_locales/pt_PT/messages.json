@@ -30,7 +30,7 @@
     "message": "Duração do temporizador"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Continuar appears."
+    "message": "Ajuste a contagem decrescente antes de Continuar aparecer."
   },
   "customSecondsLabel": {
     "message": "Segundos personalizados"
@@ -613,6 +613,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Não foi possível guardar esse site. A sua lista de bloqueio não foi alterada."
+  },
+  "saveNotConfirmed": {
+    "message": "Essa alteração não foi confirmada. Verifique a sua lista antes de tentar novamente."
   },
   "customSitesLimitReached": {
     "message": "Atingiu o limite de $1 sites personalizados. Remova um para adicionar outro."

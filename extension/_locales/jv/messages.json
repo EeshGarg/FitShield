@@ -836,6 +836,9 @@
   "customSiteSaveFailed": {
     "message": "Situs kuwi ora bisa disimpen. Dhaptar blokir sampeyan ora owah."
   },
+  "saveNotConfirmed": {
+    "message": "Owah-owahan kuwi durung dikonfirmasi. Priksa dhaptar sampeyan sadurunge nyoba maneh."
+  },
   "customSitesLimitReached": {
     "message": "Sampeyan wis tekan wates $1 situs kustom. Busak siji kanggo nambah liyane."
   },

@@ -30,7 +30,7 @@
     "message": "Délka časovače"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Pokračovat appears."
+    "message": "Upravte odpočet, po kterém se zobrazí Pokračovat."
   },
   "customSecondsLabel": {
     "message": "Vlastní sekundy"
@@ -619,6 +619,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Tento web se nepodařilo uložit. Váš seznam blokování se nezměnil."
+  },
+  "saveNotConfirmed": {
+    "message": "Tato změna nebyla potvrzena. Než to zkusíte znovu, zkontrolujte svůj seznam."
   },
   "customSitesLimitReached": {
     "message": "Dosáhli jste limitu $1 vlastních webů. Chcete-li přidat další, jeden odeberte."

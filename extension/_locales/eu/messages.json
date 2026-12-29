@@ -30,7 +30,7 @@
     "message": "Tenporizadorearen iraupena"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Jarraitu appears."
+    "message": "Doitu Jarraitu agertu aurreko atzera-kontaketa."
   },
   "customSecondsLabel": {
     "message": "Segundo pertsonalizatuak"
@@ -616,6 +616,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Ezin izan da gune hori gorde. Zure blokeo-zerrenda ez da aldatu."
+  },
+  "saveNotConfirmed": {
+    "message": "Aldaketa hori ez da berretsi. Egiaztatu zure zerrenda berriro saiatu aurretik."
   },
   "customSitesLimitReached": {
     "message": "$1 gune pertsonalizatuen mugara iritsi zara. Kendu bat beste bat gehitzeko."

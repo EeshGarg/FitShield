@@ -830,6 +830,9 @@
   "customSiteSaveFailed": {
     "message": "Situs éta teu bisa disimpen. Daptar blokir anjeun teu robih."
   },
+  "saveNotConfirmed": {
+    "message": "Parobahan éta teu acan dikonfirmasi. Pariksa daptar anjeun sateuacan nyobian deui."
+  },
   "customSitesLimitReached": {
     "message": "Anjeun geus ngahontal wates $1 loka khusus. Pupus hiji pikeun nambahan nu séjén."
   },

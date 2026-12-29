@@ -866,6 +866,9 @@
   "customSiteSaveFailed": {
     "message": "ያንን ጣቢያ ማስቀመጥ አልተቻለም። የማገጃ ዝርዝርዎ አልተለወጠም።"
   },
+  "saveNotConfirmed": {
+    "message": "ያ ለውጥ አልተረጋገጠም። እንደገና ከመሞከርዎ በፊት ዝርዝርዎን ይፈትሹ።"
+  },
   "customSitesLimitReached": {
     "message": "የ$1 ብጁ ጣቢያዎች ገደብ ላይ ደርሰዋል። ሌላ ለመጨመር አንዱን ያስወግዱ።"
   },

@@ -30,7 +30,7 @@
     "message": "Durada del temporitzador"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Continua appears."
+    "message": "Ajusta el compte enrere abans que aparegui Continua."
   },
   "customSecondsLabel": {
     "message": "Segons personalitzats"
@@ -616,6 +616,9 @@
   },
   "customSiteSaveFailed": {
     "message": "No s'ha pogut desar aquest lloc. La llista de bloqueig no s'ha modificat."
+  },
+  "saveNotConfirmed": {
+    "message": "Aquest canvi no s'ha confirmat. Comprova la llista abans de tornar-ho a provar."
   },
   "customSitesLimitReached": {
     "message": "Has arribat al límit de $1 llocs personalitzats. Elimina'n un per afegir-ne un altre."

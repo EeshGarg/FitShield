@@ -30,7 +30,7 @@
     "message": "Durata del timer"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Continua appears."
+    "message": "Regola il conto alla rovescia prima che compaia Continua."
   },
   "customSecondsLabel": {
     "message": "Secondi personalizzati"
@@ -613,6 +613,9 @@
   },
   "customSiteSaveFailed": {
     "message": "Impossibile salvare quel sito. La tua lista di blocco non è stata modificata."
+  },
+  "saveNotConfirmed": {
+    "message": "La modifica non è stata confermata. Controlla la tua lista prima di riprovare."
   },
   "customSitesLimitReached": {
     "message": "Hai raggiunto il limite di $1 siti personalizzati. Rimuovine uno per aggiungerne un altro."
