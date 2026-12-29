@@ -242,87 +242,103 @@ let migrationFailed = false;
 // that safe.
 async function ensureMigrated() {
   if (!migrationPromise) {
-    migrationPromise = (async () => {
-      // Check the schema stamp before doing any of the expensive work below.
-      // migrateState returns `changed: false` without writing anything once the
-      // profile is at SCHEMA_VERSION, so for every profile past its first wake
-      // the catalog load (814 KB of JSON) and the full-storage read were pure
-      // cost — paid on every worker generation, and paid on the entry path of
-      // recordEvent / recordAlternativeShown / getSettings, which a block page
-      // hits while a countdown is already running.
-      const stamp = await chrome.storage.local.get([FitShieldCore.SCHEMA_KEY]);
-
-      schemaAhead = FitShieldCore.storedVersion(stamp) > FitShieldCore.SCHEMA_VERSION;
-
-      if (FitShieldCore.storedVersion(stamp) >= FitShieldCore.SCHEMA_VERSION) {
-        FS_DIAG.schemaVersion = FitShieldCore.SCHEMA_VERSION;
-        FS_DIAG.migration = "up to date";
-        return;
-      }
-
-      // A 0.54 site key flattened dots AND hyphens to "-", so recovering the
-      // domain behind "delivery-just-eat-com" needs the real catalog to say
-      // whether it was just-eat.com or just.eat.com. Loading it here is best
-      // effort: a dataset that will not load must never block a migration, and
-      // the recovery falls back to dropping only the ambiguous keys.
-      let resolveDomain = null;
-
-      try {
-        await ensureBlocklistsLoaded();
-        resolveDomain = (domain) => FitShieldBlocklist.isBlockedHost(domain) === true;
-      } catch (error) {
-        fsError("Blocklists unavailable during migration — ambiguous legacy passes will be dropped", error);
-      }
-
-      const raw = await chrome.storage.local.get(null);
-      const result = FitShieldCore.migrateState(raw, { resolveDomain });
-
-      FS_DIAG.schemaVersion = result.to;
-
-      if (result.error) {
-        // A failed migration leaves storage untouched. Blocking still works off
-        // the legacy keys, so this degrades rather than breaks.
-        migrationFailed = true;
-        FS_DIAG.migration = `failed: ${result.error}`;
-        fsError("Storage migration failed — the profile was left untouched", result.error);
-        return;
-      }
-
-      migrationFailed = false;
-
-      if (result.changed) {
-        // Only changed keys: a newer user write must not be overwritten.
-        const changes = {};
-        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-        Object.keys(result.state).forEach((key) => {
-          if (!(key in raw) || !same(raw[key], result.state[key])) {
-            changes[key] = result.state[key];
-          }
-        });
-        changes[FitShieldCore.SCHEMA_KEY] = result.state[FitShieldCore.SCHEMA_KEY];
-
-        try {
-          await storageSet(changes);
-          migratedFallback = null;
-          FS_DIAG.migration = result.notes.join("; ");
-          fsLog(`storage migrated: ${result.notes.join("; ")}`);
-        } catch (error) {
-          // Never switch blocking off: serve the migrated state from memory, retry next call.
-          migratedFallback = changes;
-          FS_DIAG.migration = "write failed";
-          fsError("Storage migration write failed; serving from memory", error);
-          migrationPromise = null;
-        }
-      } else {
-        FS_DIAG.migration = "up to date";
-      }
-    })().catch((error) => {
+    migrationPromise = runMigration().catch((error) => {
       migrationPromise = null;
       throw error;
     });
   }
 
   return migrationPromise;
+}
+
+let migrationRetryMs = 0;
+
+// No reader waits on a hung migration write twice: 5 s, doubling to 10 min.
+function retryMigrationLater() {
+  migrationRetryMs = Math.min(migrationRetryMs * 2 || 5000, 600000);
+  setTimeout(() => runMigration().catch((error) => {
+    migrationPromise = null;
+    fsError("Could not retry the storage migration", error);
+  }), migrationRetryMs);
+}
+
+async function runMigration() {
+  // Check the schema stamp before doing any of the expensive work below.
+  // migrateState returns `changed: false` without writing anything once the
+  // profile is at SCHEMA_VERSION, so for every profile past its first wake
+  // the catalog load (814 KB of JSON) and the full-storage read were pure
+  // cost — paid on every worker generation, and paid on the entry path of
+  // recordEvent / recordAlternativeShown / getSettings, which a block page
+  // hits while a countdown is already running.
+  const stamp = await chrome.storage.local.get([FitShieldCore.SCHEMA_KEY]);
+
+  schemaAhead = FitShieldCore.storedVersion(stamp) > FitShieldCore.SCHEMA_VERSION;
+
+  if (FitShieldCore.storedVersion(stamp) >= FitShieldCore.SCHEMA_VERSION) {
+    migratedFallback = null; // a late write landed
+    FS_DIAG.schemaVersion = FitShieldCore.SCHEMA_VERSION;
+    FS_DIAG.migration = "up to date";
+    return;
+  }
+
+  // A 0.54 site key flattened dots AND hyphens to "-", so recovering the
+  // domain behind "delivery-just-eat-com" needs the real catalog to say
+  // whether it was just-eat.com or just.eat.com. Loading it here is best
+  // effort: a dataset that will not load must never block a migration, and
+  // the recovery falls back to dropping only the ambiguous keys.
+  let resolveDomain = null;
+
+  try {
+    await ensureBlocklistsLoaded();
+    resolveDomain = (domain) => FitShieldBlocklist.isBlockedHost(domain) === true;
+  } catch (error) {
+    fsError("Blocklists unavailable during migration — ambiguous legacy passes will be dropped", error);
+  }
+
+  const raw = await chrome.storage.local.get(null);
+  const result = FitShieldCore.migrateState(raw, { resolveDomain });
+
+  FS_DIAG.schemaVersion = result.to;
+
+  if (result.error) {
+    // A failed migration leaves storage untouched. Blocking still works off
+    // the legacy keys, so this degrades rather than breaks.
+    migrationFailed = true;
+    FS_DIAG.migration = `failed: ${result.error}`;
+    fsError("Storage migration failed — the profile was left untouched", result.error);
+    return;
+  }
+
+  migrationFailed = false;
+
+  if (result.changed) {
+    // Only changed keys: a newer user write must not be overwritten.
+    const changes = {};
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    Object.keys(result.state).forEach((key) => {
+      if (!(key in raw) || !same(raw[key], result.state[key])) {
+        changes[key] = result.state[key];
+      }
+    });
+    changes[FitShieldCore.SCHEMA_KEY] = result.state[FitShieldCore.SCHEMA_KEY];
+
+    try {
+      await storageSet(changes);
+      migratedFallback = null;
+      FS_DIAG.migration = result.notes.join("; ");
+      fsLog(`storage migrated: ${result.notes.join("; ")}`);
+    } catch (error) {
+      // Never switch blocking off: serve the migrated state from memory. A refused
+      // write is retried next call, a hung one in the background.
+      migratedFallback = changes;
+      FS_DIAG.migration = "write failed";
+      fsError("Storage migration write failed; serving from memory", error);
+      if (error.code === "write_timeout") retryMigrationLater();
+      else migrationPromise = null;
+    }
+  } else {
+    FS_DIAG.migration = "up to date";
+  }
 }
 
 // Open tab ids for tab-scoped passes (tabs.query needs no "tabs" permission). If the
@@ -2580,6 +2596,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") {
     return;
   }
+
+  // A newer stored value outranks the unsaved migrated copy.
+  if (migratedFallback) Object.keys(changes).forEach((key) => delete migratedFallback[key]);
 
   if (changes.scheduleEnabled || changes.scheduleStart || changes.scheduleEnd) {
     syncLegacySchedule().catch((error) => fsError("Failed to sync the legacy schedule keys", error));
