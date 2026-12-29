@@ -516,12 +516,24 @@ function getStatusMessage(state) {
     return t("statusInactive");
   }
 
+  // No web page is granted: nothing is blocked, pass or no pass, and no string
+  // says "a pass is running" without promising that blocking resumes.
+  if (state.hostAccessNone === true) {
+    return "";
+  }
+
   // Without access to all websites, "Shield up" and "Everything else is still
   // blocked" are untrue. Only a running pass is still worth a sentence; "" hides
-  // the line and leaves the site-access warning to speak.
+  // the line and leaves the site-access warning to speak. "Blocking resumes" is
+  // for a pass that paused all of it, so scoped passes name their sites.
   if (state.hostAccess === false) {
-    const until = Math.max(Number(bypassUntil) || 0, ...passes.map((pass) => Number(pass.expiresAt) || 0));
-    return until > now ? t("statusBypassActive", [formatTimeRemaining(until - now)]) : "";
+    if (passes.length === 0 ? bypassUntil > now : passes.some((pass) => pass.scope === "all")) {
+      const until = Math.max(Number(bypassUntil) || 0, ...passes.map((pass) => Number(pass.expiresAt) || 0));
+      return t("statusBypassActive", [formatTimeRemaining(until - now)]);
+    }
+
+    const targets = new Set(passes.map((pass) => String(pass.target || "").trim()).filter(Boolean));
+    return [...targets].map((site) => t("diagReasonPassNoTime", [site])).join(" ");
   }
 
   if (activeSiteCount === 0) {
@@ -628,7 +640,9 @@ function renderPassControls(state) {
   }
 
   button.textContent = t("clearScheduleOverride");
-  button.hidden = !(state && state.enabled && activePassesOf(state, Date.now()).length > 0);
+  // Without any site access there is no sentence saying what "that" is.
+  button.hidden = !(state && state.enabled && state.hostAccessNone !== true &&
+    activePassesOf(state, Date.now()).length > 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -1500,7 +1514,7 @@ async function quickAddSite() {
 
     let message;
     // "so it is blocked" cannot be promised without access to all websites.
-    if (!wasEnabled && !(latestState && latestState.hostAccess === false)) {
+    if (!wasEnabled && !(latestState && (latestState.hostAccess === false || latestState.hostAccessNone === true))) {
       message = tOr(
         "quickAddEnabledCategory",
         `${record.domain} was added, and Custom sites was turned on so it is blocked.`,
