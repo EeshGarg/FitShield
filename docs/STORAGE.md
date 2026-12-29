@@ -274,6 +274,8 @@ the `at` field was stored and never read: entries resurfaced one popup-open at a
 time, indefinitely, so a customer could be asked weeks later about a dish they
 did not remember choosing — and that answer is the sole input to
 `alternativesMade`, which the optional estimate multiplies by a meal price.
+In the extension, an entry dated up to 24 hours in the future is kept, so a clock
+set back does not erase it.
 
 Also stored: `blockedByDomain`, `blockedByCategory`, `blockedByCountry` — counts
 keyed by **curated blocklist metadata only** (the brand's apex domain, its food
@@ -410,6 +412,9 @@ trusts:
 - values are re-normalized through the same rules the runtime uses, so a restore
   cannot install something the worker would then have to defend against;
 - custom alternatives are re-validated individually;
+- custom sites past 500 and custom alternatives past 60 are set aside under
+  `legacy`, not discarded, and the user is told how many; other entries that
+  cannot be written are reported as not carried over;
 - validated **in full before anything is written**, so a file that fails halfway
   cannot leave a profile half-old and half-new.
 

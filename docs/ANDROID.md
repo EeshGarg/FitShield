@@ -237,10 +237,16 @@ screen content, which FitShield does not do.
   keeps its current value). A plain file is read at most 2 MB (the extension's
   cap); an encrypted backup envelope (below) may be up to 4 MiB;
   nested values are limited to depth 8, 20,000 nodes and 2,000-character strings
-  (a field over a limit is rejected whole); control and bidirectional-override
+  (a field over a limit is rejected whole), except `legacy`, the data earlier
+  imports and updates set aside, which may nest to depth 16 and is otherwise
+  bounded by the file cap; control and bidirectional-override
   characters are stripped; prototype-pollution keys are dropped; at most 500
-  keys are accepted; and a `customSites` list over 500 entries is truncated to
-  500, not rejected. Export is read back and compared byte for byte, and a
+  keys are accepted. A `customSites` list over 500 entries or a
+  `customAlternatives` list over 60 is not rejected: the extra entries are set
+  aside under `legacy`, added to what is already there, and counted to the user.
+  Other lists that lose entries to a limit or to unusable values are reported,
+  and a list or count map with nothing usable is not written. Export is read
+  back and compared byte for byte, and a
   failed or partial file is deleted. Both bridges (`WebAppBridge`,
   `BlockPageBridge`) refuse page writes to the consent record, `appUnlocks`,
   `keepAliveEnabled` and the interruption counters, to keys over 200 characters
