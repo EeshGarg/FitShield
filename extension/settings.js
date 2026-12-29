@@ -890,7 +890,7 @@ function writeSettings(settings, remove) {
       throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
     }
     if (reply && Array.isArray(reply.saved)) return;
-    if (remove) await chrome.storage.local.remove(remove);
+    if (remove) await FitShieldBackup.removeHoldingLimits(remove);
     if (settings) await chrome.storage.local.set(settings);
   })();
   pendingWrite = Promise.allSettled([pendingWrite, done]);

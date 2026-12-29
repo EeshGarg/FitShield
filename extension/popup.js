@@ -1366,16 +1366,17 @@ async function reportSaveFailure(error, reason) {
 // Through the worker, so the write is ordered with its own. Written directly
 // only when no worker takes the request, as preferences.js does. A refusal
 // throws, carrying the reply's reason. Read-modify-write callers await
-// pendingWrite so they never read behind a write still on its way.
+// pendingWrite so they never read behind a write still on its way. The popup
+// removes nothing: a removal could release a pass limit (see settings.js).
 let pendingWrite = Promise.resolve();
-function writeSettings(settings, remove) {
+function writeSettings(settings) {
   const done = (async () => {
     let reply = null;
     let timer;
     try {
       // Past the worker's own 8s wait; it may still write, so not confirmed.
       reply = await Promise.race([
-        chrome.runtime.sendMessage({ type: "setSettings", ...(settings && { settings }), ...(remove && { remove }) }),
+        chrome.runtime.sendMessage({ type: "setSettings", settings }),
         new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, error: "No answer.", reason: "notConfirmed" }), 10000); })
       ]);
     } catch (error) {
@@ -1386,8 +1387,7 @@ function writeSettings(settings, remove) {
       throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
     }
     if (reply && Array.isArray(reply.saved)) return;
-    if (remove) await chrome.storage.local.remove(remove);
-    if (settings) await chrome.storage.local.set(settings);
+    await chrome.storage.local.set(settings);
   })();
   pendingWrite = Promise.allSettled([pendingWrite, done]);
   return done;
