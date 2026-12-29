@@ -315,11 +315,14 @@ function localeParity() {
       reporter.fail(`"${entry.key}" is staged for "${entry.file}", which does not exist in extension/`);
     });
 
+    const fulfilled = prune.stagedFulfilled();
+
     prune.stagedKeys().forEach((file, key) => {
+      if (fulfilled.some((entry) => entry.key === key)) return;
       reporter.warn(`"${key}" is staged for ${file}, which does not read it yet — the string cannot appear on screen`);
     });
 
-    prune.stagedFulfilled().forEach((entry) => {
+    fulfilled.forEach((entry) => {
       reporter.warn(
         `"${entry.key}" is still marked "[staged: ${entry.file}]" but ${entry.file} already reads it — ` +
           `remove the note from its English description`

@@ -2667,7 +2667,7 @@
   },
   "importNotCarriedSitesLimit": {
     "message": "FitShield blocks at most 500 custom sites.",
-    "description": "Shown after importNotCarriedSites when the file had more than 500 usable custom sites. [staged: settings.js]"
+    "description": "Shown after importNotCarriedSites when the file had more than 500 usable custom sites."
   },
   "importNothingRestored": {
     "message": "Nothing in this file could be restored, so your current settings were not changed.",
