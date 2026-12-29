@@ -165,6 +165,8 @@
   const SOURCE_COUNT = Symbol("fitshield.backup.sourceCount");
   // Settings the file carried that this build cannot represent exactly (never written, never counted).
   const NOT_CARRIED = Symbol("fitshield.backup.notCarried");
+  // Settings that WERE written, but without some of the file's entries.
+  const TRIMMED = Symbol("fitshield.backup.trimmed");
 
   // Android's `themeColors` ({bg, panel, text, accent, radius}) is not a durable key here, but it
   // is read on import and mapped onto the extension's `theme` object (normalizeImported).
@@ -516,6 +518,107 @@
   }
 
   /**
+   * Pure: the keys of `out` that hold less than the file did: an unusable or
+   * out-of-range entry dropped, or a list cut at its cap. Repeats, case and
+   * surrounding space are not losses, and neither is a null or blank entry.
+   * Entries parked under `legacy` are reported there, not here.
+   */
+  function trimmedKeys(core, file, source, out) {
+    const data = (v) => v !== null && v !== undefined && !(typeof v === "string" && !v.trim());
+    const same = (text) => text;
+    const lower = (text) => text.toLowerCase();
+    // A value that is not a list at all is lost whole.
+    const lost = (raw, kept, fold) => {
+      if (!Array.isArray(raw)) return data(raw);
+      const set = new Set(kept);
+      return raw.some(
+        (item) => data(item) && !((typeof item === "string" || typeof item === "number") && set.has(fold(String(item).trim())))
+      );
+    };
+    const inRange = (v) => Number(v) >= 0 && Number(v) <= core.MAX_STAT_TOTAL;
+    const lostKeys = (raw, kept) =>
+      Object.keys(raw).some((key) => data(raw[key]) && !Object.prototype.hasOwnProperty.call(kept, key));
+
+    const limits = core.CUSTOM_LIMITS;
+    const long = (value, max) => core.cleanText(value, Infinity).length > max;
+    const cutLines = (raw, count, length) => {
+      if (!Array.isArray(raw)) return data(raw);
+      const items = raw.filter(data);
+      return (
+        items.length > count ||
+        items.some((item) => {
+          const text = core.cleanText(isPlainObject(item) ? item.text || item.name : item, Infinity);
+          return !text || text.length > length;
+        })
+      );
+    };
+    const cutAlternative = (entry) => {
+      if (!data(entry)) return false;
+      const [kept] = core.normalizeCustomAlternatives([entry]);
+      return (
+        !kept ||
+        long(entry.name || entry.title, limits.name) ||
+        long(entry.description, limits.description) ||
+        cutLines(entry.ingredients, limits.ingredients, limits.ingredient) ||
+        cutLines(entry.steps, limits.steps, limits.step) ||
+        lost(entry.categories, kept.categories, lower) ||
+        lost(entry.cravings, kept.cravings, lower) ||
+        lost(entry.equipment, kept.equipment, lower)
+      );
+    };
+
+    const checks = {
+      alternativeFavorites: (raw, kept) => lost(raw, kept, same),
+      // Entries past the list's own cap are parked, so only the first ones are asked about.
+      customAlternatives: (raw) => Array.isArray(raw) && raw.slice(0, limits.total).some(cutAlternative),
+      stats: (raw, kept) => {
+        const days = new Set(kept.history.map((row) => row.day));
+        const badCount = (counts) =>
+          isPlainObject(counts) && Object.keys(kept.totals).some((event) => data(counts[event]) && !inRange(counts[event]));
+        return (
+          badCount(raw.totals) ||
+          (Array.isArray(raw.history) &&
+            raw.history.some(
+              (row) =>
+                data(row) &&
+                (!isPlainObject(row) || typeof row.day !== "string" || !days.has(row.day.slice(0, 10)) || badCount(row))
+            ))
+        );
+      },
+      schedule: (raw, kept) => {
+        const windows = (Array.isArray(raw.windows) ? raw.windows : []).filter(data);
+        const badDay = (day) => !(Number.parseInt(safeString(day), 10) >= 0 && Number.parseInt(safeString(day), 10) <= 6);
+        return (
+          windows.length > kept.windows.length ||
+          windows.some((w) => data(w.days) && (!Array.isArray(w.days) || w.days.some((day) => data(day) && badDay(day))))
+        );
+      },
+      theme: lostKeys
+    };
+    ["disabledDeliverySiteKeys", "disabledFastFoodSiteKeys", "enabledCountries", "enabledCategories",
+      "quickAccessCountries", "quickAccessCategories"].forEach((key) => {
+      checks[key] = (raw, kept) => lost(raw, kept, same);
+    });
+    ["pantry", "equipment", "avoidAllergens"].forEach((key) => {
+      checks[key] = (raw, kept) => lost(raw, kept, lower);
+    });
+    ["blockedByDomain", "blockedByCategory", "blockedByCountry"].forEach((key) => {
+      checks[key] = (raw, kept) =>
+        lostKeys(raw, kept) || Object.values(raw).some((v) => data(v) && Number(v) > core.MAX_STAT_TOTAL);
+    });
+
+    const has = (map, key) => Object.prototype.hasOwnProperty.call(map, key);
+    const trimmed = Object.keys(checks).filter((key) => has(source, key) && has(out, key) && checks[key](source[key], out[key]));
+
+    // Android's colours are written as `theme`.
+    if (!has(source, "theme") && has(out, "theme") && isPlainObject(file.themeColors) && lostKeys(file.themeColors, out.theme)) {
+      trimmed.push("theme");
+    }
+
+    return trimmed;
+  }
+
+  /**
    * Pure: run the imported map through the same normalization the runtime uses,
    * so a restore can never install a value the worker would then have to defend
    * against. A value of the wrong kind is left out and reported (notCarried), so
@@ -694,6 +797,7 @@
       enumerable: false
     });
     Object.defineProperty(out, NOT_CARRIED, { value: notCarried, enumerable: false });
+    Object.defineProperty(out, TRIMMED, { value: trimmedKeys(core, settings, source, out), enumerable: false });
 
     return out;
   }
@@ -927,10 +1031,20 @@
     return isPlainObject(settings) && Array.isArray(settings[NOT_CARRIED]) ? settings[NOT_CARRIED].slice() : [];
   }
 
-  /** importFromText that also says what was not carried: { count, notCarried }. */
+  /**
+   * Pure: the keys a validated import DOES write, but without some of the file's entries.
+   * Separate from notCarried, whose keys were not written at all.
+   */
+  function trimmed(settings) {
+    return isPlainObject(settings) && Array.isArray(settings[TRIMMED]) ? settings[TRIMMED].slice() : [];
+  }
+
+  /** importFromText that also says what was lost: { count, notCarried }, plus `trimmed` when non-empty. */
   async function importFromTextDetailed(text) {
     const settings = normalizeImported(parseBackup(text));
-    return { count: await applyImport(settings), notCarried: notCarried(settings) };
+    const result = { count: await applyImport(settings), notCarried: notCarried(settings) };
+    const lost = trimmed(settings);
+    return lost.length ? { ...result, trimmed: lost } : result;
   }
 
   // ---- Optional passphrase-encrypted backups -------------------------------
@@ -1114,7 +1228,7 @@
   }
 
   /**
-   * Import plain or encrypted backup text. Returns { count, notCarried }, or
+   * Import plain or encrypted backup text. Returns { count, notCarried } (and `trimmed` when non-empty), or
    * { needsPassphrase: true } when the file is encrypted and no passphrase was given.
    * Decryption and all validation finish before anything is written.
    */
@@ -1267,6 +1381,7 @@
     withUniqueIds,
     restoredCount,
     notCarried,
+    trimmed,
     importFromTextDetailed,
     downloadBackup,
     applyImport,
