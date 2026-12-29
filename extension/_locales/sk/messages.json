@@ -870,7 +870,10 @@
     "message": "Niektoré nastavenia v tomto súbore boli poškodené, preto pri nich zostali vaše súčasné nastavenia."
   },
   "importNotCarriedSites": {
-    "message": "Vlastné stránky z tohto súboru, ktoré boli uložené, ale nie sú blokované: $1. FitShield blokuje najviac 500 vlastných stránok."
+    "message": "Vlastné stránky z tohto súboru, ktoré boli uložené, ale nie sú blokované: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokuje najviac 500 vlastných stránok."
   },
   "importNothingRestored": {
     "message": "Z tohto súboru sa nepodarilo nič obnoviť, preto sa vaše súčasné nastavenia nezmenili."

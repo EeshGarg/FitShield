@@ -867,7 +867,10 @@
     "message": "A fájl egyes beállításai sérültek voltak, ezért azoknál a jelenlegi beállításai maradtak meg."
   },
   "importNotCarriedSites": {
-    "message": "A fájlból elmentett, de nem blokkolt egyéni webhelyek száma: $1. A FitShield legfeljebb 500 egyéni webhelyet blokkol."
+    "message": "A fájlból elmentett, de nem blokkolt egyéni webhelyek száma: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "A FitShield legfeljebb 500 egyéni webhelyet blokkol."
   },
   "importNothingRestored": {
     "message": "Ebből a fájlból semmit sem sikerült visszaállítani, ezért a jelenlegi beállításai nem változtak."

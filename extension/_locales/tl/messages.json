@@ -1116,7 +1116,10 @@
     "message": "Sira ang ilang setting sa file na ito, kaya pinanatili ang kasalukuyan mong mga setting para sa mga iyon."
   },
   "importNotCarriedSites": {
-    "message": "Mga custom na site mula sa file na ito na na-save pero hindi naka-block: $1. Ito ay dahil hanggang 500 custom na site lang ang bina-block ng FitShield."
+    "message": "Mga custom na site mula sa file na ito na na-save pero hindi naka-block: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "Hanggang 500 custom na site lang ang bina-block ng FitShield."
   },
   "importNothingRestored": {
     "message": "Walang maibalik mula sa file na ito, kaya hindi binago ang kasalukuyan mong mga setting."

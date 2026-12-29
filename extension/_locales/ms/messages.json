@@ -1128,7 +1128,10 @@
     "message": "Sesetengah tetapan dalam fail ini rosak, jadi tetapan semasa anda dikekalkan untuk tetapan tersebut."
   },
   "importNotCarriedSites": {
-    "message": "$1 tapak tersuai daripada fail ini telah disimpan tetapi tidak disekat, kerana FitShield menyekat paling banyak 500 tapak tersuai."
+    "message": "$1 tapak tersuai daripada fail ini telah disimpan tetapi tidak disekat."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield menyekat paling banyak 500 tapak tersuai."
   },
   "importNothingRestored": {
     "message": "Tiada apa-apa dalam fail ini dapat dipulihkan, jadi tetapan semasa anda tidak diubah."

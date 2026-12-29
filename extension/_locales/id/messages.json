@@ -1125,7 +1125,10 @@
     "message": "Beberapa pengaturan dalam file ini rusak, jadi pengaturan Anda saat ini dipertahankan untuk bagian tersebut."
   },
   "importNotCarriedSites": {
-    "message": "$1 situs khusus dari file ini telah disimpan tetapi tidak diblokir, karena FitShield memblokir paling banyak 500 situs khusus."
+    "message": "$1 situs khusus dari file ini telah disimpan tetapi tidak diblokir."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield memblokir paling banyak 500 situs khusus."
   },
   "importNothingRestored": {
     "message": "Tidak ada yang dapat dipulihkan dari file ini, jadi pengaturan Anda saat ini tidak diubah."

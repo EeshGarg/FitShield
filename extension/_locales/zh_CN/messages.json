@@ -951,7 +951,10 @@
     "message": "此文件中的部分设置已损坏，因此这些项目保留了您当前的设置。"
   },
   "importNotCarriedSites": {
-    "message": "此文件中有 $1 个自定义网站已保存但未被屏蔽，因为 FitShield 最多屏蔽 500 个自定义网站。"
+    "message": "此文件中有 $1 个自定义网站已保存但未被屏蔽。"
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield 最多屏蔽 500 个自定义网站。"
   },
   "importNothingRestored": {
     "message": "无法从此文件还原任何内容，因此您当前的设置未更改。"

@@ -864,7 +864,10 @@
     "message": "Sommige instellingen in dit bestand waren beschadigd, dus daarvoor zijn je huidige instellingen behouden."
   },
   "importNotCarriedSites": {
-    "message": "Eigen sites uit dit bestand die zijn opgeslagen maar niet worden geblokkeerd: $1. FitShield blokkeert maximaal 500 eigen sites."
+    "message": "Eigen sites uit dit bestand die zijn opgeslagen maar niet worden geblokkeerd: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokkeert maximaal 500 eigen sites."
   },
   "importNothingRestored": {
     "message": "Er kon niets uit dit bestand worden hersteld, dus je huidige instellingen zijn niet gewijzigd."

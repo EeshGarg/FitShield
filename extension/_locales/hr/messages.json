@@ -870,7 +870,10 @@
     "message": "Neke postavke u ovoj datoteci bile su oštećene, pa su za njih zadržane vaše trenutačne postavke."
   },
   "importNotCarriedSites": {
-    "message": "Prilagođene web-stranice iz ove datoteke koje su spremljene, ali nisu blokirane: $1. FitShield blokira najviše 500 prilagođenih web-stranica."
+    "message": "Prilagođene web-stranice iz ove datoteke koje su spremljene, ali nisu blokirane: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokira najviše 500 prilagođenih web-stranica."
   },
   "importNothingRestored": {
     "message": "Iz ove datoteke ništa se nije moglo vratiti, pa vaše trenutačne postavke nisu promijenjene."

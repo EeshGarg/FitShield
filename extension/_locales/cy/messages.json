@@ -870,7 +870,10 @@
     "message": "Roedd rhai gosodiadau yn y ffeil hon wedi'u difrodi, felly cadwyd eich gosodiadau presennol ar gyfer y rheini."
   },
   "importNotCarriedSites": {
-    "message": "Gwefannau personol o'r ffeil hon a gadwyd ond nad ydynt wedi'u rhwystro: $1. Mae hyn oherwydd bod FitShield yn rhwystro 500 o wefannau personol ar y mwyaf."
+    "message": "Gwefannau personol o'r ffeil hon a gadwyd ond nad ydynt wedi'u rhwystro: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "Mae FitShield yn rhwystro 500 o wefannau personol ar y mwyaf."
   },
   "importNothingRestored": {
     "message": "Nid oedd modd adfer dim o'r ffeil hon, felly ni newidiwyd eich gosodiadau presennol."

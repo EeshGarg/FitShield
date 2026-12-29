@@ -870,7 +870,10 @@
     "message": "Osa tämän tiedoston asetuksista oli vioittunut, joten niiden kohdalla nykyiset asetuksesi säilytettiin."
   },
   "importNotCarriedSites": {
-    "message": "Tästä tiedostosta tallennettuja mutta ei estettyjä omia sivustoja: $1. FitShield estää enintään 500 omaa sivustoa."
+    "message": "Tästä tiedostosta tallennettuja mutta ei estettyjä omia sivustoja: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield estää enintään 500 omaa sivustoa."
   },
   "importNothingRestored": {
     "message": "Tästä tiedostosta ei voitu palauttaa mitään, joten nykyisiä asetuksiasi ei muutettu."
