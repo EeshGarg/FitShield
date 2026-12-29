@@ -2790,7 +2790,12 @@ const ALL_DAY_COUNT = 7;
 // understood those. Whenever they change, rebuild the structured schedule from
 // them so there is exactly one effective source of truth. Guarded against
 // looping: it only writes when the rebuilt schedule actually differs.
-async function syncLegacySchedule() {
+// On the settings chain: a newer schedule must not land between read and write.
+function syncLegacySchedule() {
+  return serialised(rebuildScheduleFromLegacy);
+}
+
+async function rebuildScheduleFromLegacy() {
   const raw = await chrome.storage.local.get(["schedule", "scheduleEnabled", "scheduleStart", "scheduleEnd"]);
   const current = FitShieldCore.normalizeSchedule(raw.schedule);
 
