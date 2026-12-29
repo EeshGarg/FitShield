@@ -659,7 +659,12 @@
     const sites = settings.customSites;
     if (Array.isArray(sites) && core.normalizeCustomSites(sites, true).length < sites.length) {
       const { legacy } = getRecords().keepRefusedSites(core, {}, { customSites: sites, legacy: source.legacy });
-      if (legacy) out.legacy = legacy;
+      if (legacy) {
+        out.legacy = legacy;
+        // Kept, but not blocked (past the cap, or unusable): say so.
+        // Its own name: `customSites` means the whole key was left out.
+        notCarried.push("legacy.customSites");
+      }
     }
 
     out[core.SCHEMA_KEY] = core.SCHEMA_VERSION;
