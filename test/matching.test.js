@@ -309,6 +309,48 @@ test("a custom alternative's pantry score reflects what is really in it", async 
   assert.ok(rice.score > toast.score, "and it outranks the one that matches nothing");
 });
 
+// The pantry used to match by raw substring in both directions: "rice" was
+// found in "ice", "peanut butter" in plain "butter", "milk" in "buttermilk", so
+// the block page said an iced latte "uses 1 thing you keep" to someone who had
+// only said they keep rice. Staples now match whole words, plurals folded.
+const pantryHits = (blocked, pantry, id, extra) => {
+  const match = recipes
+    .rankAlternatives(blocked, { pantry, ...(extra || {}) })
+    .matches.find((entry) => entry.entry.id === id);
+  assert.ok(match, `precondition: ${id} is offered`);
+  const reason = match.reasons.find((entry) => entry.key === "pantry");
+  return reason ? Number(reason.value) : 0;
+};
+
+test("a pantry staple is not found inside another word", async () => {
+  await catalog();
+  assert.equal(pantryHits(COFFEE, ["rice"], "iced-latte"), 0, "rice is not in ice");
+  assert.equal(pantryHits(PIZZA, ["peanut butter"], "garlic-butter-spaghetti"), 0, "peanut butter is not butter");
+  assert.equal(pantryHits(COFFEE, ["milk"], "iced-latte"), 1, "but milk is still milk");
+});
+
+test("pantry staples still meet their plurals and the words around them", async () => {
+  await catalog();
+  const own = {
+    id: "custom-plurals",
+    kind: "custom",
+    title: "Potato and egg hash",
+    steps: ["fry"],
+    ingredients: ["1 potato", "an egg", "canned black beans", "buttermilk"],
+    totalMinutes: 10,
+    activeMinutes: 5,
+    equipment: ["stove"],
+    diet: "vegetarian",
+    categories: [],
+    cravings: []
+  };
+  assert.equal(
+    pantryHits(PIZZA, ["potatoes", "eggs", "canned beans", "milk"], "custom-plurals", { customAlternatives: [own] }),
+    3,
+    "potatoes, eggs and canned beans match; milk is not buttermilk"
+  );
+});
+
 test("an empty pantry entry cannot match every alternative", async () => {
   await catalog();
   const result = recipes.rankAlternatives(PIZZA, { pantry: ["", "  "] });
