@@ -874,8 +874,13 @@
     $("bgColor").value = c.bg; $("panelColor").value = c.panel; $("textColor").value = c.text; $("accentColor").value = c.accent;
     $("radiusRange").value = c.radius; $("radiusValue").textContent = String(c.radius);
   }
+  // 0 is a real corner radius (square), so only an empty field falls back.
+  function readRadius(fallback) {
+    const value = $("radiusRange").value;
+    return value === "" ? fallback : Number(value);
+  }
   function readThemeInputs() {
-    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius: Number($("radiusRange").value) || 16 };
+    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius: readRadius(8) };
   }
   async function renderTheme() {
     const mode = await fs.theme.getMode();
@@ -902,7 +907,7 @@
       if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = savedMode; return; }
       savedMode = m;
       const preset = presetFor(m);
-      preset.radius = Number($("radiusRange").value) || preset.radius; // keep chosen radius across light/dark
+      preset.radius = readRadius(preset.radius); // keep chosen radius across light/dark
       document.documentElement.setAttribute("data-theme", m);
       populateThemeInputs(preset);
       applyThemeColors(preset);

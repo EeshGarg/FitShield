@@ -16,30 +16,26 @@
     body.block { display:flex; min-height:100vh; align-items:center; }
     .wrap { width:100%; }
     .card { max-width:520px; margin:0 auto; }
-    .bhead { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
-    .bhead img { width:44px; height:44px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.4), 0 0 0 1px var(--border); }
-    .brandline { font-weight:800; font-size:1.05rem;
-      /* FitShield wordmark carries the same slow brand gradient as the titles. */
-      background:linear-gradient(100deg,var(--text) 0%,var(--accent-text) 44%,var(--accent-text-2) 58%,var(--text) 86%);
-      background-size:220% 100%; -webkit-background-clip:text; background-clip:text;
-      -webkit-text-fill-color:transparent; color:transparent;
-      animation:statSheen 16s ease-in-out 1; }
-    .card h1 { margin:6px 0 8px; font-size:1.5rem; line-height:1.2;
-      background:linear-gradient(100deg,var(--text) 0%,var(--accent-text) 46%,var(--accent-text-2) 60%,var(--text) 88%);
-      background-size:220% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
-      animation:statSheen 14s ease-in-out 1; }
+    /* The site's mint header band across the top of the card. */
+    .bhead { display:flex; align-items:center; gap:12px; margin:calc(-1 * var(--sp-3)) calc(-1 * var(--sp-4)) 14px;
+      padding:var(--sp-3) var(--sp-4); background:var(--fs-mint); color:var(--fs-card-ink); --muted:var(--fs-card-ink);
+      border-bottom:2px solid var(--ink); border-radius:max(0px, calc(var(--radius) - 2px)) max(0px, calc(var(--radius) - 2px)) 0 0; }
+    .bhead img { width:44px; height:44px; border-radius:var(--radius); border:2px solid var(--ink); }
+    .brandline { font-weight:900; font-size:1.05rem; }
+    .card h1 { margin:6px 0 8px; font-size:1.5rem; font-weight:900; line-height:1.2; }
     .message { color:var(--muted); margin:0 0 14px; font-size:.98rem; }
     .stats { margin-bottom:12px; }
+    .stats .stat { background:var(--fs-blue); color:var(--fs-card-ink); --muted:var(--fs-card-ink); }
     #recipeWrap .l { font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
-    .actions { display:flex; flex-direction:column; gap:10px; margin-top:16px; position:relative; padding-top:14px; }
-    /* Soft gradient hairline above the actions — separates reflection from decision. */
-    .actions::before { content:""; position:absolute; top:0; left:8%; right:8%; height:1px;
-      background:linear-gradient(90deg, transparent, var(--accent-soft), transparent); }
+    #recipeList .recipe { background:var(--fs-yellow); color:var(--fs-card-ink); --muted:var(--fs-card-ink); }
+    #passLimitMsg:not([hidden]) { padding:10px 12px; border:2px solid var(--ink); border-radius:var(--radius);
+      background:var(--fs-pink); color:var(--fs-card-ink); }
+    .actions { display:flex; flex-direction:column; gap:10px; margin-top:16px; padding-top:14px; border-top:2px solid var(--ink); }
     .actions button { width:100%; }
-    .linkbtn { background:none; box-shadow:none; color:var(--muted); font-weight:600; width:100%; margin-top:6px; padding:8px; min-height:44px; }
-    .linkbtn:active { transform:none; filter:none; box-shadow:none; }
-    .learn-more { margin-top:16px; padding-top:14px; border-top:1px solid var(--border); font-size:.82rem; color:var(--muted); line-height:1.5; }
-    .learn-more a { display:inline-flex; align-items:center; min-height:44px; margin-top:4px; color:var(--accent-text); font-weight:600; text-decoration:none; }
+    .linkbtn { background:none; border:0; box-shadow:none; color:var(--muted); font-weight:700; text-decoration:underline; width:100%; margin-top:6px; padding:8px; min-height:44px; }
+    .linkbtn:active { transform:none; box-shadow:none; }
+    .learn-more { margin-top:16px; padding-top:14px; border-top:2px solid var(--ink); font-size:.82rem; color:var(--muted); line-height:1.5; }
+    .learn-more a { display:inline-flex; align-items:center; min-height:44px; margin-top:4px; color:var(--accent-text); font-weight:700; text-decoration:none; }
     .reason, .sched { font-size:.82rem; margin:0 0 6px; }
     .sched { margin-block-end:12px; }
     #catLabel { margin:0; }
@@ -47,8 +43,6 @@
   </style>
 </head>
 <body class="block">
-  <div id="accentGlow" aria-hidden="true"></div>
-
   <main class="wrap">
     <div class="panel card" data-tilt>
       <div class="bhead">
