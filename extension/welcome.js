@@ -3,7 +3,7 @@
 
 const THEME_PRESETS = {
   dark: { bg: "#0f141b", panel: "#1a212b", border: "#2c3644", text: "#edf2f7", muted: "#a9b4c2", accent: "#7ef0a8" },
-  light: { bg: "#f4f6fa", panel: "#ffffff", border: "#d6dde6", text: "#1b2430", muted: "#5a6675", accent: "#15a05a" }
+  light: { bg: "#f2f2ee", panel: "#fffdf7", border: "#161616", text: "#161616", muted: "#55524c", accent: "#22b14c" }
 };
 
 const t = (key, subs) =>
@@ -42,6 +42,8 @@ function applyTheme(mode) {
   const preset = THEME_PRESETS[resolveMode(mode)];
   const root = document.documentElement;
   Object.entries(preset).forEach(([key, value]) => root.style.setProperty(`--${key}`, value));
+  // Picks the light or dark accent cards, and the browser's own form chrome.
+  root.style.colorScheme = resolveMode(mode);
 }
 
 // A rejected write must not leave the wizard showing a choice that storage does
@@ -93,7 +95,7 @@ async function writeSettings(settings) {
 
 async function setTheme(mode) {
   const preset = THEME_PRESETS[resolveMode(mode)];
-  const theme = { ...preset, radius: 16, popupWidth: 516 };
+  const theme = { ...preset, radius: 8, popupWidth: 516 };
 
   try {
     await writeSettings({ theme, themeMode: mode });
