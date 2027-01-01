@@ -41,8 +41,11 @@ async function load({ stored = {}, os = { light: false }, calls = [] } = {}) {
   return Object.assign(page, bridge, { fire, resume, flipOs, calls, os });
 }
 const bg = (p) => p.doc.documentElement.style["--bg"];
-const DARK = "#0d1117";
-const LIGHT = "#f5f7fa";
+// The preset backgrounds, read from the shipped theme.js.
+const themeSandbox = {};
+themeSandbox.self = themeSandbox;
+vm.runInNewContext(fs.readFileSync(path.join(WEB, "theme.js"), "utf8"), themeSandbox);
+const { dark: { bg: DARK }, light: { bg: LIGHT } } = themeSandbox.FitShieldTheme.PRESETS;
 
 test("theme 'System' still follows the phone after it was picked from the menu (next app start)", async () => {
   const first = await load({ os: { light: true } });
