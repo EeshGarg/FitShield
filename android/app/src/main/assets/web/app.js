@@ -775,8 +775,13 @@
     $("bgColor").value = c.bg; $("panelColor").value = c.panel; $("textColor").value = c.text; $("accentColor").value = c.accent;
     $("radiusRange").value = c.radius; $("radiusValue").textContent = String(c.radius);
   }
+  // 0 is a real radius (square corners); `Number(v) || 16` turned it into 16.
+  const radiusOf = (value, fallback) => {
+    const parsed = Number.parseInt(value, 10);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+  };
   function readThemeInputs() {
-    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius: Number($("radiusRange").value) || 16 };
+    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius: radiusOf($("radiusRange").value, 16) };
   }
   async function renderTheme() {
     const mode = await fs.theme.getMode();
@@ -793,7 +798,7 @@
       if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = savedMode; return; }
       savedMode = m;
       const preset = presetFor(m);
-      preset.radius = Number($("radiusRange").value) || preset.radius; // keep chosen radius across light/dark
+      preset.radius = radiusOf($("radiusRange").value, preset.radius); // keep chosen radius across light/dark
       document.documentElement.setAttribute("data-theme", m);
       populateThemeInputs(preset);
       applyThemeColors(preset);
@@ -1188,7 +1193,7 @@
     // The master switch is the dashboard toggle (fs.blocking), not a second
     // control here. Defaults ON when absent, matching AppBlockPolicy.isEnabled.
     let s = {};
-    try { s = await fs.storage.get(["appUnlockMinutes", ...Object.values(CATS)]); } catch (e) { /* defaults apply; the pills stay usable */ }
+    try { s = await fs.storage.get(["appUnlockMinutes", "passDurationMinutes", ...Object.values(CATS)]); } catch (e) { /* defaults apply; the pills stay usable */ }
     // Decided like AppBlockPolicy.bool(def=true): ON unless clearly "false".
     const catFlags = {};
     Object.values(CATS).forEach((k) => { catFlags[k] = true; });
@@ -1256,7 +1261,14 @@
       });
     });
 
-    $("appUnlockMinutes").value = Number(s.appUnlockMinutes) || 5;
+    // AppBlockPolicy.unlockMinutes falls back to passDurationMinutes when
+    // appUnlockMinutes is absent (an extension backup restored on the phone), so
+    // show the number "Open anyway" will actually grant.
+    $("appUnlockMinutes").value = clampLimit(
+      "appUnlockMinutes",
+      s.appUnlockMinutes !== undefined ? s.appUnlockMinutes : s.passDurationMinutes,
+      5
+    );
     $("appUnlockMinutes").addEventListener("change", async () => {
       // Show what is stored, not what was typed.
       $("appUnlockMinutes").value = String(clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5));
@@ -1283,6 +1295,9 @@
     let storedAllow;
     try { storedAllow = (await fs.storage.get(["appAllowBrands"])).appAllowBrands; } catch (e) { failed = true; }
     let allowed = new Set(Array.isArray(storedAllow) ? storedAllow : []);
+    // Allowed apps first, pinned as the panel opened so a row does not jump on tap:
+    // past the 60-row cap an allowed app was hidden unless searched for.
+    const pinned = new Set(allowed);
     function draw() {
       const q = (search.value || "").trim().toLowerCase();
       list.replaceChildren();
@@ -1299,7 +1314,7 @@
       const matches = apps.filter((a) => !q || String(a.displayName).toLowerCase().includes(q) || String(a.brandId).includes(q));
       if (!matches.length) { list.appendChild(el("li", "item muted", apps.length ? tr("androidNoMatches", "No matches") : tr("androidNoAppsMapped", "No apps mapped yet."))); return; }
       const SHOWN = 60;
-      matches.slice(0, SHOWN).forEach((a) => {
+      [...matches.filter((a) => pinned.has(a.brandId)), ...matches.filter((a) => !pinned.has(a.brandId))].slice(0, SHOWN).forEach((a) => {
         const row = el("li", "item");
         row.append(el("span", null, a.displayName));
         // "on" = blocked. A switched-off category wins over the app's own row,
