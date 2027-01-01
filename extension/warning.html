@@ -10,11 +10,11 @@
       color-scheme: dark;
       --bg: #0d1117;
       --panel: rgba(21, 27, 35, 0.92);
-      --border: rgba(126, 240, 168, 0.18);
+      --border: #2c3644;
       --text: #f3f8fb;
       --muted: #a8b4c3;
       --accent-dim: #243228;
-      --panel-radius: 24px;
+      --panel-radius: 8px;
       /* Minimum comfortable touch target. Every interactive element uses it —
          including the intent "Skip" link, the recipe filters, and the "why was
          this interrupted?" disclosure, none of which opt out. */
@@ -37,7 +37,7 @@
                         9-12:1 on dark but only 3.2-3.4:1 on white.
          --accent-tint  the mint wash behind accent-coloured labels. */
       --surface: color-mix(in srgb, var(--text) 12%, var(--bg));
-      --accent-text: color-mix(in srgb, var(--accent) 65%, var(--text));
+      --accent-text: color-mix(in srgb, var(--accent) 55%, var(--text));
       --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
       --accent-tint-strong: color-mix(in srgb, var(--accent) 16%, transparent);
       --veil-soft: color-mix(in srgb, var(--text) 4%, transparent);
@@ -58,13 +58,9 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      /* Same soft top-light over whatever --bg is. The literal dark gradient
-         this replaces meant a light palette produced dark-on-dark text. */
-      background:
-        radial-gradient(130% 70% at 50% -5%, color-mix(in srgb, var(--text) 3%, transparent), transparent 60%),
-        linear-gradient(180deg, color-mix(in srgb, var(--text) 3%, var(--bg)) 0%, var(--bg) 100%);
+      background: var(--bg);
       color: var(--text);
-      font-family: "Segoe UI", -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.5;
     }
 
@@ -74,15 +70,15 @@
       width: min(100%, 560px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
     }
 
     .shell {
       padding: 24px;
       border-radius: var(--panel-radius);
       background: var(--panel);
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.16), 0 14px 40px rgba(0, 0, 0, 0.28);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
     }
 
     .block-card { text-align: center; }
@@ -90,26 +86,29 @@
     .eyebrow {
       display: inline-block;
       margin-bottom: 10px;
-      padding: 5px 10px;
+      padding: 4px 12px;
+      border: 2px solid var(--ink);
       border-radius: 999px;
       background: var(--accent-tint);
       color: var(--accent-text);
       font-size: 0.75rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      font-weight: 600;
+      font-weight: 900;
     }
 
     h1 {
       margin: 0 0 8px;
-      font-size: clamp(1.5rem, 4.5vw, 2rem);
-      line-height: 1.2;
+      font-size: clamp(1.7rem, 5.5vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.1;
     }
 
     h2 {
       margin: 0 0 4px;
-      font-size: 1.05rem;
-      line-height: 1.3;
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.2;
     }
 
     p { margin: 0; color: var(--muted); }
@@ -128,21 +127,21 @@
     .ring {
       width: 116px;
       height: 116px;
-      margin: 18px auto 12px;
+      margin: 18px auto 16px;
       border-radius: 50%;
-      /* Decorative frame around the countdown — the number inside it is --text,
-         so nothing here has to carry meaning. Mixed against --bg rather than
-         hard-coded so a custom accent still rings the timer. */
-      border: 3px solid color-mix(in srgb, var(--accent) 55%, var(--bg));
+      /* Decorative frame around the countdown: the number inside it is --text,
+         so nothing here has to carry meaning. */
+      border: 3px solid var(--ink);
+      background: var(--accent-tint);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 15%, transparent);
+      box-shadow: 4px 4px 0 var(--ink);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .time {
       font-size: 2.4rem;
-      font-weight: 700;
+      font-weight: 900;
       line-height: 1;
       font-variant-numeric: tabular-nums;
     }
@@ -167,9 +166,9 @@
       margin: 12px auto 0;
       max-width: 380px;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 8px;
       background: rgba(255, 196, 120, 0.12);
-      border: 1px solid rgba(214, 138, 40, 0.42);
+      border: 2px solid var(--ink);
       color: var(--text);
       font-size: 0.85rem;
       text-align: start;
@@ -179,19 +178,20 @@
     /* --- buttons --------------------------------------------------------- */
 
     button {
-      border: 0;
-      border-radius: 12px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
       min-height: var(--tap);
       padding: 12px 16px;
       font: inherit;
-      font-weight: 600;
+      font-weight: 900;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
     /* No animation may delay a press: transforms are cosmetic only. */
-    button:hover:not(:disabled) { transform: translateY(-1px); }
-    button:disabled { cursor: not-allowed; transform: none; }
+    button:hover:not(:disabled) { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+    button:disabled { cursor: not-allowed; transform: none; box-shadow: none; }
 
     .actions {
       display: flex;
@@ -204,24 +204,24 @@
     .actions::before {
       content: "";
       position: absolute;
-      top: 0; left: 8%; right: 8%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--ink);
     }
     .actions button { flex: 1 1 160px; }
 
     .primary { background: var(--accent); color: var(--accent-ink, #102016); }
-    .secondary { background: var(--surface); color: var(--text); }
+    .secondary { background: var(--panel); color: var(--text); }
 
     /* "Continue" is deliberately the quiet option: available, never hidden,
        never dressed up as the thing to press. */
     .tertiary {
       background: transparent;
       color: var(--muted);
-      border: 1px solid var(--accent-dim);
+      border: 2px dashed var(--muted);
     }
     .tertiary:disabled { opacity: 0.5; }
-    .tertiary.ready { color: var(--text); border-color: color-mix(in srgb, var(--text) 20%, transparent); }
+    .tertiary.ready { color: var(--text); border: 2px solid var(--ink); }
 
     /* --- intent prompt --------------------------------------------------- */
 
@@ -236,14 +236,13 @@
     }
     .intent-options button {
       flex: 1 1 auto;
-      background: var(--veil-soft);
-      border: 1px solid var(--accent-dim);
+      background: var(--panel);
       color: var(--text);
-      font-weight: 500;
+      font-weight: 700;
       font-size: 0.88rem;
       padding: 10px 14px;
     }
-    .intent-options button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+    .intent-options button:hover { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
 
     /* "Skip" is the escape hatch from an optional question and sits directly
        under five full-width options, so it keeps the same 44px target as
@@ -252,9 +251,11 @@
     .intent-skip {
       margin-top: 10px;
       background: transparent;
-      color: var(--muted);
+      border-color: transparent;
+      box-shadow: none;
+      color: var(--fs-card-ink);
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 700;
       padding: 8px 14px;
       text-decoration: underline;
     }
@@ -274,10 +275,11 @@
     .alt-kind {
       flex: 0 0 auto;
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 4px 9px;
+      padding: 3px 9px;
+      border: 2px solid var(--ink);
       border-radius: 999px;
       background: var(--accent-tint);
       color: var(--accent-text);
@@ -295,7 +297,9 @@
        colour alone to be understood. */
     .chip {
       font-size: 0.76rem;
-      padding: 4px 9px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border: 2px solid var(--ink);
       border-radius: 999px;
       background: var(--veil);
       color: var(--muted);
@@ -342,7 +346,7 @@
       scrollbar-width: thin;
       scrollbar-color: color-mix(in srgb, var(--accent) 55%, var(--bg)) transparent;
     }
-    .alt-scroll:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+    .alt-scroll:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
     .alt-scroll::-webkit-scrollbar { width: 6px; }
     .alt-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 55%, var(--bg)); border-radius: 999px; }
 
@@ -359,13 +363,12 @@
       margin-top: 16px;
     }
     .alt-actions .choose { flex: 2 1 180px; background: var(--accent); color: var(--accent-ink, #102016); }
-    .alt-actions .another { flex: 1 1 130px; background: var(--surface); color: var(--text); }
+    .alt-actions .another { flex: 1 1 130px; background: var(--panel); color: var(--text); }
     .alt-actions .fav {
       flex: 0 0 var(--tap);
       min-width: var(--tap);
-      background: color-mix(in srgb, var(--text) 5%, transparent);
+      background: var(--panel);
       color: var(--muted);
-      border: 1px solid var(--accent-dim);
       font-size: 1rem;
     }
     .alt-actions .fav[aria-pressed="true"] { background: var(--accent-tint-strong); color: var(--accent-text); }
@@ -373,35 +376,37 @@
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid var(--accent-dim);
+      border-top: 2px solid var(--ink);
     }
     .filters button {
       flex: 0 1 auto;
       font-size: 0.8rem;
-      font-weight: 500;
-      padding: 10px 12px;
+      font-weight: 700;
+      padding: 8px 12px;
       min-height: var(--tap);
+      border-radius: 999px;
       background: var(--veil-soft);
-      border: 1px solid transparent;
+      box-shadow: 2px 2px 0 var(--ink);
       color: var(--muted);
     }
     .filters button[aria-pressed="true"] {
       background: var(--accent-tint-strong);
       color: var(--accent-text);
-      border-color: var(--border);
-      font-weight: 700;
+      font-weight: 900;
     }
 
     .chosen-note {
       margin-top: 14px;
       padding: 10px 12px;
-      border-radius: 12px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
       background: var(--accent-tint);
       color: var(--accent-text);
       font-size: 0.88rem;
+      font-weight: 700;
     }
     .chosen-note[hidden] { display: none; }
 
@@ -413,13 +418,12 @@
     .pass-options { display: flex; flex-direction: column; gap: 8px; }
     .pass-options button {
       text-align: start;
-      background: var(--veil-soft);
-      border: 1px solid var(--accent-dim);
+      background: var(--panel);
       color: var(--text);
-      font-weight: 500;
+      font-weight: 700;
       font-size: 0.9rem;
     }
-    .pass-options button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+    .pass-options button:hover { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
     .pass-options .scope { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
     /* Amber wash, --text sentence — the same pairing as .repeat-note, so it
@@ -427,9 +431,9 @@
     .pass-note {
       margin: 0 0 12px;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 8px;
       background: rgba(255, 196, 120, 0.12);
-      border: 1px solid rgba(214, 138, 40, 0.42);
+      border: 2px solid var(--ink);
       color: var(--text);
       font-size: 0.85rem;
     }
@@ -439,7 +443,7 @@
 
     details.reason {
       margin-top: 16px;
-      border-top: 1px solid var(--accent-dim);
+      border-top: 2px solid var(--ink);
       padding-top: 12px;
       text-align: start;
     }
@@ -504,10 +508,11 @@
 
     .preview-banner {
       padding: 12px 16px;
-      border-radius: 14px;
+      border-radius: 8px;
       background: var(--accent-tint);
-      border: 1px dashed var(--border);
+      border: 2px dashed var(--ink);
       font-size: 0.86rem;
+      font-weight: 700;
       color: var(--accent-text);
     }
     .preview-banner[hidden] { display: none; }
@@ -525,7 +530,15 @@
 
     /* --accent-text, not --accent: the ring lands on the panel, where the raw
        light-theme accent is only 3.4:1. */
-    :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+    :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+
+    /* The site's accent cards: the optional question and the pass chooser. */
+    .intent { background: var(--fs-yellow); }
+    .pass { background: var(--fs-blue); }
+    .intent-title, .intent-sub, .pass-title, .pass-sub { color: var(--fs-card-ink); }
+    .pass-note { background-color: var(--panel); }
+    /* Green rings are under 3:1 on the accent cards; ring in the card's ink. */
+    .intent button:focus-visible, .pass button:focus-visible { outline-color: var(--fs-card-ink); }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }

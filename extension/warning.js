@@ -46,7 +46,7 @@ const DEFAULT_THEME = {
   muted: "#a8b4c3",
   accent: "#7ef0a8",
   accentDim: "#243228",
-  radius: 24
+  radius: 8
 };
 
 const el = (id) => document.getElementById(id);
