@@ -1914,15 +1914,22 @@
       muted: "#a9b4c2",
       accent: "#7ef0a8"
     },
+    // The website's (fitshield.net) palette.
     light: {
-      bg: "#f4f6fa",
-      panel: "#ffffff",
-      border: "#d6dde6",
-      text: "#1b2430",
-      muted: "#5a6675",
-      accent: "#15a05a"
+      bg: "#f2f2ee",
+      panel: "#fffdf7",
+      border: "#161616",
+      text: "#161616",
+      muted: "#55524c",
+      accent: "#22b14c"
     }
   };
+
+  // Light presets that earlier releases stored. A stored theme equal to one was
+  // never hand-picked, so it draws as today's preset. Storage is not rewritten.
+  const RETIRED_LIGHT_PRESETS = [
+    { bg: "#f4f6fa", panel: "#ffffff", border: "#d6dde6", text: "#1b2430", muted: "#5a6675", accent: "#15a05a" }
+  ];
 
   function normalizeThemeMode(mode) {
     return THEME_MODE_OPTIONS.includes(mode) ? mode : DEFAULT_THEME_MODE;
@@ -2084,12 +2091,18 @@
     });
   }
 
-  // True when a stored theme is still an untouched preset, so following the OS is
-  // safe. Once the user has hand-picked colours, "system" must not overwrite them.
+  // True when the mode's preset should be drawn instead of the stored theme: in
+  // "system" for any untouched preset, in "light" for a retired light preset or
+  // no stored theme at all. Hand-picked colours are never overwritten.
   function shouldUseResolvedPreset(theme, mode) {
+    const normalized = normalizeThemeMode(mode);
+    const retired = RETIRED_LIGHT_PRESETS.some((preset) => themeMatchesPreset(theme, preset));
+
+    if (normalized === "light") return !theme || retired;
+
     return (
-      normalizeThemeMode(mode) === "system" &&
-      (!theme || themeMatchesPreset(theme, THEME_MODE_PRESETS.dark) || themeMatchesPreset(theme, THEME_MODE_PRESETS.light))
+      normalized === "system" &&
+      (!theme || retired || themeMatchesPreset(theme, THEME_MODE_PRESETS.dark) || themeMatchesPreset(theme, THEME_MODE_PRESETS.light))
     );
   }
 
