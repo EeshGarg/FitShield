@@ -175,7 +175,8 @@
   // which `themeMode` already carries, so it is not written as a custom theme.
   const ANDROID_THEME_PRESETS = [
     { bg: "#0d1117", panel: "#161c25" },
-    { bg: "#f5f7fa", panel: "#ffffff" }
+    { bg: "#f5f7fa", panel: "#ffffff" },
+    { bg: "#f2f2ee", panel: "#fffdf7" }
   ];
 
   function isPlainObject(value) {
