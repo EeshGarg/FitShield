@@ -33,7 +33,7 @@ const DEFAULT_THEME = {
   text: "#edf2f7",
   muted: "#a9b4c2",
   accent: "#7ef0a8",
-  radius: 24,
+  radius: 8,
   popupWidth: 516
 };
 
