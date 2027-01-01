@@ -2628,5 +2628,9 @@
   "customSitePublicSuffix": {
     "message": "That is a whole domain ending like “.com”, which would block far too much. Enter a specific site such as example.com.",
     "description": "Shown in Settings and the popup when an added custom site is only a public suffix such as com or co.uk."
+  },
+  "androidAppCategoryOff": {
+    "message": "Category off",
+    "description": "Android: state of an app in the per-app list when its whole category is switched off, so it is not blocked."
   }
 }
