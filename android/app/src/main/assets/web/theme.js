@@ -35,7 +35,8 @@
   // extension backup carries over.
   const UNTOUCHED = [PRESETS.dark, PRESETS.light,
     { bg: "#0f141b", panel: "#1a212b", text: "#edf2f7", accent: "#7ef0a8" },
-    { bg: "#f4f6fa", panel: "#ffffff", text: "#1b2430", accent: "#15a05a" }];
+    { bg: "#f4f6fa", panel: "#ffffff", text: "#1b2430", accent: "#15a05a" },
+    { bg: "#f2f2ee", panel: "#fffdf7", text: "#161616", accent: "#22b14c" }];
   const COLOR_KEYS = ["bg", "panel", "text", "accent"];
   // The colours to show for a stored set. In "system" mode an untouched preset
   // follows the phone (core's shouldUseResolvedPreset); only the corner radius is
