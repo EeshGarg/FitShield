@@ -65,7 +65,7 @@ const DEFAULT_THEME = {
   muted: "#a9b4c2",
   accent: "#7ef0a8",
   shadow: "rgba(126, 240, 168, 0.14)",
-  radius: 16,
+  radius: 8,
   popupWidth: 516
 };
 

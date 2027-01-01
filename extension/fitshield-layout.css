@@ -82,3 +82,34 @@ body {
 html {
   scrollbar-color: color-mix(in srgb, var(--text) 32%, var(--bg)) var(--bg);
 }
+
+/**
+ * The fitshield.net look, shared by every extension page: solid ink borders,
+ * hard offset shadows and the site's accent cards, all built on the live theme.
+ *
+ * --ink is the theme's border colour pulled towards its text colour, so it is
+ * the site's near-black on the Light preset and a pale grey on Dark (the same
+ * structure, inverted), and a custom border colour still tints it.
+ *
+ * The accent cards are the site's saturated colours on a light scheme (with the
+ * site's ink on them, whatever the custom palette says) and a quiet tint of the
+ * panel on a dark one. The pages set `color-scheme` from the resolved theme.
+ */
+:root {
+  --ink: color-mix(in srgb, var(--border, #2c3644) 45%, var(--text, #edf2f7));
+  --fs-card-ink: var(--text);
+  --fs-yellow: color-mix(in srgb, #f4ce46 22%, var(--panel));
+  --fs-blue: color-mix(in srgb, #8ec7ed 22%, var(--panel));
+  --fs-mint: color-mix(in srgb, #22b14c 18%, var(--panel));
+  --fs-pink: color-mix(in srgb, #f6b3c3 22%, var(--panel));
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --fs-card-ink: light-dark(#161616, var(--text));
+    --fs-yellow: light-dark(#f4ce46, color-mix(in srgb, #f4ce46 22%, var(--panel)));
+    --fs-blue: light-dark(#8ec7ed, color-mix(in srgb, #8ec7ed 22%, var(--panel)));
+    --fs-mint: light-dark(#dff3e5, color-mix(in srgb, #22b14c 18%, var(--panel)));
+    --fs-pink: light-dark(#f6b3c3, color-mix(in srgb, #f6b3c3 22%, var(--panel)));
+  }
+}
