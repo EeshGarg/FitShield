@@ -453,7 +453,6 @@
 
   const FRICTION_PROFILE_IDS = Object.keys(FRICTION_PROFILES);
 
-  // Which stored profile id best describes these values, or "custom".
   /**
    * Which named profile, if any, describes these values.
    *
@@ -463,10 +462,6 @@
    * `passDurationMinutes`, which meant turning "Ask what brought me here" off
    * left the label still reading "Standard" — a label that did not describe the
    * numbers under it.
-   *
-   * Three pages had each written their own stricter copy of this to work around
-   * that, with a comment in each naming this function as the durable home. This
-   * is that home; the copies are gone.
    */
   function detectFrictionProfile(state) {
     const source = safeObject(state);
@@ -1925,11 +1920,9 @@
     }
   };
 
-  // Light presets that earlier releases stored. A stored theme equal to one was
-  // never hand-picked, so it draws as today's preset. Storage is not rewritten.
-  const RETIRED_LIGHT_PRESETS = [
-    { bg: "#f4f6fa", panel: "#ffffff", border: "#d6dde6", text: "#1b2430", muted: "#5a6675", accent: "#15a05a" }
-  ];
+  // An earlier release's light preset: a stored copy was never hand-picked, so it
+  // draws as today's. Storage is not rewritten.
+  const RETIRED_LIGHT_PRESET = { bg: "#f4f6fa", panel: "#ffffff", border: "#d6dde6", text: "#1b2430", muted: "#5a6675", accent: "#15a05a" };
 
   function normalizeThemeMode(mode) {
     return THEME_MODE_OPTIONS.includes(mode) ? mode : DEFAULT_THEME_MODE;
@@ -2091,19 +2084,13 @@
     });
   }
 
-  // True when the mode's preset should be drawn instead of the stored theme: in
-  // "system" for any untouched preset, in "light" for a retired light preset or
-  // no stored theme at all. Hand-picked colours are never overwritten.
+  // True when the mode's preset should be drawn instead of the stored theme.
+  // Hand-picked colours are never overwritten.
   function shouldUseResolvedPreset(theme, mode) {
     const normalized = normalizeThemeMode(mode);
-    const retired = RETIRED_LIGHT_PRESETS.some((preset) => themeMatchesPreset(theme, preset));
-
-    if (normalized === "light") return !theme || retired;
-
-    return (
-      normalized === "system" &&
-      (!theme || retired || themeMatchesPreset(theme, THEME_MODE_PRESETS.dark) || themeMatchesPreset(theme, THEME_MODE_PRESETS.light))
-    );
+    if (normalized === "dark") return false;
+    if (!theme || themeMatchesPreset(theme, RETIRED_LIGHT_PRESET)) return true;
+    return normalized === "system" && Object.values(THEME_MODE_PRESETS).some((preset) => themeMatchesPreset(theme, preset));
   }
 
   function hexToRgba(hex, alpha) {
@@ -2548,20 +2535,11 @@
   }
 
   /**
-   * Read a raw storage snapshot as a fully normalized settings object. Every
-   * consumer goes through this, so a missing or junk value can never mean
-   * something different in two places.
-   */
-  /**
    * Every storage key `readSettings` reads — and therefore the exact set a caller
    * needs to fetch before calling it.
    *
-   * It lives here because it is a property of readSettings, and because the two
-   * callers that need it were each solving the problem differently and wrongly:
-   * background.js kept its own hand-maintained copy (which still listed
-   * `siteBypasses`, a key readSettings drops), and preferences.js gave up and
-   * called `storage.local.get(null)` — pulling the whole profile, including the
-   * three unbounded lifetime `blockedBy*` count maps, on every preference save.
+   * It lives here because it is a property of readSettings: no caller should keep
+   * its own list, or fetch the whole profile with `get(null)`.
    *
    * A test asserts that readSettings(get(SETTINGS_KEYS)) equals
    * readSettings(get(null)) for a populated profile, so this cannot drift out of
@@ -2619,6 +2597,11 @@
     "themeMode"
   ];
 
+  /**
+   * Read a raw storage snapshot as a fully normalized settings object. Every
+   * consumer goes through this, so a missing or junk value can never mean
+   * something different in two places.
+   */
   function readSettings(raw, options) {
     const defaults = defaultState();
     const source = safeObject(raw);
