@@ -1044,3 +1044,46 @@ test("adding a custom site before the blocklist has loaded keeps the stored list
     "one added site must never replace the user's whole list"
   );
 });
+
+// ===========================================================================
+// "Always" is a mode, not a list of windows
+//
+// A fresh install is seeded with an always-on schedule that keeps the legacy
+// 18:00-23:00 window, and the worker writes that window back after Always is
+// picked. The chip compared windows, so it was unpressed in exactly the state
+// it names while the status line said FitShield is on all the time.
+// ===========================================================================
+
+test("the Always schedule chip is pressed on a fresh install", async () => {
+  const core = require("../extension/fitshield-core.js");
+  const store = { ...core.readSettings({}), uiLanguage: "en" };
+  assert.equal(store.schedule.mode, "always", "precondition: a fresh install blocks around the clock");
+  assert.ok(store.schedule.windows.length > 0, "precondition: with the legacy window kept");
+
+  const doc = renderSettings(store, undefined);
+  const presets = doc.getById("schedulePresets");
+  assert.ok(await waitFor(() => presets && presets.childElementCount > 0), "the schedule presets should render");
+
+  const pressed = presets.children
+    .map((chip, index) => (chip.getAttribute("aria-pressed") === "true" ? core.SCHEDULE_PRESET_IDS[index] : null))
+    .filter(Boolean);
+  assert.deepEqual(pressed, ["always"], "exactly the Always chip shows as chosen");
+});
+
+test("a windowed schedule still presses only its own preset", async () => {
+  const core = require("../extension/fitshield-core.js");
+  const store = {
+    ...core.readSettings({}),
+    schedule: core.normalizeSchedule(core.schedulePresetValues("evenings")),
+    uiLanguage: "en"
+  };
+
+  const doc = renderSettings(store, undefined);
+  const presets = doc.getById("schedulePresets");
+  assert.ok(await waitFor(() => presets && presets.childElementCount > 0), "the schedule presets should render");
+
+  const pressed = presets.children
+    .map((chip, index) => (chip.getAttribute("aria-pressed") === "true" ? core.SCHEDULE_PRESET_IDS[index] : null))
+    .filter(Boolean);
+  assert.deepEqual(pressed, ["evenings"]);
+});
