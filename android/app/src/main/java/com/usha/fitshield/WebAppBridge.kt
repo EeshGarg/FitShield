@@ -245,6 +245,8 @@ class WebAppBridge(host: AppCompatActivity) {
         val written = held && runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
         // keepAliveEnabled was just erased, so the service must not outlive its switch.
         if (written) runCatching { AppBlockKeepAliveService.stop(context) }
+        // Clearing notifies no preference listener before Android 11: repaint the bars here.
+        if (written) activity?.let { host -> host.runOnUiThread { WindowInsetsSupport.updateBarContrast(host) } }
         return if (written) ok("storageClear") else report("storageClear", false, "save_failed")
     }
 
