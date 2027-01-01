@@ -15,17 +15,12 @@
       --border: #2c3644;
       --text: #edf2f7;
       --muted: #a9b4c2;
-      --shadow: rgba(126, 240, 168, 0.14);
       --panel-radius: 8px;
       --popup-width: 516px;
 
-      /* The accent as TEXT. Raw --accent is 9-12:1 on the dark panel but only
-         3.2-3.4:1 on the light one, so the value chips (the only place the popup
-         shows what the pause and pass durations actually are) went pale-green on
-         pale-green in Light. Mixing towards --text darkens it in Light and
-         lightens it in Dark from the same rule — no second palette. */
+      /* The accent as TEXT. Raw --accent is too pale on a light panel; mixing
+         towards --text darkens it in Light and lightens it in Dark. */
       --accent-text: color-mix(in srgb, var(--accent) 55%, var(--text));
-      --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
     }
 
     * {

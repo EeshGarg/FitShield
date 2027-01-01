@@ -15,11 +15,7 @@
       --muted: #a8b4c3;
       --panel-radius: 8px;
 
-      /* Derived from the live palette: whats-new.js writes the stored preset
-         into these variables without adding a `.theme-light` class, so a rule
-         cannot ask which theme is active. Mixing against --text/--bg answers
-         correctly in both. Same tokens as the block page. */
-      --surface: color-mix(in srgb, var(--text) 12%, var(--bg));
+      /* Derived from the live palette whats-new.js writes into these variables. */
       --accent-text: color-mix(in srgb, var(--accent) 55%, var(--text));
       --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
     }

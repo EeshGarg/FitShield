@@ -15,19 +15,11 @@
       --muted: #a9b4c2;
       --panel-radius: 8px;
 
-      /* Derived from the live palette, because welcome.js writes the chosen
-         preset straight into these variables without adding a `.theme-light`
-         class. This is the page where Light is CHOSEN, so the moment it is
-         picked the whole card has to stay legible. Same tokens as the block
-         page: --surface is the quiet-button fill (a literal #293241 here made
-         "Back" a 1.21:1 invisible label), --accent-text is the accent pulled
-         towards --text so it clears 4.5:1 on white as well as on the panel. */
-      --surface: color-mix(in srgb, var(--text) 12%, var(--bg));
-      --sunken: color-mix(in srgb, var(--text) 6%, var(--bg));
+      /* Derived from the live palette, which welcome.js writes into these
+         variables the moment a theme is chosen. --accent-text is the accent
+         pulled towards --text so it clears 4.5:1 on a light panel too. */
       --accent-text: color-mix(in srgb, var(--accent) 55%, var(--text));
       --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
-      --veil: color-mix(in srgb, var(--text) 3%, transparent);
-      --hairline: color-mix(in srgb, var(--text) 12%, transparent);
     }
 
     * { box-sizing: border-box; }

@@ -13,7 +13,6 @@
       --border: #2c3644;
       --text: #f3f8fb;
       --muted: #a8b4c3;
-      --accent-dim: #243228;
       --panel-radius: 8px;
       /* Minimum comfortable touch target. Every interactive element uses it —
          including the intent "Skip" link, the recipe filters, and the "why was
@@ -24,19 +23,12 @@
          never hard-coded to one theme.
 
          warning.js writes --bg / --panel / --text / --accent from the stored
-         palette but does not add a `.theme-light` class the way popup.js does,
-         so a rule can't ask "is this Light?". Mixing against --text and --bg
-         instead gives the right answer in every theme, including a custom
-         accent, with no second stylesheet to keep in step.
+         palette and adds no theme class, so everything is mixed from those.
 
-         --surface      the raised "quiet button" fill. Was a literal #293241,
-                        which rendered "Show another" and "Never mind" as
-                        1.21:1 unreadable rectangles on a light palette.
          --accent-text  the accent pulled far enough towards --text to clear
                         4.5:1 on a tinted panel in BOTH themes. Raw --accent is
-                        9-12:1 on dark but only 3.2-3.4:1 on white.
+                        too pale for text on a light panel.
          --accent-tint  the mint wash behind accent-coloured labels. */
-      --surface: color-mix(in srgb, var(--text) 12%, var(--bg));
       --accent-text: color-mix(in srgb, var(--accent) 55%, var(--text));
       --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
       --accent-tint-strong: color-mix(in srgb, var(--accent) 16%, transparent);
@@ -536,7 +528,8 @@
     .intent { background: var(--fs-yellow); }
     .pass { background: var(--fs-blue); }
     .intent-title, .intent-sub, .pass-title, .pass-sub { color: var(--fs-card-ink); }
-    .pass-note { background-color: var(--panel); }
+    /* On the blue card the notice sits on the panel, with an amber stripe. */
+    .pass-note { background-color: var(--panel); box-shadow: inset 6px 0 0 #f4ce46; }
     /* Green rings are under 3:1 on the accent cards; ring in the card's ink. */
     .intent button:focus-visible, .pass button:focus-visible { outline-color: var(--fs-card-ink); }
 
