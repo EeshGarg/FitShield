@@ -77,7 +77,10 @@ const PACKAGE_BUDGET = {
   // 4,037,793 (Firefox) -> +2%.
   // 2026-12-29: Chrome 4,123,905 / Firefox 4,124,322 after the import notices
   // (importNotCarriedEntries ships in 83 catalogs now that the extension reads it, ~9.8 KB; JS +455 B).
-  totalBytes: 4160000,
+  // Raised 2027-01-02: the six display and focus fixes of #52 (pantry whole-word
+  // matching in recipes.js, the popup pause countdown and made-prompt focus, the
+  // onboarding and block-page focus), measured 4,162,478 (Firefox) -> 4,165,000.
+  totalBytes: 4165000,
   // Measured 117 files -> +11%.
   fileCount: 130,
   // Measured 349,989 (blocklists/fast-food.json) -> +15%.

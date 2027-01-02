@@ -47,7 +47,7 @@ const HOUR = 60 * 60 * 1000;
 // Harness
 // ---------------------------------------------------------------------------
 
-const { srcPath, renderPopup, settle, waitFor } = require("./helpers/popup-dom.js");
+const { srcPath, renderPopup, settle, waitFor, focusState } = require("./helpers/popup-dom.js");
 
 // A getBlockState response with everything the status line reads.
 function blockStateWith(overrides) {
@@ -110,6 +110,20 @@ test("the pass countdown carries hours, so a day-long pause is readable", async 
 // ===========================================================================
 // F039 — say what is actually paused
 // ===========================================================================
+
+test("a pause-everything countdown is the pause's own, not a longer site pass beside it", async () => {
+  // "Until I close this tab" on one site (12 hours) plus "Pause everything for
+  // 30 minutes": the popup said blocking resumes in 12 hours.
+  const { sandbox } = renderPopup({ uiLanguage: "en" }, blockStateWith({}));
+  await settle();
+  const passes = [sitePass("doordash.com", 720), allPass(30)];
+  const state = blockStateWith({ passes, bypassUntil: Math.max(...passes.map((p) => p.expiresAt)) });
+
+  const message = sandbox.getStatusMessage(state);
+
+  assert.match(message, /Blocking resumes in (29m|30m)/, `the 30-minute pause is what ends first: "${message}"`);
+  assert.doesNotMatch(message, /\d+h/, "no hours: everything else comes back in half an hour");
+});
 
 test("a site-scoped pass does not claim that all blocking is paused", async () => {
   const { sandbox } = renderPopup({ uiLanguage: "en" }, blockStateWith({}));
@@ -411,6 +425,25 @@ test("the did-you-make-it prompt names the alternative and roughly when it was c
   assert.match(text(), /Did you make it\?/i, "the question itself is unchanged");
   assert.equal(page.find("madePrompt").hidden, false);
   assert.equal(page.find("madePrompt").dataset.alternativeId, "naan-pizza");
+});
+
+test("answering the did-you-make-it prompt leaves focus somewhere useful, not on the popup body", async () => {
+  for (const answer of ["markMade", "dismissMade"]) {
+    const store = { uiLanguage: "en", pendingAlternatives: [{ id: "naan-pizza", at: Date.now() - HOUR }] };
+    const page = renderPopup(store, blockStateWith({}));
+    assert.ok(await waitFor(() => page.find("madePrompt").hidden === false), "the prompt is shown");
+
+    const button = page.find(answer);
+    button.focus();
+    button.click();
+    // Both answers hide the prompt synchronously; the stub worker does not
+    // clear the pending entry, so look before the popup reloads its state.
+    assert.equal(page.find("madePrompt").hidden, true, `${answer}: the prompt closes`);
+    const focused = focusState.active;
+    assert.notEqual(focused, button, `${answer}: focus must leave the hidden button`);
+    assert.ok(focused === page.find("popupRecap") || focused === page.find("popupTitle"),
+      `${answer}: focus goes to the recap or the popup's title, got ${focused && focused.id}`);
+  }
 });
 
 test("the prompt names an alternative the user wrote themselves", async () => {

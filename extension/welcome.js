@@ -287,11 +287,18 @@ function renderQuestions() {
       return;
     }
 
+    // Each pick rebuilds the answers, which took focus with them to the page
+    // body. Put it back on the same answer for keyboard and screen-reader users.
+    const active = document.activeElement;
+    const refocus = active && active !== container && typeof container.contains === "function" &&
+      container.contains(active) && active.dataset ? active.dataset.value : undefined;
+
     container.replaceChildren();
 
     question.options.forEach((option) => {
       const button = document.createElement("button");
       button.type = "button";
+      button.dataset.value = String(option.value);
       button.setAttribute("aria-pressed", String(answers[question.key] === option.value));
 
       const label = document.createElement("span");
@@ -308,6 +315,10 @@ function renderQuestions() {
 
       button.addEventListener("click", () => applyOption(question, option));
       container.appendChild(button);
+
+      if (refocus !== undefined && refocus === String(option.value)) {
+        button.focus();
+      }
     });
   });
 }

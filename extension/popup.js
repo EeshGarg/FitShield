@@ -452,13 +452,16 @@ function joinSites(targets) {
  * interpuncts.
  */
 function passStatusMessage(passes, now) {
-  const remaining = formatTimeRemaining(
-    Math.max(...passes.map((pass) => Number(pass.expiresAt) || 0)) - now
-  );
+  const endOf = (list) => formatTimeRemaining(Math.max(...list.map((pass) => Number(pass.expiresAt) || 0)) - now);
+  const remaining = endOf(passes);
 
   // "All blocking" really is paused — the original sentence is accurate here.
-  if (passes.some((pass) => pass.scope === "all")) {
-    return t("statusBypassActive", [remaining]);
+  // Its time is when THAT pause ends: a longer site pass beside it (12 hours
+  // for "until I close this tab") made the popup say blocking resumes in 12
+  // hours when every other site came back in 30 minutes.
+  const pauses = passes.filter((pass) => pass.scope === "all");
+  if (pauses.length > 0) {
+    return t("statusBypassActive", [endOf(pauses)]);
   }
 
   const targets = [...new Set(passes.map((pass) => String(pass.target || "").trim()).filter(Boolean))];
@@ -800,6 +803,25 @@ const madePrompt = document.getElementById("madePrompt");
 const madePromptText = document.getElementById("madePromptText");
 const markMadeButton = document.getElementById("markMade");
 const dismissMadeButton = document.getElementById("dismissMade");
+
+// Both answers hide the prompt with focus on the button just pressed, so
+// focus fell to the popup's body and the next Tab started from the top with
+// nothing said. Move it to the recap, where "made" is counted, or to the
+// popup's title when the recap is off. Both targets are outside the prompt,
+// so it does not matter that this listener runs before the answer's own.
+function focusAfterMadePrompt() {
+  const recap = document.getElementById("popupRecap");
+  const target = recap && !recap.hidden ? recap : document.getElementById("popupTitle");
+
+  if (!target || typeof target.focus !== "function") {
+    return;
+  }
+
+  if (target.getAttribute("tabindex") === null) {
+    target.setAttribute("tabindex", "-1");
+  }
+  target.focus();
+}
 const popupRecap = document.getElementById("popupRecap");
 const popupRecapGrid = document.getElementById("popupRecapGrid");
 const popupRecapCopy = document.getElementById("popupRecapCopy");
@@ -1032,6 +1054,12 @@ function formatRoughAge(at, now) {
     return "";
   }
 }
+
+[markMadeButton, dismissMadeButton].forEach((button) => {
+  if (button) {
+    button.addEventListener("click", () => focusAfterMadePrompt());
+  }
+});
 
 // Shown only when there is something pending, and only ever asked once per
 // choice: answering either way clears it. FitShield never chases the user for

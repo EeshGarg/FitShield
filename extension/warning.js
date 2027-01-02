@@ -691,7 +691,8 @@ function applyIntent(intentId) {
   state.filter = intentId === "hungry" ? "fastest" : "all";
   renderFilters();
   // Reveals and counts the view: this is the first moment the card is on screen.
-  showAlternative({});
+  // Focus follows: the pressed answer just disappeared with the prompt.
+  showAlternative({ focus: true });
 }
 
 // ---------------------------------------------------------------------------

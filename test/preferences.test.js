@@ -642,6 +642,33 @@ test("the wizard does not highlight a preset the profile no longer matches", asy
   assert.deepEqual(fresh.pressed("frictionChoices"), ["frictionStandard"], "a fresh profile is Standard");
 });
 
+test("the wizard does not claim 'Always' for a schedule no preset describes", async () => {
+  // Weekdays 17:00 to 21:00: set in Settings, or restored from a backup. The
+  // wizard used to press "Always" over it while blocking ran only in that window.
+  const schedule = core.normalizeSchedule({
+    mode: "windows",
+    windows: [{ days: [1, 2, 3, 4, 5], start: "17:00", end: "21:00" }]
+  });
+  assert.equal(schedule.mode, "windows", "precondition: a real windowed schedule");
+  const wizard = await renderWelcome({ schedule });
+
+  assert.deepEqual(wizard.pressed("whenChoices"), [], "no preset describes this schedule");
+
+  const evenings = await renderWelcome({ schedule: core.schedulePresetValues("evenings") });
+  assert.deepEqual(evenings.pressed("whenChoices"), ["schedulePresetEvenings"], "a preset still shows as chosen");
+
+  const fresh = await renderWelcome({});
+  assert.deepEqual(fresh.pressed("whenChoices"), ["schedulePresetAlways"], "and a fresh profile is Always");
+
+  // A real fresh install is seeded with an always-on schedule that keeps the
+  // legacy 18:00-23:00 window; that is still "Always", not a custom schedule.
+  const seeded = core.readSettings({}).schedule;
+  assert.equal(seeded.mode, "always");
+  assert.ok(seeded.windows.length > 0, "precondition: the seeded schedule keeps a window");
+  const installed = await renderWelcome({ schedule: seeded });
+  assert.deepEqual(installed.pressed("whenChoices"), ["schedulePresetAlways"], "a seeded install is still Always");
+});
+
 test("the wizard's import states the real reason it failed", async () => {
   const wizard = await renderWelcome({});
 
@@ -696,6 +723,7 @@ async function renderWelcome(seed) {
     document: {
       getElementById: elementFor,
       createElement: makeElement,
+      get activeElement() { return focusState.active; },
       querySelectorAll: () => [],
       documentElement: { style: { setProperty() {} } },
       addEventListener() {}
@@ -740,6 +768,10 @@ async function renderWelcome(seed) {
 // this stub creates an element for any id asked for, so the whole file renders.
 // ===========================================================================
 
+// Keyboard focus for the stubs below: focus() moves it, and the pages read
+// document.activeElement to put it back after they rebuild a group.
+const focusState = { active: null };
+
 function makeElement(tag) {
   const element = {
     tagName: String(tag || "div").toUpperCase(),
@@ -765,7 +797,8 @@ function makeElement(tag) {
     appendChild(node) { element.children.push(node); return node; },
     append(...nodes) { nodes.forEach((node) => element.children.push(node)); },
     replaceChildren(...nodes) { element.children = [...nodes]; },
-    focus() {},
+    contains(node) { return node === element || element.children.some((child) => child && typeof child.contains === "function" && child.contains(node)); },
+    focus() { focusState.active = element; },
     reset() {},
     querySelector() { return null; },
     querySelectorAll() { return []; },
@@ -830,6 +863,7 @@ async function renderPreferences(seed, options = {}) {
     document: {
       getElementById: elementFor,
       createElement: makeElement,
+      get activeElement() { return focusState.active; },
       addEventListener() {},
       body: makeElement("body")
     },
@@ -941,4 +975,51 @@ test("an avoided allergen actually removes matching alternatives", async () => {
     "no peanut entry may survive the filter"
   );
   assert.ok(safe.matches.length > 0, "and something is still offered");
+});
+
+
+test("pressing a Settings chip from the keyboard keeps focus on that chip", async () => {
+  // Every toggle rebuilds its group. The pressed button used to be destroyed
+  // with focus on it, so focus fell to the top of the page and a screen reader
+  // never heard the chip's new state.
+  const page = await renderPreferences({ ...core.migrateState({}).state, avoidAllergens: [] });
+  const before = page.chips("allergenChips");
+  assert.ok(before.length > 1, "allergen chips rendered");
+  const chip = before[0];
+  const label = chip.textContent;
+
+  chip.focus();
+  await page.clickChip("allergenChips", label);
+
+  const after = page.chips("allergenChips");
+  const focused = focusState.active;
+  assert.ok(after.includes(focused), "focus must stay in the chip group");
+  assert.equal(focused.textContent, label, "on the chip that was pressed");
+  assert.equal(focused.getAttribute("aria-pressed"), "true");
+});
+
+test("a mouse press elsewhere is not overridden: no chip steals focus it did not have", async () => {
+  const page = await renderPreferences({ ...core.migrateState({}).state, avoidAllergens: [] });
+  const outside = makeElement("input");
+  outside.focus();
+  await page.clickChip("allergenChips", page.chips("allergenChips")[0].textContent);
+  assert.equal(focusState.active, outside);
+});
+
+test("picking an onboarding answer from the keyboard keeps focus on that answer", async () => {
+  const wizard = await renderWelcome({});
+  const container = wizard.el("interruptChoices");
+  const buttons = container.children;
+  assert.ok(buttons.length > 1, "onboarding answers rendered");
+  const target = buttons[1];
+  const label = target.children[0].textContent;
+
+  target.focus();
+  await fire(target, "click");
+  await new Promise((resolve) => setTimeout(resolve, 20));
+
+  const focused = focusState.active;
+  assert.ok(container.children.includes(focused), "focus must stay on the question");
+  assert.equal(focused.children[0].textContent, label);
+  assert.equal(focused.getAttribute("aria-pressed"), "true");
 });
