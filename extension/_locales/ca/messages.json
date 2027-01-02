@@ -30,7 +30,7 @@
     "message": "Durada del temporitzador"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Continua appears."
+    "message": "Ajusta el compte enrere abans que aparegui Continua."
   },
   "customSecondsLabel": {
     "message": "Segons personalitzats"
@@ -265,6 +265,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Elimina $1 de l'accés ràpid"
+  },
+  "quickAccessLimitReached": {
+    "message": "El bloqueig està activat, però l’accés ràpid ja té $1 dreceres, així que no s’ha fixat. Elimina una drecera per fer lloc."
   },
   "themeHeading": {
     "message": "Tema"
@@ -602,11 +605,23 @@
   "warningTriggeredByPrefix": {
     "message": "Has obert"
   },
+  "importExpired": {
+    "message": "El fitxer ja no està obert. Torna a triar-lo per restaurar."
+  },
+  "exportExpired": {
+    "message": "FitShield s'ha reiniciat abans que es pogués desar la còpia de seguretat xifrada, de manera que no s'ha escrit res. Torna a exportar."
+  },
   "quickAddEnabledCategory": {
     "message": "S'ha afegit $1 i s'han activat els llocs personalitzats perquè quedi bloquejat."
   },
+  "quickAddEnableFailed": {
+    "message": "S'ha afegit $1, però no s'ha pogut activar «Llocs personalitzats», de manera que encara no està bloquejat."
+  },
   "customSiteSaveFailed": {
     "message": "No s'ha pogut desar aquest lloc. La llista de bloqueig no s'ha modificat."
+  },
+  "saveNotConfirmed": {
+    "message": "Aquest canvi no s'ha confirmat. Comprova la llista abans de tornar-ho a provar."
   },
   "customSitesLimitReached": {
     "message": "Has arribat al límit de $1 llocs personalitzats. Elimina'n un per afegir-ne un altre."
@@ -841,5 +856,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Finestra $1: hora de finalització"
+  },
+  "customSiteTooBroad": {
+    "message": "Massa ampli, no s'ha bloquejat. És una terminació de domini sencera; elimina-la i afegeix un lloc concret."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» queda dins d'una entrada desada massa àmplia per bloquejar-la, així que s'obriria amb normalitat."
+  },
+  "customAltLimitReached": {
+    "message": "Has arribat al límit de $1 alternatives personalitzades. Elimina’n una per afegir-ne una altra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Alguns paràmetres d’aquest fitxer estaven malmesos, així que s’han conservat els que tens ara."
+  },
+  "importNotCarriedSites": {
+    "message": "Llocs personalitzats d’aquest fitxer desats però no bloquejats: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "El FitShield bloqueja com a màxim 500 llocs personalitzats."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Alternatives personalitzades d’aquest fitxer desades però no mostrades: $1. El FitShield en mostra com a màxim 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Algunes entrades d’aquest fitxer no s’han transferit."
+  },
+  "importNothingRestored": {
+    "message": "No s’ha pogut restaurar res d’aquest fitxer, així que la configuració actual no s’ha canviat."
+  },
+  "hostAccessOff": {
+    "message": "FitShield no té accés a tots els llocs, així que no pot bloquejar de manera fiable."
+  },
+  "hostAccessTurnOn": {
+    "message": "Activa l'accés als llocs"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield continua sense accés a tots els llocs. No s'ha canviat res."
+  },
+  "diagHostAccessOff": {
+    "message": "Accés als llocs: no a tots els llocs"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "«$1» és a la llista de bloqueig, però FitShield no té accés al lloc, així que s'obriria amb normalitat."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "No s'ha canviat res. Després de restaurar aquesta còpia de seguretat, la vostra pròpia còpia seria massa gran per restaurar-la ($1 KB; el límit és $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "No s'ha canviat res. Després de restaurar aquesta còpia de seguretat, les vostres dades serien massa grans per tornar-ne a fer una còpia."
   }
 }

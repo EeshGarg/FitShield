@@ -329,6 +329,9 @@
   "mbChipRemoveAria": {
     "message": "從快速存取移除 $1"
   },
+  "quickAccessLimitReached": {
+    "message": "封鎖已開啟，但快速存取已經有 $1 個捷徑，所以冇釘選到。請移除一個捷徑騰出空位。"
+  },
   "themeHeading": {
     "message": "主題"
   },
@@ -677,11 +680,23 @@
   "warningSentenceEnd": {
     "message": "。"
   },
+  "importExpired": {
+    "message": "個檔案已經唔再開住。請再揀一次嚟還原。"
+  },
+  "exportExpired": {
+    "message": "FitShield 喺加密備份儲存之前重新啟動咗，所以冇寫入任何嘢。請再匯出一次。"
+  },
   "quickAddEnabledCategory": {
     "message": "已加入 $1，並已開啟自訂網站，令佢被封鎖。"
   },
+  "quickAddEnableFailed": {
+    "message": "已加入 $1，但無法開啟「自訂網站」，所以佢仲未被封鎖。"
+  },
   "customSiteSaveFailed": {
     "message": "無法儲存嗰個網站。你嘅封鎖清單冇改動。"
+  },
+  "saveNotConfirmed": {
+    "message": "嗰個更改未獲確認。再試之前，請檢查你嘅清單。"
   },
   "customSitesLimitReached": {
     "message": "你已經達到 $1 個自訂網站嘅上限。請移除一個先可以加另一個。"
@@ -913,5 +928,53 @@
   },
   "scheduleWindowEnd": {
     "message": "時段 $1：結束時間"
+  },
+  "customSiteTooBroad": {
+    "message": "範圍太廣，冇封鎖到。呢個係成個網域結尾；請移除佢，再新增特定網站。"
+  },
+  "diagReasonTooBroad": {
+    "message": "「$1」屬於一個已儲存但範圍太廣、封鎖唔到嘅項目，所以會正常開啟。"
+  },
+  "customAltLimitReached": {
+    "message": "你已經達到 $1 個自訂替代選擇嘅上限。請移除一個先可以加另一個。"
+  },
+  "importNotCarriedDamaged": {
+    "message": "呢個檔案入面有啲設定損毀咗，所以嗰啲會保留你而家嘅設定。"
+  },
+  "importNotCarriedSites": {
+    "message": "呢個檔案有 $1 個自訂網站已儲存但唔會封鎖。"
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield 最多封鎖 500 個自訂網站。"
+  },
+  "importNotCarriedAlternatives": {
+    "message": "呢個檔案有 $1 個自訂替代選擇已儲存但唔會顯示。FitShield 最多顯示 60 個。"
+  },
+  "importNotCarriedEntries": {
+    "message": "呢個檔案入面有啲項目冇帶過嚟。"
+  },
+  "importNothingRestored": {
+    "message": "呢個檔案冇任何嘢可以還原，所以你而家嘅設定冇被更改。"
+  },
+  "hostAccessOff": {
+    "message": "FitShield 冇所有網站嘅存取權，所以唔能夠可靠噉封鎖。"
+  },
+  "hostAccessTurnOn": {
+    "message": "開啟網站存取權"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield 仍然冇所有網站嘅存取權。冇任何嘢被更改。"
+  },
+  "diagHostAccessOff": {
+    "message": "網站存取權：唔係所有網站"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "「$1」喺封鎖清單入面，不過 FitShield 冇呢個網站嘅存取權，所以會正常開啟。"
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "冇任何嘢被更改。還原呢個備份之後，你自己嘅備份會大到冇辦法還原（$1 KB；上限係 $2 KB）。"
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "冇任何嘢被更改。還原呢個備份之後，你嘅資料會大到冇辦法再備份。"
   }
 }

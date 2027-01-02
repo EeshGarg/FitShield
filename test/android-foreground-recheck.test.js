@@ -16,11 +16,14 @@ test('the pure re-check rule is Android-free and on the logic include list', () 
   assert.match(gradle, /ForegroundRecheck\.kt/);
 });
 
-test('re-check is cancelled on destroy, unbind, interrupt and a package change', () => {
+test('re-check is cancelled on destroy, unbind and a package change; interrupt is a comment-only no-op', () => {
   const body = (re) => { const m = svc.match(re); assert.ok(m, String(re)); return m[0]; };
   assert.match(body(/override fun onDestroy\(\) \{[\s\S]*?\n    \}/), /cancelRecheck\(\)/);
   assert.match(body(/override fun onUnbind[\s\S]*?\n    \}/), /cancelRecheck\(\)/);
-  assert.match(svc, /override fun onInterrupt\(\) \{ cancelRecheck\(\) \}/);
+  // onInterrupt must hold only comments: an interrupt says nothing about the foreground app,
+  // so cancelling the pending expiry check here would leave an expired app usable.
+  assert.match(svc, /override fun onInterrupt\(\) \{\s*(?:\/\/[^\n]*\n\s*)*\}/);
+  assert.doesNotMatch(svc, /override fun onInterrupt\(\) \{\s*cancelRecheck\(\)/);
   assert.match(svc, /Action\.RESET -> \{[^}]*cancelRecheck\(\)/);
 });
 

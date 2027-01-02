@@ -30,7 +30,7 @@
     "message": "Taimera ilgums"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Turpināt appears."
+    "message": "Pielāgojiet atpakaļskaitīšanu, pirms parādās Turpināt."
   },
   "customSecondsLabel": {
     "message": "Pielāgotas sekundes"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Noņemt $1 no ātrās piekļuves"
+  },
+  "quickAccessLimitReached": {
+    "message": "Bloķēšana ir ieslēgta, taču ātrajā piekļuvē jau ir $1 saīsnes, tāpēc tā netika piesprausta. Noņemiet kādu saīsni, lai atbrīvotu vietu."
   },
   "themeHeading": {
     "message": "Motīvs"
@@ -602,11 +605,23 @@
   "catLabelVenueOrdering": {
     "message": "Pasūtīšana uz vietas"
   },
+  "importExpired": {
+    "message": "Fails vairs nav atvērts. Lai atjaunotu, izvēlieties to vēlreiz."
+  },
+  "exportExpired": {
+    "message": "FitShield tika restartēts, pirms šifrēto dublējumu varēja saglabāt, tāpēc nekas netika ierakstīts. Eksportējiet vēlreiz."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 tika pievienots, un pielāgotās vietnes tika ieslēgtas, lai tas tiktu bloķēts."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 tika pievienots, taču “Pielāgotas vietnes” neizdevās ieslēgt, tāpēc tas vēl netiek bloķēts."
+  },
   "customSiteSaveFailed": {
     "message": "Šo vietni neizdevās saglabāt. Jūsu bloķēšanas saraksts netika mainīts."
+  },
+  "saveNotConfirmed": {
+    "message": "Šīs izmaiņas netika apstiprinātas. Pirms mēģināt vēlreiz, pārbaudiet savu sarakstu."
   },
   "customSitesLimitReached": {
     "message": "Jūs esat sasniedzis $1 pielāgoto vietņu ierobežojumu. Noņemiet vienu, lai pievienotu citu."
@@ -841,5 +856,53 @@
   },
   "scheduleWindowEnd": {
     "message": "$1. logs: beigu laiks"
+  },
+  "customSiteTooBroad": {
+    "message": "Pārāk plašs, nav bloķēts. Tas ir viss domēna beigu fragments; noņemiet to un pievienojiet konkrētu vietni."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ ietilpst saglabātā ierakstā, kas ir pārāk plašs, lai to bloķētu, tāpēc tas atvērtos kā parasti."
+  },
+  "customAltLimitReached": {
+    "message": "Jūs esat sasniedzis $1 pielāgoto alternatīvu ierobežojumu. Noņemiet vienu, lai pievienotu citu."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Daži šī faila iestatījumi bija bojāti, tāpēc tiem tika saglabāti jūsu pašreizējie iestatījumi."
+  },
+  "importNotCarriedSites": {
+    "message": "Šī faila pielāgotās vietnes, kas saglabātas, bet netiek bloķētas: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield bloķē ne vairāk kā 500 pielāgotas vietnes."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Šī faila pielāgotās alternatīvas, kas saglabātas, bet netiek rādītas: $1. FitShield rāda ne vairāk kā 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Daži šī faila ieraksti netika pārnesti."
+  },
+  "importNothingRestored": {
+    "message": "No šī faila neko neizdevās atjaunot, tāpēc jūsu pašreizējie iestatījumi netika mainīti."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nav piekļuves visām vietnēm, tāpēc tas nevar uzticami bloķēt."
+  },
+  "hostAccessTurnOn": {
+    "message": "Ieslēgt piekļuvi vietnēm"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield joprojām nav piekļuves visām vietnēm. Nekas netika mainīts."
+  },
+  "diagHostAccessOff": {
+    "message": "Piekļuve vietnēm: ne visas vietnes"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ ir bloķēšanas sarakstā, bet FitShield nav piekļuves šai vietnei, tāpēc tā atvērtos kā parasti."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nekas netika mainīts. Pēc šīs dublējumkopijas atjaunošanas jūsu paša kopija būtu pārāk liela, lai to atjaunotu ($1 KB; ierobežojums ir $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nekas netika mainīts. Pēc šīs dublējumkopijas atjaunošanas jūsu dati būtu pārāk lieli, lai tos vēlreiz dublētu."
   }
 }

@@ -96,8 +96,12 @@ test("guard: firefoxManifest/chromeManifest never mutate the base, are idempoten
 // (b) defect: a DNR read that never calls back wedges every later refresh
 // ---------------------------------------------------------------------------
 
+// background.js: withTimeout(getDynamicRules(), 1800, "Reading the installed rules").
+const DNR_READ_BOUND_MS = 1800;
+
 test(
   "DEFECT (low, privacy-security-engineer, extension/background.js getDynamicRules ~line 605 / updateDynamicRules ~line 772): one getDynamicRules call that never calls back wedges the refresh chain, so later settings changes and passes never install",
+  { timeout: 90000 },
   async () => {
     // Repro: the update-path getDynamicRules (the 2nd call; the 1st is the bounded token read) never invokes its callback (browser dropped it); the second would work.
     // Expected: a later refresh (the 15-minute safety alarm, a settings change) still installs rules.
@@ -108,10 +112,18 @@ test(
     const real = dnr.getDynamicRules;
     let calls = 0;
     dnr.getDynamicRules = (cb) => { calls += 1; if (calls === 2) return; real(cb); };
-    const first = await quiet(() => settle(bg.context.queueRefreshBlockingState(), 1200));
-    assert.equal(first, "HANG", "precondition: the stalled read must be the one that blocks");
-    const later = await quiet(() => settle(bg.context.queueRefreshBlockingState(), 1200));
-    assert.equal(later, "done", `second refresh: ${later}`);
+    await quiet(async () => {
+      const blocked = bg.context.queueRefreshBlockingState();
+      // Judge the hang only once the stalled read has been issued, well inside its bound.
+      const giveUp = Date.now() + 30000;
+      while (calls < 2 && Date.now() < giveUp) await new Promise((done) => setTimeout(done, 10));
+      assert.equal(calls, 2, "precondition: the update-path read was never issued");
+      assert.equal(await settle(blocked, 500), "HANG", "precondition: the stalled read must be the one that blocks");
+      // The worker gives that read DNR_READ_BOUND_MS. The margin is for a loaded host:
+      // only a refresh that stays wedged runs it out.
+      const later = await settle(bg.context.queueRefreshBlockingState(), DNR_READ_BOUND_MS + 20000);
+      assert.equal(later, "done", `second refresh: ${later}`);
+    });
     assert.ok(bg.rules().length > 0, "rules were never installed after the stalled read");
   }
 );

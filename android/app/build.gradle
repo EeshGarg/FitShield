@@ -70,6 +70,15 @@ android {
         }
     }
 
+    // A call newer than minSdk compiles against compileSdk and throws
+    // NoSuchMethodError on the older phone, so lint must fail the build on it.
+    // checkReleaseBuilds runs the fatal checks as part of every release build.
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+        fatal 'NewApi'
+    }
+
     buildFeatures {
         // BuildConfig.DEBUG gates dev-only behavior (WebView remote debugging and
         // verbose console / per-connection logging) so none of it ships in a

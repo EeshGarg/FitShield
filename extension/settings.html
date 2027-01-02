@@ -14,13 +14,13 @@
       --border: #2c3644;
       --text: #edf2f7;
       --muted: #a9b4c2;
-      --panel-radius: 24px;
+      --panel-radius: 8px;
 
       /* The accent as TEXT. Raw --accent is 9-12:1 on the dark panel but only
          3.2-3.4:1 on the light one, so the most-blocked counts and the duration
          chips washed out in Light. Mixing towards --text darkens it in Light and
          lightens it in Dark from one rule, and follows a custom accent too. */
-      --accent-text: color-mix(in srgb, var(--accent) 65%, var(--text));
+      --accent-text: color-mix(in srgb, var(--accent) 55%, var(--text));
       --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
     }
 
@@ -31,11 +31,9 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(130% 80% at 50% -10%, rgba(255, 255, 255, 0.025), transparent 60%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: "Segoe UI", -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       padding: 28px;
     }
 
@@ -59,7 +57,7 @@
     .layout {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-      gap: 18px;
+      gap: 24px;
       align-items: start;
     }
 
@@ -99,12 +97,10 @@
 
     .hero,
     .section {
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: var(--panel-radius);
       background: var(--panel);
-      box-shadow:
-        0 1px 1px rgba(0, 0, 0, 0.12),
-        0 10px 28px rgba(0, 0, 0, 0.18);
+      box-shadow: 6px 6px 0 var(--ink);
     }
 
     /* Reorderable cards: a subtle grabber at the top, plus a gentle, damped
@@ -147,7 +143,7 @@
 
     .drag-handle:focus-visible {
       opacity: 1;
-      outline: 2px solid var(--accent);
+      outline: 3px solid var(--accent-text);
       outline-offset: 2px;
     }
 
@@ -165,7 +161,7 @@
 
     .section.dragging {
       opacity: 0.5;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
+      box-shadow: 10px 10px 0 var(--ink);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -176,19 +172,13 @@
 
     .hero {
       padding: 24px;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
       position: relative;
-    }
-
-    /* Soft gradient hairline along the hero's lower edge — theme-aware, static. */
-    .hero::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 10%;
-      right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent-dim, rgba(110, 231, 183, 0.35)), transparent);
+      /* The site's hero: soft green and blue washes over the panel. */
+      background:
+      radial-gradient(135% 120% at 100% 0%, color-mix(in srgb, #22b14c 10%, transparent), transparent 56%),
+      radial-gradient(120% 120% at 0% 100%, color-mix(in srgb, #8ec7ed 12%, transparent), transparent 56%),
+      var(--panel);
     }
 
     .section {
@@ -209,9 +199,11 @@
 
     .stat-card {
       padding: 14px;
-      border-radius: 16px;
-      background: var(--panel-soft);
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      background: var(--fs-mint);
+      color: var(--fs-card-ink);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
     }
 
     /* One appearance, because there is one kind of value in this grid. `.on` and
@@ -221,14 +213,16 @@
        page, rather than by a second read-only copy that could disagree with
        them. buildStatCard's unused `valueClass` argument went with them. */
     .stat-value {
-      font-size: 1.4rem;
-      font-weight: 700;
+      font-size: 1.6rem;
+      font-weight: 900;
       line-height: 1.1;
     }
 
     .stat-label {
-      color: var(--muted);
-      font-size: 0.82rem;
+      color: var(--fs-card-ink);
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
       margin-top: 4px;
     }
 
@@ -243,9 +237,9 @@
 
     .most-blocked-col {
       padding: 14px;
-      border-radius: 16px;
+      border-radius: 8px;
       background: var(--panel-soft);
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      border: 2px solid var(--ink);
     }
 
     .most-blocked-title {
@@ -400,11 +394,11 @@
     /* Hero title drifts through a soft brand gradient. */
     .hero h1 {
       background: linear-gradient(
-        100deg,
-        var(--text) 0%,
-        var(--accent) 38%,
-        #6fd6c0 55%,
-        var(--text) 82%
+      100deg,
+      var(--text) 0%,
+      var(--accent-text) 38%,
+      color-mix(in srgb, var(--accent-text) 60%, var(--text)) 55%,
+      var(--text) 82%
       );
       background-size: 220% 100%;
       -webkit-background-clip: text;
@@ -434,9 +428,9 @@
       flex-direction: column;
       gap: 8px;
       padding: 14px;
-      border-radius: 16px;
+      border-radius: 8px;
       background: var(--panel-soft);
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      border: 2px solid var(--ink);
     }
 
     .reset-item small {
@@ -449,7 +443,7 @@
     }
 
     .danger {
-      background: #c0485a;
+      background: #b33a4d;
       color: #fff;
     }
 
@@ -471,10 +465,10 @@
     .confirm-dialog {
       width: min(100%, 420px);
       background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
       padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      box-shadow: 6px 6px 0 var(--ink);
     }
 
     .confirm-message {
@@ -502,12 +496,12 @@
     textarea:focus-visible,
     a:focus-visible,
     summary:focus-visible {
-      outline: 2px solid var(--accent-text);
+      outline: 3px solid var(--accent-text);
       outline-offset: 2px;
     }
 
     .toggle input:focus-visible + .slider {
-      outline: 2px solid var(--accent-text);
+      outline: 3px solid var(--accent-text);
       outline-offset: 2px;
     }
 
@@ -555,10 +549,12 @@
       align-items: center;
       gap: 8px;
       padding: 10px 18px;
-      border-radius: 12px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 var(--ink);
       background: #ffdd00;
       color: #000;
-      font-weight: 700;
+      font-weight: 900;
       font-size: 0.95rem;
       max-width: 100%;
     }
@@ -579,15 +575,18 @@
     }
 
     h1 {
-      font-size: 1.8rem;
+      font-size: 2.2rem;
+      font-weight: 900;
     }
 
     h2 {
-      font-size: 1.05rem;
+      font-size: 1.25rem;
+      font-weight: 900;
     }
 
     h3 {
       font-size: 1rem;
+      font-weight: 900;
     }
 
     p {
@@ -616,19 +615,21 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      padding: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.03);
+      padding: 6px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--panel-soft);
     }
 
     .theme-mode-button {
       min-width: 0;
-      padding: 10px 8px;
-      border-radius: 12px;
+      padding: 8px;
+      border-color: transparent;
+      border-radius: 6px;
       background: transparent;
+      box-shadow: none;
       color: var(--muted);
-      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      transition: background 0.16s ease, color 0.16s ease;
     }
 
     /* Split for the same reason as .bmc-link: the shared `outline: none` beat
@@ -636,32 +637,32 @@
        "where am I?" with a background change measured at 1.24:1 — identical to
        hover, and invisible. Focus keeps the tint AND the ring. */
     .theme-mode-button:hover {
-      background: rgba(255, 255, 255, 0.07);
+      background: color-mix(in srgb, var(--text) 8%, transparent);
       color: var(--text);
       outline: none;
     }
 
     .theme-mode-button:focus-visible {
-      background: rgba(255, 255, 255, 0.07);
+      background: color-mix(in srgb, var(--text) 8%, transparent);
       color: var(--text);
     }
 
     .theme-mode-button.active {
       background: var(--accent);
+      border-color: var(--ink);
       color: var(--accent-ink, #102016);
-      box-shadow: 0 8px 18px rgba(126, 240, 168, 0.16);
     }
 
     .field {
       padding: 14px;
-      border-radius: 18px;
+      border-radius: 8px;
       background: var(--panel-soft);
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      border: 2px solid var(--ink);
     }
 
     .field label {
       display: block;
-      font-weight: 600;
+      font-weight: 900;
       margin-bottom: 8px;
     }
 
@@ -705,9 +706,9 @@
     input[type="password"],
     input[type="time"],
     select {
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      background: #111823;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      background: var(--panel);
       color: var(--text);
       padding: 10px 12px;
       font: inherit;
@@ -781,7 +782,8 @@
       position: absolute;
       inset: 0;
       border-radius: 999px;
-      background: #334155;
+      border: 2px solid var(--ink);
+      background: var(--panel);
       cursor: pointer;
       transition: 0.2s ease;
     }
@@ -789,31 +791,29 @@
     .slider::before {
       content: "";
       position: absolute;
-      width: 24px;
-      height: 24px;
-      left: 4px;
-      top: 4px;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
       border-radius: 50%;
-      background: white;
+      background: var(--ink);
       transition: 0.2s ease;
     }
 
     input:checked + .slider {
-      /* Gentle top-light gradient over the accent — same glass bloom the
-         primary buttons use. */
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 60%), var(--accent);
+      background: var(--accent);
     }
 
     input:checked + .slider::before {
       transform: translateX(26px);
-      background: #122117;
+      background: var(--accent-ink, #102016);
     }
 
     .category-card {
       padding: 14px;
-      border-radius: 16px;
+      border-radius: 8px;
       background: var(--panel-soft);
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      border: 2px solid var(--ink);
     }
 
     .category-card + .category-card {
@@ -835,7 +835,7 @@
     .site-list {
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 2px solid var(--ink);
     }
 
     .site-list[hidden] {
@@ -851,7 +851,7 @@
     }
 
     .site-item + .site-item {
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
     }
 
     .site-meta {
@@ -867,6 +867,16 @@
       color: var(--muted);
       font-size: 0.84rem;
       word-break: break-all;
+    }
+
+    .site-note {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Switched on but blocking nothing: no accent track. */
+    .site-item.not-blocking input:checked + .slider {
+      background: var(--muted);
     }
 
     .custom-row {
@@ -895,23 +905,25 @@
     }
 
     .value-chip {
-      padding: 6px 10px;
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
       border-radius: 999px;
-      background: var(--accent-tint);
+      background: var(--panel);
       color: var(--accent-text);
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 900;
       white-space: nowrap;
     }
 
     button {
-      border: 0;
-      border-radius: 14px;
-      padding: 12px 16px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 10px 16px;
       cursor: pointer;
       font: inherit;
-      font-weight: 700;
+      font-weight: 900;
       white-space: nowrap;
+      box-shadow: 3px 3px 0 var(--ink);
     }
 
     /* Shared lift on the main action buttons (the drag handle is excluded so it
@@ -919,19 +931,21 @@
     .primary,
     .secondary,
     .danger {
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
     }
 
     .primary:hover,
     .secondary:hover,
     .danger:hover {
-      transform: translateY(-1px);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--ink);
     }
 
     .primary:active,
     .secondary:active,
     .danger:active {
-      transform: translateY(0);
+      transform: translate(3px, 3px);
+      box-shadow: none;
     }
 
     .primary {
@@ -940,12 +954,12 @@
     }
 
     .secondary {
-      background: #293241;
+      background: var(--panel);
       color: var(--text);
     }
 
     .secondary:hover {
-      background: #313d4f;
+      background: color-mix(in srgb, var(--text) 8%, var(--panel));
     }
 
     .theme-reset-button {
@@ -957,7 +971,6 @@
 
     .list-toggle {
       padding: 8px 12px;
-      border-radius: 12px;
     }
 
     /* Country & category blocking */
@@ -1035,9 +1048,9 @@
       justify-content: space-between;
       gap: 10px;
       padding: 9px 12px;
-      border-radius: 12px;
-      background: #111823;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      background: var(--panel);
+      border: 2px solid var(--ink);
     }
 
     .mb-result-label {
@@ -1056,9 +1069,10 @@
     }
 
     .mb-pill {
-      padding: 7px 16px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.8rem;
+      box-shadow: 2px 2px 0 var(--ink);
     }
 
     .mb-pill.on {
@@ -1067,14 +1081,14 @@
     }
 
     .mb-pill.off {
-      background: #293241;
+      background: var(--panel);
       color: var(--text);
     }
 
     .mb-quick {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 2px solid var(--ink);
     }
 
     /* A real <h3> now, so the shorthand has to zero the UA's top margin. */
@@ -1106,12 +1120,12 @@
       gap: 8px;
       max-width: 100%;
       /* Logical, not `5px 6px 5px 13px`: the tight side belongs against the
-         round remove button, which moves to the left in Arabic and Hebrew. */
-      padding-block: 5px;
+      round remove button, which moves to the left in Arabic and Hebrew. */
+      padding-block: 4px;
       padding-inline: 13px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--panel-soft);
+      border: 2px solid var(--ink);
     }
 
     /* Pairs with the max-width above: `anywhere` (not `break-word`) is the value
@@ -1124,10 +1138,11 @@
     }
 
     .mb-chip-toggle {
-      padding: 4px 11px;
+      padding: 3px 11px;
       border-radius: 999px;
       font-size: 0.7rem;
       letter-spacing: 0.03em;
+      box-shadow: none;
     }
 
     .mb-chip-toggle.on {
@@ -1139,7 +1154,7 @@
        chip. The "off" state is already carried by the grey fill and by the word
        itself, so it loses nothing by being readable. */
     .mb-chip-toggle.off {
-      background: #3a4556;
+      background: var(--panel);
       color: var(--text);
     }
 
@@ -1147,8 +1162,10 @@
       width: 24px;
       height: 24px;
       padding: 0;
+      border-width: 1px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--panel);
+      box-shadow: none;
       color: var(--text);
       font-size: 1rem;
       line-height: 1;
@@ -1158,7 +1175,7 @@
     }
 
     .mb-chip-remove:hover {
-      background: #c0485a;
+      background: #b33a4d;
       color: #fff;
     }
 
@@ -1170,75 +1187,6 @@
 
     .mb-empty[hidden] {
       display: none;
-    }
-
-    /* Light mode overrides — applied when <html> has the .theme-light class. */
-    html.theme-light body {
-      background:
-        radial-gradient(130% 80% at 50% -10%, rgba(15, 23, 42, 0.03), transparent 60%),
-        var(--bg);
-    }
-
-    html.theme-light .hero,
-    html.theme-light .section {
-      box-shadow:
-        0 1px 1px rgba(15, 23, 42, 0.04),
-        0 8px 22px rgba(15, 23, 42, 0.08);
-    }
-
-    html.theme-light input[type="number"],
-    html.theme-light input[type="search"],
-    html.theme-light input[type="text"],
-    html.theme-light input[type="time"],
-    html.theme-light select {
-      /* background-color (not the shorthand) so the select keeps its chevron. */
-      background-color: #ffffff;
-      border-color: rgba(15, 23, 42, 0.18);
-    }
-
-    html.theme-light .field,
-    html.theme-light .category-card,
-    html.theme-light .mb-chip {
-      border-color: rgba(15, 23, 42, 0.1);
-    }
-
-    html.theme-light .site-list,
-    html.theme-light .site-item + .site-item {
-      border-color: rgba(15, 23, 42, 0.1);
-    }
-
-    html.theme-light .secondary,
-    html.theme-light .mb-pill.off {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    html.theme-light .theme-mode-options {
-      background: rgba(15, 23, 42, 0.04);
-      border-color: rgba(15, 23, 42, 0.1);
-    }
-
-    html.theme-light .theme-mode-button:hover,
-    html.theme-light .theme-mode-button:focus-visible {
-      background: rgba(15, 23, 42, 0.07);
-      color: var(--text);
-    }
-
-    html.theme-light .mb-result {
-      background: #f1f4f9;
-      border-color: rgba(15, 23, 42, 0.1);
-    }
-
-    html.theme-light .mb-chip-toggle.off {
-      background: #cbd5e1;
-    }
-
-    html.theme-light .mb-chip-remove {
-      background: rgba(15, 23, 42, 0.08);
-    }
-
-    html.theme-light .slider {
-      background: #cbd5e1;
     }
 
     @media (max-width: 640px) {
@@ -1274,20 +1222,23 @@
       min-height: 40px;
       padding: 9px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel-soft, rgba(255, 255, 255, 0.03));
-      color: var(--muted);
+      border: 2px solid var(--ink);
+      background: var(--panel);
+      color: var(--text);
       font: inherit;
       font-size: 0.88rem;
+      font-weight: 400;
+      box-shadow: 2px 2px 0 var(--ink);
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
-    .pref-chip:hover { background: var(--panel-strong, rgba(255, 255, 255, 0.06)); }
+    .pref-chip:hover {
+      background: color-mix(in srgb, var(--text) 8%, var(--panel));
+    }
     .pref-chip[aria-pressed="true"] {
-      background: color-mix(in srgb, var(--accent) 16%, transparent);
-      border-color: var(--accent);
-      color: var(--text);
-      font-weight: 600;
+      background: var(--accent);
+      color: var(--accent-ink, #102016);
+      font-weight: 900;
     }
     /* Decoration: the selector is [aria-pressed="true"], so the tree already
        carries the pressed state this glyph stands for. Left in the accessible
@@ -1313,7 +1264,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 0;
-      border-top: 1px solid var(--border);
+      border-top: 2px solid color-mix(in srgb, var(--ink) 35%, transparent);
     }
     .pref-row button { min-height: 40px; }
 
@@ -1325,8 +1276,8 @@
       width: 100%;
       min-height: 40px;
       padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      border-radius: 6px;
+      border: 2px solid var(--ink);
       background: var(--panel-soft, rgba(255, 255, 255, 0.03));
       color: var(--text);
       font: inherit;
@@ -1352,8 +1303,8 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 8px;
+      border: 2px solid var(--ink);
       background: var(--panel-soft, rgba(255, 255, 255, 0.03));
     }
     .pref-item-main { flex: 1 1 200px; }
@@ -1368,8 +1319,8 @@
       align-items: flex-end;
       gap: 10px;
       padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 8px;
+      border: 2px solid var(--ink);
     }
     .pref-window .days { display: flex; flex-wrap: wrap; gap: 4px; }
     .pref-window .day {
@@ -1377,7 +1328,7 @@
       min-height: 38px;
       padding: 6px 8px;
       border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       background: transparent;
       color: var(--muted);
       font: inherit;
@@ -1385,28 +1336,27 @@
       cursor: pointer;
     }
     .pref-window .day[aria-pressed="true"] {
-      background: color-mix(in srgb, var(--accent) 20%, transparent);
-      border-color: var(--accent);
-      color: var(--text);
-      font-weight: 700;
+      background: var(--accent);
+      color: var(--accent-ink, #102016);
+      font-weight: 900;
     }
     .pref-window input[type="time"] {
       min-height: 38px;
       padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      border-radius: 6px;
+      border: 2px solid var(--ink);
       background: var(--panel-soft, rgba(255, 255, 255, 0.03));
       color: var(--text);
       font: inherit;
     }
 
-    .pref-form { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .pref-form { margin-top: 16px; padding-top: 16px; border-top: 2px solid color-mix(in srgb, var(--ink) 35%, transparent); }
 
     .pref-preview {
       margin: 0;
       padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 8px;
+      border: 2px solid var(--ink);
       background: var(--panel-soft, rgba(255, 255, 255, 0.03));
       color: var(--muted);
       font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -1421,7 +1371,7 @@
     .toggle-inline { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 
     .recap-figure { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; }
-    .recap-figure + .recap-figure { border-top: 1px solid var(--border); }
+    .recap-figure + .recap-figure { border-top: 2px solid color-mix(in srgb, var(--ink) 35%, transparent); }
     .recap-value { font-weight: 700; font-variant-numeric: tabular-nums; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1429,11 +1379,34 @@
     }
     .settings-nav ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
     .settings-nav a {
-      display: inline-block; padding: 6px 10px; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.85rem;
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      border: 2px solid var(--ink); color: var(--fs-card-ink); background: var(--fs-mint);
+      text-decoration: none; font-size: 0.8rem; font-weight: 900;
     }
-    .settings-nav a:hover { border-color: var(--accent); }
-    .settings-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .settings-nav a:hover {
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .settings-nav a:focus-visible {
+      outline: 3px solid var(--accent-text); outline-offset: 2px;
+    }
+
+    /* The site's metric cards cycle accent colours. The card holding the savings
+       figure stays on the panel: that figure is painted in the accent text. */
+    .stat-card:nth-child(4n+2) { background: var(--fs-yellow); }
+    .stat-card:nth-child(4n+3) { background: var(--fs-blue); }
+    .stat-card:nth-child(4n) { background: var(--fs-pink); }
+    .stat-card:has(.savings) { background: var(--panel); color: var(--text); }
+    .stat-card:has(.savings) .stat-label { color: var(--muted); }
+
+    /* The site's pill row cycles accent colours. */
+    .settings-nav li:nth-child(4n+2) a { background: var(--fs-yellow); }
+    .settings-nav li:nth-child(4n+3) a { background: var(--fs-blue); }
+    .settings-nav li:nth-child(4n) a { background: var(--fs-pink); }
+
+    @media (prefers-reduced-motion: reduce) {
+      button, .slider, .slider::before { transition: none; }
+      .primary:hover, .secondary:hover, .danger:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -1505,7 +1478,7 @@
               <label for="currencyMode" data-i18n="currencyLabel">Currency</label>
               <select id="currencyMode"></select>
             </div>
-            <input id="avgMealCost" type="number" min="0" max="1000000" step="1">
+            <input id="avgMealCost" type="number" min="0" max="10000000" step="1">
           </div>
           <small data-i18n="avgMealCostBasisHint">What one delivery order usually costs you. Stored on your device only.</small>
         </div>
@@ -1612,6 +1585,7 @@
         </div>
         <label class="toggle"><input id="repeatFrictionToggle" type="checkbox"><span class="slider"></span></label>
       </div>
+      <p class="pref-note" id="frictionNotice" role="status"></p>
     </section>
 
     <!-- Schedule: presets first, the full editor behind a disclosure. -->
@@ -1664,6 +1638,7 @@
         <span class="pref-label" id="pantryLabel" data-i18n="pantryLabel">Things you usually keep in</span>
         <div class="pref-choices" id="pantryChips" role="group" aria-labelledby="pantryLabel"></div>
       </div>
+      <p class="pref-note" id="kitchenNotice" role="status"></p>
     </section>
 
     <!-- The user's own emergency meals. -->
@@ -1725,6 +1700,7 @@
           <span data-i18n="recapEnabledLabel">Show this summary</span>
         </label>
       </div>
+      <p class="pref-note" id="recapNotice" role="status"></p>
     </section>
 
     <!-- See exactly what an interruption looks like, without visiting a real
@@ -1878,6 +1854,8 @@
       <h2 data-i18n="metadataHeading">Country &amp; category blocking</h2>
       <p data-i18n="metadataIntro">Block whole groups of sites by the country a brand operates in or the kind of food it serves. These blocks add to your existing site and custom site blocks.</p>
 
+      <div id="mbNotice" class="notice" role="status" aria-live="polite"></div>
+
       <div class="grid mb-grid">
         <div class="field mb-card">
           <label for="countrySearchInput" data-i18n="blockByCountryLabel">Block by country</label>
@@ -1979,8 +1957,8 @@
       <div class="grid">
         <div class="field">
           <label for="radiusRange" data-i18n="cornerRadiusLabel">Corner radius</label>
-          <input id="radiusRange" type="range" min="12" max="36" step="1">
-          <small><span id="radiusValue">24</span> px</small>
+          <input id="radiusRange" type="range" min="8" max="36" step="1">
+          <small><span id="radiusValue">8</span> px</small>
         </div>
         <div class="field">
           <label for="popupWidthRange" data-i18n="popupWidthLabel">Popup width</label>

@@ -13,7 +13,7 @@ Everything below uses Node built-ins and the scripts in `package.json`.
 | --- | --- | --- |
 | **Node.js 22 or newer** | everything | 22 is the floor (the browser audits speak CDP over Node's global `WebSocket`, available without a flag only from 22). CI runs 22 and 24. |
 | **git** | everything | |
-| **Google Chrome or Chromium** | `validate:a11y`, `capture`, loading the extension | Point `FS_CHROME` at the binary if it is not found automatically. |
+| **Google Chrome or Chromium** | `validate:a11y`, `validate:announce`, `capture`, loading the extension | Point `FS_CHROME` at the binary if it is not found automatically. Chromium launches only with `FS_CHROMIUM_ALLOWED=1` (see [tools/README](../tools/README.md#chromium-circuit-breaker)). |
 | **Firefox** | `validate:firefox`, loading the extension | Point `FS_FIREFOX` at the binary if needed. |
 | **JDK 17 + Android SDK** | building the APK/AAB only | Not needed for anything else. See [section 6](#6-build-the-android-app). |
 
@@ -36,6 +36,8 @@ anything. If they do not, you have found something worth reporting. See
 [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 `npm test` takes a few minutes: it includes real-browser and packaging tests.
+Chromium-based checks run only with `FS_CHROMIUM_ALLOWED=1` set; without it they
+report `SUSPENDED` rather than launching a browser.
 To run one file while you iterate:
 
 ```bash
@@ -222,9 +224,11 @@ section of CONTRIBUTING.
 - **Browser tests flake under load.** The real-browser audits and the Firefox
   gate start real browsers; running them alongside heavy work (another
   `npm test`, a Gradle build) can time them out. Re-run the single audit
-  (`npm run validate:a11y`, `npm run validate:firefox`) on an idle machine
+  (`FS_CHROMIUM_ALLOWED=1 npm run validate:a11y`, `npm run validate:firefox`) on an idle machine
   before assuming you broke something, and do not loosen a timeout to get green.
-- **Browser not found.** Set `FS_CHROME` or `FS_FIREFOX` to the executable.
+- **Browser not found.** Set `FS_CHROME` or `FS_FIREFOX` to the executable. A
+  Chromium audit that reports `SUSPENDED` needs `FS_CHROMIUM_ALLOWED=1`, and it
+  still will not launch while a suspension is in force.
 - **Android build "succeeds" with no APK.** With no toolchain it exits 0 by
   design; look for the file in `dist/android/`.
 - **Never add a dependency, a permission, a network call or telemetry.** Tests

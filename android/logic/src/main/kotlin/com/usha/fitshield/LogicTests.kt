@@ -620,6 +620,38 @@ private fun foregroundRecheckTests() {
     }
 }
 
+private fun ownWindowAndAnchoredRecheckTests() {
+    check("ForegroundEventFilter.ownWindowEndsWatch: only our MainActivity ends a pending re-check") {
+        yes(ForegroundEventFilter.ownWindowEndsWatch("com.usha.fitshield.MainActivity"), "dashboard")
+        yes(!ForegroundEventFilter.ownWindowEndsWatch("com.usha.fitshield.BlockActivity"), "block screen")
+        yes(!ForegroundEventFilter.ownWindowEndsWatch("android.widget.Toast"), "toast")
+        yes(!ForegroundEventFilter.ownWindowEndsWatch(null), "no class name")
+    }
+    val now = 1_000_000_000_000L
+    val expiry = now + 35 * MIN
+    val anchor = UnlockRules.Anchor(expiry, 0L, "c1", 300_000L)
+    check("Unlock.remainingMs: the monotonic anchor bounds the wait after the clock is set back") {
+        eq(UnlockRules.remainingMs(expiry, now, anchor, "c1", 60_000L), 240_000L, "anchored")
+        eq(UnlockRules.remainingMs(expiry, now, anchor, "c1", 300_000L), 0L, "duration reached")
+        eq(UnlockRules.remainingMs(expiry, now, anchor, "c1", 900_000L), 0L, "never negative")
+        eq(UnlockRules.remainingMs(expiry, expiry - 1_000L, anchor, "c1", 60_000L), 1_000L, "wall ends first")
+    }
+    check("Unlock.remainingMs: an unusable anchor or a dead expiry follows the wall clock") {
+        eq(UnlockRules.remainingMs(expiry, now, null, "c1", 60_000L), 35 * MIN, "legacy record")
+        eq(UnlockRules.remainingMs(expiry, now, anchor, "c2", 60_000L), 35 * MIN, "another boot")
+        eq(UnlockRules.remainingMs(expiry, now, UnlockRules.Anchor(expiry - 1, 0L, "c1", 300_000L), "c1", 60_000L), 35 * MIN, "another expiry")
+        eq(UnlockRules.remainingMs(expiry, now, UnlockRules.Anchor(expiry, 120_000L, "c1", 300_000L), "c1", 60_000L), 35 * MIN, "elapsed before grant")
+        eq(UnlockRules.remainingMs(now, now, anchor, "c1", 60_000L), 0L, "expired")
+        eq(UnlockRules.remainingMs(Long.MAX_VALUE, -5L, null, "c1", 0L), 0L, "hostile expiry")
+    }
+    check("ForegroundRecheck.nextDelayMs waits for the anchored remainder, not the stepped wall clock") {
+        val left = UnlockRules.remainingMs(expiry, now, anchor, "c1", 60_000L)
+        eq(ForegroundRecheck.nextDelayMs(expiry, now, false, "18:00", "23:00", java.time.ZoneOffset.UTC, left), 240_250L, "anchored")
+        eq(ForegroundRecheck.nextDelayMs(expiry, now, false, "18:00", "23:00", java.time.ZoneOffset.UTC), ForegroundRecheck.MAX_DELAY_MS, "wall only")
+        eq(ForegroundRecheck.nextDelayMs(expiry, now, false, "18:00", "23:00", java.time.ZoneOffset.UTC, 0L), null, "already over: no 1s spin")
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Cross-engine parity: replays tools/gen-logic-parity.js's fixture (the JS engine's
 // answers) against the Kotlin functions. Format and input mappings are documented
@@ -814,6 +846,49 @@ private fun parityTests() {
 private fun crossPlatformTests() {
     val all = listOf(0, 1, 2, 3, 4, 5, 6)
     fun w(days: List<Int>?, s: String?, e: String?) = CrossPlatformImport.Window(days, s, e)
+    fun sites(n: Int) = (0 until n).map { "s$it.example" }
+    check("CrossPlatform: a custom site list at the cap parks nothing") {
+        val split = CrossPlatformImport.splitCustomSites(sites(500))
+        eq(split.park, emptyList<Int>())
+        eq(split.overLimit, false)
+    }
+    check("CrossPlatform: every custom site past the cap is parked") {
+        val split = CrossPlatformImport.splitCustomSites(sites(503))
+        eq(split.park, listOf(500, 501, 502))
+        eq(split.overLimit, true)
+    }
+    check("CrossPlatform: a repeat of a kept site is not parked, an unusable entry is") {
+        val split = CrossPlatformImport.splitCustomSites(sites(500) + listOf(" S0.Example ", null, "", "new.example"))
+        eq(split.park, listOf(501, 502, 503))
+        eq(split.overLimit, true)
+    }
+    check("CrossPlatform: junk past the cap is parked without claiming the limit") {
+        val split = CrossPlatformImport.splitCustomSites(sites(499) + listOf(null, "not a site"))
+        eq(split.park, listOf(500))
+        eq(split.overLimit, false)
+    }
+    check("CrossPlatform: the site cap counts usable distinct entries, not raw ones") {
+        val list = listOf("not a site", null) + sites(499) + listOf("https://www.S0.example/x", "new.example", "over.example")
+        val keys = list.map { CrossPlatformImport.domainKey(it) }
+        val order = CrossPlatformImport.capOrder(keys, list.map { it.isNullOrBlank() }, 500)
+        eq(order.take(500).map { keys[it] }, sites(499) + "new.example")
+        eq(order.drop(500).map { list[it] }, listOf("not a site", "over.example"))
+    }
+    check("CrossPlatform: 500 repeats of one domain do not displace the next") {
+        val keys = List(500) { "a.com" } + "b.com"
+        eq(CrossPlatformImport.capOrder(keys, keys.map { false }, 500), listOf(0, 500))
+    }
+    check("CrossPlatform: an unusable alternative does not take one of the 60 places") {
+        val keys = listOf<String?>(null) + (1..60).map { it.toString() }
+        val order = CrossPlatformImport.capOrder(keys, keys.map { false }, 60)
+        eq(order, (1..60).toList() + 0)
+    }
+    check("CrossPlatform: the domain key follows the extension's parser") {
+        eq(CrossPlatformImport.domainKey(" HTTPS://user@www.Example.com.:8443/a?b "), "example.com")
+        eq(CrossPlatformImport.domainKey("bücher.de"), "xn--bcher-kva.de")
+        eq(CrossPlatformImport.domainKey("co.uk"), "co.uk")
+        for (bad in listOf("", "localhost", "not a host", "a.1", "1.2.3.4")) eq(CrossPlatformImport.domainKey(bad), null, bad)
+    }
     check("CrossPlatform: one daily window maps exactly") {
         eq(CrossPlatformImport.scheduleToFlat("windows", listOf(w(all, "19:30", "02:00"))),
             CrossPlatformImport.Flat(true, "19:30", "02:00", true))
@@ -1050,6 +1125,28 @@ private fun statsHistoryTests() {
     }
 }
 
+private fun importCapsTests() {
+    check("an import list reports every entry the schema did not keep") {
+        yes(!SettingsRules.dropsEntries(listOf("a", "b", "a", "", null), setOf("a", "b")), "repeats, blanks and nulls lose nothing")
+        yes(SettingsRules.dropsEntries(listOf("a", "b"), setOf("a")), "past the cap")
+        yes(SettingsRules.dropsEntries(listOf("a", 7), setOf("a")), "a non-string is dropped")
+        yes(SettingsRules.dropsEntries(listOf("x"), emptySet()), "nothing usable")
+    }
+    check("parked lists are joined, stored entries first, each once") {
+        eq(SettingsRules.union(listOf(listOf("old", "both"), listOf("both", "new"))) { it }, listOf("old", "both", "new"), "union")
+        eq(SettingsRules.union(listOf(listOf("kept"), emptyList())) { it }, listOf("kept"), "a file without the list keeps the stored one")
+    }
+    check("legacy bounds cannot be reached by a file under the import cap") {
+        val l = SettingsRules.LEGACY_LIMITS
+        yes(l.nodes >= BackupSizes.MAX_ENCRYPTED_IMPORT_BYTES / 2, "a value takes at least two bytes")
+        yes(l.string >= BackupSizes.MAX_IMPORT_BYTES, "a string is no longer than the file")
+        yes(l.depth > 12, "deeper than the extension's scrub keeps")
+    }
+    check("the custom alternative cap is the engine's") {
+        eq(CrossPlatformImport.MAX_CUSTOM_ALTERNATIVES, 60, "CUSTOM_LIMITS.total")
+    }
+}
+
 fun main() {
     println("TAP version 13")
     passLimitTests()
@@ -1060,10 +1157,12 @@ fun main() {
     scheduleTests()
     crossPlatformTests()
     foregroundRecheckTests()
+    ownWindowAndAnchoredRecheckTests()
     breakerFixTests()
     round21Tests()
     backupCryptoTests()
     statsHistoryTests()
+    importCapsTests()
     parityTests()
     println("1..$total")
     println("# tests $total")

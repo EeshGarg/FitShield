@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "Alisin ang $1 mula sa mabilis na pag-access"
   },
+  "quickAccessLimitReached": {
+    "message": "Naka-on ang block, pero may $1 shortcut na ang mabilis na pag-access, kaya hindi ito na-pin. Mag-alis ng shortcut para magkaroon ng puwang."
+  },
   "themeHeading": {
     "message": "Tema"
   },
@@ -854,11 +857,23 @@
   "catLabelVenueOrdering": {
     "message": "Pag-order sa upuan"
   },
+  "importExpired": {
+    "message": "Hindi na nakabukas ang file. Piliin itong muli para maibalik."
+  },
+  "exportExpired": {
+    "message": "Nag-restart ang FitShield bago na-save ang naka-encrypt na backup, kaya walang naisulat. Mag-export muli."
+  },
   "quickAddEnabledCategory": {
     "message": "Naidagdag ang $1, at in-on ang Mga custom na site para ma-block ito."
   },
+  "quickAddEnableFailed": {
+    "message": "Naidagdag ang $1, pero hindi ma-on ang “Mga custom na site”, kaya hindi pa ito naka-block."
+  },
   "customSiteSaveFailed": {
     "message": "Hindi ma-save ang site na iyon. Hindi nabago ang iyong blocklist."
+  },
+  "saveNotConfirmed": {
+    "message": "Hindi nakumpirma ang pagbabagong iyon. Tingnan ang iyong listahan bago subukang muli."
   },
   "customSitesLimitReached": {
     "message": "Naabot mo na ang limitasyong $1 custom na site. Mag-alis ng isa para makapagdagdag ng iba."
@@ -1090,5 +1105,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Window $1: oras ng pagtatapos"
+  },
+  "customSiteTooBroad": {
+    "message": "Masyadong malawak, hindi na-block. Buong dulo ng domain ito; alisin ito at magdagdag ng partikular na site."
+  },
+  "diagReasonTooBroad": {
+    "message": "Sakop ang “$1” ng isang naka-save na entry na masyadong malawak para i-block, kaya magbubukas ito nang normal."
+  },
+  "customAltLimitReached": {
+    "message": "Naabot mo na ang limitasyong $1 custom na alternatibo. Mag-alis ng isa para makapagdagdag ng iba."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sira ang ilang setting sa file na ito, kaya pinanatili ang kasalukuyan mong mga setting para sa mga iyon."
+  },
+  "importNotCarriedSites": {
+    "message": "Mga custom na site mula sa file na ito na na-save pero hindi naka-block: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "Hanggang 500 custom na site lang ang bina-block ng FitShield."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Mga custom na alternatibo mula sa file na ito na na-save pero hindi ipinapakita: $1. Hanggang 60 lang ang ipinapakita ng FitShield."
+  },
+  "importNotCarriedEntries": {
+    "message": "Hindi nailipat ang ilang entry sa file na ito."
+  },
+  "importNothingRestored": {
+    "message": "Walang maibalik mula sa file na ito, kaya hindi binago ang kasalukuyan mong mga setting."
+  },
+  "hostAccessOff": {
+    "message": "Walang access ang FitShield sa lahat ng site, kaya hindi ito makapag-block nang maaasahan."
+  },
+  "hostAccessTurnOn": {
+    "message": "I-on ang access sa site"
+  },
+  "hostAccessRefused": {
+    "message": "Wala pa ring access ang FitShield sa lahat ng site. Walang binago."
+  },
+  "diagHostAccessOff": {
+    "message": "Access sa site: hindi lahat ng site"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "Nasa blocklist ang “$1”, pero walang access ang FitShield sa site, kaya magbubukas ito nang normal."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Walang binago. Pagkatapos ibalik ang backup na ito, magiging masyadong malaki para maibalik ang sarili mong backup ($1 KB; $2 KB ang limitasyon)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Walang binago. Pagkatapos ibalik ang backup na ito, magiging masyadong malaki ang iyong data para i-backup muli."
   }
 }

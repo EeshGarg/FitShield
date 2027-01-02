@@ -328,7 +328,7 @@
   // the pinned UI language, else the host's own locale.
   function displayLocale() {
     const active =
-      overrideLocale ||
+      shownOverride() ||
       (typeof navigator !== "undefined" ? navigator.language : "") ||
       (hasI18n && FS.i18n.getUILanguage ? FS.i18n.getUILanguage() : "") ||
       "en";
@@ -483,16 +483,20 @@
    * so without this a screen reader announces Japanese or Arabic content in an
    * English voice whatever language the user picked.
    */
+  // The pinned catalog actually in use: one whose messages failed to load is
+  // shown in English.
+  function shownOverride() {
+    return overrideLocale && !localeCache[overrideLocale] && localeCache.en ? "en" : overrideLocale;
+  }
+
   function applyDocumentLanguage() {
     if (typeof document === "undefined" || !document.documentElement) {
       return;
     }
 
-    // The catalog actually in use: a pinned locale whose messages failed to load
-    // is shown in English, so the page must not be stamped with its language or direction.
-    const pinned = overrideLocale && !localeCache[overrideLocale] && localeCache.en ? "en" : overrideLocale;
+    // A catalog that failed to load must not stamp its language or direction.
     const active =
-      pinned ||
+      shownOverride() ||
       ((FS && FS.i18n && FS.i18n.getUILanguage) ? FS.i18n.getUILanguage() : "") ||
       "en";
 
@@ -583,10 +587,24 @@
       } catch (error) {
         console.error("Failed to persist language:", error);
 
-        // The choice is not saved: do not keep showing it. Put the previous
-        // language back (unless a newer call already took over) and tell the caller.
+        // The choice is not saved: do not keep showing it. Show the stored
+        // language (unless a newer call already took over) and tell the caller.
+        // Not the previous one, which may itself never have been saved.
+        let restored = previousLocale;
+
+        try {
+          const result = await FS.storage.get([STORAGE_KEY]);
+          restored = normalizeLocale(result[STORAGE_KEY] || "") || defaultLocale();
+
+          if (restored) {
+            await fetchLocaleMessages(restored);
+          }
+        } catch (readError) {
+          console.error("Failed to read stored language:", readError);
+        }
+
         if (token === languageToken) {
-          overrideLocale = previousLocale;
+          overrideLocale = restored;
           localizeDocument();
           notify();
         }

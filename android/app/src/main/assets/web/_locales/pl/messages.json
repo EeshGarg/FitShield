@@ -30,7 +30,7 @@
     "message": "Czas trwania licznika"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Kontynuuj appears."
+    "message": "Ustaw odliczanie, po którym pojawi się Kontynuuj."
   },
   "customSecondsLabel": {
     "message": "Własne sekundy"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Usuń $1 z szybkiego dostępu"
+  },
+  "quickAccessLimitReached": {
+    "message": "Blokada jest włączona, ale w szybkim dostępie jest już $1 skrótów, więc nie została przypięta. Usuń któryś skrót, aby zrobić miejsce."
   },
   "themeHeading": {
     "message": "Motyw"
@@ -605,11 +608,23 @@
   "catLabelVenueOrdering": {
     "message": "Zamówienie na miejscu"
   },
+  "importExpired": {
+    "message": "Plik nie jest już otwarty. Wybierz go ponownie, aby przywrócić."
+  },
+  "exportExpired": {
+    "message": "FitShield uruchomił się ponownie, zanim udało się zapisać zaszyfrowaną kopię zapasową, więc nic nie zostało zapisane. Wyeksportuj ponownie."
+  },
   "quickAddEnabledCategory": {
     "message": "Dodano $1 i włączono Własne witryny, aby witryna była blokowana."
   },
+  "quickAddEnableFailed": {
+    "message": "Dodano $1, ale nie udało się włączyć opcji „Własne witryny”, więc witryna nie jest jeszcze blokowana."
+  },
   "customSiteSaveFailed": {
     "message": "Nie udało się zapisać tej witryny. Twoja lista blokowania nie została zmieniona."
+  },
+  "saveNotConfirmed": {
+    "message": "Ta zmiana nie została potwierdzona. Sprawdź swoją listę, zanim spróbujesz ponownie."
   },
   "customSitesLimitReached": {
     "message": "Osiągnięto limit $1 własnych witryn. Usuń jedną, aby dodać kolejną."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Okno $1: godzina zakończenia"
+  },
+  "customSiteTooBroad": {
+    "message": "Zbyt szerokie, nie jest blokowane. To całe zakończenie domeny; usuń je i dodaj konkretną witrynę."
+  },
+  "diagReasonTooBroad": {
+    "message": "Strona „$1” podpada pod zapisany wpis, który jest zbyt szeroki, aby go blokować, więc otworzyłaby się normalnie."
+  },
+  "customAltLimitReached": {
+    "message": "Osiągnięto limit $1 własnych alternatyw. Usuń jedną, aby dodać kolejną."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Niektóre ustawienia w tym pliku były uszkodzone, więc w ich przypadku zachowano obecne ustawienia."
+  },
+  "importNotCarriedSites": {
+    "message": "Własne witryny z tego pliku, które zapisano, ale nie są blokowane: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokuje maksymalnie 500 własnych witryn."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Własne alternatywy z tego pliku, które zapisano, ale nie są wyświetlane: $1. FitShield wyświetla maksymalnie 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Niektórych wpisów z tego pliku nie przeniesiono."
+  },
+  "importNothingRestored": {
+    "message": "Nie udało się niczego przywrócić z tego pliku, więc obecne ustawienia nie zostały zmienione."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nie ma dostępu do wszystkich witryn, więc nie może niezawodnie blokować."
+  },
+  "hostAccessTurnOn": {
+    "message": "Włącz dostęp do witryn"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield nadal nie ma dostępu do wszystkich witryn. Nic nie zostało zmienione."
+  },
+  "diagHostAccessOff": {
+    "message": "Dostęp do witryn: nie wszystkie witryny"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "Strona „$1” jest na liście blokowania, ale FitShield nie ma do niej dostępu, więc otworzyłaby się normalnie."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nic nie zostało zmienione. Po przywróceniu tej kopii zapasowej Twoja własna kopia byłaby zbyt duża do przywrócenia ($1 KB; limit to $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nic nie zostało zmienione. Po przywróceniu tej kopii zapasowej Twoje dane byłyby zbyt duże, aby ponownie utworzyć kopię zapasową."
   }
 }

@@ -171,13 +171,24 @@ function compile() {
     );
   }
   fs.writeFileSync(path.join(staging, ".built"), key);
+  publish(staging, outDir);
+  return { java, kotlin, outDir };
+}
+
+/**
+ * Move a stamped staging directory into place. A published directory always has
+ * its stamp (it arrives by rename), so one without it is a leftover, typically
+ * half-removed by temp cleanup, and is replaced instead of blocking every run.
+ */
+function publish(staging, outDir) {
+  const stamp = path.join(outDir, ".built");
+  if (!fs.existsSync(stamp)) fs.rmSync(outDir, { recursive: true, force: true });
   try {
     fs.renameSync(staging, outDir);
   } catch {
     fs.rmSync(staging, { recursive: true, force: true });
     if (!fs.existsSync(stamp)) throw new Error(`could not publish compiled classes to ${outDir}`);
   }
-  return { java, kotlin, outDir };
 }
 
 /**
@@ -219,4 +230,4 @@ function fields(answer) {
 
 const text = (hex) => Buffer.from(hex, "hex").toString("utf8");
 
-module.exports = { run, one, fields, text, unavailable, SOURCES };
+module.exports = { run, one, fields, text, unavailable, publish, SOURCES };

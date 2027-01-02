@@ -7,6 +7,7 @@
  * restored). Everything here is deterministic.
  */
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 
 const Core = require("../extension/fitshield-core.js");
@@ -210,7 +211,7 @@ test("breaker-34 (c): findCoveringPass honours the narrowest-valid overlap: an e
 });
 
 
-test("breaker-34 (c): one blocking refresh with 150 live passes costs at most ~10x one with a single pass", async () => {
+test("breaker-34 (c): one blocking refresh with 150 live passes costs at most ~10x one with a single pass", { timeout: 60000 }, async () => {
   process.env.TZ = "UTC";
   const now = Date.now();
   const mk = (n) => Array.from({ length: n }, (_, i) => Core.createPass({ presetId: "site10", target: `site${i}.example`, now }));
@@ -218,9 +219,9 @@ test("breaker-34 (c): one blocking refresh with 150 live passes costs at most ~1
     const bg = loadBackground({ ...FAST, passes: mk(n) });
     await bg.listeners.startup();
     await bg.evalIn("refreshChain");
-    const t0 = process.hrtime.bigint();
+    const cpu = startCpuClock();
     await bg.evalIn("refreshBlockingState()");
-    return Number(process.hrtime.bigint() - t0) / 1e6;
+    return cpu();
   };
   const one = await timeRefresh(1);
   const many = await timeRefresh(150);

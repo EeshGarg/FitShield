@@ -98,7 +98,9 @@ Run a single audit with `npm run validate:datasets`, `:alternatives`, `:aliases`
 [`tools/README.md`](tools/README.md). `:sync` fails if `extension/`'s committed
 artifacts have drifted from canonical; fix with `npm run sync`. The `:a11y`,
 `:announce` and `:firefox` audits drive a real browser and report "did not run"
-when none is installed.
+when none is installed. The Chromium audits (`:a11y`, `:announce`) launch only
+with `FS_CHROMIUM_ALLOWED=1` in the environment; without it they report
+`SUSPENDED`.
 
 `npm test` also fails when the run changes a tracked file
 (`tools/lib/tree-guard.js`, called from `tools/run-tests.js`): test files run
@@ -160,7 +162,7 @@ person listening with a screen reader to judge whether the announcements are
 Two things that used to sit on that list were never impossible, only
 unattempted: the Android APK builds here and in CI (`npm run toolchain:android`
 provisions a JDK and the SDK), and the computed accessibility tree is verified in
-a real browser (`npm run validate:a11y`). Before writing anything down as
+a real browser (`FS_CHROMIUM_ALLOWED=1 npm run validate:a11y`). Before writing anything down as
 external, try it —
 [`development-policy.json`](development-policy.json) is the authoritative list
 and `tools/policy-audit.js` enforces it.

@@ -11,34 +11,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="appName">FitShield</title>
-  <!-- Shared FitShield design system (glass + lighting + motion), used by both
+  <!-- Shared FitShield design system (the website look), used by both
        the dashboard and the block screen so the visual language never forks. -->
   <link rel="stylesheet" href="fitshield.css">
   <style>
     /* index.html-specific layout only. The design system lives in fitshield.css. */
     .swatches { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:6px; }
     #welcome { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px;
-      background:rgba(3,6,10,.5); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); animation:fadeIn var(--dur-3) var(--ease) both; }
+      background:rgba(22,22,22,.6); overflow-y:auto; animation:fadeIn var(--dur-3) var(--ease) both; }
     #welcome[hidden] { display:none; }
-    .welcome-card { max-width:440px; width:100%; text-align:center; animation:pop var(--dur-3) var(--ease-spring) both; }
-    .welcome-card img { width:64px; height:64px; border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,.4), 0 0 0 1px var(--border); }
+    .welcome-card { max-width:440px; width:100%; margin:auto; text-align:center; animation:pop var(--dur-3) var(--ease-spring) both; }
+    .welcome-card img { width:64px; height:64px; border-radius:var(--radius); border:2px solid var(--ink); }
     .welcome-card h2 { margin:12px 0 6px; }
     .welcome-card .limits { text-align:start; margin-top:10px; }
     .welcome-card button { margin-top:14px; width:100%; }
     .support { text-align:center; margin:18px 0 8px; }
     .support p { color:var(--muted); font-size:.84rem; margin:0 0 10px; }
-    .bmc { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:12px;
-      background:linear-gradient(180deg,#ffe867,#ffd400); color:#3a2f00; font-weight:800;
-      border:1px solid rgba(0,0,0,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 8px 20px -6px rgba(255,205,0,.5); cursor:pointer;
-      transition:transform var(--dur-1) var(--ease-spring), box-shadow var(--dur-2) var(--ease); }
-    .bmc:active { transform:translateY(1px) scale(.98); }
-    /* Prominent disclosure — same glass treatment as the welcome overlay, but it
+    /* The site's yellow support button, ink on it in every theme. */
+    .bmc { display:inline-flex; align-items:center; gap:8px; background:#f4ce46; color:#161616; }
+    /* Prominent disclosure — same overlay as the welcome screen, but it
        cannot be dismissed by tapping the backdrop (no handler) or by Escape. */
     #a11yDisclosure { position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:20px;
-      background:rgba(3,6,10,.62); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-      overflow-y:auto; animation:fadeIn var(--dur-3) var(--ease) both; }
+      background:rgba(22,22,22,.7); overflow-y:auto; animation:fadeIn var(--dur-3) var(--ease) both; }
     #a11yDisclosure[hidden] { display:none; }
-    .disclosure-card { max-width:460px; width:100%; animation:pop var(--dur-3) var(--ease-spring) both; }
+    .disclosure-card { max-width:460px; width:100%; margin:auto; animation:pop var(--dur-3) var(--ease-spring) both; }
     .disclosure-card h2 { margin:0 0 8px; }
     .disclosure-card code { font-size:.85em; }
     .disclosure-card .row { display:flex; gap:10px; flex-wrap:wrap; }
@@ -46,9 +42,6 @@
   </style>
 </head>
 <body>
-  <!-- Context-aware accent lighting layer (warms up when filtering is On) -->
-  <div id="accentGlow" aria-hidden="true"></div>
-
   <!-- First-run welcome (shown once; dismissal stored on device) -->
   <div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="welcome-card panel" data-tilt>
@@ -149,7 +142,7 @@
   <p class="sub" data-i18n="androidAppTagline">Stay mindful of food delivery and fast-food ordering.</p>
 
   <!-- Dashboard / status -->
-  <div class="panel" data-tilt>
+  <div class="panel c-mint" data-tilt>
     <div class="toggle-row">
       <span class="status" id="status"><span class="dot"></span><span id="statusText">…</span></span>
       <button id="toggle" data-i18n="androidEnableButton">Enable FitShield</button>
@@ -164,7 +157,7 @@
       FitShield looked like it simply did not block apps. The button goes through
       the same disclosure gate as the one in that section; it does not shortcut it.
     -->
-    <div id="appBlockSetup" hidden style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(127,255,180,.07);border:1px solid rgba(127,255,180,.22)">
+    <div id="appBlockSetup" class="callout" hidden>
       <p class="note" id="appBlockSetupText" style="margin:0 0 10px"></p>
       <button id="appBlockSetupOpen" class="secondary" style="margin:0" data-i18n="androidSetupOpenButton">Turn on app blocking</button>
       <details class="restricted-help">
@@ -221,7 +214,7 @@
   </div>
 
   <!-- App blocking (native, via AccessibilityService) -->
-  <details class="panel" id="appBlockPanel" hidden><summary data-i18n="androidAppBlockHeading">Block apps on this phone</summary><div class="body">
+  <details class="panel c-blue" id="appBlockPanel" hidden><summary data-i18n="androidAppBlockHeading">Block apps on this phone</summary><div class="body">
     <!-- Live status of the permissions app blocking relies on. -->
     <div id="appStatus" style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px">
       <span class="status" id="stAccessibility"><span class="dot"></span><span class="t" data-i18n="androidAccessibilityService">Accessibility service</span></span>
@@ -297,7 +290,7 @@
   </div></details>
 
   <!-- Timer / schedule / post-timer -->
-  <details class="panel"><summary data-i18n="blockingOptionsHeading">Blocking options</summary><div class="body">
+  <details class="panel c-yellow"><summary data-i18n="blockingOptionsHeading">Blocking options</summary><div class="body">
     <!--
       This said "timing enforcement lands in a later step" long after it had
       landed: AppBlockPolicy was already refusing to block outside the window,
@@ -332,21 +325,21 @@
     text "welcomeFeatureRecipeTitle" into this summary on every device — in
     every language, English included. `alternativesBrowseHeading` now exists.
   -->
-  <details class="panel"><summary data-i18n="alternativesBrowseHeading">Alternatives</summary><div class="body">
+  <details class="panel c-pink"><summary data-i18n="alternativesBrowseHeading">Alternatives</summary><div class="body">
     <input id="recipeSearch" type="text" data-i18n-aria-label="androidSearchAlternatives" placeholder="Search alternatives…" data-i18n-placeholder="androidSearchAlternatives">
     <p class="note" id="recipeCount"></p>
     <div id="recipeList"></div>
   </div></details>
 
   <!-- Language -->
-  <details class="panel"><summary data-i18n="languageHeading">Language</summary><div class="body">
+  <details class="panel c-mint"><summary data-i18n="languageHeading">Language</summary><div class="body">
     <p class="note" data-i18n="androidLanguageHint">Choose the language FitShield uses.</p>
     <input id="langSearch" type="text" data-i18n-aria-label="languageSearchPlaceholder" data-i18n-placeholder="languageSearchPlaceholder" placeholder="Search languages…">
     <ul class="list" id="langResults"></ul>
   </div></details>
 
   <!-- Theme -->
-  <details class="panel"><summary data-i18n="themeHeading">Theme</summary><div class="body">
+  <details class="panel c-blue"><summary data-i18n="themeHeading">Theme</summary><div class="body">
     <label data-i18n="systemThemeLabel" for="themeMode">System theme</label>
     <select id="themeMode">
       <option value="system" data-i18n="themeSystem">System</option>
@@ -359,13 +352,13 @@
       <div><label data-i18n="themeText" for="textColor">Text</label><input id="textColor" type="color"></div>
       <div><label data-i18n="themeAccent" for="accentColor">Accent</label><input id="accentColor" type="color"></div>
     </div>
-    <label for="radiusRange"><span data-i18n="cornerRadiusLabel">Corner radius</span> (<span id="radiusValue">16</span>px)</label>
+    <label for="radiusRange"><span data-i18n="cornerRadiusLabel">Corner radius</span> (<span id="radiusValue">8</span>px)</label>
     <input id="radiusRange" type="range" min="0" max="28" step="1" style="width:100%">
     <button class="secondary" id="resetTheme" data-i18n="resetThemeButton" style="margin-top:10px">Reset theme</button>
   </div></details>
 
   <!-- Reset -->
-  <details class="panel"><summary data-i18n="resetHeading">Reset &amp; data</summary><div class="body">
+  <details class="panel c-pink"><summary data-i18n="resetHeading">Reset &amp; data</summary><div class="body">
     <p class="note" data-i18n="resetIntro">Restore parts of FitShield to their defaults. Each action asks for confirmation first.</p>
     <div style="display:flex;flex-direction:column;gap:8px">
       <!--
@@ -382,7 +375,7 @@
   </div></details>
 
   <!-- Backup -->
-  <details class="panel"><summary data-i18n="backupHeading">Backup &amp; restore</summary><div class="body">
+  <details class="panel c-yellow"><summary data-i18n="backupHeading">Backup &amp; restore</summary><div class="body">
     <p class="note" data-i18n="backupIntro">Save your FitShield settings to a file, or restore them on another device. Everything stays on your device — nothing is uploaded.</p>
     <div style="display:flex;flex-direction:column;gap:8px">
       <button class="secondary" id="exportBtn" data-i18n="exportSettingsButton">Export data &amp; settings</button>

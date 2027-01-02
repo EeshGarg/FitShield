@@ -16,6 +16,7 @@ const EXT = path.join(__dirname, "..", "extension");
 const read = (f) => fs.readFileSync(path.join(EXT, f), "utf8");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const { makeElement } = require("./helpers/popup-dom.js");
+const LIGHT = require("../extension/fitshield-core.js").THEME_MODE_PRESETS.light;
 
 async function collectRejections(fn) {
   const seen = [];
@@ -404,7 +405,8 @@ test("welcome: choices persist only after the write, and are the real preset val
   assert.equal(p.store.fastFoodSitesEnabled, false);
   p.themeButtons[1].click(); await sleep(40);
   assert.equal(p.store.themeMode, "light");
-  assert.equal(p.store.theme.bg, "#f4f6fa");
+  // The page keeps its own copy of the presets; what it writes must match core's.
+  for (const [key, value] of Object.entries(LIGHT)) assert.equal(p.store.theme[key], value, key);
 });
 
 test("welcome: malformed stored values do not crash the wizard", async () => {

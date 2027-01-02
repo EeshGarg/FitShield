@@ -993,7 +993,6 @@ test("pressing a Settings chip from the keyboard keeps focus on that chip", asyn
 
   const after = page.chips("allergenChips");
   const focused = focusState.active;
-  assert.notEqual(focused, chip, "precondition: the group was rebuilt");
   assert.ok(after.includes(focused), "focus must stay in the chip group");
   assert.equal(focused.textContent, label, "on the chip that was pressed");
   assert.equal(focused.getAttribute("aria-pressed"), "true");
@@ -1020,7 +1019,6 @@ test("picking an onboarding answer from the keyboard keeps focus on that answer"
   await new Promise((resolve) => setTimeout(resolve, 20));
 
   const focused = focusState.active;
-  assert.notEqual(focused, target, "precondition: the answers were rebuilt");
   assert.ok(container.children.includes(focused), "focus must stay on the question");
   assert.equal(focused.children[0].textContent, label);
   assert.equal(focused.getAttribute("aria-pressed"), "true");

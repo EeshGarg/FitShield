@@ -563,6 +563,9 @@
   "mbChipRemoveAria": {
     "message": "$1 aus dem Schnellzugriff entfernen"
   },
+  "quickAccessLimitReached": {
+    "message": "Die Blockierung ist aktiv, aber der Schnellzugriff enthält bereits $1 Verknüpfungen, daher wurde sie nicht angeheftet. Entferne eine Verknüpfung, um Platz zu schaffen."
+  },
   "themeHeading": {
     "message": "Design"
   },
@@ -878,11 +881,23 @@
   "catLabelRecipe": {
     "message": "Rezepte"
   },
+  "importExpired": {
+    "message": "Die Datei ist nicht mehr geöffnet. Wähle sie erneut aus, um sie wiederherzustellen."
+  },
+  "exportExpired": {
+    "message": "FitShield wurde neu gestartet, bevor das verschlüsselte Backup gespeichert werden konnte. Es wurde nichts geschrieben. Exportiere erneut."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 wurde hinzugefügt und „Eigene Seiten“ wurde eingeschaltet, damit es gesperrt wird."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 wurde hinzugefügt, aber „Eigene Seiten“ konnte nicht eingeschaltet werden, daher wird es noch nicht gesperrt."
+  },
   "customSiteSaveFailed": {
     "message": "Diese Website konnte nicht gespeichert werden. Deine Sperrliste wurde nicht geändert."
+  },
+  "saveNotConfirmed": {
+    "message": "Diese Änderung wurde nicht bestätigt. Prüfe deine Liste, bevor du es erneut versuchst."
   },
   "customSitesLimitReached": {
     "message": "Du hast das Limit von $1 eigenen Websites erreicht. Entferne eine, um eine weitere hinzuzufügen."
@@ -1114,5 +1129,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Zeitfenster $1: Endzeit"
+  },
+  "customSiteTooBroad": {
+    "message": "Zu weit gefasst, nicht blockiert. Das ist eine ganze Domain-Endung; entferne sie und füge eine bestimmte Website hinzu."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ fällt unter einen gespeicherten Eintrag, der zu weit gefasst ist, um blockiert zu werden, daher würde die Seite normal geöffnet."
+  },
+  "customAltLimitReached": {
+    "message": "Du hast das Limit von $1 eigenen Alternativen erreicht. Entferne eine, um eine weitere hinzuzufügen."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Einige Einstellungen in dieser Datei waren beschädigt, daher wurden dafür deine aktuellen Einstellungen beibehalten."
+  },
+  "importNotCarriedSites": {
+    "message": "Eigene Websites aus dieser Datei, die gespeichert wurden, aber nicht blockiert werden: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blockiert höchstens 500 eigene Websites."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Eigene Alternativen aus dieser Datei, die gespeichert wurden, aber nicht angezeigt werden: $1. FitShield zeigt höchstens 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Einige Einträge in dieser Datei wurden nicht übernommen."
+  },
+  "importNothingRestored": {
+    "message": "Aus dieser Datei konnte nichts wiederhergestellt werden, daher wurden deine aktuellen Einstellungen nicht geändert."
+  },
+  "hostAccessOff": {
+    "message": "FitShield hat keinen Zugriff auf alle Websites und kann daher nicht zuverlässig blockieren."
+  },
+  "hostAccessTurnOn": {
+    "message": "Websitezugriff aktivieren"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield hat weiterhin keinen Zugriff auf alle Websites. Es wurde nichts geändert."
+  },
+  "diagHostAccessOff": {
+    "message": "Websitezugriff: nicht alle Websites"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ steht auf der Blockliste, aber FitShield hat keinen Zugriff auf die Website, daher würde die Seite normal geöffnet."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Es wurde nichts geändert. Nach dem Wiederherstellen dieser Sicherung wäre deine eigene Sicherung zu groß zum Wiederherstellen ($1 KB; das Limit ist $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Es wurde nichts geändert. Nach dem Wiederherstellen dieser Sicherung wären deine Daten zu groß, um erneut gesichert zu werden."
   }
 }

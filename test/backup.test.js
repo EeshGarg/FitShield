@@ -690,6 +690,7 @@ test("nothing is written until a validated map is handed over", async () => {
   global.chrome = {
     storage: {
       local: {
+        get: async () => ({}),
         remove: async (keys) => { removed.push(...keys); },
         set: async (value) => { written.push(value); }
       }

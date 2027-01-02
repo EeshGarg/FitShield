@@ -332,6 +332,9 @@
   "mbChipRemoveAria": {
     "message": "$1 をクイックアクセスから削除"
   },
+  "quickAccessLimitReached": {
+    "message": "ブロックはオンですが、クイックアクセスにはすでに $1 件のショートカットがあるため、ピン留めされませんでした。空きを作るにはショートカットを削除してください。"
+  },
   "themeHeading": {
     "message": "テーマ"
   },
@@ -686,11 +689,23 @@
   "warningSentenceEnd": {
     "message": "。"
   },
+  "importExpired": {
+    "message": "ファイルは開かれていない状態になりました。復元するには、もう一度選択してください。"
+  },
+  "exportExpired": {
+    "message": "暗号化バックアップを保存する前に FitShield が再起動したため、何も書き込まれませんでした。もう一度エクスポートしてください。"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 を追加し、ブロックされるようにカスタムサイトをオンにしました。"
   },
+  "quickAddEnableFailed": {
+    "message": "$1 を追加しましたが、「カスタムサイト」をオンにできなかったため、まだブロックされていません。"
+  },
   "customSiteSaveFailed": {
     "message": "そのサイトを保存できませんでした。ブロックリストは変更されていません。"
+  },
+  "saveNotConfirmed": {
+    "message": "その変更は確認できませんでした。もう一度試す前にリストを確認してください。"
   },
   "customSitesLimitReached": {
     "message": "カスタムサイトの上限($1 件)に達しました。別のサイトを追加するには、1 件削除してください。"
@@ -922,5 +937,53 @@
   },
   "scheduleWindowEnd": {
     "message": "時間帯 $1: 終了時刻"
+  },
+  "customSiteTooBroad": {
+    "message": "範囲が広すぎるため、ブロックされていません。これはドメイン末尾全体です。削除して、特定のサイトを追加してください。"
+  },
+  "diagReasonTooBroad": {
+    "message": "「$1」は、範囲が広すぎてブロックできない保存済みの項目に含まれるため、通常どおり開きます。"
+  },
+  "customAltLimitReached": {
+    "message": "カスタム代替案の上限($1 件)に達しました。別の代替案を追加するには、1 件削除してください。"
+  },
+  "importNotCarriedDamaged": {
+    "message": "このファイルの一部の設定が破損していたため、それらは現在の設定のままにしました。"
+  },
+  "importNotCarriedSites": {
+    "message": "このファイルのカスタムサイトのうち $1 件は保存されましたが、ブロックされません。"
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield がブロックできるカスタムサイトは最大 500 件です。"
+  },
+  "importNotCarriedAlternatives": {
+    "message": "このファイルのカスタム代替案のうち $1 件は保存されましたが、表示されません。FitShield が表示するのは最大 60 件です。"
+  },
+  "importNotCarriedEntries": {
+    "message": "このファイルの一部の項目は引き継がれませんでした。"
+  },
+  "importNothingRestored": {
+    "message": "このファイルからは何も復元できなかったため、現在の設定は変更されていません。"
+  },
+  "hostAccessOff": {
+    "message": "FitShield にはすべてのサイトへのアクセス権がないため、確実にブロックできません。"
+  },
+  "hostAccessTurnOn": {
+    "message": "サイトへのアクセスをオンにする"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield には引き続きすべてのサイトへのアクセス権がありません。何も変更されていません。"
+  },
+  "diagHostAccessOff": {
+    "message": "サイトへのアクセス: 一部のサイトのみ"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "「$1」はブロックリストに含まれていますが、FitShield にはこのサイトへのアクセス権がないため、通常どおり開きます。"
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "何も変更されていません。このバックアップを復元すると、ご自身のバックアップが大きすぎて復元できなくなります（$1 KB、上限は $2 KB）。"
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "何も変更されていません。このバックアップを復元すると、データが大きすぎて再びバックアップできなくなります。"
   }
 }

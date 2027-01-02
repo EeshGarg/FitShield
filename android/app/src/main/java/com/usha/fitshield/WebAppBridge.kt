@@ -8,6 +8,7 @@ import android.webkit.JavascriptInterface
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Native bridge exposed to the WebView as `Android`. android-shim.js builds the
@@ -38,10 +39,18 @@ import org.json.JSONObject
  *     is not an error and shows no toast.
  *  4. Keep the latest one readable via [lastResult] (JSON, or "" before any).
  *
+ * Every result that is dispatched or kept for [lastResult] ends with a string `id`,
+ * `"<process start epoch ms>-<counter>"`, unique across process restarts, so a page
+ * can tell a result it has already shown from a new identical one.
+ *
  * Reason codes: consent_required, no_activity, cannot_open, blocked_url,
  * protected_key, save_failed, write_failed, no_handler, cancelled, too_large,
- * newer_format, no_settings, invalid_backup. Codes are fixed words; no backup
- * content, key values or paths ever appear in a result, toast or log.
+ * newer_format, no_settings, invalid_backup, import_expired (the chosen file was
+ * dropped before the import could finish), export_expired (the Activity went away
+ * before the encrypted backup was saved), invalid_value (a pass-limit write that
+ * is not a number; nothing is written), too_large_after_merge, and the backup
+ * encryption codes of [BackupCrypto.CryptoException]. Codes are fixed words; no
+ * backup content, key values or paths ever appear in a result, toast or log.
  *
  * READ-ONLY HELP QUERIES (no permission, no result event)
  *
@@ -236,6 +245,8 @@ class WebAppBridge(host: AppCompatActivity) {
         val written = held && runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
         // keepAliveEnabled was just erased, so the service must not outlive its switch.
         if (written) runCatching { AppBlockKeepAliveService.stop(context) }
+        // Clearing notifies no preference listener before Android 11: repaint the bars here.
+        if (written) activity?.let { host -> host.runOnUiThread { WindowInsetsSupport.updateBarContrast(host) } }
         return if (written) ok("storageClear") else report("storageClear", false, "save_failed")
     }
 
@@ -556,14 +567,26 @@ class WebAppBridge(host: AppCompatActivity) {
         @Volatile
         internal var lastResultJson: String = ""
 
+        /** The two halves of a result `id`: the start time separates processes, the counter results. */
+        private val processStartMs = System.currentTimeMillis()
+        private val resultCounter = AtomicLong()
+
         /** The one JSON shape every result takes; see the contract above. */
-        internal fun resultJson(action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList(), status: String? = null): String =
+        internal fun resultJson(
+            action: String, ok: Boolean, reason: String?, count: Int?, notCarried: List<String> = emptyList(), status: String? = null,
+            parkedCustomSites: Int = 0, parkedOverLimit: Boolean = false, parkedCustomAlternatives: Int = 0
+        ): String =
             JSONObject().put("action", action).put("ok", ok).apply {
                 if (reason != null) put("reason", reason)
                 if (count != null) put("count", count)
                 if (status != null) put("status", status)
                 // Settings from the other platform that this device could not carry exactly.
                 if (notCarried.isNotEmpty()) put("notCarried", org.json.JSONArray(notCarried))
+                // Custom sites an import saved under legacy.customSites but does not block.
+                if (parkedCustomSites > 0) put("parkedCustomSites", parkedCustomSites).put("parkedOverLimit", parkedOverLimit)
+                // Custom alternatives saved under legacy.customAlternatives but not used.
+                if (parkedCustomAlternatives > 0) put("parkedCustomAlternatives", parkedCustomAlternatives)
+                put("id", "$processStartMs-${resultCounter.incrementAndGet()}")
             }.toString()
     }
 }

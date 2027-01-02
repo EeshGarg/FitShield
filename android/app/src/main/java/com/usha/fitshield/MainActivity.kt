@@ -8,6 +8,8 @@ import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
+import android.provider.DocumentsContract
 import android.util.Log
 import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
@@ -50,17 +52,34 @@ class MainActivity : AppCompatActivity() {
     private val exportInFlight = java.util.concurrent.atomic.AtomicBoolean(false)
     private val decrypting = java.util.concurrent.atomic.AtomicBoolean(false)
 
-    // An encrypted backup waiting for its passphrase. Memory only, never written to disk.
+    // An encrypted backup waiting for its passphrase: the file's bytes as read, still
+    // encrypted (no plaintext, key or passphrase). Memory only, never written to disk.
     // The generation token makes a decrypt that finishes after cancelImport() a no-op.
     private var heldBackup: ByteArray? = null
     private val importGeneration = java.util.concurrent.atomic.AtomicInteger(0)
+    // elapsedRealtime() (counts deep sleep, ignores clock changes) when the file was picked.
+    // Past HELD_BACKUP_MS from then, the bytes do not stay through a stop.
+    private var heldPickedAt = 0L
+    private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val expireHeldBackup = Runnable { clearHeldBackup() }
 
     // Ciphertext of an encrypted export, held only between the encrypt step and the file picker.
     private var pendingExportText: String? = null
 
+    // True from the request for an encrypted export (before encryption) until its picker
+    // result, share fallback or failure. Saved in instance state (the flag only, never the
+    // text), so a recreated Activity that lost the ciphertext fails instead of writing plaintext.
+    private var pendingExportEncrypted = false
+
+    // True while work whose result this Activity must deliver is on ioExecutor. If the
+    // Activity goes away first, the drop is reported once (onDestroy runs before a
+    // recreated page reads lastResult()). Main thread only.
+    private var encryptingExport = false
+    private var readingImport = false
+
     // Registered at construction (before STARTED) as the ActivityResult API requires.
-    // The backup text is rebuilt from current settings when the result arrives, so
-    // nothing sensitive is held in a field and a recreated Activity still works.
+    // A plaintext backup is built from current settings when the result arrives, so a
+    // recreated Activity still works; an encrypted one cannot be rebuilt (no passphrase).
     private val exportLauncher = registerForActivityResult(
         ActivityResultContracts.CreateDocument(BackupExport.MIME)
     ) { uri -> onExportDestinationChosen(uri) }
@@ -87,6 +106,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pendingExportEncrypted = savedInstanceState?.getBoolean(STATE_EXPORT_ENCRYPTED) ?: false
         // Edge-to-edge: draw the app gradient behind the status/nav bars and make
         // both transparent (One UI weather style). Content is kept clear of the
         // bars by padding the WebView container (WindowInsetsSupport).
@@ -120,6 +140,18 @@ class MainActivity : AppCompatActivity() {
         webView.loadUrl(WebViewSecurity.START_URL)
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_EXPORT_ENCRYPTED, pendingExportEncrypted)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // The posted expiry does not count deep sleep, so the deadline is checked again here.
+        mainHandler.removeCallbacks(expireHeldBackup)
+        if (heldBackup != null && heldBackupTimeLeft() <= 0) clearHeldBackup()
+    }
+
     override fun onResume() {
         super.onResume()
         webView.onResume()
@@ -132,9 +164,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onStop() {
-        // Leaving the app strands an encrypted backup the page can no longer finish.
+        // A backup waiting at the passphrase prompt stays for a bounded time, so the user
+        // can fetch the passphrase from another app. A file still being read is dropped, and
+        // so is a decrypt still running, so the waiting page is told. Not in
+        // clearHeldBackup(): Cancel and a new import stay silent.
         // (An export in flight is unaffected: it uses pendingExportText, not heldBackup.)
-        clearHeldBackup()
+        val decryptDropped = decrypting.get()
+        val timeLeft = heldBackupTimeLeft()
+        if (heldBackup != null && !decryptDropped && !isFinishing && timeLeft > 0) {
+            mainHandler.postDelayed(expireHeldBackup, timeLeft)
+        } else {
+            clearHeldBackup()
+        }
+        if (decryptDropped) reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
         super.onStop()
     }
 
@@ -145,6 +187,15 @@ class MainActivity : AppCompatActivity() {
         importDialog = null
         clearHeldBackup()
         pendingExportText = null
+        // Reported here, not only by the late callback: a recreated page may load first.
+        if (encryptingExport) {
+            encryptingExport = false
+            reportResult("exportSettings", false, "export_expired", message = getString(R.string.export_write_failed))
+        }
+        if (readingImport) {
+            readingImport = false
+            reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
+        }
         ioExecutor.shutdownNow()
         decryptExecutor.shutdownNow()
         WebViewSecurity.destroy(webView, "Android")
@@ -198,8 +249,11 @@ class MainActivity : AppCompatActivity() {
             }
     }
 
+    private fun heldBackupTimeLeft(): Long = heldPickedAt + HELD_BACKUP_MS - SystemClock.elapsedRealtime()
+
     /** Drop the held encrypted backup (zeroed) and invalidate any decrypt still running. */
     private fun clearHeldBackup() {
+        mainHandler.removeCallbacks(expireHeldBackup)
         importGeneration.incrementAndGet()
         heldBackup?.fill(0)
         heldBackup = null
@@ -221,9 +275,10 @@ class MainActivity : AppCompatActivity() {
      * other outcome clears them. The passphrase is only ever a local, never stored or logged.
      */
     fun importWithPassphrase(passphrase: String) {
+        // Null once a stop (see onStop) or a page reload dropped the bytes: the file itself may be fine.
         val held = heldBackup
         if (held == null) {
-            reportResult("importSettings", false, "invalid_backup", message = getString(R.string.import_failed, getString(R.string.import_reason_invalid)))
+            reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
             return
         }
         if (!decrypting.compareAndSet(false, true)) return   // already decrypting: ignore a repeat
@@ -252,19 +307,36 @@ class MainActivity : AppCompatActivity() {
      * the device, fall back to the share sheet so export still works.
      */
     fun requestExportSettings(passphrase: String) {
+        // Queued by the bridge: the Activity may be gone, and ioExecutor shut down with it.
+        if (isDestroyed) return
         if (!exportInFlight.compareAndSet(false, true)) return   // one export at a time
+        // Set before encrypting: state saved while PBKDF2 runs must already say "encrypted".
+        pendingExportEncrypted = passphrase.isNotEmpty()
         if (passphrase.isEmpty()) {
             launchExport(BackupExport.FILE_NAME)
             return
         }
         // Encrypt (PBKDF2 at 600,000 rounds) off the main thread, then offer the save dialog.
+        encryptingExport = true
         ioExecutor.execute {
             val sealed = runCatching { BackupCrypto.encrypt(BackupExport.build(this), passphrase) }
             runOnUiThread {
+                // No picker or held text on an Activity that is going away; the drop is reported.
+                if (isFinishing || isDestroyed) {
+                    pendingExportEncrypted = false
+                    exportInFlight.set(false)
+                    if (encryptingExport) {   // false once onDestroy() reported it
+                        encryptingExport = false
+                        reportResult("exportSettings", false, "export_expired", message = getString(R.string.export_write_failed))
+                    }
+                    return@runOnUiThread
+                }
+                encryptingExport = false
                 sealed.onSuccess { text ->
                     pendingExportText = text
                     launchExport(BackupExport.ENCRYPTED_FILE_NAME)
                 }.onFailure { e ->
+                    pendingExportEncrypted = false
                     exportInFlight.set(false)
                     val code = (e as? BackupCrypto.CryptoException)?.code ?: "cryptoUnavailable"
                     reportResult("exportSettings", false, code, message = getString(R.string.export_write_failed))
@@ -281,24 +353,50 @@ class MainActivity : AppCompatActivity() {
     private fun onExportDestinationChosen(uri: Uri?) {
         val sealed = pendingExportText
         pendingExportText = null
+        val encrypted = pendingExportEncrypted
+        pendingExportEncrypted = false
         if (uri == null) {
             exportInFlight.set(false)
             reportResult("exportSettings", false, "cancelled")
+            return
+        }
+        if (encrypted && sealed == null) {
+            // Recreated while the picker was open: the ciphertext is gone. Never write plaintext.
+            ioExecutor.execute {
+                deleteIfEmpty(uri)
+                exportInFlight.set(false)
+                reportResult("exportSettings", false, "export_expired", message = getString(R.string.export_write_failed))
+            }
             return
         }
         // The write and its read-back are file I/O: off the main thread.
         ioExecutor.execute {
             val saved = runCatching { BackupExport.writeVerified(contentResolver, uri, sealed ?: BackupExport.build(this)) }
                 .getOrDefault(false)
+            // A new document that could not be opened is still there, empty.
+            if (!saved) deleteIfEmpty(uri)
             exportInFlight.set(false)
             if (saved) reportResult("exportSettings", true, null, message = getString(R.string.export_saved))
             else reportResult("exportSettings", false, "write_failed", message = getString(R.string.export_write_failed))
         }
     }
 
+    /**
+     * Remove the document the picker just created. Only when it is empty: the user may
+     * have picked an existing file to overwrite, and that older backup must survive.
+     */
+    private fun deleteIfEmpty(uri: Uri) {
+        runCatching {
+            val empty = contentResolver.openInputStream(uri)?.use { it.read() == -1 } ?: false
+            if (empty) DocumentsContract.deleteDocument(contentResolver, uri)
+        }
+    }
+
     private fun shareExport() {
         val sealed = pendingExportText
         pendingExportText = null
+        // Only reached straight from launchExport, so an encrypted export still has its text.
+        pendingExportEncrypted = false
         val shared = runCatching {
             val send = Intent(Intent.ACTION_SEND).setType(BackupExport.MIME)
                 .putExtra(Intent.EXTRA_TITLE, if (sealed != null) BackupExport.ENCRYPTED_FILE_NAME else BackupExport.FILE_NAME)
@@ -318,9 +416,12 @@ class MainActivity : AppCompatActivity() {
      */
     fun reportResult(
         action: String, ok: Boolean, reason: String?, count: Int? = null,
-        message: String? = null, notCarried: List<String> = emptyList(), status: String? = null
+        message: String? = null, notCarried: List<String> = emptyList(), status: String? = null,
+        parkedCustomSites: Int = 0, parkedOverLimit: Boolean = false, parkedCustomAlternatives: Int = 0
     ): String {
-        val json = WebAppBridge.resultJson(action, ok, reason, count, notCarried, status)
+        val json = WebAppBridge.resultJson(
+            action, ok, reason, count, notCarried, status, parkedCustomSites, parkedOverLimit, parkedCustomAlternatives
+        )
         WebAppBridge.lastResultJson = json
         val text = when {
             message != null -> message
@@ -379,6 +480,9 @@ class MainActivity : AppCompatActivity() {
      */
     private fun importSettingsFrom(uri: Uri) {
         // openInputStream and the read can block on a cloud provider: off the main thread.
+        val generation = importGeneration.get()
+        heldPickedAt = SystemClock.elapsedRealtime()
+        readingImport = true
         ioExecutor.execute {
             val read = runCatching {
                 val bytes = contentResolver.openInputStream(uri)?.use {
@@ -389,17 +493,37 @@ class MainActivity : AppCompatActivity() {
                 require(bytes.size <= importByteCap(encrypted)) { "backup too large" }
                 bytes
             }
-            runOnUiThread { onImportBytesRead(read) }
+            runOnUiThread { onImportBytesRead(read, generation) }
         }
     }
 
-    private fun onImportBytesRead(read: Result<ByteArray>) {
+    private fun onImportBytesRead(read: Result<ByteArray>, generation: Int) {
+        // No dialog and no held bytes on an Activity that is going away.
+        if (isFinishing || isDestroyed) {
+            importInFlight.set(false)
+            read.getOrNull()?.fill(0)
+            if (readingImport) {   // false once onDestroy() reported it
+                readingImport = false
+                reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
+            }
+            return
+        }
+        readingImport = false
         val bytes = read.getOrElse {
             reportImportFailure(it)
             return
         }
         val text = bytes.toString(Charsets.UTF_8)
         if (BackupEnvelope.isEncrypted(text)) {
+            // onStop() or a page reload since the read began means nobody can finish this
+            // import, so the bytes are not held. A plaintext import needs no page and
+            // goes on (a recreated Activity loads its page while the file is read).
+            if (generation != importGeneration.get()) {
+                bytes.fill(0)
+                importInFlight.set(false)
+                reportResult("importSettings", false, "import_expired", message = getString(R.string.native_no_activity))
+                return
+            }
             // Do NOT import: keep the bytes in memory only and ask the page for the passphrase.
             clearHeldBackup()
             heldBackup = bytes
@@ -431,6 +555,8 @@ class MainActivity : AppCompatActivity() {
             val forced = LinkedHashMap<String, String>()
             var scheduleChecked: JSONObject? = null
             var themeRaw: JSONObject? = null
+            var sitesRaw: JSONArray? = null
+            var alternativesRaw: JSONArray? = null
             val keys = settings.keys()
             while (keys.hasNext()) {
                 val key = keys.next()
@@ -442,11 +568,62 @@ class MainActivity : AppCompatActivity() {
                 // current value for them, and numbers/strings/lists are clamped.
                 var raw = settings.get(key)
                 if (legacy && raw is String && SettingsJson.isJsonText(raw)) raw = SettingsJson.parseStored(raw)
+                // The list caps count usable entries, so those go first.
+                if (raw is JSONArray && (key == "customSites" || key == "customAlternatives")) {
+                    raw = SettingsJson.acceptedFirst(key, raw)
+                }
                 val checked = SettingsSchema.sanitize(key, raw)
                 if (key == "schedule" && checked is JSONObject) { scheduleChecked = checked; continue }   // consumed below, never stored
                 if (key == "theme" && raw is JSONObject) { themeRaw = raw; continue }                                      // the extension's theme object: mapped below
-                if (checked == null) { skipped++; continue }
+                if (key == "customAlternatives") alternativesRaw = raw as? JSONArray
+                if (checked == null) {
+                    skipped++
+                    if (key == "legacy" || key == "customAlternatives") notCarried.add(key)
+                    continue
+                }
+                if (SettingsSchema.dropsEntries(key, raw, checked)) {
+                    notCarried.add(key)
+                    // Nothing usable at all: writing it would empty what the device has.
+                    if ((checked as? JSONArray)?.length() == 0 || (checked as? JSONObject)?.length() == 0) { skipped++; continue }
+                }
                 accepted[key] = encodeForStore(checked, false)
+                if (key == "customSites") sitesRaw = raw as? JSONArray
+            }
+            val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+            // False when the stored `legacy` cannot be read or added to, so it is left as it is.
+            fun storable(text: String?): Boolean = text != null &&
+                SettingsJson.mergeLegacy(runCatching { prefs.getString("legacy", null) }, text) != null
+            if ("legacy" in accepted && !storable(accepted["legacy"])) {
+                accepted.remove("legacy")
+                notCarried.add("legacy"); skipped++
+            }
+            // Sites past the cap are saved under legacy.customSites, never discarded.
+            var parked = sitesRaw?.let {
+                SettingsJson.parkCustomSites(it, JSONArray(accepted.getValue("customSites")), accepted["legacy"])
+            }
+            if (parked != null) {
+                if (storable(parked.legacy)) {
+                    notCarried.add("legacy.customSites")
+                } else {
+                    // Nowhere to keep them: the device's own list stays as it is.
+                    accepted.remove("customSites")
+                    notCarried.add("customSites"); skipped++
+                    parked = null
+                }
+            }
+            // Custom alternatives past the engine's cap are kept under legacy too.
+            var parkedLegacy = parked?.legacy
+            var parkedAlternatives = 0
+            alternativesRaw?.takeIf { it.length() > CrossPlatformImport.MAX_CUSTOM_ALTERNATIVES }?.let {
+                val next = SettingsJson.parkAlternatives(it, parkedLegacy ?: accepted["legacy"])
+                if (storable(next)) {
+                    parkedLegacy = next
+                    parkedAlternatives = next?.let { text -> JSONObject(text).optJSONArray("customAlternatives")?.length() } ?: 0
+                    notCarried.add("legacy.customAlternatives")
+                } else {
+                    accepted.remove("customAlternatives")
+                    notCarried.add("customAlternatives"); skipped++
+                }
             }
             // The extension's structured schedule is the truth when the file has one: its flat
             // trio is only a projection and is the defaults for a schedule it cannot express.
@@ -475,22 +652,36 @@ class MainActivity : AppCompatActivity() {
                 else { notCarried.add("theme"); skipped++ }
             }
             require(accepted.isNotEmpty()) { "no valid settings" }
-            ImportPlan(accepted, skipped, notCarried.toList(), forced)
+            ImportPlan(accepted, skipped, notCarried.toList(), forced, parked, parkedLegacy, parkedAlternatives)
         }
 
         result.onSuccess { plan ->
             val accepted = plan.accepted
             val count = accepted.size
+            // `legacy` made only of parked entries is written but is not one of the file's settings.
+            val writes = plan.parkedLegacy?.let { accepted + ("legacy" to it) } ?: accepted
             val skippedNote = if (plan.skipped > 0)
                 resources.getQuantityString(R.plurals.import_dialog_skipped_note, plan.skipped, plan.skipped) else ""
             importDialog?.setOnDismissListener(null)
             importDialog?.dismiss()
             importDialog = AlertDialog.Builder(this)
                 .setOnDismissListener { importInFlight.set(false) }
+                // Back or an outside tap cancels without pressing a button: the page still
+                // needs a terminal result. Buttons and dismiss() do not call this.
+                .setOnCancelListener { reportResult("importSettings", false, "cancelled") }
                 .setTitle(R.string.import_dialog_title)
                 .setMessage(resources.getQuantityString(R.plurals.import_dialog_message, count, count) + skippedNote)
                 .setPositiveButton(R.string.import_dialog_confirm) { _, _ ->
                     val prefs = getSharedPreferences("fitshield", Context.MODE_PRIVATE)
+                    // Refused before anything is edited: our own backup must stay restorable.
+                    if (SettingsJson.restoreTooLarge(
+                            prefs.all, writes, plan.forced,
+                            BackupExport.versionName(this), System.currentTimeMillis()
+                        )
+                    ) {
+                        reportResult("importSettings", false, "too_large_after_merge", message = getString(R.string.import_failed, getString(R.string.import_reason_too_large)))
+                        return@setPositiveButton
+                    }
                     val editor = prefs.edit()
                     // The limit and cooldown take the same tighten-now / loosen-at-midnight
                     // rule as the settings page: a looser imported value is held.
@@ -498,7 +689,13 @@ class MainActivity : AppCompatActivity() {
                     if (limitKeysSeen) {
                         PassLimitChange.apply(prefs, editor, accepted[PassLimitChange.KEY_LIMIT], accepted[PassLimitChange.KEY_COOLDOWN], System.currentTimeMillis())
                     }
-                    accepted.forEach { (k, v) -> if (k !in PassLimitChange.LIMIT_KEYS) editor.putString(k, v) }
+                    writes.forEach { (k, v) ->
+                        if (k in PassLimitChange.LIMIT_KEYS) return@forEach
+                        if (k != "legacy") editor.putString(k, v)
+                        // `legacy` holds preserved data: the file adds to it, never replaces it.
+                        else SettingsJson.mergeLegacy(runCatching { prefs.getString(k, null) }, v)
+                            ?.let { editor.putString(k, it) }
+                    }
                     plan.forced.forEach { (k, v) -> editor.putString(k, v) }
                     // commit(): the success claim below is only true if it reached disk.
                     val written = runCatching { StatsStore.withWrite(true) { editor.commit() } }.getOrDefault(false)
@@ -510,7 +707,11 @@ class MainActivity : AppCompatActivity() {
                         resources.getQuantityString(R.plurals.import_done, count, count) +
                             if (plan.skipped > 0) getString(R.string.import_done_skipped_suffix, plan.skipped) else ""
                     )
-                    reportResult("importSettings", true, null, count = count, message = null, notCarried = plan.notCarried)
+                    reportResult(
+                        "importSettings", true, null, count = count, message = null, notCarried = plan.notCarried,
+                        parkedCustomSites = plan.parked?.count ?: 0, parkedOverLimit = plan.parked?.overLimit == true,
+                        parkedCustomAlternatives = plan.parkedAlternatives
+                    )
                     webView.reload()
                 }
                 .setNegativeButton(R.string.import_dialog_cancel) { _, _ -> reportResult("importSettings", false, "cancelled") }
@@ -541,7 +742,9 @@ class MainActivity : AppCompatActivity() {
 
     private class ImportPlan(
         val accepted: Map<String, String>, val skipped: Int,
-        val notCarried: List<String> = emptyList(), val forced: Map<String, String> = emptyMap()
+        val notCarried: List<String> = emptyList(), val forced: Map<String, String> = emptyMap(),
+        val parked: SettingsJson.ParkedSites? = null, val parkedLegacy: String? = null,
+        val parkedAlternatives: Int = 0
     )
 
     /** The window objects of a validated structured schedule, as plain values for [CrossPlatformImport]. */
@@ -589,6 +792,8 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val REQUEST_NOTIFICATIONS = 1003
+        private const val HELD_BACKUP_MS = 10 * 60 * 1000L
+        private const val STATE_EXPORT_ENCRYPTED = "exportEncrypted"
         private const val MAX_ENCRYPTED_IMPORT_BYTES = BackupSizes.MAX_ENCRYPTED_IMPORT_BYTES
         private fun importByteCap(encrypted: Boolean): Int = BackupSizes.importByteCap(encrypted)
         private const val MAX_IMPORT_KEYS = 500

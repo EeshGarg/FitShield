@@ -7,10 +7,11 @@ getting help see [`../SUPPORT.md`](../SUPPORT.md); for deployment see
 ## Versioning as practised
 
 - Releases are tagged in git with the bare version number (`0.53`, `0.56`,
-  `1.0`), and each has a note in [`../changelog/`](../changelog/) named
+  `1.0`, `1.0.1`), and each has a note in [`../changelog/`](../changelog/) named
   `<version>.md`. `changelog/UNRELEASED.md` holds changes not yet released.
-- The extension version in `extension/manifest.json` is a two-part value
-  (`1.0`); `package.json` carries the three-part form (`1.0.0`).
+- The extension version in `extension/manifest.json` is two-part for a feature
+  release (`1.0`, with `1.0.0` in `package.json`) and three-part for a patch
+  release (`1.0.2` in both).
 - Android has a separate, ever-increasing `versionCode`, passed explicitly at
   build time and never reused (Play rejects a reused code). The record is in
   [`PLAY_1.0_RESUBMISSION.md`](PLAY_1.0_RESUBMISSION.md).

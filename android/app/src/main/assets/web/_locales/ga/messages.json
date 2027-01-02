@@ -30,7 +30,7 @@
     "message": "Fad an ama"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Lean ar aghaidh appears."
+    "message": "Coigeartaigh an comhaireamh síos sula dtaispeántar Lean ar aghaidh."
   },
   "customSecondsLabel": {
     "message": "Soicindí saincheaptha"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Bain $1 den rochtain thapa"
+  },
+  "quickAccessLimitReached": {
+    "message": "Tá an bhlocáil ar siúl, ach tá $1 aicearra sa rochtain thapa cheana féin, mar sin níor pionnáladh é. Bain aicearra chun spás a dhéanamh."
   },
   "themeHeading": {
     "message": "Téama"
@@ -605,11 +608,23 @@
   "warningTriggeredByPrefix": {
     "message": "D'oscail tú"
   },
+  "importExpired": {
+    "message": "Níl an comhad oscailte a thuilleadh. Roghnaigh arís é chun é a aischur."
+  },
+  "exportExpired": {
+    "message": "Atosaíodh FitShield sula bhféadfaí an cúltaca criptithe a shábháil, mar sin níor scríobhadh aon rud. Easpórtáil arís."
+  },
   "quickAddEnabledCategory": {
     "message": "Cuireadh $1 leis, agus cuireadh suíomhanna saincheaptha ar siúl le go mbeidh sé blocáilte."
   },
+  "quickAddEnableFailed": {
+    "message": "Cuireadh $1 leis, ach níorbh fhéidir “Suíomhanna saincheaptha” a chur ar siúl, mar sin níl sé blocáilte fós."
+  },
   "customSiteSaveFailed": {
     "message": "Níorbh fhéidir an suíomh sin a shábháil. Níor athraíodh do liosta blocála."
+  },
+  "saveNotConfirmed": {
+    "message": "Níor deimhníodh an t-athrú sin. Seiceáil do liosta sula ndéanann tú iarracht arís."
   },
   "customSitesLimitReached": {
     "message": "Tá teorainn $1 suíomh saincheaptha sroichte agat. Bain ceann amach chun ceann eile a chur leis."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Fuinneog $1: am deiridh"
+  },
+  "customSiteTooBroad": {
+    "message": "Róleathan, níor blocáladh é. Is deireadh fearainn iomlán é seo; bain é agus cuir suíomh ar leith leis."
+  },
+  "diagReasonTooBroad": {
+    "message": "Tagann “$1” faoi iontráil shábháilte atá róleathan le blocáil, mar sin d'osclódh sé go hiondúil."
+  },
+  "customAltLimitReached": {
+    "message": "Tá teorainn $1 rogha mhalartach shaincheaptha sroichte agat. Bain ceann amach chun ceann eile a chur leis."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Bhí roinnt socruithe sa chomhad seo damáistithe, mar sin coinníodh do shocruithe reatha ina n-áit."
+  },
+  "importNotCarriedSites": {
+    "message": "Suíomhanna saincheaptha ón gcomhad seo a sábháladh ach nach bhfuil á mblocáil: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "Ní bhlocálann FitShield níos mó ná 500 suíomh saincheaptha."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Roghanna malartacha saincheaptha ón gcomhad seo a sábháladh ach nach bhfuil á dtaispeáint: $1. Ní thaispeánann FitShield níos mó ná 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Níor aistríodh roinnt iontrálacha sa chomhad seo."
+  },
+  "importNothingRestored": {
+    "message": "Níorbh fhéidir aon rud sa chomhad seo a aischur, mar sin níor athraíodh do shocruithe reatha."
+  },
+  "hostAccessOff": {
+    "message": "Níl rochtain ag FitShield ar gach suíomh, mar sin ní féidir leis blocáil go hiontaofa."
+  },
+  "hostAccessTurnOn": {
+    "message": "Cas air rochtain ar shuímh"
+  },
+  "hostAccessRefused": {
+    "message": "Níl rochtain ag FitShield ar gach suíomh go fóill. Níor athraíodh aon rud."
+  },
+  "diagHostAccessOff": {
+    "message": "Rochtain ar shuímh: ní gach suíomh"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "Tá “$1” ar an liosta blocála, ach níl rochtain ag FitShield ar an suíomh, mar sin d'osclódh sé go hiondúil."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Níor athraíodh aon rud. Tar éis an cúltaca seo a aischur, bheadh do chúltaca féin rómhór le haischur ($1 KB; is é $2 KB an teorainn)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Níor athraíodh aon rud. Tar éis an cúltaca seo a aischur, bheadh do shonraí rómhór le cúltacú arís."
   }
 }

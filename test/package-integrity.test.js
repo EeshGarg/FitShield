@@ -197,15 +197,16 @@ test("the Firefox package carries background.scripts in load order plus its geck
   assert.ok(manifest.browser_specific_settings, "AMO needs browser_specific_settings");
   assert.ok(manifest.browser_specific_settings.gecko.id, "AMO needs a gecko id");
 
-  // Order matters: background.js references all three globals, so the engine
-  // bundle, the shared decision layer and the shared site-record helpers must be
-  // evaluated before it. Spelled out as a literal on purpose — comparing the
+  // Order matters: background.js references all four globals, so the engine
+  // bundle, the shared decision layer, the shared site-record helpers and the
+  // backup module (import and reset) must be evaluated before it. Spelled out as a literal on purpose — comparing the
   // packaged manifest against build.BACKGROUND_SCRIPTS would agree with whatever
   // that constant happened to say.
   assert.deepEqual(manifest.background.scripts, [
     "blocklist.js",
     "fitshield-core.js",
     "blocklist-records.js",
+    "backup.js",
     "background.js"
   ]);
   assert.equal(manifest.background.service_worker, "background.js");

@@ -30,7 +30,7 @@
     "message": "Timerens varighed"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Fortsæt appears."
+    "message": "Juster nedtællingen, før Fortsæt vises."
   },
   "customSecondsLabel": {
     "message": "Egne sekunder"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Fjern $1 fra hurtig adgang"
+  },
+  "quickAccessLimitReached": {
+    "message": "Blokeringen er slået til, men hurtig adgang har allerede $1 genveje, så den blev ikke fastgjort. Fjern en genvej for at gøre plads."
   },
   "themeHeading": {
     "message": "Tema"
@@ -605,11 +608,23 @@
   "warningTriggeredByPrefix": {
     "message": "Du åbnede"
   },
+  "importExpired": {
+    "message": "Filen er ikke længere åben. Vælg den igen for at gendanne."
+  },
+  "exportExpired": {
+    "message": "FitShield blev genstartet, før den krypterede sikkerhedskopi kunne gemmes, så intet blev skrevet. Eksportér igen."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 blev tilføjet, og Egne websteder blev slået til, så det blokeres."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 blev tilføjet, men Egne websteder kunne ikke slås til, så det blokeres ikke endnu."
+  },
   "customSiteSaveFailed": {
     "message": "Kunne ikke gemme det websted. Din blokeringsliste blev ikke ændret."
+  },
+  "saveNotConfirmed": {
+    "message": "Ændringen blev ikke bekræftet. Tjek din liste, før du prøver igen."
   },
   "customSitesLimitReached": {
     "message": "Du har nået grænsen på $1 egne websteder. Fjern ét for at tilføje et andet."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Vindue $1: sluttidspunkt"
+  },
+  "customSiteTooBroad": {
+    "message": "For bred, ikke blokeret. Det er en hel domæneendelse; fjern den, og tilføj et bestemt websted."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” hører under en gemt post, der er for bred til at blive blokeret, så den ville åbne som normalt."
+  },
+  "customAltLimitReached": {
+    "message": "Du har nået grænsen på $1 egne alternativer. Fjern ét for at tilføje et andet."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Nogle indstillinger i denne fil var beskadigede, så dine nuværende indstillinger blev beholdt for dem."
+  },
+  "importNotCarriedSites": {
+    "message": "Egne websteder fra denne fil, der blev gemt, men ikke blokeres: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokerer højst 500 egne websteder."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Egne alternativer fra denne fil, der blev gemt, men ikke vises: $1. FitShield viser højst 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Nogle poster i denne fil blev ikke overført."
+  },
+  "importNothingRestored": {
+    "message": "Intet i denne fil kunne gendannes, så dine nuværende indstillinger blev ikke ændret."
+  },
+  "hostAccessOff": {
+    "message": "FitShield har ikke adgang til alle websteder, så den kan ikke blokere pålideligt."
+  },
+  "hostAccessTurnOn": {
+    "message": "Slå websiteadgang til"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield har stadig ikke adgang til alle websteder. Intet er ændret."
+  },
+  "diagHostAccessOff": {
+    "message": "Websiteadgang: ikke alle websteder"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” er på blokeringslisten, men FitShield har ikke adgang til webstedet, så den ville åbne som normalt."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Intet er ændret. Efter gendannelse af denne sikkerhedskopi ville din egen sikkerhedskopi være for stor til at gendanne ($1 KB; grænsen er $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Intet er ændret. Efter gendannelse af denne sikkerhedskopi ville dine data være for store til at sikkerhedskopiere igen."
   }
 }

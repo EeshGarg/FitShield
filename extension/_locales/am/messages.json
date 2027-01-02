@@ -539,6 +539,9 @@
   "mbChipRemoveAria": {
     "message": "$1 ከፈጣን መዳረሻ ያስወግዱ"
   },
+  "quickAccessLimitReached": {
+    "message": "እገዳው በርቷል፣ ነገር ግን ፈጣን መዳረሻ አስቀድሞ $1 አቋራጮችን ስለያዘ አልተሰካም። ቦታ ለማስለቀቅ አንድ አቋራጭ ያስወግዱ።"
+  },
   "resetThemeButton": {
     "message": "ገጽታን ዳግም አስጀምር"
   },
@@ -851,11 +854,23 @@
   "catLabelRestaurantSoftware": {
     "message": "የምግብ ቤት ሶፍትዌር"
   },
+  "importExpired": {
+    "message": "ፋይሉ ከእንግዲህ ክፍት አይደለም። ወደነበረበት ለመመለስ እንደገና ይምረጡት።"
+  },
+  "exportExpired": {
+    "message": "የተመሰጠረው ምትኬ ከመቀመጡ በፊት FitShield እንደገና ጀምሯል፣ ስለዚህ ምንም አልተጻፈም። እንደገና ይላኩ።"
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ታክሏል፣ እና እንዲታገድ ብጁ ጣቢያዎች ተከፍተዋል።"
   },
+  "quickAddEnableFailed": {
+    "message": "$1 ታክሏል፣ ነገር ግን «ብጁ ጣቢያዎች»ን ማብራት ስላልተቻለ እስካሁን አልታገደም።"
+  },
   "customSiteSaveFailed": {
     "message": "ያንን ጣቢያ ማስቀመጥ አልተቻለም። የማገጃ ዝርዝርዎ አልተለወጠም።"
+  },
+  "saveNotConfirmed": {
+    "message": "ያ ለውጥ አልተረጋገጠም። እንደገና ከመሞከርዎ በፊት ዝርዝርዎን ይፈትሹ።"
   },
   "customSitesLimitReached": {
     "message": "የ$1 ብጁ ጣቢያዎች ገደብ ላይ ደርሰዋል። ሌላ ለመጨመር አንዱን ያስወግዱ።"
@@ -1090,5 +1105,53 @@
   },
   "scheduleWindowEnd": {
     "message": "መስኮት $1፡ የማብቂያ ሰዓት"
+  },
+  "customSiteTooBroad": {
+    "message": "በጣም ሰፊ ነው፣ አልታገደም። ይህ ሙሉ የጎራ ማብቂያ ነው፤ ያስወግዱትና የተወሰነ ጣቢያ ያክሉ።"
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” ለማገድ በጣም ሰፊ በሆነ የተቀመጠ ግቤት ስር ይወድቃል፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "customAltLimitReached": {
+    "message": "የ$1 ብጁ አማራጮች ገደብ ላይ ደርሰዋል። ሌላ ለመጨመር አንዱን ያስወግዱ።"
+  },
+  "importNotCarriedDamaged": {
+    "message": "በዚህ ፋይል ውስጥ ያሉ አንዳንድ ቅንብሮች ተበላሽተው ስለነበር፣ ለእነዚያ የአሁኑ ቅንብሮችዎ እንዳሉ ቀርተዋል።"
+  },
+  "importNotCarriedSites": {
+    "message": "ከዚህ ፋይል ተቀምጠው ነገር ግን ያልታገዱ ብጁ ጣቢያዎች፦ $1።"
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield ቢበዛ 500 ብጁ ጣቢያዎችን ነው የሚያግደው።"
+  },
+  "importNotCarriedAlternatives": {
+    "message": "ከዚህ ፋይል ተቀምጠው ነገር ግን ያልታዩ ብጁ አማራጮች፦ $1። FitShield ቢበዛ 60 ነው የሚያሳየው።"
+  },
+  "importNotCarriedEntries": {
+    "message": "በዚህ ፋይል ውስጥ ያሉ አንዳንድ ግቤቶች አልተላለፉም።"
+  },
+  "importNothingRestored": {
+    "message": "ከዚህ ፋይል ምንም ነገር ወደነበረበት መመለስ አልተቻለም፣ ስለዚህ የአሁኑ ቅንብሮችዎ አልተቀየሩም።"
+  },
+  "hostAccessOff": {
+    "message": "FitShield ወደ ሁሉም ጣቢያዎች መዳረሻ የለውም፣ ስለዚህ በአስተማማኝ ሁኔታ ማገድ አይችልም።"
+  },
+  "hostAccessTurnOn": {
+    "message": "የጣቢያ መዳረሻን አብራ"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield አሁንም ወደ ሁሉም ጣቢያዎች መዳረሻ የለውም። ምንም አልተለወጠም።"
+  },
+  "diagHostAccessOff": {
+    "message": "የጣቢያ መዳረሻ፦ ሁሉም ጣቢያዎች አይደሉም"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” በእገዳ ዝርዝሩ ላይ ነው፣ ነገር ግን FitShield ወደ ጣቢያው መዳረሻ የለውም፣ ስለዚህ በመደበኛነት ይከፈታል።"
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "ምንም አልተለወጠም። ይህን ምትኬ ወደነበረበት ከመለሱ በኋላ የራስዎ ምትኬ ወደነበረበት ለመመለስ በጣም ትልቅ ይሆናል ($1 KB፤ ገደቡ $2 KB ነው)።"
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "ምንም አልተለወጠም። ይህን ምትኬ ወደነበረበት ከመለሱ በኋላ ውሂብዎ እንደገና ምትኬ ለመያዝ በጣም ትልቅ ይሆናል።"
   }
 }

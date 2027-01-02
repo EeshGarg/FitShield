@@ -156,12 +156,15 @@ object AppBlockPolicy {
         val expiry = unlockExpiry(context, brandId)
         // The rule (240-minute cap, same-boot monotonic check, legacy fallback) is
         // UnlockRules.isUnlocked; this only reads the stored record and the clocks.
-        val a = anchors(prefs(context)).optJSONObject(brandId)
-        val anchor = a?.let {
-            UnlockRules.Anchor(it.optLong("e", -1L), it.optLong("a", -1L), it.optString("b", ""), it.optLong("d", 0L))
-        }
+        val anchor = unlockAnchor(context, brandId)
         return UnlockRules.isUnlocked(expiry, System.currentTimeMillis(), anchor, bootId(context), SystemClock.elapsedRealtime())
     }
+
+    /** The stored monotonic record for [brandId]'s unlock, or null when it has none. */
+    private fun unlockAnchor(context: Context, brandId: String): UnlockRules.Anchor? =
+        anchors(prefs(context)).optJSONObject(brandId)?.let {
+            UnlockRules.Anchor(it.optLong("e", -1L), it.optLong("a", -1L), it.optString("b", ""), it.optLong("d", 0L))
+        }
 
     /**
      * Milliseconds until the foreground [brand] should be evaluated again (its unlock
@@ -171,10 +174,14 @@ object AppBlockPolicy {
     fun recheckDelayMs(context: Context, brand: PackageBlocklist.Brand): Long? {
         val p = prefs(context)
         val now = System.currentTimeMillis()
+        val expiry = unlockExpiry(context, brand.brandId)
+        val remaining = expiry?.let {
+            UnlockRules.remainingMs(it, now, unlockAnchor(context, brand.brandId), bootId(context), SystemClock.elapsedRealtime())
+        }
         return ForegroundRecheck.nextDelayMs(
-            unlockExpiry(context, brand.brandId), now,
+            expiry, now,
             bool(p, "scheduleEnabled", false), str(p, "scheduleStart", "18:00"), str(p, "scheduleEnd", "23:00"),
-            java.time.ZoneId.systemDefault())
+            java.time.ZoneId.systemDefault(), remaining)
     }
 
     /** When [brandId]'s temporary unlock expires, or null when it has none. */

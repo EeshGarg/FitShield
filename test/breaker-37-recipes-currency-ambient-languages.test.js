@@ -10,6 +10,7 @@
  */
 
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -75,11 +76,11 @@ test("recipes: a 100,000-ingredient custom entry against a 300-item pantry still
   recipes.primeCatalog(catalog);
   const ingredients = Array.from({ length: 100000 }, (_, i) => `ingredient ${i}`);
   const pantry = Array.from({ length: 300 }, (_, i) => `staple ${i}`);
-  const started = Date.now();
+  const cpu = startCpuClock();
   const out = recipes.rankAlternatives({ key: "kfc.com", domain: "kfc.com" }, { pantry, customAlternatives: [{ id: "big", title: "Big", ingredients }] }, {});
-  const ms = Date.now() - started;
+  const ms = cpu();
   assert.ok(out.matches.length > 0);
-  assert.ok(ms < 5000, `seed ${SEED.toString(16)}: ranking took ${ms} ms`);
+  assert.ok(ms < 5000, `seed ${SEED.toString(16)}: ranking used ${ms} ms of CPU`);
 });
 
 test("recipes: HTML in a custom alternative reaches the ranking as inert text, and no page script assigns HTML from data", () => {
@@ -258,9 +259,11 @@ test("avgMealCost: negative, string and NaN stored values fall back to the local
   }
 });
 
-test("avgMealCost: a stored cost above what a backup accepts (1e6) is bounded on the settings page", async () => {
+// 10,000,000 is MAX_AVG_MEAL_COST (settings.js) and the backup bound: the IRR
+// default meal cost is 1,500,000, which the old 1e6 ceiling cut off.
+test("avgMealCost: a stored cost above what a backup accepts (10,000,000) is bounded on the settings page", async () => {
   const doc = await settingsPage({ uiLanguage: "de", showEstimates: true, mealStatsCustomized: true, avgMealCost: 1e300, stats: stats(1e300) });
-  assert.ok(Number(doc.getById("avgMealCost").value) <= 1e6, `cost field shows ${doc.getById("avgMealCost").value}`);
+  assert.equal(Number(doc.getById("avgMealCost").value), 1e7, `cost field shows ${doc.getById("avgMealCost").value}`);
   assert.doesNotMatch(doc.getById("estimateBasis").textContent, /\d{15}/, "no 100-digit price");
   assert.notEqual(doc.getById("estimateValue").textContent.replace(/\s/g, " "), "0 €", "an overflowed estimate must not read as zero");
 });

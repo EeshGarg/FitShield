@@ -58,6 +58,10 @@ object ForegroundRecheck {
      * and the window opening is [Schedule.nextStartAfter], so a DST day neither
      * reads a repeated hour as outside the window nor lands an hour late on a
      * skipped start. Production callers use this one.
+     *
+     * @param unlockRemainingMs [UnlockRules.remainingMs] for [unlockExpiry], which also
+     *   honours the monotonic anchor; null judges the unlock by the wall clock alone.
+     *   Zero means it is already over, so it is no longer a boundary to wait for.
      */
     fun nextDelayMs(
         unlockExpiry: Long?,
@@ -66,10 +70,12 @@ object ForegroundRecheck {
         start: String,
         end: String,
         zone: ZoneId,
+        unlockRemainingMs: Long? = null,
     ): Long? {
         var best: Long? = null
         if (unlockExpiry != null && UnlockRules.withinGrant(unlockExpiry, now)) {
-            best = unlockExpiry - now + SLACK_MS
+            val left = unlockRemainingMs ?: (unlockExpiry - now)
+            if (left > 0L) best = left + SLACK_MS
         }
         if (scheduleEnabled && !Schedule.withinWindowAt(true, start, end, now, zone)) {
             val opens = Schedule.nextStartAfter(start, end, now, zone)

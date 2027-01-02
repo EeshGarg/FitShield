@@ -30,7 +30,7 @@
     "message": "Hyd yr amserydd"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Parhau appears."
+    "message": "Addaswch y cyfrif i lawr cyn i Parhau ymddangos."
   },
   "customSecondsLabel": {
     "message": "Eiliadau personol"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Tynnu $1 o fynediad cyflym"
+  },
+  "quickAccessLimitReached": {
+    "message": "Mae'r rhwystr ymlaen, ond mae mynediad cyflym eisoes yn dal $1 llwybr byr, felly ni chafodd ei binio. Tynnwch lwybr byr i wneud lle."
   },
   "themeHeading": {
     "message": "Thema"
@@ -605,11 +608,23 @@
   "warningTriggeredByPrefix": {
     "message": "Rydych wedi agor"
   },
+  "importExpired": {
+    "message": "Nid yw'r ffeil ar agor bellach. Dewiswch hi eto i adfer."
+  },
+  "exportExpired": {
+    "message": "Ailgychwynnodd FitShield cyn bod modd cadw'r copi wrth gefn wedi'i amgryptio, felly ni ysgrifennwyd dim. Allforiwch eto."
+  },
   "quickAddEnabledCategory": {
     "message": "Ychwanegwyd $1, a throwyd safleoedd personol ymlaen i'w rwystro."
   },
+  "quickAddEnableFailed": {
+    "message": "Ychwanegwyd $1, ond doedd dim modd troi “Safleoedd personol” ymlaen, felly nid yw wedi'i rwystro eto."
+  },
   "customSiteSaveFailed": {
     "message": "Doedd dim modd cadw'r wefan honno. Ni newidiwyd eich rhestr rwystro."
+  },
+  "saveNotConfirmed": {
+    "message": "Ni chadarnhawyd y newid hwnnw. Gwiriwch eich rhestr cyn rhoi cynnig arall arni."
   },
   "customSitesLimitReached": {
     "message": "Rydych wedi cyrraedd y terfyn o $1 gwefan bersonol. Tynnwch un i ychwanegu un arall."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Ffenestr $1: amser gorffen"
+  },
+  "customSiteTooBroad": {
+    "message": "Rhy eang, heb ei flocio. Dyma ddiwedd parth cyfan; tynnwch ef ac ychwanegwch wefan benodol."
+  },
+  "diagReasonTooBroad": {
+    "message": "Mae “$1” yn dod o dan gofnod wedi'i gadw sy'n rhy eang i'w flocio, felly byddai'n agor yn arferol."
+  },
+  "customAltLimitReached": {
+    "message": "Rydych wedi cyrraedd y terfyn o $1 dewis amgen personol. Tynnwch un i ychwanegu un arall."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Roedd rhai gosodiadau yn y ffeil hon wedi'u difrodi, felly cadwyd eich gosodiadau presennol ar gyfer y rheini."
+  },
+  "importNotCarriedSites": {
+    "message": "Gwefannau personol o'r ffeil hon a gadwyd ond nad ydynt wedi'u rhwystro: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "Mae FitShield yn rhwystro 500 o wefannau personol ar y mwyaf."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Dewisiadau amgen personol o'r ffeil hon a gadwyd ond nad ydynt yn cael eu dangos: $1. Mae FitShield yn dangos 60 ar y mwyaf."
+  },
+  "importNotCarriedEntries": {
+    "message": "Ni chafodd rhai cofnodion yn y ffeil hon eu cario drosodd."
+  },
+  "importNothingRestored": {
+    "message": "Nid oedd modd adfer dim o'r ffeil hon, felly ni newidiwyd eich gosodiadau presennol."
+  },
+  "hostAccessOff": {
+    "message": "Nid oes gan FitShield fynediad at bob gwefan, felly ni all rwystro'n ddibynadwy."
+  },
+  "hostAccessTurnOn": {
+    "message": "Troi mynediad at wefannau ymlaen"
+  },
+  "hostAccessRefused": {
+    "message": "Nid oes gan FitShield fynediad at bob gwefan o hyd. Ni newidiwyd dim."
+  },
+  "diagHostAccessOff": {
+    "message": "Mynediad at wefannau: nid pob gwefan"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "Mae “$1” ar y rhestr flocio, ond nid oes gan FitShield fynediad at y wefan, felly byddai'n agor yn arferol."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ni newidiwyd dim. Ar ôl adfer y copi wrth gefn hwn, byddai eich copi wrth gefn eich hun yn rhy fawr i'w adfer ($1 KB; y terfyn yw $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ni newidiwyd dim. Ar ôl adfer y copi wrth gefn hwn, byddai eich data yn rhy fawr i wneud copi wrth gefn ohono eto."
   }
 }

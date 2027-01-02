@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "د چټک لاسرسي څخه $1 لرې کړئ"
   },
+  "quickAccessLimitReached": {
+    "message": "بلاک فعال دی، خو په چټک لاسرسي کې لا دمخه $1 لنډلارې شته، نو پن نه شو. د ځای جوړولو لپاره یوه لنډلار لرې کړئ."
+  },
   "themeHeading": {
     "message": "موضوع"
   },
@@ -818,11 +821,23 @@
   "catLabelRestaurantGroup": {
     "message": "د رستورانتونو ډله"
   },
+  "importExpired": {
+    "message": "فایل نور خلاص نه دی. د بیرته راوړلو لپاره یې بیا وټاکئ."
+  },
+  "exportExpired": {
+    "message": "FitShield مخکې له دې چې کوډ شوی بیکاپ خوندي شي بیا پیل شو، نو هېڅ شی ونه لیکل شو. بیا یې صادر کړئ."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 اضافه شو او دودیز سایټونه فعال شول څو بلاک شي."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 اضافه شو، خو «دودیز سایټونه» فعال نه شول، نو لا تر اوسه بلاک نه دی."
+  },
   "customSiteSaveFailed": {
     "message": "دا سایټ خوندي نه شو. ستاسو د بلاک لیست نه دی بدل شوی."
+  },
+  "saveNotConfirmed": {
+    "message": "دا بدلون تایید نه شو. د بیا هڅې دمخه خپل لیست وګورئ."
   },
   "customSitesLimitReached": {
     "message": "تاسو د $1 دودیزو سایټونو حد ته رسېدلي یاست. بل اضافه کولو لپاره یو لرې کړئ."
@@ -1054,5 +1069,53 @@
   },
   "scheduleWindowEnd": {
     "message": "کړکۍ $1: د پای وخت"
+  },
+  "customSiteTooBroad": {
+    "message": "ډېر پراخ دی، بلاک شوی نه دی. دا د ډومین بشپړ پای دی؛ لرې یې کړئ او ځانګړی سایټ ورزیات کړئ."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» د یوه خوندي شوي داخلې لاندې راځي چې د بلاک کولو لپاره ډېر پراخ دی، نو دا به په نورمال ډول خلاص شوی وای."
+  },
+  "customAltLimitReached": {
+    "message": "تاسو د $1 دودیزو بدیلونو حد ته رسېدلي یاست. بل اضافه کولو لپاره یو لرې کړئ."
+  },
+  "importNotCarriedDamaged": {
+    "message": "د دې فایل ځینې تنظیمات زیانمن وو، نو د هغو لپاره ستاسو اوسني تنظیمات وساتل شول."
+  },
+  "importNotCarriedSites": {
+    "message": "د دې فایل هغه دودیز سایټونه چې خوندي شول خو نه دي بلاک شوي: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield تر ټولو ډېر 500 دودیز سایټونه بلاکوي."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "د دې فایل هغه دودیز بدیلونه چې خوندي شول خو نه ښودل کېږي: $1. FitShield تر ټولو ډېر 60 ښيي."
+  },
+  "importNotCarriedEntries": {
+    "message": "د دې فایل ځینې داخلې ونه لیږدول شوې."
+  },
+  "importNothingRestored": {
+    "message": "له دې فایل څخه هېڅ شی بېرته رانه وړل شو، نو ستاسو اوسني تنظیمات بدل نه شول."
+  },
+  "hostAccessOff": {
+    "message": "FitShield ټولو سایټونو ته لاسرسی نه لري، نو په باوري ډول بلاک نه شي کولی."
+  },
+  "hostAccessTurnOn": {
+    "message": "سایټ ته لاسرسی چالان کړئ"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield لا هم ټولو سایټونو ته لاسرسی نه لري. هیڅ شی بدل نه شو."
+  },
+  "diagHostAccessOff": {
+    "message": "سایټ ته لاسرسی: ټول سایټونه نه"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "«$1» په بلاک لیست کې دی، خو FitShield دې سایټ ته لاسرسی نه لري، نو دا به په نورمال ډول خلاص شوی وای."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "هیڅ شی بدل نه شو. د دې بیکاپ له بیا رغولو وروسته، ستاسو خپل بیکاپ به د بیا رغونې لپاره ډېر لوی شي ($1 KB؛ حد $2 KB دی)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "هیڅ شی بدل نه شو. د دې بیکاپ له بیا رغولو وروسته، ستاسو معلومات به د بیا بیکاپ اخیستلو لپاره ډېر لوی شي."
   }
 }

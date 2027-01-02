@@ -46,9 +46,16 @@
     write_failed: ["androidFailureWriteFailed", "Couldn\u2019t write the backup file. Pick another location and try again."],
     no_handler: ["androidFailureNoHandler", "No app on this phone can handle that."],
     too_large: ["androidFailureTooLarge", "That file is too large to be a FitShield backup."],
+    too_large_after_merge: ["androidFailureTooLargeAfterMerge", "Nothing was changed. After restoring this backup, your data would be too large to back up again."],
     newer_format: ["androidFailureNewerFormat", "That backup was made by a newer version of FitShield. Update FitShield and try again."],
     no_settings: ["androidFailureNoSettings", "That file has no FitShield settings in it."],
     invalid_backup: ["androidFailureInvalidBackup", "That file isn\u2019t a valid FitShield backup."],
+    // The app dropped the held file when it left the screen; the file itself is fine.
+    import_expired: ["importExpired", "The file is no longer open. Choose it again to restore."],
+    // The app restarted while the save picker was open, so no file was written.
+    export_expired: ["exportExpired", "FitShield restarted before the encrypted backup could be saved, so nothing was written. Export again."],
+    // A refused pass-limit write; the fields are then redrawn from storage.
+    invalid_value: ["saveFailedNotice", "Could not save that change. Showing what is stored."],
     bridge_error: ["androidFailureBridgeError", "Couldn\u2019t reach the app. Try again."],
     // Encrypted backup (the codes native reports and the page raises itself).
     passphraseEmpty: ["backupError_passphraseEmpty", "Enter a passphrase."],
@@ -60,6 +67,7 @@
     cryptoUnavailable: ["backupError_cryptoUnavailable", "Encryption is not available on this device."]
   };
   let toastTimer;
+  let unseenToast = null;   // written while the page was hidden: its clock has not started
   // While a modal dialog is open the page behind it (including #nativeToast) is
   // inert, so a message written there is never announced. The message goes to a
   // role=status region inside the open dialog instead (and only there, so it is
@@ -85,10 +93,20 @@
     node.dataset.kind = kind || "info";
     setText(node, message);
     clearTimeout(toastTimer);
+    unseenToast = null;
+    if (document.hidden) unseenToast = { node, message, kind, holdMs };
     // Cleared after a while so a stale message is not announced again on re-focus;
     // long enough to read, and the text is also in the live region's history.
-    toastTimer = setTimeout(() => { node.textContent = ""; }, holdMs || 9000);
+    else toastTimer = setTimeout(() => { node.textContent = ""; }, holdMs || 9000);
   }
+  // Back on screen: write the held message afresh, so a screen reader announces it now,
+  // and start its clock.
+  document.addEventListener("visibilitychange", () => {
+    const held = unseenToast;
+    if (document.hidden || !held || held.node.textContent !== held.message) return;
+    held.node.textContent = "";
+    toast(held.message, held.kind, held.holdMs);
+  });
   function nativeFailureText(reason, action) {
     if (reason === "no_handler" && action === "exportSettings") return tr("androidFailureNoHandlerExport", "No app on this phone can save or share the backup.");
     if (reason === "no_handler" && action === "importSettings") return tr("androidFailureNoHandlerImport", "This phone has no file picker to choose a backup with.");
@@ -107,11 +125,16 @@
   const PENDING_FAILSAFE_MS = 5 * 60 * 1000;   // a lost result must not leave the buttons dead
   let pending = null;   // { kind: "export" | "import", phase: "picker" | "passphrase" | "submitting" }
   let pendingTimer;
+  // The failsafe ran out while an import was still in the file picker. The buttons are
+  // freed, but the passphrase prompt for the file the user then picks is still honoured.
+  let latePicker = false;
   const kindOf = (action) => (/^export/i.test(String(action || "")) ? "export" : (/^import/i.test(String(action || "")) ? "import" : ""));
   function setPending(kind) {
+    if (kind) forgetShown(kind);
     pending = kind ? { kind, phase: "picker" } : null;
+    latePicker = false;
     clearTimeout(pendingTimer);
-    if (pending) pendingTimer = setTimeout(() => { pending = null; syncBackupButtons(); }, PENDING_FAILSAFE_MS);
+    if (pending) pendingTimer = setTimeout(() => { latePicker = kind === "import"; pending = null; syncBackupButtons(); }, PENDING_FAILSAFE_MS);
     syncBackupButtons();
   }
   function syncBackupButtons() {
@@ -146,6 +169,7 @@
     clearField(input);
     if (PASSPHRASE_RETRY.includes(code)) {
       pending.phase = "passphrase";
+      clearTimeout(pendingTimer); // the submit failsafe; the page waits on the user again
       $("backupImportGo").disabled = false;
       showFieldError($("backupImportError"), input, passphraseText(code));
       input.focus();
@@ -161,16 +185,23 @@
     // Native needs the passphrase of an encrypted backup. Only meaningful while
     // an import is waiting; a late or duplicate prompt is ignored.
     if (detail.status === "needs_passphrase") {
+      if (!pending && latePicker && kind === "import") { pending = { kind, phase: "picker" }; syncBackupButtons(); }
+      latePicker = false;
       if (!pending || pending.kind !== "import" || kind !== "import") return;
       const dlg = $("backupImportDialog");
       if (!dlg) return;
       pending.phase = "passphrase";
+      // Waiting on the user, not on native: the failsafe would leave Restore dead.
+      clearTimeout(pendingTimer);
       clearField($("backupImportPass"));
       clearFieldError($("backupImportError"), [$("backupImportPass")]);
       $("backupImportGo").disabled = false;
       if (dlg.hidden) openDialog(dlg, $("backupImportPass"));
       return;
     }
+    // Every failure from here on is shown (a backing-out is not), so record it.
+    if (detail.ok === false && detail.reason !== "cancelled" && (detail.id || isExpired(detail))) markShown(detail, kind, detail.reason);
+    if (kind === "import" && (detail.ok === true || detail.ok === false)) latePicker = false;
     // A result for the other action is stale: it must not end this request.
     const mine = pending && kind && kind === pending.kind;
     if (detail.ok === false && PASSPHRASE_FAILURES.includes(detail.reason) && mine && pending.kind === "import") {
@@ -188,38 +219,100 @@
     // Successes (export saved, import done) are shown natively; the page does not
     // repeat them, except what an import could not carry over from the other
     // platform (the import then reloads the page; see announceNotCarried).
-    else if (detail.ok === true && detail.action === "importSettings") announceNotCarried(detail);
+    else if (detail.ok === true && detail.action === "importSettings") announceNotCarried(detail, true);
   }
-  // Settings an import could not carry, one honest line each. Same live region as every
-  // other native result. The import reloads the page right after the event, so the
-  // result is also read back from the bridge on load; a marker in sessionStorage makes
-  // the event and the read-back announce once.
+  // Some results can reach a page that is not listening yet (the reload after an import,
+  // a recreated Activity), so they are also read back from Android.lastResult() on load.
+  // That lasts as long as the process, so what was shown is marked in localStorage (a
+  // recreated WebView has an empty sessionStorage), by the result's `id`. A build whose
+  // results have none is marked per kind by what it says, and starting a new export/import
+  // forgets that mark: its result is news even if it reads the same.
+  const shownStore = () => (typeof localStorage !== "undefined" ? localStorage : sessionStorage);
+  // Without storage the worst case is a line announced again.
+  const markOf = (result, kind, says) => (result.id ? ["fsShownId", String(result.id)] : ["fsShown_" + kind, says]);
+  // "awaiting:" = shown by a page that is about to be reloaded (an import's success): the
+  // reload still owes the user the line. To any other load (a recreated Activity, a fresh
+  // start) it counts as shown.
+  const AWAITING = "awaiting:";
+  // Unable to tell means yes: saying the line once more beats never showing it.
+  function isReload() {
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      return !nav || nav.type === "reload";
+    } catch (e) { return true; }
+  }
+  function wasShown(result, kind, says) {
+    const [key, value] = markOf(result, kind, says);
+    try {
+      const stored = shownStore().getItem(key);
+      return stored === value || (stored === AWAITING + value && !isReload());
+    } catch (e) { return false; }
+  }
+  function markShown(result, kind, says, awaitingReload) {
+    const [key, value] = markOf(result, kind, says);
+    try { shownStore().setItem(key, (awaitingReload ? AWAITING : "") + value); } catch (e) { /* see wasShown */ }
+  }
+  function forgetShown(kind) {
+    // Only the marks by content: an id is never news twice.
+    shownHere.forEach((key) => { if (key.startsWith("fsShown_" + kind + "|")) shownHere.delete(key); });
+    try { shownStore().removeItem("fsShown_" + kind); } catch (e) { /* see wasShown */ }
+  }
+  // The app restarted under an export, or no longer holds the file of an import.
+  const isExpired = (r) => r.ok === false && ((r.action === "exportSettings" && r.reason === "export_expired") || (r.action === "importSettings" && r.reason === "import_expired"));
+  // Settings an import could not carry, one honest line each, in the same live region as
+  // every other native result.
   const NOT_CARRIED_TEXT = {
     schedule: ["importNotCarriedSchedule", "Your schedule has more than one window or only some days, which this app can\u2019t follow, so blocking is on all day. You can set a daily window in Schedule."],
     theme: ["importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over."]
   };
-  function notCarriedText(list) {
+  // The other names the native import reports. `legacy.custom*` entries were saved: said below.
+  const LEFT_OUT = /^(customSites|customAlternatives|legacy|alternativeFavorites|pantry|equipment|avoidAllergens|cardOrder|appAllowBrands|(enabled|quickAccess)(Countries|Categories)|disabled\w*SiteKeys|blockedBy\w+)$/;
+  function notCarriedText(detail) {
+    const list = detail && detail.notCarried;
     if (!Array.isArray(list)) return "";
     const seen = [];
     list.forEach((item) => { if (NOT_CARRIED_TEXT[item] && !seen.includes(item)) seen.push(item); });
-    return seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1])).join(" ");
+    const lines = seen.map((item) => tr(NOT_CARRIED_TEXT[item][0], NOT_CARRIED_TEXT[item][1]));
+    // A list or setting that was cut, lost entries or was refused whole.
+    if (list.some((item) => LEFT_OUT.test(item))) {
+      lines.push(tr("importNotCarriedEntries", "Some entries in this file weren't carried over."));
+    }
+    // Custom sites that were saved but are not blocked, with the native count.
+    const parked = detail.parkedCustomSites;
+    if (list.includes("legacy.customSites") && Number.isInteger(parked) && parked > 0) {
+      lines.push(tr("importNotCarriedSites", "Custom sites from this file that were saved but aren't blocked: $1.", [String(parked)]));
+      if (detail.parkedOverLimit === true) lines.push(tr("importNotCarriedSitesLimit", "FitShield blocks at most 500 custom sites."));
+    }
+    const alternatives = detail.parkedCustomAlternatives;
+    if (list.includes("legacy.customAlternatives") && Number.isInteger(alternatives) && alternatives > 0) {
+      lines.push(tr("importNotCarriedAlternatives", "Custom alternatives from this file that were saved but aren't shown: $1. FitShield shows at most 60.", [String(alternatives)]));
+    }
+    return lines.join(" ");
   }
-  function announceNotCarried(detail) {
-    const text = notCarriedText(detail && detail.notCarried);
+  // A live success is followed at once by MainActivity's reload, which throws this page
+  // away, so it is marked as awaiting that reload. shownHere stops one page saying one
+  // result twice.
+  const shownHere = new Set();
+  function announceNotCarried(detail, live) {
+    const text = notCarriedText(detail);
     if (!text) return;
-    try {
-      if (typeof sessionStorage !== "undefined") {
-        if (sessionStorage.getItem("fsNotCarriedShown") === text) return;
-        sessionStorage.setItem("fsNotCarriedShown", text);
-      }
-    } catch (e) { /* no sessionStorage: worst case the line is announced twice */ }
+    const key = markOf(detail, "import", text).join("|");
+    if (shownHere.has(key)) return;
+    const seen = wasShown(detail, "import", text);
+    // A load that reads it back settles it, whether or not it has to say it.
+    if (!live) markShown(detail, "import", text);
+    if (seen) return;
+    shownHere.add(key);
+    if (live) markShown(detail, "import", text, true);
     toast(text, "info", 20000);
   }
-  function announceLastImportResult() {
+  function replayLastResult() {
     try {
       if (typeof Android === "undefined" || !Android || typeof Android.lastResult !== "function") return;
       const last = JSON.parse(Android.lastResult() || "null");
-      if (last && last.ok === true && last.action === "importSettings") announceNotCarried(last);
+      if (!last || pending) return;   // a request already under way makes it old news
+      if (last.ok === true && last.action === "importSettings") announceNotCarried(last);
+      else if (isExpired(last) && !wasShown(last, kindOf(last.action), last.reason)) onNativeResult(last);
     } catch (e) { /* no bridge, or an unreadable result: nothing to announce */ }
   }
   // The result of STARTING an export/import: ok:true only means the picker opened
@@ -232,7 +325,7 @@
     if (typeof Android !== "undefined" && Android && typeof Android.resultListenerReady === "function") Android.resultListenerReady();
   } catch (e) { /* no bridge (tests, preview): nothing to tell */ }
   // After the catalog is ready, so the line is in the user's language.
-  Promise.resolve(self.FitShieldI18n && self.FitShieldI18n.ready).catch(() => {}).then(announceLastImportResult);
+  Promise.resolve(self.FitShieldI18n && self.FitShieldI18n.ready).catch(() => {}).then(replayLastResult);
 
   // Await a save. Resolves true when it stuck; on failure says so and resolves
   // false, so the caller can put the screen back instead of showing a lie.
@@ -473,7 +566,8 @@
     const at = now instanceof Date ? now : new Date(Number.isFinite(Number(now)) ? Number(now) : Date.now());
     const days = [];
     // Seven days ending today, plus tomorrow's row (time-zone travel slack): same window as fitshield-core.js weeklyRecap.
-    for (let offset = 6; offset >= -1; offset -= 1) { const d = new Date(at); d.setDate(d.getDate() - offset); days.push(dayKey(d)); }
+    // Each day is built at local noon: keeping the time of day skips a day where DST removes that hour (23:00 in America/Nuuk).
+    for (let offset = 6; offset >= -1; offset -= 1) days.push(dayKey(new Date(at.getFullYear(), at.getMonth(), at.getDate() - offset, 12)));
     const totals = {};
     // recorded[e]: some row inside the window carries a valid count for the key. Android rows hold
     // only interruptions/left/continued/passesUsed, so the alternatives* figures
@@ -499,6 +593,7 @@
   }
   self.FitShieldAndroidRecap = { weeklyRecap: androidWeeklyRecap, text: recapText };
   let currentRecap = null;
+  let recapDrawn = "";
   async function renderRecap() {
     const wrap = $("recapWrap");
     if (!wrap) return;
@@ -506,12 +601,16 @@
     try { data = (await fs.storage.get(["stats"])) || {}; } catch (e) { data = {}; }
     currentRecap = androidWeeklyRecap(data.stats, Date.now());
     setText($("recapCopy"), tr("androidRecapCopy", "Copy recap"));
-    const grid = $("recapGrid");
-    grid.replaceChildren();
-    RECAP_FIGURES.forEach(([event, labelOf]) => {
-      grid.append(el("dt", null, labelOf()),
-        el("dd", null, recapValue(currentRecap, event)));
-    });
+    // Rebuilt only when a label or figure changed: this runs on the status poll,
+    // and new nodes would move a screen reader off the one it is reading.
+    const figures = RECAP_FIGURES.map(([event, labelOf]) => [labelOf(), recapValue(currentRecap, event)]);
+    const signature = JSON.stringify(figures);
+    if (signature !== recapDrawn) {
+      recapDrawn = signature;
+      const grid = $("recapGrid");
+      grid.replaceChildren();
+      figures.forEach(([label, value]) => grid.append(el("dt", null, label), el("dd", null, value)));
+    }
     setText($("recapQuiet"), currentRecap && !currentRecap.hasActivity && RECAP_FIGURES.some(([e]) => currentRecap.recorded[e]) ? tr("recapNoActivity", "Nothing to summarize for the last 7 days.") : "");
   }
   async function copyRecap() {
@@ -770,13 +869,17 @@
   // ---- theme (mode + full color customization; glass-preserving) ----------
   // Color math + application live in the shared theme.js (FitShieldTheme), used
   // by both this dashboard and the block screen.
-  const { presetFor, applyThemeColors } = self.FitShieldTheme;
+  const { presetFor, resolveColors, watchSystem, applyThemeColors } = self.FitShieldTheme;
+  // The slider clamps what it is given, so the radius is held here and only a
+  // moved slider changes it.
+  let radius = 8;
   function populateThemeInputs(c) {
+    radius = c.radius;
     $("bgColor").value = c.bg; $("panelColor").value = c.panel; $("textColor").value = c.text; $("accentColor").value = c.accent;
     $("radiusRange").value = c.radius; $("radiusValue").textContent = String(c.radius);
   }
   function readThemeInputs() {
-    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius: Number($("radiusRange").value) || 16 };
+    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius };
   }
   async function renderTheme() {
     const mode = await fs.theme.getMode();
@@ -784,24 +887,38 @@
     document.documentElement.setAttribute("data-theme", mode || "system");
     $("themeMode").value = mode;
     let savedMode = mode; // the last mode that actually reached storage
-    const colors = (stored && stored.bg) ? { ...presetFor(mode), ...stored } : presetFor(mode);
+    const colors = resolveColors(stored, mode);
     populateThemeInputs(colors);
     applyThemeColors(colors);
+
+    // The phone switched dark/light: redraw, inputs included, so a later edit
+    // does not save the previous scheme's colours.
+    watchSystem(async () => {
+      try {
+        const now = resolveColors((await fs.storage.get(["themeColors"])).themeColors, savedMode);
+        populateThemeInputs(now);
+        applyThemeColors(now);
+      } catch (e) { /* unreadable storage: keep what is on screen */ }
+    });
 
     $("themeMode").addEventListener("change", async () => {
       const m = $("themeMode").value;
       if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = savedMode; return; }
       savedMode = m;
       const preset = presetFor(m);
-      preset.radius = Number($("radiusRange").value) || preset.radius; // keep chosen radius across light/dark
+      preset.radius = radius; // keep chosen radius across light/dark
       document.documentElement.setAttribute("data-theme", m);
       populateThemeInputs(preset);
       applyThemeColors(preset);
-      await saved(fs.storage.set({ themeColors: preset }));
+      // "System" stores no colours, or it would stop following the phone; only a
+      // chosen radius is kept.
+      if (m !== "system") await saved(fs.storage.set({ themeColors: preset }));
+      else if (preset.radius === presetFor(m).radius) await saved(fs.storage.remove(["themeColors"]));
+      else await saved(fs.storage.set({ themeColors: { radius: preset.radius } }));
     });
     const onColor = async () => { const c = readThemeInputs(); $("radiusValue").textContent = String(c.radius); applyThemeColors(c); await saved(fs.storage.set({ themeColors: c })); };
     ["bgColor", "panelColor", "textColor", "accentColor"].forEach((id) => $(id).addEventListener("input", onColor));
-    $("radiusRange").addEventListener("input", onColor);
+    $("radiusRange").addEventListener("input", () => { radius = Number($("radiusRange").value); onColor(); });
     $("resetTheme").addEventListener("click", async () => {
       if (!(await saved(fs.storage.remove(["themeColors"])))) return;
       const preset = presetFor($("themeMode").value);
@@ -854,12 +971,15 @@
   }
 
   // ---- reset (tap-again confirm; no JS dialog dependency) ------------------
-  // First tap arms, second tap (within 3 s) confirms. The armed state is spoken
+  // First tap arms, second tap (within 3 s, but not within the first half second,
+  // which is the second half of a double tap) confirms. The armed state is spoken
   // through #resetNote (role=status) together with what the action removes, so the
   // label change on the button is not the only signal.
   const armedResets = new Set(); // disarm(): put a button back without announcing
+  const CONFIRM_GUARD_MS = 500;
+  const clockNow = () => (self.performance && self.performance.now ? self.performance.now() : Date.now());
   function armConfirm(btn, action, removes) {
-    let armed = false, timer, orig = "";
+    let armed = false, armedAt = 0, timer, orig = "";
     const disarm = () => { clearTimeout(timer); if (armed) { armed = false; btn.textContent = orig; } };
     armedResets.add(disarm);
     const note = $("resetNote");
@@ -872,11 +992,13 @@
         armedResets.forEach((d) => { if (d !== disarm) d(); });
         orig = btn.textContent;
         armed = true;
+        armedAt = clockNow();
         btn.textContent = tr("androidResetTapAgain", "Tap again to confirm");
         say(tr("androidResetArmed", "$1: this removes $2. Tap the button again within 3 seconds to confirm.", [orig, removes()]));
         timer = setTimeout(() => { armed = false; btn.textContent = orig; say(tr("androidResetCancelled", "$1 canceled. Nothing was changed.", [orig])); }, 3000);
         return;
       }
+      if (clockNow() - armedAt < CONFIRM_GUARD_MS) return;
       clearTimeout(timer); armed = false; btn.textContent = orig;
       await action();
     });
@@ -969,6 +1091,7 @@
   // change handler in start() calls them.
   let appCountDraw = () => {};
   let appListDraw = () => {};
+  let limitsDraw = () => {};
 
   // Mirrors the stored `appBlockingEnabled`, defaulting ON like AppBlockPolicy.
   // Held here rather than re-read inside refreshStatuses so renderAppBlocking
@@ -1235,6 +1358,7 @@
         setText(note, pending ? tr("passLimitPending", "Your looser limit takes effect at $1.", [timeOf(pending.effectiveAt)]) : "");
       }
     }
+    limitsDraw = () => showLimits().catch(() => {});
     await showLimits();
     LIMIT_KEYS.forEach((key) => {
       $(key).addEventListener("change", async () => {
@@ -1390,6 +1514,11 @@
       if (!value) { showFieldError($("backupImportError"), impPass, passphraseText("passphraseEmpty")); impPass.focus(); return; }
       clearField(impPass);
       pending.phase = "submitting";
+      clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(() => {
+        pending = null; closeImportDialog(); syncBackupButtons();
+        toast(nativeFailureText("bridge_error", "importSettings"), "error"); // after the close, which clears the dialog's own message
+      }, PENDING_FAILSAFE_MS);
       $("backupImportGo").disabled = true;
       const fail = (r) => { if (pending && pending.kind === "import" && pending.phase === "submitting") onPassphraseResult(r); };
       fs.importExport.importWithPassphrase(value).then((r) => {
@@ -1465,7 +1594,7 @@
 
     // Everything the poll refreshes, in one place, so the poll and the resume
     // path cannot drift apart.
-    const tick = () => { safe(renderStatus()); safe(renderStats()); safe(refreshPermissionStatuses()); };
+    const tick = () => { safe(renderStatus()); safe(renderStats()); safe(renderRecap()); safe(refreshPermissionStatuses()); };
 
     // ONE resume refresh, and it covers all three.
     //
@@ -1475,7 +1604,8 @@
     // paused while hidden, that would have been the difference between "nothing
     // is stale on resume" and "two thirds of the screen is". It is registered
     // here, unconditionally, rather than behind renderAppBlocking's early return.
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+    // Pass limits are re-read on resume only: a looser limit may have taken effect.
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { tick(); limitsDraw(); } });
 
     // A language change re-localizes the static markup by itself (i18n.js); this
     // redraws the text this file builds. It is fired by setLanguage, whichever
@@ -1486,6 +1616,7 @@
         renderRecipes();
         appCountDraw();
         appListDraw();
+        limitsDraw();
         refreshPermissionStatuses();
       });
     }
