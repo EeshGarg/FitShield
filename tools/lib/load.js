@@ -106,6 +106,15 @@ const KNOWN_REGIONS = new Set(["NA", "SA", "EU", "AS", "AF", "OC", "AN"]);
 // then is an explicit allowlist entry for that domain, not a looser rule.
 const REGISTRY_SUFFIX = /^(?:ac|co|com|edu|gov|net|org)\.[a-z]{2}$/;
 
+// Shared hosting platforms: every customer site sits under one of these, so an
+// entry equal to one would block unrelated sites. The engine lets a user add
+// them as custom sites; curated data may not list them.
+const HOSTING_SUFFIXES = new Set([
+  "github.io", "herokuapp.com", "blogspot.com", "wixsite.com", "myshopify.com",
+  "cloudfront.net", "amazonaws.com", "azurewebsites.net", "web.app",
+  "firebaseapp.com", "vercel.app", "netlify.app", "pages.dev", "workers.dev"
+]);
+
 // True for a clean apex domain: lowercase, no scheme/path/port/userinfo/wildcard/
 // whitespace, and accepted unchanged (in punycode form) by the engine's own
 // custom-domain parser, so a public suffix or a malformed host is refused by the
@@ -121,7 +130,7 @@ function isApexDomain(value) {
     return false;
   }
   const ascii = domainToASCII(domain);
-  return ascii !== "" && core.parseCustomDomain(domain).domain === ascii;
+  return ascii !== "" && !HOSTING_SUFFIXES.has(ascii) && core.parseCustomDomain(domain).domain === ascii;
 }
 
 // Country -> continent/region tag, used to flag entries whose `regions` are
@@ -155,10 +164,21 @@ const COUNTRY_REGION = {
   AU: "OC", NZ: "OC", FJ: "OC", PG: "OC"
 };
 
+// The hostname the engine sees for `value` (IDNs in punycode), or "" when it is
+// not a hostname, so "bücher.de" and "xn--bcher-kva.de" compare as one host in
+// the duplicate and alias checks.
+function canonicalHost(value) {
+  const domain = String(value || "").trim().toLowerCase();
+  if (!domain || /[\s/:?#@\\%*]/.test(domain)) {
+    return "";
+  }
+  return domainToASCII(domain);
+}
+
 module.exports = {
   ROOT, ENGINE_DIR, EXTENSION_DIR, BLOCKLISTS_DIR, DATA_DIR,
   LOCALES_DIR, CHANGELOG_DIR, ICONS_DIR, BRANDING_DIR,
   DATASET_FILES,
   readJson, loadDataset, loadDatasets, localeDirs, loadLocale, manifest, pkg, exists,
-  isApexDomain, ISO_COUNTRIES, KNOWN_REGIONS, COUNTRY_REGION
+  isApexDomain, canonicalHost, ISO_COUNTRIES, KNOWN_REGIONS, COUNTRY_REGION
 };

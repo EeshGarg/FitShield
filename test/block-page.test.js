@@ -1230,3 +1230,75 @@ test("Latin-script locales keep the Latin full stop", async () => {
   const sentence = doc.getById("brand").textContent;
   assert.ok(sentence.trim().endsWith("."), `ko rendered "${sentence}"`);
 });
+
+// ---------------------------------------------------------------------------
+// Favourites are one stored list shared by every open block page.
+//
+// The star used to write the whole list from the copy this page read when it
+// opened, so with two block pages open, starring one alternative in each left
+// only the second saved.
+// ---------------------------------------------------------------------------
+
+const pressFavorite = (doc) =>
+  Promise.all((doc.getById("favAlt")._listeners.click || []).map((fn) => fn({ preventDefault() {} })));
+
+async function openOnAlternative(bg) {
+  const doc = renderBlockPage(bg, "delivery-doordash-com");
+  assert.ok(await waitFor(() => doc.getById("altPanel") && doc.getById("altPanel").hidden === false));
+  return doc;
+}
+
+test("starring in two open block pages keeps both favourites", async () => {
+  const bg = loadBackground();
+  bg.store.askIntent = false;
+  await bg.context.queueRefreshBlockingState();
+
+  const first = await openOnAlternative(bg);
+  const second = await openOnAlternative(bg);
+
+  // Move the second page to a different alternative than the first.
+  const firstTitle = first.getById("altTitle").textContent;
+  for (let i = 0; i < 6 && second.getById("altTitle").textContent === firstTitle; i += 1) {
+    second.getById("anotherAlt").click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  assert.notEqual(second.getById("altTitle").textContent, firstTitle, "the pages need two different alternatives");
+
+  await pressFavorite(first);
+  await pressFavorite(second);
+
+  const saved = JSON.parse(JSON.stringify(bg.store.alternativeFavorites));
+  assert.equal(saved.length, 2, `both favourites must be kept, got ${JSON.stringify(saved)}`);
+  assert.equal(first.getById("favAlt").getAttribute("aria-pressed"), "true");
+  assert.equal(second.getById("favAlt").getAttribute("aria-pressed"), "true");
+});
+
+test("a block page does not put back a favourite removed after it opened", async () => {
+  const bg = loadBackground();
+  bg.store.askIntent = false;
+  bg.store.alternativeFavorites = ["kept-elsewhere", "removed-elsewhere"];
+  await bg.context.queueRefreshBlockingState();
+
+  const doc = await openOnAlternative(bg);
+
+  // Settings (or a backup restore) removes one while the page is open.
+  bg.store.alternativeFavorites = ["kept-elsewhere"];
+  await pressFavorite(doc);
+
+  const saved = JSON.parse(JSON.stringify(bg.store.alternativeFavorites));
+  assert.equal(saved.length, 2);
+  assert.equal(saved[0], "kept-elsewhere");
+  assert.ok(!saved.includes("removed-elsewhere"), "a stale copy must not resurrect it");
+});
+
+test("pressing the star twice on one page leaves the alternative unstarred", async () => {
+  const bg = loadBackground();
+  bg.store.askIntent = false;
+  await bg.context.queueRefreshBlockingState();
+  const doc = await openOnAlternative(bg);
+
+  await Promise.all([pressFavorite(doc), pressFavorite(doc)]);
+
+  assert.deepEqual(JSON.parse(JSON.stringify(bg.store.alternativeFavorites)), []);
+  assert.equal(doc.getById("favAlt").getAttribute("aria-pressed"), "false");
+});

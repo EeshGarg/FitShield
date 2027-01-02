@@ -345,12 +345,36 @@
       throw backupError("backupErrorNoSettings", "That backup contains no FitShield settings.");
     }
 
+    // Android 1.0 stored every value as JSON text ("false", "\"light\"") in a
+    // wrapped schema-1 file with no keyCount or valueFormat. Read as is, each
+    // has the wrong type and the restore wipes custom sites, stats and theme,
+    // so decode them as the Android importer does. Needs the backup marker.
+    const legacyAndroid =
+      wrapped &&
+      parsed._type === BACKUP_TYPE &&
+      parsed.valueFormat !== "typed" &&
+      !Object.prototype.hasOwnProperty.call(parsed, "keyCount") &&
+      (parsed.schema === undefined || safeNumber(parsed.schema) === 1);
+
     const cleaned = {};
     known.forEach((key) => {
-      cleaned[key] = scrub(settings[key]);
+      cleaned[key] = scrub(legacyAndroid ? decodeLegacyValue(settings[key]) : settings[key]);
     });
 
     return cleaned;
+  }
+
+  function decodeLegacyValue(value) {
+    if (typeof value !== "string") {
+      return value;
+    }
+
+    try {
+      return JSON.parse(value);
+    } catch (_error) {
+      // Not JSON text: a plain string the old exporter wrote as is.
+      return value;
+    }
   }
 
   /**
@@ -757,6 +781,16 @@
         out[key] = upgraded[key];
       }
     });
+
+    // 0.54 always showed the estimate; migrateV1toV2 keeps it on for a non-zero
+    // one. A file with caloriesAvoided: 0 says nothing, so only switch it on.
+    if (
+      !Object.prototype.hasOwnProperty.call(settings, "showEstimates") &&
+      Object.prototype.hasOwnProperty.call(settings, "caloriesAvoided") &&
+      normalized.showEstimates === true
+    ) {
+      out.showEstimates = true;
+    }
 
     // Custom alternatives are re-validated individually: a hostile entry is
     // dropped rather than allowed to reach the renderer, and duplicate ids are

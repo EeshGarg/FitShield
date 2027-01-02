@@ -400,10 +400,6 @@ function normalizeCustomDomain(value) {
   return record ? record.domain : null;
 }
 
-function getDisabledKeys(sites) {
-  return sites.filter((site) => site.enabled === false).map((site) => site.key);
-}
-
 function setNotice(message) {
   blocklistNotice.textContent = message;
 }
@@ -1156,6 +1152,10 @@ clearBlocklistSearchButton.addEventListener("click", () => {
 
 // Brand toggles rebuild the disabled list from STORAGE at click time and change
 // only this brand, so a brand disabled in another tab is not re-enabled.
+// Serialized so no switch is lost.
+let brandQueue = Promise.resolve();
+const queueBrandToggle = (...args) => (brandQueue = brandQueue.then(() => saveBrandToggle(...args)));
+
 async function saveBrandToggle(storageKey, siteKey, enabled) {
   let current;
   try {
@@ -1186,7 +1186,7 @@ deliveryList.addEventListener("change", async (event) => {
     return;
   }
 
-  await saveBrandToggle("disabledDeliverySiteKeys", input.dataset.key, input.checked);
+  await queueBrandToggle("disabledDeliverySiteKeys", input.dataset.key, input.checked);
 });
 
 fastFoodList.addEventListener("change", async (event) => {
@@ -1196,7 +1196,7 @@ fastFoodList.addEventListener("change", async (event) => {
     return;
   }
 
-  await saveBrandToggle("disabledFastFoodSiteKeys", input.dataset.key, input.checked);
+  await queueBrandToggle("disabledFastFoodSiteKeys", input.dataset.key, input.checked);
 });
 
 let addingCustomSite = false;
