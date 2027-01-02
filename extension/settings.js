@@ -70,9 +70,6 @@ const themeMatchesPreset = (theme, preset) => core.themeMatchesPreset(theme, pre
 const shouldUseResolvedPreset = (theme, mode) => core.shouldUseResolvedPreset(theme, mode);
 const resolveThemeMode = (mode) => core.resolveThemeMode(mode, !!(systemThemeQuery && systemThemeQuery.matches));
 
-// Color palettes for the theme mode selector. Radius and popup width
-// are layout settings, so they are preserved when switching modes.
-
 const bgColorInput = document.getElementById("bgColor");
 const panelColorInput = document.getElementById("panelColor");
 const borderColorInput = document.getElementById("borderColor");
@@ -204,6 +201,9 @@ function applyTheme(theme) {
   root.style.setProperty("--panel-radius", `${mergedTheme.radius}px`);
 }
 
+// Range inputs clamp what they are given: only a moved slider changes these.
+let layout = { radius: DEFAULT_THEME.radius, popupWidth: DEFAULT_THEME.popupWidth };
+
 function readThemeFromInputs() {
   return buildTheme({
     bg: bgColorInput.value,
@@ -212,12 +212,12 @@ function readThemeFromInputs() {
     text: textColorInput.value,
     muted: mutedColorInput.value,
     accent: accentColorInput.value,
-    radius: Number.parseInt(radiusRange.value, 10),
-    popupWidth: Number.parseInt(popupWidthRange.value, 10)
+    ...layout
   });
 }
 
 function populateInputs(theme) {
+  layout = { radius: theme.radius, popupWidth: theme.popupWidth };
   bgColorInput.value = theme.bg;
   panelColorInput.value = theme.panel;
   borderColorInput.value = theme.border;
@@ -229,10 +229,6 @@ function populateInputs(theme) {
   popupWidthRange.value = theme.popupWidth;
   setRangeDisplay(popupWidthRange, popupWidthValue, theme.popupWidth);
 }
-
-
-
-
 
 function buildThemeForMode(mode, baseTheme = {}) {
   const base = buildTheme(baseTheme);
@@ -293,15 +289,13 @@ function applyThemeMode(mode) {
 
 async function setThemeMode(mode) {
   const normalizedMode = normalizeThemeMode(mode);
-  const theme = buildThemeForMode(normalizedMode, {
-    radius: Number.parseInt(radiusRange.value, 10),
-    popupWidth: Number.parseInt(popupWidthRange.value, 10)
-  });
+  const theme = buildThemeForMode(normalizedMode, layout);
 
   populateInputs(theme);
   applyTheme(theme);
   applyThemeMode(normalizedMode);
-  await persistTheme(() => ({ theme, themeMode: normalizedMode }));
+  // Re-read: another tab may have changed the layout.
+  await persistTheme(async () => ({ theme: buildThemeForMode(normalizedMode, (await readStoredTheme()).theme), themeMode: normalizedMode }));
 }
 
 async function readStoredTheme() {
@@ -955,14 +949,12 @@ Object.entries({ bg: bgColorInput, panel: panelColorInput, border: borderColorIn
   input.addEventListener("input", () => saveTheme(field));
 });
 
-radiusRange.addEventListener("input", () => {
-  setRangeDisplay(radiusRange, radiusValue, radiusRange.value);
-  saveTheme("radius");
-});
-
-popupWidthRange.addEventListener("input", () => {
-  setRangeDisplay(popupWidthRange, popupWidthValue, popupWidthRange.value);
-  saveTheme("popupWidth");
+[[radiusRange, radiusValue, "radius"], [popupWidthRange, popupWidthValue, "popupWidth"]].forEach(([range, node, field]) => {
+  range.addEventListener("input", () => {
+    setRangeDisplay(range, node, range.value);
+    layout[field] = Number(range.value);
+    saveTheme(field);
+  });
 });
 
 themeModeButtons.forEach((button) => {
