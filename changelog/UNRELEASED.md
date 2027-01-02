@@ -31,10 +31,15 @@ fitshield.net website.
 - **The default Corner radius is 8 px.** It was 24 px in Settings and on the
   block page and 16 px in the popup. The **Corner radius** slider under **Theme**
   now starts at 8 instead of 12.
+- **Your saved Corner radius and Popup width are kept** when you change colors
+  or switch between light and dark. Only moving their sliders under **Theme**
+  changes them.
 
 ### Android app
 
 - **The app and the block screen use the same look** as the website.
+- **Your saved Corner radius is kept** when you change colors or switch between
+  light and dark. Only moving the **Corner radius** slider changes it.
 - **Backups with the new light theme import as the light preset**, so they
   keep the theme's mode instead of becoming a custom theme.
 - **The status bar and navigation bar follow the theme you chose in the app**,
