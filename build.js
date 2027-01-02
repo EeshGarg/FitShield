@@ -39,7 +39,7 @@
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
-const { packagedFiles } = require("./tools/lib/packaged-files");
+const { packagedFiles, lfBytes } = require("./tools/lib/packaged-files");
 
 const ROOT = __dirname;
 const EXTENSION_DIR = path.join(ROOT, "extension");
@@ -219,26 +219,17 @@ function packageCatalog(parsed) {
   return out;
 }
 
-// Committed blobs are LF (.gitattributes), but a Windows checkout made before
-// that rule still has CRLF working files, which would make its zips differ from
-// CI's for the same commit. JSON is re-serialised below; other text is converted
-// here. Images are never touched: a PNG signature contains CRLF. latin1 maps
-// every byte to itself, so nothing but the CR of a CRLF pair changes.
-const TEXT_FILE = /\.(js|html|css|md|txt|svg)$/;
-const hasCrlf = (file) => fs.readFileSync(file).includes("\r\n");
-
 /** Returns true if the file's line endings were converted. */
 function stageFile(src, target) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
 
-  if (TEXT_FILE.test(src) && hasCrlf(src)) {
-    fs.writeFileSync(target, fs.readFileSync(src, "latin1").replace(/\r\n/g, "\n"), "latin1");
-    return true;
-  }
-
+  // JSON is re-serialised below. Other text is converted to LF, so a CRLF
+  // checkout builds the same zips as CI (see lfBytes).
   if (!src.endsWith(".json")) {
-    fs.copyFileSync(src, target);
-    return false;
+    const { bytes, converted } = lfBytes(src);
+    if (converted) fs.writeFileSync(target, bytes);
+    else fs.copyFileSync(src, target);
+    return converted;
   }
 
   const text = fs.readFileSync(src, "utf8");
@@ -256,7 +247,7 @@ function stageFile(src, target) {
 /** Returns how many source files had CRLF line endings converted to LF. */
 function copyInto(stageDir) {
   // bundleEngine converts the engine modules itself; count them here.
-  let converted = ENGINE_MODULES.filter((name) => hasCrlf(path.join(ENGINE_DIR, name))).length;
+  let converted = ENGINE_MODULES.filter((name) => lfBytes(path.join(ENGINE_DIR, name)).converted).length;
   fs.mkdirSync(stageDir, { recursive: true });
 
   for (const [src, dest] of FILES) {

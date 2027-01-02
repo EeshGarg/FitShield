@@ -94,3 +94,74 @@ test("a CRLF checkout packages the same bytes as an LF checkout, and says so", (
   const engineModules = build.ENGINE_MODULES.length;
   assert.match(crlf.warnings[0], new RegExp(`\\b${converted.length + engineModules} `));
 });
+
+// ---- Android ----------------------------------------------------------------
+// The APK takes the copied web bundle from bundleWeb and everything else under
+// assets/ straight from the working tree.
+
+function copyRepoForAndroid(t) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "fitshield-eol-android-"));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  for (const input of ["tools", "extension", "data", "FS Engine", "android", "build.js"]) {
+    fs.cpSync(path.join(ROOT, input), path.join(tmp, input), {
+      recursive: true,
+      filter: (source) => !["build", ".gradle", ".idea", ".toolchain"].includes(path.basename(source))
+    });
+  }
+  setLineEndings(path.join(tmp, "extension"), "\n");
+  setLineEndings(path.join(tmp, "data"), "\n");
+  setLineEndings(path.join(tmp, "android"), "\n");
+  const assets = path.join(tmp, "android", "app", "src", "main", "assets");
+  return { tmp, assets, web: path.join(assets, "web") };
+}
+
+test("bundleWeb writes LF from CRLF sources, and the drift check compares what it writes", (t) => {
+  const { tmp, web } = copyRepoForAndroid(t);
+  t.mock.method(console, "log", () => {});
+  const { bundleWeb } = require(path.join(tmp, "tools", "lib", "android-web.js"));
+  const audit = require(path.join(tmp, "tools", "android-audit.js"));
+  const driftErrors = () => audit.sync().errors.filter((message) => /drifted/.test(message));
+
+  bundleWeb({ root: tmp, webDir: web });
+  const expected = new Map(walk(web).map((f) => [f, fs.readFileSync(f)]));
+
+  setLineEndings(path.join(tmp, "extension"), "\r\n");
+  setLineEndings(path.join(tmp, "data"), "\r\n");
+  assert.deepEqual(driftErrors(), [], "CRLF sources with an LF bundle are not drift");
+
+  bundleWeb({ root: tmp, webDir: web });
+  const differing = [...expected.keys()].filter((f) => !fs.readFileSync(f).equals(expected.get(f)));
+  assert.deepEqual(differing.map((f) => path.relative(web, f)), [], "bundle differs between LF and CRLF sources");
+
+  // A copy left with CRLF would ship as CRLF, even though its source matches it.
+  for (const name of ["ambient.js", path.join("_locales", "en", "messages.json")]) {
+    const file = path.join(web, name);
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/\n/g, "\r\n") + "\r\n");
+    fs.writeFileSync(
+      path.join(tmp, "extension", name),
+      fs.readFileSync(file)
+    );
+  }
+  const errors = driftErrors().join("\n");
+  assert.match(errors, /ambient\.js drifted/);
+  assert.match(errors, /_locales drifted from canonical in 1 file/);
+});
+
+test("android-audit refuses a hand-written WebView file with CRLF endings", (t) => {
+  const { tmp, assets, web } = copyRepoForAndroid(t);
+  const audit = require(path.join(tmp, "tools", "android-audit.js"));
+  const crlfErrors = () => audit.sync().errors.filter((message) => /CRLF/.test(message));
+
+  assert.deepEqual(crlfErrors(), [], "an LF tree passes; the PNG icon is not text");
+
+  const handWritten = ["index.html", "app.js", "fitshield.css", "block.html", "block.js", "theme.js"];
+  for (const name of handWritten) {
+    const file = path.join(web, name);
+    const original = fs.readFileSync(file, "utf8");
+    fs.writeFileSync(file, original.replace(/\n/g, "\r\n"));
+    const errors = crlfErrors();
+    assert.equal(errors.length, 1, `${name}: expected one CRLF error, got ${errors.length}`);
+    assert.ok(errors[0].includes(path.relative(assets, file).split(path.sep).join("/")), errors[0]);
+    fs.writeFileSync(file, original);
+  }
+});

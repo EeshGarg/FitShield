@@ -23,7 +23,7 @@ const fs = require("fs");
 const path = require("path");
 const { Reporter, runCli } = require("./lib/report");
 const load = require("./lib/load");
-const { packagedFiles, isLeftover } = require("./lib/packaged-files");
+const { packagedFiles, isLeftover, lfBytes } = require("./lib/packaged-files");
 const genPackages = require("./generate-android-packages");
 const { WEB_COPIES, WEB_DIR_COPIES, WEB_DIR } = require("./lib/android-web");
 
@@ -162,7 +162,7 @@ function androidAudit() {
     const bundled = path.join(webDir, dest);
     if (!fs.existsSync(bundled)) {
       reporter.fail(`web bundle missing ${dest} (run npm run build:android)`);
-    } else if (!fs.readFileSync(canonical).equals(fs.readFileSync(bundled))) {
+    } else if (!matchesCanonical(canonical, bundled)) {
       reporter.fail(`web bundle ${dest} drifted from canonical (run npm run build:android)`);
     }
   });
@@ -193,6 +193,27 @@ function androidAudit() {
     reporter.note(`reused web assets: ${WEB_COPIES.length} copied file(s) + ${load.localeDirs().length} locales (copied from canonical, no fork)`);
   }
 
+  // Gradle packages assets/ straight from the working tree, so a CRLF file there
+  // would ship as CRLF and the APK would differ from one built from the commit.
+  // The copied files are covered by the drift checks above; this also covers
+  // the hand-written ones, which nothing rewrites.
+  const assetsDir = path.dirname(webDir);
+  const crlf = fs.existsSync(assetsDir)
+    ? fs.readdirSync(assetsDir, { withFileTypes: true, recursive: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => path.join(entry.parentPath || entry.path, entry.name))
+      .filter((file) => lfBytes(file).converted)
+      .map((file) => path.relative(assetsDir, file).split(path.sep).join("/"))
+      .sort()
+    : [];
+  if (crlf.length > 0) {
+    reporter.fail(
+      `${crlf.length} file(s) under android/app/src/main/assets have CRLF line endings and would ship that way: ` +
+        `${crlf.slice(0, 10).join(", ")}${crlf.length > 10 ? ", …" : ""}. Save them with LF endings ` +
+        "(npm run build:android rewrites the copied ones)."
+    );
+  }
+
   // 3b-ii. Every locale key the Android UI asks for must be a key that EXISTS.
   //
   // `tools/locale-prune.js` already scans this directory — but only in the other
@@ -218,8 +239,7 @@ function androidAudit() {
     .forEach((name) => {
       const raw = fs.readFileSync(path.join(webDir, name), "utf8");
       // Comments name retired keys while explaining why they are retired, so
-      // they are stripped first. The line pattern carries no end anchor because
-      // these files use CRLF and "." stops at the carriage return.
+      // they are stripped first.
       const source = (name.endsWith(".html") ? raw.replace(/<!--[\s\S]*?-->/g, " ") : raw)
         .replace(/\/\*[\s\S]*?\*\//g, " ")
         .replace(/\/\/[^\r\n]*/g, " ");
@@ -478,6 +498,12 @@ function kotlinSources() {
   return out;
 }
 
+// A bundled copy must be what bundleWeb writes: the canonical file with LF
+// endings. So a CRLF source is not drift, and a CRLF copy is.
+function matchesCanonical(canonical, bundled) {
+  return lfBytes(canonical).bytes.equals(fs.readFileSync(bundled));
+}
+
 // Compare a canonical dir against a bundled copy, filtered as bundleWeb filters
 // it. Returns the count of differing, missing and extra files, or null if the
 // bundled dir is absent entirely. Throws on a stray file in the canonical dir.
@@ -491,7 +517,7 @@ function compareTree(canonicalDir, bundledDir, type) {
     const rel = path.relative(canonicalDir, file);
     const bundled = path.join(bundledDir, rel);
     expected.add(rel);
-    if (!fs.existsSync(bundled) || !fs.readFileSync(file).equals(fs.readFileSync(bundled))) {
+    if (!fs.existsSync(bundled) || !matchesCanonical(file, bundled)) {
       diffs += 1;
     }
   }

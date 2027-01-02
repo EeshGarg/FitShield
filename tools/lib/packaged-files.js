@@ -48,4 +48,19 @@ function packagedFiles(src, type, label = path.basename(src)) {
   return files;
 }
 
-module.exports = { packagedFiles, isLeftover };
+// Committed blobs are LF (.gitattributes), but a Windows checkout made before
+// that rule still has CRLF working files, which must not reach a package.
+// Images are never touched: a PNG signature contains CRLF.
+const TEXT_FILE = /\.(js|json|html|css|md|txt|svg|xml)$/;
+
+/**
+ * The bytes to package for `file`, and whether CRLF was converted to LF to get
+ * them. latin1 maps every byte to itself, so only the CR of a CRLF pair goes.
+ */
+function lfBytes(file) {
+  const bytes = fs.readFileSync(file);
+  if (!TEXT_FILE.test(file) || !bytes.includes("\r\n")) return { bytes, converted: false };
+  return { bytes: Buffer.from(bytes.toString("latin1").replace(/\r\n/g, "\n"), "latin1"), converted: true };
+}
+
+module.exports = { packagedFiles, isLeftover, lfBytes };
