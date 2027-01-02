@@ -2649,6 +2649,10 @@
     "message": "That is a whole domain ending like “.com”, which would block far too much. Enter a specific site such as example.com.",
     "description": "Shown in Settings and the popup when an added custom site is only a public suffix such as com or co.uk."
   },
+  "androidAppCategoryOff": {
+    "message": "Category off",
+    "description": "Android: state of an app in the per-app list when its whole category is switched off, so it is not blocked."
+  },
   "customSiteTooBroad": {
     "message": "Too broad, not blocked. This is a whole domain ending; remove it and add a specific site.",
     "description": "Settings custom-site row, for a saved entry that is a public suffix such as co.uk, which is kept but not blocked."

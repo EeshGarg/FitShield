@@ -622,6 +622,16 @@
       ],
       (value) => {
         const preset = core.schedulePresetValues(value);
+
+        // "Always" is a mode, not a list of windows. An always-on schedule keeps
+        // the windows it had (a fresh install is seeded with 18:00-23:00, and
+        // the worker writes a legacy window back after Always is picked), so
+        // comparing windows left the chip unpressed in exactly the state it
+        // names, while the status line said "on all the time".
+        if (preset.mode === "always") {
+          return current.mode === "always";
+        }
+
         return JSON.stringify(core.normalizeSchedule(preset).windows) === JSON.stringify(current.windows) &&
           preset.mode === current.mode;
       },
@@ -1210,8 +1220,15 @@
     { value: "suggest-alternative", labelKey: "reportSuggestAlternative" }
   ];
 
-  // The settings page does not load the alternatives catalog (it has no need
-  // to), so this is best-effort and never a hard dependency.
+  // The version of the alternatives catalog: what ties a "broken alternative" or
+  // "bad instructions" report to the data it was about. Best-effort and never a
+  // hard dependency.
+  //
+  // Settings did not load recipes.js, and nothing here ever asked it to load the
+  // catalog, so every report copied from Settings said "Catalog version: not
+  // loaded". settings.html now loads recipes.js, and wireReport asks it for the
+  // packaged catalog once (a file inside the extension, the same read the block
+  // page makes) and re-renders the report when it arrives.
   function catalogVersion() {
     try {
       const catalog = typeof FitShieldRecipes !== "undefined" ? FitShieldRecipes.getCatalog() : null;
@@ -1343,6 +1360,10 @@
     // FitShield never transmits anything.
 
     renderReport();
+
+    if (typeof FitShieldRecipes !== "undefined" && typeof FitShieldRecipes.loadCatalog === "function") {
+      FitShieldRecipes.loadCatalog().then(renderReport, () => {});
+    }
   }
 
   // ---------------------------------------------------------------------------

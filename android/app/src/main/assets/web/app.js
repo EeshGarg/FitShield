@@ -1100,6 +1100,11 @@
   // drawn from storage.
   let appBlockingOn = true;
 
+  // App-grouping categories the user has switched off (`delivery`, `coffee`, …).
+  // An app in one of them is not blocked whatever its own row says, because
+  // AppBlockPolicy checks the category first, so the per-app list reads it too.
+  const appCategoryOff = new Set();
+
   // ---- native app blocking (Android AccessibilityService) ------------------
   // Whether the restricted-settings help applies to this install: Android 13+
   // (SDK 33) and not installed from Google Play. Neither value changes while
@@ -1306,13 +1311,16 @@
     // The master switch is the dashboard toggle (fs.blocking), not a second
     // control here. Defaults ON when absent, matching AppBlockPolicy.isEnabled.
     let s = {};
-    try { s = await fs.storage.get(["appUnlockMinutes", ...Object.values(CATS)]); } catch (e) { /* defaults apply; the pills stay usable */ }
+    try { s = await fs.storage.get(["appUnlockMinutes", "passDurationMinutes", ...Object.values(CATS)]); } catch (e) { /* defaults apply; the pills stay usable */ }
     // Decided like AppBlockPolicy.bool(def=true): ON unless clearly "false".
     const catFlags = {};
     Object.values(CATS).forEach((k) => { catFlags[k] = true; });
     let catOn = {};
     try { catOn = await fs.blocking.flags(catFlags); } catch (e) { /* all ON, like an absent key */ }
     try { appBlockingOn = await fs.blocking.isEnabled(); } catch (e) { /* keep the last known state */ }
+
+    appCategoryOff.clear();
+    Object.keys(CATS).forEach((cat) => { if (s[CATS[cat]] === false) appCategoryOff.add(cat); });
 
     document.querySelectorAll("#appBlockPanel .pill[data-cat]").forEach((pill) => {
       const key = CATS[pill.dataset.cat];
@@ -1327,7 +1335,10 @@
           // Not stored: show the real state, not the one that was tapped.
           pill.classList.toggle("on", !next);
           pill.setAttribute("aria-pressed", String(!next));
+          return;
         }
+        if (next) appCategoryOff.delete(pill.dataset.cat); else appCategoryOff.add(pill.dataset.cat);
+        appListDraw();
       });
     });
 
@@ -1369,7 +1380,14 @@
       });
     });
 
-    $("appUnlockMinutes").value = Number(s.appUnlockMinutes) || 5;
+    // AppBlockPolicy.unlockMinutes falls back to passDurationMinutes when
+    // appUnlockMinutes is absent (an extension backup restored on the phone), so
+    // show the number "Open anyway" will actually grant.
+    $("appUnlockMinutes").value = clampLimit(
+      "appUnlockMinutes",
+      s.appUnlockMinutes !== undefined ? s.appUnlockMinutes : s.passDurationMinutes,
+      5
+    );
     $("appUnlockMinutes").addEventListener("change", async () => {
       // Show what is stored, not what was typed.
       $("appUnlockMinutes").value = String(clampLimit("appUnlockMinutes", $("appUnlockMinutes").value, 5));
@@ -1396,6 +1414,9 @@
     let storedAllow;
     try { storedAllow = (await fs.storage.get(["appAllowBrands"])).appAllowBrands; } catch (e) { failed = true; }
     let allowed = new Set(Array.isArray(storedAllow) ? storedAllow : []);
+    // Allowed apps first, pinned as the panel opened so a row does not jump on tap:
+    // past the 60-row cap an allowed app was hidden unless searched for.
+    const pinned = new Set(allowed);
     function draw() {
       const q = (search.value || "").trim().toLowerCase();
       list.replaceChildren();
@@ -1412,13 +1433,20 @@
       const matches = apps.filter((a) => !q || String(a.displayName).toLowerCase().includes(q) || String(a.brandId).includes(q));
       if (!matches.length) { list.appendChild(el("li", "item muted", apps.length ? tr("androidNoMatches", "No matches") : tr("androidNoAppsMapped", "No apps mapped yet."))); return; }
       const SHOWN = 60;
-      matches.slice(0, SHOWN).forEach((a) => {
+      [...matches.filter((a) => pinned.has(a.brandId)), ...matches.filter((a) => !pinned.has(a.brandId))].slice(0, SHOWN).forEach((a) => {
         const row = el("li", "item");
         row.append(el("span", null, a.displayName));
-        const on = !allowed.has(a.brandId);   // "on" = blocked
-        const stateText = on ? tr("androidBlocked", "Blocked") : tr("androidAllowed", "Allowed");
+        // "on" = blocked. A switched-off category wins over the app's own row,
+        // exactly as in AppBlockPolicy; the row used to say "Blocked" for an app
+        // that opened with no pause at all.
+        const categoryOff = appCategoryOff.has(a.category);
+        const on = !categoryOff && !allowed.has(a.brandId);
+        const stateText = categoryOff
+          ? tr("androidAppCategoryOff", "Category off")
+          : on ? tr("androidBlocked", "Blocked") : tr("androidAllowed", "Allowed");
         const pill = el("button", on ? "pill on" : "pill", stateText);
         pill.dataset.brand = a.brandId;
+        pill.disabled = categoryOff;
         pill.setAttribute("aria-pressed", String(on));
         pill.setAttribute("aria-label", tr("androidLabelColon", "$1: $2", [a.displayName, stateText]));
         pill.addEventListener("click", async () => {
