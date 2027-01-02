@@ -870,12 +870,16 @@
   // Color math + application live in the shared theme.js (FitShieldTheme), used
   // by both this dashboard and the block screen.
   const { presetFor, resolveColors, watchSystem, applyThemeColors } = self.FitShieldTheme;
+  // The slider clamps what it is given, so the radius is held here and only a
+  // moved slider changes it.
+  let radius = 16;
   function populateThemeInputs(c) {
+    radius = c.radius;
     $("bgColor").value = c.bg; $("panelColor").value = c.panel; $("textColor").value = c.text; $("accentColor").value = c.accent;
     $("radiusRange").value = c.radius; $("radiusValue").textContent = String(c.radius);
   }
   function readThemeInputs() {
-    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius: Number($("radiusRange").value) || 16 };
+    return { bg: $("bgColor").value, panel: $("panelColor").value, text: $("textColor").value, accent: $("accentColor").value, radius };
   }
   async function renderTheme() {
     const mode = await fs.theme.getMode();
@@ -902,7 +906,7 @@
       if (!(await saved(fs.theme.setMode(m)))) { $("themeMode").value = savedMode; return; }
       savedMode = m;
       const preset = presetFor(m);
-      preset.radius = Number($("radiusRange").value) || preset.radius; // keep chosen radius across light/dark
+      preset.radius = radius; // keep chosen radius across light/dark
       document.documentElement.setAttribute("data-theme", m);
       populateThemeInputs(preset);
       applyThemeColors(preset);
@@ -914,7 +918,7 @@
     });
     const onColor = async () => { const c = readThemeInputs(); $("radiusValue").textContent = String(c.radius); applyThemeColors(c); await saved(fs.storage.set({ themeColors: c })); };
     ["bgColor", "panelColor", "textColor", "accentColor"].forEach((id) => $(id).addEventListener("input", onColor));
-    $("radiusRange").addEventListener("input", onColor);
+    $("radiusRange").addEventListener("input", () => { radius = Number($("radiusRange").value); onColor(); });
     $("resetTheme").addEventListener("click", async () => {
       if (!(await saved(fs.storage.remove(["themeColors"])))) return;
       const preset = presetFor($("themeMode").value);

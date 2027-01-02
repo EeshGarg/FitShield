@@ -95,9 +95,10 @@ async function writeSettings(settings) {
 
 async function setTheme(mode) {
   const preset = THEME_PRESETS[resolveMode(mode)];
-  const theme = { ...preset, radius: 8, popupWidth: 516 };
-
   try {
+    // Picking colours keeps a stored corner radius and popup width.
+    const stored = (await chrome.storage.local.get(["theme"])).theme || {};
+    const theme = { ...preset, radius: stored.radius ?? 8, popupWidth: stored.popupWidth ?? 516 };
     await writeSettings({ theme, themeMode: mode });
   } catch (error) {
     console.error("Failed to save the theme:", error);
