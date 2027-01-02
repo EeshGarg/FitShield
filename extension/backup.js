@@ -345,15 +345,10 @@
       throw backupError("backupErrorNoSettings", "That backup contains no FitShield settings.");
     }
 
-    // Android 1.0 wrote every stored value as its JSON text: "false",
-    // "[\"pizza.example.com\"]", "\"light\"". Its files are wrapped, carry
-    // schema 1, and have neither keyCount nor valueFormat; every extension
-    // export and every later Android export has keyCount. Read naively, each of
-    // those strings has the wrong type, normalizeImported replaces it with the
-    // default, and the restore wipes custom sites, stats, theme and the
-    // schedule while reporting success. Decode them the way the Android
-    // importer does: a string that is JSON text is the value it encodes. The
-    // marker is required, so a bare or hand-wrapped map is never decoded.
+    // Android 1.0 stored every value as JSON text ("false", "\"light\"") in a
+    // wrapped schema-1 file with no keyCount or valueFormat. Read as is, each
+    // has the wrong type and the restore wipes custom sites, stats and theme,
+    // so decode them as the Android importer does. Needs the backup marker.
     const legacyAndroid =
       wrapped &&
       parsed._type === BACKUP_TYPE &&
@@ -787,12 +782,8 @@
       }
     });
 
-    // 0.54 always showed the calorie estimate, and migrateV1toV2 keeps the
-    // panel on for a profile with a non-zero one. That is a derived key too,
-    // but only when the migration set it: a file carrying caloriesAvoided: 0
-    // says nothing about the panel and must not switch it off. Without this a
-    // restored 0.54 backup hid the panel the same profile shows when upgraded
-    // in place.
+    // 0.54 always showed the estimate; migrateV1toV2 keeps it on for a non-zero
+    // one. A file with caloriesAvoided: 0 says nothing, so only switch it on.
     if (
       !Object.prototype.hasOwnProperty.call(settings, "showEstimates") &&
       Object.prototype.hasOwnProperty.call(settings, "caloriesAvoided") &&

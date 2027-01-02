@@ -1152,7 +1152,7 @@ clearBlocklistSearchButton.addEventListener("click", () => {
 
 // Brand toggles rebuild the disabled list from STORAGE at click time and change
 // only this brand, so a brand disabled in another tab is not re-enabled.
-// One at a time: two quick switches would lose one.
+// Serialized so no switch is lost.
 let brandQueue = Promise.resolve();
 const queueBrandToggle = (...args) => (brandQueue = brandQueue.then(() => saveBrandToggle(...args)));
 
