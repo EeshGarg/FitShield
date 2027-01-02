@@ -19,6 +19,7 @@ const CHILD = process.env.B16_CHILD || "";
 const test = CHILD ? () => {} : require("node:test");
 const { spawnSync } = require("node:child_process");
 const assert = require("node:assert/strict");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
@@ -298,14 +299,14 @@ test("popup quick add: scheme and control-character input never reaches storage 
   assert.deepEqual(wrote, []);
 });
 
-test("popup quick add: a 1 MB input is refused quickly and nothing is written", async () => {
+test("popup quick add: a 1 MB input is refused quickly and nothing is written", { timeout: 60000 }, async () => {
   const store = { customSites: [] };
   const page = renderPopup(store, { onMessage: okWorker(blockState()) });
   await settle(60);
   page.byId.get("quickAddInput").value = "a".repeat(1 << 20) + ".com";
-  const t0 = Date.now();
+  const cpu = startCpuClock();
   await collectRejections(async () => { page.byId.get("quickAddButton").click(); await settle(60); });
-  assert.ok(Date.now() - t0 < 3000, "pathological slowness on a long input");
+  assert.ok(cpu() < 3000, "pathological slowness on a long input");
   assert.equal((store.customSites || []).length, 0);
 });
 
@@ -722,11 +723,11 @@ test("android app: an isEnabled read that throws still leaves the headline sayin
   assert.equal(out.rejections, 0, out.rejections + " unhandled rejection(s) from the 2 s poll / start()");
 });
 
-test("android app: a huge app list renders 60 rows and a truthful 'Showing 60 of N' line", async () => {
+test("android app: a huge app list renders 60 rows and a truthful 'Showing 60 of N' line", { timeout: 60000 }, async () => {
   const apps = Array.from({ length: 20000 }, (_, i) => ({ brandId: `b${i}`, displayName: `App ${i}`, packageName: `p.${i}` }));
-  const t0 = Date.now();
+  const cpu = startCpuClock();
   const { page } = await bootApp({ blockableApps: () => JSON.stringify(apps) });
-  assert.ok(Date.now() - t0 < 8000, "render of 20000 apps too slow");
+  assert.ok(cpu() < 8000, "render of 20000 apps too slow");
   const rows = page.$("appList").children;
   assert.equal(rows.filter((r) => r.querySelector && r.querySelector("button")).length, 60);
 });

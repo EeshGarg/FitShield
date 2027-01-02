@@ -56,7 +56,9 @@ test("call sites exist in BlockActivity (service launches it) and StatsStore", (
 });
 
 test("day keys come from the device zone and no network or permission is added", () => {
-  assert.match(rules, /LocalDate\.ofInstant\(Instant\.ofEpochMilli\(epochMs\), zone\)/);
+  // LocalDate.ofInstant is API 34 and minSdk is 26, so it threw NoSuchMethodError
+  // on Android 8-13. atZone().toLocalDate() gives the same day and is API 26.
+  assert.match(rules, /Instant\.ofEpochMilli\(epochMs\)\.atZone\(zone\)\.toLocalDate\(\)\.toString\(\)/);
   assert.match(read(java + "StatsStore.kt"), /ZoneId\.systemDefault\(\)/);
   assert.doesNotMatch(rules, /import android\./);
 });

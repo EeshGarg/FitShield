@@ -148,13 +148,14 @@ const NOT_USER_DATA = {
   passLimitEnforced: "derived enforcement flag",
   passLimitPending: "derived pending limit change",
   blockPageToken: "per-install anti-spoof token for the block page URL",
+  hiddenPasses: "storage.session only: ids of ended or refused passes",
   repeatWindowMinutes: "retired default; now a named engine constant, never read from storage"
 };
 
 function persistedKeys() {
   const keys = new Set(Object.keys(core.defaultState ? core.defaultState() : {}));
   const bg = fs.readFileSync(path.join(__dirname, "../extension/background.js"), "utf8");
-  for (const m of bg.matchAll(/(?:storage\.local\.set|(?<!function\s)storageSet)\(\s*\{\s*(\w+)\s*[:,}]/g)) keys.add(m[1]);
+  for (const m of bg.matchAll(/(?:storage\.local\.set|(?<!function\s)(?:storageSet|writeSettings|saveSettings))\(\s*\{\s*(\w+)\s*[:,}]/g)) keys.add(m[1]);
   for (const m of bg.matchAll(/const (\w+_KEY) = "(\w+)"/g)) keys.add(m[2]);
   return [...keys];
 }
@@ -170,10 +171,10 @@ const DYNAMIC_WRITE_ALLOWLIST = {
   "background.js:set": "assembled from literal key writes in the same function",
   "backup.js:toWrite": "built only from DURABLE_KEYS (the backup allowlist)",
   "browser-shim.js:obj": "generic pass-through shim",
-  "popup.js:partialState": "UI preference partial, keys classified via DURABLE_KEYS",
+  "popup.js:settings": "direct write when no worker answers; keys come from the writeSettings callers",
   "preferences.js:partial": "UI preference partial, keys classified via DURABLE_KEYS",
-  "settings.js:partial": "settings partial, keys classified via DURABLE_KEYS",
-  "settings.js:partialState": "settings partial, keys classified via DURABLE_KEYS"
+  "settings.js:settings": "direct write when no worker answers; keys come from the writeSettings callers",
+  "welcome.js:settings": "direct write when no worker answers; keys come from the writeSettings callers"
 };
 
 function dynamicWriteSites() {

@@ -94,15 +94,19 @@ test("import: malformed / hostile files are rejected with an actionable error", 
   }
 });
 
-test("import: wrong-typed values fall back to defaults instead of reaching storage", () => {
-  const out = rt({ settings: { enabled: "yes", timerSeconds: "abc", schedule: 5, customSites: "x", enabledCountries: {}, stats: [], pantry: 7, customAlternatives: [null, 1, "a"] } });
-  assert.equal(typeof out.enabled, "boolean");
-  assert.ok(Number.isFinite(out.timerSeconds));
-  assert.ok(Array.isArray(out.customSites) && out.customSites.length === 0);
-  assert.ok(Array.isArray(out.enabledCountries));
-  assert.ok(out.stats && out.stats.totals);
-  assert.deepEqual(out.customAlternatives, []);
-  assert.ok(out.schedule && Array.isArray(out.schedule.windows));
+test("import: wrong-typed values are left out and reported, and never reach storage", async () => {
+  const settings = { enabled: "yes", timerSeconds: "abc", schedule: 5, customSites: "x", enabledCountries: {}, stats: [], pantry: 7, customAlternatives: [null, 1, "a"] };
+  const out = rt({ settings });
+  assert.deepEqual(Object.keys(out), [core.SCHEMA_KEY]);
+  assert.deepEqual(backup.notCarried(out).sort(), Object.keys(settings).sort());
+
+  const initial = {
+    schemaVersion: core.SCHEMA_VERSION, enabled: false, timerSeconds: 77,
+    customSites: [{ domain: "keep.example", enabled: true }], enabledCountries: ["us"]
+  };
+  const store = fakeChrome(initial);
+  await backup.importFromText(JSON.stringify({ settings }));
+  assert.deepEqual(store, initial);
 });
 
 test("import: invalid schedule windows are dropped, valid ones kept", () => {

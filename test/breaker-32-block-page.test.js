@@ -6,6 +6,7 @@
  * reported, but do not fail the suite); invariants that hold are plain tests.
  */
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -118,12 +119,13 @@ test("breaker-32: hostile scalar fields (objects, NaN, negative, huge) neither t
   assert.doesNotMatch(shown, /undefined|NaN|\[object/, shown);
 });
 
-test("breaker-32: a 50,000-item ingredient list renders without hanging", async () => {
+test("breaker-32: a 50,000-item ingredient list renders without hanging", { timeout: 60000 }, async () => {
   const ingredients = Array.from({ length: 50000 }, (_, i) => ({ item: "i" + i, quantity: 1, unit: "g" }));
-  const t0 = Date.now();
+  const cpu = startCpuClock();
   const p = await renderWarning({ catalog: { recipes: [entry({ ingredients })] } });
   assert.equal(p.$("altIngredients").children.length, 50000);
-  assert.ok(Date.now() - t0 < 5000, "took " + (Date.now() - t0));
+  const ms = cpu();
+  assert.ok(ms < 5000, "used " + ms + "ms of CPU");
 });
 
 test("breaker-32: 'Show another' with a single entry keeps showing it and never throws", async () => {

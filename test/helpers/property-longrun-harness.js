@@ -547,6 +547,8 @@ async function simulate(rng, options) {
         const rules = rulesNow();
         bg = boot({ ...bg.store }, { rules, alarms: {} }, tabsArray());
         bg.listeners.startup();
+        // A restart closes every tab, so the worker drops every tab-bound pass.
+        passes = passes.filter((p) => !Number.isInteger(p.tabId));
         await settle(bg);
         dirty = false;
         break;

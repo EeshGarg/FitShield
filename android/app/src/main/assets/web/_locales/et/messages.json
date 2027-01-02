@@ -30,7 +30,7 @@
     "message": "Taimeri kestus"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Jätka appears."
+    "message": "Reguleerige loendurit, mis kulub enne nupu Jätka ilmumist."
   },
   "customSecondsLabel": {
     "message": "Kohandatud sekundid"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Eemalda $1 kiirpääsust"
+  },
+  "quickAccessLimitReached": {
+    "message": "Blokeering on sees, kuid kiirjuurdepääsus on juba $1 otseteed, seega seda ei kinnitatud. Ruumi tegemiseks eemaldage mõni otsetee."
   },
   "themeHeading": {
     "message": "Teema"
@@ -602,11 +605,23 @@
   "catLabelVenueOrdering": {
     "message": "Tellimine kohapeal"
   },
+  "importExpired": {
+    "message": "Fail ei ole enam avatud. Taastamiseks valige see uuesti."
+  },
+  "exportExpired": {
+    "message": "FitShield taaskäivitus enne, kui krüptitud varukoopiat jõuti salvestada, seega ei kirjutatud midagi. Eksportige uuesti."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 lisati ja Kohandatud saidid lülitati sisse, et see blokeeritaks."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 lisati, kuid valikut „Kohandatud saidid“ ei õnnestunud sisse lülitada, seega seda veel ei blokeerita."
+  },
   "customSiteSaveFailed": {
     "message": "Seda saiti ei õnnestunud salvestada. Teie blokeerimisloendit ei muudetud."
+  },
+  "saveNotConfirmed": {
+    "message": "Seda muudatust ei kinnitatud. Enne uuesti proovimist kontrollige oma loendit."
   },
   "customSitesLimitReached": {
     "message": "Olete jõudnud kohandatud saitide piirmäärani ($1). Eemaldage üks, et lisada uus."
@@ -841,5 +856,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Ajaaken $1: lõppaeg"
+  },
+  "customSiteTooBroad": {
+    "message": "Liiga lai, ei ole blokeeritud. See on terve domeeni lõpp; eemaldage see ja lisage konkreetne sait."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ kuulub salvestatud kirje alla, mis on blokeerimiseks liiga lai, seega avaneks see tavapäraselt."
+  },
+  "customAltLimitReached": {
+    "message": "Olete jõudnud kohandatud alternatiivide piirmäärani ($1). Eemaldage üks, et lisada uus."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Mõned selle faili seaded olid rikutud, seega jäid nende puhul alles teie praegused seaded."
+  },
+  "importNotCarriedSites": {
+    "message": "Sellest failist salvestatud, kuid blokeerimata kohandatud saite: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokeerib kuni 500 kohandatud saiti."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Sellest failist salvestatud, kuid näitamata kohandatud alternatiive: $1. FitShield näitab kuni 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Mõnda selle faili kirjet ei võetud üle."
+  },
+  "importNothingRestored": {
+    "message": "Sellest failist ei õnnestunud midagi taastada, seega teie praeguseid seadeid ei muudetud."
+  },
+  "hostAccessOff": {
+    "message": "FitShieldil puudub juurdepääs kõigile saitidele, seega ei saa see usaldusväärselt blokeerida."
+  },
+  "hostAccessTurnOn": {
+    "message": "Lülita saitidele juurdepääs sisse"
+  },
+  "hostAccessRefused": {
+    "message": "FitShieldil puudub endiselt juurdepääs kõigile saitidele. Midagi ei muudetud."
+  },
+  "diagHostAccessOff": {
+    "message": "Juurdepääs saitidele: mitte kõik saidid"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ on blokeerimisloendis, kuid FitShieldil puudub sellele saidile juurdepääs, seega avaneks see tavapäraselt."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Midagi ei muudetud. Pärast selle varukoopia taastamist oleks teie enda varukoopia taastamiseks liiga suur ($1 KB; piirang on $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Midagi ei muudetud. Pärast selle varukoopia taastamist oleksid teie andmed uuesti varundamiseks liiga suured."
   }
 }

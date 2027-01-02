@@ -1,9 +1,9 @@
-// First-run onboarding wizard. All choices are written straight to
-// chrome.storage.local; nothing leaves the device.
+// First-run onboarding wizard. Choices are saved to chrome.storage.local (through
+// the worker, see writeSettings); nothing leaves the device.
 
 const THEME_PRESETS = {
   dark: { bg: "#0f141b", panel: "#1a212b", border: "#2c3644", text: "#edf2f7", muted: "#a9b4c2", accent: "#7ef0a8" },
-  light: { bg: "#f4f6fa", panel: "#ffffff", border: "#d6dde6", text: "#1b2430", muted: "#5a6675", accent: "#15a05a" }
+  light: { bg: "#f2f2ee", panel: "#fffdf7", border: "#161616", text: "#161616", muted: "#55524c", accent: "#22b14c" }
 };
 
 const t = (key, subs) =>
@@ -42,6 +42,8 @@ function applyTheme(mode) {
   const preset = THEME_PRESETS[resolveMode(mode)];
   const root = document.documentElement;
   Object.entries(preset).forEach(([key, value]) => root.style.setProperty(`--${key}`, value));
+  // Picks the light or dark accent cards, and the browser's own form chrome.
+  root.style.colorScheme = resolveMode(mode);
 }
 
 // A rejected write must not leave the wizard showing a choice that storage does
@@ -49,29 +51,58 @@ function applyTheme(mode) {
 const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
 let saveNoticeFlip = false;
 
-function announceSaveFailure() {
+// notConfirmed: the write started and may still finish.
+const SAVE_NOT_CONFIRMED_NOTICE = "That change wasn't confirmed. Check your list before trying again.";
+
+function announceSaveFailure(reason) {
   const note = document.getElementById("saveNotice");
 
   if (!note) {
     return;
   }
 
-  const translated = t("saveFailedNotice");
-  const message = translated && translated !== "saveFailedNotice" ? translated : SAVE_FAILED_NOTICE;
+  const key = reason === "notConfirmed" ? "saveNotConfirmed" : "saveFailedNotice";
+  const fallback = reason === "notConfirmed" ? SAVE_NOT_CONFIRMED_NOTICE : SAVE_FAILED_NOTICE;
+  const translated = t(key);
+  const message = translated && translated !== key ? translated : fallback;
   // Alternate a trailing no-break space so a repeated failure is announced again.
   saveNoticeFlip = !saveNoticeFlip;
   note.textContent = saveNoticeFlip ? message : message + "\u00a0";
 }
 
+// Through the worker, so the write is ordered with its own. Written directly
+// only when no worker takes the request, as preferences.js does.
+async function writeSettings(settings) {
+  let reply = null;
+  let timer;
+  try {
+    // Past the worker's own 8s wait; it may still write, so not confirmed.
+    reply = await Promise.race([
+      chrome.runtime.sendMessage({ type: "setSettings", settings }),
+      new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, error: "No answer.", reason: "notConfirmed" }), 10000); })
+    ]);
+  } catch (error) {
+    // No worker to ask.
+  }
+  clearTimeout(timer);
+  if (reply && reply.ok === false) {
+    throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
+  }
+  if (!(reply && Array.isArray(reply.saved))) {
+    await chrome.storage.local.set(settings);
+  }
+}
+
 async function setTheme(mode) {
   const preset = THEME_PRESETS[resolveMode(mode)];
-  const theme = { ...preset, radius: 16, popupWidth: 516 };
-
   try {
-    await chrome.storage.local.set({ theme, themeMode: mode });
+    // Picking colours keeps a stored corner radius and popup width.
+    const stored = (await chrome.storage.local.get(["theme"])).theme || {};
+    const theme = { ...preset, radius: stored.radius ?? 8, popupWidth: stored.popupWidth ?? 516 };
+    await writeSettings({ theme, themeMode: mode });
   } catch (error) {
     console.error("Failed to save the theme:", error);
-    announceSaveFailure();
+    announceSaveFailure(error.reason);
     return false;
   }
 
@@ -135,12 +166,18 @@ async function loadThemeMode() {
 
 themeButtons.forEach((button) => {
   button.addEventListener("click", async () => {
-    const previous = document.querySelector("[data-theme-mode].active");
-    const previousMode = previous ? previous.dataset.themeMode : "dark";
     setActiveThemeButton(button.dataset.themeMode);
 
-    if (!(await setTheme(button.dataset.themeMode))) {
-      setActiveThemeButton(previousMode);
+    if (await setTheme(button.dataset.themeMode)) {
+      setActiveThemeButton(button.dataset.themeMode);
+      return;
+    }
+
+    // Not saved: show what is stored, not what an earlier click left on screen.
+    try {
+      await loadThemeMode();
+    } catch (error) {
+      console.error("Failed to read the theme:", error);
     }
   });
 });
@@ -200,15 +237,18 @@ function describeOption(option) {
 }
 
 async function applyOption(question, option) {
-  const previousAnswer = answers[question.key];
-
   try {
     await writeOption(option);
   } catch (error) {
     console.error("Failed to save the answer:", error);
-    answers[question.key] = previousAnswer;
-    announceSaveFailure();
-    renderQuestions();
+    announceSaveFailure(error.reason);
+    // Show what is stored: an earlier click may have been saved since this one.
+    try {
+      await loadAnswers();
+    } catch (readError) {
+      console.error("Failed to read the answers:", readError);
+      renderQuestions();
+    }
     return;
   }
 
@@ -218,14 +258,14 @@ async function applyOption(question, option) {
 
 async function writeOption(option) {
   if (option.settings) {
-    await chrome.storage.local.set(option.settings);
+    await writeSettings(option.settings);
   }
 
   if (option.preset && core) {
     const schedule = core.schedulePresetValues(option.preset);
     const single = schedule.windows.length === 1 ? schedule.windows[0] : null;
 
-    await chrome.storage.local.set({
+    await writeSettings({
       schedule,
       // Keep the three flat keys in step so the popup's simple controls agree.
       scheduleEnabled: schedule.mode === "windows",
@@ -235,7 +275,7 @@ async function writeOption(option) {
   }
 
   if (option.friction && core) {
-    await chrome.storage.local.set(core.frictionProfileValues(option.friction));
+    await writeSettings(core.frictionProfileValues(option.friction));
   }
 }
 
@@ -317,7 +357,8 @@ async function loadAnswers() {
       const preset = core.normalizeSchedule(core.schedulePresetValues(id));
       return preset.mode === schedule.mode && JSON.stringify(preset.windows) === JSON.stringify(schedule.windows);
     });
-    answers.when = match || "always";
+    // A schedule no preset describes presses no chip, as for friction below.
+    answers.when = match || (schedule.mode === "always" ? "always" : "custom");
   }
 
   // "custom" is a real answer here: no chip is highlighted, which is honest,
@@ -362,7 +403,8 @@ importInput.addEventListener("change", async () => {
 
   if (maxBytes && typeof file.size === "number" && file.size > maxBytes) {
     const limitKb = maxBytes / 1024;
-    const actualKb = Math.round(file.size / 1024);
+    // Rounded up, so a file over the limit never reads as being at it.
+    const actualKb = Math.ceil(file.size / 1024);
     const tooLarge = t("backupErrorTooLarge", [String(actualKb), String(limitKb)]);
     importNotice.textContent = tooLarge && tooLarge !== "backupErrorTooLarge"
       ? tooLarge
@@ -409,13 +451,61 @@ async function runImport(text, passphrase, cancelled) {
   // Decrypt first; a cancel during decryption must stop before anything is written.
   const plain = passphrase ? await FitShieldBackup.decryptEnvelope(text, passphrase) : text;
   if (cancelled && cancelled()) return;
-  const { count, notCarried } = await FitShieldBackup.importFromTextDetailed(plain);
-  // English fallback, so a catalog that predates the key never shows the identifier.
-  const themeNote = t("importNotCarriedTheme");
-  const carriedNote = notCarried.length
-    ? (themeNote === "importNotCarriedTheme" ? "Your theme colors couldn\u2019t be carried over." : themeNote)
-    : "";
-  importNotice.textContent = t("importSuccessNotice", [String(count)]) + (carriedNote ? " " + carriedNote : "");
+  // English fallbacks, so a catalog that predates a key never shows the identifier.
+  const say = (key, fallback) => (t(key) === key ? fallback : t(key));
+  // Nothing usable in the file: write nothing (a write would still clear passes) and say so.
+  const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(plain));
+  if (!FitShieldBackup.restoredCount(settings)) {
+    importNotice.textContent = say("importNothingRestored", "Nothing in this file could be restored, so your current settings were not changed.");
+    return;
+  }
+  let result;
+  try {
+    result = await FitShieldBackup.requestImport(plain);
+  } catch (error) {
+    if (error.reason !== "notConfirmed") throw error;
+    // The write may still land: say so; the caller reloads what is stored.
+    importNotice.textContent = say("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE);
+    return;
+  }
+  const { count, notCarried, trimmed = [] } = result;
+  // `theme` is Android's text form; the `legacy.` keys mean entries were saved but are
+  // not used; any other key held a value of the wrong kind.
+  const notes = [t("importSuccessNotice", [String(count)])];
+  const others = notCarried.filter((key) => key !== "legacy.customSites" && key !== "legacy.customAlternatives");
+  if (others.length) {
+    notes.push(others.every((key) => key === "theme" || key === "themeColors")
+      ? say("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")
+      : say("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those."));
+  }
+  if (trimmed.length) {
+    notes.push(say("importNotCarriedEntries", "Some entries in this file weren't carried over."));
+  }
+  if (notCarried.includes("legacy.customSites")) {
+    // `settings` is the same validated file that was just imported.
+    const parked = String(settings.legacy.customSites.length);
+    const sites = t("importNotCarriedSites", [parked]);
+    notes.push(sites === "importNotCarriedSites"
+      ? `Custom sites from this file that were saved but aren't blocked: ${parked}.`
+      : sites);
+    // The limit is named only when the file held more usable sites than FitShield blocks.
+    const usable = new Set((settings.customSites || []).map((site) => site.domain));
+    settings.legacy.customSites.forEach((entry) => {
+      const { domain } = FitShieldCore.parseCustomDomain(typeof entry === "string" ? entry : entry && entry.domain);
+      if (domain) usable.add(domain);
+    });
+    if (usable.size > FitShieldCore.MAX_CUSTOM_SITES) {
+      notes.push(say("importNotCarriedSitesLimit", "FitShield blocks at most 500 custom sites."));
+    }
+  }
+  if (notCarried.includes("legacy.customAlternatives")) {
+    const parked = String(settings.legacy.customAlternatives.length);
+    const alternatives = t("importNotCarriedAlternatives", [parked]);
+    notes.push(alternatives === "importNotCarriedAlternatives"
+      ? `Custom alternatives from this file that were saved but aren't shown: ${parked}. FitShield shows at most 60.`
+      : alternatives);
+  }
+  importNotice.textContent = notes.join(" ");
 }
 
 const importPassphraseForm = typeof FitShieldBackupPassphrase !== "undefined"

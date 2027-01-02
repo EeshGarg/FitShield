@@ -23,6 +23,7 @@ const fs = require("fs");
 const path = require("path");
 const { Reporter, runCli } = require("./lib/report");
 const load = require("./lib/load");
+const { packagedFiles, isLeftover, lfBytes } = require("./lib/packaged-files");
 const genPackages = require("./generate-android-packages");
 const { WEB_COPIES, WEB_DIR_COPIES, WEB_DIR } = require("./lib/android-web");
 
@@ -161,7 +162,7 @@ function androidAudit() {
     const bundled = path.join(webDir, dest);
     if (!fs.existsSync(bundled)) {
       reporter.fail(`web bundle missing ${dest} (run npm run build:android)`);
-    } else if (!fs.readFileSync(canonical).equals(fs.readFileSync(bundled))) {
+    } else if (!matchesCanonical(canonical, bundled)) {
       reporter.fail(`web bundle ${dest} drifted from canonical (run npm run build:android)`);
     }
   });
@@ -172,8 +173,14 @@ function androidAudit() {
   // of this manifest used to do: a second directory added to the builder was
   // staged into the APK and checked by nothing.
   let dirsVerified = 0;
-  WEB_DIR_COPIES.forEach(([src, dest]) => {
-    const drift = compareTree(path.join(load.ROOT, src), path.join(webDir, dest));
+  WEB_DIR_COPIES.forEach(([src, dest, type]) => {
+    let drift;
+    try {
+      drift = compareTree(path.join(load.ROOT, src), path.join(webDir, dest), type);
+    } catch (error) {
+      reporter.fail(error.message);
+      return;
+    }
     if (drift === null) {
       reporter.fail(`web bundle missing ${dest} (run npm run build:android)`);
     } else if (drift > 0) {
@@ -184,6 +191,27 @@ function androidAudit() {
   });
   if (dirsVerified === WEB_DIR_COPIES.length) {
     reporter.note(`reused web assets: ${WEB_COPIES.length} copied file(s) + ${load.localeDirs().length} locales (copied from canonical, no fork)`);
+  }
+
+  // Gradle packages assets/ straight from the working tree, so a CRLF file there
+  // would ship as CRLF and the APK would differ from one built from the commit.
+  // The copied files are covered by the drift checks above; this also covers
+  // the hand-written ones, which nothing rewrites.
+  const assetsDir = path.dirname(webDir);
+  const crlf = fs.existsSync(assetsDir)
+    ? fs.readdirSync(assetsDir, { withFileTypes: true, recursive: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => path.join(entry.parentPath || entry.path, entry.name))
+      .filter((file) => lfBytes(file).converted)
+      .map((file) => path.relative(assetsDir, file).split(path.sep).join("/"))
+      .sort()
+    : [];
+  if (crlf.length > 0) {
+    reporter.fail(
+      `${crlf.length} file(s) under android/app/src/main/assets have CRLF line endings and would ship that way: ` +
+        `${crlf.slice(0, 10).join(", ")}${crlf.length > 10 ? ", …" : ""}. Save them with LF endings ` +
+        "(npm run build:android rewrites the copied ones)."
+    );
   }
 
   // 3b-ii. Every locale key the Android UI asks for must be a key that EXISTS.
@@ -211,8 +239,7 @@ function androidAudit() {
     .forEach((name) => {
       const raw = fs.readFileSync(path.join(webDir, name), "utf8");
       // Comments name retired keys while explaining why they are retired, so
-      // they are stripped first. The line pattern carries no end anchor because
-      // these files use CRLF and "." stops at the carriage return.
+      // they are stripped first.
       const source = (name.endsWith(".html") ? raw.replace(/<!--[\s\S]*?-->/g, " ") : raw)
         .replace(/\/\*[\s\S]*?\*\//g, " ")
         .replace(/\/\/[^\r\n]*/g, " ");
@@ -471,27 +498,35 @@ function kotlinSources() {
   return out;
 }
 
-// Compare a canonical dir against a bundled copy. Returns the count of
-// differing/missing files, or null if the bundled dir is absent entirely.
-function compareTree(canonicalDir, bundledDir) {
+// A bundled copy must be what bundleWeb writes: the canonical file with LF
+// endings. So a CRLF source is not drift, and a CRLF copy is.
+function matchesCanonical(canonical, bundled) {
+  return lfBytes(canonical).bytes.equals(fs.readFileSync(bundled));
+}
+
+// Compare a canonical dir against a bundled copy, filtered as bundleWeb filters
+// it. Returns the count of differing, missing and extra files, or null if the
+// bundled dir is absent entirely. Throws on a stray file in the canonical dir.
+function compareTree(canonicalDir, bundledDir, type) {
   if (!fs.existsSync(bundledDir)) {
     return null;
   }
+  const expected = new Set();
   let diffs = 0;
-  (function walk(rel) {
-    const here = path.join(canonicalDir, rel);
-    for (const entry of fs.readdirSync(here, { withFileTypes: true })) {
-      const childRel = path.join(rel, entry.name);
-      if (entry.isDirectory()) {
-        walk(childRel);
-      } else if (entry.isFile()) {
-        const bundled = path.join(bundledDir, childRel);
-        if (!fs.existsSync(bundled) || !fs.readFileSync(path.join(canonicalDir, childRel)).equals(fs.readFileSync(bundled))) {
-          diffs += 1;
-        }
-      }
+  for (const file of packagedFiles(canonicalDir, type)) {
+    const rel = path.relative(canonicalDir, file);
+    const bundled = path.join(bundledDir, rel);
+    expected.add(rel);
+    if (!fs.existsSync(bundled) || !matchesCanonical(file, bundled)) {
+      diffs += 1;
     }
-  })("");
+  }
+  for (const entry of fs.readdirSync(bundledDir, { withFileTypes: true, recursive: true })) {
+    const rel = path.relative(bundledDir, path.join(entry.parentPath || entry.path, entry.name));
+    if (entry.isFile() && !expected.has(rel) && !isLeftover(rel)) {
+      diffs += 1;
+    }
+  }
   return diffs;
 }
 
@@ -525,3 +560,4 @@ module.exports.sync = androidAudit;
 module.exports.manifestViolations = manifestViolations;
 module.exports.sourceViolations = sourceViolations;
 module.exports.APPROVED_PERMISSIONS = APPROVED_PERMISSIONS;
+module.exports.compareTree = compareTree;

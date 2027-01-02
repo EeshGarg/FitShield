@@ -530,6 +530,9 @@
   "mbChipRemoveAria": {
     "message": "$1-ni tezkor kirishdan olib tashlang"
   },
+  "quickAccessLimitReached": {
+    "message": "Bloklash yoqilgan, lekin tez kirishda allaqachon $1 ta yorliq bor, shuning uchun u mahkamlanmadi. Joy ochish uchun bitta yorliqni olib tashlang."
+  },
   "themeHeading": {
     "message": "Mavzu"
   },
@@ -863,11 +866,23 @@
   "catLabelVenueOrdering": {
     "message": "Joyida buyurtma"
   },
+  "importExpired": {
+    "message": "Fayl endi ochiq emas. Tiklash uchun uni qayta tanlang."
+  },
+  "exportExpired": {
+    "message": "Shifrlangan zaxira saqlanishidan oldin FitShield qayta ishga tushdi, shuning uchun hech narsa yozilmadi. Qayta eksport qiling."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 qo‘shildi va u bloklanishi uchun Maxsus saytlar yoqildi."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 qo‘shildi, lekin “Maxsus saytlar”ni yoqib bo‘lmadi, shuning uchun u hali bloklanmagan."
+  },
   "customSiteSaveFailed": {
     "message": "Bu saytni saqlab bo‘lmadi. Bloklash ro‘yxatingiz o‘zgarmadi."
+  },
+  "saveNotConfirmed": {
+    "message": "Bu o‘zgarish tasdiqlanmadi. Qayta urinishdan oldin ro‘yxatingizni tekshiring."
   },
   "customSitesLimitReached": {
     "message": "Maxsus saytlar chegarasi — $1 taga yetdingiz. Boshqasini qo‘shish uchun bittasini olib tashlang."
@@ -1102,5 +1117,53 @@
   },
   "scheduleWindowEnd": {
     "message": "$1-oyna: tugash vaqti"
+  },
+  "customSiteTooBroad": {
+    "message": "Juda keng, bloklanmagan. Bu domenning butun oxiri; uni olib tashlang va aniq sayt qo‘shing."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” bloklash uchun juda keng bo‘lgan saqlangan yozuv ostiga tushadi, shuning uchun u odatdagidek ochilardi."
+  },
+  "customAltLimitReached": {
+    "message": "Maxsus muqobillar chegarasi — $1 taga yetdingiz. Boshqasini qo‘shish uchun bittasini olib tashlang."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Bu fayldagi ayrim sozlamalar shikastlangan edi, shuning uchun ular uchun joriy sozlamalaringiz saqlab qolindi."
+  },
+  "importNotCarriedSites": {
+    "message": "Bu fayldan saqlangan, lekin bloklanmagan maxsus saytlar: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield ko‘pi bilan 500 ta maxsus saytni bloklaydi."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Bu fayldan saqlangan, lekin ko‘rsatilmaydigan maxsus muqobillar: $1. FitShield ko‘pi bilan 60 tasini ko‘rsatadi."
+  },
+  "importNotCarriedEntries": {
+    "message": "Bu fayldagi ayrim yozuvlar o‘tkazilmadi."
+  },
+  "importNothingRestored": {
+    "message": "Bu fayldan hech narsani tiklab bo‘lmadi, shuning uchun joriy sozlamalaringiz o‘zgartirilmadi."
+  },
+  "hostAccessOff": {
+    "message": "FitShield barcha saytlarga kira olmaydi, shuning uchun ishonchli bloklay olmaydi."
+  },
+  "hostAccessTurnOn": {
+    "message": "Saytlarga kirish ruxsatini yoqish"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield hali ham barcha saytlarga kira olmaydi. Hech narsa o‘zgarmadi."
+  },
+  "diagHostAccessOff": {
+    "message": "Saytlarga kirish ruxsati: barcha saytlar emas"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” bloklash ro‘yxatida bor, lekin FitShield bu saytga kira olmaydi, shuning uchun u odatdagidek ochilardi."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Hech narsa o‘zgarmadi. Bu zaxira nusxa tiklangandan keyin o‘zingizning zaxirangiz tiklab bo‘lmaydigan darajada katta bo‘lib qolardi ($1 KB; cheklov $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Hech narsa o‘zgarmadi. Bu zaxira nusxa tiklangandan keyin ma’lumotlaringiz qayta zaxiralash uchun juda katta bo‘lardi."
   }
 }

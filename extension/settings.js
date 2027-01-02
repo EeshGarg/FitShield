@@ -33,7 +33,7 @@ const DEFAULT_THEME = {
   text: "#edf2f7",
   muted: "#a9b4c2",
   accent: "#7ef0a8",
-  radius: 24,
+  radius: 8,
   popupWidth: 516
 };
 
@@ -69,9 +69,6 @@ const normalizeThemeMode = (mode) => core.normalizeThemeMode(mode);
 const themeMatchesPreset = (theme, preset) => core.themeMatchesPreset(theme, preset);
 const shouldUseResolvedPreset = (theme, mode) => core.shouldUseResolvedPreset(theme, mode);
 const resolveThemeMode = (mode) => core.resolveThemeMode(mode, !!(systemThemeQuery && systemThemeQuery.matches));
-
-// Color palettes for the theme mode selector. Radius and popup width
-// are layout settings, so they are preserved when switching modes.
 
 const bgColorInput = document.getElementById("bgColor");
 const panelColorInput = document.getElementById("panelColor");
@@ -204,6 +201,9 @@ function applyTheme(theme) {
   root.style.setProperty("--panel-radius", `${mergedTheme.radius}px`);
 }
 
+// Range inputs clamp what they are given: only a moved slider changes these.
+let layout = { radius: DEFAULT_THEME.radius, popupWidth: DEFAULT_THEME.popupWidth };
+
 function readThemeFromInputs() {
   return buildTheme({
     bg: bgColorInput.value,
@@ -212,12 +212,12 @@ function readThemeFromInputs() {
     text: textColorInput.value,
     muted: mutedColorInput.value,
     accent: accentColorInput.value,
-    radius: Number.parseInt(radiusRange.value, 10),
-    popupWidth: Number.parseInt(popupWidthRange.value, 10)
+    ...layout
   });
 }
 
 function populateInputs(theme) {
+  layout = { radius: theme.radius, popupWidth: theme.popupWidth };
   bgColorInput.value = theme.bg;
   panelColorInput.value = theme.panel;
   borderColorInput.value = theme.border;
@@ -230,10 +230,6 @@ function populateInputs(theme) {
   setRangeDisplay(popupWidthRange, popupWidthValue, theme.popupWidth);
 }
 
-
-
-
-
 function buildThemeForMode(mode, baseTheme = {}) {
   const base = buildTheme(baseTheme);
   const preset = THEME_MODE_PRESETS[resolveThemeMode(mode)] || THEME_MODE_PRESETS[DEFAULT_THEME_MODE];
@@ -245,28 +241,37 @@ function buildThemeForMode(mode, baseTheme = {}) {
   });
 }
 
+// Theme writes run one at a time, so a quick second edit reads the first one.
+let themeQueue = Promise.resolve();
+
 // A theme write that fails must not leave the page wearing colours the next
 // open will not have: put the stored theme back and say so.
-async function persistTheme(partial) {
-  try {
-    await chrome.storage.local.set(partial);
-    return true;
-  } catch (error) {
-    console.error("Failed to save the theme:", error);
+function persistTheme(build) {
+  themeQueue = themeQueue.then(async () => {
     try {
-      await loadTheme();
-    } catch (reloadError) {
-      // Storage is unreadable too; the notice below is still true.
+      await writeSettings(await build());
+    } catch (error) {
+      console.error("Failed to save the theme:", error);
+      try {
+        await loadTheme();
+      } catch (reloadError) {
+        // Storage is unreadable too; the notice below is still true.
+      }
+      noticeSaveFailure(error, setRepeatableNotice);
     }
-    setRepeatableNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
-    return false;
-  }
+  });
+  return themeQueue;
 }
 
-async function saveTheme() {
-  const theme = readThemeFromInputs();
-  applyTheme(theme);
-  await persistTheme({ theme });
+// Only the edited field goes over the stored theme: the other inputs may be
+// older than what another tab saved.
+async function saveTheme(field) {
+  const edited = readThemeFromInputs();
+  applyTheme(edited);
+  await persistTheme(async () => {
+    const { theme } = await readStoredTheme();
+    return { theme: buildTheme({ ...theme, [field]: edited[field] }) };
+  });
 }
 
 function applyThemeMode(mode) {
@@ -284,38 +289,58 @@ function applyThemeMode(mode) {
 
 async function setThemeMode(mode) {
   const normalizedMode = normalizeThemeMode(mode);
-  const theme = buildThemeForMode(normalizedMode, {
-    radius: Number.parseInt(radiusRange.value, 10),
-    popupWidth: Number.parseInt(popupWidthRange.value, 10)
-  });
+  const theme = buildThemeForMode(normalizedMode, layout);
 
   populateInputs(theme);
   applyTheme(theme);
   applyThemeMode(normalizedMode);
-  await persistTheme({ theme, themeMode: normalizedMode });
+  // Re-read: another tab may have changed the layout.
+  await persistTheme(async () => ({ theme: buildThemeForMode(normalizedMode, (await readStoredTheme()).theme), themeMode: normalizedMode }));
+}
+
+async function readStoredTheme() {
+  const { theme, themeMode } = await chrome.storage.local.get(["theme", "themeMode"]);
+  const mode = normalizeThemeMode(themeMode);
+  return {
+    mode,
+    theme: shouldUseResolvedPreset(theme, mode) ? buildThemeForMode(mode, theme) : buildTheme(theme)
+  };
 }
 
 async function loadTheme() {
-  const { theme, themeMode } = await chrome.storage.local.get(["theme", "themeMode"]);
-  const normalizedMode = normalizeThemeMode(themeMode);
-  const mergedTheme = shouldUseResolvedPreset(theme, normalizedMode)
-    ? buildThemeForMode(normalizedMode, theme)
-    : buildTheme(theme);
-
-  populateInputs(mergedTheme);
-  applyTheme(mergedTheme);
-  applyThemeMode(normalizedMode);
+  const { mode, theme } = await readStoredTheme();
+  populateInputs(theme);
+  applyTheme(theme);
+  applyThemeMode(mode);
 }
 
 // A theme saved in another tab shows here too, so this tab's next edit starts
-// from it instead of writing its old colours back (not while a control is held).
+// from it. A change that lands while a control is held loads when it lets go.
+const themeControls = [bgColorInput, panelColorInput, borderColorInput, textColorInput, mutedColorInput,
+  accentColorInput, radiusRange, popupWidthRange];
+let themeReloadDue = false;
+
+function reloadTheme() {
+  themeReloadDue = false;
+  themeQueue.then(loadTheme).catch(() => {});
+}
+
 chrome.storage.onChanged?.addListener((changes, area) => {
-  const held = [bgColorInput, panelColorInput, borderColorInput, textColorInput, mutedColorInput,
-    accentColorInput, radiusRange, popupWidthRange].includes(document.activeElement);
-  if (area === "local" && (changes.theme || changes.themeMode) && !held) {
-    loadTheme().catch(() => {});
+  if (area !== "local" || !(changes.theme || changes.themeMode)) {
+    return;
+  }
+  if (themeControls.includes(document.activeElement)) {
+    themeReloadDue = true;
+  } else {
+    reloadTheme();
   }
 });
+
+themeControls.forEach((control) => control.addEventListener("blur", () => {
+  if (themeReloadDue) {
+    reloadTheme();
+  }
+}));
 
 
 
@@ -336,15 +361,9 @@ function minuteUnit(value) {
 }
 
 /**
- * A range input is announced by its accessible name and its NUMBER, and the
- * unit lives in a separate element beside it. So "Timer duration" was announced
- * as "60" and "Site open time" as "5" — one is seconds, the other is minutes,
- * and neither said which. `aria-valuetext` replaces the bare number with the
- * number and its unit.
- *
- * Written through the same helpers that write the visible chip, so the spoken
- * value cannot drift from the rendered one — including on a language change,
- * which re-runs renderBlocklist -> updateBlockingControls.
+ * A range input is announced by name and bare NUMBER; `aria-valuetext` adds the unit.
+ * Written through the helpers that write the visible chip, so the two cannot drift,
+ * including on a language change.
  */
 function setTimerDisplay(seconds) {
   timerDisplay.textContent = formatTimerDisplay(seconds);
@@ -368,26 +387,13 @@ function setRangeDisplay(range, valueNode, value) {
   range.setAttribute("aria-valuetext", rendered.replace(/\s+/g, " ").trim());
 }
 
-// This page used to carry a SECOND schedule control: a start/end pair in
-// Blocking Options, projected from the canonical `schedule` object, with a
-// summary sentence, a time formatter, a flat-expressibility flag, an enable/
-// disable rule and a save path of its own. Two editable controls for one setting
-// is what finding F007 was, so the pair was deleted from settings.html and every
-// function that existed only to drive it has gone with it. What was left after
-// the markup went was unreachable by construction — each lookup returned null,
-// so each guard returned early — which is worse than wrong: it reads like a
-// feature.
-//
-// The schedule is now owned entirely by the presets + per-window editor in the
-// "When FitShield is on" section (#schedulePresets / #scheduleWindows /
-// #scheduleAdvanced), built by preferences.js. The popup keeps its own
-// at-a-glance pair on purpose; that is a different surface, in popup.js.
+// This page has one schedule editor: the presets and per-window rows in "When
+// FitShield is on", built by preferences.js. Do not add a second start/end pair
+// here (finding F007: two editable controls for one setting). The popup's
+// at-a-glance pair is a different surface, in popup.js.
 
-// One normalizer for the whole product: FitShieldCore.normalizeCustomSites, which
-// the worker and every import path also use. The local copy this replaces was
-// built on `new URL()` and accepted anything parseable, so typing "doordash" or
-// ".com" was confirmed with "Added to blocklist" while the rule it produced could
-// never match, and "example.com." kept its trailing dot for the same result.
+// One normalizer for the whole product: FitShieldCore.normalizeCustomSites, shared with
+// the worker and every import path, so nothing is confirmed that could never match.
 // Returns the normalized host, or null when the value is not a domain.
 function normalizeCustomDomain(value) {
   const [record] = core.normalizeCustomSites([{ domain: value, enabled: true }]);
@@ -482,26 +488,63 @@ function createSiteRow(site, category) {
     controls.appendChild(removeButton);
   }
 
+  // A saved public suffix stays switchable and removable but no rule is built
+  // for it, so the row and both of its controls have to say so.
+  if (site.tooBroad) {
+    row.className = "site-item not-blocking";
+    const note = document.createElement("div");
+    note.className = "site-note";
+    note.id = `tooBroad-${site.domain}`;
+    note.textContent = tOr("customSiteTooBroad", "Too broad, not blocked. This is a whole domain ending; remove it and add a specific site.");
+    meta.appendChild(note);
+    [input, ...controls.querySelectorAll("button")].forEach((control) => control.setAttribute("aria-describedby", note.id));
+  }
+
   row.append(meta, controls);
   return row;
 }
 
-// Build rows only for a list the user can actually see.
-//
-// The curated blocklist is 2,505 sites and createSiteRow() makes eight elements
-// plus two text nodes each, so rendering both curated lists unconditionally built
-// roughly 20,000 elements and 5,000 text nodes — straight into two containers
-// that the next three lines of renderBlocklist() set `hidden`, because both
-// lists start collapsed. And it did it again on every saveSettings() round trip:
-// every bucket toggle, every friction-slider release, every per-site checkbox,
-// every custom-site add or remove.
-//
-// Nothing outside the container reads those rows: the count labels come from the
-// unfiltered arrays, the "matched N" notice from the filtered lengths, and the
-// per-site `change` handlers rebuild from latestBlockState rather than from the
-// DOM. Every path that can expand a list (the toggle buttons, and
-// applyBlocklistSearch, which force-expands all three) re-renders afterwards, so
-// the rows are built the moment they become visible.
+// Build rows only for a list the user can actually see: the curated lists are
+// thousands of sites (eight elements each), they start collapsed, and every save
+// redraws them. Nothing outside the container reads the rows, and every path that
+// expands a list re-renders afterwards.
+
+// A redraw replaces the row holding keyboard focus: remember it by list, kind
+// and site key, so its new copy (or a neighbouring row's) takes focus back.
+const SITE_CONTROLS = { toggle: ["input", "key"], remove: ["button", "removeDomain"] };
+
+function siteControls(list, kind) {
+  const [tag, field] = SITE_CONTROLS[kind];
+  return Array.from(list.querySelectorAll(tag), (node) => [node.dataset[field], node]);
+}
+
+function focusedSiteControl(node) {
+  const lists = [[deliveryList, toggleDeliveryListButton], [fastFoodList, toggleFastFoodListButton], [customSiteList, customSiteInput]];
+
+  for (const [list, fallback] of lists) {
+    for (const kind in SITE_CONTROLS) {
+      const rows = siteControls(list, kind);
+      const at = rows.findIndex((row) => row[1] === node);
+
+      if (at !== -1) {
+        // Itself first, then the rows after it, then the rows before it.
+        const keys = [...rows.slice(at), ...rows.slice(0, at).reverse()].map((row) => row[0]);
+        return { list, fallback, kind, keys };
+      }
+    }
+  }
+
+  return null;
+}
+
+function restoreSiteFocus(held) {
+  if (held) {
+    const rows = new Map(held.list.hidden ? [] : siteControls(held.list, held.kind));
+    const key = held.keys.find((candidate) => rows.has(candidate));
+    (rows.get(key) || held.fallback).focus();
+  }
+}
+
 function renderSiteList(container, sites, category, emptyMessage, expanded) {
   container.replaceChildren();
 
@@ -641,14 +684,9 @@ function searchMatchSuffix(count) {
   return t(count === 1 ? "searchMatchSuffixOne" : "searchMatchSuffix", [String(count)]);
 }
 
-// Index the curated brands by the domain brandLabelForDomain() is asked about.
-//
-// Delivery is inserted first and an existing key is never overwritten, which
-// reproduces exactly what the previous linear `find` over
-// [...deliverySites, ...fastFoodSites] resolved to: the FIRST record for a
-// domain wins, so a domain in both buckets keeps its delivery label. A
-// label-less first record is still recorded (as ""), because `find` would have
-// stopped on it too and fallen back to the domain rather than looking further.
+// Index the curated brands by domain for brandLabelForDomain(). Delivery goes first
+// and an existing key is never overwritten: the FIRST record for a domain wins, and a
+// label-less one is still recorded (as ""), so it falls back to the domain.
 function indexBrandLabels(state) {
   const map = new Map();
 
@@ -694,6 +732,8 @@ function renderBlocklist(state) {
   fastFoodCount.textContent = t("fastFoodSitesEnabledCount", [String(fastFoodEnabledCount), String(fastFoodSites.length)])
     + searchMatchSuffix(filteredFastFoodSites.length);
 
+  const heldFocus = focusedSiteControl(document.activeElement);
+
   renderSiteList(deliveryList, filteredDeliverySites, "delivery", t("emptyDeliverySearch"), expandedSiteLists.delivery);
   renderSiteList(fastFoodList, filteredFastFoodSites, "fastfood", t("emptyFastFoodSearch"), expandedSiteLists.fastfood);
   renderCustomSites(filteredCustomSites);
@@ -704,6 +744,7 @@ function renderBlocklist(state) {
   updateListToggle(toggleDeliveryListButton, "delivery");
   updateListToggle(toggleFastFoodListButton, "fastfood");
   updateListToggle(toggleCustomListButton, "custom", t("showUrlsButton"), t("hideUrlsButton"));
+  restoreSiteFocus(heldFocus);
 
   if (currentSearch) {
     const matchCount = filteredDeliverySites.length + filteredFastFoodSites.length + filteredCustomSites.length;
@@ -768,7 +809,7 @@ async function buildLocalBlockState() {
   // a profile still holding the historical `string[]` showed no custom sites at
   // all on this fallback path — and it normalized nothing, so the offline list
   // could disagree with the worker's about the very same stored value.
-  const customSites = core.normalizeCustomSites(stored.customSites);
+  const customSites = core.normalizeCustomSites(stored.customSites, true);
 
   return {
     ok: true,
@@ -816,15 +857,60 @@ async function loadBlocklist() {
 // English until localization adds a "saveFailedNotice" message (no locale key yet).
 const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
 
+// The worker's notConfirmed reply: the write started and may still finish, so
+// the page must not say nothing changed.
+const SAVE_NOT_CONFIRMED_NOTICE = "That change wasn't confirmed. Check your list before trying again.";
+
+// Ordered with the worker's writes; direct only if no worker answers (as in
+// preferences.js). Await pendingWrite before a read-modify-write.
+let pendingWrite = Promise.resolve();
+function writeSettings(settings, remove) {
+  const done = (async () => {
+    let reply = null;
+    let timer;
+    try {
+      reply = await Promise.race([
+        chrome.runtime.sendMessage({ type: "setSettings", ...(settings && { settings }), ...(remove && { remove }) }),
+        // Past the worker's 8s wait; it may still write.
+        new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, error: "No answer.", reason: "notConfirmed" }), 10000); })
+      ]);
+    } catch (error) {} // No worker.
+    clearTimeout(timer);
+    if (reply && reply.ok === false) {
+      throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
+    }
+    if (reply && Array.isArray(reply.saved)) return;
+    if (remove) await FitShieldBackup.removeHoldingLimits(remove);
+    if (settings) await chrome.storage.local.set(settings);
+  })();
+  pendingWrite = Promise.allSettled([pendingWrite, done]);
+  return done;
+}
+
+// The notice for a write that failed; notConfirmed may still land.
+function noticeSaveFailure(error, failed = setNotice) {
+  if (error && error.reason === "notConfirmed") {
+    setRepeatableNotice(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE));
+  } else {
+    failed(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+  }
+}
+
+// Re-render from storage first: rendering can replace the notice (a search).
+async function reportNotConfirmed() {
+  await loadBlocklist();
+  setRepeatableNotice(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE));
+}
+
 // A rejected write (quota, a closing profile) must not leave the control showing
 // a state storage does not hold: re-render from what is really stored and say so.
 async function saveSettings(partialState) {
   try {
-    await chrome.storage.local.set(partialState);
+    await writeSettings(partialState);
   } catch (error) {
     console.error("Failed to save settings:", error);
     await loadBlocklist();
-    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    noticeSaveFailure(error);
     return false;
   }
 
@@ -834,13 +920,11 @@ async function saveSettings(partialState) {
 
 // Single-key live writes from the sliders: on failure show the stored values.
 function saveLiveValue(partialState) {
-  Promise.resolve()
-    .then(() => chrome.storage.local.set(partialState))
-    .catch(async (error) => {
-      console.error("Failed to save settings:", error);
-      await loadBlocklist();
-      setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
-    });
+  writeSettings(partialState).catch(async (error) => {
+    console.error("Failed to save settings:", error);
+    await loadBlocklist();
+    noticeSaveFailure(error);
+  });
 }
 
 function applyBlocklistSearch(value) {
@@ -857,18 +941,16 @@ function applyBlocklistSearch(value) {
   }
 }
 
-[bgColorInput, panelColorInput, borderColorInput, textColorInput, mutedColorInput, accentColorInput].forEach((input) => {
-  input.addEventListener("input", saveTheme);
+Object.entries({ bg: bgColorInput, panel: panelColorInput, border: borderColorInput, text: textColorInput, muted: mutedColorInput, accent: accentColorInput }).forEach(([field, input]) => {
+  input.addEventListener("input", () => saveTheme(field));
 });
 
-radiusRange.addEventListener("input", () => {
-  setRangeDisplay(radiusRange, radiusValue, radiusRange.value);
-  saveTheme();
-});
-
-popupWidthRange.addEventListener("input", () => {
-  setRangeDisplay(popupWidthRange, popupWidthValue, popupWidthRange.value);
-  saveTheme();
+[[radiusRange, radiusValue, "radius"], [popupWidthRange, popupWidthValue, "popupWidth"]].forEach(([range, node, field]) => {
+  range.addEventListener("input", () => {
+    setRangeDisplay(range, node, range.value);
+    layout[field] = Number(range.value);
+    saveTheme(field);
+  });
 });
 
 themeModeButtons.forEach((button) => {
@@ -882,25 +964,13 @@ resetThemeButton.addEventListener("click", async () => {
   populateInputs(theme);
   applyTheme(theme);
   applyThemeMode(DEFAULT_THEME_MODE);
-  await persistTheme({ theme, themeMode: DEFAULT_THEME_MODE });
+  await persistTheme(() => ({ theme, themeMode: DEFAULT_THEME_MODE }));
 });
 
 // ---------------------------------------------------------------------------
-// Friction values, and the label that has to keep up with them.
-//
-// Onboarding and this page both print `frictionIntro`: "You can change any value
-// afterwards — doing so simply moves you to Custom." Nothing ever wrote
-// `frictionProfile: "custom"`, so the promise was never kept: a user who dragged
-// the timer to 300 seconds still saw "Standard" selected, above the sentence
-// "60-second pause, then the site stays open for 5 minutes".
-//
-// The comparison is derived from `frictionProfileValues` itself rather than a
-// hand-written field list, so it cannot drift from what a preset actually
-// writes. It lives in core: this page, popup.js and preferences.js each carried
-// an identical private copy, because core.detectFrictionProfile compared only
-// timerSeconds and passDurationMinutes and so never moved the label when "Ask
-// what brought me here" was turned off. Core compares all six fields now, and
-// resolves each one the way readSettings does.
+// Friction values, and the label that keeps up with them: `frictionIntro` promises that
+// changing any value moves you to "Custom". The comparison is core's
+// detectFrictionProfile, derived from the presets themselves over all six fields.
 const FRICTION_VALUE_KEYS = Object.keys(core.frictionProfileValues("standard")).filter(
   (key) => key !== "frictionProfile"
 );
@@ -910,6 +980,7 @@ const frictionProfileFor = (values) => core.detectFrictionProfile(values);
 // Persist a friction value AND whichever profile now describes the result, so
 // every other surface reads a label that matches the numbers underneath it.
 async function saveFrictionValues(partial) {
+  await pendingWrite;
   const stored = await chrome.storage.local.get(FRICTION_VALUE_KEYS);
   const next = { ...core.readSettings(stored), ...partial };
 
@@ -958,17 +1029,11 @@ passDurationMinutesInput.addEventListener("change", async () => {
   await saveFrictionValues({ passDurationMinutes });
 });
 
-// Pass limits: clamp with the engine's own normalizers (empty or junk reads as
-// 0 = off, anything above the maximum is held at it), show the clamped value
-// back so what is stored is what is displayed, then save.
-// Both limits go to the worker in one message. A stricter value applies at once;
-// a looser one (higher, off, shorter wait) is held until local midnight, so the
-// reply carries the limits in force and, when something is waiting, `pending`.
-// What the reply says is what the inputs show, so the page never displays a
-// limit that is not being enforced.
-// Only the field the user changed is sent: the worker treats a resent, unchanged
-// field as "cancel its pending change", so sending both would silently undo a
-// looser daily limit that is waiting for midnight whenever the cooldown is edited.
+// Pass limits: clamp with the engine's normalizers (empty or junk is 0 = off) and save
+// through the worker. A stricter value applies at once; a looser one waits for local
+// midnight, so the inputs show the limits in force from the reply, plus `pending`.
+// Send only the field the user changed: the worker treats a resent, unchanged field as
+// "cancel its pending change".
 async function savePassLimits(changed) {
   const passDailyLimit = core.normalizePassDailyLimit(passDailyLimitInput.value);
   const passCooldownMinutes = core.normalizePassCooldownMinutes(passCooldownMinutesInput.value);
@@ -992,6 +1057,11 @@ async function savePassLimits(changed) {
     passDailyLimitInput.value = core.normalizePassDailyLimit(reply.effective.passDailyLimit);
     passCooldownMinutesInput.value = core.normalizePassCooldownMinutes(reply.effective.passCooldownMinutes);
     renderPassLimitPending(reply.pending);
+    return;
+  }
+
+  if (reply && reply.reason === "notConfirmed") {
+    await reportNotConfirmed();
     return;
   }
 
@@ -1089,6 +1159,7 @@ const queueBrandToggle = (...args) => (brandQueue = brandQueue.then(() => saveBr
 async function saveBrandToggle(storageKey, siteKey, enabled) {
   let current;
   try {
+    await pendingWrite;
     const stored = await chrome.storage.local.get([storageKey]);
     current = Array.isArray(stored[storageKey]) ? stored[storageKey].filter((k) => typeof k === "string") : [];
   } catch (error) {
@@ -1128,18 +1199,6 @@ fastFoodList.addEventListener("change", async (event) => {
   await queueBrandToggle("disabledFastFoodSiteKeys", input.dataset.key, input.checked);
 });
 
-// The custom list is rebuilt from STORAGE inside each handler, never from the
-// snapshot of the last render: the popup's quick add (or a second Settings tab)
-// writes it directly, and building from a stale snapshot would erase that site.
-async function readStoredCustomSites() {
-  try {
-    const stored = await chrome.storage.local.get(["customSites"]);
-    return core.normalizeCustomSites(stored.customSites);
-  } catch (error) {
-    return latestBlockState?.customSites || [];
-  }
-}
-
 let addingCustomSite = false;
 
 addCustomSiteButton.addEventListener("click", async () => {
@@ -1162,6 +1221,7 @@ addCustomSiteButton.addEventListener("click", async () => {
 
   addingCustomSite = true;
   addCustomSiteButton.disabled = true;
+  const submitted = customSiteInput.value.trim();
 
   try {
     let reply = null;
@@ -1176,8 +1236,13 @@ addCustomSiteButton.addEventListener("click", async () => {
       if (latestBlockState) {
         renderBlocklist({ ...latestBlockState, customSites: reply.customSites });
       }
-      customSiteInput.value = "";
+      // Anything typed while the add was in flight is the user's next entry.
+      if (customSiteInput.value.trim() === submitted) {
+        customSiteInput.value = "";
+      }
       setNotice(t(reply.existed ? "alreadyOnBlocklist" : "addedToBlocklist", [domain]));
+    } else if (reply && reply.reason === "notConfirmed") {
+      await reportNotConfirmed();
     } else if (reply && reply.error === "limit") {
       const cap = String(core.MAX_CUSTOM_SITES);
       setNotice(tOr("customSitesLimitReached", `You've reached the limit of ${cap} custom sites. Remove one to add another.`, [cap]));
@@ -1218,6 +1283,11 @@ async function sendCustomSiteChange(pending) {
       renderBlocklist({ ...latestBlockState, customSites: reply.customSites });
     }
     return true;
+  }
+
+  if (reply && reply.reason === "notConfirmed") {
+    await reportNotConfirmed();
+    return false;
   }
 
   setNotice(tOr("customSiteSaveFailed", "Couldn't save that site. Your blocklist was not changed."));
@@ -1404,7 +1474,7 @@ function buildQuickChip(label, enabled, onToggle, onRemove) {
 
 async function persistMetadataBlocking(partial) {
   try {
-    await chrome.storage.local.set(partial);
+    await writeSettings(partial);
     return true;
   } catch (error) {
     console.error("Failed to save settings:", error);
@@ -1413,7 +1483,7 @@ async function persistMetadataBlocking(partial) {
     } catch (reloadError) {
       // Storage unreadable; keep what is shown and say the save failed.
     }
-    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    noticeSaveFailure(error);
     return false;
   }
 }
@@ -1423,6 +1493,7 @@ async function persistMetadataBlocking(partial) {
 // Every toggle re-reads storage and changes only its own id, so a tab that went
 // stale (another tab blocked, or Reset ran) cannot write an old list back.
 async function readMbSelections() {
+  await pendingWrite;
   const stored = await chrome.storage.local.get(MB_KEYS);
   MB_KEYS.forEach((key) => { metadataBlocking[key] = asStringArray(stored[key]); });
 }
@@ -1436,15 +1507,25 @@ async function changeMbSelection(kind, id, enabled, pin) {
     // Storage unreadable: fall through to the in-memory lists; persist reports a failed write.
   }
   const partial = {};
+  const notice = document.getElementById("mbNotice");
+  if (notice) notice.textContent = "";
+  let full = false;
   if (pin !== false) {
     metadataBlocking[on] = enabled ? addUnique(metadataBlocking[on], id) : removeValue(metadataBlocking[on], id);
     partial[on] = metadataBlocking[on];
   }
   if (enabled || pin === false) {
-    metadataBlocking[quick] = pin === false ? removeValue(metadataBlocking[quick], id) : addUnique(metadataBlocking[quick], id);
-    partial[quick] = metadataBlocking[quick];
+    // The core reads only the first 100 shortcuts, so a new one past that is
+    // refused; the block itself still goes on.
+    full = pin !== false && metadataBlocking[quick].length >= 100 && !metadataBlocking[quick].includes(id);
+    if (!full) {
+      metadataBlocking[quick] = pin === false ? removeValue(metadataBlocking[quick], id) : addUnique(metadataBlocking[quick], id);
+      partial[quick] = metadataBlocking[quick];
+    }
   }
-  await persistMetadataBlocking(partial);
+  if ((await persistMetadataBlocking(partial)) && full && notice) {
+    notice.textContent = tOr("quickAccessLimitReached", "The block is on, but quick access already holds 100 shortcuts, so it wasn't pinned. Remove a shortcut to make room.", ["100"]);
+  }
 }
 
 // Toggle = enable/disable the block. Enabling also pins it to quick access.
@@ -1784,14 +1865,9 @@ function setBackupNotice(message) {
 }
 
 /**
- * The reason an import failed, in the user's language where possible.
- *
- * backup.js goes to real trouble to produce actionable reasons — "that backup
- * was written by a newer version of FitShield, update it first", "that file is
- * 3,204 KB", "reload the page". All of them used to be caught and thrown away
- * for one message: "That file isn't a valid FitShield backup." A backup written
- * by a newer FitShield IS a valid FitShield backup, and telling a user it is not
- * invites them to delete the only copy of their settings.
+ * The reason an import failed, in the user's language where possible. backup.js gives
+ * actionable reasons (newer version, too large, reload); calling a newer backup
+ * "invalid" invites the user to delete the only copy of their settings.
  */
 function backupErrorMessage(error) {
   if (error && error.i18nKey) {
@@ -1842,14 +1918,76 @@ if (exportSettingsButton && typeof FitShieldBackup !== "undefined") {
 }
 
 /**
- * The success line for an import, plus one honest sentence when the file held settings this
- * build could not carry (Android's theme colors). Without it the import would read as complete.
+ * The success line for an import, plus one sentence when the file held settings that were not
+ * carried. `theme` is Android's text form; any other key held a value of the wrong kind.
+ * The `legacy.` keys were saved, not left out: parkedNote says those.
  */
 function importResultNotice(restored, notCarried) {
+  if (!restored) {
+    return tOr("importNothingRestored", "Nothing in this file could be restored, so your current settings were not changed.");
+  }
+
   const base = t("importSuccessNotice", [String(restored)]);
-  return Array.isArray(notCarried) && notCarried.length
+  const others = Array.isArray(notCarried) ? notCarried.filter((key) => !/^legacy\.custom(Sites|Alternatives)$/.test(key)) : [];
+
+  if (!others.length) {
+    return base;
+  }
+
+  return others.every((key) => key === "theme" || key === "themeColors")
     ? `${base} ${tOr("importNotCarriedTheme", "Your theme colors couldn\u2019t be carried over.")}`
-    : base;
+    : `${base} ${tOr("importNotCarriedDamaged", "Some settings in this file were damaged, so your current ones were kept for those.")}`;
+}
+
+/** The file held more usable sites than FitShield blocks: the imported list plus the parked entries. */
+function customSitesOverLimit(settings) {
+  const usable = new Set((settings.customSites || []).map((site) => site.domain));
+  settings.legacy.customSites.forEach((entry) => {
+    const { domain } = FitShieldCore.parseCustomDomain(typeof entry === "string" ? entry : entry && entry.domain);
+    if (domain) usable.add(domain);
+  });
+  return usable.size > FitShieldCore.MAX_CUSTOM_SITES;
+}
+
+/** The extra sentence, with its leading space, when a setting was written with entries dropped. */
+function trimmedNote(settings) {
+  return FitShieldBackup.trimmed(settings).length
+    ? ` ${tOr("importNotCarriedEntries", "Some entries in this file weren't carried over.")}`
+    : "";
+}
+
+/** The extra sentences, with their leading space, for what the import saved but does not use. */
+function parkedNote(settings) {
+  return parkedSitesNote(settings) + parkedAlternativesNote(settings);
+}
+
+function parkedAlternativesNote(settings) {
+  if (!FitShieldBackup.notCarried(settings).includes("legacy.customAlternatives")) {
+    return "";
+  }
+
+  const parked = String(settings.legacy.customAlternatives.length);
+  return ` ${tOr(
+    "importNotCarriedAlternatives",
+    `Custom alternatives from this file that were saved but aren't shown: ${parked}. FitShield shows at most 60.`,
+    [parked]
+  )}`;
+}
+
+function parkedSitesNote(settings) {
+  if (!FitShieldBackup.notCarried(settings).includes("legacy.customSites")) {
+    return "";
+  }
+
+  const parked = String(settings.legacy.customSites.length);
+  const sites = tOr(
+    "importNotCarriedSites",
+    `Custom sites from this file that were saved but aren't blocked: ${parked}.`,
+    [parked]
+  );
+  return customSitesOverLimit(settings)
+    ? ` ${sites} ${tOr("importNotCarriedSitesLimit", "FitShield blocks at most 500 custom sites.")}`
+    : ` ${sites}`;
 }
 
 let importPassphraseForm;
@@ -1864,6 +2002,12 @@ async function finishImport(text, passphrase, cancelled) {
   const settings = FitShieldBackup.normalizeImported(FitShieldBackup.parseBackup(plain));
   const count = FitShieldBackup.restoredCount(settings);
 
+  // Nothing usable in the file: no confirmation and no write, which would still clear passes.
+  if (!count) {
+    setBackupNotice(importResultNotice(0));
+    return;
+  }
+
   // Import overwrites settings and clears install-local state, so it confirms first.
   const confirmed = await confirmAction(
     tOr(
@@ -1877,8 +2021,16 @@ async function finishImport(text, passphrase, cancelled) {
     return;
   }
 
-  const restored = await FitShieldBackup.applyImport(settings);
-  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)));
+  let restored;
+  try {
+    ({ count: restored } = await FitShieldBackup.requestImport(plain));
+  } catch (error) {
+    if (error.reason !== "notConfirmed") throw error;
+    setBackupNotice(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE));
+    reloadStored();
+    return;
+  }
+  setBackupNotice(importResultNotice(restored, FitShieldBackup.notCarried(settings)) + trimmedNote(settings) + parkedNote(settings));
   setTimeout(() => window.location.reload(), 900);
 }
 
@@ -1910,6 +2062,21 @@ if (importSettingsButton && importSettingsInput) {
       return;
     }
 
+    // Refused before it is read. KB rounds up, so it never equals the limit.
+    const maxBytes = typeof FitShieldBackup !== "undefined" ? FitShieldBackup.MAX_BYTES : 0;
+
+    if (maxBytes && typeof file.size === "number" && file.size > maxBytes) {
+      const limitKb = maxBytes / 1024;
+      const actualKb = Math.ceil(file.size / 1024);
+      setBackupNotice(tOr(
+        "backupErrorTooLarge",
+        `That file is too large to be a FitShield backup (${actualKb} KB; the limit is ${limitKb} KB).`,
+        [String(actualKb), String(limitKb)]
+      ));
+      importSettingsInput.value = "";
+      return;
+    }
+
     importPassphraseForm?.close();
 
     try {
@@ -1931,33 +2098,17 @@ if (importSettingsButton && importSettingsInput) {
 }
 
 // ===========================================================================
-// Your Stats — the honest counters, plus one optional estimate.
-//
-// Every figure here is a count of something FitShield actually observed, read
-// from the single `stats` object the worker maintains (see fitshield-core.js
-// for what each event means). Nothing is derived from a page block: a block
-// tells FitShield that a page was interrupted and nothing whatsoever about
-// whether an order would have happened.
-//
-// This panel used to read `blockedVisits` and `caloriesAvoided` and present
-// "Blocked visits", "Estimated savings" (visits x meal cost) and "Calories
-// avoided". Both of those keys stopped being written when the statistics
-// vocabulary was rebuilt, so the whole panel had quietly frozen — a new install
-// showed zeros forever while the popup's recap counted correctly.
+// Your Stats: honest counts read from the `stats` object the worker maintains
+// (see fitshield-core.js for each event), plus one optional estimate. Nothing is
+// derived from a page block, which says nothing about whether an order would
+// have happened.
 // ===========================================================================
 
 const DEFAULT_AVG_MEAL_COST = 15;
 
-// The counters, in the order they tell the story: what happened, what you did
-// about it, and what came of the alternative. The labels are shared with the
-// popup's weekly recap so the two surfaces cannot drift into two vocabularies.
-// `passesUsed` is deliberately absent. fitshield-core.js documents it and
-// `continued` as ONE event under two names: grantPass is the only writer of
-// either, so the two numbers are mathematically incapable of differing.
-// Rendering both side by side padded the panel with a second figure that was
-// not a second observation, and invited the reader to draw a conclusion from an
-// agreement guaranteed by construction. The popup and the weekly recap already
-// showed only one; this panel was the last surface that did not.
+// The counters, in story order, with labels shared with the popup's weekly recap.
+// `passesUsed` is deliberately absent: it and `continued` are one event under two
+// names (grantPass writes both), so showing both would suggest two observations.
 const STAT_CARDS = [
   ["interruptions", "recapInterrupted"],
   ["left", "recapLeft"],
@@ -2016,7 +2167,7 @@ function resolvedCurrency() {
 }
 
 // Largest cost a backup accepts (backup.js).
-const MAX_AVG_MEAL_COST = 1e6;
+const MAX_AVG_MEAL_COST = 1e7;
 
 function normalizeMealCost(value) {
   const parsed = Number.parseFloat(value);
@@ -2113,17 +2264,9 @@ function renderEstimate() {
   }
 }
 
-// Resolve a curated brand's apex domain to its display label (e.g.
-// "doordash.com" -> "DoorDash") from the loaded blocklist. Falls back to the
-// domain itself for custom sites or anything not currently loaded.
-//
-// This used to spread both curated arrays into one fresh 2,505-element array and
-// linear-scan it, per row. renderMostBlocked() shows MOST_BLOCKED_LIMIT (5) rows
-// and runs from renderBlocklist(), renderProtectionStatus() AND the
-// storage.onChanged handler, so every stats write the worker made while Settings
-// was open copied ~12,525 array elements to answer five lookups. The index is
-// built once per block state (indexBrandLabels, above) and resolves the same
-// label with one Map.get.
+// A curated brand's display label for its apex domain (e.g. "doordash.com" ->
+// "DoorDash"), else the domain itself. One Map.get on the index indexBrandLabels
+// builds once per block state: this runs per row on every stats write.
 function brandLabelForDomain(domain) {
   return brandLabelByDomain.get(domain) || domain;
 }
@@ -2309,15 +2452,37 @@ async function applyCurrencyDefaults(options) {
     return;
   }
 
-  if (!protectionData.customized && currencyApi) {
-    protectionData.avgMealCost = currencyApi.defaultCost(resolvedCurrency());
+  // Another tab or an import may have saved a cost since this page loaded, so
+  // storage decides whether there is a user's own value to keep.
+  const stored = await chrome.storage.local.get(["mealStatsCustomized", "avgMealCost", "currency"]);
+  protectionData.customized = !!stored.mealStatsCustomized;
+  protectionData.currencyChoice = typeof stored.currency === "string" ? stored.currency : "";
+  if (currencySelect) {
+    currencySelect.value = protectionData.currencyChoice;
+  }
+
+  const seed = !protectionData.customized && !!currencyApi;
+  if (seed || protectionData.customized) {
+    protectionData.avgMealCost = seed
+      ? normalizeMealCost(currencyApi.defaultCost(resolvedCurrency()))
+      : normalizeMealCost(stored.avgMealCost);
 
     if (avgMealCostInput) {
       avgMealCostInput.value = protectionData.avgMealCost;
     }
+  }
 
-    if (persist) {
-      await chrome.storage.local.set({ avgMealCost: protectionData.avgMealCost });
+  if (seed && persist) {
+    try {
+      await writeSettings({ avgMealCost: protectionData.avgMealCost });
+    } catch (error) {
+      console.error("Failed to save settings:", error);
+      try {
+        await initProtectionStatus({ seed: false });
+      } catch (reloadError) {
+        // Storage unreadable; the notice below is still true.
+      }
+      noticeSaveFailure(error);
     }
   }
 
@@ -2331,13 +2496,11 @@ async function refreshStats(options) {
   await applyCurrencyDefaults(options);
 }
 
-async function initProtectionStatus() {
+async function initProtectionStatus(options) {
   const stored = await chrome.storage.local.get([
     "stats",
-    "avgMealCost",
     "showEstimates",
     "currency",
-    "mealStatsCustomized",
     "blockedByDomain",
     "blockedByCategory",
     "blockedByCountry"
@@ -2346,7 +2509,6 @@ async function initProtectionStatus() {
   protectionData.totals = readStatTotals(stored.stats);
   protectionData.showEstimates = stored.showEstimates === true;
   protectionData.currencyChoice = typeof stored.currency === "string" ? stored.currency : "";
-  protectionData.customized = !!stored.mealStatsCustomized;
 
   if (showEstimatesToggle) {
     showEstimatesToggle.checked = protectionData.showEstimates;
@@ -2355,25 +2517,16 @@ async function initProtectionStatus() {
   protectionData.blockedByCategory = readCountMap(stored.blockedByCategory);
   protectionData.blockedByCountry = readCountMap(stored.blockedByCountry);
 
-  // Customized values are the user's own; otherwise they get seeded from the
-  // locale in refreshStats() below.
-  if (protectionData.customized) {
-    protectionData.avgMealCost = normalizeMealCost(stored.avgMealCost);
-
-    if (avgMealCostInput) {
-      avgMealCostInput.value = protectionData.avgMealCost;
-    }
-  }
-
   protectionData.loaded = true;
-  await refreshStats({ persist: true });
+  // The user's own cost is shown, or the locale default seeded, in here.
+  await refreshStats({ persist: !(options && options.seed === false) });
 }
 
 // A rejected write must not leave the cost, currency or estimates control
 // showing a value storage does not hold: re-read what is stored and announce it.
 async function persistProtection(partial) {
   try {
-    await chrome.storage.local.set(partial);
+    await writeSettings(partial);
     return true;
   } catch (error) {
     console.error("Failed to save settings:", error);
@@ -2382,7 +2535,7 @@ async function persistProtection(partial) {
     } catch (reloadError) {
       // Storage unreadable; the notice below is still true.
     }
-    setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+    noticeSaveFailure(error);
     return false;
   }
 }
@@ -2463,12 +2616,11 @@ if (chrome.storage && chrome.storage.onChanged) {
       renderMostBlocked();
     }
 
-    // The flat scheduleEnabled / scheduleStart / scheduleEnd mirror used to be
-    // echoed back into a second set of controls here, so the duplicate pair in
-    // Blocking Options would not sit showing the pre-edit window until reload.
-    // That pair is gone (F007), and the section that owns the schedule re-renders
-    // itself from the canonical `schedule` object, so there is nothing on this
-    // page left for those keys to keep in step.
+    // Never seeds from here: two tabs in different languages would answer each
+    // other's writes for ever.
+    if (changes.avgMealCost || changes.mealStatsCustomized || changes.currency) {
+      applyCurrencyDefaults().catch(() => {});
+    }
   });
 }
 
@@ -2527,6 +2679,7 @@ function confirmAction(message) {
     // close; it used to land on <body>, so a keyboard user was returned to the
     // top of a 130-control page having lost their place entirely.
     const opener = document.activeElement;
+    const openerRow = focusedSiteControl(opener);
 
     // Open on the SAFE choice. This focused the destructive button, so the
     // Enter or Space that opened the dialog could confirm it on key repeat —
@@ -2542,7 +2695,9 @@ function confirmAction(message) {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("focusin", onFocusIn);
 
-      if (opener && typeof opener.focus === "function") {
+      if (openerRow && opener.isConnected === false) {
+        restoreSiteFocus(openerRow);
+      } else if (opener && typeof opener.focus === "function") {
         opener.focus();
       }
 
@@ -2615,25 +2770,16 @@ const BLOCKING_KEYS = [
   "disabledDeliverySiteKeys",
   "disabledFastFoodSiteKeys",
   "customSites",
-  // The LIVE pass list. This named only the retired `siteBypasses` key, so
-  // "Reset blocking settings" left an active temporary pass running: the user
-  // reset everything and the site they had unblocked stayed unblocked.
+  // The LIVE pass list, so a reset ends an active pass.
   "passes",
   "siteBypasses",
-  // The schedule the worker actually enforces. Clearing only the flat mirror
-  // left the structured schedule in place, so blocking hours survived a reset
-  // that claimed to have cleared them.
+  // The schedule the worker enforces, not only its flat mirror.
   "schedule",
-  // Friction is a blocking setting; leaving it behind made Settings show
-  // "Strict" over freshly-defaulted Standard values.
+  // Friction is a blocking setting.
   "frictionProfile",
   "askIntent",
   "repeatFrictionEnabled",
   "repeatExtraSeconds",
-  // `settingsDelaySeconds` and `repeatWindowMinutes` were both here. Each has
-  // been retired from the runtime — written, documented and tested, and read by
-  // nothing — so a reset must not name a key the extension no longer owns.
-  // Repeat retention is a documented constant now; a stored value is ignored.
   "repeatHistory",
   "enabledCountries",
   "enabledCategories",
@@ -2642,14 +2788,9 @@ const BLOCKING_KEYS = [
 ];
 
 const APPEARANCE_KEYS = ["theme", "themeMode", "cardOrder"];
-// "Reset statistics & estimates" — everything the numbers are made of, and the
-// assumptions behind the optional estimate. NOT the blocklist, the schedule,
-// the kitchen, or the alternatives the user wrote themselves: those are content
-// and settings, and deleting them here would be data loss the button does not
-// warn about.
-//
-// This list previously named only the pre-0.55 counters, so pressing it left
-// the live `stats` object — every number actually on screen — untouched.
+// "Reset statistics & estimates": everything the numbers are made of, including the
+// live `stats` object, and the estimate's assumptions. NOT the blocklist, schedule,
+// kitchen or the user's own alternatives: deleting those would be unwarned data loss.
 const PREFERENCE_KEYS = [
   // the live vocabulary and the aggregate brand breakdowns
   "stats",
@@ -2677,6 +2818,10 @@ const PREFERENCE_KEYS = [
   "recapDismissedFor"
 ];
 
+function reloadStored() {
+  Promise.allSettled([loadBlocklist(), loadTheme(), initProtectionStatus({ seed: false })]);
+}
+
 function reloadSoon() {
   if (resetNotice) {
     resetNotice.textContent = t("resetDoneNotice");
@@ -2686,14 +2831,21 @@ function reloadSoon() {
 
 function resetFailed(error) {
   console.error("Failed to reset settings:", error);
+  const unconfirmed = !!error && error.reason === "notConfirmed";
   if (resetNotice) {
-    resetNotice.textContent = tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
+    resetNotice.textContent = unconfirmed
+      ? tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE)
+      : tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
+  }
+  if (unconfirmed) {
+    // Show what is stored; a page reload would take the notice with it.
+    reloadStored();
   }
 }
 
 async function resetKeys(keys) {
   try {
-    await chrome.storage.local.remove(keys);
+    await writeSettings(undefined, keys);
   } catch (error) {
     resetFailed(error);
     return;
@@ -2728,10 +2880,10 @@ if (resetPreferencesButton) {
 if (factoryResetButton) {
   factoryResetButton.addEventListener("click", async () => {
     if (await confirmAction(t("confirmFactoryReset"))) {
-      // Not storage.local.clear(): resetAll keeps today's pass ledger so a reset
+      // Not storage.local.clear(): the reset keeps today's pass ledger so a reset
       // is not a one-click way past the daily limit. The limit settings reset.
       try {
-        await FitShieldBackup.resetAll();
+        await FitShieldBackup.requestReset();
       } catch (error) {
         resetFailed(error);
         return;
@@ -2763,12 +2915,8 @@ if (factoryResetButton) {
 
   let draggingEl = null;
   let pointerActive = false;
-  // At most one card is tilted and at most one is armed for drag at any moment
-  // (a tilt is only written for the card the pointer is inside, and `draggable`
-  // is only armed by that card's own handle). Naming them means a press or a
-  // release touches one element instead of re-querying all fifteen sections and
-  // writing to every one of them — which the document-level pointerdown and
-  // pointerup handlers below used to do on every click anywhere on the page.
+  // At most one card is tilted and one armed for drag, so a press or release
+  // touches that element only, not every section.
   let tiltedSection = null;
   let armedSection = null;
 
@@ -2799,8 +2947,7 @@ if (factoryResetButton) {
 
   function persistOrder() {
     const order = getSections().map((section) => section.id).filter(Boolean);
-    Promise.resolve()
-      .then(() => chrome.storage.local.set({ [CARD_ORDER_KEY]: order }))
+    writeSettings({ [CARD_ORDER_KEY]: order })
       .catch(async (error) => {
         console.error("Failed to save the card order:", error);
         try {
@@ -2809,7 +2956,7 @@ if (factoryResetButton) {
         } catch (reloadError) {
           // Storage unreadable; the order stays as shown.
         }
-        setNotice(tOr("saveFailedNotice", SAVE_FAILED_NOTICE));
+        noticeSaveFailure(error);
       });
   }
 

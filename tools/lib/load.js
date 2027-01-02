@@ -6,6 +6,8 @@
 
 const fs = require("fs");
 const path = require("path");
+const { domainToASCII } = require("url");
+const core = require("../../extension/fitshield-core.js");
 
 // Repo layout: the blocking engine (code only) lives in "FS Engine/", every
 // canonical dataset in data/ (blocklists/, recipes.json, android/, generated/),
@@ -97,74 +99,38 @@ const ISO_COUNTRIES = new Set([
 
 const KNOWN_REGIONS = new Set(["NA", "SA", "EU", "AS", "AF", "OC", "AN"]);
 
-// True for a clean apex domain: lowercase, no scheme/path/port/whitespace, has
-// at least one dot, and parses to a hostname. Accepts internationalized (IDN)
-// domains such as "saemaeul식당.com" — the extension punycodes them at
-// rule-build time, so they are valid blocklist entries.
-//
-// It used to accept anything `new URL()` could find SOME hostname in, without
-// comparing that hostname to the input, so "mcdonalds.com@evil.com" (host:
-// evil.com), "*.kfc.com" (never matches, and the rule builder drops it), and
-// "subway..com" all passed with zero errors, as did "co.uk", which would block
-// every .co.uk site. The parsed hostname must now BE the domain (after the
-// punycode step every IDN goes through), each label must be a real DNS label,
-// and a bare public suffix is refused.
-const DNS_NAME = /^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))+$/;
+// A generic second level directly under a country code ("com.zm", "co.ls") is a
+// registry suffix, never a brand. The engine's suffix list names only the common
+// ones, so curated data is held to the shape as well: stricter than the engine,
+// never looser. It can over-refuse a legitimate brand such as "co.de"; the fix
+// then is an explicit allowlist entry for that domain, not a looser rule.
+const REGISTRY_SUFFIX = /^(?:ac|co|com|edu|gov|net|org)\.[a-z]{2}$/;
 
-// Registrable-domain suffixes shared by unrelated sites. A blocklist entry equal
-// to one of these would block every site under it. Not the full Public Suffix
-// List (no dependencies, no network): the multi-label suffixes and hosting
-// platforms a real brand could plausibly sit under.
-const PUBLIC_SUFFIXES = new Set([
-  "co.uk", "org.uk", "ac.uk", "gov.uk", "me.uk", "ltd.uk", "plc.uk",
-  "com.au", "net.au", "org.au", "co.nz", "net.nz", "org.nz",
-  "co.jp", "ne.jp", "or.jp", "co.kr", "or.kr", "com.cn", "net.cn", "org.cn",
-  "com.hk", "com.tw", "com.sg", "com.my", "co.id", "co.th", "in.th", "com.ph", "com.vn",
-  "co.in", "net.in", "org.in", "com.pk", "com.bd", "com.np", "com.lk",
-  "com.br", "com.ar", "com.mx", "com.co", "com.pe", "com.cl", "com.uy", "com.ve", "com.ec",
-  "co.za", "com.ng", "co.ke", "com.eg", "co.il", "com.tr", "com.sa", "com.qa",
-  "com.ua", "com.ru", "com.pl", "com.es", "com.pt", "co.at", "com.gr",
+// Shared hosting platforms: every customer site sits under one of these, so an
+// entry equal to one would block unrelated sites. The engine lets a user add
+// them as custom sites; curated data may not list them.
+const HOSTING_SUFFIXES = new Set([
   "github.io", "herokuapp.com", "blogspot.com", "wixsite.com", "myshopify.com",
   "cloudfront.net", "amazonaws.com", "azurewebsites.net", "web.app",
   "firebaseapp.com", "vercel.app", "netlify.app", "pages.dev", "workers.dev"
 ]);
 
-// The hostname a browser and the engine see for `value`, or "" when `value` is
-// not a hostname at all. IDNs come back in their punycode (xn--) form, so
-// "bücher.de" and "xn--bcher-kva.de" compare equal, as the engine treats them.
-function canonicalHost(value) {
-  const domain = String(value || "").trim().toLowerCase();
-  if (!domain || /[\s/:?#@\\%*]/.test(domain)) {
-    return "";
-  }
-  try {
-    return new URL(`https://${domain}`).hostname;
-  } catch {
-    return "";
-  }
-}
-
+// True for a clean apex domain: lowercase, no scheme/path/port/userinfo/wildcard/
+// whitespace, and accepted unchanged (in punycode form) by the engine's own
+// custom-domain parser, so a public suffix or a malformed host is refused by the
+// same rules the extension applies. Accepts internationalized (IDN) domains such
+// as "saemaeul식당.com" — the extension punycodes them at rule-build time, so
+// they are valid blocklist entries.
 function isApexDomain(value) {
   const domain = String(value || "");
   if (!domain || domain !== domain.toLowerCase()) {
     return false;
   }
-  if (/[\s/:?#]/.test(domain) || !domain.includes(".") || domain.startsWith("www.")) {
+  if (/[\s/\\:?#@*]/.test(domain) || domain.startsWith("www.") || REGISTRY_SUFFIX.test(domain)) {
     return false;
   }
-
-  const host = canonicalHost(domain);
-  if (!host || !DNS_NAME.test(host)) {
-    return false;
-  }
-
-  // An ASCII domain must parse to itself. (An IDN parses to its punycode, which
-  // DNS_NAME has already checked; its Unicode form is what the data carries.)
-  if (/^[\x00-\x7f]*$/.test(domain) && host !== domain) {
-    return false;
-  }
-
-  return !PUBLIC_SUFFIXES.has(host);
+  const ascii = domainToASCII(domain);
+  return ascii !== "" && !HOSTING_SUFFIXES.has(ascii) && core.parseCustomDomain(domain).domain === ascii;
 }
 
 // Country -> continent/region tag, used to flag entries whose `regions` are
@@ -198,12 +164,21 @@ const COUNTRY_REGION = {
   AU: "OC", NZ: "OC", FJ: "OC", PG: "OC"
 };
 
+// The hostname the engine sees for `value` (IDNs in punycode), or "" when it is
+// not a hostname, so "bücher.de" and "xn--bcher-kva.de" compare as one host in
+// the duplicate and alias checks.
+function canonicalHost(value) {
+  const domain = String(value || "").trim().toLowerCase();
+  if (!domain || /[\s/:?#@\\%*]/.test(domain)) {
+    return "";
+  }
+  return domainToASCII(domain);
+}
+
 module.exports = {
   ROOT, ENGINE_DIR, EXTENSION_DIR, BLOCKLISTS_DIR, DATA_DIR,
   LOCALES_DIR, CHANGELOG_DIR, ICONS_DIR, BRANDING_DIR,
   DATASET_FILES,
   readJson, loadDataset, loadDatasets, localeDirs, loadLocale, manifest, pkg, exists,
-  isApexDomain,
-  canonicalHost,
-  PUBLIC_SUFFIXES, ISO_COUNTRIES, KNOWN_REGIONS, COUNTRY_REGION
+  isApexDomain, canonicalHost, ISO_COUNTRIES, KNOWN_REGIONS, COUNTRY_REGION
 };

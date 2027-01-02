@@ -453,7 +453,6 @@
 
   const FRICTION_PROFILE_IDS = Object.keys(FRICTION_PROFILES);
 
-  // Which stored profile id best describes these values, or "custom".
   /**
    * Which named profile, if any, describes these values.
    *
@@ -463,10 +462,6 @@
    * `passDurationMinutes`, which meant turning "Ask what brought me here" off
    * left the label still reading "Standard" — a label that did not describe the
    * numbers under it.
-   *
-   * Three pages had each written their own stricter copy of this to work around
-   * that, with a comment in each naming this function as the durable home. This
-   * is that home; the copies are gone.
    */
   function detectFrictionProfile(state) {
     const source = safeObject(state);
@@ -812,18 +807,25 @@
    * clock jumped instead, which is exactly when evaluateSchedule flips.
    */
   function localMomentAt(at, offsetDays, minutes) {
-    const moment = new Date(at);
-    moment.setDate(moment.getDate() + offsetDays);
+    // Step from noon: a day step keeping a late time can land in a DST gap and roll over.
+    const from = new Date(at);
+    const day = new Date(from.getFullYear(), from.getMonth(), from.getDate() + offsetDays, 12);
+    const moment = new Date(day);
     moment.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
 
     if (localWallMinutes(moment) === minutes) {
       return moment.getTime();
     }
 
-    const dayStart = new Date(moment);
+    // A late skipped time rolls `moment` over.
+    const dayStart = new Date(day);
     dayStart.setHours(0, 0, 0, 0);
 
-    const reached = (time) => localWallMinutes(new Date(time)) >= minutes;
+    // A later date counts as reached.
+    const reached = (time) => {
+      const probe = new Date(time);
+      return probe.getDate() !== day.getDate() || localWallMinutes(probe) >= minutes;
+    };
 
     let low = dayStart.getTime();
     let high = moment.getTime();
@@ -1441,9 +1443,14 @@
   // travel and a clock that is a little fast.
   function latestHistoryDay(now) {
     const at = now instanceof Date ? now : new Date(Number.isFinite(num(now)) ? num(now) : Date.now());
-    const next = new Date(at);
-    next.setDate(next.getDate() + 1);
+    const next = new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 12);
     return localDayKey(next);
+  }
+
+  // A real YYYY-MM-DD date.
+  function isDayKey(day) {
+    const at = Date.parse(`${day}T00:00:00Z`);
+    return /^\d{4}-\d\d-\d\d$/.test(day) && at === at && new Date(at).toISOString().startsWith(day);
   }
 
   // Duplicate day rows SUM (no data loss), matching Android's sanitize. When
@@ -1461,7 +1468,8 @@
 
       const day = entry.day.slice(0, 10);
 
-      if (limit !== null && /^\d{4}-\d{2}-\d{2}$/.test(day) && day > limit) {
+      // A non-date sorts last, is never pruned and crowds real days out.
+      if (!isDayKey(day) || (limit !== null && day > limit)) {
         return;
       }
 
@@ -1520,17 +1528,9 @@
    * A local, non-judgmental summary of the last 7 local days.
    * Returns counts only — no scores, no streaks, no projections.
    *
-   * It also returns ONLY figures from those seven days. It used to add a
-   * `topCategory` computed from `blockedByCategory`, which is a lifetime running
-   * map with no per-day buckets, and the surfaces printed it under a heading
-   * that reads "This week" — so a customer who had not touched pizza in six
-   * months was still told their most interrupted category this week was pizza.
-   * It was the one row in the panel that could not be reconciled with the
-   * others. The all-time breakdown is still shown, honestly labelled, in
-   * Settings' "Most blocked categories" list, which reads `blockedByCategory`
-   * directly. Restoring it here means bucketing category counts per local day
-   * into `history` first, so the number comes from the same seven days as the
-   * rest of the panel.
+   * It also returns ONLY figures from those seven days: `blockedByCategory` is a
+   * lifetime map with no per-day buckets, so it has no place under "This week"
+   * until `history` buckets categories by day. Settings shows it as all-time.
    */
   function weeklyRecap(stats, now) {
     const source = safeObject(stats);
@@ -1540,8 +1540,8 @@
     // Seven days ending today, plus tomorrow's row (time-zone travel slack): counted, never invisible.
     const days = [];
     for (let offset = 6; offset >= -1; offset -= 1) {
-      const day = new Date(at);
-      day.setDate(day.getDate() - offset);
+      // Noon: keeping a late time of day can land in a DST gap and skip a day.
+      const day = new Date(at.getFullYear(), at.getMonth(), at.getDate() - offset, 12);
       days.push(localDayKey(day));
     }
 
@@ -1579,14 +1579,30 @@
   // would redirect every site under it ("co.uk" blocks all of *.co.uk), so a bare
   // suffix is refused as custom-site input. Single-label TLDs never pass (>= 2 labels).
   const PUBLIC_SUFFIXES = new Set(
-    ("co.uk org.uk ac.uk gov.uk me.uk net.uk ltd.uk plc.uk sch.uk com.au net.au org.au edu.au gov.au co.nz org.nz net.nz " +
-      "co.jp ne.jp or.jp ac.jp go.jp co.kr or.kr ne.kr com.br net.br org.br com.mx com.ar com.co com.tw com.hk com.sg " +
-      "com.my com.ph com.tr com.cn net.cn org.cn gov.cn co.in net.in org.in co.id co.th in.th co.za org.za co.il com.eg " +
-      "com.sa co.ke com.ng com.pk com.vn com.ua com.ru co.ve com.ve com.pe com.uy com.do com.gt com.sv com.hn com.ni " +
-      "com.pa com.ec com.bo com.py co.cr co.ao com.lb com.qa com.kw com.bd com.np com.lk com.kh com.la com.mm com.ge " +
-      "co.ug co.tz com.ar com.cy com.gr com.pt com.es com.fr com.de com.it co.at or.at co.hu co.ma co.zw co.bw com.gh " +
-      "com.et com.jo com.om com.bh com.mt com.mk com.ba com.al com.ee com.lv com.lt com.by com.kz com.uz com.az com.am").split(" ")
+    // "labels": the two-letter country codes, run together, that delegate each of them.
+    Object.entries({
+      "com net org gov edu": "afalamarauazbabbbdbhbmbnbobrbsbtbzcncocucydmdodzecegeretfmgegngrgugyhkiniqisjokgkhkikwkykzlalblclklrlvlymkmlmmmomsmvmwmyngnromphpkplprpsptpyqarusasbscsdsgslssstsytjtmtntotrtttwuavcvevnwsyezm",
+      com: "agaiawbibycicmcvcwdeeeesfjfrghgiglgpgthnhrhtimioitjmkmltmgmtmumxnanfninppapepfpgreroshsnsosvuguyuzvivu",
+      net: "aeagaicicmcwfjgggpgthnhtidilimioirjejmknmamemtmumxmznaninpnzpapepgrwshsothukuyuzvivuza",
+      org: "aeagaibicicvcweeesfjggghgigpgthnhthuilimioirjejmkmknlsmamemgmnmtmumxmznaninpnzpapepfpgrorsrwshsnsosvszugukuyuzvivuzazw",
+      gov: "aebfbycdcmcxeefjgdghgiieilioiritjmkmknkplsltmamemgmnmrmumznppnrsrwshsotlukzazw",
+      edu: "bicicvcweeesgdghgigpgthnhtitkmknkplsmemgmnmrmtmxmznipapepfpnrsrwsnsvuyvuza",
+      co: "aeagamaoatbbbwbzcickcrgggyhuidiliminioirjejpkekrlsmamemumwmznanzrsrwstszthtjtttzugukuzvevizazmzw",
+      ac: "aeatbdbecncrcyfjidiliminirjpkekrlklsmamemumwmznzpapgrsrwszthtjtzugukvnzazmzw",
+      gob: "arbocldoecesgthnmxnipapesvve", or: "atbicicriditjpkekrmunathtzug", go: "cicridjpkekrthtzug", ne: "jpkekrtzug",
+      me: "keuk", sc: "ketzug", sch: "aeidnguk", web: "idpktrza", "k12": "iltr", gen: "innztr", idv: "hktw",
+      "ltd plc": "uk", "asn id": "au", school: "nzza", "govt geek kiwi maori iwi": "nz", "ad ed gr lg": "jp",
+      "pe re": "kr", "firm ind res nic": "in", "nom law": "za", muni: "il", per: "sg", name: "myvn", biz: "idpktrvn",
+      my: "id", in: "th", gv: "at"
+    }).flatMap(([labels, codes]) => labels.split(" ").flatMap((label) => codes.match(/../g).map((cc) => `${label}.${cc}`)))
   );
+
+  // Trailing dots, in linear time: /\.+$/ is quadratic on an inner dot run.
+  function stripDots(h) {
+    let end = h.length;
+    while (h[end - 1] === ".") end -= 1;
+    return h.slice(0, end);
+  }
 
   // Why a custom-site entry was refused, for the UI: "empty", "invalid" or
   // "public-suffix"; { domain } when it is accepted.
@@ -1601,18 +1617,10 @@
     const withoutScheme = text.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
     // Drop path/query/fragment (and "\\" after a scheme, per WHATWG), userinfo, ":port".
     let host = withoutScheme.split(withoutScheme !== text ? /[/\\?#]/ : /[/?#]/)[0].replace(/^.*@/, "").replace(/:\d*$/, "");
-    // Same fixed-point rule as the canonical normalizeHostname (FS Engine/
-    // hostnames.js): "www.www.a.com" must settle in one call, so strip repeated
-    // "www." prefixes and trailing dots until nothing changes.
-    const stripHost = (h) => {
-      let prev;
-      do {
-        prev = h;
-        h = h.replace(/^(?:www\.)+/, "").replace(/\.+$/, "");
-      } while (h !== prev);
-      return h;
-    };
-    host = stripHost(host);
+    // One pass is a fixed point: "+" takes every "www.", and cutting dots exposes none.
+    const stripHost = (h) => stripDots(h.replace(/^(?:www\.)+/, ""));
+    // Cap before URL/punycode work; "" is refused below.
+    host = stripHost(host.length > 2048 ? "" : host);
 
     // Unicode IDN -> punycode so it validates and matches browser hostnames.
     if (/[^\x00-\x7f]/.test(host)) {
@@ -1645,28 +1653,29 @@
       return { reason: "invalid" };
     }
 
-    return PUBLIC_SUFFIXES.has(host) ? { reason: "public-suffix" } : { domain: host };
+    return PUBLIC_SUFFIXES.has(host) ? { reason: "public-suffix", suffix: host } : { domain: host };
   }
 
-  function normalizeCustomDomainValue(value) {
-    return parseCustomDomain(value).domain || "";
-  }
-
-  function normalizeCustomSites(value) {
+  function normalizeCustomSites(value, keepBroad) {
     if (!Array.isArray(value)) {
       return [];
     }
 
     const byDomain = new Map();
 
-    value.slice(0, MAX_CUSTOM_SITES).forEach((entry) => {
+    // The cap counts accepted domains: refused and repeated entries take no place.
+    for (const entry of value) {
+      if (byDomain.size >= MAX_CUSTOM_SITES) break;
       const source = typeof entry === "string" ? { domain: entry } : safeObject(entry);
-      const domain = normalizeCustomDomainValue(source.domain);
+      // Storage paths pass keepBroad: a saved suffix is user data, kept, marked, never a rule.
+      // Input validation does not, so a typed suffix is still refused.
+      const parsed = parseCustomDomain(source.domain);
+      const domain = parsed.domain || (keepBroad && parsed.suffix);
 
       if (domain && !byDomain.has(domain)) {
-        byDomain.set(domain, { domain, enabled: source.enabled !== false });
+        byDomain.set(domain, { domain, enabled: source.enabled !== false, ...(parsed.suffix && { tooBroad: true }) });
       }
-    });
+    }
 
     return [...byDomain.values()];
   }
@@ -1837,11 +1846,15 @@
   }
 
   function normalizeCustomAlternatives(value) {
-    return (Array.isArray(value) ? value : [])
-      .slice(0, CUSTOM_LIMITS.total)
-      .map((entry, index) => sanitizeCustomAlternative(entry, { seq: index }))
-      .filter((result) => result.ok)
-      .map((result) => result.value);
+    let room = CUSTOM_LIMITS.total;
+
+    // The cap counts accepted entries. flatMap keeps the caller's kind of array.
+    return (Array.isArray(value) ? value : []).flatMap((entry, seq) => {
+      const result = room > 0 && sanitizeCustomAlternative(entry, { seq });
+      if (!result.ok) return [];
+      room -= 1;
+      return [result.value];
+    });
   }
 
   // ===========================================================================
@@ -1896,15 +1909,20 @@
       muted: "#a9b4c2",
       accent: "#7ef0a8"
     },
+    // The website's (fitshield.net) palette.
     light: {
-      bg: "#f4f6fa",
-      panel: "#ffffff",
-      border: "#d6dde6",
-      text: "#1b2430",
-      muted: "#5a6675",
-      accent: "#15a05a"
+      bg: "#f2f2ee",
+      panel: "#fffdf7",
+      border: "#161616",
+      text: "#161616",
+      muted: "#55524c",
+      accent: "#22b14c"
     }
   };
+
+  // An earlier release's light preset: a stored copy was never hand-picked, so it
+  // draws as today's. Storage is not rewritten.
+  const RETIRED_LIGHT_PRESET = { bg: "#f4f6fa", panel: "#ffffff", border: "#d6dde6", text: "#1b2430", muted: "#5a6675", accent: "#15a05a" };
 
   function normalizeThemeMode(mode) {
     return THEME_MODE_OPTIONS.includes(mode) ? mode : DEFAULT_THEME_MODE;
@@ -2066,13 +2084,13 @@
     });
   }
 
-  // True when a stored theme is still an untouched preset, so following the OS is
-  // safe. Once the user has hand-picked colours, "system" must not overwrite them.
+  // True when the mode's preset should be drawn instead of the stored theme.
+  // Hand-picked colours are never overwritten.
   function shouldUseResolvedPreset(theme, mode) {
-    return (
-      normalizeThemeMode(mode) === "system" &&
-      (!theme || themeMatchesPreset(theme, THEME_MODE_PRESETS.dark) || themeMatchesPreset(theme, THEME_MODE_PRESETS.light))
-    );
+    const normalized = normalizeThemeMode(mode);
+    if (normalized === "dark") return false;
+    if (!theme || themeMatchesPreset(theme, RETIRED_LIGHT_PRESET)) return true;
+    return normalized === "system" && Object.values(THEME_MODE_PRESETS).some((preset) => themeMatchesPreset(theme, preset));
   }
 
   function hexToRgba(hex, alpha) {
@@ -2103,9 +2121,7 @@
       const url = new URL(looksLikeUrl ? text : `https://${text}`);
       // Strip "www.", a trailing root dot, and the brackets an IPv6 literal
       // carries. What is left is a host and nothing else.
-      const host = url.hostname
-        .replace(/^www\./, "")
-        .replace(/\.+$/, "")
+      const host = stripDots(url.hostname.replace(/^www\./, ""))
         .replace(/^\[|\]$/g, "")
         .toLowerCase();
 
@@ -2519,20 +2535,11 @@
   }
 
   /**
-   * Read a raw storage snapshot as a fully normalized settings object. Every
-   * consumer goes through this, so a missing or junk value can never mean
-   * something different in two places.
-   */
-  /**
    * Every storage key `readSettings` reads — and therefore the exact set a caller
    * needs to fetch before calling it.
    *
-   * It lives here because it is a property of readSettings, and because the two
-   * callers that need it were each solving the problem differently and wrongly:
-   * background.js kept its own hand-maintained copy (which still listed
-   * `siteBypasses`, a key readSettings drops), and preferences.js gave up and
-   * called `storage.local.get(null)` — pulling the whole profile, including the
-   * three unbounded lifetime `blockedBy*` count maps, on every preference save.
+   * It lives here because it is a property of readSettings: no caller should keep
+   * its own list, or fetch the whole profile with `get(null)`.
    *
    * A test asserts that readSettings(get(SETTINGS_KEYS)) equals
    * readSettings(get(null)) for a populated profile, so this cannot drift out of
@@ -2590,6 +2597,11 @@
     "themeMode"
   ];
 
+  /**
+   * Read a raw storage snapshot as a fully normalized settings object. Every
+   * consumer goes through this, so a missing or junk value can never mean
+   * something different in two places.
+   */
   function readSettings(raw, options) {
     const defaults = defaultState();
     const source = safeObject(raw);
@@ -2664,7 +2676,7 @@
       customSitesEnabled: get("customSitesEnabled") !== false,
       // Was absent, so an export/import round trip replaced every custom blocked
       // domain with the empty default and called it a success.
-      customSites: normalizeCustomSites(get("customSites")),
+      customSites: normalizeCustomSites(get("customSites"), true),
       disabledDeliverySiteKeys: toStringList(get("disabledDeliverySiteKeys"), 5000),
       disabledFastFoodSiteKeys: toStringList(get("disabledFastFoodSiteKeys"), 5000),
       enabledCountries: toStringList(get("enabledCountries"), 500),
@@ -2804,6 +2816,7 @@
     MAX_COUNT_KEYS,
     MAX_STAT_TOTAL,
     normalizeStatHistory,
+    isDayKey,
     applyStatEvent,
     weeklyRecap,
     localDayKey,

@@ -30,7 +30,7 @@
     "message": "Laikmačio trukmė"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Tęsti appears."
+    "message": "Nustatykite atgalinį skaičiavimą, po kurio pasirodo Tęsti."
   },
   "customSecondsLabel": {
     "message": "Pasirinktinės sekundės"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Pašalinti $1 iš greitosios prieigos"
+  },
+  "quickAccessLimitReached": {
+    "message": "Blokavimas įjungtas, bet greitoje prieigoje jau yra $1 nuorodų, todėl jis neprisegtas. Pašalinkite nuorodą, kad atlaisvintumėte vietos."
   },
   "themeHeading": {
     "message": "Tema"
@@ -602,11 +605,23 @@
   "catLabelVenueOrdering": {
     "message": "Užsakymas vietoje"
   },
+  "importExpired": {
+    "message": "Failas nebėra atidarytas. Norėdami atkurti, pasirinkite jį dar kartą."
+  },
+  "exportExpired": {
+    "message": "FitShield buvo paleista iš naujo, kol užšifruota atsarginė kopija dar nebuvo išsaugota, todėl niekas neįrašyta. Eksportuokite dar kartą."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 pridėtas ir įjungtos pasirinktinės svetainės, kad jis būtų blokuojamas."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 pridėtas, bet nepavyko įjungti „Pasirinktinės svetainės“, todėl jis dar neblokuojamas."
+  },
   "customSiteSaveFailed": {
     "message": "Nepavyko išsaugoti šios svetainės. Jūsų blokavimo sąrašas nepakeistas."
+  },
+  "saveNotConfirmed": {
+    "message": "Šis pakeitimas nepatvirtintas. Prieš bandydami dar kartą, patikrinkite savo sąrašą."
   },
   "customSitesLimitReached": {
     "message": "Pasiekėte $1 pasirinktinių svetainių ribą. Pašalinkite vieną, kad pridėtumėte kitą."
@@ -841,5 +856,53 @@
   },
   "scheduleWindowEnd": {
     "message": "$1 langas: pabaigos laikas"
+  },
+  "customSiteTooBroad": {
+    "message": "Per plati, neužblokuota. Tai visa domeno galūnė; pašalinkite ją ir pridėkite konkrečią svetainę."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ patenka į išsaugotą įrašą, kuris per platus, kad būtų užblokuotas, todėl jis atsivertų įprastai."
+  },
+  "customAltLimitReached": {
+    "message": "Pasiekėte $1 pasirinktinių alternatyvų ribą. Pašalinkite vieną, kad pridėtumėte kitą."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Kai kurie šio failo nustatymai buvo sugadinti, todėl jiems palikti dabartiniai jūsų nustatymai."
+  },
+  "importNotCarriedSites": {
+    "message": "Išsaugotos, bet neblokuojamos pasirinktinės svetainės iš šio failo: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "„FitShield“ blokuoja daugiausia 500 pasirinktinių svetainių."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Išsaugotos, bet nerodomos pasirinktinės alternatyvos iš šio failo: $1. „FitShield“ rodo daugiausia 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Kai kurie šio failo įrašai nebuvo perkelti."
+  },
+  "importNothingRestored": {
+    "message": "Iš šio failo nepavyko nieko atkurti, todėl dabartiniai jūsų nustatymai nepakeisti."
+  },
+  "hostAccessOff": {
+    "message": "„FitShield“ neturi prieigos prie visų svetainių, todėl negali patikimai blokuoti."
+  },
+  "hostAccessTurnOn": {
+    "message": "Įjungti prieigą prie svetainių"
+  },
+  "hostAccessRefused": {
+    "message": "„FitShield“ vis dar neturi prieigos prie visų svetainių. Niekas nepakeista."
+  },
+  "diagHostAccessOff": {
+    "message": "Prieiga prie svetainių: ne visos svetainės"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ yra blokavimo sąraše, bet „FitShield“ neturi prieigos prie šios svetainės, todėl ji atsivertų įprastai."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Niekas nepakeista. Atkūrus šią atsarginę kopiją, jūsų pačių kopija būtų per didelė atkurti ($1 KB; riba – $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Niekas nepakeista. Atkūrus šią atsarginę kopiją, jūsų duomenys būtų per dideli, kad būtų galima vėl sukurti atsarginę kopiją."
   }
 }

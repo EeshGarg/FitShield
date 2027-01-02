@@ -196,7 +196,11 @@ class FitShieldAccessibilityService : AccessibilityService() {
         val m = matcher
         val brand = if (pkg != null) m?.match(pkg) else null
         when (ForegroundEventFilter.decide(pkg, self, imePackage(now), brand != null, lastPkg, lastAt, now, COOLDOWN_MS)) {
-            ForegroundEventFilter.Action.IGNORE -> return
+            ForegroundEventFilter.Action.IGNORE -> {
+                // The user opened FitShield: the watched app is no longer in front.
+                if (pkg == self && ForegroundEventFilter.ownWindowEndsWatch(event.className?.toString())) cancelRecheck()
+                return
+            }
             ForegroundEventFilter.Action.DEBOUNCED -> {
                 // A quick return via recents is not a free pass: look again when the cooldown ends.
                 if (brand != null) scheduleDebounceRecheck(brand, COOLDOWN_MS - (now - lastAt))
@@ -210,6 +214,13 @@ class FitShieldAccessibilityService : AccessibilityService() {
                 // unlocked app is still in front, so it must not cancel the unlock-expiry
                 // recheck; that re-verifies the wall clock at fire time. A pending debounce
                 // recheck is about one switch, so any real window ends it.
+                //
+                // Known limit: in split-screen or freeform the unlocked app can stay visible
+                // while another Activity takes focus, and it is then not re-blocked at expiry
+                // until it opens a new window. These events cannot tell that apart from the
+                // user having left, and getWindows() needs canRetrieveWindowContent=true,
+                // which this service deliberately does not declare. Keeping the timer armed
+                // without that knowledge would send the user home out of an unrelated app.
                 if (debounceWatch || (pkg != null && isActivityWindow(pkg, event.className?.toString()))) cancelRecheck()
                 return
             }
@@ -274,7 +285,11 @@ class FitShieldAccessibilityService : AccessibilityService() {
         return imePkg
     }
 
-    override fun onInterrupt() { cancelRecheck() }
+    override fun onInterrupt() {
+        // Deliberately empty. onInterrupt asks a service to stop its current FEEDBACK
+        // (speech, vibration); FitShield gives none. It says nothing about which app is
+        // in front, so the pending unlock-expiry check has to survive it.
+    }
 
     companion object {
         private const val TAG = "FitShieldA11y"

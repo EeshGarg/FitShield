@@ -461,10 +461,12 @@ async function renderWarning(context, grantReply) {
 const LIMITED = { passDailyLimit: 3, passesLeftToday: 2, passesUsedToday: 1, nextPassAt: 0, passLimitReason: "", passCooldownMinutes: 10 };
 
 test("block page stays locked after the cooldown ends, until a reload", async () => {
-  const p = await renderWarning({ ...LIMITED, nextPassAt: Date.now() + 250, passLimitReason: "cooldown" });
+  // Wide enough that rendering on a loaded machine still finishes inside the cooldown.
+  const nextPassAt = Date.now() + 3000;
+  const p = await renderWarning({ ...LIMITED, nextPassAt, passLimitReason: "cooldown" });
   await p.finishPause();
   assert.equal(p.$("continue").disabled, true);
-  await wait(600);
+  await wait(nextPassAt - Date.now() + 300);
   await p.finishPause();
   assert.equal(p.$("continue").disabled, false, "cooldown is over; Continue must work without a reload");
   assert.doesNotMatch(p.$("hint").textContent, /passCooldownActive|Next pass available/);
@@ -511,9 +513,10 @@ async function androidPause(info) {
 }
 
 test("Android 'Open anyway' stays disabled after the cooldown ends", async () => {
-  const p = await androidPause({ passesLeftToday: 2, nextPassAt: Date.now() + 1200 });
+  const nextPassAt = Date.now() + 3000;
+  const p = await androidPause({ passesLeftToday: 2, nextPassAt });
   assert.equal(p.btn.disabled, true);
-  await wait(1500);
+  await wait(nextPassAt - Date.now() + 300);
   assert.equal(p.btn.disabled, false, "cooldown over; the button must come back");
   await p.btn.dispatch("click");
   assert.deepEqual(p.calls, [5]);

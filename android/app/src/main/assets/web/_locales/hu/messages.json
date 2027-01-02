@@ -30,7 +30,7 @@
     "message": "Időzítő időtartama"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Folytatás appears."
+    "message": "Állítsa be a visszaszámlálást, amely a Folytatás megjelenése előtt fut."
   },
   "customSecondsLabel": {
     "message": "Egyéni másodpercek"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "$1 eltávolítása a gyorselérésből"
+  },
+  "quickAccessLimitReached": {
+    "message": "A blokkolás be van kapcsolva, de a gyors hozzáférésben már $1 parancsikon van, ezért nem lett kitűzve. Helyfelszabadításhoz távolítson el egy parancsikont."
   },
   "themeHeading": {
     "message": "Téma"
@@ -602,11 +605,23 @@
   "catLabelVenueOrdering": {
     "message": "Rendelés a helyszínen"
   },
+  "importExpired": {
+    "message": "A fájl már nincs megnyitva. A visszaállításhoz válassza ki újra."
+  },
+  "exportExpired": {
+    "message": "A FitShield újraindult, mielőtt a titkosított biztonsági mentést el lehetett volna menteni, ezért semmi sem lett kiírva. Exportálja újra."
+  },
   "quickAddEnabledCategory": {
     "message": "A(z) $1 hozzáadva, és az Egyéni webhelyek be lettek kapcsolva, hogy blokkolva legyen."
   },
+  "quickAddEnableFailed": {
+    "message": "A(z) $1 hozzáadva, de az „Egyéni webhelyek” bekapcsolása nem sikerült, ezért még nincs blokkolva."
+  },
   "customSiteSaveFailed": {
     "message": "Nem sikerült menteni az oldalt. A tiltólista nem változott."
+  },
+  "saveNotConfirmed": {
+    "message": "A módosítás nem lett megerősítve. Mielőtt újra próbálkozna, ellenőrizze a listát."
   },
   "customSitesLimitReached": {
     "message": "Elérte az egyéni oldalak $1 darabos korlátját. Távolítson el egyet, hogy újat adhasson hozzá."
@@ -841,5 +856,53 @@
   },
   "scheduleWindowEnd": {
     "message": "$1. időablak: befejezési idő"
+  },
+  "customSiteTooBroad": {
+    "message": "Túl tág, nincs blokkolva. Ez egy teljes tartományvégződés; távolítsd el, és adj hozzá egy konkrét webhelyet."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1” egy olyan mentett bejegyzés alá tartozik, amely túl tág a blokkoláshoz, ezért normálisan megnyílna."
+  },
+  "customAltLimitReached": {
+    "message": "Elérte az egyéni alternatívák $1 darabos korlátját. Távolítson el egyet, hogy újat adhasson hozzá."
+  },
+  "importNotCarriedDamaged": {
+    "message": "A fájl egyes beállításai sérültek voltak, ezért azoknál a jelenlegi beállításai maradtak meg."
+  },
+  "importNotCarriedSites": {
+    "message": "A fájlból elmentett, de nem blokkolt egyéni webhelyek száma: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "A FitShield legfeljebb 500 egyéni webhelyet blokkol."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "A fájlból elmentett, de meg nem jelenített egyéni alternatívák száma: $1. A FitShield legfeljebb 60-at jelenít meg."
+  },
+  "importNotCarriedEntries": {
+    "message": "A fájl egyes bejegyzéseit nem vettük át."
+  },
+  "importNothingRestored": {
+    "message": "Ebből a fájlból semmit sem sikerült visszaállítani, ezért a jelenlegi beállításai nem változtak."
+  },
+  "hostAccessOff": {
+    "message": "A FitShield nem fér hozzá minden webhelyhez, ezért nem tud megbízhatóan blokkolni."
+  },
+  "hostAccessTurnOn": {
+    "message": "Webhely-hozzáférés bekapcsolása"
+  },
+  "hostAccessRefused": {
+    "message": "A FitShield továbbra sem fér hozzá minden webhelyhez. Semmi sem változott."
+  },
+  "diagHostAccessOff": {
+    "message": "Webhely-hozzáférés: nem minden webhely"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1” rajta van a blokkolólistán, de a FitShield nem fér hozzá a webhelyhez, ezért normálisan megnyílna."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Semmi sem változott. A biztonsági mentés visszaállítása után a saját mentése túl nagy lenne a visszaállításhoz ($1 KB; a korlát $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Semmi sem változott. A biztonsági mentés visszaállítása után az adatai túl nagyok lennének ahhoz, hogy újra menteni lehessen őket."
   }
 }

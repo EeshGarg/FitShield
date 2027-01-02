@@ -332,6 +332,9 @@
   "mbChipRemoveAria": {
     "message": "从快速访问中移除 $1"
   },
+  "quickAccessLimitReached": {
+    "message": "屏蔽已开启，但快速访问中已有 $1 个快捷方式，因此未能固定。请移除一个快捷方式以腾出空间。"
+  },
   "themeHeading": {
     "message": "主题"
   },
@@ -689,11 +692,23 @@
   "warningSentenceEnd": {
     "message": "。"
   },
+  "importExpired": {
+    "message": "该文件已不再处于打开状态。请重新选择它以进行还原。"
+  },
+  "exportExpired": {
+    "message": "加密备份尚未保存，FitShield 就重新启动了，因此未写入任何内容。请重新导出。"
+  },
   "quickAddEnabledCategory": {
     "message": "已添加 $1，并已开启自定义网站，使其被屏蔽。"
   },
+  "quickAddEnableFailed": {
+    "message": "已添加 $1，但无法开启“自定义网站”，因此它尚未被屏蔽。"
+  },
   "customSiteSaveFailed": {
     "message": "无法保存该网站。你的屏蔽列表未更改。"
+  },
+  "saveNotConfirmed": {
+    "message": "该更改未得到确认。请先检查你的列表，然后再试。"
   },
   "customSitesLimitReached": {
     "message": "你已达到 $1 个自定义网站的上限。请移除一个后再添加其他网站。"
@@ -925,5 +940,53 @@
   },
   "scheduleWindowEnd": {
     "message": "时段 $1：结束时间"
+  },
+  "customSiteTooBroad": {
+    "message": "范围过大，未拦截。这是整个域名后缀；请移除它并添加具体的网站。"
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1”属于某个已保存但范围过大、无法拦截的条目，因此会正常打开。"
+  },
+  "customAltLimitReached": {
+    "message": "你已达到 $1 个自定义替代选项的上限。请移除一个后再添加其他替代选项。"
+  },
+  "importNotCarriedDamaged": {
+    "message": "此文件中的部分设置已损坏，因此这些项目保留了您当前的设置。"
+  },
+  "importNotCarriedSites": {
+    "message": "此文件中有 $1 个自定义网站已保存但未被屏蔽。"
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield 最多屏蔽 500 个自定义网站。"
+  },
+  "importNotCarriedAlternatives": {
+    "message": "此文件中有 $1 个自定义替代选项已保存但未显示。FitShield 最多显示 60 个。"
+  },
+  "importNotCarriedEntries": {
+    "message": "此文件中的部分条目未带过来。"
+  },
+  "importNothingRestored": {
+    "message": "无法从此文件还原任何内容，因此您当前的设置未更改。"
+  },
+  "hostAccessOff": {
+    "message": "FitShield 没有所有网站的访问权限，因此无法可靠地拦截。"
+  },
+  "hostAccessTurnOn": {
+    "message": "开启网站访问权限"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield 仍然没有所有网站的访问权限。未更改任何内容。"
+  },
+  "diagHostAccessOff": {
+    "message": "网站访问权限：并非所有网站"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1”在拦截列表中，但 FitShield 没有该网站的访问权限，因此会正常打开。"
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "未更改任何内容。恢复此备份后，您自己的备份会过大而无法恢复（$1 KB；上限为 $2 KB）。"
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "未更改任何内容。恢复此备份后，您的数据会过大，无法再次备份。"
   }
 }

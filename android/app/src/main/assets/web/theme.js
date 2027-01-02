@@ -1,17 +1,18 @@
 /**
- * FitShield shared theme helpers — one implementation of the glass-preserving
- * color application, used by BOTH the dashboard (app.js) and the block screen
- * (block.js). Panels stay translucent (tinted from the chosen panel color) so the
- * living gradient still shows through; the lit edges, focus rings and accent
- * bloom track the chosen accent. Exposes `self.FitShieldTheme`.
+ * FitShield shared theme helpers — one implementation of the color application,
+ * used by BOTH the dashboard (app.js) and the block screen (block.js). The look
+ * is the website's (fitshield.net): solid surfaces, ink borders, hard shadows and
+ * accent cards, all derived from the chosen colors. Exposes `self.FitShieldTheme`.
  */
 (function (global) {
   "use strict";
 
   const PRESETS = {
-    dark: { bg: "#0d1117", panel: "#161c25", text: "#f3f8fb", accent: "#7ef0a8", radius: 16 },
-    light: { bg: "#f5f7fa", panel: "#ffffff", text: "#0d1117", accent: "#7ef0a8", radius: 16 }
+    dark: { bg: "#0d1117", panel: "#161c25", text: "#f3f8fb", accent: "#7ef0a8", radius: 8 },
+    light: { bg: "#f2f2ee", panel: "#fffdf7", text: "#161616", accent: "#22b14c", radius: 8 }
   };
+  // The radius earlier releases stored inside their presets.
+  const RETIRED_RADIUS = 16;
 
   function hexToRgb(hex) {
     let h = String(hex || "").replace("#", "");
@@ -30,6 +31,42 @@
   }
   function presetFor(mode) { return { ...PRESETS[resolveMode(mode)] }; }
 
+  // Light presets that earlier releases stored (Android's, then the extension's,
+  // which a restored extension backup carries over). Nobody hand-picked them, so
+  // they draw as today's preset in Light as well as System.
+  const RETIRED_LIGHT = [
+    { bg: "#f5f7fa", panel: "#ffffff", text: "#0d1117", accent: "#7ef0a8" },
+    { bg: "#f4f6fa", panel: "#ffffff", text: "#1b2430", accent: "#15a05a" }];
+  // Colour sets nobody hand-picked: the presets above (earlier builds stored one
+  // when "System" was chosen), the retired ones and the extension's dark preset.
+  const UNTOUCHED = [PRESETS.dark, PRESETS.light, ...RETIRED_LIGHT,
+    { bg: "#0f141b", panel: "#1a212b", text: "#edf2f7", accent: "#7ef0a8" }];
+  const COLOR_KEYS = ["bg", "panel", "text", "accent"];
+  // The colours to show for a stored set. In "system" mode an untouched preset
+  // follows the phone (core's shouldUseResolvedPreset); only a chosen corner
+  // radius is kept. Hand-picked colours are never overwritten, and nothing here
+  // rewrites storage.
+  function resolveColors(stored, mode) {
+    const base = presetFor(mode);
+    if (!stored || typeof stored !== "object") return base;
+    const matches = (list) => list.some((p) =>
+      COLOR_KEYS.every((k) => stored[k] == null || String(stored[k]).toLowerCase() === p[k]));
+    const retired = mode !== "dark" && stored.bg != null && matches(RETIRED_LIGHT);
+    const system = mode !== "light" && mode !== "dark";
+    if (!retired && !(system && matches(UNTOUCHED))) return { ...base, ...stored };
+    const oldDefault = retired && Number(stored.radius) === RETIRED_RADIUS;
+    return stored.radius == null || oldDefault ? base : { ...base, radius: stored.radius };
+  }
+
+  // Call `onChange` when the phone switches between dark and light while the app
+  // stays alive (uiMode is in configChanges, so the page is not reloaded).
+  function watchSystem(onChange) {
+    const query = global.matchMedia && global.matchMedia("(prefers-color-scheme: dark)");
+    if (!query) return;
+    if (query.addEventListener) query.addEventListener("change", onChange);
+    else if (query.addListener) query.addListener(onChange);
+  }
+
   // --- WCAG contrast helpers -------------------------------------------------
   // The accent is user-pickable, so text derived from it must be computed, not
   // assumed: pure yellow on the light theme is ~3.9:1 under a fixed 45% mix.
@@ -46,13 +83,14 @@
   function mix(a, b, w) {
     return { r: a.r * w + b.r * (1 - w), g: a.g * w + b.g * (1 - w), b: a.b * w + b.b * (1 - w) };
   }
-  function over(fg, alpha, bg) { return mix(fg, bg, alpha); }
-  // Every surface text can land on: the page, both glass panels composited over
-  // it, and each with the frosted top bloom on top (worst case for light text).
+  // The quieter surface (list rows, fields): halfway between panel and page.
+  function softPanel(c) { return mix(hexToRgb(c.panel), hexToRgb(c.bg), 0.5); }
+  // Every surface accent text can land on, plus a slightly lighter version of
+  // each as headroom (worst case for light text).
   function surfaces(c, light) {
-    const bg = hexToRgb(c.bg), panel = hexToRgb(c.panel), white = { r: 255, g: 255, b: 255 };
-    const base = [bg, over(panel, light ? 0.70 : 0.58, bg), over(panel, light ? 0.62 : 0.50, bg)];
-    return base.concat(base.map((s) => over(white, light ? 0.5 : 0.06, s)));
+    const white = { r: 255, g: 255, b: 255 };
+    const base = [hexToRgb(c.bg), hexToRgb(c.panel), softPanel(c)];
+    return base.concat(base.map((s) => mix(white, s, light ? 0.5 : 0.06)));
   }
   function minContrast(fg, surf) { return Math.min.apply(null, surf.map((s) => contrast(fg, s))); }
   // Pull `from` toward `toward` in 5% steps until it clears `min` on all surfaces.
@@ -104,6 +142,9 @@
     return rgbToHex(readableMix(hexToRgb(c.text), ext, 1, surf, TEXT_MIN));
   }
 
+  // [name, light fill, dark tint hue]
+  const CARDS = [["yellow", "#f4ce46"], ["blue", "#8ec7ed"], ["pink", "#f6b3c3"], ["mint", "#dff3e5", "#22b14c"]];
+
   // Only literal hex colours (what the theme UI's colour inputs write) may
   // reach a style property; anything else falls back to the preset value.
   const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -115,7 +156,7 @@
       out[k] = typeof src[k] === "string" && HEX.test(src[k]) ? src[k] : base[k];
     }
     const r = Number(src.radius);
-    out.radius = Number.isFinite(r) ? Math.min(1000, Math.max(0, Math.round(r))) : 16;
+    out.radius = Number.isFinite(r) ? Math.min(1000, Math.max(0, Math.round(r))) : 8;
     return out;
   }
 
@@ -130,25 +171,31 @@
     s.setProperty("--bg", c.bg);
     s.setProperty("--text", c.text);
     s.setProperty("--accent", c.accent);
-    s.setProperty("--panel", hexToRgba(c.panel, light ? 0.70 : 0.58));
-    s.setProperty("--panel-soft", hexToRgba(c.panel, light ? 0.62 : 0.50));
-    s.setProperty("--border", hexToRgba(c.text, 0.12));
-    s.setProperty("--muted", hexToRgba(c.text, 0.62));
+    // The site's near-black border in Light; the same structure, pale, in Dark.
+    const ink = light ? c.text : rgbToHex(mix(hexToRgb(c.text), hexToRgb(c.bg), 0.62));
+    s.setProperty("--panel", rgbToHex(hexToRgb(c.panel)));
+    s.setProperty("--panel-soft", rgbToHex(softPanel(c)));
+    s.setProperty("--ink", ink);
+    s.setProperty("--muted", hexToRgba(c.text, light ? 0.72 : 0.66));
     s.setProperty("--accent-ink", derived.ink);
     s.setProperty("--radius", c.radius + "px");
-    s.setProperty("--accent-soft", hexToRgba(c.accent, 0.28));
-    s.setProperty("--glass-hi", light ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.10)");
-    s.setProperty("--glass-bloom", light ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.06)");
+    s.setProperty("--danger", light ? "#b3261e" : "#ff8a80");
+    // Accent cards: the site's colours with the site's ink on a light theme, a
+    // quiet tint of the panel under the theme's text on a dark one.
+    s.setProperty("--fs-card-ink", light ? "#161616" : c.text);
+    for (const [name, solid, soft] of CARDS) {
+      s.setProperty("--fs-" + name, light ? solid : `color-mix(in srgb, ${soft || solid} 22%, var(--panel))`);
+    }
   }
 
   // Read stored theme (mode + optional custom colors) and apply it to <html>.
   async function applyStored(storage) {
     const s = await storage.get(["themeMode", "themeColors"]);
     document.documentElement.setAttribute("data-theme", s.themeMode || "system");
-    const colors = (s.themeColors && s.themeColors.bg) ? { ...presetFor(s.themeMode), ...s.themeColors } : presetFor(s.themeMode);
+    const colors = resolveColors(s.themeColors, s.themeMode);
     applyThemeColors(colors);
     return colors;
   }
 
-  global.FitShieldTheme = { PRESETS, hexToRgb, hexToRgba, isLightColor, resolveMode, presetFor, applyThemeColors, applyStored, accentTextColors, readableText, contrast, surfaces };
+  global.FitShieldTheme = { PRESETS, hexToRgb, hexToRgba, isLightColor, resolveMode, presetFor, resolveColors, watchSystem, applyThemeColors, applyStored, accentTextColors, readableText, contrast, surfaces };
 })(typeof self !== "undefined" ? self : globalThis);

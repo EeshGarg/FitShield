@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "Alih keluar $1 daripada akses pantas"
   },
+  "quickAccessLimitReached": {
+    "message": "Sekatan dihidupkan, tetapi akses cepat sudah mengandungi $1 pintasan, jadi ia tidak disemat. Alih keluar satu pintasan untuk memberi ruang."
+  },
   "themeHeading": {
     "message": "Tema"
   },
@@ -863,11 +866,23 @@
   "catLabelVenueOrdering": {
     "message": "Pesan dari tempat duduk"
   },
+  "importExpired": {
+    "message": "Fail ini tidak lagi dibuka. Pilihnya semula untuk memulihkan."
+  },
+  "exportExpired": {
+    "message": "FitShield dimulakan semula sebelum sandaran tersulit dapat disimpan, jadi tiada apa-apa yang ditulis. Eksport semula."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 telah ditambah, dan Tapak Tersuai dihidupkan supaya ia disekat."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 telah ditambah, tetapi “Tapak tersuai” tidak dapat dihidupkan, jadi ia belum disekat."
+  },
   "customSiteSaveFailed": {
     "message": "Tidak dapat menyimpan tapak itu. Senarai sekat anda tidak berubah."
+  },
+  "saveNotConfirmed": {
+    "message": "Perubahan itu tidak disahkan. Semak senarai anda sebelum mencuba lagi."
   },
   "customSitesLimitReached": {
     "message": "Anda telah mencapai had $1 tapak tersuai. Alih keluar satu untuk menambah yang lain."
@@ -1102,5 +1117,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Tetingkap $1: masa tamat"
+  },
+  "customSiteTooBroad": {
+    "message": "Terlalu luas, tidak disekat. Ini ialah keseluruhan hujung domain; alih keluarnya dan tambah tapak tertentu."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” termasuk dalam entri tersimpan yang terlalu luas untuk disekat, jadi ia akan dibuka seperti biasa."
+  },
+  "customAltLimitReached": {
+    "message": "Anda telah mencapai had $1 alternatif tersuai. Alih keluar satu untuk menambah yang lain."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sesetengah tetapan dalam fail ini rosak, jadi tetapan semasa anda dikekalkan untuk tetapan tersebut."
+  },
+  "importNotCarriedSites": {
+    "message": "$1 tapak tersuai daripada fail ini telah disimpan tetapi tidak disekat."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield menyekat paling banyak 500 tapak tersuai."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "$1 alternatif tersuai daripada fail ini telah disimpan tetapi tidak dipaparkan. FitShield memaparkan paling banyak 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Sesetengah entri dalam fail ini tidak dibawa bersama."
+  },
+  "importNothingRestored": {
+    "message": "Tiada apa-apa dalam fail ini dapat dipulihkan, jadi tetapan semasa anda tidak diubah."
+  },
+  "hostAccessOff": {
+    "message": "FitShield tidak mempunyai akses kepada semua tapak, jadi ia tidak dapat menyekat dengan pasti."
+  },
+  "hostAccessTurnOn": {
+    "message": "Hidupkan akses tapak"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield masih tidak mempunyai akses kepada semua tapak. Tiada apa-apa yang diubah."
+  },
+  "diagHostAccessOff": {
+    "message": "Akses tapak: bukan semua tapak"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” berada dalam senarai sekatan, tetapi FitShield tidak mempunyai akses kepada tapak itu, jadi ia akan dibuka seperti biasa."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Tiada apa-apa yang diubah. Selepas sandaran ini dipulihkan, sandaran anda sendiri akan menjadi terlalu besar untuk dipulihkan ($1 KB; hadnya $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Tiada apa-apa yang diubah. Selepas sandaran ini dipulihkan, data anda akan menjadi terlalu besar untuk disandarkan semula."
   }
 }

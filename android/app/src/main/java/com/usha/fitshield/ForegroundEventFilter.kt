@@ -26,6 +26,17 @@ object ForegroundEventFilter {
 
     const val SYSTEM_UI = "com.android.systemui"
 
+    /** The code package (the manifest namespace), not the applicationId that [decide] gets as `self`. */
+    private const val OWN_MAIN_ACTIVITY = "com.usha.fitshield.MainActivity"
+
+    /**
+     * Does a window event from our OWN package end a pending re-check? Only the
+     * dashboard does: it means the user is in FitShield now, even with no launcher
+     * event in between (opened from the keep-alive notification). Our BlockActivity
+     * and our toasts must not cancel a debounce re-check.
+     */
+    fun ownWindowEndsWatch(className: String?): Boolean = className == OWN_MAIN_ACTIVITY
+
     /**
      * @param pkg      event package name (may be null/empty)
      * @param self     our own package

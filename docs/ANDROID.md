@@ -205,6 +205,16 @@ Force-stopping the app makes Android drop the AccessibilityService; app blocking
 stays off until the user re-enables it in system Accessibility settings. The
 dashboard says so rather than failing silently.
 
+**Known limit: split-screen, freeform and picture-in-picture.** The service is
+told only when a window changes and cannot read what is on the screen. That is
+deliberate, for privacy. So if you unlock a blocked app and then keep it open
+in another pane (split-screen, a freeform window or picture-in-picture) without
+it opening a new screen, FitShield cannot tell that the app is still visible,
+and it does not block the app again when the unlock runs out. The app is
+blocked again the next time it opens a new screen or comes back to the
+foreground. Closing this gap would mean giving the service permission to read
+screen content, which FitShield does not do.
+
 ---
 
 ## 4. Privacy
@@ -227,10 +237,17 @@ dashboard says so rather than failing silently.
   keeps its current value). A plain file is read at most 2 MB (the extension's
   cap); an encrypted backup envelope (below) may be up to 4 MiB;
   nested values are limited to depth 8, 20,000 nodes and 2,000-character strings
-  (a field over a limit is rejected whole); control and bidirectional-override
+  (a field over a limit is rejected whole), except `legacy`, the data earlier
+  imports and updates set aside, which may nest to depth 16 and is otherwise
+  bounded by the file cap; control and bidirectional-override
   characters are stripped; prototype-pollution keys are dropped; at most 500
-  keys are accepted; and a `customSites` list over 500 entries is truncated to
-  500, not rejected. Export is read back and compared byte for byte, and a
+  keys are accepted. A `customSites` list over 500 entries or a
+  `customAlternatives` list over 60 is not rejected: the places go to usable
+  entries first (for sites, distinct ones), and the rest are set
+  aside under `legacy`, added to what is already there, and counted to the user.
+  Other lists that lose entries to a limit or to unusable values are reported,
+  and a list or count map with nothing usable is not written. Export is read
+  back and compared byte for byte, and a
   failed or partial file is deleted. Both bridges (`WebAppBridge`,
   `BlockPageBridge`) refuse page writes to the consent record, `appUnlocks`,
   `keepAliveEnabled` and the interruption counters, to keys over 200 characters
@@ -315,7 +332,7 @@ validation-gated (it includes the Android audit).
   described in [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md) §3.
 - **Version:** every output uses the single `extension/manifest.json` version
   (`-PfitshieldVersionName` is injected), so the platforms never diverge.
-  Recorded pairs: 0.54 ↔ 1, 0.56 ↔ 8 (rejected), **1.0 ↔ 10** (an earlier 1.0 build used 9 and is superseded; never reuse 9 or 10). 1.0.1 is prepared on `main` for versionCode 11 and is not recorded as uploaded.
+  Recorded pairs: 0.54 ↔ 1, 0.56 ↔ 8 (rejected), **1.0 ↔ 10** (an earlier 1.0 build used 9 and is superseded; never reuse 9 or 10). 1.0.1 is released on GitHub (tag `1.0.1`); no bundle of it was built. 1.0.2 is prepared, not yet published, and is planned for versionCode 11; its signed bundle has not been built or uploaded.
 - Install a debug build: `adb install -r dist/android/FitShield-<version>-debug.apk`.
 
 ### Manual device test checklist (native app)

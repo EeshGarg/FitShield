@@ -12,7 +12,7 @@ const DEFAULT_THEME = {
   text: "#f3f8fb",
   muted: "#a8b4c3",
   accent: "#7ef0a8",
-  radius: 20
+  radius: 8
 };
 
 /**

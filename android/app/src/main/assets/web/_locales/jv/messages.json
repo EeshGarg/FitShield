@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "Copot $1 saka akses cepet"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokiran urip, nanging akses cepet wis ngemot $1 trabasan, mula ora disematake. Busak siji trabasan supaya ana panggonan."
+  },
   "themeHeading": {
     "message": "Tema"
   },
@@ -821,11 +824,23 @@
   "catLabelRecipe": {
     "message": "Resep"
   },
+  "importExpired": {
+    "message": "Berkas wis ora kabuka maneh. Pilih maneh kanggo mulihake."
+  },
+  "exportExpired": {
+    "message": "FitShield diwiwiti maneh sadurunge serep sing dienkripsi bisa disimpen, mula ora ana sing ditulis. Ekspor maneh."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 wis ditambahake, lan Situs Khusus diaktifake supaya diblokir."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 wis ditambahake, nanging “Situs khusus” ora bisa diaktifake, mula durung diblokir."
+  },
   "customSiteSaveFailed": {
     "message": "Situs kuwi ora bisa disimpen. Dhaptar blokir sampeyan ora owah."
+  },
+  "saveNotConfirmed": {
+    "message": "Owah-owahan kuwi durung dikonfirmasi. Priksa dhaptar sampeyan sadurunge nyoba maneh."
   },
   "customSitesLimitReached": {
     "message": "Sampeyan wis tekan wates $1 situs kustom. Busak siji kanggo nambah liyane."
@@ -1060,5 +1075,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Jendhela $1: wektu rampung"
+  },
+  "customSiteTooBroad": {
+    "message": "Ambane kakehan, ora diblokir. Iki kabeh pungkasan domain; busak lan tambahna situs tartamtu."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” kalebu ing entri sing disimpen sing ambane kakehan kanggo diblokir, dadi bakal dibukak kaya biasane."
+  },
+  "customAltLimitReached": {
+    "message": "Sampeyan wis tekan wates $1 alternatif kustom. Busak siji kanggo nambah liyane."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sawetara setelan ing berkas iki rusak, mula setelan sampeyan sing saiki tetep dienggo kanggo sing kuwi."
+  },
+  "importNotCarriedSites": {
+    "message": "$1 situs kustom saka berkas iki wis disimpen nanging ora diblokir."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield mblokir paling akeh 500 situs kustom."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "$1 alternatif kustom saka berkas iki wis disimpen nanging ora ditampilake. FitShield nampilake paling akeh 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Sawetara entri ing berkas iki ora digawa."
+  },
+  "importNothingRestored": {
+    "message": "Ora ana sing bisa dipulihake saka berkas iki, mula setelan sampeyan sing saiki ora diowahi."
+  },
+  "hostAccessOff": {
+    "message": "FitShield ora duwe akses menyang kabeh situs, mula ora bisa mblokir kanthi andal."
+  },
+  "hostAccessTurnOn": {
+    "message": "Uripake akses situs"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield isih ora duwe akses menyang kabeh situs. Ora ana sing diowahi."
+  },
+  "diagHostAccessOff": {
+    "message": "Akses situs: ora kabeh situs"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” ana ing dhaptar blokir, nanging FitShield ora duwe akses menyang situs kuwi, dadi bakal dibukak kaya biasane."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ora ana sing diowahi. Sawise serep iki dipulihake, serep sampeyan dhewe bakal kegedhen kanggo dipulihake ($1 KB; watese $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ora ana sing diowahi. Sawise serep iki dipulihake, data sampeyan bakal kegedhen kanggo diserep maneh."
   }
 }

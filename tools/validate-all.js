@@ -59,7 +59,7 @@ const BROWSER_AUDITS = ["browserA11yAudit", "announcementAudit", "firefoxAudit"]
 function classify(reporters) {
   const SKIPPED = /\b(skipped|SUSPENDED|is not built|not installed|no [A-Za-z]+ found)\b/i;
   const skipped = reporters.filter((r) => r.warnings.some((w) => SKIPPED.test(w)));
-  // Suspended audits (Chromium automation switched off on this machine) are a
+  // Suspended audits (Chromium automation not allowed, or suspended, here) are a
   // subset of the skipped ones, named and tallied separately so they can never
   // pass for an all-clear.
   const SUSPENDED = /\bSUSPENDED\b/;
@@ -113,7 +113,7 @@ ${status} validate-all: ${ok ? "PASS" : "FAIL"} — ${errors} error(s), ${warnin
 `);
 
     skipped.forEach((r) =>
-      console.log(`  ${WARN} ${suspended.includes(r) ? "SUSPENDED (Chromium automation suspended on this machine)" : "did not run"}: ${r.name}`)
+      console.log(`  ${WARN} ${suspended.includes(r) ? "SUSPENDED (Chromium automation is off or suspended on this machine)" : "did not run"}: ${r.name}`)
     );
 
     if (skipped.length) {

@@ -40,6 +40,9 @@
     return cachedCore;
   }
 
+  const getRecords = () =>
+    typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : require("./blocklist-records.js");
+
   const FILE_NAME = "fitshield-settings.json";
   const BACKUP_TYPE = "fitshield-settings-backup";
 
@@ -162,6 +165,8 @@
   const SOURCE_COUNT = Symbol("fitshield.backup.sourceCount");
   // Settings the file carried that this build cannot represent exactly (never written, never counted).
   const NOT_CARRIED = Symbol("fitshield.backup.notCarried");
+  // Settings that WERE written, but without some of the file's entries.
+  const TRIMMED = Symbol("fitshield.backup.trimmed");
 
   // Android's `themeColors` ({bg, panel, text, accent, radius}) is not a durable key here, but it
   // is read on import and mapped onto the extension's `theme` object (normalizeImported).
@@ -170,7 +175,8 @@
   // which `themeMode` already carries, so it is not written as a custom theme.
   const ANDROID_THEME_PRESETS = [
     { bg: "#0d1117", panel: "#161c25" },
-    { bg: "#f5f7fa", panel: "#ffffff" }
+    { bg: "#f5f7fa", panel: "#ffffff" },
+    { bg: "#f2f2ee", panel: "#fffdf7" }
   ];
 
   function isPlainObject(value) {
@@ -210,6 +216,9 @@
 
   // Recursively strip prototype-polluting keys from anything parsed out of a
   // file. JSON.parse itself will happily produce a literal "__proto__" key.
+  // Arrays are never cut here: MAX_BYTES already bounds what was parsed, and a cut
+  // would drop the user's entries before anything could keep or report them. Each
+  // setting is bounded by the code that normalizes it.
   function scrub(value, depth) {
     const level = depth || 0;
 
@@ -218,7 +227,7 @@
     }
 
     if (Array.isArray(value)) {
-      return value.slice(0, 5000).map((item) => scrub(item, level + 1));
+      return value.map((item) => scrub(item, level + 1));
     }
 
     if (isPlainObject(value)) {
@@ -259,7 +268,10 @@
    * version, and a count that acts as a cheap integrity check on restore.
    */
   async function collectBackup() {
-    const all = await chrome.storage.local.get(null);
+    return wrapBackup(await chrome.storage.local.get(null));
+  }
+
+  function wrapBackup(all) {
     const settings = {};
 
     DURABLE_KEYS.forEach((key) => {
@@ -382,7 +394,7 @@
     }
 
     if (source.length > MAX_BYTES) {
-      const actualKb = Math.round(source.length / 1024);
+      const actualKb = Math.ceil(source.length / 1024);
       const limitKb = MAX_BYTES / 1024;
 
       throw backupError(
@@ -446,10 +458,208 @@
   }
 
   /**
+   * Pure: is a file's value of the right kind for this setting? core.readSettings
+   * turns anything else into the default, and writing that default would erase
+   * what the profile holds. A key that fails here is treated as not in the file.
+   * A list or map that holds something, none of which survives, fails too.
+   * Keys with no rule here are accepted.
+   */
+  function isCarriable(core, key, value) {
+    const bool = (v) => typeof v === "boolean";
+    // An out-of-range number is still a number (the core clamps or defaults it).
+    // A pass limit must also be finite: 1e999 reads as 0, which is a loosening.
+    const numeric = (v) => typeof v === "number" || (typeof v === "string" && /^\s*-?\d+(\.\d+)?\s*$/.test(v));
+    const limit = (v) => numeric(v) && Number.isFinite(Number(v));
+    const list = (v, survivors) => Array.isArray(v) && (v.length === 0 || survivors(v).length > 0);
+    const strings = (v) => list(v, (items) => items.filter((item) => typeof item === "string" && item.trim()));
+    const known = (allowed) => (v) =>
+      list(v, (items) => items.filter((item) => typeof item === "string" && allowed.includes(item.trim().toLowerCase())));
+    const map = (v, normalize) => isPlainObject(v) && (Object.keys(v).length === 0 || Object.keys(normalize(v)).length > 0);
+    const time = (v) => core.normalizeTime(v, null) !== null;
+
+    const rules = {
+      enabled: bool,
+      askIntent: bool,
+      repeatFrictionEnabled: bool,
+      deliverySitesEnabled: bool,
+      fastFoodSitesEnabled: bool,
+      customSitesEnabled: bool,
+      scheduleEnabled: bool,
+      showEstimates: bool,
+      recapEnabled: bool,
+      timerSeconds: numeric,
+      passDurationMinutes: numeric,
+      passDailyLimit: limit,
+      passCooldownMinutes: limit,
+      repeatExtraSeconds: numeric,
+      blockedVisits: numeric,
+      recipesChosen: numeric,
+      caloriesAvoided: numeric,
+      legacy: isPlainObject,
+      scheduleStart: time,
+      scheduleEnd: time,
+      frictionProfile: (v) => v === "custom" || core.FRICTION_PROFILE_IDS.includes(v),
+      themeMode: (v) => core.THEME_MODE_OPTIONS.includes(v),
+      dietPreference: (v) => typeof v === "string" && core.DIETS.includes(v.trim().toLowerCase()),
+      schedule: (v) => {
+        if (!isPlainObject(v) || !["always", "windows", undefined].includes(v.mode)) return false;
+        if (v.mode === undefined && v.windows === undefined) return false;
+        if (v.windows !== undefined && !Array.isArray(v.windows)) return false;
+        const kept = core.normalizeSchedule(v).windows.length;
+        return kept > 0 || (v.mode !== "windows" && !(v.windows && v.windows.length));
+      },
+      customSites: (v) => list(v, (items) => core.normalizeCustomSites(items, true)),
+      customAlternatives: (v) => list(v, core.normalizeCustomAlternatives),
+      disabledDeliverySiteKeys: strings,
+      disabledFastFoodSiteKeys: strings,
+      enabledCountries: strings,
+      enabledCategories: strings,
+      quickAccessCountries: strings,
+      quickAccessCategories: strings,
+      alternativeFavorites: strings,
+      pantry: known(core.PANTRY_ITEMS),
+      equipment: known(core.EQUIPMENT_ITEMS),
+      avoidAllergens: (v) => list(v, (items) => core.readSettings({ avoidAllergens: items }).avoidAllergens),
+      blockedByDomain: (v) => map(v, core.normalizeCountMap),
+      blockedByCategory: (v) => map(v, core.normalizeCountMap),
+      blockedByCountry: (v) => map(v, core.normalizeCountMap),
+      stats: (v) =>
+        isPlainObject(v) &&
+        (v.totals === undefined || (isPlainObject(v.totals) && Object.values(v.totals).every(numeric))) &&
+        (v.history === undefined ||
+          list(v.history, (items) => core.normalizeStatHistory(items)) ||
+          // Rows whose dates are unusable are dropped; the totals beside them are real.
+          (v.totals !== undefined && Array.isArray(v.history) &&
+            v.history.every((row) => isPlainObject(row) && typeof row.day === "string"))),
+      theme: (v) => map(v, core.normalizeTheme),
+      // Presentation keys core.readSettings does not know are copied raw, so each
+      // is held to the type and range the page that writes it uses.
+      uiLanguage: (v) => typeof v === "string" && (v === "" || v === "system" || /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v)),
+      currency: (v) => typeof v === "string" && (v === "" || /^[A-Za-z]{3}$/.test(v)),
+      avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e7,
+      avgMealCalories: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e5,
+      mealStatsCustomized: bool,
+      cardOrder: (v) =>
+        Array.isArray(v) && v.length <= 64 &&
+        v.every((id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id))
+    };
+
+    return !Object.prototype.hasOwnProperty.call(rules, key) || rules[key](value);
+  }
+
+  /**
+   * Pure: the keys of `out` that hold less than the file did: an unusable or
+   * out-of-range entry dropped, or a list cut at its cap. Repeats, case and
+   * surrounding space are not losses, and neither is a null or blank entry.
+   * Entries parked under `legacy` are reported there, not here.
+   */
+  function trimmedKeys(core, file, source, out) {
+    const data = (v) => v !== null && v !== undefined && !(typeof v === "string" && !v.trim());
+    const same = (text) => text;
+    const lower = (text) => text.toLowerCase();
+    // A value that is not a list at all is lost whole.
+    const lost = (raw, kept, fold) => {
+      if (!Array.isArray(raw)) return data(raw);
+      const set = new Set(kept);
+      return raw.some(
+        (item) => data(item) && !((typeof item === "string" || typeof item === "number") && set.has(fold(String(item).trim())))
+      );
+    };
+    const inRange = (v) => Number(v) >= 0 && Number(v) <= core.MAX_STAT_TOTAL;
+    const lostKeys = (raw, kept) =>
+      Object.keys(raw).some((key) => data(raw[key]) && !Object.prototype.hasOwnProperty.call(kept, key));
+
+    const limits = core.CUSTOM_LIMITS;
+    const long = (value, max) => core.cleanText(value, Infinity).length > max;
+    const cutLines = (raw, count, length) => {
+      if (!Array.isArray(raw)) return data(raw);
+      const items = raw.filter(data);
+      return (
+        items.length > count ||
+        items.some((item) => {
+          const text = core.cleanText(isPlainObject(item) ? item.text || item.name : item, Infinity);
+          return !text || text.length > length;
+        })
+      );
+    };
+    const cutAlternative = (entry) => {
+      if (!data(entry)) return false;
+      const [kept] = core.normalizeCustomAlternatives([entry]);
+      return (
+        !kept ||
+        long(entry.name || entry.title, limits.name) ||
+        long(entry.description, limits.description) ||
+        cutLines(entry.ingredients, limits.ingredients, limits.ingredient) ||
+        cutLines(entry.steps, limits.steps, limits.step) ||
+        lost(entry.categories, kept.categories, lower) ||
+        lost(entry.cravings, kept.cravings, lower) ||
+        lost(entry.equipment, kept.equipment, lower)
+      );
+    };
+
+    const checks = {
+      alternativeFavorites: (raw, kept) => lost(raw, kept, same),
+      // A list longer than the cap has every entry it does not show parked, so
+      // only the shown ones are asked about.
+      customAlternatives: (raw) =>
+        Array.isArray(raw) &&
+        (raw.length > limits.total
+          ? raw.filter((entry) => core.sanitizeCustomAlternative(entry).ok).slice(0, limits.total)
+          : raw
+        ).some(cutAlternative),
+      stats: (raw, kept) => {
+        const days = new Set(kept.history.map((row) => row.day));
+        const badCount = (counts) =>
+          isPlainObject(counts) && Object.keys(kept.totals).some((event) => data(counts[event]) && !inRange(counts[event]));
+        return (
+          badCount(raw.totals) ||
+          (Array.isArray(raw.history) &&
+            raw.history.some(
+              (row) =>
+                data(row) &&
+                (!isPlainObject(row) || typeof row.day !== "string" || !days.has(row.day.slice(0, 10)) || badCount(row))
+            ))
+        );
+      },
+      schedule: (raw, kept) => {
+        const windows = (Array.isArray(raw.windows) ? raw.windows : []).filter(data);
+        const badDay = (day) => !(Number.parseInt(safeString(day), 10) >= 0 && Number.parseInt(safeString(day), 10) <= 6);
+        return (
+          windows.length > kept.windows.length ||
+          windows.some((w) => data(w.days) && (!Array.isArray(w.days) || w.days.some((day) => data(day) && badDay(day))))
+        );
+      },
+      theme: lostKeys
+    };
+    ["disabledDeliverySiteKeys", "disabledFastFoodSiteKeys", "enabledCountries", "enabledCategories",
+      "quickAccessCountries", "quickAccessCategories"].forEach((key) => {
+      checks[key] = (raw, kept) => lost(raw, kept, same);
+    });
+    ["pantry", "equipment", "avoidAllergens"].forEach((key) => {
+      checks[key] = (raw, kept) => lost(raw, kept, lower);
+    });
+    ["blockedByDomain", "blockedByCategory", "blockedByCountry"].forEach((key) => {
+      checks[key] = (raw, kept) =>
+        lostKeys(raw, kept) || Object.values(raw).some((v) => data(v) && Number(v) > core.MAX_STAT_TOTAL);
+    });
+
+    const has = (map, key) => Object.prototype.hasOwnProperty.call(map, key);
+    const trimmed = Object.keys(checks).filter((key) => has(source, key) && has(out, key) && checks[key](source[key], out[key]));
+
+    // Android's colours are written as `theme`.
+    if (!has(source, "theme") && has(out, "theme") && isPlainObject(file.themeColors) && lostKeys(file.themeColors, out.theme)) {
+      trimmed.push("theme");
+    }
+
+    return trimmed;
+  }
+
+  /**
    * Pure: run the imported map through the same normalization the runtime uses,
    * so a restore can never install a value the worker would then have to defend
-   * against. Anything unusable is replaced by its default rather than rejected,
-   * except where rejecting the whole file is safer (handled in parseBackup).
+   * against. A value of the wrong kind is left out and reported (notCarried), so
+   * the profile keeps what it has; rejecting the whole file is handled in
+   * parseBackup.
    */
   function normalizeImported(settings) {
     const core = getCore();
@@ -464,6 +674,41 @@
       );
     }
 
+    // A value of the wrong kind is dropped BEFORE migration and normalization,
+    // both of which would replace it with a default.
+    const source = {};
+    const notCarried = [];
+
+    Object.keys(settings).forEach((key) => {
+      if (key === core.SCHEMA_KEY || key === "themeColors" || isCarriable(core, key, settings[key])) {
+        source[key] = settings[key];
+      } else {
+        notCarried.push(key);
+      }
+    });
+
+    const DERIVED_FROM = {
+      stats: ["blockedVisits", "recipesChosen", "caloriesAvoided"],
+      schedule: ["scheduleEnabled", "scheduleStart", "scheduleEnd"],
+      passes: ["siteBypasses"],
+      alternativeFavorites: ["recipeFavorites"]
+    };
+
+    // A legacy key standing beside a newer form that was left out goes with it:
+    // on its own it would rebuild that setting over what the profile holds.
+    Object.keys(DERIVED_FROM).forEach((derived) => {
+      if (notCarried.includes(derived)) {
+        DERIVED_FROM[derived].forEach((key) => {
+          if (Object.prototype.hasOwnProperty.call(source, key)) {
+            delete source[key];
+            notCarried.push(key);
+          }
+        });
+      }
+    });
+
+    let uncounted = notCarried.length;
+
     // Bring an older file up to the current schema BEFORE normalizing it.
     //
     // This used to stamp SCHEMA_VERSION unconditionally at the end, which made
@@ -471,8 +716,8 @@
     // circuited on `from >= SCHEMA_VERSION` and a 0.54 backup's blockedVisits /
     // recipesChosen were never translated into `stats`. The counters were
     // physically present in storage and every one of the seven cards read zero.
-    const migrated = core.migrateState(settings);
-    const upgraded = migrated.error ? settings : migrated.state;
+    const migrated = core.migrateState(source);
+    const upgraded = migrated.error ? source : migrated.state;
 
     const normalized = core.readSettings(upgraded);
     const out = {};
@@ -482,18 +727,10 @@
     // NOT allowed to widen that set on its own — it fills in every default, and
     // adopting those would let a two-key backup overwrite the current profile's
     // schedule, passes and statistics.
-    const keys = new Set(Object.keys(settings));
-    const notCarried = [];
-    let uncounted = 0;
-
-    // Android writes `theme` as a short text and its colours as `themeColors`; this build stores
-    // an object. A non-object `theme` would normalize to {} and wipe the user's own theme, so it
-    // is left out and reported instead of being counted as restored.
-    if (keys.has("theme") && !isPlainObject(settings.theme)) {
-      keys.delete("theme");
-      notCarried.push("theme");
-      uncounted += 1;
-    }
+    //
+    // Android writes `theme` as a short text and its colours as `themeColors`;
+    // this build stores an object, so the text is one of the values left out above.
+    const keys = new Set(Object.keys(source));
 
     let mappedTheme = null;
 
@@ -512,13 +749,16 @@
         radius: colors.radius
       });
 
-      if (isPlainObject(settings.theme)) {
+      if (isPlainObject(source.theme)) {
         notCarried.push("themeColors");
         uncounted += 1;
       } else if (isPreset) {
         uncounted += 1;
       } else if (candidate.bg) {
         mappedTheme = candidate;
+        // `theme` is written after all, so a text or damaged one is not "left out".
+        const at = notCarried.indexOf("theme");
+        if (at >= 0) notCarried.splice(at, 1);
       } else {
         notCarried.push("themeColors");
         uncounted += 1;
@@ -527,21 +767,14 @@
 
     // …with one exception per legacy translation: a key the migration DERIVED
     // from something the file carried belongs to that file's data, and dropping
-    // it would throw the upgrade away again. Each entry is "the key produced"
+    // it would throw the upgrade away again. Each DERIVED_FROM entry is "the key produced"
     // -> "the legacy keys that produce it".
-    const DERIVED_FROM = {
-      stats: ["blockedVisits", "recipesChosen", "caloriesAvoided"],
-      schedule: ["scheduleEnabled", "scheduleStart", "scheduleEnd"],
-      passes: ["siteBypasses"],
-      alternativeFavorites: ["recipeFavorites"]
-    };
-
     Object.keys(DERIVED_FROM).forEach((derived) => {
       const carriedASource = DERIVED_FROM[derived].some((key) =>
-        Object.prototype.hasOwnProperty.call(settings, key)
+        Object.prototype.hasOwnProperty.call(source, key)
       );
 
-      if (carriedASource && !Object.prototype.hasOwnProperty.call(settings, derived)) {
+      if (carriedASource && !Object.prototype.hasOwnProperty.call(source, derived)) {
         keys.add(derived);
       }
     });
@@ -568,36 +801,45 @@
       out.showEstimates = true;
     }
 
-    // Presentation keys core.readSettings does not know are copied raw by the
-    // loop above. Validate each to the type and range the page that writes it
-    // uses; an invalid value is dropped (never stored, never replaced by a
-    // default), so the importing profile keeps whatever it already has.
-    const PASS_THROUGH = {
-      uiLanguage: (v) => typeof v === "string" && (v === "" || v === "system" || /^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8}){0,3}$/.test(v)),
-      currency: (v) => typeof v === "string" && (v === "" || /^[A-Za-z]{3}$/.test(v)),
-      avgMealCost: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e6,
-      avgMealCalories: (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e5,
-      mealStatsCustomized: (v) => typeof v === "boolean",
-      cardOrder: (v) =>
-        Array.isArray(v) && v.length <= 64 &&
-        v.every((id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id))
-    };
-
-    Object.keys(PASS_THROUGH).forEach((key) => {
-      if (Object.prototype.hasOwnProperty.call(out, key) && !PASS_THROUGH[key](out[key])) {
-        delete out[key];
-      }
-    });
-
     // Custom alternatives are re-validated individually: a hostile entry is
     // dropped rather than allowed to reach the renderer, and duplicate ids are
     // re-issued so deleting one entry cannot delete several.
-    if (Object.prototype.hasOwnProperty.call(settings, "customAlternatives")) {
-      out.customAlternatives = withUniqueIds(core.normalizeCustomAlternatives(settings.customAlternatives));
+    if (Object.prototype.hasOwnProperty.call(source, "customAlternatives")) {
+      out.customAlternatives = withUniqueIds(core.normalizeCustomAlternatives(source.customAlternatives));
     }
 
     if (mappedTheme) {
       out.theme = mappedTheme;
+    }
+
+    // A file from an older build can hold custom sites this one refuses: they
+    // are restored under legacy.customSites rather than left behind.
+    // A list with no entry accepted is not carried, but its entries are still kept.
+    const sites = settings.customSites;
+    if (Array.isArray(sites) && core.normalizeCustomSites(sites, true).length < sites.length) {
+      const { legacy } = getRecords().keepRefusedSites(core, {}, { customSites: sites, legacy: source.legacy });
+      if (legacy) {
+        out.legacy = legacy;
+        // Kept, but not blocked (past the cap, or unusable): say so.
+        // Its own name: `customSites` means the whole key was left out.
+        notCarried.push("legacy.customSites");
+      }
+    }
+
+    // Custom alternatives are kept the same way, unchanged: in a list longer
+    // than the cap, every entry that is not among those shown.
+    const alternatives = settings.customAlternatives;
+    const extra = [];
+    if (Array.isArray(alternatives) && alternatives.length > core.CUSTOM_LIMITS.total) {
+      let shown = 0;
+      alternatives.forEach((entry) => {
+        if (shown < core.CUSTOM_LIMITS.total && core.sanitizeCustomAlternative(entry).ok) shown += 1;
+        else if (entry !== null && !(typeof entry === "string" && !entry.trim())) extra.push(entry);
+      });
+    }
+    if (extra.length) {
+      out.legacy = getRecords().mergeLegacy(out.legacy || source.legacy, { customAlternatives: extra });
+      notCarried.push("legacy.customAlternatives");
     }
 
     out[core.SCHEMA_KEY] = core.SCHEMA_VERSION;
@@ -615,6 +857,7 @@
       enumerable: false
     });
     Object.defineProperty(out, NOT_CARRIED, { value: notCarried, enumerable: false });
+    Object.defineProperty(out, TRIMMED, { value: trimmedKeys(core, settings, source, out), enumerable: false });
 
     return out;
   }
@@ -646,10 +889,15 @@
     return Object.keys(isPlainObject(settings) ? settings : {}).filter((key) => key !== schemaKey).length;
   }
 
+  // The downloaded file's exact text. applyImport measures the same text, so the two cannot drift.
+  const serializeBackup = (all) => JSON.stringify(wrapBackup(all), null, 2);
+
+  const utf8Bytes = (text) => new TextEncoder().encode(text).length;
+
   // Browser: trigger a download of the current settings.
   async function downloadBackup() {
-    const data = await collectBackup();
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const text = serializeBackup(await chrome.storage.local.get(null));
+    const blob = new Blob([text], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
 
@@ -718,6 +966,35 @@
       }
     }
 
+    // A newer build's profile keeps the fields this build does not know: merge
+    // the restored records onto the stored ones (see mergeOntoNewer).
+    const records = typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : null;
+    if (records && core && core.storedVersion(await chrome.storage.local.get(["schemaVersion"])) > core.SCHEMA_VERSION) {
+      const keys = records.NEWER_MERGE_KEYS.filter((key) => key in toWrite);
+      const stored = await chrome.storage.local.get(keys);
+      keys.forEach((key) => { toWrite[key] = records.mergeOntoNewer(key, stored[key], toWrite[key]); });
+    }
+    // A file's `legacy` is added to what the profile preserved, never written over it.
+    const all = await chrome.storage.local.get(null);
+    if ("legacy" in toWrite) {
+      toWrite.legacy = getRecords().mergeLegacy(all.legacy, toWrite.legacy);
+      if (!Object.keys(toWrite.legacy).length) delete toWrite.legacy;
+    }
+    // No restore may leave a profile whose own backup is too large to import, whatever
+    // makes it large. Refused here, before anything is written or removed. One that does
+    // not make the backup bigger is never refused, so an oversized profile can shrink.
+    const next = serializeBackup({ ...all, ...toWrite });
+    // UTF-8 is at most three bytes per UTF-16 unit, so a short text needs no encoding.
+    const size = next.length * 3 > MAX_BYTES ? utf8Bytes(next) : 0;
+    if (size > MAX_BYTES && size > utf8Bytes(serializeBackup(all))) {
+      const sizes = [Math.ceil(size / 1024), MAX_BYTES / 1024];
+      throw backupError(
+        "backupErrorTooLargeAfterMerge",
+        `Nothing was changed. After restoring this backup, your own backup would be too large to restore (${sizes[0]} KB; the limit is ${sizes[1]} KB).`,
+        sizes
+      );
+    }
+
     // A stale pending change is dropped BEFORE the new limits are written: a crash
     // between the two leaves the old limit, never a new limit beside a stale
     // loosening that would win at midnight. It is derived limit state, not user
@@ -729,14 +1006,6 @@
     // WRITE FIRST for everything else. Nothing is removed until the new settings are safely stored,
     // so a rejected write (quota, storage fault) leaves the user's passes and
     // every existing setting exactly as they were.
-    // A newer build's profile keeps the fields this build does not know: merge
-    // the restored records onto the stored ones (see mergeOntoNewer).
-    const records = typeof FitShieldBlocklistRecords !== "undefined" ? FitShieldBlocklistRecords : null;
-    if (records && core && core.storedVersion(await chrome.storage.local.get(["schemaVersion"])) > core.SCHEMA_VERSION) {
-      const keys = records.NEWER_MERGE_KEYS.filter((key) => key in toWrite);
-      const stored = await chrome.storage.local.get(keys);
-      keys.forEach((key) => { toWrite[key] = records.mergeOntoNewer(key, stored[key], toWrite[key]); });
-    }
     await chrome.storage.local.set(toWrite);
 
     // Only now clear the install-local keys a restore should not inherit (most
@@ -778,28 +1047,38 @@
     const kept = [PASS_LEDGER_KEY, PASS_LIMIT_ENFORCED_KEY, PASS_LIMIT_PENDING_KEY];
     const doomed = Object.keys(all).filter((key) => kept.indexOf(key) === -1);
 
-    // A limit the worker has not yet recorded as enforced must still be held: record it
-    // before the values are removed, or the reset would read as "no limit was ever set".
-    const limit = Number(all.passDailyLimit);
-    const cooldown = Number(all.passCooldownMinutes);
-    // "Recorded" means well-formed: the worker reads a malformed record as absent, so a
-    // corrupt one must be rewritten here too or the reset would release the limits at once.
-    const core = getCore();
-    const recorded = core && typeof core.isPassLimitPairShape === "function"
-      ? core.isPassLimitPairShape(all[PASS_LIMIT_ENFORCED_KEY])
-      : all[PASS_LIMIT_ENFORCED_KEY] !== undefined;
-    if (!recorded && ((limit > 0) || (cooldown > 0))) {
-      await chrome.storage.local.set({
-        [PASS_LIMIT_ENFORCED_KEY]: {
-          passDailyLimit: Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 20) : 0,
-          passCooldownMinutes: Number.isFinite(cooldown) && cooldown > 0 ? Math.min(Math.floor(cooldown), 240) : 0
-        }
-      });
+    if (doomed.length > 0) {
+      await removeHoldingLimits(doomed);
+    }
+  }
+
+  /**
+   * Remove keys without releasing a pass limit. Shared by resetAll and the worker's
+   * setSettings removals. A limit not yet recorded as enforced is recorded before its
+   * value goes, or the removal would read as "no limit was ever set".
+   */
+  async function removeHoldingLimits(doomed) {
+    if (doomed.indexOf("passDailyLimit") !== -1 || doomed.indexOf("passCooldownMinutes") !== -1) {
+      const held = await chrome.storage.local.get(["passDailyLimit", "passCooldownMinutes", PASS_LIMIT_ENFORCED_KEY]);
+      const limit = Number(held.passDailyLimit);
+      const cooldown = Number(held.passCooldownMinutes);
+      // "Recorded" means well-formed: the worker reads a malformed record as absent, so a
+      // corrupt one must be rewritten here too or the removal would release the limits at once.
+      const core = getCore();
+      const recorded = core && typeof core.isPassLimitPairShape === "function"
+        ? core.isPassLimitPairShape(held[PASS_LIMIT_ENFORCED_KEY])
+        : held[PASS_LIMIT_ENFORCED_KEY] !== undefined;
+      if (!recorded && ((limit > 0) || (cooldown > 0))) {
+        await chrome.storage.local.set({
+          [PASS_LIMIT_ENFORCED_KEY]: {
+            passDailyLimit: Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 20) : 0,
+            passCooldownMinutes: Number.isFinite(cooldown) && cooldown > 0 ? Math.min(Math.floor(cooldown), 240) : 0
+          }
+        });
+      }
     }
 
-    if (doomed.length > 0) {
-      await chrome.storage.local.remove(doomed);
-    }
+    await chrome.storage.local.remove(doomed);
   }
 
   /**
@@ -814,17 +1093,64 @@
   }
 
   /**
-   * Pure: the settings a validated import could not carry exactly (for example Android's text
-   * `theme`), so a surface can say so instead of implying everything was restored.
+   * Pure: the file's key names a validated import left out (a value of the wrong kind, such
+   * as Android's text `theme`, or `themeColors` that could not be used), so a surface can say
+   * so instead of implying everything was restored.
    */
   function notCarried(settings) {
     return isPlainObject(settings) && Array.isArray(settings[NOT_CARRIED]) ? settings[NOT_CARRIED].slice() : [];
   }
 
-  /** importFromText that also says what was not carried: { count, notCarried }. */
+  /**
+   * Pure: the keys a validated import DOES write, but without some of the file's entries.
+   * Separate from notCarried, whose keys were not written at all.
+   */
+  function trimmed(settings) {
+    return isPlainObject(settings) && Array.isArray(settings[TRIMMED]) ? settings[TRIMMED].slice() : [];
+  }
+
+  /** importFromText that also says what was lost: { count, notCarried }, plus `trimmed` when non-empty. */
   async function importFromTextDetailed(text) {
     const settings = normalizeImported(parseBackup(text));
-    return { count: await applyImport(settings), notCarried: notCarried(settings) };
+    const result = { count: await applyImport(settings), notCarried: notCarried(settings) };
+    const lost = trimmed(settings);
+    return lost.length ? { ...result, trimmed: lost } : result;
+  }
+
+  // ---- What a page calls: the worker does the write --------------------------
+  // In the worker, import and reset hold its write chains, so a write of its own
+  // already under way cannot put old data back. The page does it itself only
+  // when no worker takes the request.
+  async function askWorker(send) {
+    let reply = null;
+    try {
+      reply = await send();
+    } catch (error) {
+      // No worker to ask.
+    }
+    if (reply && reply.ok === false) {
+      const { error: message, ok, ...details } = reply;
+      throw Object.assign(new Error(String(message)), details);
+    }
+    return reply;
+  }
+
+  /** importFromTextDetailed, run by the worker. Same result and errors, plus error.reason "notConfirmed". */
+  async function requestImport(text) {
+    const reply = await askWorker(() => chrome.runtime.sendMessage({ type: "importBackup", text }));
+    if (!reply || typeof reply.count !== "number") {
+      return importFromTextDetailed(text);
+    }
+    const result = { count: reply.count, notCarried: reply.notCarried };
+    return reply.trimmed && reply.trimmed.length ? { ...result, trimmed: reply.trimmed } : result;
+  }
+
+  /** resetAll, run by the worker. */
+  async function requestReset() {
+    const reply = await askWorker(() => chrome.runtime.sendMessage({ type: "resetAll" }));
+    if (!reply || reply.reset !== true) {
+      await resetAll();
+    }
   }
 
   // ---- Optional passphrase-encrypted backups -------------------------------
@@ -1008,7 +1334,7 @@
   }
 
   /**
-   * Import plain or encrypted backup text. Returns { count, notCarried }, or
+   * Import plain or encrypted backup text. Returns { count, notCarried } (and `trimmed` when non-empty), or
    * { needsPassphrase: true } when the file is encrypted and no passphrase was given.
    * Decryption and all validation finish before anything is written.
    */
@@ -1084,8 +1410,8 @@
       // newest 70 days are kept. Only valid recorded values are summed; a key no
       // duplicate recorded stays an empty cell, never 0.
       const at = now instanceof Date ? now : new Date(Number.isFinite(now) ? now : Date.now());
-      const tomorrow = new Date(at);
-      tomorrow.setDate(tomorrow.getDate() + 1);
+      // Noon, as in the engine, so a DST gap cannot roll the day over.
+      const tomorrow = new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 12);
       const pad = (n) => String(n).padStart(2, "0");
       const limit = tomorrow.getFullYear() + "-" + pad(tomorrow.getMonth() + 1) + "-" + pad(tomorrow.getDate());
       const byDay = new Map();
@@ -1094,7 +1420,7 @@
           return;
         }
         const day = entry.day.slice(0, 10);
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day > limit) {
+        if (!getCore().isDayKey(day) || day > limit) {
           return;
         }
         const into = byDay.get(day) || {};
@@ -1140,6 +1466,8 @@
   }
 
   const api = {
+    requestImport,
+    requestReset,
     exportCsv,
     CSV_STAT_COLUMNS,
     FILE_NAME,
@@ -1161,9 +1489,11 @@
     withUniqueIds,
     restoredCount,
     notCarried,
+    trimmed,
     importFromTextDetailed,
     downloadBackup,
     applyImport,
+    removeHoldingLimits,
     resetAll,
     importFromText
   };

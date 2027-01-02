@@ -530,6 +530,9 @@
   "mbChipRemoveAria": {
     "message": "הסר את $1 מגישה מהירה"
   },
+  "quickAccessLimitReached": {
+    "message": "החסימה פעילה, אבל בגישה המהירה כבר יש $1 קיצורי דרך, ולכן היא לא הוצמדה. הסר קיצור דרך כדי לפנות מקום."
+  },
   "themeHeading": {
     "message": "נושא"
   },
@@ -866,11 +869,23 @@
   "catLabelVenueOrdering": {
     "message": "הזמנה במתחם"
   },
+  "importExpired": {
+    "message": "הקובץ כבר לא פתוח. כדי לשחזר, בחרו אותו שוב."
+  },
+  "exportExpired": {
+    "message": "FitShield הופעל מחדש לפני שאפשר היה לשמור את הגיבוי המוצפן, ולכן דבר לא נכתב. יש לייצא שוב."
+  },
   "quickAddEnabledCategory": {
     "message": "‏$1 נוסף, ו\"אתרים מותאמים אישית\" הופעלו כדי שייחסם."
   },
+  "quickAddEnableFailed": {
+    "message": "‏$1 נוסף, אבל לא ניתן היה להפעיל את \"אתרים מותאמים אישית\", ולכן הוא עדיין לא חסום."
+  },
   "customSiteSaveFailed": {
     "message": "לא ניתן היה לשמור את האתר. רשימת החסימות שלך לא שונתה."
+  },
+  "saveNotConfirmed": {
+    "message": "השינוי לא אושר. כדאי לבדוק את הרשימה לפני שמנסים שוב."
   },
   "customSitesLimitReached": {
     "message": "הגעת למגבלה של $1 אתרים מותאמים. הסר אתר כדי להוסיף אחר."
@@ -1102,5 +1117,53 @@
   },
   "scheduleWindowEnd": {
     "message": "חלון $1: שעת סיום"
+  },
+  "customSiteTooBroad": {
+    "message": "רחב מדי, לא נחסם. זו סיומת דומיין שלמה; יש להסיר אותה ולהוסיף אתר ספציפי."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» נכלל ברשומה שמורה שרחבה מכדי לחסום אותה, ולכן הוא היה נפתח כרגיל."
+  },
+  "customAltLimitReached": {
+    "message": "הגעת למגבלה של $1 חלופות מותאמות. הסר חלופה כדי להוסיף אחרת."
+  },
+  "importNotCarriedDamaged": {
+    "message": "חלק מההגדרות בקובץ זה היו פגומות, ולכן ההגדרות הנוכחיות שלך נשמרו עבורן."
+  },
+  "importNotCarriedSites": {
+    "message": "אתרים מותאמים אישית מהקובץ הזה שנשמרו אך אינם חסומים: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield חוסם לכל היותר 500 אתרים מותאמים אישית."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "חלופות מותאמות מהקובץ הזה שנשמרו אך אינן מוצגות: $1. FitShield מציג לכל היותר 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "חלק מהרשומות בקובץ הזה לא הועברו."
+  },
+  "importNothingRestored": {
+    "message": "לא ניתן היה לשחזר דבר מהקובץ הזה, ולכן ההגדרות הנוכחיות שלך לא שונו."
+  },
+  "hostAccessOff": {
+    "message": "ל-FitShield אין גישה לכל האתרים, ולכן הוא לא יכול לחסום באופן אמין."
+  },
+  "hostAccessTurnOn": {
+    "message": "הפעלת הגישה לאתרים"
+  },
+  "hostAccessRefused": {
+    "message": "ל-FitShield עדיין אין גישה לכל האתרים. דבר לא השתנה."
+  },
+  "diagHostAccessOff": {
+    "message": "גישה לאתרים: לא לכל האתרים"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "«$1» נמצא ברשימת החסימה, אבל ל-FitShield אין גישה לאתר, ולכן הוא היה נפתח כרגיל."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "דבר לא השתנה. לאחר שחזור הגיבוי הזה, הגיבוי שלך היה גדול מדי לשחזור ($1 KB; המגבלה היא $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "דבר לא השתנה. לאחר שחזור הגיבוי הזה, הנתונים שלך היו גדולים מדי לגיבוי חוזר."
   }
 }

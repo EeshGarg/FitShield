@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "Hapus $1 dari akses cepat"
   },
+  "quickAccessLimitReached": {
+    "message": "Pemblokiran aktif, tetapi akses cepat sudah berisi $1 pintasan, jadi tidak disematkan. Hapus satu pintasan untuk memberi ruang."
+  },
   "themeHeading": {
     "message": "Tema"
   },
@@ -860,11 +863,23 @@
   "catLabelVenueOrdering": {
     "message": "Pesan dari tempat duduk"
   },
+  "importExpired": {
+    "message": "File ini tidak lagi terbuka. Pilih lagi untuk memulihkan."
+  },
+  "exportExpired": {
+    "message": "FitShield dimulai ulang sebelum cadangan terenkripsi sempat disimpan, jadi tidak ada yang ditulis. Ekspor lagi."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ditambahkan, dan Situs Khusus diaktifkan agar situs ini diblokir."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 ditambahkan, tetapi “Situs khusus” tidak dapat diaktifkan, jadi situs ini belum diblokir."
+  },
   "customSiteSaveFailed": {
     "message": "Tidak dapat menyimpan situs itu. Daftar blokir Anda tidak berubah."
+  },
+  "saveNotConfirmed": {
+    "message": "Perubahan itu belum dikonfirmasi. Periksa daftar Anda sebelum mencoba lagi."
   },
   "customSitesLimitReached": {
     "message": "Anda telah mencapai batas $1 situs khusus. Hapus satu untuk menambahkan yang lain."
@@ -1099,5 +1114,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Jendela $1: waktu selesai"
+  },
+  "customSiteTooBroad": {
+    "message": "Terlalu luas, tidak diblokir. Ini adalah akhiran domain utuh; hapus dan tambahkan situs tertentu."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” termasuk dalam entri tersimpan yang terlalu luas untuk diblokir, jadi situs itu akan terbuka seperti biasa."
+  },
+  "customAltLimitReached": {
+    "message": "Anda telah mencapai batas $1 alternatif khusus. Hapus satu untuk menambahkan yang lain."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Beberapa pengaturan dalam file ini rusak, jadi pengaturan Anda saat ini dipertahankan untuk bagian tersebut."
+  },
+  "importNotCarriedSites": {
+    "message": "$1 situs khusus dari file ini telah disimpan tetapi tidak diblokir."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield memblokir paling banyak 500 situs khusus."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "$1 alternatif khusus dari file ini telah disimpan tetapi tidak ditampilkan. FitShield menampilkan paling banyak 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Beberapa entri dalam file ini tidak dibawa."
+  },
+  "importNothingRestored": {
+    "message": "Tidak ada yang dapat dipulihkan dari file ini, jadi pengaturan Anda saat ini tidak diubah."
+  },
+  "hostAccessOff": {
+    "message": "FitShield tidak memiliki akses ke semua situs, jadi tidak dapat memblokir secara andal."
+  },
+  "hostAccessTurnOn": {
+    "message": "Aktifkan akses situs"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield masih tidak memiliki akses ke semua situs. Tidak ada yang diubah."
+  },
+  "diagHostAccessOff": {
+    "message": "Akses situs: tidak semua situs"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” ada di daftar blokir, tetapi FitShield tidak memiliki akses ke situs itu, jadi situs itu akan terbuka seperti biasa."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Tidak ada yang diubah. Setelah cadangan ini dipulihkan, cadangan Anda sendiri akan terlalu besar untuk dipulihkan ($1 KB; batasnya $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Tidak ada yang diubah. Setelah cadangan ini dipulihkan, data Anda akan terlalu besar untuk dicadangkan lagi."
   }
 }

@@ -39,6 +39,7 @@
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
+const { packagedFiles, lfBytes } = require("./tools/lib/packaged-files");
 
 const ROOT = __dirname;
 const EXTENSION_DIR = path.join(ROOT, "extension");
@@ -102,6 +103,11 @@ const DIRS = [
   [path.join(DATA_DIR, "blocklists"), "blocklists"],
   [path.join(EXTENSION_DIR, "icons"), "icons"]
 ];
+
+// The one file type each packaged directory holds, by destination. A directory is
+// copied wholesale, and `npm run build` does not run the test suite, so without
+// this an editor or OS leftover present at build time ships in both store zips.
+const DIR_TYPES = { _locales: ".json", blocklists: ".json", icons: ".png" };
 
 // Android-only payload, as package-relative path prefixes. Named here so the
 // exclusion is a checked contract rather than an absence nobody would notice
@@ -213,12 +219,17 @@ function packageCatalog(parsed) {
   return out;
 }
 
+/** Returns true if the file's line endings were converted. */
 function stageFile(src, target) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
 
+  // JSON is re-serialised below. Other text is converted to LF, so a CRLF
+  // checkout builds the same zips as CI (see lfBytes).
   if (!src.endsWith(".json")) {
-    fs.copyFileSync(src, target);
-    return;
+    const { bytes, converted } = lfBytes(src);
+    if (converted) fs.writeFileSync(target, bytes);
+    else fs.copyFileSync(src, target);
+    return converted;
   }
 
   const text = fs.readFileSync(src, "utf8");
@@ -227,19 +238,23 @@ function stageFile(src, target) {
     let parsed = JSON.parse(text);
     if (/[\\/]_locales[\\/][^\\/]+[\\/]messages\.json$/.test(src)) parsed = packageCatalog(parsed);
     fs.writeFileSync(target, JSON.stringify(parsed));
+    return false;
   } catch (error) {
     throw new Error(`${path.relative(ROOT, src)} is not valid JSON: ${error.message}`);
   }
 }
 
+/** Returns how many source files had CRLF line endings converted to LF. */
 function copyInto(stageDir) {
+  // bundleEngine converts the engine modules itself; count them here.
+  let converted = ENGINE_MODULES.filter((name) => lfBytes(path.join(ENGINE_DIR, name)).converted).length;
   fs.mkdirSync(stageDir, { recursive: true });
 
   for (const [src, dest] of FILES) {
     if (!fs.existsSync(src)) {
       throw new Error(`Missing required file: ${path.relative(ROOT, src)}`);
     }
-    stageFile(src, path.join(stageDir, dest));
+    if (stageFile(src, path.join(stageDir, dest))) converted++;
   }
 
   for (const [src, dest] of DIRS) {
@@ -247,11 +262,8 @@ function copyInto(stageDir) {
       throw new Error(`Missing required directory: ${path.relative(ROOT, src)}`);
     }
 
-    for (const entry of fs.readdirSync(src, { withFileTypes: true, recursive: true })) {
-      if (entry.isFile()) {
-        const from = path.join(entry.parentPath || entry.path, entry.name);
-        stageFile(from, path.join(stageDir, dest, path.relative(src, from)));
-      }
+    for (const from of packagedFiles(src, DIR_TYPES[dest], dest)) {
+      if (stageFile(from, path.join(stageDir, dest, path.relative(src, from)))) converted++;
     }
   }
 
@@ -259,6 +271,7 @@ function copyInto(stageDir) {
   fs.writeFileSync(path.join(stageDir, "blocklist.js"), bundleEngine());
 
   verifyStage(stageDir);
+  return converted;
 }
 
 // Fail the build LOUDLY if the packaged output is missing anything a packaged
@@ -352,9 +365,9 @@ function assertNoAndroidPayload(stageDir) {
 // Firefox needs an event page (background.scripts). Order matters: background.js
 // references FitShieldBlocklist (the engine bundle), FitShieldCore (the shared
 // decision layer) and FitShieldBlocklistRecords (the shared site-record helpers),
-// so all three must be evaluated first. On Chromium the same three files are
-// pulled in by background.js's own importScripts call.
-const BACKGROUND_SCRIPTS = ["blocklist.js", "fitshield-core.js", "blocklist-records.js", "background.js"];
+// and FitShieldBackup (import and reset), so all four must be evaluated first. On
+// Chromium the same files are pulled in by background.js's own importScripts calls.
+const BACKGROUND_SCRIPTS = ["blocklist.js", "fitshield-core.js", "blocklist-records.js", "backup.js", "background.js"];
 
 function firefoxManifest(base) {
   const manifest = JSON.parse(JSON.stringify(base));
@@ -608,9 +621,10 @@ function stageEngines(version) {
   // step exists, so the shared half is written once here and each target below
   // is one line naming the derivation that makes it itself — nothing is hidden,
   // and the two manifests can still be diffed straight out of dist/.
+  let converted = 0;
   const stage = (name, deriveManifest) => {
     const dir = path.join(DIST, name);
-    copyInto(dir);
+    converted = copyInto(dir); // the same sources for both targets
     fs.writeFileSync(
       path.join(dir, "manifest.json"),
       JSON.stringify(deriveManifest(base), null, 2) + "\n"
@@ -623,6 +637,10 @@ function stageEngines(version) {
 
   // --- Firefox / AMO: manifest gains background.scripts (the event page). -----
   const firefoxStage = stage("firefox", firefoxManifest);
+
+  if (converted > 0) {
+    console.warn(`Warning: ${converted} source file(s) have CRLF line endings; packaged as LF, as committed.`);
+  }
 
   return { chromeStage, firefoxStage };
 }

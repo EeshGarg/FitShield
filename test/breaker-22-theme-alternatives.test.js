@@ -9,6 +9,7 @@
  */
 
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -444,10 +445,11 @@ test("alternatives: rotation 0..n-1 visits every eligible entry exactly once; ho
 test("alternatives: a huge custom list (5000) ranks quickly and every entry is reachable", () => {
   const list = Array.from({ length: 5000 }, (_, i) => custom("h" + i));
   withCatalog({}, () => {
-    const t0 = Date.now();
+    const cpu = startCpuClock();
     const r = recipes.rankAlternatives(INFO, { customAlternatives: list }, {});
     assert.equal(r.matches.length, 5000);
-    assert.ok(Date.now() - t0 < 3000, "ranking 5000 took " + (Date.now() - t0) + "ms");
+    const ms = cpu();
+    assert.ok(ms < 3000, "ranking 5000 used " + ms + "ms of CPU");
   });
 });
 

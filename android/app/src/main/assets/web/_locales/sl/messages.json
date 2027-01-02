@@ -30,7 +30,7 @@
     "message": "Trajanje časovnika"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Nadaljuj appears."
+    "message": "Prilagodite odštevanje, preden se prikaže Nadaljuj."
   },
   "customSecondsLabel": {
     "message": "Sekunde po meri"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Odstrani $1 iz hitrega dostopa"
+  },
+  "quickAccessLimitReached": {
+    "message": "Blokada je vklopljena, a hitri dostop že vsebuje $1 bližnjic, zato ni bila pripeta. Odstranite bližnjico, da naredite prostor."
   },
   "themeHeading": {
     "message": "Tema"
@@ -605,11 +608,23 @@
   "catLabelVenueOrdering": {
     "message": "Naročilo na prizorišču"
   },
+  "importExpired": {
+    "message": "Datoteka ni več odprta. Za obnovitev jo znova izberite."
+  },
+  "exportExpired": {
+    "message": "FitShield se je znova zagnal, preden je bilo mogoče shraniti šifrirano varnostno kopijo, zato ni bilo nič zapisano. Znova izvozite."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 je bil dodan, vključena pa so bila tudi spletna mesta po meri, da bo blokiran."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 je bil dodan, vendar možnosti »Spletna mesta po meri« ni bilo mogoče vključiti, zato še ni blokiran."
+  },
   "customSiteSaveFailed": {
     "message": "Tega spletnega mesta ni bilo mogoče shraniti. Vaš seznam blokiranja ni bil spremenjen."
+  },
+  "saveNotConfirmed": {
+    "message": "Ta sprememba ni bila potrjena. Preden poskusite znova, preverite svoj seznam."
   },
   "customSitesLimitReached": {
     "message": "Dosegli ste omejitev $1 spletnih mest po meri. Odstranite eno, če želite dodati drugo."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Okno $1: končni čas"
+  },
+  "customSiteTooBroad": {
+    "message": "Preširoko, ni blokirano. To je cel domenski konec; odstranite ga in dodajte določeno spletno mesto."
+  },
+  "diagReasonTooBroad": {
+    "message": "»$1« spada pod shranjen vnos, ki je preširok za blokiranje, zato bi se odprl običajno."
+  },
+  "customAltLimitReached": {
+    "message": "Dosegli ste omejitev $1 alternativ po meri. Odstranite eno, če želite dodati drugo."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Nekatere nastavitve v tej datoteki so bile poškodovane, zato so zanje ostale vaše trenutne nastavitve."
+  },
+  "importNotCarriedSites": {
+    "message": "Spletna mesta po meri iz te datoteke, ki so shranjena, a niso blokirana: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokira največ 500 spletnih mest po meri."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Alternative po meri iz te datoteke, ki so shranjene, a niso prikazane: $1. FitShield prikaže največ 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Nekateri vnosi iz te datoteke niso bili preneseni."
+  },
+  "importNothingRestored": {
+    "message": "Iz te datoteke ni bilo mogoče ničesar obnoviti, zato vaše trenutne nastavitve niso bile spremenjene."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nima dostopa do vseh spletnih mest, zato ne more zanesljivo blokirati."
+  },
+  "hostAccessTurnOn": {
+    "message": "Vklopi dostop do spletnih mest"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield še vedno nima dostopa do vseh spletnih mest. Nič ni bilo spremenjeno."
+  },
+  "diagHostAccessOff": {
+    "message": "Dostop do spletnih mest: ne vsa spletna mesta"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "»$1« je na seznamu blokiranja, vendar FitShield nima dostopa do tega spletnega mesta, zato bi se odprl običajno."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nič ni bilo spremenjeno. Po obnovitvi te varnostne kopije bi bila vaša lastna kopija prevelika za obnovitev ($1 KB; omejitev je $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nič ni bilo spremenjeno. Po obnovitvi te varnostne kopije bi bili vaši podatki preveliki za ponovno varnostno kopiranje."
   }
 }

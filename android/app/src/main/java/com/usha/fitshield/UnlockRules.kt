@@ -65,4 +65,19 @@ object UnlockRules {
         if (anchor.duration <= 0L || anchor.duration > MAX_UNLOCK_MS || anchor.grantedElapsed < 0L || delta < 0L) return true
         return delta < anchor.duration
     }
+
+    /**
+     * How much longer [isUnlocked] will keep answering true, in milliseconds (0 when it
+     * no longer does). The same rules: the wall-clock expiry, shortened by the monotonic
+     * anchor when that anchor is usable for this expiry and this boot, so a clock set
+     * back cannot postpone the moment the unlock is looked at again.
+     */
+    fun remainingMs(expiry: Long, now: Long, anchor: Anchor?, bootId: String, elapsedNow: Long): Long {
+        if (!withinGrant(expiry, now)) return 0L
+        val wall = expiry - now
+        if (anchor == null || anchor.expiry != expiry || anchor.bootId != bootId) return wall
+        val delta = elapsedNow - anchor.grantedElapsed
+        if (anchor.duration <= 0L || anchor.duration > MAX_UNLOCK_MS || anchor.grantedElapsed < 0L || delta < 0L) return wall
+        return minOf(wall, (anchor.duration - delta).coerceAtLeast(0L))
+    }
 }

@@ -530,6 +530,9 @@
   "mbChipRemoveAria": {
     "message": "$1 çalt girişden aýyryň"
   },
+  "quickAccessLimitReached": {
+    "message": "Petikleme açyk, ýöne çalt girişde eýýäm $1 ýorgütli ýol bar, şonuň üçin ol berkidilmedi. Ýer açmak üçin bir ýorgütli ýoly aýyryň."
+  },
   "themeHeading": {
     "message": "Mowzuk"
   },
@@ -839,11 +842,23 @@
   "catLabelRestaurantGroup": {
     "message": "Restoranlar topary"
   },
+  "importExpired": {
+    "message": "Faýl indi açyk däl. Dikeltmek üçin ony täzeden saýlaň."
+  },
+  "exportExpired": {
+    "message": "Şifrlenen ätiýaçlyk nusga ýazdyrylmazdan öň FitShield täzeden işe başlady, şonuň üçin hiç zat ýazylmady. Täzeden eksport ediň."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 goşuldy we ol petiklener ýaly Ýörite sahypalar açyldy."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 goşuldy, ýöne “Ýörite sahypalar” açylyp bilinmedi, şonuň üçin ol entek petiklenenok."
+  },
   "customSiteSaveFailed": {
     "message": "Ol sahypany ýatda saklap bolmady. Blokirleme sanawyňyz üýtgemedi."
+  },
+  "saveNotConfirmed": {
+    "message": "Bu üýtgeşme tassyklanmady. Gaýtadan synanyşmazdan öň sanawyňyzy barlaň."
   },
   "customSitesLimitReached": {
     "message": "Siz $1 ýörite sahypa çäklendirmesine ýetdiňiz. Başga birini goşmak üçin birini aýyryň."
@@ -1078,5 +1093,53 @@
   },
   "scheduleWindowEnd": {
     "message": "$1-nji aýna: gutarýan wagt"
+  },
+  "customSiteTooBroad": {
+    "message": "Gaty giň, böwet edilmedi. Bu doly domen soňy; ony aýryp, belli bir sahypa goşuň."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” böwet etmek üçin gaty giň saklanan ýazgynyň astyna düşýär, şonuň üçin ol adaty açylardy."
+  },
+  "customAltLimitReached": {
+    "message": "Siz $1 ýörite alternatiwa çäklendirmesine ýetdiňiz. Başga birini goşmak üçin birini aýyryň."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Bu faýldaky käbir sazlamalar zaýalanan, şonuň üçin olar üçin häzirki sazlamalaryňyz saklandy."
+  },
+  "importNotCarriedSites": {
+    "message": "Bu faýldan ýatda saklanan, ýöne petiklenmeýän ýörite sahypalar: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield iň köp 500 ýörite sahypany petikleýär."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Bu faýldan ýatda saklanan, ýöne görkezilmeýän ýörite alternatiwalar: $1. FitShield iň köp 60 sanysyny görkezýär."
+  },
+  "importNotCarriedEntries": {
+    "message": "Bu faýldaky käbir ýazgylar geçirilmedi."
+  },
+  "importNothingRestored": {
+    "message": "Bu faýldan hiç zat dikeldilip bilinmedi, şonuň üçin häzirki sazlamalaryňyz üýtgedilmedi."
+  },
+  "hostAccessOff": {
+    "message": "FitShield-iň ähli sahypalara girişi ýok, şonuň üçin ol ygtybarly bloklap bilmeýär."
+  },
+  "hostAccessTurnOn": {
+    "message": "Sahypalara girişi açyň"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield-iň henizem ähli sahypalara girişi ýok. Hiç zat üýtgedilmedi."
+  },
+  "diagHostAccessOff": {
+    "message": "Sahypalara giriş: ähli sahypalar däl"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” böwet sanawynda, ýöne FitShield-iň bu sahypa girişi ýok, şonuň üçin ol adaty açylardy."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Hiç zat üýtgedilmedi. Bu ätiýaçlyk nusga dikeldilenden soň, öz ätiýaçlyk nusgaňyz dikeltmek üçin örän uly bolardy ($1 KB; çäk $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Hiç zat üýtgedilmedi. Bu ätiýaçlyk nusga dikeldilenden soň, maglumatlaryňyz gaýtadan ätiýaçlyk nusgasyny almak üçin örän uly bolardy."
   }
 }

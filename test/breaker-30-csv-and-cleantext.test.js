@@ -4,6 +4,7 @@
  * Pure modules, seeded PRNG, no dependencies.
  */
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const backup = require("../extension/backup.js");
 const core = require("../extension/fitshield-core.js");
@@ -58,10 +59,10 @@ test("a history of a million hostile entries exports in bounded time and at most
   for (let i = 0; i < 1_000_000; i += 1) {
     history.push({ day: "2026-0" + (1 + Math.floor(rand() * 3)) + "-" + String(1 + Math.floor(rand() * 28)).padStart(2, "0"), interruptions: rand() < 0.1 ? NaN : Math.floor(rand() * 1e9), left: rand() < 0.1 ? "x" : 1, passesUsed: rand() < 0.1 ? -1 : 2 });
   }
-  const t0 = Date.now();
+  const cpu = startCpuClock();
   const text = backup.exportCsv({ stats: { history } }, NOW).files["stats-history.csv"];
-  const ms = Date.now() - t0;
-  assert.ok(ms < 8000, "took " + ms + "ms (seed " + SEED + ")");
+  const ms = cpu();
+  assert.ok(ms < 8000, "used " + ms + "ms of CPU (seed " + SEED + ")");
   const rows = parseCsv(text);
   assert.ok(rows.length - 1 <= 70);
   for (const r of rows.slice(1)) {

@@ -4,9 +4,17 @@ Living documentation of where FitShield is and where it's heading. This file is
 meant to evolve with the project — update it whenever direction changes. It
 avoids speculative promises: it names the kinds of work in scope, not features or dates.
 
-_Last updated: 2026-12-26 (1.0.1 is prepared on `main`; 1.0 is the last release tagged)_
+_Last updated: 2026-12-28 (1.0.2 is prepared, not yet published)_
 
 ## Current version
+
+**1.0.2 — Keeps what you saved.** See [1.0.2.md](1.0.2.md). A patch release:
+saved settings are no longer overwritten or erased (damaged backup values,
+too-broad custom sites, two pages saving at once, the custom alternative limit),
+with block page and Android fixes. The catalog is unchanged at 2,500 brands
+across 111 markets in 21 curated categories, answered by 88 alternatives.
+Permissions are unchanged. It is prepared, not yet published: store uploads are
+not done and the signed Android bundle is not built.
 
 **1.0.1 — Safer defaults, honest failures.** See [1.0.1.md](1.0.1.md). The first
 release after 1.0: a broad correctness, reliability and privacy pass on the
@@ -14,9 +22,11 @@ blocking engine, the extension pages and the Android app (corrupt data cannot
 disable blocking, failed saves are reported and reverted, clock and pass
 hardening), opt-in daily pass limits, optional passphrase-encrypted backups, and
 a catalog correction that leaves it at 2,500 brands across 111 markets in 21
-categories, answered by 88 alternatives. Permissions are unchanged. It is
-prepared on `main`: it has not been tagged, uploaded to a store or released, and
-no store approval is claimed.
+categories, answered by 88 alternatives. Permissions are unchanged. It is tagged
+`1.0.1` and
+[released on GitHub](https://github.com/EeshGarg/FitShield/releases/tag/1.0.1)
+(2026-12-27). It has not been uploaded to any store, and no store approval is
+claimed.
 
 **1.0 — Google Play compliance.** See [1.0.md](1.0.md). Google Play
 rejected 0.56 because the Android app used `VpnService`, which is not a permitted
@@ -31,15 +41,16 @@ categories, answered by 88 alternatives. After 1.0 the project returned to activ
 (next section). 1.0.1 changed the catalog (2,505 to 2,500 brands); see
 [1.0.1.md](1.0.1.md).
 
-Changes made on `main` since 1.0.1 are listed in [UNRELEASED.md](UNRELEASED.md); no
+Changes made on `main` since 1.0.2 are listed in [UNRELEASED.md](UNRELEASED.md); no
 release has been cut for them.
 
 FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation);
-versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact; 1.0.1
-will need versionCode 11.
-1.0 is tagged `1.0`, and the Chrome and Firefox zips are attached to the
-[GitHub Release](https://github.com/EeshGarg/FitShield/releases/tag/1.0).
+versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact; 1.0.2
+will use versionCode 11, and that bundle has not been built or uploaded (no
+1.0.1 bundle was built).
+1.0.1 is tagged `1.0.1`, and its Chrome and Firefox zips are attached to the
+[GitHub Release](https://github.com/EeshGarg/FitShield/releases/tag/1.0.1).
 
 ## Previous version
 

@@ -30,7 +30,7 @@
     "message": "Ajastimen kesto"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Jatka appears."
+    "message": "Säädä lähtölaskentaa ennen kuin Jatka tulee näkyviin."
   },
   "customSecondsLabel": {
     "message": "Omat sekunnit"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Poista $1 pikakäytöstä"
+  },
+  "quickAccessLimitReached": {
+    "message": "Esto on päällä, mutta pikakäytössä on jo $1 pikakuvaketta, joten sitä ei kiinnitetty. Tee tilaa poistamalla pikakuvake."
   },
   "themeHeading": {
     "message": "Teema"
@@ -605,11 +608,23 @@
   "warningTriggeredByPrefix": {
     "message": "Avasit"
   },
+  "importExpired": {
+    "message": "Tiedosto ei ole enää avoinna. Palauta valitsemalla se uudelleen."
+  },
+  "exportExpired": {
+    "message": "FitShield käynnistyi uudelleen ennen kuin salattu varmuuskopio ehdittiin tallentaa, joten mitään ei kirjoitettu. Vie uudelleen."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 lisättiin ja Omat sivustot otettiin käyttöön, jotta se estetään."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 lisättiin, mutta kohtaa ”Omat sivustot” ei voitu ottaa käyttöön, joten sitä ei vielä estetä."
+  },
   "customSiteSaveFailed": {
     "message": "Sivustoa ei voitu tallentaa. Estolistaasi ei muutettu."
+  },
+  "saveNotConfirmed": {
+    "message": "Muutosta ei vahvistettu. Tarkista luettelosi ennen kuin yrität uudelleen."
   },
   "customSitesLimitReached": {
     "message": "Olet saavuttanut $1 oman sivuston rajan. Poista yksi, jotta voit lisätä toisen."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Aikaikkuna $1: päättymisaika"
+  },
+  "customSiteTooBroad": {
+    "message": "Liian laaja, ei estetty. Tämä on kokonainen verkkotunnuksen pääte; poista se ja lisää tietty sivusto."
+  },
+  "diagReasonTooBroad": {
+    "message": "”$1” kuuluu tallennetun merkinnän alle, joka on liian laaja estettäväksi, joten se avautuisi normaalisti."
+  },
+  "customAltLimitReached": {
+    "message": "Olet saavuttanut $1 oman vaihtoehdon rajan. Poista yksi, jotta voit lisätä toisen."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Osa tämän tiedoston asetuksista oli vioittunut, joten niiden kohdalla nykyiset asetuksesi säilytettiin."
+  },
+  "importNotCarriedSites": {
+    "message": "Tästä tiedostosta tallennettuja mutta ei estettyjä omia sivustoja: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield estää enintään 500 omaa sivustoa."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Tästä tiedostosta tallennettuja mutta ei näytettyjä omia vaihtoehtoja: $1. FitShield näyttää enintään 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Joitakin tämän tiedoston merkintöjä ei siirretty."
+  },
+  "importNothingRestored": {
+    "message": "Tästä tiedostosta ei voitu palauttaa mitään, joten nykyisiä asetuksiasi ei muutettu."
+  },
+  "hostAccessOff": {
+    "message": "FitShieldillä ei ole käyttöoikeutta kaikkiin sivustoihin, joten se ei voi estää luotettavasti."
+  },
+  "hostAccessTurnOn": {
+    "message": "Ota sivustojen käyttöoikeus käyttöön"
+  },
+  "hostAccessRefused": {
+    "message": "FitShieldillä ei vieläkään ole käyttöoikeutta kaikkiin sivustoihin. Mitään ei muutettu."
+  },
+  "diagHostAccessOff": {
+    "message": "Sivustojen käyttöoikeus: ei kaikkiin sivustoihin"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "”$1” on estolistalla, mutta FitShieldillä ei ole sivuston käyttöoikeutta, joten se avautuisi normaalisti."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Mitään ei muutettu. Tämän varmuuskopion palauttamisen jälkeen oma varmuuskopiosi olisi liian suuri palautettavaksi ($1 kt; raja on $2 kt)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Mitään ei muutettu. Tämän varmuuskopion palauttamisen jälkeen tietosi olisivat liian suuret varmuuskopioitaviksi uudelleen."
   }
 }

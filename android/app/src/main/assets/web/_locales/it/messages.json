@@ -30,7 +30,7 @@
     "message": "Durata del timer"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Continua appears."
+    "message": "Regola il conto alla rovescia prima che compaia Continua."
   },
   "customSecondsLabel": {
     "message": "Secondi personalizzati"
@@ -262,6 +262,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Rimuovi $1 dall'accesso rapido"
+  },
+  "quickAccessLimitReached": {
+    "message": "Il blocco è attivo, ma l’accesso rapido contiene già $1 scorciatoie, quindi non è stato fissato. Rimuovi una scorciatoia per fare spazio."
   },
   "themeHeading": {
     "message": "Tema"
@@ -599,11 +602,23 @@
   "warningTriggeredByPrefix": {
     "message": "Hai aperto"
   },
+  "importExpired": {
+    "message": "Il file non è più aperto. Sceglilo di nuovo per ripristinare."
+  },
+  "exportExpired": {
+    "message": "FitShield si è riavviato prima che il backup cifrato potesse essere salvato, quindi non è stato scritto nulla. Esporta di nuovo."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 è stato aggiunto e i siti personalizzati sono stati attivati affinché venga bloccato."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 è stato aggiunto, ma non è stato possibile attivare «Siti personalizzati», quindi non è ancora bloccato."
+  },
   "customSiteSaveFailed": {
     "message": "Impossibile salvare quel sito. La tua lista di blocco non è stata modificata."
+  },
+  "saveNotConfirmed": {
+    "message": "La modifica non è stata confermata. Controlla la tua lista prima di riprovare."
   },
   "customSitesLimitReached": {
     "message": "Hai raggiunto il limite di $1 siti personalizzati. Rimuovine uno per aggiungerne un altro."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Fascia $1: ora di fine"
+  },
+  "customSiteTooBroad": {
+    "message": "Troppo ampio, non bloccato. È un'intera terminazione di dominio; rimuovila e aggiungi un sito specifico."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» rientra in una voce salvata troppo ampia per essere bloccata, quindi si aprirebbe normalmente."
+  },
+  "customAltLimitReached": {
+    "message": "Hai raggiunto il limite di $1 alternative personalizzate. Rimuovine una per aggiungerne un’altra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Alcune impostazioni di questo file erano danneggiate, quindi per quelle sono state mantenute le impostazioni attuali."
+  },
+  "importNotCarriedSites": {
+    "message": "Siti personalizzati di questo file salvati ma non bloccati: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blocca al massimo 500 siti personalizzati."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Alternative personalizzate di questo file salvate ma non mostrate: $1. FitShield ne mostra al massimo 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Alcune voci di questo file non sono state trasferite."
+  },
+  "importNothingRestored": {
+    "message": "Non è stato possibile ripristinare nulla da questo file, quindi le impostazioni attuali non sono state modificate."
+  },
+  "hostAccessOff": {
+    "message": "FitShield non ha accesso a tutti i siti, quindi non può bloccare in modo affidabile."
+  },
+  "hostAccessTurnOn": {
+    "message": "Attiva l'accesso ai siti"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield non ha ancora accesso a tutti i siti. Non è stato modificato nulla."
+  },
+  "diagHostAccessOff": {
+    "message": "Accesso ai siti: non tutti i siti"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "«$1» è nell'elenco di blocco, ma FitShield non ha accesso al sito, quindi si aprirebbe normalmente."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Non è stato modificato nulla. Dopo il ripristino di questo backup, il tuo backup sarebbe troppo grande per essere ripristinato ($1 KB; il limite è $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Non è stato modificato nulla. Dopo il ripristino di questo backup, i tuoi dati sarebbero troppo grandi per un nuovo backup."
   }
 }

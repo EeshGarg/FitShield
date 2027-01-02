@@ -120,4 +120,31 @@ class SettingsSchemaTest {
         val sites = JSONArray().also { a -> repeat(5_000) { a.put(JSONObject().put("host", "s$it.example")) } }
         assertEquals(500, (SettingsSchema.sanitize("customSites", sites) as JSONArray).length())
     }
+
+    private fun sites(n: Int) = JSONArray().also { a ->
+        for (i in 0 until n) a.put(JSONObject().put("domain", "s$i.example").put("enabled", true))
+    }
+
+    private fun park(raw: JSONArray, fileLegacy: String? = null) =
+        SettingsJson.parkCustomSites(raw, SettingsSchema.sanitize("customSites", raw) as JSONArray, fileLegacy)
+
+    @Test
+    fun sitesPastTheCapAreAddedToLegacyOnce() {
+        assertNull(park(sites(500)))
+        val old = """{"recipeStats":1,"customSites":["old.co.uk"]}"""
+        val parked = park(sites(502), old)!!
+        assertEquals(3, parked.count)
+        assertTrue(parked.overLimit)
+        val legacy = JSONObject(parked.legacy!!)
+        assertEquals(1, legacy.getInt("recipeStats"))
+        assertEquals("s501.example", legacy.getJSONArray("customSites").getJSONObject(2).getString("domain"))
+        // The same file again, onto what the first import stored.
+        assertEquals(parked.legacy, SettingsJson.mergeLegacy(Result.success(parked.legacy), park(sites(502), old)!!.legacy!!))
+    }
+
+    @Test
+    fun anEntryThatCannotBeStoredIsReportedNotDropped() {
+        val raw = sites(500).put("x".repeat(SettingsSchema.MAX_STRING + 1))
+        assertNull(park(raw)!!.legacy)
+    }
 }

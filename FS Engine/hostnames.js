@@ -6,6 +6,20 @@
  * engine module builds on the semantics defined here. See README.md §Matching.
  */
 
+const TRAILING_CHAR = /[\s.]/;
+
+// Trailing dot(s) and whitespace. A backwards loop, not /[\s.]+$/: that regex
+// backtracks quadratically on a long dot run that is not at the end.
+function stripTrailing(host) {
+  let end = host.length;
+
+  while (end > 0 && TRAILING_CHAR.test(host[end - 1])) {
+    end -= 1;
+  }
+
+  return host.slice(0, end);
+}
+
 /**
  * Normalize a hostname for comparison: lowercase, strip protocol/path/port and
  * a leading `www.`. Accepts bare hostnames or full URLs.
@@ -59,7 +73,7 @@ function normalizeHostnameOnce(hostname) {
   host = host.replace(/^[a-z][a-z0-9+.-]*:\/\//, "").split(/[/\\?#]/)[0];
   host = host.replace(/^.*@/, "");
   host = host.startsWith("[") && host.includes("]") ? host.slice(0, host.indexOf("]") + 1) : host.split(":")[0];
-  host = host.replace(/[\s.]+$/, ""); // trailing dot(s) and whitespace
+  host = stripTrailing(host);
   host = host.replace(/^(?:www\.)+/, "");
 
   // Compare in ASCII (punycode) form so "bücher.de" and "xn--bcher-kva.de" are
@@ -69,7 +83,7 @@ function normalizeHostnameOnce(hostname) {
     try {
       const ascii = new URL(`http://${host}`).hostname;
       if (ascii) {
-        host = ascii.replace(/[\s.]+$/, "").replace(/^(?:www\.)+/, "");
+        host = stripTrailing(ascii).replace(/^(?:www\.)+/, "");
       }
     } catch (error) {
       // Keep the unicode form; it simply will not match an ASCII host.
