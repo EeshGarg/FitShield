@@ -30,13 +30,16 @@ function update(store, set, request, change) {
   const input = request && typeof request === "object" ? request : {};
   if (input.preview === true) { return Promise.resolve({ ok: true, preview: true }); }
   const parsed = core.parseCustomDomain(input.domain);
-  if (!parsed.domain) {
+  const domain = parsed.domain || parsed.suffix;
+  if (!domain) {
     return Promise.resolve({ ok: false, error: parsed.reason === "public-suffix" ? "public-suffix" : "invalid-domain" });
   }
   const prior = chains.get(store) || Promise.resolve();
   const next = prior.catch(() => {}).then(async () => {
-    const sites = core.normalizeCustomSites(store.customSites);
-    const result = change(sites, parsed.domain);
+    const sites = core.normalizeCustomSites(store.customSites, true);
+    // A suffix can only be switched or removed where one is already stored.
+    if (parsed.suffix && !sites.some((entry) => entry.domain === domain)) { return { ok: false, error: "public-suffix" }; }
+    const result = change(sites, domain);
     if (result.changed) { await set({ customSites: result.sites }); }
     return result.error
       ? { ok: false, error: result.error, customSites: result.sites }
@@ -63,6 +66,7 @@ function handleCustomSiteMessage(store, message, set) {
   if (message.type === "addCustomSite") {
     return update(store, write, message, (sites, domain) => {
       const site = sites.find((entry) => entry.domain === domain);
+      if (site && site.tooBroad) { return { sites, error: "public-suffix" }; }
       if (site) {
         return { sites: sites.map((entry) => (entry === site ? { ...entry, enabled: true } : entry)), changed: !site.enabled, existed: true };
       }

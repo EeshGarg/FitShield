@@ -30,7 +30,7 @@
     "message": "Tul tat-timer"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Kompli appears."
+    "message": "Aġġusta l-għadd lura qabel jidher Kompli."
   },
   "customSecondsLabel": {
     "message": "Sekondi personalizzati"
@@ -262,6 +262,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Neħħi $1 mill-aċċess rapidu"
+  },
+  "quickAccessLimitReached": {
+    "message": "Il-blokk huwa mixgħul, iżda l-aċċess rapidu diġà fih $1 shortcut, għalhekk ma twaħħalx. Neħħi shortcut biex tagħmel il-wisa'."
   },
   "themeHeading": {
     "message": "Tema"
@@ -599,11 +602,23 @@
   "warningTriggeredByPrefix": {
     "message": "Ftaħt"
   },
+  "importExpired": {
+    "message": "Il-fajl m'għadux miftuħ. Erġa' agħżlu biex tirrestawra."
+  },
+  "exportExpired": {
+    "message": "FitShield reġa' beda qabel ma setgħet tiġi ssejvjata l-backup kriptata, għalhekk ma nkiteb xejn. Erġa' esporta."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ġie miżjud, u s-siti personalizzati ġew attivati biex jiġi mblukkat."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 ġie miżjud, iżda “Siti personalizzati” ma setax jiġi attivat, għalhekk għadu mhux imblukkat."
+  },
   "customSiteSaveFailed": {
     "message": "Ma stajniex naħżnu dak is-sit. Il-lista tal-blokk tiegħek ma nbidlitx."
+  },
+  "saveNotConfirmed": {
+    "message": "Dik il-bidla ma ġietx ikkonfermata. Iċċekkja l-lista tiegħek qabel terġa' tipprova."
   },
   "customSitesLimitReached": {
     "message": "Laħaqt il-limitu ta' $1 siti personalizzati. Neħħi wieħed biex iżżid ieħor."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Tieqa $1: ħin tat-tmiem"
+  },
+  "customSiteTooBroad": {
+    "message": "Wiesa' wisq, mhux imblukkat. Din hija tmiem sħiħ ta' dominju; neħħiha u żid sit speċifiku."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” taqa' taħt daħla ssejvjata li hija wiesgħa wisq biex tiġi mblukkata, għalhekk tinfetaħ normalment."
+  },
+  "customAltLimitReached": {
+    "message": "Laħaqt il-limitu ta' $1 alternattivi personalizzati. Neħħi waħda biex iżżid oħra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Xi partijiet mill-issettjar f'dan il-fajl kienu bil-ħsara, għalhekk l-issettjar attwali tiegħek inżamm għal dawk il-partijiet."
+  },
+  "importNotCarriedSites": {
+    "message": "Siti personalizzati minn dan il-fajl li ġew salvati iżda mhumiex imblukkati: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield jimblokka massimu ta' 500 sit personalizzat."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Alternattivi personalizzati minn dan il-fajl li ġew salvati iżda mhumiex murija: $1. FitShield juri massimu ta' 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Xi entrati f'dan il-fajl ma nġarrewx."
+  },
+  "importNothingRestored": {
+    "message": "Xejn minn dan il-fajl ma seta' jiġi rrestawrat, għalhekk l-issettjar attwali tiegħek ma nbidilx."
+  },
+  "hostAccessOff": {
+    "message": "FitShield m'għandux aċċess għas-siti kollha, għalhekk ma jistax jimblokka b'mod affidabbli."
+  },
+  "hostAccessTurnOn": {
+    "message": "Ixgħel l-aċċess għas-siti"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield għad m'għandux aċċess għas-siti kollha. Ma nbidel xejn."
+  },
+  "diagHostAccessOff": {
+    "message": "Aċċess għas-siti: mhux is-siti kollha"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” hija fuq il-lista tal-blokk, iżda FitShield m'għandux aċċess għas-sit, għalhekk tinfetaħ normalment."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ma nbidel xejn. Wara li jiġi rrestawrat dan il-backup, il-backup tiegħek stess ikun kbir wisq biex jiġi rrestawrat ($1 KB; il-limitu huwa $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ma nbidel xejn. Wara li jiġi rrestawrat dan il-backup, id-data tiegħek tkun kbira wisq biex jerġa' jsir backup tagħha."
   }
 }

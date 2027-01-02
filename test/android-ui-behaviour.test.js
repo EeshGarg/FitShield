@@ -269,7 +269,7 @@ test("reset: #resetNote is a status region and receives the 'removes' text when 
     assert.equal(note.textContent, MESSAGES.androidResetCancelled.message.replace("$1", original), id + " announces the disarm");
   }
   assert.equal(p.storage.calls.remove.length, 0, "arming alone removes nothing");
-  p.$("resetStats").click(); await p.settle();
+  p.$("resetStats").click(); await p.advance(500);
   p.$("resetStats").click(); await p.settle();
   assert.equal(p.storage.calls.remove.length, 1, "second tap performs it");
   assert.ok(p.storage.calls.remove[0].includes("blockedVisits"));
@@ -537,7 +537,9 @@ test("contrast: theme.js has no selectable accent palette; the only accent is th
   vm.runInContext(read(path.join(WEB, "theme.js")), sb);
   const T = sb.FitShieldTheme;
   assert.deepEqual(Object.keys(T.PRESETS).sort(), ["dark", "light"]);
-  assert.equal(T.PRESETS.dark.accent, T.PRESETS.light.accent);
+  // Each mode has its own accent: mint on dark, the website green on light.
+  assert.equal(T.presetFor("dark").accent, "#7ef0a8");
+  assert.equal(T.presetFor("light").accent, "#22b14c");
 });
 
 // ---------------------------------------------------------------------------

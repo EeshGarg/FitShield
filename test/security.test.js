@@ -1130,7 +1130,21 @@ test("a hostile backup is refused with a reason a person can act on, or normaliz
     const serialized = JSON.stringify(result);
     assert.ok(!/\u0000/.test(serialized), `"${name}" carried a null byte into storage`);
     assert.ok(!/[\u0001-\u0008\u000b\u000c\u000e-\u001f]/.test(serialized), `"${name}" carried a control character`);
-    assert.ok(serialized.length < 512 * 1024, `"${name}" wrote ${serialized.length} bytes into storage`);
+    // An imported list is never cut (that silently lost the user's sites): what is
+    // over the active limit is parked under legacy, so the huge list is bounded by
+    // the 2 MiB file limit. Every other case keeps the tighter bound.
+    const bound = name === "enormous array" ? backup.MAX_BYTES : 512 * 1024;
+    assert.ok(serialized.length <= bound, `"${name}" wrote ${serialized.length} bytes into storage`);
+
+    if (name === "enormous array") {
+      assert.equal(result.customSites.length, 500, "the active list is not capped");
+      const held = new Set(
+        [...result.customSites, ...result.legacy.customSites].map((entry) => (typeof entry === "string" ? entry : entry.domain))
+      );
+      assert.equal(result.customSites.length + result.legacy.customSites.length, 60000, "sites were dropped or duplicated");
+      assert.equal(held.size, 60000, "sites were dropped or duplicated");
+      assert.ok(held.has("s0.example") && held.has("s59999.example"));
+    }
 
     const alternatives = result.customAlternatives || [];
     alternatives.forEach((entry) => {

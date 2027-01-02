@@ -30,6 +30,12 @@
   // partial DOM, and a missing container must never throw.
   const has = (id) => !!el(id);
 
+  // English until used with a locale that carries the key.
+  const tOr = (key, fallback, subs) => {
+    const text = t(key, subs);
+    return text === key ? fallback : text;
+  };
+
   let settings = null;
   // The entry being edited, by id plus its content and last-rendered position
   // ({ id, key, index }). A bare position goes stale the moment a row before it
@@ -64,13 +70,48 @@
   // English until used with a locale that carries the key; the key exists in en.
   const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
 
-  function announceSaveFailed() {
-    const message = t("saveFailedNotice");
-    const text = message === "saveFailedNotice" ? SAVE_FAILED_NOTICE : message;
-    const region = el("blocklistNotice") || el("customAltNotice") || el("scheduleStatus");
+  // `sectionNotice` is the live region beside the control that failed; a page
+  // without that region falls back to the blocklist notice.
+  function announceSaveFailed(sectionNotice, reason) {
+    const region = (sectionNotice && el(sectionNotice)) ||
+      el("blocklistNotice") || el("customAltNotice") || el("scheduleStatus");
 
     if (region) {
-      region.textContent = text;
+      // notConfirmed: the write started and may still finish.
+      region.textContent = reason === "notConfirmed"
+        ? tOr("saveNotConfirmed", "That change wasn't confirmed. Check your list before trying again.")
+        : tOr("saveFailedNotice", SAVE_FAILED_NOTICE);
+    }
+  }
+
+  // Empties a section's own notice so an earlier failure does not stand for a
+  // newer save. The schedule's region also holds its summary, which
+  // renderSchedule rewrites, and the fallback regions are shared: both are left.
+  function clearSaveNotice(sectionNotice) {
+    const region = sectionNotice && sectionNotice !== "scheduleStatus" && el(sectionNotice);
+
+    if (region) {
+      region.textContent = "";
+    }
+  }
+
+  // Through the worker, so the write is ordered with its own and the wait is
+  // bounded. Written directly only when no worker takes the request.
+  async function store(partial) {
+    let reply = null;
+
+    try {
+      reply = await chrome.runtime.sendMessage({ type: "setSettings", settings: partial });
+    } catch (error) {
+      // No worker to ask.
+    }
+
+    if (reply && reply.ok === false) {
+      throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
+    }
+
+    if (!(reply && Array.isArray(reply.saved))) {
+      await chrome.storage.local.set(partial);
     }
   }
 
@@ -78,9 +119,12 @@
   // profile) reloads what storage really holds, announces the failure and
   // resolves false; every caller re-renders from `settings` afterwards, so the
   // control cannot keep showing a value storage does not hold.
-  async function save(partial) {
+  let saveFailure; // the last failed save's reason
+  async function save(partial, sectionNotice) {
+    clearSaveNotice(sectionNotice);
+
     try {
-      await chrome.storage.local.set(partial);
+      await store(partial);
     } catch (error) {
       console.error("FitShield: could not save settings", error);
 
@@ -90,10 +134,12 @@
         console.error("FitShield: could not reload settings", loadError);
       }
 
-      announceSaveFailed();
+      saveFailure = error.reason;
+      announceSaveFailed(sectionNotice, saveFailure);
       return false;
     }
 
+    clearSaveNotice(sectionNotice);
     await load();
     return true;
   }
@@ -102,45 +148,69 @@
   // Shared chip control
   // ---------------------------------------------------------------------------
 
-  // Which chip in `container` has keyboard focus, by value. Every toggle
-  // rebuilds its group, and a removed element takes focus with it: without
-  // this the pressed chip vanished, focus fell to the top of a very long
-  // page, and a screen reader never heard the chip's new state.
-  function focusedValueIn(container) {
-    const active = document.activeElement;
-    if (!active || active === container || typeof container.contains !== "function" || !container.contains(active)) {
-      return null;
-    }
-    return active.dataset && typeof active.dataset.value === "string" ? active.dataset.value : null;
-  }
-
+  // The chips of a group never change in number, so a redraw updates the buttons
+  // already there: replacing them would take focus away from the one just used.
   function renderChips(container, options, isOn, onToggle) {
     if (!container) {
       return;
     }
 
-    const refocus = focusedValueIn(container);
-    container.replaceChildren();
+    const drawn = Array.from(container.children);
+    const reuse = drawn.length === options.length &&
+      options.every((option, index) => drawn[index].dataset && drawn[index].dataset.value === String(option.value));
 
-    options.forEach((option) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "pref-chip";
+    if (!reuse) {
+      container.replaceChildren();
+    }
+
+    options.forEach((option, index) => {
+      let button = reuse ? drawn[index] : null;
+
+      if (!button) {
+        const created = document.createElement("button");
+        created.type = "button";
+        created.className = "pref-chip";
+        created.dataset.value = String(option.value);
+        // The second argument is what the user asked for, judged by what they saw.
+        created.addEventListener("click", () => created.chipToggle(created.getAttribute("aria-pressed") !== "true"));
+        container.appendChild(created);
+        button = created;
+      }
+
       button.textContent = option.label;
-      button.dataset.value = String(option.value);
       button.setAttribute("aria-pressed", String(isOn(option.value)));
 
       if (option.title) {
         button.title = option.title;
       }
 
-      button.addEventListener("click", () => onToggle(option.value));
-      container.appendChild(button);
-
-      if (refocus !== null && refocus === String(option.value)) {
-        button.focus();
-      }
+      button.chipToggle = (wanted) => onToggle(option.value, wanted);
     });
+  }
+
+  // For lists whose rows come and go, so they have to be redrawn. Each control
+  // carries data-focus-row and data-focus-field; if one of them had focus, the
+  // same field of the same row (or the nearest remaining one) gets it back.
+  function redrawKeepingFocus(container, redraw, fallback) {
+    const controls = () => Array.from(container.querySelectorAll("button, input"));
+    const active = document.activeElement;
+    const focused = active ? controls().find((control) => control === active) : null;
+
+    redraw();
+
+    if (!focused) {
+      return;
+    }
+
+    const row = Number(focused.dataset.focusRow);
+    const distance = (control) => Math.abs(Number(control.dataset.focusRow) - row);
+    const usable = controls().filter((control) => !control.disabled);
+    const same = usable.filter((control) => control.dataset.focusField === focused.dataset.focusField);
+    const next = (same.length > 0 ? same : usable).sort((a, b) => distance(a) - distance(b))[0] || fallback();
+
+    if (next) {
+      next.focus();
+    }
   }
 
   const toOptions = (values, labeller) =>
@@ -170,7 +240,7 @@
   // the stored label agrees with the stored numbers on every other surface too.
   async function saveFrictionValue(partial) {
     const next = { ...settings, ...partial };
-    await save({ ...partial, frictionProfile: frictionProfileFor(next) });
+    await save({ ...partial, frictionProfile: frictionProfileFor(next) }, "frictionNotice");
   }
 
   function renderFriction() {
@@ -189,7 +259,7 @@
       ],
       (value) => profile === value,
       async (value) => {
-        await save(core.frictionProfileValues(value));
+        await save(core.frictionProfileValues(value), "frictionNotice");
         renderFriction();
       }
     );
@@ -240,8 +310,13 @@
 
   async function saveSchedule(schedule) {
     const normalized = core.normalizeSchedule(schedule);
-    await save({ schedule: normalized, ...legacyMirror(normalized) });
+    const saved = await save({ schedule: normalized, ...legacyMirror(normalized) }, "scheduleStatus");
     renderSchedule();
+
+    // The render has just written the summary into the same live region.
+    if (!saved) {
+      announceSaveFailed("scheduleStatus", saveFailure);
+    }
   }
 
   // English until used with a locale that carries the key.
@@ -259,9 +334,8 @@
   // `build(stored)` returns the schedule to write, or null for "nothing to do".
   //
   // Two tabs committing at the very same instant can still interleave between
-  // the read and the write (storage.local has no compare-and-set), but the
-  // window is the few milliseconds of one get plus one set, not the time since
-  // the tab was drawn, so it is not routed through the worker.
+  // the read and the write, but the window is the few milliseconds of one get
+  // plus one save, not the time since the tab was drawn.
   let scheduleQueue = Promise.resolve();
 
   function editSchedule(build, failure) {
@@ -317,8 +391,12 @@
     }, "FitShield: could not remove the schedule window");
   }
 
-  function updateWindow(row, index, patchOf) {
+  function updateWindow(row, index, patchOf, onTurn) {
     return editSchedule((schedule) => {
+      if (onTurn) {
+        onTurn();
+      }
+
       const found = findWindow(schedule, row.window, index);
       const patch = found === -1 ? null : patchOf(schedule.windows[found]);
 
@@ -349,6 +427,156 @@
     return t(count === 1 ? "scheduleWindowsSummaryOne" : "scheduleWindowsSummary", [String(count)]);
   }
 
+  // The rows on screen, by position. While the number of windows is unchanged
+  // they are updated in place: rebuilding the row in use would drop keyboard
+  // focus, and a time field replaced by its own change event loses whatever the
+  // user had still to type.
+  let scheduleRows = [];
+
+  function buildScheduleRow(index) {
+    const record = { state: null, days: [], times: {}, unsaved: { start: 0, end: 0 }, removing: false };
+    const mark = (control, field) => {
+      control.dataset.focusRow = String(index);
+      control.dataset.focusField = field;
+      return control;
+    };
+
+    const row = document.createElement("div");
+    row.className = "pref-window";
+    record.row = row;
+
+    const days = document.createElement("div");
+    days.className = "days";
+    days.setAttribute("role", "group");
+    record.dayGroup = days;
+
+    core.ALL_DAYS.forEach((day) => {
+      const button = mark(document.createElement("button"), `day-${day}`);
+      button.type = "button";
+      button.className = "day";
+      button.addEventListener("click", () => {
+        // The change is computed from the window as stored when this click's
+        // turn comes (see updateWindow), never from the render-time object.
+        updateWindow(record.state, index, (current) => {
+          const next = current.days.includes(day)
+            ? current.days.filter((value) => value !== day)
+            : [...current.days, day];
+
+          // A window with no days would silently never fire, so the last day
+          // cannot be removed.
+          return next.length === 0 ? null : { days: next };
+        });
+      });
+      record.days.push({ day, button });
+      days.appendChild(button);
+    });
+
+    const makeTime = (key) => {
+      const wrapper = document.createElement("div");
+      const label = document.createElement("label");
+      const id = `window-${index}-${key}`;
+      label.setAttribute("for", id);
+
+      const input = mark(document.createElement("input"), key);
+      input.type = "time";
+      input.id = id;
+      input.addEventListener("change", () => {
+        const typed = input.value;
+
+        // An empty value means part of the time is missing: nothing to store.
+        // While the field has focus the user may still be typing, so the stored
+        // time only comes back once they leave it (see blur).
+        if (!typed) {
+          if (document.activeElement !== input) {
+            input.value = record.state.window[key];
+          }
+          return;
+        }
+
+        // Until this edit's turn comes, a redraw must not put the old time back.
+        let waiting = true;
+        const turn = () => {
+          if (waiting) {
+            waiting = false;
+            record.unsaved[key] -= 1;
+          }
+        };
+        record.unsaved[key] += 1;
+        updateWindow(record.state, index, (current) => ({ [key]: core.normalizeTime(typed, current[key]) }), turn)
+          .then(turn);
+      });
+      input.addEventListener("blur", () => {
+        if (!input.value) {
+          input.value = record.state.window[key];
+        }
+      });
+
+      record.times[key] = { label, input };
+      wrapper.append(label, input);
+      return wrapper;
+    };
+
+    const actions = document.createElement("div");
+    actions.className = "pref-item-actions";
+
+    const copy = mark(document.createElement("button"), "copy");
+    copy.type = "button";
+    copy.className = "secondary";
+    copy.addEventListener("click", () => {
+      const rowState = record.state;
+      editSchedule((schedule) => {
+        const found = findWindow(schedule, rowState.window, index);
+        return found === -1 ? null : core.copyScheduleDay(schedule, schedule.windows[found].days[0], core.ALL_DAYS);
+      }, "FitShield: could not copy the schedule day");
+    });
+
+    const remove = mark(document.createElement("button"), "remove");
+    remove.type = "button";
+    remove.className = "secondary";
+    remove.addEventListener("click", () => {
+      // One click is one removal: a double click must not remove a second,
+      // identical-looking window.
+      if (record.removing) {
+        return;
+      }
+      record.removing = true;
+      removeWindow(record.state, index).then(() => {
+        record.removing = false;
+      });
+    });
+
+    record.copy = copy;
+    record.remove = remove;
+    actions.append(copy, remove);
+    row.append(days, makeTime("start"), makeTime("end"), actions);
+    return record;
+  }
+
+  function paintScheduleRow(record, window, index) {
+    const number = String(index + 1);
+
+    record.state = { window };
+    record.dayGroup.setAttribute("aria-label", windowName("scheduleWindowDays", "Window $1: days", number));
+    record.days.forEach(({ day, button }) => {
+      button.textContent = t(DAY_KEYS[day]);
+      button.setAttribute("aria-pressed", String(window.days.includes(day)));
+    });
+
+    ["start", "end"].forEach((key) => {
+      const { label, input } = record.times[key];
+      label.textContent = t(key === "start" ? "startTimeLabel" : "endTimeLabel");
+      input.setAttribute("aria-label", windowName(key === "start" ? "scheduleWindowStart" : "scheduleWindowEnd", key === "start" ? "Window $1: start time" : "Window $1: end time", number));
+
+      if (record.unsaved[key] === 0 && input.value !== window[key]) {
+        input.value = window[key];
+      }
+    });
+
+    record.copy.textContent = t("scheduleCopyToAll");
+    record.remove.textContent = t("removeButton");
+    record.remove.setAttribute("aria-label", t("scheduleRemoveWindow", [number]));
+  }
+
   function renderScheduleWindows() {
     const container = el("scheduleWindows");
 
@@ -356,96 +584,24 @@
       return;
     }
 
-    container.replaceChildren();
+    const windows = settings.schedule.windows;
+    const inPlace = scheduleRows.length === windows.length &&
+      scheduleRows.every((record, index) => container.children[index] === record.row);
 
-    settings.schedule.windows.forEach((window, index) => {
-      const rowState = { window };
-      const number = String(index + 1);
-      const row = document.createElement("div");
-      row.className = "pref-window";
+    if (inPlace) {
+      scheduleRows.forEach((record, index) => paintScheduleRow(record, windows[index], index));
+      return;
+    }
 
-      const days = document.createElement("div");
-      days.className = "days";
-      days.setAttribute("role", "group");
-      days.setAttribute("aria-label", windowName("scheduleWindowDays", "Window $1: days", number));
-
-      core.ALL_DAYS.forEach((day) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "day";
-        button.textContent = t(DAY_KEYS[day]);
-        button.setAttribute("aria-pressed", String(window.days.includes(day)));
-        button.addEventListener("click", () => {
-          // The change is computed from the window as stored when this click's
-          // turn comes (see updateWindow), never from the render-time object.
-          updateWindow(rowState, index, (current) => {
-            const next = current.days.includes(day)
-              ? current.days.filter((value) => value !== day)
-              : [...current.days, day];
-
-            // A window with no days would silently never fire, so the last day
-            // cannot be removed.
-            return next.length === 0 ? null : { days: next };
-          });
-        });
-        days.appendChild(button);
+    redrawKeepingFocus(container, () => {
+      container.replaceChildren();
+      scheduleRows = windows.map((window, index) => {
+        const record = buildScheduleRow(index);
+        paintScheduleRow(record, window, index);
+        container.appendChild(record.row);
+        return record;
       });
-
-      const makeTime = (value, key) => {
-        const wrapper = document.createElement("div");
-        const label = document.createElement("label");
-        const id = `window-${index}-${key}`;
-        label.setAttribute("for", id);
-        label.textContent = t(key === "start" ? "startTimeLabel" : "endTimeLabel");
-
-        const input = document.createElement("input");
-        input.type = "time";
-        input.id = id;
-        input.setAttribute("aria-label", windowName(key === "start" ? "scheduleWindowStart" : "scheduleWindowEnd", key === "start" ? "Window $1: start time" : "Window $1: end time", number));
-        input.value = value;
-        input.addEventListener("change", () => {
-          const typed = input.value;
-          updateWindow(rowState, index, (current) => ({ [key]: core.normalizeTime(typed, current[key]) }));
-        });
-
-        wrapper.append(label, input);
-        return wrapper;
-      };
-
-      const actions = document.createElement("div");
-      actions.className = "pref-item-actions";
-
-      const copy = document.createElement("button");
-      copy.type = "button";
-      copy.className = "secondary";
-      copy.textContent = t("scheduleCopyToAll");
-      copy.addEventListener("click", () => {
-        editSchedule((schedule) => {
-          const found = findWindow(schedule, rowState.window, index);
-          return found === -1 ? null : core.copyScheduleDay(schedule, schedule.windows[found].days[0], core.ALL_DAYS);
-        }, "FitShield: could not copy the schedule day");
-      });
-
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "secondary";
-      remove.textContent = t("removeButton");
-      remove.setAttribute("aria-label", t("scheduleRemoveWindow", [String(index + 1)]));
-      let removeRequested = false;
-      remove.addEventListener("click", () => {
-        // One click is one removal: a double click must not remove a second,
-        // identical-looking window.
-        if (removeRequested) {
-          return;
-        }
-        removeRequested = true;
-        removeWindow(rowState, index);
-      });
-
-      actions.append(copy, remove);
-      row.append(days, makeTime(window.start, "start"), makeTime(window.end, "end"), actions);
-      container.appendChild(row);
-    });
+    }, () => el("addScheduleWindow"));
   }
 
   function renderSchedule() {
@@ -483,9 +639,25 @@
     );
 
     el("scheduleStatus").textContent = describeSchedule(current);
-    el("clearScheduleOverride").hidden = !(current.until && current.until > Date.now());
-    renderScheduleWindows();
+
+    const clear = el("clearScheduleOverride");
+    const clearHadFocus = !!clear && document.activeElement === clear;
+    clear.hidden = !(current.until && current.until > Date.now());
+
+    // A button that is hidden or disabled cannot keep focus.
+    if (clearHadFocus && clear.hidden) {
+      el("blockUntilTomorrow").focus();
+    }
+
+    const add = el("addScheduleWindow");
+    const addHadFocus = !!add && document.activeElement === add;
+
     renderAddWindowAvailability();
+    renderScheduleWindows();
+
+    if (addHadFocus && add.disabled && scheduleRows.length > 0) {
+      scheduleRows[scheduleRows.length - 1].remove.focus();
+    }
   }
 
   // `normalizeSchedule` truncates the window list to core.MAX_WINDOWS with no
@@ -555,6 +727,36 @@
 
   const ALLERGENS = ["gluten", "dairy", "egg", "peanut", "tree-nut", "soy", "fish", "shellfish", "sesame"];
 
+  // Like editSchedule: each chip edit re-reads storage and changes only the
+  // clicked item, so a stale tab cannot drop what another tab added.
+  let kitchenQueue = Promise.resolve();
+
+  function toggleKitchenItem(key, value, wanted) {
+    kitchenQueue = kitchenQueue
+      .then(async () => {
+        await load();
+
+        const current = settings[key] || [];
+        let next = current.filter((item) => item !== value);
+
+        if (wanted) {
+          next = [...next, value];
+        }
+
+        // normalizeEquipment falls back to the default set when the list empties,
+        // which would silently re-enable everything — so keep at least one.
+        if (key === "equipment" && next.length === 0) {
+          next = [value];
+        }
+
+        await save({ [key]: next }, "kitchenNotice");
+        renderKitchen();
+      })
+      .catch((error) => console.error("FitShield: could not edit the kitchen", error));
+
+    return kitchenQueue;
+  }
+
   function renderKitchen() {
     if (!has("dietSelect")) {
       return;
@@ -578,41 +780,21 @@
       el("allergenChips"),
       toOptions(ALLERGENS, (value) => t(`allergen_${value.replace("-", "")}`)),
       (value) => (settings.avoidAllergens || []).includes(value),
-      async (value) => {
-        const current = settings.avoidAllergens || [];
-        const next = current.includes(value) ? current.filter((item) => item !== value) : [...current, value];
-        await save({ avoidAllergens: next });
-        renderKitchen();
-      }
+      (value, wanted) => toggleKitchenItem("avoidAllergens", value, wanted)
     );
 
     renderChips(
       el("equipmentChips"),
       toOptions(core.EQUIPMENT_ITEMS),
       (value) => settings.equipment.includes(value),
-      async (value) => {
-        const next = settings.equipment.includes(value)
-          ? settings.equipment.filter((item) => item !== value)
-          : [...settings.equipment, value];
-
-        // normalizeEquipment falls back to the default set when the list empties,
-        // which would silently re-enable everything — so keep at least one.
-        await save({ equipment: next.length > 0 ? next : [value] });
-        renderKitchen();
-      }
+      (value, wanted) => toggleKitchenItem("equipment", value, wanted)
     );
 
     renderChips(
       el("pantryChips"),
       toOptions(core.PANTRY_ITEMS),
       (value) => settings.pantry.includes(value),
-      async (value) => {
-        const next = settings.pantry.includes(value)
-          ? settings.pantry.filter((item) => item !== value)
-          : [...settings.pantry, value];
-        await save({ pantry: next });
-        renderKitchen();
-      }
+      (value, wanted) => toggleKitchenItem("pantry", value, wanted)
     );
   }
 
@@ -622,7 +804,7 @@
     }
 
     el("dietSelect").addEventListener("change", async (event) => {
-      await save({ dietPreference: event.target.value });
+      await save({ dietPreference: event.target.value }, "kitchenNotice");
       renderKitchen();
     });
   }
@@ -644,6 +826,14 @@
     }
 
     const list = el("customAltList");
+
+    redrawKeepingFocus(list, () => drawRecipeRows(list), () => el("customAltName"));
+
+    el("customAltEmpty").hidden = settings.customAlternatives.length > 0;
+    renderRecipeFormControls();
+  }
+
+  function drawRecipeRows(list) {
     list.replaceChildren();
 
     settings.customAlternatives.forEach((entry, index) => {
@@ -691,13 +881,18 @@
         removeRecipe(entry, index);
       });
 
+      [[edit, "edit"], [remove, "remove"]].forEach(([button, field]) => {
+        button.dataset.focusRow = String(index);
+        button.dataset.focusField = field;
+      });
+
       actions.append(edit, remove);
       item.append(main, actions);
       list.appendChild(item);
     });
+  }
 
-    el("customAltEmpty").hidden = settings.customAlternatives.length > 0;
-
+  function renderRecipeFormControls() {
     const dietSelect = el("customAltDiet");
     if (dietSelect.childElementCount === 0) {
       core.DIETS.forEach((value) => {
@@ -752,7 +947,7 @@
         if (found !== -1) {
           await save({
             customAlternatives: settings.customAlternatives.filter((_, position) => position !== found)
-          });
+          }, "customAltNotice");
 
           if (editingId !== null && findRecipe(editingId) === -1) {
             editingId = null;
@@ -806,6 +1001,8 @@
 
     el("customAltForm").addEventListener("submit", async (event) => {
       event.preventDefault();
+      // An earlier "Saved" must not stand for this attempt.
+      el("customAltNotice").textContent = "";
 
       // Fresh storage, and the edited recipe found by id: if it was removed in
       // the meantime the edit is saved as a new recipe, never over another one.
@@ -844,6 +1041,20 @@
         return;
       }
 
+      // The core keeps only the first CUSTOM_LIMITS.total entries, so one more
+      // would be dropped on read. The form keeps what was typed.
+      const cap = core.CUSTOM_LIMITS.total;
+
+      if (!editing && settings.customAlternatives.length >= cap) {
+        el("customAltNotice").textContent = tOr(
+          "customAltLimitReached",
+          `You've reached the limit of ${cap} custom alternatives. Remove one to add another.`,
+          [String(cap)]
+        );
+        renderCustomAlternatives();
+        return;
+      }
+
       // Replace the row being edited IN PLACE. Rebuilding the list as
       // "everything whose id differs, plus the edited copy" collapsed every
       // entry sharing that id into one, and moved an edited entry to the end of
@@ -856,7 +1067,7 @@
         next.push(result.value);
       }
 
-      if (!(await save({ customAlternatives: next }))) {
+      if (!(await save({ customAlternatives: next }, "customAltNotice"))) {
         renderCustomAlternatives();
         return;
       }
@@ -950,7 +1161,7 @@
     }
 
     el("recapEnabled").addEventListener("change", async (event) => {
-      await save({ recapEnabled: event.target.checked });
+      await save({ recapEnabled: event.target.checked }, "recapNotice");
       renderRecap();
     });
   }

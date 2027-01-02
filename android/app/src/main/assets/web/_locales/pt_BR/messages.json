@@ -542,6 +542,9 @@
   "mbChipRemoveAria": {
     "message": "Remover $1 do acesso rápido"
   },
+  "quickAccessLimitReached": {
+    "message": "O bloqueio está ativado, mas o acesso rápido já tem $1 atalhos, então não foi fixado. Remova um atalho para liberar espaço."
+  },
   "systemThemeHint": {
     "message": "Preferência de dispositivo ou modo fixo."
   },
@@ -872,11 +875,23 @@
   "warningTriggeredByPrefix": {
     "message": "Você abriu"
   },
+  "importExpired": {
+    "message": "O arquivo não está mais aberto. Escolha-o novamente para restaurar."
+  },
+  "exportExpired": {
+    "message": "O FitShield foi reiniciado antes que o backup criptografado pudesse ser salvo, então nada foi gravado. Exporte novamente."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 foi adicionado e os sites personalizados foram ativados para que ele seja bloqueado."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 foi adicionado, mas não foi possível ativar “Sites personalizados”, por isso ele ainda não está bloqueado."
+  },
   "customSiteSaveFailed": {
     "message": "Não foi possível salvar esse site. Sua lista de bloqueio não foi alterada."
+  },
+  "saveNotConfirmed": {
+    "message": "Essa alteração não foi confirmada. Confira sua lista antes de tentar de novo."
   },
   "customSitesLimitReached": {
     "message": "Você atingiu o limite de $1 sites personalizados. Remova um para adicionar outro."
@@ -1111,5 +1126,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Janela $1: horário de término"
+  },
+  "customSiteTooBroad": {
+    "message": "Amplo demais, não foi bloqueado. Isso é uma terminação de domínio inteira; remova e adicione um site específico."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” se enquadra em uma entrada salva ampla demais para ser bloqueada, então abriria normalmente."
+  },
+  "customAltLimitReached": {
+    "message": "Você atingiu o limite de $1 alternativas personalizadas. Remova uma para adicionar outra."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Algumas configurações deste arquivo estavam danificadas, então suas configurações atuais foram mantidas para elas."
+  },
+  "importNotCarriedSites": {
+    "message": "Sites personalizados deste arquivo que foram salvos, mas não são bloqueados: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "O FitShield bloqueia no máximo 500 sites personalizados."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Alternativas personalizadas deste arquivo que foram salvas, mas não são exibidas: $1. O FitShield exibe no máximo 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Algumas entradas deste arquivo não foram transferidas."
+  },
+  "importNothingRestored": {
+    "message": "Não foi possível restaurar nada deste arquivo, então suas configurações atuais não foram alteradas."
+  },
+  "hostAccessOff": {
+    "message": "O FitShield não tem acesso a todos os sites, então não consegue bloquear de forma confiável."
+  },
+  "hostAccessTurnOn": {
+    "message": "Ativar o acesso ao site"
+  },
+  "hostAccessRefused": {
+    "message": "O FitShield ainda não tem acesso a todos os sites. Nada foi alterado."
+  },
+  "diagHostAccessOff": {
+    "message": "Acesso ao site: não a todos os sites"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” está na lista de bloqueio, mas o FitShield não tem acesso ao site, então abriria normalmente."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nada foi alterado. Depois de restaurar este backup, o seu próprio backup ficaria grande demais para restaurar ($1 KB; o limite é $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nada foi alterado. Depois de restaurar este backup, os seus dados ficariam grandes demais para um novo backup."
   }
 }

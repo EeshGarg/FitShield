@@ -30,7 +30,7 @@
     "message": "Lengd teljara"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Halda áfram appears."
+    "message": "Stilltu niðurtalninguna áður en Halda áfram birtist."
   },
   "customSecondsLabel": {
     "message": "Sérsniðnar sekúndur"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Fjarlægja $1 úr flýtiaðgangi"
+  },
+  "quickAccessLimitReached": {
+    "message": "Lokunin er virk, en fljótur aðgangur geymir þegar $1 flýtileiðir, svo hún var ekki fest. Fjarlægðu flýtileið til að búa til pláss."
   },
   "themeHeading": {
     "message": "Þema"
@@ -605,11 +608,23 @@
   "warningTriggeredByPrefix": {
     "message": "Þú opnaðir"
   },
+  "importExpired": {
+    "message": "Skráin er ekki lengur opin. Veldu hana aftur til að endurheimta."
+  },
+  "exportExpired": {
+    "message": "FitShield endurræsti sig áður en hægt var að vista dulkóðuðu afritunina, þannig að ekkert var skrifað. Flyttu út aftur."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 var bætt við og Sérsniðnar síður voru kveiktar svo það sé lokað."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 var bætt við, en ekki tókst að kveikja á „Sérsniðnar síður“, svo það er ekki lokað enn."
+  },
   "customSiteSaveFailed": {
     "message": "Ekki tókst að vista þann vef. Lokunarlistinn þinn breyttist ekki."
+  },
+  "saveNotConfirmed": {
+    "message": "Breytingin var ekki staðfest. Athugaðu listann þinn áður en þú reynir aftur."
   },
   "customSitesLimitReached": {
     "message": "Þú hefur náð hámarkinu, $1 sérsniðnum vefsvæðum. Fjarlægðu eitt til að bæta öðru við."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Gluggi $1: lokatími"
+  },
+  "customSiteTooBroad": {
+    "message": "Of víðtækt, ekki lokað. Þetta er heil lénsending; fjarlægðu hana og bættu við tilteknum vef."
+  },
+  "diagReasonTooBroad": {
+    "message": "„$1“ fellur undir vistaða færslu sem er of víðtæk til að loka á, svo það myndi opnast venjulega."
+  },
+  "customAltLimitReached": {
+    "message": "Þú hefur náð hámarkinu, $1 sérsniðnum valkostum. Fjarlægðu einn til að bæta öðrum við."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sumar stillingar í þessari skrá voru skemmdar, svo núverandi stillingum þínum var haldið fyrir þær."
+  },
+  "importNotCarriedSites": {
+    "message": "Sérsniðin vefsvæði úr þessari skrá sem voru vistuð en er ekki lokað á: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield lokar í mesta lagi á 500 sérsniðin vefsvæði."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Sérsniðnir valkostir úr þessari skrá sem voru vistaðir en eru ekki sýndir: $1. FitShield sýnir í mesta lagi 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Sumar færslur í þessari skrá voru ekki fluttar."
+  },
+  "importNothingRestored": {
+    "message": "Ekkert í þessari skrá var hægt að endurheimta, svo núverandi stillingum þínum var ekki breytt."
+  },
+  "hostAccessOff": {
+    "message": "FitShield hefur ekki aðgang að öllum vefsvæðum og getur því ekki lokað á áreiðanlegan hátt."
+  },
+  "hostAccessTurnOn": {
+    "message": "Kveikja á aðgangi að vefsvæðum"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield hefur enn ekki aðgang að öllum vefsvæðum. Engu var breytt."
+  },
+  "diagHostAccessOff": {
+    "message": "Aðgangur að vefsvæðum: ekki öll vefsvæði"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "„$1“ er á lokunarlistanum, en FitShield hefur ekki aðgang að vefsvæðinu, svo það myndi opnast venjulega."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Engu var breytt. Eftir að þetta öryggisafrit væri endurheimt yrði þitt eigið öryggisafrit of stórt til að endurheimta ($1 KB; hámarkið er $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Engu var breytt. Eftir að þetta öryggisafrit væri endurheimt yrðu gögnin þín of stór til að afrita aftur."
   }
 }

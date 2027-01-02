@@ -46,7 +46,7 @@ const DEFAULT_THEME = {
   muted: "#a8b4c3",
   accent: "#7ef0a8",
   accentDim: "#243228",
-  radius: 24
+  radius: 8
 };
 
 const el = (id) => document.getElementById(id);
@@ -57,6 +57,7 @@ const ui = {
   timer: el("timer"),
   timerUnit: el("timerUnit"),
   timerAnnounce: el("timerAnnounce"),
+  statusAnnounce: el("statusAnnounce"),
   hint: el("hint"),
   repeatNote: el("repeatNote"),
   back: el("back"),
@@ -680,7 +681,8 @@ function applyIntent(intentId) {
     // Nothing here should make food more appealing to someone who is not
     // actually hungry, so the alternative is collapsed and leaving is the focus.
     ui.altPanel.hidden = true;
-    ui.altAnnounce.textContent = t("intentBrowsingAnnounce");
+    // Spoken from the pause card: #altAnnounce is hidden along with its card.
+    ui.statusAnnounce.textContent = t("intentBrowsingAnnounce");
     ui.back.focus();
     return;
   }
@@ -689,8 +691,7 @@ function applyIntent(intentId) {
   state.filter = intentId === "hungry" ? "fastest" : "all";
   renderFilters();
   // Reveals and counts the view: this is the first moment the card is on screen.
-  // The answer button that had focus has just been hidden with its panel, so
-  // focus goes to the card it revealed rather than falling to the page body.
+  // Focus follows: the pressed answer just disappeared with the prompt.
   showAlternative({ focus: true });
 }
 
@@ -979,7 +980,9 @@ function showAlternative(options) {
 
   if (!selection.entry) {
     ui.altPanel.hidden = true;
-    ui.altAnnounce.textContent = t("noAlternativeFound");
+    if (!opts.silent) {
+      ui.statusAnnounce.textContent = t("noAlternativeFound");
+    }
     return;
   }
 
@@ -1072,11 +1075,24 @@ function setPassNote(message) {
   }
 }
 
-function showPassChooser() {
+// Fresh option buttons start enabled, so every render of them has to re-apply a
+// pass limit that still stands: lock them and say why. A limit that has run out
+// reads as none, and the note is cleared.
+function renderPassChoices() {
   renderPassOptions();
-  setPassNote("");
+
+  if (passLimitReason()) {
+    Array.from(ui.passOptions.children).forEach((b) => { b.disabled = true; });
+  }
+
+  setPassNote(passLimitMessage());
+}
+
+function showPassChooser() {
+  renderPassChoices();
   ui.passPanel.hidden = false;
-  const first = ui.passOptions.querySelector("button");
+  // A locked option cannot take focus; "Never mind" is then the way on.
+  const first = passLimitReason() ? ui.passCancel : ui.passOptions.querySelector("button");
   if (first) {
     first.focus();
   }
@@ -1084,7 +1100,22 @@ function showPassChooser() {
 
 // One decision mints one pass: while a grant is in flight every option and
 // "Never mind" is locked, so a second option cannot request a second pass.
-let grantPending = false;
+// The grant in flight, or null. Its `leaving` flag is set when the user walks away
+// while the worker is still answering: history.back() and location.href are
+// asynchronous, so the reply can arrive on a page that is still running, and it
+// must not replace the exit they chose with the site they just left. The flag
+// belongs to the grant, so a page restored from the back/forward cache starts
+// clean while a reply from before the restore still goes nowhere.
+let activeGrant = null;
+// Set once the worker has granted a pass to this document. A back/forward restore
+// after that is a new visit and owes its own pause.
+let passGranted = false;
+
+function abandonGrant() {
+  if (activeGrant) {
+    activeGrant.leaving = true;
+  }
+}
 
 function setGrantControlsDisabled(disabled) {
   Array.from(ui.passOptions.children).forEach((b) => { b.disabled = disabled; });
@@ -1092,24 +1123,28 @@ function setGrantControlsDisabled(disabled) {
 }
 
 async function requestPass(presetId, button, labelEl) {
-  if (grantPending) {
+  if (activeGrant) {
     return;
   }
 
-  grantPending = true;
+  const grant = { leaving: false };
+  activeGrant = grant;
   setGrantControlsDisabled(true);
   const original = labelEl.textContent;
   labelEl.textContent = t("passOpening");
 
   try {
-    await grantPass(presetId, button, labelEl, original);
+    await grantPass(grant, presetId, button, labelEl, original);
   } finally {
-    grantPending = false;
-    ui.passCancel.disabled = false;
+    // A restore may already have reset the chooser, and a newer grant may own it.
+    if (activeGrant === grant) {
+      activeGrant = null;
+      ui.passCancel.disabled = false;
+    }
   }
 }
 
-async function grantPass(presetId, button, labelEl, original) {
+async function grantPass(grant, presetId, button, labelEl, original) {
 
   if (isPreview) {
     // Preview mode grants nothing on purpose, so saying so belongs beside the
@@ -1123,6 +1158,21 @@ async function grantPass(presetId, button, labelEl, original) {
   }
 
   const response = await send("grantPass", { site: siteKey, presetId, intent: state.intent });
+
+  // Recorded before anything else: the pass exists even if the user has left.
+  if (response && response.ok) {
+    passGranted = true;
+  }
+
+  // The user left while this was in flight: redirect nowhere. The controls are
+  // still unlocked in case the navigation never happens and the page stays.
+  if (grant.leaving) {
+    if (activeGrant === grant) {
+      setGrantControlsDisabled(false);
+      labelEl.textContent = original;
+    }
+    return;
+  }
 
   if (!response || !response.ok) {
     // A block page left open across a browser restart can be holding a token
@@ -1177,6 +1227,8 @@ async function grantPass(presetId, button, labelEl, original) {
 let leftRecorded = false;
 
 ui.back.addEventListener("click", () => {
+  abandonGrant();
+
   if (!leftRecorded) {
     leftRecorded = true;
     send("recordLeft", {});
@@ -1209,14 +1261,15 @@ ui.continue.addEventListener("click", () => {
 ui.passCancel.addEventListener("click", () => {
   setPassNote("");
   ui.passPanel.hidden = true;
-  // Continue is still disabled while the countdown runs (an intent answer can
-  // open this chooser straight away), and focus() on a disabled button does
-  // nothing: focus fell to the page body. Go back is always usable.
-  if (ui.continue.disabled) {
-    ui.back.focus();
-  } else {
-    ui.continue.focus();
+
+  // A real-order answer opened the chooser straight from the prompt, so the
+  // prepared alternative was never uncovered. Declining must not leave only Back.
+  if (state.intent === "legitimate" || state.intent === "someone-else") {
+    revealAlternative();
   }
+
+  // A locked Continue cannot take focus.
+  (ui.continue.disabled ? ui.back : ui.continue).focus();
 });
 
 ui.anotherAlt.addEventListener("click", () => {
@@ -1247,66 +1300,96 @@ ui.chooseAlt.addEventListener("click", () => {
   send("recordAlternativeSelected", { id: state.current.id });
 });
 
-// Favourites are one stored list shared by every open block page and Settings.
-// The star used to write the whole list from `state.favorites`, the copy read
-// when THIS page opened, so with two block pages open, starring X in one and Y
-// in the other left only Y saved — and a page left open across a backup import
-// put the old favourites back on its next press. Each press now toggles exactly
-// its own id in a FRESH read of the stored list, one press at a time.
-let favoriteWrites = Promise.resolve();
+// Favourites are shared by every open block page, so this page never writes back
+// the copy it loaded with: each save re-reads the stored list and changes only
+// the one id that was pressed. Saves run one at a time, so quick presses cannot
+// overtake each other, and under a shared Web Lock where there is one, so two
+// block pages cannot both read before either has written.
+let favoriteQueue = Promise.resolve();
+// id -> { wanted: the latest press, stored: what storage last confirmed }, held
+// while a save for that id is still in flight.
+const favoritePending = new Map();
 
-function withFavorite(list, id, wanted) {
-  const ids = (Array.isArray(list) ? list : []).filter((item) => typeof item === "string" && item !== id);
-  return wanted ? [...ids, id] : ids;
+function setFavorite(id, on) {
+  const others = state.favorites.filter((item) => item !== id);
+  state.favorites = on ? [...others, id] : others;
+  state.preferences.alternativeFavorites = state.favorites;
+
+  if (state.current) {
+    ui.favAlt.setAttribute("aria-pressed", String(state.favorites.includes(state.current.id)));
+  }
 }
 
-ui.favAlt.addEventListener("click", async () => {
+async function writeFavorite(id, wanted, entry) {
+  const data = await chrome.storage.local.get("alternativeFavorites");
+  const fresh = Array.isArray(data && data.alternativeFavorites) ? data.alternativeFavorites : [];
+  const others = fresh.filter((item) => item !== id);
+  // What a failed write must revert to: storage now, not this page's old copy.
+  entry.stored = fresh.includes(id);
+  // Newest 200, the cap the engine applies when it reads this list.
+  const next = (wanted ? [...others, id] : others).slice(-200);
+  await chrome.storage.local.set({ alternativeFavorites: next });
+}
+
+ui.favAlt.addEventListener("click", () => {
   if (!state.current) {
-    return;
+    return undefined;
   }
 
   const id = state.current.id;
-  // What the person meant is decided by what the star showed when pressed.
   const wanted = !state.favorites.includes(id);
 
-  state.favorites = withFavorite(state.favorites, id, wanted);
-  state.preferences.alternativeFavorites = state.favorites;
-  ui.favAlt.setAttribute("aria-pressed", String(wanted));
-
   if (isPreview) {
-    return;
+    setFavorite(id, wanted);
+    return undefined;
   }
 
-  const write = favoriteWrites.then(async () => {
-    const stored = await chrome.storage.local.get(["alternativeFavorites"]);
-    const next = withFavorite(stored.alternativeFavorites, id, wanted);
-    await chrome.storage.local.set({ alternativeFavorites: next });
-    state.favorites = next;
-    state.preferences.alternativeFavorites = next;
-  });
+  const entry = favoritePending.get(id) || { stored: !wanted };
+  entry.wanted = wanted;
+  const press = (entry.press = {});
+  favoritePending.set(id, entry);
 
-  favoriteWrites = write.catch((error) => console.error("FitShield: could not save favourite", error));
-  await favoriteWrites;
-});
+  // A retry clears the previous failure message.
+  if (ui.chosenNote.textContent === t("saveFailedNotice")) {
+    ui.chosenNote.textContent = "";
+    ui.chosenNote.hidden = true;
+  }
 
-// Keep the star honest when another page changes the list (another block page,
-// Settings, or a restored backup) while this one is open.
-if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.onChanged) {
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local" || !changes.alternativeFavorites) {
+  setFavorite(id, wanted);
+
+  favoriteQueue = favoriteQueue.then(async () => {
+    let failed = false;
+
+    try {
+      const save = () => writeFavorite(id, wanted, entry);
+      await (globalThis.navigator && navigator.locks
+        ? navigator.locks.request("fitshield-favorites", save)
+        : save());
+      entry.stored = wanted;
+    } catch (error) {
+      failed = true;
+      console.error("FitShield: could not save favourite", error);
+    }
+
+    // A later press of the same star is still queued; it has the last word.
+    if (entry.press !== press) {
       return;
     }
 
-    const next = withFavorite(changes.alternativeFavorites.newValue, "", false);
-    state.favorites = next;
-    if (state.preferences) {
-      state.preferences.alternativeFavorites = next;
-    }
-    if (state.current) {
-      ui.favAlt.setAttribute("aria-pressed", String(next.includes(state.current.id)));
+    favoritePending.delete(id);
+
+    if (failed) {
+      setFavorite(id, entry.stored);
+      // Shown for the eye and spoken for a screen reader: the star alone
+      // flicking back would explain neither.
+      ui.chosenNote.textContent = t("saveFailedNotice");
+      ui.chosenNote.hidden = false;
+      ui.altAnnounce.textContent = t("saveFailedNotice");
     }
   });
-}
+
+  return favoriteQueue;
+});
 
 ui.intentSkip.addEventListener("click", () => {
   ui.intentPanel.hidden = true;
@@ -1406,20 +1489,34 @@ async function fallbackTimerSeconds() {
   }
 }
 
+// The browser's own Back button leaves without pressing ours.
+if (typeof window.addEventListener === "function") window.addEventListener("pagehide", abandonGrant);
+
 // A block page restored from the back/forward cache keeps its old DOM, which
 // can be frozen mid-grant ("Opening…", every option disabled). Start the
-// chooser over rather than leave controls that do nothing.
+// chooser over rather than leave controls that do nothing. One restored after a
+// pass was granted is different: its countdown is spent, so it starts again.
 if (typeof window.addEventListener === "function") window.addEventListener("pageshow", (event) => {
   if (!event || !event.persisted) {
     return;
   }
 
-  grantPending = false;
+  activeGrant = null;
   ui.passCancel.disabled = false;
 
+  if (passGranted) {
+    // Nothing is pressable while the reload is on its way.
+    state.unlocked = false;
+    ui.continue.disabled = true;
+    ui.passPanel.hidden = true;
+    if (typeof window.location.reload === "function") {
+      window.location.reload();
+    }
+    return;
+  }
+
   if (!ui.passPanel.hidden) {
-    renderPassOptions();
-    setPassNote("");
+    renderPassChoices();
   }
 });
 

@@ -26,17 +26,22 @@ const crypto = require("crypto");
 /**
  * Circuit breaker. Automated Chromium has been linked to repeated operating
  * system authentication failures (and account lockouts) on some Windows hosts.
- * A machine can therefore be marked "Chromium automation suspended" by creating
+ * So it fails closed: NO Chromium is spawned unless FS_CHROMIUM_ALLOWED=1 is
+ * set (CI's Linux jobs set it). On top of that, a machine can be marked
+ * "Chromium automation suspended" by creating
  * a marker file in the home directory (override the path with
  * FS_CHROMIUM_SUSPEND_FILE) whose text is the reason, or by setting
  * FS_CHROMIUM_SUSPENDED. While either is present NO Chromium is spawned, on any
- * platform. The marker is machine-local; absence means normal operation.
+ * platform, even with FS_CHROMIUM_ALLOWED=1. The marker is machine-local.
  * To lift it: verify the remediation, then delete the marker / unset the env var.
  */
 function suspendMarkerPath() {
   return process.env.FS_CHROMIUM_SUSPEND_FILE || path.join(os.homedir(), ".fitshield-chromium-suspended");
 }
 
+const NOT_ALLOWED_REASON = "Chromium automation is off unless FS_CHROMIUM_ALLOWED=1 is set";
+
+/** Why no Chromium may be spawned, or null when it may. Suspension beats opt-in. */
 function chromiumSuspension() {
   const file = suspendMarkerPath();
   const envValue = String(process.env.FS_CHROMIUM_SUSPENDED || "").trim();
@@ -56,7 +61,11 @@ function chromiumSuspension() {
   }
 
   if (reason === null) {
-    return null;
+    if (process.env.FS_CHROMIUM_ALLOWED === "1") {
+      return null;
+    }
+
+    return { reason: NOT_ALLOWED_REASON, file, message: `${NOT_ALLOWED_REASON}.` };
   }
 
   return {

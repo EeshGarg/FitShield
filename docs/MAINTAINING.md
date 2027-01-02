@@ -2,17 +2,43 @@
 
 _At a glance: the maintainer's guide. How to triage a report, how to cut an extension or Android patch
 release, what to do when a store rejects something, and what to check
-periodically. Accurate as of 1.0.1 (2026-12-26). Where this file and
+periodically. Accurate as of 1.0.2 (2026-12-28). Where this file and
 [`CLAUDE.md`](../CLAUDE.md) disagree, `CLAUDE.md` wins._
 
 FitShield is under active engineering (`CLAUDE.md` section 7). FitShield is available on
 [Google Play](https://play.google.com/store/apps/details?id=com.FitShield.UshaCorporation)
 (versionName 1.0 / versionCode 10 is the Android 1.0 upload artifact),
-1.0 is tagged `1.0` and its Chrome and Firefox zips are attached to
-the [GitHub Release 1.0](https://github.com/EeshGarg/FitShield/releases/tag/1.0);
-`main` carries version 1.0.1, which is prepared but not yet tagged, uploaded or
-released (versionName 1.0.1 will use versionCode 11)
+1.0.1 is tagged `1.0.1`, and the
+[GitHub Release 1.0.1](https://github.com/EeshGarg/FitShield/releases/tag/1.0.1)
+(published 2026-12-27) carries its Chrome and Firefox zips. 1.0.1 was never
+uploaded to a store and no Android bundle of it was built. 1.0.2 is prepared, not
+yet published: store uploads are not done and the signed Android bundle
+(versionCode 11) is not built
 (see [PLAY_1.0_RESUBMISSION.md](PLAY_1.0_RESUBMISSION.md) for the history).
+
+**Owner steps for 1.0.2, in order.** They replace the 1.0.1 store uploads; do not
+upload 1.0.1.
+
+1. Merge the 1.0.2 release branch into `main` once CI is green, including the
+   `android` job (it compiles the Kotlin).
+2. Tag the merged commit and push the tag:
+   `git tag 1.0.2`, then `git push origin 1.0.2`.
+3. From a clean checkout of the `1.0.2` tag, run `node build.js`. It writes
+   `dist/FitShield-1.0.2-chrome.zip` and `dist/FitShield-1.0.2-firefox.zip`.
+4. From the same checkout, build the signed Android bundle (needs the upload
+   keystore, section 5.1): `node tools/build-android.js --bundle --versionCode=11`.
+5. Verify it and record its size and SHA-256 (section 5.2, step 4).
+6. Check the accessibility app-block flow on a physical Android phone.
+7. Create the GitHub Release as a draft, check it, then publish it:
+   `gh release create 1.0.2 --draft --verify-tag --title "FitShield 1.0.2" --notes-file changelog/1.0.2.md dist/FitShield-1.0.2-chrome.zip dist/FitShield-1.0.2-firefox.zip`
+8. Upload `dist/android/FitShield-1.0.2-11.aab` to every active Google Play
+   track, with the 1.0.2 "What's new" text from
+   [STORE_LISTING_DRAFT.md](STORE_LISTING_DRAFT.md), and send it for review.
+9. Upload `FitShield-1.0.2-chrome.zip` in the Chrome Web Store developer
+   dashboard.
+10. Upload `FitShield-1.0.2-firefox.zip` in the AMO developer hub.
+11. Record each outcome (submitted, in review, published) as section 3.2, step 9
+    describes.
 
 Related: [PLAY_STORE_RELEASE_CHECKLIST.md](PLAY_STORE_RELEASE_CHECKLIST.md) (Play
 Console steps and evidence), [ANDROID.md](ANDROID.md) (how the app works),
@@ -82,7 +108,9 @@ APK). It never signs, publishes or holds secrets.
 Three audits (`validate:a11y`, `validate:announce`, `validate:firefox`) drive real
 browsers and only do so against a **built** package, so
 run `node build.js` before `npm run validate` on a fresh checkout. Set
-`FS_CHROME` / `FS_FIREFOX` if browser discovery fails. Locally a missing browser
+`FS_CHROME` / `FS_FIREFOX` if browser discovery fails. The two Chromium audits
+(`validate:a11y`, `validate:announce`) also need `FS_CHROMIUM_ALLOWED=1`; without
+it they report `SUSPENDED`. Locally a missing browser
 makes those audits warn and pass; CI uses guards (`.github/ci/run-validate.js`,
 `run-a11y.js`, `run-firefox.js`) that fail on a skip. For a release, make sure
 they really ran.
@@ -95,9 +123,9 @@ they really ran.
 
 | File | Field | Rule |
 | --- | --- | --- |
-| `extension/manifest.json` | `"version"` (currently `"1.0.1"`) | The canonical version. Both browser manifests and the Android `versionName` derive from it |
-| `package.json` | `"version"` (currently `"1.0.1"`) | Must start with the manifest version (`tools/changelog-validator.js` fails otherwise) |
-| `FS Engine/package.json` | `"version"` (currently `"1.0.1"`) | Must equal `package.json` exactly (`tools/changelog-validator.js` fails otherwise) |
+| `extension/manifest.json` | `"version"` (currently `"1.0.2"`) | The canonical version. Both browser manifests and the Android `versionName` derive from it |
+| `package.json` | `"version"` (currently `"1.0.2"`) | Must start with the manifest version (`tools/changelog-validator.js` fails otherwise) |
+| `FS Engine/package.json` | `"version"` (currently `"1.0.2"`) | Must equal `package.json` exactly (`tools/changelog-validator.js` fails otherwise) |
 | `changelog.json` (repo root) | newest `entries[]` item | Must contain an entry whose `version` equals the manifest version |
 | `extension/changelog.json` | copy of the root file | Generated: run `npm run sync`. `tools/sync-audit.js` fails on drift |
 | `changelog/<version>.md` | one file per release | Required by `tools/changelog-validator.js` |
@@ -106,9 +134,9 @@ they really ran.
 | `tools/capture-surfaces.js` | none, it reads the manifest version | Nothing to bump |
 | `.claude/agents/release-engineer.md` | the "Current:" line | Update with every release (not validated) |
 
-A patch release is a version like `1.0.1`. The manifest uses a short form
-(`1.0.1` is valid for Chrome and Firefox), so set the manifest to `1.0.1` and
-`package.json` / `FS Engine/package.json` to `1.0.1`; the prefix rule is then
+A patch release is a version like `1.0.2`. The manifest uses a short form
+(`1.0.2` is valid for Chrome and Firefox), so set the manifest to `1.0.2` and
+`package.json` / `FS Engine/package.json` to `1.0.2`; the prefix rule is then
 trivially satisfied. Chrome Web Store requires each upload to have a strictly
 greater version than the last published one. A version that was ever uploaded is
 never reused.
@@ -172,7 +200,7 @@ flowchart LR
 Re-verify, do not assume, whenever Chrome or Firefox ships a major change to
 Manifest V3, `declarativeNetRequest`, service-worker lifetime, or add-on policy:
 
-- `npm run validate:a11y` (computed accessibility tree in a real Chromium) and
+- `FS_CHROMIUM_ALLOWED=1 npm run validate:a11y` (computed accessibility tree in a real Chromium) and
   `npm run validate:firefox` (built package installed in a real Firefox blocking a
   real brand);
 - the service-worker audit (`npm run validate:sw`) and extension audit
@@ -184,8 +212,8 @@ Manifest V3, `declarativeNetRequest`, service-worker lifetime, or add-on policy:
 ## 5. Android patch release
 
 Identifiers: `applicationId` `com.FitShield.UshaCorporation`; 1.0 is
-`versionName 1.0` / `versionCode 10`; 1.0.1 is prepared as `versionName 1.0.1`
-(`versionCode 11`, not yet uploaded). `versionName` comes from the extension
+`versionName 1.0` / `versionCode 10`; 1.0.2 is `versionName 1.0.2`
+(`versionCode 11`, bundle not yet built or uploaded; none was built for 1.0.1). `versionName` comes from the extension
 manifest automatically. **`versionCode` is never defaulted.** Codes 8, 9 and 10
 are spent: 8 was the rejected 0.56 build, 9 was a superseded 1.0 build, 10 is
 1.0. **The next free code is 11**, then 12, and so on. Play never lets a code be
@@ -292,8 +320,8 @@ or published zip, rebuild from the matching source and compare SHA-256 with the
 value listed in the GitHub Release:
 
 ```bash
-sha256sum dist/FitShield-1.0-chrome.zip     # Linux, macOS, Git Bash
-certutil -hashfile dist\FitShield-1.0-chrome.zip SHA256    # Windows cmd
+sha256sum dist/FitShield-1.0.2-chrome.zip   # Linux, macOS, Git Bash
+certutil -hashfile dist\FitShield-1.0.2-chrome.zip SHA256  # Windows cmd
 ```
 
 **Android bundle.** `node tools/build-android.js --bundle --versionCode=N`
@@ -437,7 +465,7 @@ dates); each is a prompt to check the source, not a known deadline:
 | 5 | `changelog/<v>.md`, `changelog.json`, `npm run sync`, README table, ROADMAP | x | x | `npm run validate:docs`, `validate:sync` |
 | 6 | `npm test`: 0 failures | x | x | |
 | 7 | `node build.js`: chrome and firefox zips in `dist/` | x | | `test/package-integrity.test.js` |
-| 8 | `npm run validate`: 0 errors, browser audits actually ran (build first) | x | x | `node .github/ci/run-validate.js` |
+| 8 | `npm run validate`: 0 errors, browser audits actually ran (build first; Chromium audits need `FS_CHROMIUM_ALLOWED=1`) | x | x | `node .github/ci/run-validate.js` |
 | 9 | `node tools/build-android.js --bundle --versionCode=N` produces a signed `.aab` | | x | `BUILD.txt` |
 | 10 | `jarsigner -verify` says "jar verified"; SHA-256 and size recorded | | x | |
 | 11 | No permission added; no `INTERNET`, VPN or boot receiver | x | x | `test/android-no-vpn.test.js` |
@@ -445,7 +473,7 @@ dates); each is a prompt to check the source, not a known deadline:
 | 13 | Uploaded: Chrome Web Store and AMO | x | | store dashboards |
 | 14 | Uploaded to every Play track; sent for review | | x | Play Console |
 | 15 | Outcome recorded honestly (in review until the store says published) | x | x | changelog / commit |
-| 16 | Merge and tag only after the store publishes it | x | x | |
+| 16 | Never call a release published in a store until the store does (the GitHub tag and release may come first: see the owner steps above) | x | x | |
 
 ```mermaid
 flowchart LR

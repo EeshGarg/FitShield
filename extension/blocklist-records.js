@@ -120,6 +120,80 @@
     return records;
   }
 
+  // Custom sites -> { domain => record }. "my.shop-x.com" and "my-shop-x.com"
+  // flatten to one key, so disambiguate: the first in STORED order keeps the plain
+  // key (what it resolved to before), and adding a site only appends, so it can
+  // never take an existing key. Sorted order would let a new site steal one.
+  // Keys cover the whole list, so disabling or passing one never moves another.
+  function customRecords(sites) {
+    const records = (sites || []).map(({ domain, tooBroad }) => ({
+      key: `custom-${domain.replace(/[^a-z0-9]+/g, "-")}`,
+      label: domain,
+      match: domain,
+      home: `https://${domain}/`,
+      domain,
+      apex: domain,
+      aliases: [],
+      type: "custom",
+      category: "custom",
+      countries: [],
+      regions: [],
+      specialties: [],
+      tooBroad
+    }));
+
+    return new Map(disambiguateKeys(records).filter((r) => !r.tooBroad).map((r) => [r.domain, r]));
+  }
+
+  // Stored entries first, then new ones; nothing stored is dropped. Storage may
+  // reorder object keys, so entries are compared by their canonical text.
+  const union = (stored, added) => {
+    const merged = new Map();
+    [].concat(stored || [], added || []).forEach((entry) => merged.set(canonical(entry), entry));
+    return [...merged.values()];
+  };
+
+  // `legacy` holds data this build cannot use, so a write adds to it and never
+  // replaces it: stored keys the change does not set survive, and the parked
+  // lists (customSites, customAlternatives) are combined.
+  function mergeLegacy(stored, next) {
+    const old = plain(stored) ? stored : {};
+    const added = plain(next) ? next : {};
+    const merged = { ...old, ...added };
+    ["customSites", "customAlternatives"].forEach((key) => {
+      const list = union(old[key], added[key]);
+      if (list.length) merged[key] = list;
+    });
+    return merged;
+  }
+
+  // Never erase a saved custom site. An entry the normaliser would not keep (an
+  // older build accepted it, or it is past the cap) moves to legacy.customSites
+  // in the same write that replaces the list. Returns `changes`, plus `legacy`
+  // when something has to move. Idempotent.
+  function keepRefusedSites(core, changes, stored) {
+    const before = stored && stored.customSites;
+    const kept = new Set(core.normalizeCustomSites(before, true).map((site) => site.domain));
+    const refused = (Array.isArray(before) ? before : []).filter((entry) => {
+      // A blank or null entry holds nothing to keep.
+      if (entry === null || entry === undefined || (typeof entry === "string" && !entry.trim())) return false;
+      const parsed = core.parseCustomDomain(typeof entry === "string" ? entry : entry && entry.domain);
+      return !kept.has(parsed.domain || parsed.suffix);
+    });
+
+    if (!refused.length) return changes;
+
+    return { ...changes, legacy: mergeLegacy(stored.legacy, { customSites: refused }) };
+  }
+
+  // The entries of `changes` that differ from `stored`, ignoring object key
+  // order. Writing back an unchanged key would revert a page's write made since
+  // the read.
+  const canonical = (value) =>
+    JSON.stringify(value, (key, x) => (plain(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, x[k]])) : x));
+  const changedOnly = (changes, stored) =>
+    Object.fromEntries(Object.entries(changes).filter(([key, value]) => canonical(value) !== canonical(stored[key])));
+
   // Apply the user's disabled-key list. Mirrors
   // background.js:mergeSitesWithEnabledState.
   function mergeEnabledState(sites, disabledKeys) {
@@ -168,8 +242,117 @@
     return next;
   }
 
+  // ---------------------------------------------------------------------------
+  // What a page may ask the worker to store (the setSettings message)
+  // ---------------------------------------------------------------------------
+  // A strict allowlist: each validator returns the value to store, or undefined
+  // to refuse the whole request. Passes, stats, custom sites and the pass limits
+  // have their own messages and are never writable here.
+  const bool = (v) => (typeof v === "boolean" ? v : undefined);
+  const finite = (v) => typeof v === "number" && Number.isFinite(v);
+  // One size bound for every list, the largest the core keeps: it only stops a
+  // runaway write. The core's smaller caps apply when a list is READ, as they did
+  // when the pages wrote directly; refusing here would lose the user's choice.
+  const MAX_LIST = 5000;
+  const strings = (v) =>
+    Array.isArray(v) && v.length <= MAX_LIST && v.every((s) => typeof s === "string") ? v : undefined;
+  const object = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  const time = (v) => (typeof v === "string" && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined);
+  const list = (normalize) => (v, core) => (strings(v) ? normalize(core)(v) : undefined);
+
+  // The user's own values, exactly as picked: contrast is adjusted only when a
+  // page draws. A value that is neither a colour nor a layout number (it would
+  // reach a CSS property) is left out. Judged one at a time, so nothing is adjusted.
+  function theme(v, core) {
+    if (!object(v)) return undefined;
+    const usable = (key) => Object.prototype.hasOwnProperty.call(core.normalizeTheme({ [key]: v[key] }), key);
+    return Object.fromEntries(Object.keys(v).filter(usable).map((key) => [key, v[key]]));
+  }
+
+  // The core stops at its cap of usable entries; one more would be silently cut.
+  function alternatives(v, core) {
+    if (!Array.isArray(v) || v.length > MAX_LIST) return undefined;
+    const usable = v.filter((entry) => core.sanitizeCustomAlternative(entry).ok).length;
+    return usable <= core.CUSTOM_LIMITS.total ? core.normalizeCustomAlternatives(v) : undefined;
+  }
+
+  const SETTING_RULES = {
+    enabled: bool,
+    bypassUntil: (v) => (v === 0 ? 0 : undefined), // the popup only ever clears it
+    timerSeconds: (v, core) => (finite(v) ? core.normalizeTimerSeconds(v) : undefined),
+    passDurationMinutes: (v, core) => (finite(v) ? core.normalizePassDurationMinutes(v) : undefined),
+    frictionProfile: (v, core) => (v === "custom" || core.FRICTION_PROFILE_IDS.includes(v) ? v : undefined),
+    askIntent: bool,
+    repeatFrictionEnabled: bool,
+    repeatExtraSeconds: (v) => (finite(v) ? Math.min(120, Math.max(0, Math.round(v))) : undefined),
+    schedule: (v, core) => (object(v) && Array.isArray(v.windows) ? core.normalizeSchedule(v) : undefined),
+    scheduleEnabled: bool,
+    scheduleStart: time,
+    scheduleEnd: time,
+    deliverySitesEnabled: bool,
+    fastFoodSitesEnabled: bool,
+    customSitesEnabled: bool,
+    disabledDeliverySiteKeys: strings,
+    disabledFastFoodSiteKeys: strings,
+    enabledCountries: strings,
+    enabledCategories: strings,
+    quickAccessCountries: strings,
+    quickAccessCategories: strings,
+    dietPreference: (v, core) => (core.DIETS.includes(v) ? v : undefined),
+    avoidAllergens: strings,
+    pantry: list((core) => core.normalizePantry),
+    equipment: list((core) => core.normalizeEquipment),
+    customAlternatives: alternatives,
+    recapEnabled: bool,
+    showEstimates: bool,
+    mealStatsCustomized: bool,
+    currency: (v) => (typeof v === "string" && /^([A-Za-z]{3})?$/.test(v) ? v : undefined),
+    avgMealCost: (v) => (finite(v) && v >= 0 && v <= 1e9 ? v : undefined),
+    themeMode: (v, core) => (core.normalizeThemeMode(v) === v ? v : undefined),
+    theme,
+    cardOrder: strings
+  };
+
+  // Keys the Settings reset buttons may remove: every setting above, plus the
+  // data those resets cover. The pass ledger and enforced limits are not here.
+  const REMOVABLE_KEYS = new Set([
+    ...Object.keys(SETTING_RULES),
+    "passDailyLimit", "passCooldownMinutes", "customSites", "passes", "siteBypasses", "repeatHistory",
+    "stats", "blockedByDomain", "blockedByCategory", "blockedByCountry", "avgMealCalories",
+    "blockedVisits", "caloriesAvoided", "recipesChosen", "legacy", "alternativeFavorites",
+    "recentAlternatives", "dismissedAlternatives", "pendingAlternatives", "recapDismissedFor"
+  ]);
+
+  // {settings?, remove?} -> {ok:true, settings, remove} or {ok:false, error, key?}.
+  function sanitizeSettingsWrite(core, request) {
+    const settings = request && request.settings !== undefined ? request.settings : {};
+    const remove = request && request.remove !== undefined ? request.remove : [];
+    const refuse = (key) => ({ ok: false, error: "invalid-settings", ...(typeof key === "string" && { key }) });
+
+    if (!object(settings) || !Array.isArray(remove)) return refuse();
+
+    const clean = {};
+    for (const key of Object.keys(settings)) {
+      const rule = Object.prototype.hasOwnProperty.call(SETTING_RULES, key) ? SETTING_RULES[key] : null;
+      const value = rule ? rule(settings[key], core) : undefined;
+      if (value === undefined) return refuse(key);
+      clean[key] = value;
+    }
+
+    const bad = remove.findIndex((key) => !REMOVABLE_KEYS.has(key));
+    if (bad !== -1) return refuse(remove[bad]);
+    if (!remove.length && !Object.keys(clean).length) return refuse();
+
+    return { ok: true, settings: clean, remove: [...new Set(remove)] };
+  }
+
   const api = {
+    sanitizeSettingsWrite,
     NEWER_MERGE_KEYS,
+    customRecords,
+    keepRefusedSites,
+    mergeLegacy,
+    changedOnly,
     mergeOntoNewer,
     legacyDomainToKey,
     domainToKey,

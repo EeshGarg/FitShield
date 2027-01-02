@@ -12,5 +12,12 @@
     "fastFood": 1991,
     "markets": 111,
     "categories": 21
+  },
+  "1.0.2": {
+    "brands": 2500,
+    "delivery": 509,
+    "fastFood": 1991,
+    "markets": 111,
+    "categories": 21
   }
 }

@@ -329,6 +329,9 @@
   "mbChipRemoveAria": {
     "message": "從快速存取移除 $1"
   },
+  "quickAccessLimitReached": {
+    "message": "封鎖已開啟，但快速存取中已有 $1 個捷徑，因此未能釘選。請移除一個捷徑以騰出空間。"
+  },
   "themeHeading": {
     "message": "主題"
   },
@@ -677,11 +680,23 @@
   "warningSentenceEnd": {
     "message": "。"
   },
+  "importExpired": {
+    "message": "該檔案已不再開啟。請重新選取以還原。"
+  },
+  "exportExpired": {
+    "message": "加密備份尚未儲存，FitShield 就重新啟動了，因此未寫入任何內容。請重新匯出。"
+  },
   "quickAddEnabledCategory": {
     "message": "已加入 $1，並已開啟自訂網站，使其被封鎖。"
   },
+  "quickAddEnableFailed": {
+    "message": "已加入 $1，但無法開啟「自訂網站」，因此它尚未被封鎖。"
+  },
   "customSiteSaveFailed": {
     "message": "無法儲存該網站。你的封鎖清單未變更。"
+  },
+  "saveNotConfirmed": {
+    "message": "該變更未獲確認。請先檢查你的清單，然後再試一次。"
   },
   "customSitesLimitReached": {
     "message": "你已達到 $1 個自訂網站的上限。請移除一個後再新增其他網站。"
@@ -913,5 +928,53 @@
   },
   "scheduleWindowEnd": {
     "message": "時段 $1：結束時間"
+  },
+  "customSiteTooBroad": {
+    "message": "範圍過大，未封鎖。這是整個網域後綴；請移除它並新增特定網站。"
+  },
+  "diagReasonTooBroad": {
+    "message": "「$1」屬於某個已儲存但範圍過大、無法封鎖的項目，因此會正常開啟。"
+  },
+  "customAltLimitReached": {
+    "message": "你已達到 $1 個自訂替代選項的上限。請移除一個後再新增其他替代選項。"
+  },
+  "importNotCarriedDamaged": {
+    "message": "此檔案中的部分設定已損毀，因此這些項目保留了您目前的設定。"
+  },
+  "importNotCarriedSites": {
+    "message": "此檔案中有 $1 個自訂網站已儲存但未封鎖。"
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield 最多封鎖 500 個自訂網站。"
+  },
+  "importNotCarriedAlternatives": {
+    "message": "此檔案中有 $1 個自訂替代選項已儲存但未顯示。FitShield 最多顯示 60 個。"
+  },
+  "importNotCarriedEntries": {
+    "message": "此檔案中的部分項目未帶入。"
+  },
+  "importNothingRestored": {
+    "message": "無法從此檔案還原任何內容，因此您目前的設定未變更。"
+  },
+  "hostAccessOff": {
+    "message": "FitShield 沒有所有網站的存取權，因此無法可靠地封鎖。"
+  },
+  "hostAccessTurnOn": {
+    "message": "開啟網站存取權"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield 仍然沒有所有網站的存取權。未變更任何內容。"
+  },
+  "diagHostAccessOff": {
+    "message": "網站存取權：並非所有網站"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "「$1」在封鎖清單中，但 FitShield 沒有該網站的存取權，因此會正常開啟。"
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "未變更任何內容。還原這份備份後，您自己的備份會過大而無法還原（$1 KB；上限為 $2 KB）。"
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "未變更任何內容。還原這份備份後，您的資料會過大，無法再次備份。"
   }
 }

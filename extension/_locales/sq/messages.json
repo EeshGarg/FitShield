@@ -30,7 +30,7 @@
     "message": "Kohëzgjatja e kohëmatësit"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Vazhdo appears."
+    "message": "Rregulloni numërimin mbrapsht para se të shfaqet Vazhdo."
   },
   "customSecondsLabel": {
     "message": "Sekonda të personalizuara"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Hiq $1 nga qasja e shpejtë"
+  },
+  "quickAccessLimitReached": {
+    "message": "Bllokimi është aktiv, por qasja e shpejtë ka tashmë $1 shkurtore, prandaj nuk u fiksua. Hiqni një shkurtore për të liruar vend."
   },
   "themeHeading": {
     "message": "Tema"
@@ -605,11 +608,23 @@
   "catLabelVenueOrdering": {
     "message": "Porosi në vend"
   },
+  "importExpired": {
+    "message": "Skedari nuk është më i hapur. Zgjidhe përsëri për ta rikthyer."
+  },
+  "exportExpired": {
+    "message": "FitShield u rinis para se të mund të ruhej kopja rezervë e enkriptuar, prandaj nuk u shkrua asgjë. Eksporto përsëri."
+  },
   "quickAddEnabledCategory": {
     "message": "U shtua $1 dhe sajtet e personalizuara u aktivizuan që ai të bllokohet."
   },
+  "quickAddEnableFailed": {
+    "message": "U shtua $1, por “Sajte të personalizuara” nuk u aktivizua dot, prandaj ai ende nuk është i bllokuar."
+  },
   "customSiteSaveFailed": {
     "message": "Faqja nuk u ruajt dot. Lista juaj e bllokimit nuk u ndryshua."
+  },
+  "saveNotConfirmed": {
+    "message": "Ky ndryshim nuk u konfirmua. Kontrolloni listën tuaj para se të provoni përsëri."
   },
   "customSitesLimitReached": {
     "message": "Keni arritur kufirin prej $1 faqesh të personalizuara. Hiqni një për të shtuar një tjetër."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Dritarja $1: ora e mbarimit"
+  },
+  "customSiteTooBroad": {
+    "message": "Shumë i gjerë, nuk u bllokua. Ky është një mbarim i plotë domeni; hiqeni dhe shtoni një faqe të veçantë."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” hyn nën një zë të ruajtur që është shumë i gjerë për t'u bllokuar, kështu që do të hapej normalisht."
+  },
+  "customAltLimitReached": {
+    "message": "Keni arritur kufirin prej $1 alternativash të personalizuara. Hiqni një për të shtuar një tjetër."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Disa cilësime në këtë skedar ishin të dëmtuara, prandaj për to u mbajtën cilësimet tuaja aktuale."
+  },
+  "importNotCarriedSites": {
+    "message": "Sajte të personalizuara nga ky skedar që u ruajtën, por nuk bllokohen: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield bllokon maksimumi 500 sajte të personalizuara."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Alternativa të personalizuara nga ky skedar që u ruajtën, por nuk shfaqen: $1. FitShield shfaq maksimumi 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Disa zëra në këtë skedar nuk u bartën."
+  },
+  "importNothingRestored": {
+    "message": "Asgjë në këtë skedar nuk mund të rikthehej, prandaj cilësimet tuaja aktuale nuk u ndryshuan."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nuk ka qasje te të gjitha faqet, prandaj nuk mund të bllokojë në mënyrë të besueshme."
+  },
+  "hostAccessTurnOn": {
+    "message": "Aktivizo qasjen te faqet"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield ende nuk ka qasje te të gjitha faqet. Asgjë nuk u ndryshua."
+  },
+  "diagHostAccessOff": {
+    "message": "Qasja te faqet: jo te të gjitha faqet"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” është në listën e bllokimit, por FitShield nuk ka qasje te faqja, kështu që do të hapej normalisht."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Asgjë nuk u ndryshua. Pas rikthimit të kësaj kopjeje rezervë, kopja juaj do të ishte shumë e madhe për t'u rikthyer ($1 KB; kufiri është $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Asgjë nuk u ndryshua. Pas rikthimit të kësaj kopjeje rezervë, të dhënat tuaja do të ishin shumë të mëdha për t'u kopjuar sërish."
   }
 }

@@ -65,7 +65,7 @@ const DEFAULT_THEME = {
   muted: "#a9b4c2",
   accent: "#7ef0a8",
   shadow: "rgba(126, 240, 168, 0.14)",
-  radius: 16,
+  radius: 8,
   popupWidth: 516
 };
 
@@ -243,11 +243,10 @@ function formatScheduleText(start, end) {
   const [startHour, startMinute] = start.split(":").map(Number);
   const [endHour, endMinute] = end.split(":").map(Number);
 
-  const startDate = new Date();
-  startDate.setHours(startHour, startMinute, 0, 0);
-
-  const endDate = new Date();
-  endDate.setHours(endHour, endMinute, 0, 0);
+  // A fixed date with no DST change: on a spring-forward day "today" has no
+  // 02:30, and the saved time would be shown as 03:30.
+  const startDate = new Date(2000, 0, 1, startHour, startMinute);
+  const endDate = new Date(2000, 0, 1, endHour, endMinute);
 
   return t("scheduleRange", [
     clockText(startDate),
@@ -373,7 +372,8 @@ function countEnabled(sites) {
   let count = 0;
 
   for (let index = 0; index < sites.length; index += 1) {
-    if (sites[index] && sites[index].enabled) {
+    // A tooBroad entry (a saved public suffix) is switched on but blocks nothing.
+    if (sites[index] && sites[index].enabled && !sites[index].tooBroad) {
       count += 1;
     }
   }
@@ -519,6 +519,26 @@ function getStatusMessage(state) {
     return t("statusInactive");
   }
 
+  // No web page is granted: nothing is blocked, pass or no pass, and no string
+  // says "a pass is running" without promising that blocking resumes.
+  if (state.hostAccessNone === true) {
+    return "";
+  }
+
+  // Without access to all websites, "Shield up" and "Everything else is still
+  // blocked" are untrue. Only a running pass is still worth a sentence; "" hides
+  // the line and leaves the site-access warning to speak. "Blocking resumes" is
+  // for a pass that paused all of it, so scoped passes name their sites.
+  if (state.hostAccess === false) {
+    if (passes.length === 0 ? bypassUntil > now : passes.some((pass) => pass.scope === "all")) {
+      const until = Math.max(Number(bypassUntil) || 0, ...passes.map((pass) => Number(pass.expiresAt) || 0));
+      return t("statusBypassActive", [formatTimeRemaining(until - now)]);
+    }
+
+    const targets = new Set(passes.map((pass) => String(pass.target || "").trim()).filter(Boolean));
+    return [...targets].map((site) => t("diagReasonPassNoTime", [site])).join(" ");
+  }
+
   if (activeSiteCount === 0) {
     return t("statusAllDisabled");
   }
@@ -590,9 +610,11 @@ function ensureEndPassButton() {
     button.disabled = true;
 
     let ended = false;
+    let unconfirmed = false;
 
     try {
       const response = await chrome.runtime.sendMessage({ type: "revokeAllPasses" });
+      unconfirmed = Boolean(response && response.reason === "notConfirmed");
       ended = Boolean(response && response.ok);
     } catch (error) {
       console.error("Failed to end the temporary pass:", error);
@@ -603,7 +625,9 @@ function ensureEndPassButton() {
 
     if (!ended) {
       showQuickAddResult(
-        tOr("saveFailedNotice", SAVE_FAILED_NOTICE),
+        unconfirmed
+          ? tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE)
+          : tOr("saveFailedNotice", SAVE_FAILED_NOTICE),
         "error"
       );
     }
@@ -623,7 +647,77 @@ function renderPassControls(state) {
   }
 
   button.textContent = t("clearScheduleOverride");
-  button.hidden = !(state && state.enabled && activePassesOf(state, Date.now()).length > 0);
+  // Without any site access there is no sentence saying what "that" is.
+  button.hidden = !(state && state.enabled && state.hostAccessNone !== true &&
+    activePassesOf(state, Date.now()).length > 0);
+}
+
+// ---------------------------------------------------------------------------
+// Site access
+// ---------------------------------------------------------------------------
+
+const hostAccessWarning = document.getElementById("hostAccessWarning");
+const hostAccessMessage = document.getElementById("hostAccessMessage");
+const hostAccessNote = document.getElementById("hostAccessNote");
+const hostAccessButton = document.getElementById("hostAccessTurnOn");
+
+/**
+ * Only an explicit `false` from the worker warns; `null` means unknown.
+ * It means "not all websites": access may be gone, or limited to some sites, so
+ * nothing here may claim that nothing is blocked either. What the status line
+ * says meanwhile is decided in getStatusMessage().
+ */
+function renderHostAccess(state) {
+  if (!hostAccessWarning) {
+    return;
+  }
+
+  if (state.hostAccess !== false) {
+    hostAccessWarning.hidden = true;
+    hostAccessMessage.textContent = "";
+    hostAccessNote.textContent = "";
+    return;
+  }
+
+  // Unhidden before it is written, so the live region announces the change.
+  hostAccessWarning.hidden = false;
+  const message = tOr("hostAccessOff", "FitShield doesn't have access to all websites, so it can't block reliably.");
+  if (hostAccessMessage.textContent !== message) {
+    hostAccessMessage.textContent = message;
+  }
+  hostAccessButton.textContent = tOr("hostAccessTurnOn", "Turn on site access");
+  if (hostAccessNote.textContent) {
+    hostAccessNote.textContent = tOr("hostAccessRefused", "FitShield still doesn't have access to all websites. Nothing was changed.");
+  }
+}
+
+async function turnOnSiteAccess() {
+  // Cleared first so a second refusal is announced again.
+  hostAccessNote.textContent = "";
+  let granted = false;
+
+  try {
+    // Called before any await: the browser only allows this from the click itself.
+    granted = await chrome.permissions.request({ origins: ["<all_urls>"] });
+  } catch (error) {
+    console.error("Failed to request site access:", error);
+  }
+
+  if (!granted) {
+    hostAccessNote.textContent = tOr("hostAccessRefused", "FitShield still doesn't have access to all websites. Nothing was changed.");
+    return;
+  }
+
+  await loadState();
+
+  // The button that had focus is gone with the warning.
+  if (hostAccessWarning.hidden) {
+    toggle.focus();
+  }
+}
+
+if (hostAccessButton) {
+  hostAccessButton.addEventListener("click", turnOnSiteAccess);
 }
 
 // Set by updateUI so a new state always re-renders, and by the ticker so an
@@ -690,6 +784,14 @@ function refreshStatusOnly(force) {
 
   lastStatusText = text;
   status.textContent = text;
+  status.hidden = text === "";
+  // The warning describes the master switch too while it is showing.
+  toggle.setAttribute(
+    "aria-describedby",
+    latestState.hostAccess === false && latestState.enabled
+      ? (text ? "hostAccessMessage status" : "hostAccessMessage")
+      : "status"
+  );
   renderPassControls(latestState);
 }
 
@@ -1012,39 +1114,45 @@ async function renderMadePrompt() {
 }
 
 // The worker owns pendingAlternatives; a page-side read-filter-write would race
-// its serialised chain, so the dismissal is a message.
-async function clearPending(id) {
+// its serialised chain, so both answers are messages. The worker replies
+// {ok:false} when the write fails: the question is then still unanswered, so it
+// goes back on screen with the reason, and the same button can be tried again.
+async function answerMadePrompt(button, send) {
+  const id = madePrompt.dataset.alternativeId;
+  madePrompt.hidden = true;
+  let saved = false;
+  let failure = null;
+  let reason = null;
+
   try {
-    await chrome.runtime.sendMessage({ type: "dismissAlternative", id });
+    const response = await send(id);
+    reason = response && response.reason;
+    saved = Boolean(response && response.ok);
+    failure = response && response.error;
   } catch (error) {
-    console.error("Failed to dismiss the alternative:", error);
+    failure = error;
   }
-  await loadState();
+
+  if (saved) {
+    await loadState();
+    return;
+  }
+
+  madePrompt.hidden = false;
+  button.focus();
+  await reportSaveFailure(failure, reason);
 }
 
 if (markMadeButton) {
-  markMadeButton.addEventListener("click", async () => {
-    const id = madePrompt.dataset.alternativeId;
-    madePrompt.hidden = true;
-
-    try {
-      await chrome.runtime.sendMessage({ type: "markAlternativeMade", id });
-    } catch (error) {
-      console.error("Failed to record that the alternative was made:", error);
-    }
-
-    await loadState();
-  });
+  markMadeButton.addEventListener("click", () => answerMadePrompt(markMadeButton,
+    (id) => chrome.runtime.sendMessage({ type: "markAlternativeMade", id })));
 }
 
 if (dismissMadeButton) {
-  dismissMadeButton.addEventListener("click", async () => {
-    // Dismissing records nothing at all. Not making it is not a failure and is
-    // not something FitShield keeps a number for.
-    const id = madePrompt.dataset.alternativeId;
-    madePrompt.hidden = true;
-    await clearPending(id);
-  });
+  // Dismissing records nothing at all. Not making it is not a failure and is
+  // not something FitShield keeps a number for.
+  dismissMadeButton.addEventListener("click", () => answerMadePrompt(dismissMadeButton,
+    (id) => chrome.runtime.sendMessage({ type: "dismissAlternative", id })));
 }
 
 // "X of Y passes left today", shown only when the user set a daily limit; when
@@ -1180,7 +1288,9 @@ function updateUI(rawState) {
 
   scheduleSummary.textContent = describeSimpleSchedule(schedule, scheduleEnabled, scheduleStart, scheduleEnd);
 
-  card.classList.toggle("glow", enabled && activeSiteCount > 0 && (scheduleActive || !scheduleEnabled) && !bypassActive);
+  renderHostAccess(state);
+
+  card.classList.toggle("glow", state.hostAccess !== false && enabled && activeSiteCount > 0 && (scheduleActive || !scheduleEnabled) && !bypassActive);
 
   renderRecap(state);
   renderPassControls(state);
@@ -1260,27 +1370,66 @@ async function renderUnreachable() {
 // English until localization adds a "saveFailedNotice" message (no locale key yet).
 const SAVE_FAILED_NOTICE = "Could not save that change. Showing what is stored.";
 
+// The worker's notConfirmed reply: the write started and may still finish, so
+// the page must not say nothing changed.
+const SAVE_NOT_CONFIRMED_NOTICE = "That change wasn't confirmed. Check your list before trying again.";
+
 // A rejected write must not leave a control showing a state storage does not
 // hold: re-render from what is stored and say so in the existing live region.
-async function reportSaveFailure(error) {
+async function reportSaveFailure(error, reason) {
   console.error("Failed to save settings:", error);
   try {
     await loadState();
   } catch (reloadError) {
     // The worker is unreachable; the next tick repaints from the last state.
   }
-  showQuickAddResult(tOr("saveFailedNotice", SAVE_FAILED_NOTICE), "error");
+  showQuickAddResult(
+    reason === "notConfirmed"
+      ? tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE)
+      : tOr("saveFailedNotice", SAVE_FAILED_NOTICE),
+    "error"
+  );
+}
+
+// Through the worker, so the write is ordered with its own. Written directly
+// only when no worker takes the request, as preferences.js does. A refusal
+// throws, carrying the reply's reason. Read-modify-write callers await
+// pendingWrite so they never read behind a write still on its way. The popup
+// removes nothing: a removal could release a pass limit (see settings.js).
+let pendingWrite = Promise.resolve();
+function writeSettings(settings) {
+  const done = (async () => {
+    let reply = null;
+    let timer;
+    try {
+      // Past the worker's own 8s wait; it may still write, so not confirmed.
+      reply = await Promise.race([
+        chrome.runtime.sendMessage({ type: "setSettings", settings }),
+        new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, error: "No answer.", reason: "notConfirmed" }), 10000); })
+      ]);
+    } catch (error) {
+      // No worker to ask.
+    }
+    clearTimeout(timer);
+    if (reply && reply.ok === false) {
+      throw Object.assign(new Error(String(reply.error)), { reason: reply.reason });
+    }
+    if (reply && Array.isArray(reply.saved)) return;
+    await chrome.storage.local.set(settings);
+  })();
+  pendingWrite = Promise.allSettled([pendingWrite, done]);
+  return done;
 }
 
 // `rethrow` lets a caller with its own error reporting (quick add) keep it.
 async function saveSettings(partialState, { rethrow = false } = {}) {
   try {
-    await chrome.storage.local.set(partialState);
+    await writeSettings(partialState);
   } catch (error) {
     if (rethrow) {
       throw error;
     }
-    await reportSaveFailure(error);
+    await reportSaveFailure(error, error.reason);
     return false;
   }
 
@@ -1289,9 +1438,7 @@ async function saveSettings(partialState, { rethrow = false } = {}) {
 }
 
 function saveLiveValue(partialState) {
-  Promise.resolve()
-    .then(() => chrome.storage.local.set(partialState))
-    .catch(reportSaveFailure);
+  writeSettings(partialState).catch((error) => reportSaveFailure(error, error.reason));
 }
 
 function openSettings(path = "settings.html") {
@@ -1352,6 +1499,14 @@ function tOr(key, fallback, subs) {
 // is exported by the engine as FitShieldCore.MAX_CUSTOM_SITES.
 let quickAddBusy = false;
 
+// Clears the field only while it still holds what was submitted: anything typed
+// while the add was in flight is the user's next entry.
+function clearQuickAddIfUnchanged(submitted) {
+  if (quickAddInput.value.trim() === submitted) {
+    quickAddInput.value = "";
+  }
+}
+
 async function quickAddSite() {
   if (quickAddBusy) {
     return;
@@ -1374,6 +1529,7 @@ async function quickAddSite() {
   quickAddInput.removeAttribute("aria-invalid");
   quickAddBusy = true;
   quickAddButton.disabled = true;
+  const submitted = quickAddInput.value.trim();
 
   try {
     const stored = await chrome.storage.local.get(["customSitesEnabled"]);
@@ -1382,10 +1538,17 @@ async function quickAddSite() {
     // tab or a second popup cannot overwrite it with a stale whole-list write.
     const reply = await chrome.runtime.sendMessage({ type: "addCustomSite", domain: record.domain });
 
+    if (reply && !reply.ok && reply.reason === "notConfirmed") {
+      // Reload first: the message must be the last thing the live region says.
+      await loadState();
+      showQuickAddResult(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE), "error");
+      return;
+    }
+
     if (!reply || !reply.ok) {
       const error = reply && reply.error;
       const cap = String(FitShieldCore.MAX_CUSTOM_SITES);
-      if (error === "public-suffix" || error === "invalid-domain") {
+      if ((error === "public-suffix" || error === "invalid-domain") && quickAddInput.value.trim() === submitted) {
         quickAddInput.setAttribute("aria-invalid", "true");
       }
       showQuickAddResult(
@@ -1403,12 +1566,41 @@ async function quickAddSite() {
 
     // A site the user just added must actually block: make sure the custom
     // bucket is on, as the Custom sites switch beside it would show.
-    await saveSettings({ customSitesEnabled: true }, { rethrow: true });
+    // Its own catch: the site is stored by now, so a failure here must not say
+    // the blocklist is unchanged.
+    try {
+      if (wasEnabled) {
+        await loadState();
+      } else {
+        await saveSettings({ customSitesEnabled: true }, { rethrow: true });
+      }
+    } catch (error) {
+      console.error("Failed to turn Custom sites on:", error);
+      // The switch-on may still land: do not say it failed.
+      if (error.reason === "notConfirmed") {
+        clearQuickAddIfUnchanged(submitted);
+        await loadState();
+        showQuickAddResult(tOr("saveNotConfirmed", SAVE_NOT_CONFIRMED_NOTICE), "error");
+        return;
+      }
+      clearQuickAddIfUnchanged(submitted);
+      showQuickAddResult(
+        tOr(
+          "quickAddEnableFailed",
+          `${record.domain} was added, but Custom sites could not be turned on, so it is not blocked yet.`,
+          [record.domain]
+        ),
+        "error"
+      );
+      await loadState();
+      return;
+    }
     customSitesEnabledInput.checked = true;
-    quickAddInput.value = "";
+    clearQuickAddIfUnchanged(submitted);
 
     let message;
-    if (!wasEnabled) {
+    // "so it is blocked" cannot be promised without access to all websites.
+    if (!wasEnabled && !(latestState && (latestState.hostAccess === false || latestState.hostAccessNone === true))) {
       message = tOr(
         "quickAddEnabledCategory",
         `${record.domain} was added, and Custom sites was turned on so it is blocked.`,
@@ -1469,6 +1661,7 @@ async function saveFrictionValues(partial) {
   let stored;
 
   try {
+    await pendingWrite;
     stored = await chrome.storage.local.get(FRICTION_VALUE_KEYS);
   } catch (error) {
     // Say so and re-render from what is stored, which reverts the control.

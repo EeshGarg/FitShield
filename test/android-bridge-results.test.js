@@ -226,7 +226,7 @@ test("app: failed reset buttons say 'not reset' / 'did not complete', never succ
     remove: async () => { throw failErr("save_failed", "storageRemove"); },
     clear: async () => { throw failErr("save_failed", "storageClear"); }
   }), { androidWelcomed: true });
-  const confirm = async (id) => { p.$(id).click(); await p.settle(); p.$(id).click(); await p.settle(); return p.$("resetNote").textContent; };
+  const confirm = async (id) => { p.$(id).click(); await p.advance(500); p.$(id).click(); await p.settle(); return p.$("resetNote").textContent; };
   const stats = await confirm("resetStats");
   assert.match(stats, /not reset/i);
   assert.doesNotMatch(stats, /^Stats reset\.?$/);
@@ -241,7 +241,7 @@ test("app: failed reset buttons say 'not reset' / 'did not complete', never succ
 
 test("app: a successful reset still says it was reset", async () => {
   const p = await loadApp({ a11y: true, stored: { androidWelcomed: true, blockedVisits: 3 } });
-  p.$("resetStats").click(); await p.settle();
+  p.$("resetStats").click(); await p.advance(500);
   p.$("resetStats").click(); await p.settle();
   assert.equal(p.$("resetNote").textContent, "Stats reset.");
 });

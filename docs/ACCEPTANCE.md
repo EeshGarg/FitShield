@@ -96,7 +96,7 @@ These are already verified, and re-checking them by hand is wasted effort:
 
 | Already settled | How |
 | --- | --- |
-| Every control has an accessible name and correct role | `npm run validate:a11y` — computed accessibility tree, real browser |
+| Every control has an accessible name and correct role | `FS_CHROMIUM_ALLOWED=1 npm run validate:a11y` — computed accessibility tree, real browser |
 | Keyboard focus is visible and trapped correctly in dialogs | `test/accessibility.test.js`, `test/ui-hardening.test.js` |
 | Contrast ratios in both palettes | `test/accessibility.test.js`, measured |
 | Zero network requests | measured in a real browser across a full session |

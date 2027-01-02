@@ -675,6 +675,10 @@
     "message": "Remove $1 from quick access",
     "description": "$1 is a country or category label."
   },
+  "quickAccessLimitReached": {
+    "message": "The block is on, but quick access already holds $1 shortcuts, so it wasn't pinned. Remove a shortcut to make room.",
+    "description": "Settings, country & category blocking: a block was turned on but not pinned because quick access is full ($1 = 100)."
+  },
   "themeHeading": {
     "message": "Theme"
   },
@@ -2142,6 +2146,14 @@
     "message": "Couldn’t reach the app. Try again.",
     "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
   },
+  "importExpired": {
+    "message": "The file is no longer open. Choose it again to restore.",
+    "description": "Android: shown when the user leaves the app at the backup passphrase prompt and the opened file is released. The file itself is fine; the user picks it again to restore."
+  },
+  "exportExpired": {
+    "message": "FitShield restarted before the encrypted backup could be saved, so nothing was written. Export again.",
+    "description": "Android: shown when FitShield restarts after the passphrase step and before the encrypted backup file could be saved. No file contents were written; the user exports again."
+  },
   "androidFailureCannotOpen": {
     "message": "Couldn’t open that on this device.",
     "description": "Android: error message announced in the live region when a native action fails (open settings, save, export or import a backup)."
@@ -2442,9 +2454,17 @@
     "message": "$1 was added, and Custom sites was turned on so it is blocked.",
     "description": "Popup quick-add success when the Custom sites switch had been off and adding the site turned it on. $1 is a domain."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 was added, but Custom sites could not be turned on, so it is not blocked yet.",
+    "description": "Popup quick add error when the site was saved but turning the Custom sites switch on failed, so it is not blocked yet. $1 is a domain."
+  },
   "customSiteSaveFailed": {
     "message": "Couldn't save that site. Your blocklist was not changed.",
     "description": "Shown when saving a custom site to storage fails."
+  },
+  "saveNotConfirmed": {
+    "message": "That change wasn't confirmed. Check your list before trying again.",
+    "description": "Shown in the popup and Settings when a save of a custom site or pass limit was started but the browser did not confirm it in time; it may still finish."
   },
   "customSitesLimitReached": {
     "message": "You've reached the limit of $1 custom sites. Remove one to add another.",
@@ -2632,5 +2652,69 @@
   "androidAppCategoryOff": {
     "message": "Category off",
     "description": "Android: state of an app in the per-app list when its whole category is switched off, so it is not blocked."
+  },
+  "customSiteTooBroad": {
+    "message": "Too broad, not blocked. This is a whole domain ending; remove it and add a specific site.",
+    "description": "Settings custom-site row, for a saved entry that is a public suffix such as co.uk, which is kept but not blocked."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” falls under a saved entry that is too broad to block, so it would open normally.",
+    "description": "Diagnostics explanation when a host matches a saved custom entry that is a public suffix. $1 is a hostname."
+  },
+  "customAltLimitReached": {
+    "message": "You've reached the limit of $1 custom alternatives. Remove one to add another.",
+    "description": "Shown in Settings when saving another of the user's own alternatives (foods they make themselves) would exceed the maximum. $1 is the number (60)."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Some settings in this file were damaged, so your current ones were kept for those.",
+    "description": "Appended to the import-success notice (Settings, welcome wizard, Android) when some values in the imported backup file were unreadable, so the existing values stayed for those. \"those\" means the damaged settings."
+  },
+  "importNotCarriedSites": {
+    "message": "Custom sites from this file that were saved but aren't blocked: $1.",
+    "description": "Settings and welcome page, after importing a backup with custom sites that could not be blocked (unusable entries, or more than 500 sites); they are kept in the backup data but not blocked. $1 is the number of those sites (for example 100)."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blocks at most 500 custom sites.",
+    "description": "Shown after importNotCarriedSites when the file had more than 500 usable custom sites."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Custom alternatives from this file that were saved but aren't shown: $1. FitShield shows at most 60.",
+    "description": "Settings/welcome, after importing a backup with over 60 custom alternatives; extras kept."
+  },
+  "importNotCarriedEntries": {
+    "message": "Some entries in this file weren't carried over.",
+    "description": "After import: some list entries in the file were left out."
+  },
+  "importNothingRestored": {
+    "message": "Nothing in this file could be restored, so your current settings were not changed.",
+    "description": "Shown instead of the success notice (Settings, welcome wizard, Android) when no value in the imported backup file was usable. Must make clear that the current settings are untouched."
+  },
+  "hostAccessOff": {
+    "message": "FitShield doesn't have access to all websites, so it can't block reliably.",
+    "description": "Warning in the toolbar popup (also shown on the Diagnostics page) when the browser's permission for FitShield to access all websites has been switched off or narrowed (Chrome's 'on specific sites' or 'on click'). Chrome calls this setting 'Site access'; Firefox calls it 'Access your data for all websites'."
+  },
+  "hostAccessTurnOn": {
+    "message": "Turn on site access",
+    "description": "Button under the toolbar popup warning that asks the browser to grant FitShield access to websites again."
+  },
+  "hostAccessRefused": {
+    "message": "FitShield still doesn't have access to all websites. Nothing was changed.",
+    "description": "Message in the toolbar popup after the refusal of the browser's permission request: the user pressed the button but did not grant site access."
+  },
+  "diagHostAccessOff": {
+    "message": "Site access: not all websites",
+    "description": "Row on the Diagnostics page, shown only when FitShield does not have access to all websites (access switched off or limited to some sites)."
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” is on the blocklist, but FitShield doesn't have access to the site, so it would open normally.",
+    "description": "Diagnostics domain check result when the site is on the blocklist but the browser has not given FitShield access to it. $1 is the domain."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nothing was changed. After restoring this backup, your own backup would be too large to restore ($1 KB; the limit is $2 KB).",
+    "description": "Settings restore error in the extension: the restore is refused because the backup made afterwards would be too large to restore. $1 is that size in KB, $2 the limit in KB. KB is the unit symbol."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nothing was changed. After restoring this backup, your data would be too large to back up again.",
+    "description": "Android: restore error shown when, after restoring this backup, the data would be too large to back up again."
   }
 }

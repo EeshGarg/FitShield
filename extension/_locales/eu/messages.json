@@ -30,7 +30,7 @@
     "message": "Tenporizadorearen iraupena"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Jarraitu appears."
+    "message": "Doitu Jarraitu agertu aurreko atzera-kontaketa."
   },
   "customSecondsLabel": {
     "message": "Segundo pertsonalizatuak"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Kendu $1 sarbide azkarretik"
+  },
+  "quickAccessLimitReached": {
+    "message": "Blokeoa aktibatuta dago, baina sarbide azkarrak $1 lasterbide ditu dagoeneko, beraz ez da ainguratu. Kendu lasterbide bat lekua egiteko."
   },
   "themeHeading": {
     "message": "Gaia"
@@ -602,11 +605,23 @@
   "catLabelRecipe": {
     "message": "Errezetak"
   },
+  "importExpired": {
+    "message": "Fitxategia ez dago irekita jada. Hautatu berriro leheneratzeko."
+  },
+  "exportExpired": {
+    "message": "FitShield berrabiarazi egin da zifratutako babeskopia gorde ahal izan baino lehen, eta ez da ezer idatzi. Esportatu berriro."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 gehitu da, eta gune pertsonalizatuak aktibatu dira blokeatuta egon dadin."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 gehitu da, baina ezin izan da «Gune pertsonalizatuak» aktibatu; beraz, oraindik ez dago blokeatuta."
+  },
   "customSiteSaveFailed": {
     "message": "Ezin izan da gune hori gorde. Zure blokeo-zerrenda ez da aldatu."
+  },
+  "saveNotConfirmed": {
+    "message": "Aldaketa hori ez da berretsi. Egiaztatu zure zerrenda berriro saiatu aurretik."
   },
   "customSitesLimitReached": {
     "message": "$1 gune pertsonalizatuen mugara iritsi zara. Kendu bat beste bat gehitzeko."
@@ -841,5 +856,53 @@
   },
   "scheduleWindowEnd": {
     "message": "$1. leihoa: amaiera-ordua"
+  },
+  "customSiteTooBroad": {
+    "message": "Zabalegia, ez da blokeatu. Domeinu-amaiera oso bat da; kendu eta gehitu gune zehatz bat."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” blokeatzeko zabalegia den gordetako sarrera baten barruan dago, beraz ohiko moduan irekiko litzateke."
+  },
+  "customAltLimitReached": {
+    "message": "$1 alternatiba pertsonalizaturen mugara iritsi zara. Kendu bat beste bat gehitzeko."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Fitxategi honetako ezarpen batzuk hondatuta zeuden, beraz horietarako oraingo ezarpenak mantendu dira."
+  },
+  "importNotCarriedSites": {
+    "message": "Fitxategi honetatik gorde diren baina blokeatzen ez diren gune pertsonalizatuak: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShieldek gehienez 500 gune pertsonalizatu blokeatzen ditu."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Fitxategi honetatik gorde diren baina erakusten ez diren alternatiba pertsonalizatuak: $1. FitShieldek gehienez 60 erakusten ditu."
+  },
+  "importNotCarriedEntries": {
+    "message": "Fitxategi honetako sarrera batzuk ez dira eraman."
+  },
+  "importNothingRestored": {
+    "message": "Fitxategi honetatik ezin izan da ezer leheneratu, beraz zure oraingo ezarpenak ez dira aldatu."
+  },
+  "hostAccessOff": {
+    "message": "FitShield-ek ez du gune guztietarako sarbiderik, beraz ezin du modu fidagarrian blokeatu."
+  },
+  "hostAccessTurnOn": {
+    "message": "Aktibatu guneetarako sarbidea"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield-ek ez du oraindik gune guztietarako sarbiderik. Ez da ezer aldatu."
+  },
+  "diagHostAccessOff": {
+    "message": "Guneetarako sarbidea: ez gune guztiak"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” blokeo-zerrendan dago, baina FitShield-ek ez du gunerako sarbiderik, beraz ohiko moduan irekiko litzateke."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Ez da ezer aldatu. Babeskopia hau leheneratu ondoren, zure babeskopia handiegia litzateke leheneratzeko ($1 KB; muga $2 KB da)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Ez da ezer aldatu. Babeskopia hau leheneratu ondoren, zure datuak handiegiak lirateke berriro babeskopia egiteko."
   }
 }

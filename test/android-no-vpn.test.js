@@ -243,3 +243,28 @@ test("the schedule window logic still decides the same way (executed Kotlin)", (
     assert.equal(answers[i], String(expected), `sched ${e} ${s}-${en} at ${now}`);
   });
 });
+
+test("the Kotlin harness replaces an unstamped output directory left behind in temp", (t) => {
+  const os = require("node:os");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "fs-kotlin-publish-"));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const staging = path.join(tmp, "out.123");
+  const outDir = path.join(tmp, "out");
+  const write = (dir, name) => {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, name), name);
+  };
+
+  write(outDir, "Leftover.class");
+  write(staging, ".built");
+  write(staging, "Fresh.class");
+  kotlinRunner.publish(staging, outDir);
+  assert.deepEqual(fs.readdirSync(outDir).sort(), [".built", "Fresh.class"]);
+
+  // A stamped directory is another run's finished output and is kept.
+  write(staging, ".built");
+  write(staging, "Loser.class");
+  kotlinRunner.publish(staging, outDir);
+  assert.ok(fs.existsSync(path.join(outDir, "Fresh.class")));
+  assert.ok(!fs.existsSync(staging));
+});

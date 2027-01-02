@@ -160,7 +160,13 @@ test("backup round-trip carries both settings, clamps hostile values, never carr
     backup.parseBackup(JSON.stringify({ settings: { passDailyLimit: 1e9, passCooldownMinutes: "x" } }))
   );
   assert.equal(hostile.passDailyLimit, 20);
-  assert.equal(hostile.passCooldownMinutes, 0);
+  assert.equal("passCooldownMinutes" in hostile, false, "a wrong-typed cooldown must not overwrite the stored one");
+  assert.deepEqual(backup.notCarried(hostile), ["passCooldownMinutes"]);
+
+  // Infinity reads as 0 (off), which would be a loosening, so it is left out too.
+  const endless = backup.normalizeImported(backup.parseBackup('{"settings":{"passDailyLimit":1e999}}'));
+  assert.equal("passDailyLimit" in endless, false);
+  assert.deepEqual(backup.notCarried(endless), ["passDailyLimit"]);
   assert.ok(backup.DURABLE_KEYS ? backup.DURABLE_KEYS.includes("passDailyLimit") : true);
 });
 

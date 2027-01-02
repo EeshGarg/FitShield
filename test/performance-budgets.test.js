@@ -72,7 +72,15 @@ const PACKAGE_BUDGET = {
   // Raised 2026-12-25: encrypted-backup, weekly-recap and CSV-export strings translated in
   // all 83 locales (packaged locales 1,825,701 -> 2,102,197) plus backup-passphrase.js and
   // backup-csv.js; measured 3,604,351 (Firefox) -> +10%.
-  totalBytes: 3965000,
+  // Raised 2026-12-28: the round-49 site-access and refused-merge strings in all 83 locales, plus
+  // the popup, diagnostics and backup code for them; measured 4,037,376 (Chrome) and
+  // 4,037,793 (Firefox) -> +2%.
+  // 2026-12-29: Chrome 4,123,905 / Firefox 4,124,322 after the import notices
+  // (importNotCarriedEntries ships in 83 catalogs now that the extension reads it, ~9.8 KB; JS +455 B).
+  // Raised 2027-01-02: the six display and focus fixes of #52 (pantry whole-word
+  // matching in recipes.js, the popup pause countdown and made-prompt focus, the
+  // onboarding and block-page focus), measured 4,162,478 (Firefox) -> 4,165,000.
+  totalBytes: 4165000,
   // Measured 117 files -> +11%.
   fileCount: 130,
   // Measured 349,989 (blocklists/fast-food.json) -> +15%.
@@ -108,13 +116,27 @@ test("the two browser packages differ by at most a few bytes of manifest", () =>
 // failure guards) -> +10%. Raised 2026-12-26: fitshield-core.js 108,970 -> 110,579 for the
 // public-suffix list that keeps "co.uk" out of custom sites (budget 109,000 -> 111,500, +2.3%);
 // background.js 102,031 -> 108,193 for the shared explainHost decision behind diagnostics and the
-// atomic custom-site worker messages (budget 103,000 -> 109,000, +5.8%). Raised 2026-12-26: settings.js 109,994 -> 111,320 for the atomic custom-site toggle/remove, the public-suffix notice, the cross-tab refresh of pass limits and group switches, and the drag guard (budget 110,000 -> 112,000, +1.8%). Raised 2026-12-26: background.js 108,914 -> 109,758 for the per-page "left" dedupe and the same-target pass replacement (budget 109,000 -> 110,000, +6.8% over the original 103,000). Raised 2026-12-26: background.js 109,997 -> 110,335 for the downgrade-safe storageSet and the bounded DNR reads/updates (budget 110,000 -> 110,500, +7.3% over the original 103,000). Raised 2026-12-26: background.js 110,335 -> 110,869 for the shared serialised write chain behind pendingAlternatives and the count-once markAlternativeMade (budget 110,500 -> 111,000, +7.8% over the original 103,000). Raised 2026-12-26: background.js 110,869 -> 111,287 for the dismissAlternative worker message and the shared takePending step (budget 111,000 -> 111,500, +8.3% over the original 103,000). Grow these for real fixes, never by minifying source.
+// atomic custom-site worker messages (budget 103,000 -> 109,000, +5.8%). Raised 2026-12-26: settings.js 109,994 -> 111,320 for the atomic custom-site toggle/remove, the public-suffix notice, the cross-tab refresh of pass limits and group switches, and the drag guard (budget 110,000 -> 112,000, +1.8%). Raised 2026-12-26: background.js 108,914 -> 109,758 for the per-page "left" dedupe and the same-target pass replacement (budget 109,000 -> 110,000, +6.8% over the original 103,000). Raised 2026-12-26: background.js 109,997 -> 110,335 for the downgrade-safe storageSet and the bounded DNR reads/updates (budget 110,000 -> 110,500, +7.3% over the original 103,000). Raised 2026-12-26: background.js 110,335 -> 110,869 for the shared serialised write chain behind pendingAlternatives and the count-once markAlternativeMade (budget 110,500 -> 111,000, +7.8% over the original 103,000). Raised 2026-12-26: background.js 110,869 -> 111,287 for the dismissAlternative worker message and the shared takePending step (budget 111,000 -> 111,500, +8.3% over the original 103,000). Raised 2026-12-28: settings.js 111,923 -> 113,215 (measured at c2804c4 with the breaker round 40 fixes: stale meal-cost seeding after a storage re-read, the meal-cost onChanged handler, save-failure handling, and theme merge-on-write with a serialised write queue and reload on blur) (budget 112,000 -> 114,000, +1.8%). Raised 2026-12-28: fitshield-core.js 111,496 -> 112,512, of which +818 is the curated public-suffix list (886 entries) that refuses registry suffixes as custom sites and +198 is keeping too-broad saved entries instead of erasing them (budget 111,500 -> 113,000, +1.3%). Raised 2026-12-28: background.js 111,492 -> 112,009 for keeping those too-broad entries (no rule built, still removable and switchable, explained by diagnostics) (budget 111,500 -> 112,500, +0.9%). Grow these for real fixes, never by minifying source.
+// Raised 2026-12-28: settings.js 113,215 -> 114,528 (+152 saying a saved public-suffix custom
+// site is not blocked; +616 reporting a failed made-prompt save and checking a backup's size
+// before reading it; +545 the import note saying what was left out of a damaged file and not
+// claiming a restore for an unusable one) (budget 114,000 -> 115,000, +0.9%).
+// Raised 2026-12-28: background.js 112,009 -> 113,543 for the round-46 refresh-boundary redo and
+// startup tab-pass removal (budget 112,500 -> 114,000, +1.3%).
+// Raised 2026-12-28: background.js 113,543 -> 114,121 for the round-49 per-host site access check,
+// so a partial grant ("on specific sites") is answered for the tested host (budget 114,000 ->
+// 114,500, +0.4%).
+// Raised 2026-12-28: background.js 114,495 -> 115,429 for breaker round 54: refused storage
+// writes no longer stop rule updates, and a clock-step revoke holds in memory (budget 114,500 ->
+// 115,500, +0.9%).
+// Raised 2026-12-29: background.js 115,354 -> 127,610 (round 58: ordered storage chains, bounded
+// caller wait, session-mirrored hidden passes) (budget 115,500 -> 128,000, +10.8%).
 const FILE_BUDGET = {
   "blocklists/fast-food.json": 402000,
   "blocklists/delivery.json": 125000,
-  "fitshield-core.js": 111500,
-  "background.js": 111500,
-  "settings.js": 112000
+  "fitshield-core.js": 113000,
+  "background.js": 128000,
+  "settings.js": 115000
 };
 
 test("hot shipped files stay inside their per-file byte budgets", () => {
@@ -134,7 +156,11 @@ test("hot shipped files stay inside their per-file byte budgets", () => {
 // customSitePublicSuffix) translated in all 83 locales (830 entries) plus 28 restored
 // translations; shipped catalogs grew about 145,000 bytes (+6.8%) over main and no
 // description or android* key is stored in non-en locales. Measured 2,264,165 total -> +9.5%.
-const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 2480000, count: 90 };
+// 2026-12-29: 2,293,320 (1.0.1) -> 2,497,737 (+8.9%): 14 new keys translated in all 83 locales
+// (backupErrorTooLargeAfterMerge, diagReason*, import/host-access notices, saveNotConfirmed,
+// importNotCarriedSites/Limit); no duplicate messages found; descriptions already stripped from
+// the package.
+const LOCALE_BUDGET = { perFileBytes: 53000, totalBytes: 2740000, count: 90 };
 
 test("locale files stay inside their size budget", () => {
   const locales = packages.chrome.filter((f) => /^_locales\/[^/]+\/messages\.json$/.test(f.rel));
@@ -155,7 +181,8 @@ test("locale files stay inside their size budget", () => {
 // -> +12%. The packaged copy drops both, so the browser user never downloads them.
 // Raised 2026-12-25 for the same encrypted-backup, recap and CSV-export strings:
 // measured 94,973 bytes -> +10%.
-const SOURCE_EN_BUDGET = 104500;
+// 2026-12-29: 104,494 after 1.0.2's import, save and host-access notices; ~5% headroom.
+const SOURCE_EN_BUDGET = 110000;
 
 test("source en catalog stays inside its own ceiling", () => {
   const size = fs.statSync(path.join(ROOT, "extension", "_locales", "en", "messages.json")).size;

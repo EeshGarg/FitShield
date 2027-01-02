@@ -5,6 +5,7 @@
  * the Settings, popup and diagnostics buttons. `todo` = reproduced defect.
  */
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -31,10 +32,10 @@ test("guard: hostile test-a-domain input never throws, always names a host or an
     "http://[::1]:99999/", "http://%zz", "😀.com", "doordash。com", "  \t\n ", "__proto__", "constructor", "a b c", "//", "?", "#"
   ];
   for (const input of inputs) {
-    const t0 = Date.now();
+    const cpu = startCpuClock();
     const r = await bg.message({ type: "getDiagnostics", domain: input });
     assert.ok(r && r.ok === true, `diagnostics failed for ${JSON.stringify(input.slice(0, 30))}`);
-    assert.ok(Date.now() - t0 < 3000, "slow answer for hostile input");
+    assert.ok(cpu() < 3000, "slow answer for hostile input");
     if (r.test) assert.ok(r.test.error || typeof r.test.blocked === "boolean");
   }
 });

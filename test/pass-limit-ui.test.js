@@ -28,6 +28,8 @@ global.setTimeout = (...args) => {
 
 const { makeLazyDocument, settle } = require("./helpers/lazy-dom.js");
 const web = require("./helpers/android-webview.js");
+const { renderSettings } = require("./helpers/settings-dom.js");
+const { loadBackground } = require("./helpers/background-harness.js");
 const { waitFor } = require("./helpers/wait-for.js");
 const core = require("../extension/fitshield-core.js");
 
@@ -228,12 +230,62 @@ test("engine normalizers: the clamp the settings page relies on", () => {
   assert.equal(core.normalizePassCooldownMinutes("15"), 15);
 });
 
-test("factory reset goes through FitShieldBackup.resetAll, never storage.clear", async () => {
-  const js = read("settings.js").replace(/\/\/.*$/gm, "");
-  const handler = /factoryResetButton\.addEventListener\("click"[\s\S]*?\n  \}\);/.exec(js)[0];
-  assert.match(handler, /await FitShieldBackup\.resetAll\(\)/);
-  assert.doesNotMatch(handler, /storage\.local\.clear\(\)/);
-  assert.match(read("settings.html"), /<script src="backup\.js">/);
+/** Confirms Reset everything on the real Settings page over `store`. */
+async function factoryReset(store, sendMessage) {
+  const doc = renderSettings({ uiLanguage: "en" }, undefined);
+  const { chrome } = doc.globals;
+  const send = chrome.runtime.sendMessage;
+  const sent = [];
+  let cleared = 0;
+  chrome.storage.local.get = async (keys) => {
+    if (keys === null || keys === undefined) return { ...store };
+    return Object.fromEntries([].concat(keys).filter((k) => k in store).map((k) => [k, store[k]]));
+  };
+  chrome.storage.local.set = async (o) => { Object.assign(store, o); };
+  chrome.storage.local.remove = async (keys) => { [].concat(keys).forEach((k) => delete store[k]); };
+  chrome.storage.local.clear = async () => { cleared += 1; };
+  chrome.runtime.sendMessage = async (m) => {
+    if (m.type !== "resetAll") return send(m);
+    sent.push(m.type);
+    return sendMessage(m);
+  };
+  await waitFor(() => doc.getById("factoryReset")._listeners.click);
+  const fire = (id) => Promise.all(doc.getById(id)._listeners.click.map((fn) => fn({ preventDefault() {} })));
+  const done = fire("factoryReset");
+  await waitFor(() => doc.getById("confirmOverlay").hidden === false);
+  await fire("confirmOk");
+  await done;
+  assert.deepEqual(sent, ["resetAll"], "the reset was not asked of the worker");
+  assert.equal(cleared, 0, "storage.clear() would refund the day's passes");
+}
+
+const limited = () => ({
+  timerSeconds: 30,
+  passDailyLimit: 3,
+  passCooldownMinutes: 10,
+  passLedger: [Date.now() - 1000],
+  passLimitEnforced: { passDailyLimit: 3, passCooldownMinutes: 10 }
+});
+
+function assertLimitsSurvived(store, before) {
+  assert.equal(store.timerSeconds, undefined, "premise: the settings were reset");
+  assert.equal(store.passDailyLimit, undefined);
+  assert.deepEqual(JSON.parse(JSON.stringify(store.passLedger)), before.passLedger, "today's passes were refunded");
+  assert.deepEqual(JSON.parse(JSON.stringify(store.passLimitEnforced)), before.passLimitEnforced, "the limit was released");
+}
+
+test("factory reset goes through the worker, and the ledger and enforced limits survive it", async () => {
+  const before = limited();
+  const bg = loadBackground({ schemaVersion: core.SCHEMA_VERSION, ...limited(), passLedger: before.passLedger });
+  await factoryReset({}, (m) => bg.message(m, { id: "test", url: "chrome-extension://test/settings.html", frameId: 0 }));
+  assertLimitsSurvived(bg.store, before);
+});
+
+test("factory reset with no worker keeps the ledger and enforced limits too", async () => {
+  const before = limited();
+  const store = { ...limited(), passLedger: before.passLedger };
+  await factoryReset(store, () => { throw new Error("Could not establish connection."); });
+  assertLimitsSurvived(store, before);
 });
 
 // ---------------------------------------------------------------------------

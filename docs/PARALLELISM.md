@@ -111,9 +111,11 @@ start (parse, records, rules) is about 20 ms. All stay sequential.
   caching work (one filter Set per pass, string concatenation instead of
   `URL`, see the comments in `createRules` and `getRuleCatalog`) already removed
   the avoidable cost.
-- **Custom-list normalisation.** The cap is 500 and extra input is dropped
-  before any work, so cost is bounded at about 1 ms. A cache would add
-  invalidation surface for no gain.
+- **Custom-list normalisation.** The cap is 500 accepted sites: the loop stops
+  once it has them, so later entries are not parsed. Refused and repeated entries
+  before that point are each examined, so their cost grows with the list. A
+  stored list is normally already normalised. A cache would add invalidation
+  surface for no gain.
 - **i18n load.** One 86 KB JSON parse per page load, under 1 ms, fetched once
   and kept (`i18n.js`). Nothing to parallelise.
 - **Android package matching.** A `HashMap` lookup, O(1), on the accessibility

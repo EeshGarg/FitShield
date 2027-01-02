@@ -6,7 +6,7 @@
  * region (#nativeToast), from the `fitshield:native-result` event and, because the
  * import reloads the page right after, from Android.lastResult() on the next load
  * (once). Extension: settings.js builds the success notice with the theme sentence;
- * welcome.js uses importFromTextDetailed. The page scripts are run for real where
+ * welcome.js asks the worker (requestImport). The page scripts are run for real where
  * the harness allows; the Kotlin side is pinned in cross-platform-import.test.js.
  */
 
@@ -17,13 +17,14 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const { loadPage, makeStorage } = require("./helpers/android-page.js");
+const { makeLazyDocument, settle } = require("./helpers/lazy-dom.js");
 
 const ROOT = path.join(__dirname, "..");
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 const EN = JSON.parse(read("extension", "_locales", "en", "messages.json"));
 const TOAST = "nativeToast";
 
-async function loadApp(android, sessionStorage) {
+async function loadApp(android, sessionStorage, navType = "reload") {
   const storage = makeStorage({ androidWelcomed: true });
   const fitshield = {
     storage,
@@ -41,6 +42,7 @@ async function loadApp(android, sessionStorage) {
   };
   const page = loadPage({ html: "index.html", scripts: ["languages.js", "theme.js"], fitshield, android });
   if (sessionStorage) page.sb.sessionStorage = sessionStorage;
+  page.sb.performance.getEntriesByType = () => [{ type: navType }];
   vm.runInContext(read("android", "app", "src", "main", "assets", "web", "app.js"), page.sb, { filename: "app.js" });
   await page.settle();
   return page;
@@ -84,9 +86,11 @@ test("android: the event and the read-back after the reload announce once", asyn
   const textNode = node.childNodes[0];
   first.sb.__fire(JSON.parse(result));
   assert.equal(node.childNodes[0], textNode, "same event twice is not re-announced");
-  // The reloaded page reads the same result back from the bridge: already shown, so silent.
+  // The page the import reloads says it once; any load after that is silent.
   const second = await loadApp({ lastResult: () => result }, session);
-  assert.equal(second.$(TOAST).textContent, "");
+  assert.equal(second.$(TOAST).textContent, EN.importNotCarriedTheme.message);
+  const third = await loadApp({ lastResult: () => result }, session);
+  assert.equal(third.$(TOAST).textContent, "");
 });
 
 test("android: when the event was lost to the reload, the next page load shows the lines", async () => {
@@ -118,17 +122,58 @@ test("extension settings: the import notice names the theme only when something 
   assert.match(src, /importResultNotice\(restored, FitShieldBackup\.notCarried\(settings\)\)/);
 });
 
-test("extension welcome: the wizard import uses the detailed result and names what was not carried", () => {
-  const src = read("extension", "welcome.js");
-  // The detailed import receives the DECRYPTED text, and only after the cancel check:
-  // a cancel during decryption must stop before anything is written (breaker 27).
-  assert.match(src, /const plain = passphrase \? await FitShieldBackup\.decryptEnvelope\(text, passphrase\) : text;/);
-  const write = src.indexOf("importFromTextDetailed(plain)");
-  const cancelCheck = src.indexOf("cancelled()) return;");
-  assert.ok(write > 0, "the wizard imports the decrypted text with importFromTextDetailed");
-  assert.ok(cancelCheck > 0 && cancelCheck < write, "the cancel check runs before the import writes");
-  assert.doesNotMatch(src, /FitShieldBackup\.importFromText\(/);
-  assert.match(src, /importNotCarriedTheme/);
+/** Picks a backup file in the real welcome wizard; `worker` answers its runtime messages. */
+async function welcomeImport(text, worker) {
+  const store = { enabled: true, timerSeconds: 45 };
+  const writes = [];
+  const sent = [];
+  const document = makeLazyDocument(read("extension", "welcome.html"), { strict: true });
+  const sandbox = {
+    document,
+    window: { matchMedia: () => ({ matches: false }), addEventListener() {} },
+    console: { log() {}, warn() {}, error() {}, info() {} },
+    chrome: {
+      runtime: { getURL: (p) => p, sendMessage: async (m) => { sent.push(JSON.parse(JSON.stringify(m))); return worker(m); } },
+      storage: {
+        local: {
+          get: async () => ({ ...store }),
+          set: async (obj) => { writes.push(...Object.keys(obj)); Object.assign(store, obj); },
+          remove: async (keys) => { [].concat(keys).forEach((k) => delete store[k]); }
+        },
+        onChanged: { addListener() {} }
+      }
+    },
+    FitShieldI18n: { t: (key) => (EN[key] ? EN[key].message : key) },
+    URL, URLSearchParams, Intl, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}
+  };
+  sandbox.self = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  for (const f of ["blocklist-records.js", "fitshield-core.js", "backup.js", "welcome.js"]) {
+    vm.runInContext(read("extension", f), sandbox, { filename: f });
+  }
+  const input = document.getElementById("importInput");
+  input.files = [{ size: text.length, text: async () => text }];
+  await input.fire("change");
+  await settle();
+  return { notice: document.getElementById("importNotice").textContent, sent, writes, store };
+}
+
+const THEMED = JSON.stringify({ settings: { timerSeconds: 20, themeColors: "blue" } });
+
+test("extension welcome: the wizard import goes to the worker and names what was not carried", async () => {
+  const r = await welcomeImport(THEMED, (m) => (m.type === "importBackup"
+    ? { ok: true, count: 1, notCarried: ["themeColors"], trimmed: [] }
+    : { ok: true }));
+  assert.deepEqual(r.sent.filter((m) => m.type === "importBackup"), [{ type: "importBackup", text: THEMED }]);
+  assert.ok(!r.writes.includes("timerSeconds"), "the page wrote the import itself although the worker took it");
+  assert.ok(r.notice.includes(EN.importNotCarriedTheme.message), r.notice);
+});
+
+test("extension welcome: with no worker the wizard imports itself, with the same notice", async () => {
+  const r = await welcomeImport(THEMED, () => { throw new Error("Could not establish connection."); });
+  assert.equal(r.store.timerSeconds, 20);
+  assert.ok(r.notice.includes(EN.importNotCarriedTheme.message), r.notice);
 });
 
 test("every locale defines both not-carried messages, without placeholders", () => {

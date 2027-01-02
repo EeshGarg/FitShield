@@ -527,6 +527,9 @@
   "mbChipRemoveAria": {
     "message": "Cabut $1 tina aksés gancang"
   },
+  "quickAccessLimitReached": {
+    "message": "Blokir hurung, tapi aksés gancang parantos ngandung $1 potong kompas, janten henteu disemat. Pupus hiji potong kompas pikeun nyadiakeun rohangan."
+  },
   "themeHeading": {
     "message": "Téma"
   },
@@ -815,11 +818,23 @@
   "catLabelMealDelivery": {
     "message": "Pangiriman dahareun"
   },
+  "importExpired": {
+    "message": "Koropakna parantos henteu muka deui. Pilih deui pikeun mulihkeun."
+  },
+  "exportExpired": {
+    "message": "FitShield dimimitian deui saméméh cadangan anu diénkripsi tiasa disimpen, janten teu aya nu ditulis. Ékspor deui."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 ditambahkeun, sarta Loka Khusus diaktipkeun supaya diblokir."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 ditambahkeun, tapi “Loka khusus” teu tiasa diaktipkeun, janten teu acan diblokir."
+  },
   "customSiteSaveFailed": {
     "message": "Situs éta teu bisa disimpen. Daptar blokir anjeun teu robih."
+  },
+  "saveNotConfirmed": {
+    "message": "Parobahan éta teu acan dikonfirmasi. Pariksa daptar anjeun sateuacan nyobian deui."
   },
   "customSitesLimitReached": {
     "message": "Anjeun geus ngahontal wates $1 loka khusus. Pupus hiji pikeun nambahan nu séjén."
@@ -1054,5 +1069,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Jandela $1: waktos réngsé"
+  },
+  "customSiteTooBroad": {
+    "message": "Lega teuing, teu dipeungpeuk. Ieu mangrupa tungtung domain lengkep; piceun sarta tambahkeun situs husus."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” asup kana éntri nu disimpen anu lega teuing pikeun dipeungpeuk, jadi bakal muka normal."
+  },
+  "customAltLimitReached": {
+    "message": "Anjeun geus ngahontal wates $1 alternatif khusus. Pupus hiji pikeun nambahan nu séjén."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sababaraha setélan dina berkas ieu ruksak, janten setélan anjeun ayeuna dipertahankeun pikeun éta."
+  },
+  "importNotCarriedSites": {
+    "message": "$1 loka khusus tina berkas ieu parantos disimpen tapi henteu diblokir."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield ngablokir paling seueur 500 loka khusus."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "$1 alternatif khusus tina berkas ieu parantos disimpen tapi henteu dipidangkeun. FitShield midangkeun paling seueur 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Sababaraha éntri dina berkas ieu henteu dibawa."
+  },
+  "importNothingRestored": {
+    "message": "Teu aya nu tiasa dipulihkeun tina berkas ieu, janten setélan anjeun ayeuna teu dirobih."
+  },
+  "hostAccessOff": {
+    "message": "FitShield teu gaduh aksés ka sadaya situs, janten teu tiasa meungpeuk kalayan tiasa diandelkeun."
+  },
+  "hostAccessTurnOn": {
+    "message": "Hurungkeun aksés situs"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield masih teu gaduh aksés ka sadaya situs. Teu aya nu robah."
+  },
+  "diagHostAccessOff": {
+    "message": "Aksés situs: teu sadaya situs"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” aya dina daptar blokir, tapi FitShield teu gaduh aksés ka situs éta, jadi bakal muka normal."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Teu aya nu robah. Saatos cadangan ieu dipulihkeun, cadangan anjeun nyalira bakal ageung teuing pikeun dipulihkeun ($1 KB; watesna $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Teu aya nu robah. Saatos cadangan ieu dipulihkeun, data anjeun bakal ageung teuing pikeun dicadangkeun deui."
   }
 }

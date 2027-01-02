@@ -530,6 +530,9 @@
   "mbChipRemoveAria": {
     "message": "Xóa $1 khỏi quyền truy cập nhanh"
   },
+  "quickAccessLimitReached": {
+    "message": "Đã bật chặn, nhưng truy cập nhanh đã có $1 lối tắt nên mục này không được ghim. Hãy xóa một lối tắt để có chỗ trống."
+  },
   "themeHeading": {
     "message": "chủ đề"
   },
@@ -866,11 +869,23 @@
   "catLabelVenueOrdering": {
     "message": "Đặt món tại chỗ ngồi"
   },
+  "importExpired": {
+    "message": "Tệp không còn được mở. Hãy chọn lại tệp để khôi phục."
+  },
+  "exportExpired": {
+    "message": "FitShield đã khởi động lại trước khi bản sao lưu được mã hóa kịp được lưu, nên không có gì được ghi. Hãy xuất lại."
+  },
   "quickAddEnabledCategory": {
     "message": "Đã thêm $1 và bật trang web tùy chỉnh để trang này bị chặn."
   },
+  "quickAddEnableFailed": {
+    "message": "Đã thêm $1 nhưng không thể bật “Trang web tùy chỉnh” nên trang này chưa bị chặn."
+  },
   "customSiteSaveFailed": {
     "message": "Không thể lưu trang đó. Danh sách chặn của bạn không thay đổi."
+  },
+  "saveNotConfirmed": {
+    "message": "Thay đổi đó chưa được xác nhận. Hãy kiểm tra danh sách của bạn trước khi thử lại."
   },
   "customSitesLimitReached": {
     "message": "Bạn đã đạt giới hạn $1 trang tùy chỉnh. Hãy xóa một trang để thêm trang khác."
@@ -1105,5 +1120,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Khung giờ $1: giờ kết thúc"
+  },
+  "customSiteTooBroad": {
+    "message": "Quá rộng, không bị chặn. Đây là toàn bộ phần đuôi miền; hãy xóa đi và thêm một trang cụ thể."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” thuộc một mục đã lưu quá rộng nên không thể chặn, nên trang sẽ mở bình thường."
+  },
+  "customAltLimitReached": {
+    "message": "Bạn đã đạt giới hạn $1 lựa chọn thay thế tùy chỉnh. Hãy xóa một lựa chọn để thêm lựa chọn khác."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Một số cài đặt trong tệp này bị hỏng, nên cài đặt hiện tại của bạn được giữ nguyên cho các mục đó."
+  },
+  "importNotCarriedSites": {
+    "message": "$1 trang tùy chỉnh trong tệp này đã được lưu nhưng không bị chặn."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield chỉ chặn tối đa 500 trang tùy chỉnh."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "$1 lựa chọn thay thế tùy chỉnh trong tệp này đã được lưu nhưng không hiển thị. FitShield chỉ hiển thị tối đa 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Một số mục trong tệp này không được chuyển sang."
+  },
+  "importNothingRestored": {
+    "message": "Không thể khôi phục gì từ tệp này, nên cài đặt hiện tại của bạn không bị thay đổi."
+  },
+  "hostAccessOff": {
+    "message": "FitShield không có quyền truy cập vào tất cả trang web, nên không thể chặn một cách đáng tin cậy."
+  },
+  "hostAccessTurnOn": {
+    "message": "Bật quyền truy cập trang web"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield vẫn không có quyền truy cập vào tất cả trang web. Không có gì bị thay đổi."
+  },
+  "diagHostAccessOff": {
+    "message": "Quyền truy cập trang web: không phải tất cả trang web"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” nằm trong danh sách chặn, nhưng FitShield không có quyền truy cập trang web này, nên trang sẽ mở bình thường."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Không có gì bị thay đổi. Sau khi khôi phục bản sao lưu này, bản sao lưu của chính bạn sẽ quá lớn để khôi phục ($1 KB; giới hạn là $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Không có gì bị thay đổi. Sau khi khôi phục bản sao lưu này, dữ liệu của bạn sẽ quá lớn để sao lưu lại."
   }
 }

@@ -67,10 +67,10 @@ a tiny module registry and emits one deterministic classic script,
 Three consumers, one engine, one data model:
 
 - **`background.js`** (service worker / Firefox event page) —
-  in Chromium it `importScripts` `blocklist.js`, `fitshield-core.js` and
-  `blocklist-records.js`,
+  in Chromium it `importScripts` `blocklist.js`, `fitshield-core.js`,
+  `blocklist-records.js` and `backup.js`,
   each guarded by a `typeof` check so the call is skipped when the global is
-  already defined; in Firefox the derived manifest loads all three ahead of it via
+  already defined; in Firefox the derived manifest loads all four ahead of it via
   `background.scripts`, and the guards make the worker path a no-op. It calls
   `FitShieldBlocklist.loadBlocklists()` (which fetches the packaged
   `blocklists/*.json`) and turns the entries + user settings into
@@ -98,7 +98,7 @@ shipped forms:
   keys).
 - **Firefox**: adds `background.scripts`, which is exactly `build.BACKGROUND_SCRIPTS`
   with `background.js` last — today
-  `["blocklist.js", "fitshield-core.js", "blocklist-records.js", "background.js"]`
+  `["blocklist.js", "fitshield-core.js", "blocklist-records.js", "backup.js", "background.js"]`
   (Firefox has no background service workers). Stated as the
   contract rather than as a copied literal, because this list was published here
   with two entries while three shipped, and the audit that is supposed to enforce

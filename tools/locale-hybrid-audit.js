@@ -316,6 +316,9 @@ const LATIN_ALLOWED = {
   // locale -> words the language uses natively as loanwords in compounds
   words: {
     de: ["restaurant", "food"],
+    // "back-up" is the Dutch word for a backup, used throughout the catalog; it
+    // meets the "back" of English "back up".
+    nl: ["back"],
     // "pass" is the native Norwegian and Swedish word ("Pass per dag", "Passgrenser"),
     // identical to the English spelling; it is not a leftover.
     no: ["pass"],

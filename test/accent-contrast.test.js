@@ -65,7 +65,7 @@ for (const mode of ["dark", "light"]) {
   }
 }
 
-test("android preset #7ef0a8 outputs are pinned", () => {
+test("android preset accent-text and ink outputs are pinned", () => {
   const dark = JSON.parse(JSON.stringify(T.accentTextColors({ ...T.presetFor("dark") })));
   const light = JSON.parse(JSON.stringify(T.accentTextColors({ ...T.presetFor("light") })));
   assert.deepEqual(dark, PINNED.androidDark);
@@ -133,7 +133,7 @@ test("extension preset #7ef0a8 outputs are pinned", () => {
 
 const PINNED = {
   androidDark: { text: "#bef4d6", text2: "#cef5e1", ink: "#07120b" },
-  androidLight: { text: "#407558", text2: "#315745", ink: "#07120b" },
+  androidLight: { text: "#1b5c2e", text2: "#1a4727", ink: "#07120b" },
   extDark: { "--accent-text": "#a5f1c4", "--accent-ink": "#102016" },
   extLight: { "--accent-text": "#3a6a51", "--accent-ink": "#102016" }
 };

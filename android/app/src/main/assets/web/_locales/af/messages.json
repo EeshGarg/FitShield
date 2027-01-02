@@ -30,7 +30,7 @@
     "message": "Tydhouer-duur"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Gaan voort appears."
+    "message": "Stel die aftelling in wat loop voordat Gaan voort verskyn."
   },
   "customSecondsLabel": {
     "message": "Eie sekondes"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Verwyder $1 uit vinnige toegang"
+  },
+  "quickAccessLimitReached": {
+    "message": "Die blok is aan, maar vinnige toegang hou reeds $1 kortpaaie, daarom is dit nie vasgespeld nie. Verwyder ’n kortpad om plek te maak."
   },
   "themeHeading": {
     "message": "Tema"
@@ -602,11 +605,23 @@
   "catLabelRecipe": {
     "message": "Resepte"
   },
+  "importExpired": {
+    "message": "Die lêer is nie meer oop nie. Kies dit weer om te herstel."
+  },
+  "exportExpired": {
+    "message": "FitShield het herbegin voordat die geënkripteerde rugsteun gestoor kon word, dus is niks geskryf nie. Voer weer uit."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 is bygevoeg en Eie werwe is aangeskakel sodat dit geblokkeer word."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 is bygevoeg, maar “Eie werwe” kon nie aangeskakel word nie, so dit word nog nie geblokkeer nie."
+  },
   "customSiteSaveFailed": {
     "message": "Kon nie daardie werf stoor nie. Jou blokkeerlys is nie verander nie."
+  },
+  "saveNotConfirmed": {
+    "message": "Daardie verandering is nie bevestig nie. Gaan jou lys na voordat jy weer probeer."
   },
   "customSitesLimitReached": {
     "message": "Jy het die limiet van $1 eie werwe bereik. Verwyder een om nog een by te voeg."
@@ -841,5 +856,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Venster $1: eindtyd"
+  },
+  "customSiteTooBroad": {
+    "message": "Te breed, nie geblokkeer nie. Dit is 'n hele domeinuitgang; verwyder dit en voeg 'n spesifieke werf by."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” val onder 'n gestoorde inskrywing wat te breed is om te blokkeer, so dit sou normaal oopmaak."
+  },
+  "customAltLimitReached": {
+    "message": "Jy het die limiet van $1 eie alternatiewe bereik. Verwyder een om nog een by te voeg."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sommige instellings in hierdie lêer was beskadig, daarom is jou huidige instellings vir dié behou."
+  },
+  "importNotCarriedSites": {
+    "message": "Eie werwe uit hierdie lêer wat gestoor is maar nie geblokkeer word nie: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokkeer hoogstens 500 eie werwe."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Eie alternatiewe uit hierdie lêer wat gestoor is maar nie gewys word nie: $1. FitShield wys hoogstens 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Sommige inskrywings in hierdie lêer is nie oorgedra nie."
+  },
+  "importNothingRestored": {
+    "message": "Niks in hierdie lêer kon herstel word nie, daarom is jou huidige instellings nie verander nie."
+  },
+  "hostAccessOff": {
+    "message": "FitShield het nie toegang tot alle werwe nie, so dit kan nie betroubaar blokkeer nie."
+  },
+  "hostAccessTurnOn": {
+    "message": "Skakel werftoegang aan"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield het steeds nie toegang tot alle werwe nie. Niks is verander nie."
+  },
+  "diagHostAccessOff": {
+    "message": "Werftoegang: nie alle werwe nie"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” is op die blokkeerlys, maar FitShield het nie toegang tot die werf nie, so dit sou normaal oopmaak."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Niks is verander nie. Nadat hierdie rugsteun herstel is, sou jou eie rugsteun te groot wees om te herstel ($1 KB; die perk is $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Niks is verander nie. Nadat hierdie rugsteun herstel is, sou jou data te groot wees om weer te rugsteun."
   }
 }

@@ -530,6 +530,9 @@
   "mbChipRemoveAria": {
     "message": "قم بإزالة $1 من الوصول السريع"
   },
+  "quickAccessLimitReached": {
+    "message": "الحظر مفعّل، لكن الوصول السريع يضم بالفعل $1 اختصار، لذلك لم يتم تثبيته. أزل اختصارًا لإفساح المجال."
+  },
   "themeHeading": {
     "message": "الموضوع"
   },
@@ -869,11 +872,23 @@
   "catLabelVenueOrdering": {
     "message": "طلب داخل المكان"
   },
+  "importExpired": {
+    "message": "لم يعد الملف مفتوحًا. اختره مرة أخرى للاستعادة."
+  },
+  "exportExpired": {
+    "message": "أُعيد تشغيل FitShield قبل أن يتم حفظ النسخة الاحتياطية المشفّرة، لذا لم تتم كتابة أي شيء. أعد التصدير."
+  },
   "quickAddEnabledCategory": {
     "message": "تمت إضافة $1 وتم تشغيل «المواقع المخصصة» ليتم حظره."
   },
+  "quickAddEnableFailed": {
+    "message": "تمت إضافة $1، لكن تعذّر تشغيل «المواقع المخصصة»، لذا لم يتم حظره بعد."
+  },
   "customSiteSaveFailed": {
     "message": "تعذّر حفظ هذا الموقع. لم تتغير قائمة الحظر."
+  },
+  "saveNotConfirmed": {
+    "message": "لم يتم تأكيد هذا التغيير. تحقق من قائمتك قبل المحاولة مرة أخرى."
   },
   "customSitesLimitReached": {
     "message": "لقد بلغت الحد الأقصى وهو $1 من المواقع المخصصة. أزل موقعًا لإضافة آخر."
@@ -1105,5 +1120,53 @@
   },
   "scheduleWindowEnd": {
     "message": "النافذة $1: وقت الانتهاء"
+  },
+  "customSiteTooBroad": {
+    "message": "واسع جدًا، لم يُحظر. هذا امتداد نطاق كامل؛ أزِله وأضف موقعًا محددًا."
+  },
+  "diagReasonTooBroad": {
+    "message": "«$1» يندرج تحت إدخال محفوظ واسع جدًا بحيث لا يمكن حظره، لذا سيُفتح بشكل طبيعي."
+  },
+  "customAltLimitReached": {
+    "message": "لقد بلغت الحد الأقصى وهو $1 من البدائل المخصصة. أزل بديلًا لإضافة آخر."
+  },
+  "importNotCarriedDamaged": {
+    "message": "كانت بعض الإعدادات في هذا الملف تالفة، لذلك تم الإبقاء على إعداداتك الحالية بدلًا منها."
+  },
+  "importNotCarriedSites": {
+    "message": "المواقع المخصصة من هذا الملف التي حُفظت لكنها غير محظورة: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield يحظر 500 موقع مخصص كحد أقصى."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "البدائل المخصصة من هذا الملف التي حُفظت لكنها غير معروضة: $1. FitShield يعرض 60 كحد أقصى."
+  },
+  "importNotCarriedEntries": {
+    "message": "لم تُنقل بعض الإدخالات الموجودة في هذا الملف."
+  },
+  "importNothingRestored": {
+    "message": "تعذّرت استعادة أي شيء من هذا الملف، لذلك لم تتغير إعداداتك الحالية."
+  },
+  "hostAccessOff": {
+    "message": "ليس لدى FitShield إذن الوصول إلى جميع المواقع، لذا لا يمكنه الحظر بشكل موثوق."
+  },
+  "hostAccessTurnOn": {
+    "message": "تشغيل الوصول إلى المواقع"
+  },
+  "hostAccessRefused": {
+    "message": "لا يزال FitShield لا يملك إذن الوصول إلى جميع المواقع. لم يتغير أي شيء."
+  },
+  "diagHostAccessOff": {
+    "message": "الوصول إلى المواقع: ليس كل المواقع"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "«$1» في قائمة الحظر، لكن ليس لدى FitShield إذن الوصول إلى الموقع، لذا سيُفتح بشكل طبيعي."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "لم يتغير أي شيء. بعد استعادة هذه النسخة الاحتياطية، ستصبح نسختك الاحتياطية أكبر من أن يمكن استعادتها ($1 كيلوبايت؛ الحد الأقصى $2 كيلوبايت)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "لم يتغير أي شيء. بعد استعادة هذه النسخة الاحتياطية، ستصبح بياناتك أكبر من أن يمكن نسخها احتياطيًا مرة أخرى."
   }
 }

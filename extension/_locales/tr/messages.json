@@ -30,7 +30,7 @@
     "message": "Zamanlayıcı süresi"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Devam et appears."
+    "message": "Devam et görünmeden önceki geri sayımı ayarlayın."
   },
   "customSecondsLabel": {
     "message": "Özel saniye"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "$1 öğesini hızlı erişimden kaldır"
+  },
+  "quickAccessLimitReached": {
+    "message": "Engel açık, ancak hızlı erişimde zaten $1 kısayol var, bu yüzden sabitlenmedi. Yer açmak için bir kısayolu kaldırın."
   },
   "themeHeading": {
     "message": "Tema"
@@ -602,11 +605,23 @@
   "catLabelVenueOrdering": {
     "message": "Mekânda sipariş"
   },
+  "importExpired": {
+    "message": "Dosya artık açık değil. Geri yüklemek için dosyayı yeniden seçin."
+  },
+  "exportExpired": {
+    "message": "Şifrelenmiş yedek kaydedilemeden FitShield yeniden başlatıldı, bu yüzden hiçbir şey yazılmadı. Yeniden dışa aktarın."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 eklendi ve engellenmesi için Özel siteler açıldı."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 eklendi ancak “Özel siteler” açılamadı, bu yüzden henüz engellenmiyor."
+  },
   "customSiteSaveFailed": {
     "message": "Bu site kaydedilemedi. Engelleme listeniz değiştirilmedi."
+  },
+  "saveNotConfirmed": {
+    "message": "Bu değişiklik onaylanmadı. Tekrar denemeden önce listenizi kontrol edin."
   },
   "customSitesLimitReached": {
     "message": "$1 özel site sınırına ulaştınız. Başka bir site eklemek için birini kaldırın."
@@ -841,5 +856,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Pencere $1: bitiş saati"
+  },
+  "customSiteTooBroad": {
+    "message": "Çok geniş, engellenmedi. Bu, alan adı uzantısının tamamı; kaldırıp belirli bir site ekleyin."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” engellenemeyecek kadar geniş olan kayıtlı bir girdinin kapsamında, bu yüzden normal şekilde açılırdı."
+  },
+  "customAltLimitReached": {
+    "message": "$1 özel alternatif sınırına ulaştınız. Başka bir alternatif eklemek için birini kaldırın."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Bu dosyadaki bazı ayarlar hasarlıydı, bu yüzden onlar için mevcut ayarlarınız korundu."
+  },
+  "importNotCarriedSites": {
+    "message": "Bu dosyadaki $1 özel site kaydedildi ancak engellenmiyor."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield en fazla 500 özel siteyi engeller."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Bu dosyadaki $1 özel alternatif kaydedildi ancak gösterilmiyor. FitShield en fazla 60 tane gösterir."
+  },
+  "importNotCarriedEntries": {
+    "message": "Bu dosyadaki bazı girdiler aktarılmadı."
+  },
+  "importNothingRestored": {
+    "message": "Bu dosyadan hiçbir şey geri yüklenemedi, bu yüzden mevcut ayarlarınız değiştirilmedi."
+  },
+  "hostAccessOff": {
+    "message": "FitShield'in tüm sitelere erişimi yok, bu yüzden güvenilir şekilde engelleyemiyor."
+  },
+  "hostAccessTurnOn": {
+    "message": "Site erişimini aç"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield'in hâlâ tüm sitelere erişimi yok. Hiçbir şey değiştirilmedi."
+  },
+  "diagHostAccessOff": {
+    "message": "Site erişimi: tüm siteler değil"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” engelleme listesinde, ancak FitShield'in siteye erişimi yok, bu yüzden normal şekilde açılırdı."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Hiçbir şey değiştirilmedi. Bu yedek geri yüklendikten sonra kendi yedeğiniz geri yüklenemeyecek kadar büyük olurdu ($1 KB; sınır $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Hiçbir şey değiştirilmedi. Bu yedek geri yüklendikten sonra verileriniz yeniden yedeklenemeyecek kadar büyük olurdu."
   }
 }

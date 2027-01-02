@@ -9,6 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const load = require("./load");
+const { packagedFiles, lfBytes } = require("./packaged-files");
 
 const WEB_DIR = path.join(load.ROOT, "android", "app", "src", "main", "assets", "web");
 
@@ -27,21 +28,38 @@ const WEB_COPIES = [
   [path.join("extension", "icons", "icon-128.png"), "icon-128.png"],
   [path.join("data", "recipes.json"), path.join("data", "recipes.json")]
 ];
-// Whole directories copied recursively (all 83 locales for real localization).
-const WEB_DIR_COPIES = [[path.join("extension", "_locales"), "_locales"]];
+// Whole directories copied recursively (all 83 locales for real localization),
+// with the one file type each holds.
+const WEB_DIR_COPIES = [[path.join("extension", "_locales"), "_locales", ".json"]];
 
-function bundleWeb() {
+// Text is written with LF, whatever the checkout has; returns true if converted.
+function copyAsLf(from, to) {
+  const { bytes, converted } = lfBytes(from);
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.writeFileSync(to, bytes);
+  return converted;
+}
+
+// `root` and `webDir` exist so tests can run this on a fixture tree.
+function bundleWeb({ root = load.ROOT, webDir = WEB_DIR } = {}) {
+  let converted = 0;
   WEB_COPIES.forEach(([src, dest]) => {
-    const to = path.join(WEB_DIR, dest);
-    fs.mkdirSync(path.dirname(to), { recursive: true });
-    fs.copyFileSync(path.join(load.ROOT, src), to);
+    if (copyAsLf(path.join(root, src), path.join(webDir, dest))) converted++;
   });
-  WEB_DIR_COPIES.forEach(([src, dest]) => {
-    const to = path.join(WEB_DIR, dest);
+  WEB_DIR_COPIES.forEach(([src, dest, type]) => {
+    const from = path.join(root, src);
+    const to = path.join(webDir, dest);
+    // Listed before the old copy is removed, so a refusal leaves it intact.
+    const files = packagedFiles(from, type, dest);
     fs.rmSync(to, { recursive: true, force: true });
-    fs.cpSync(path.join(load.ROOT, src), to, { recursive: true });
+    for (const file of files) {
+      if (copyAsLf(file, path.join(to, path.relative(from, file)))) converted++;
+    }
   });
   console.log(`Bundled ${WEB_COPIES.length} files + ${WEB_DIR_COPIES.length} dir(s) of canonical web assets.`);
+  if (converted > 0) {
+    console.warn(`Warning: ${converted} source file(s) have CRLF line endings; bundled as LF, as committed.`);
+  }
 }
 
 module.exports = { bundleWeb, WEB_COPIES, WEB_DIR_COPIES, WEB_DIR };

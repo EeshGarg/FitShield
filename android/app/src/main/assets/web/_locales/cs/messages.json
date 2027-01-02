@@ -30,7 +30,7 @@
     "message": "Délka časovače"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Pokračovat appears."
+    "message": "Upravte odpočet, po kterém se zobrazí Pokračovat."
   },
   "customSecondsLabel": {
     "message": "Vlastní sekundy"
@@ -268,6 +268,9 @@
   },
   "mbChipRemoveAria": {
     "message": "Odebrat $1 z rychlého přístupu"
+  },
+  "quickAccessLimitReached": {
+    "message": "Blokování je zapnuté, ale v rychlém přístupu už je $1 zkratek, takže nebylo připnuto. Uvolněte místo odebráním některé zkratky."
   },
   "themeHeading": {
     "message": "Motiv"
@@ -605,11 +608,23 @@
   "catLabelVenueOrdering": {
     "message": "Objednávka na místě"
   },
+  "importExpired": {
+    "message": "Soubor už není otevřený. Chcete-li ho obnovit, vyberte ho znovu."
+  },
+  "exportExpired": {
+    "message": "FitShield se restartoval dříve, než bylo možné zašifrovanou zálohu uložit, takže se nic nezapsalo. Exportujte znovu."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 bylo přidáno a Vlastní weby byly zapnuty, aby byl blokován."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 bylo přidáno, ale Vlastní weby se nepodařilo zapnout, takže zatím není blokován."
+  },
   "customSiteSaveFailed": {
     "message": "Tento web se nepodařilo uložit. Váš seznam blokování se nezměnil."
+  },
+  "saveNotConfirmed": {
+    "message": "Tato změna nebyla potvrzena. Než to zkusíte znovu, zkontrolujte svůj seznam."
   },
   "customSitesLimitReached": {
     "message": "Dosáhli jste limitu $1 vlastních webů. Chcete-li přidat další, jeden odeberte."
@@ -844,5 +859,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Okno $1: čas ukončení"
+  },
+  "customSiteTooBroad": {
+    "message": "Příliš široké, neblokuje se. To je celá koncovka domény; odeberte ji a přidejte konkrétní web."
+  },
+  "diagReasonTooBroad": {
+    "message": "Web „$1“ spadá pod uloženou položku, která je pro blokování příliš široká, takže by se otevřel normálně."
+  },
+  "customAltLimitReached": {
+    "message": "Dosáhli jste limitu $1 vlastních alternativ. Chcete-li přidat další, jednu odeberte."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Některá nastavení v tomto souboru byla poškozená, proto u nich zůstala vaše současná nastavení."
+  },
+  "importNotCarriedSites": {
+    "message": "Vlastní weby z tohoto souboru, které byly uloženy, ale nejsou blokovány: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokuje nejvýše 500 vlastních webů."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Vlastní alternativy z tohoto souboru, které byly uloženy, ale nezobrazují se: $1. FitShield jich zobrazí nejvýše 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Některé položky z tohoto souboru se nepřevzaly."
+  },
+  "importNothingRestored": {
+    "message": "Z tohoto souboru se nepodařilo nic obnovit, proto se vaše současná nastavení nezměnila."
+  },
+  "hostAccessOff": {
+    "message": "FitShield nemá přístup ke všem webům, takže nemůže spolehlivě blokovat."
+  },
+  "hostAccessTurnOn": {
+    "message": "Zapnout přístup k webům"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield stále nemá přístup ke všem webům. Nic se nezměnilo."
+  },
+  "diagHostAccessOff": {
+    "message": "Přístup k webům: ne všechny weby"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "Web „$1“ je v seznamu blokování, ale FitShield k němu nemá přístup, takže by se otevřel normálně."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Nic se nezměnilo. Po obnovení této zálohy by vaše vlastní záloha byla pro obnovení příliš velká ($1 KB; maximum je $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Nic se nezměnilo. Po obnovení této zálohy by vaše data byla příliš velká na další zálohování."
   }
 }

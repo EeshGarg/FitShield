@@ -30,7 +30,7 @@
     "message": "Timerduur"
   },
   "timerDurationHint": {
-    "message": "Adjust the countdown before Doorgaan appears."
+    "message": "Pas het aftellen aan voordat Doorgaan verschijnt."
   },
   "customSecondsLabel": {
     "message": "Eigen seconden"
@@ -263,6 +263,9 @@
   "mbChipRemoveAria": {
     "message": "$1 verwijderen uit snelle toegang"
   },
+  "quickAccessLimitReached": {
+    "message": "De blokkade staat aan, maar snelle toegang bevat al $1 snelkoppelingen, dus is deze niet vastgezet. Verwijder een snelkoppeling om ruimte te maken."
+  },
   "themeHeading": {
     "message": "Thema"
   },
@@ -426,7 +429,7 @@
     "message": "Je kunt de kleuren later in Instellingen verfijnen."
   },
   "welcomeImportBody": {
-    "message": "Kom je van een ander apparaat? Importeer een FitShield-instellingenbestand om alles over te zetten. Anders ga je gewoon verder."
+    "message": "Kom je van een ander apparaat? Importeer een FitShield-instellingenbestand om alles mee te nemen. Anders ga je gewoon verder."
   },
   "welcomeImportButton": {
     "message": "Instellingenbestand importeren"
@@ -599,11 +602,23 @@
   "warningTriggeredByPrefix": {
     "message": "Je opende"
   },
+  "importExpired": {
+    "message": "Het bestand is niet meer geopend. Kies het opnieuw om te herstellen."
+  },
+  "exportExpired": {
+    "message": "FitShield is opnieuw gestart voordat de versleutelde back-up kon worden opgeslagen, dus er is niets weggeschreven. Exporteer opnieuw."
+  },
   "quickAddEnabledCategory": {
     "message": "$1 is toegevoegd en Eigen sites is ingeschakeld zodat het wordt geblokkeerd."
   },
+  "quickAddEnableFailed": {
+    "message": "$1 is toegevoegd, maar “Eigen sites” kon niet worden ingeschakeld, dus het wordt nog niet geblokkeerd."
+  },
   "customSiteSaveFailed": {
     "message": "Die site kon niet worden opgeslagen. Je blokkeerlijst is niet gewijzigd."
+  },
+  "saveNotConfirmed": {
+    "message": "Die wijziging is niet bevestigd. Controleer je lijst voordat je het opnieuw probeert."
   },
   "customSitesLimitReached": {
     "message": "Je hebt de limiet van $1 eigen sites bereikt. Verwijder er een om een andere toe te voegen."
@@ -838,5 +853,53 @@
   },
   "scheduleWindowEnd": {
     "message": "Tijdvenster $1: eindtijd"
+  },
+  "customSiteTooBroad": {
+    "message": "Te breed, niet geblokkeerd. Dit is een volledig domeineinde; verwijder het en voeg een specifieke site toe."
+  },
+  "diagReasonTooBroad": {
+    "message": "“$1” valt onder een opgeslagen vermelding die te breed is om te blokkeren, dus de site zou normaal openen."
+  },
+  "customAltLimitReached": {
+    "message": "Je hebt de limiet van $1 eigen alternatieven bereikt. Verwijder er een om een ander toe te voegen."
+  },
+  "importNotCarriedDamaged": {
+    "message": "Sommige instellingen in dit bestand waren beschadigd, dus daarvoor zijn je huidige instellingen behouden."
+  },
+  "importNotCarriedSites": {
+    "message": "Eigen sites uit dit bestand die zijn opgeslagen maar niet worden geblokkeerd: $1."
+  },
+  "importNotCarriedSitesLimit": {
+    "message": "FitShield blokkeert maximaal 500 eigen sites."
+  },
+  "importNotCarriedAlternatives": {
+    "message": "Eigen alternatieven uit dit bestand die zijn opgeslagen maar niet worden getoond: $1. FitShield toont er maximaal 60."
+  },
+  "importNotCarriedEntries": {
+    "message": "Sommige items in dit bestand zijn niet overgenomen."
+  },
+  "importNothingRestored": {
+    "message": "Er kon niets uit dit bestand worden hersteld, dus je huidige instellingen zijn niet gewijzigd."
+  },
+  "hostAccessOff": {
+    "message": "FitShield heeft geen toegang tot alle sites en kan daarom niet betrouwbaar blokkeren."
+  },
+  "hostAccessTurnOn": {
+    "message": "Sitetoegang aanzetten"
+  },
+  "hostAccessRefused": {
+    "message": "FitShield heeft nog steeds geen toegang tot alle sites. Er is niets gewijzigd."
+  },
+  "diagHostAccessOff": {
+    "message": "Sitetoegang: niet alle sites"
+  },
+  "diagReasonNoSiteAccess": {
+    "message": "“$1” staat op de blokkeerlijst, maar FitShield heeft geen toegang tot de site, dus de site zou normaal openen."
+  },
+  "backupErrorTooLargeAfterMerge": {
+    "message": "Er is niets gewijzigd. Na het herstellen van deze back-up zou je eigen back-up te groot zijn om te herstellen ($1 KB; de limiet is $2 KB)."
+  },
+  "androidFailureTooLargeAfterMerge": {
+    "message": "Er is niets gewijzigd. Na het herstellen van deze back-up zouden je gegevens te groot zijn om opnieuw een back-up van te maken."
   }
 }

@@ -19,10 +19,11 @@ browser-compatibility notes.
 
 ## Releases
 
-Changes on `main` since the newest release (1.0.1) are listed in [UNRELEASED.md](UNRELEASED.md). It is not a release and has no version.
+Changes on `main` since 1.0.2 are listed in [UNRELEASED.md](UNRELEASED.md). It is not a release and has no version.
 
 | Version | Date | Theme |
 | --- | --- | --- |
+| [1.0.2](1.0.2.md) | 2026-12-28 | Keeps what you saved (prepared, not yet published) |
 | [1.0.1](1.0.1.md) | 2026-12-26 | Safer defaults, honest failures |
 | [1.0](1.0.md) | 2026-11-25 | Final release: Google Play compliance |
 | [0.57](0.57.md) | 2026-09-22 | Less machinery behind the same product |

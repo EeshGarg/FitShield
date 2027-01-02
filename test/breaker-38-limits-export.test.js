@@ -5,6 +5,7 @@
  * is dead. Guards unless marked todo.
  */
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
@@ -143,9 +144,10 @@ test("CSV with 10,000 history rows keeps the newest 70 days, in order, quickly; 
   for (let i = 0; i < 10000; i++) { history.push({ day: new Date(base + i * 86400000).toISOString().slice(0, 10), interruptions: i }); }
   history.reverse();
   const now = Date.UTC(2000, 0, 1) + 10000 * 86400000;
-  const t0 = Date.now();
+  const cpu = startCpuClock();
   const f = backup.exportCsv({ stats: { history }, customSites: Array.from({ length: 10000 }, (_, i) => ({ domain: `s${i}.example.com`, enabled: i % 2 === 0 })) }, now);
-  assert.ok(Date.now() - t0 < 2000, "took " + (Date.now() - t0) + "ms");
+  const ms = cpu();
+  assert.ok(ms < 2000, "used " + ms + "ms of CPU");
   const lines = f.files["stats-history.csv"].split("\r\n");
   assert.equal(lines.length, 1 + 70 + 1);
   assert.ok(lines[1] < lines[70], "ascending days");

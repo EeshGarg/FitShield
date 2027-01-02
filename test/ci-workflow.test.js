@@ -85,6 +85,20 @@ test("gate saves, and real-browsers restores, under the same key from Node 22", 
   assert.ok(iValidate >= 0 && iVerify > iValidate && iSave > iVerify, "validate, then verify, then save");
 });
 
+test("the android job runs release lint, where NewApi is fatal", () => {
+  const steps = runs("android");
+  const iBuild = steps.findIndex((s) => s.run === "npm run build:android");
+  const iLint = steps.findIndex((s) => /gradle-retry\.js android -- \.\/gradlew :app:lintRelease\b/.test(s.run));
+  assert.ok(iBuild >= 0 && iLint > iBuild, "lint must run, after the build has refreshed the bundled assets");
+  assert.equal(steps[iLint].if, undefined, "the lint step must not be conditional");
+  assert.equal(steps[iLint]["continue-on-error"], undefined, "a lint error must fail the job");
+
+  // Running lint only catches the crash while the build file still makes it fatal.
+  const gradle = fs.readFileSync(path.join(ROOT, "android", "app", "build.gradle"), "utf8");
+  assert.match(gradle, /^\s*abortOnError true\s*$/m);
+  assert.match(gradle, /^\s*fatal 'NewApi'\s*$/m);
+});
+
 test("dist-checksum detects a changed, a missing and an extra file", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fs-dist-"));
   try {

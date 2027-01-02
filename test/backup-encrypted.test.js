@@ -1,6 +1,7 @@
 "use strict";
 /** Passphrase-encrypted backups: round trip, every failure mode, nothing written on failure. */
 const test = require("node:test");
+const { startCpuClock } = require("./helpers/cpu-time.js");
 const assert = require("node:assert/strict");
 const backup = require("../extension/backup.js");
 
@@ -97,13 +98,13 @@ test("unknown version and method are unsupportedVersion", async () => {
   assert.equal(writes.length, 0);
 });
 
-test("hostile iteration counts are rejected before any key derivation", async () => {
+test("hostile iteration counts are rejected before any key derivation", { timeout: 60000 }, async () => {
   const writes = fakeStorage();
   const env = await backup.exportEncrypted(PLAIN, "right one", IT);
   for (const bad of [5000001, 1e12, 0, -1, 1.5, "1000", null, Infinity]) {
-    const started = Date.now();
+    const cpu = startCpuClock();
     assert.equal(await code(backup.importAny(tamper(env, (x) => { x.kdf.iterations = bad; }), "right one", LOW)), "invalidEnvelope", String(bad));
-    assert.ok(Date.now() - started < 1000);
+    assert.ok(cpu() < 1000);
   }
   // production floor: a 1000-iteration file is refused without the test override
   assert.equal(await code(backup.importAny(env, "right one")), "invalidEnvelope");
